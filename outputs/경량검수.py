@@ -2,35 +2,35 @@
 import argparse,json
 from pathlib import Path
 from 게임자료 import load,ROOT
-from 판정지원 import grade
+from 판정지원 import grade,war_grade
 from 보고출력 import validate_result_display
 
-def inspect(root=None,stage='recovery',state=None):
+def inspect(root=None,stage='recovery',state=None,judgments=None):
     s=state or load();errors=[]
     if sum(f['score'] for f in s['factions'])!=100:errors.append('현재 정치파벌 합계100 불일치')
-    if s['national']['현금']<0:errors.append('현재 복구본에 승인 없는 부채')
+    if any(f['score']<0 for f in s['factions']):errors.append('정치파벌 음수')
+    if type(s['national']['현금']) is not int:errors.append('현금은 정수')
     if not 0<=s['reserve']['score']<=5:errors.append('준비금 범위 오류')
-    if s['period']['turn']!=246 or s['last_completed_turn']!=246:errors.append('복구 목표턴 변경')
-    for p in s['projects']:
-        if p['id']=='longer-range-aircraft244-option3-project':
-            if (p['paid_cost'],p['duration'],p['due'],p['completion_base_dc'])!=(5,3,'1931년3분기',17):errors.append('신항공기 확정 사업조건 불일치')
-            if p['effect_plan'].get('additional_budget'):errors.append('착수 로비보정 완료 재사용 오류')
-    for turn,l in s['ledger'].items():
-        for j in l['judgments']:
-            if j.get('recovery_status')=='결과 확인·주사위 미복구':
-                continue
-            expected=grade(j['player_final']-j['opponent_final'],opposed=True)
-            if j['grade']!=expected:errors.append(j['id']+' 차이/등급 오류')
-            if j.get('adopted_choice'):
-                effect={'실패':'성공','대실패':'대성공','초실패':'초성공'}.get(j['grade'],j['grade'])
-                if j.get('applied_grade')!=effect:errors.append(j['id']+' 채택 효과등급 오류')
-            errors+=validate_result_display(j,s)
-    political=next(j for j in s['ledger']['turn246']['judgments'] if j['field']=='정')
-    moved=[c['after']-c['before'] for c in political['changes'] if c['target'] in ['친소파','친미파']]
-    if sorted(moved)!=[-10,10]:errors.append('246턴 고정10점 이전 오류')
-    for p in s['portraits']:
-        image=p.get('report_thumbnail')
-        if image and not (ROOT.parent/image).is_file():errors.append('초상화 파일 없음: '+p['name'])
+    if s['last_completed_turn']>s['period']['turn']:errors.append('완료턴이 현재턴보다 큼')
+    rows=judgments or []
+    # 복구본 전체 대조는 요청 시만. 게임 중에는 이번 변경 결과만 검사한다.
+    if stage=='recovery':rows=[j for l in s['ledger'].values() for j in l['judgments']]
+    for j in rows:
+        if j.get('recovery_status')=='결과 확인·주사위 미복구':continue
+        nonopposed=j.get('interaction_type')=='nonopposed' or j.get('die_sides')==20
+        margin=j['player_final']-(j['dc'] if nonopposed else j['opponent_final'])
+        expected_grade=war_grade(margin) if j.get('result_rule') in ('war_stage_v1','war_stage_v2') else grade(margin,opposed=not nonopposed)
+        if j['grade']!=expected_grade:errors.append(j['id']+' 차이/등급 오류')
+        errors+=validate_result_display(j,s)
+        for other in j.get('opponents',[]):
+            if other['final']!=other['die']+other['bonus_sum']:errors.append(j['id']+' 상대 최종값 오류')
+        if j.get('adopted_choice'):
+            expected={'실패':'성공','대실패':'대성공','초실패':'초성공'}.get(j['grade'],j['grade'])
+            if j.get('applied_grade')!=expected:errors.append(j['id']+' 채택 효과등급 오류')
+    if stage=='recovery':
+        for p in s['portraits']:
+            path=p.get('report_thumbnail')
+            if path and not (ROOT.parent/path).is_file():errors.append('초상화 파일 없음: '+p['name'])
     return errors
 
 def recovery_warnings(state):return [x['item'] for x in state['recovery']['unresolved']]

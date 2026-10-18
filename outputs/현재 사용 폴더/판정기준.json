@@ -1,17 +1,17 @@
 {
   "schema_version": "recovery-246-v1",
   "period": {
-    "turn": 246,
+    "turn": 247,
     "year": 1931,
-    "quarter": 2,
-    "phase": "판정 완료·대화 기반 복구"
+    "quarter": 3,
+    "phase": "판정 완료"
   },
-  "last_completed_turn": 246,
-  "active_ledger_turn": 246,
+  "last_completed_turn": 247,
+  "active_ledger_turn": 247,
   "score_ceiling": 500,
   "national": {
-    "황권": 390,
-    "외교": 450,
+    "황권": 391,
+    "외교": 452,
     "민심": 476,
     "농림수산": 192,
     "산업·상업": 493,
@@ -20,7 +20,7 @@
     "기술": 410,
     "해군": 279,
     "교육": 347,
-    "공군": 182
+    "공군": 185
   },
   "reserve": {
     "score": 2,
@@ -30,17 +30,17 @@
   "factions": [
     {
       "name": "보수당",
-      "score": 27,
+      "score": 21,
       "kind": "political"
     },
     {
       "name": "친소파",
-      "score": 28,
+      "score": 32,
       "kind": "political"
     },
     {
       "name": "친미파",
-      "score": 45,
+      "score": 47,
       "kind": "political"
     },
     {
@@ -87,7 +87,7 @@
     },
     {
       "country": "영국",
-      "attitude": 100,
+      "attitude": 99,
       "scores": {
         "농림수산": 197,
         "육군": 262,
@@ -157,7 +157,7 @@
     },
     {
       "country": "중화민국",
-      "attitude": 70,
+      "attitude": 69,
       "scores": {
         "육군": 232,
         "민심": 119,
@@ -334,14 +334,14 @@
   "score_change_carry": {
     "national": {
       "황권": 0.5,
-      "외교": 0.25,
-      "민심": 0,
-      "농림수산": null,
-      "산업·상업": null,
-      "육군": null,
-      "기술": 0,
-      "해군": null,
-      "교육": 0.25,
+      "외교": 0.5,
+      "민심": -0.5,
+      "농림수산": 0,
+      "산업·상업": 0.75,
+      "육군": 0,
+      "기술": 0.5,
+      "해군": 0,
+      "교육": 0,
       "공군": 0
     },
     "foreign_national": {
@@ -454,24 +454,9 @@
       "field": "육군",
       "project_type": "recurring_production",
       "status": "진행 중",
-      "phase": "상시 생산 중 · 생산력144%",
-      "production_capacity_percent": 144,
-      "annual_cycle": {
-        "paid": true,
-        "start": "1931년2분기",
-        "next_settlement": "1932년2분기",
-        "last_settlement": "1931년2분기",
-        "last_grade": "초성공",
-        "production_progress": {
-          "tank": "0"
-        }
-      },
-      "annual_budget_share": "공동8의1/3",
-      "baseline_output_per_cash": {
-        "tank": "6"
-      },
       "source": "246턴 정기정산",
-      "recovery_status": "현행 생산 기준·잔여 초기값 사용자 승인. 과거 산식의 동일 복원 아님."
+      "recovery_status": "현행 생산 기준·잔여 초기값 사용자 승인. 과거 산식의 동일 복원 아님.",
+      "production_group_id": "production"
     },
     {
       "id": "recurring-production206-aircraft-project",
@@ -479,26 +464,9 @@
       "field": "공군",
       "project_type": "recurring_production",
       "status": "진행 중",
-      "phase": "상시 생산 중 · 생산력144%",
-      "production_capacity_percent": 144,
-      "annual_cycle": {
-        "paid": true,
-        "start": "1931년2분기",
-        "next_settlement": "1932년2분기",
-        "last_settlement": "1931년2분기",
-        "last_grade": "초성공",
-        "production_progress": {
-          "fighter": "0",
-          "bomber": "0"
-        }
-      },
-      "annual_budget_share": "공동8의1/3",
-      "baseline_output_per_cash": {
-        "fighter": "15/4",
-        "bomber": "5/4"
-      },
       "source": "246턴 정기정산",
-      "recovery_status": "현행 생산 기준·잔여 초기값 사용자 승인. 과거 산식의 동일 복원 아님."
+      "recovery_status": "현행 생산 기준·잔여 초기값 사용자 승인. 과거 산식의 동일 복원 아님.",
+      "production_group_id": "production"
     },
     {
       "id": "recurring-production206-ships-project",
@@ -506,28 +474,9 @@
       "field": "해군",
       "project_type": "recurring_production",
       "status": "진행 중",
-      "phase": "상시 생산 중 · 생산력144%",
-      "production_capacity_percent": 144,
-      "annual_cycle": {
-        "paid": true,
-        "start": "1931년2분기",
-        "next_settlement": "1932년2분기",
-        "last_settlement": "1931년2분기",
-        "last_grade": "초성공",
-        "production_progress": {
-          "destroyer": "0",
-          "cruiser": "0",
-          "battleship": "0"
-        }
-      },
-      "annual_budget_share": "공동8의1/3",
-      "baseline_output_per_cash": {
-        "destroyer": "1",
-        "cruiser": "4/15",
-        "battleship": "1/15"
-      },
       "source": "246턴 정기정산",
-      "recovery_status": "현행 생산 기준·잔여 초기값 사용자 승인. 과거 산식의 동일 복원 아님."
+      "recovery_status": "현행 생산 기준·잔여 초기값 사용자 승인. 과거 산식의 동일 복원 아님.",
+      "production_group_id": "production"
     },
     {
       "id": "air-command-training214",
@@ -572,84 +521,7 @@
         "reward_kind": "immediate_free",
         "automatic_sovereign": false
       },
-      "saved_bonus_signature": "71aeed178bf110c40566c7e333cdf327cd98bd1ad1ec33358e41c3bb8b2efa17"
-    },
-    {
-      "id": "longer-range-aircraft244-option3-project",
-      "name": "전투기·폭격기 공통 지원체계와 통합 도입",
-      "field": "군",
-      "project_type": "technology_acquisition",
-      "status": "진행 중",
-      "phase": "사업 착수·승인 계획 진행",
-      "start": "1930년4분기",
-      "start_turn": 244,
-      "start_grade": "대성공",
-      "base_duration": 4,
-      "duration": 3,
-      "due": "1931년3분기",
-      "paid_cost": 5,
-      "project_cost": 4,
-      "one_time_lobby_cost": 1,
-      "completion_base_dc": 17,
-      "completion_difficulty": "매우 어려움",
-      "objective": "전투기 전투행동반경300km·폭격기500km 신기종의 합법 도입·국내 시험생산 확보",
-      "completion_condition": "귀환·임무·예비연료를 포함한 시험에서 전투기300km·폭격기500km를 확인하고 공급국의 도입·국내 생산권 체결,기존 공장 시험생산·정비·인력전환 검증",
-      "completion_automatic_bonus_basis": {
-        "national_fields": [
-          "산업·상업",
-          "공군"
-        ],
-        "political_faction": "친소파",
-        "interest_group": null,
-        "cooperating_country": null
-      },
-      "effect_plan": {
-        "stage": "project_completion",
-        "base_duration": 4,
-        "targets": [
-          {
-            "id": "공군",
-            "domain": "national",
-            "target": "공군"
-          },
-          {
-            "id": "산업·상업",
-            "domain": "national",
-            "target": "산업·상업"
-          }
-        ],
-        "cash": null,
-        "public_summary": "완료 성공 이상 공군·산업·상업 상승·신기종 반경과 생산권 확보,기존 항공기 일괄 성능변경/자동양산 없음",
-        "reward_duration_quarters": 3
-      },
-      "player_named_bonuses": [
-        "군수생산·국산화 역량",
-        "군 인력양성·동원준비 역량",
-        "연구·기술개발 역량"
-      ],
-      "saved_bonus_assessment": [
-        {
-          "keyword": "군수생산·국산화 역량",
-          "apply": true,
-          "reason": "새 기종 국내 시험생산·정비공정"
-        },
-        {
-          "keyword": "군 인력양성·동원준비 역량",
-          "apply": true,
-          "reason": "교관·정비사 전환교육"
-        },
-        {
-          "keyword": "연구·기술개발 역량",
-          "apply": true,
-          "reason": "기종 적응·연구·비행시험"
-        }
-      ],
-      "saved_capacity_bonus_cap": 5,
-      "additional_budget_on_completion": false,
-      "sovereign_on_completion": false,
-      "recovery_status": "완료조건/DC/저장판단 유지·기간별 보상표는 사용자 승인 새 기준 적용",
-      "reward_duration_quarters": 3,
-      "saved_bonus_signature": "dc5c8ec633cc30d588d541bd43d7230807478291a70a411fecd7260fa5bf836e"
+      "saved_bonus_signature": "e9b0b1b837e9843630dbddb931d07537f783a90bfe4644aa002a09c9e629ea7c"
     }
   ],
   "portraits": [
@@ -1088,9 +960,10 @@
       "reporter_eligible": true,
       "proposer_eligible": true,
       "title": "황녀",
-      "report_thumbnail": null,
-      "portrait_status": "사용자 첨부 대기·생성/대체 이미지 등록 안 함",
-      "office_display": "황녀·사회복지위원장·친미파"
+      "report_thumbnail": "outputs/portraits/thumbs-180/40-princess-lee-myeonghui.png",
+      "portrait_status": "사용자 첨부 원본·섬네일 등록 완료",
+      "office_display": "황녀·사회복지위원장·친미파",
+      "portrait_original": "outputs/portraits/40-princess-lee-myeonghui.png"
     },
     {
       "name": "이명서",
@@ -1100,9 +973,10 @@
       "reporter_eligible": true,
       "proposer_eligible": true,
       "title": "황녀",
-      "report_thumbnail": null,
-      "portrait_status": "사용자 첨부 대기·생성/대체 이미지 등록 안 함",
-      "office_display": "황녀·문화예술위원장·친미파"
+      "report_thumbnail": "outputs/portraits/thumbs-180/41-princess-lee-myeongseo.png",
+      "portrait_status": "사용자 첨부 원본·섬네일 등록 완료",
+      "office_display": "황녀·문화예술위원장·친미파",
+      "portrait_original": "outputs/portraits/41-princess-lee-myeongseo.png"
     },
     {
       "name": "서하진",
@@ -1131,16 +1005,16 @@
   "rules": {
     "언어": "모든 대화·대사는 한국어. 일본어·중국어 혼입 검수.",
     "규칙 반영": "규칙 변경 요청은 현행 rules에 적용. 질문·시안 요청만으로 적용하지 않음.",
-    "사람용 문서": "사용자 열람·내용일치 검수·수정 대상 MD는 점수표.md와 보정치.md뿐. 그 외 모든 MD는 경로와 무관하게 수정·신규작성·재생성·자동동기화 금지. 왕실.md는 기존 읽기/검색/검수/해시 확인 금지도 유지. 게임 규칙·상태는 JSON과 공통 코드에서 유지한다.",
+    "사람용 문서": "사용자 열람·내용일치 검수·수정 대상 MD는 점수표.md와 보정치.md뿐. 그 외 모든 MD는 경로와 무관하게 수정·신규작성·재생성·자동동기화 금지. 왕실.md는 기존 읽기/검색/검수/해시 확인 금지도 유지. 게임 규칙·상태는 JSON과 공통 코드에서 유지한다. 단, 신규 승인된 전쟁 문서는 war_document_exception 범위에서 JSON 원장 기반 출력 허용.",
     "설정집 기록": "매턴 결과·턴표기·수치증감·상시직무 소개를 추가하지 않음.",
     "파일 정리": "현재 사용 폴더에 자료 모음. 구형·미사용 자료는 보관하고 실행 경로에서 제외.",
     "선택지 수": "사건마다3개. 자유명령 안내 문구 출력 중단.",
     "선택지 대항": "3번도 경쟁하면 대항. 실제 상대 요구와 양립 여부로 결정.",
     "정책 경쟁": "국내 대안은 개별대항. 각각 굴리고 가장 높은 최종값1명과 비교. 동점 상대는 번호 작은 안.",
     "실제 대항": "실제 상대1명·행동·피해대상·보정기준을 선택 전 공개. 강경·협상·회피안 모두 실제대항. 우리 제안자끼리 대항하지 않음.",
-    "유형 추첨": "역사 사건도 정책경쟁/실제대항 D2 각50% 적용. 장기 완료는 비대항 고정·전쟁 사건은 적과 실제대항 고정으로 유형추첨 제외. 일반사건은 기존 D2·사용자 명시유형 우선.",
+    "유형 추첨": "역사 사건은 정책경쟁/실제대항 D2 각50%. 장기완료는 비대항 고정·전투는 적과 실제대항 고정·고정 유형 D2 제외. 전쟁계획은 플레이어 협의 결과 직접 등록·정책경쟁 없음.",
     "제안자 제외": "실제 상대 고정지원 파벌에 속한 인물은 우리 제안자 제외. 협상·회피도 동일.",
-    "국정 기본보정": "선택 전 관련 국정 두 분야 고정. 일반/역사는 국정+중앙파벌+관련 외국태도 기계합산·이해집단 제외. 전쟁은 국정+명시보정만·정치파벌 없음.",
+    "국정 기본보정": "일반/역사는 국정 두 분야+파벌+고정 외국태도. 전투의 육해공 국정은 작전 보정 군종 차이에만 반영·기본보정 재가산 없음. 명시 황권·역량과 추가예산·중복 없는 공개 난이도 가감 유지.",
     "국정 구간": "0~99:+0,100~149:+1,150~199:+2,200~299:+3,300~399:+4,400~499:+5,이후100마다+1.",
     "파벌 구간": "0~9:+0,10~19:+1,20~29:+2,30~39:+3,40이상:+4. 같은 파벌도 양쪽 실제값 표시.",
     "이해집단": "215턴부터 점수·보정·증감·표 표시 중단. 이해관계자 서사와 과거 기록만 보존.",
@@ -1168,7 +1042,6 @@
     "장기 착수": "작은사업 현금2/3/4·기간2/3/5,통합3/4/6·기간3/4/6,대형5/6/8·기간4/6/8. 최소/기본/최대.",
     "장기 비용기간": "대성공/대실패 합산1,초성공/초실패 합산2 고정. 기간 우선·잔여만 비용. 최소/최대 밖으로 감액/증액 없음. 성공·실패 조정0.",
     "장기 저장": "선택 전에 project_spec·완료조건/DC·완료효과 공개. 착수 지정 역량 판단 저장·조건 같으면 완료 때 재사용.",
-    "장기 완료": "모든 장기 완료검증은 비대항 D20 대 저장된 완료DC. 전쟁사업 완료검증도 처리단계가 완료검증이면 이 규칙 우선. 착수와 중간 전쟁 사건은 별도 규칙. 착수 확정기간1~3분기 D4/D6/D8,4~6분기 D6/D8/D10,7분기 이상 D8/D10/D12. 대상별1회. 실패손실 D2/D4/D6·사전 완료조건에 따른 집행·자동연장 없음. 상시생산은 통합판정/공통효과추첨1회 예외.",
     "추가예산": "실제 업무에 추가현금1당+1,사건당최대2. 성패무관1회 지출. 기본유료비는 보정 없음. 수입판정 제외·완료에 저장 금지.",
     "준비금": "현금 우선,직접 허용한 사업만 부족분 준비금 사용. 준비금 자동복구 없음. 부채는 명시허용 범위에서만.",
     "정기 주기": "1분기 외국성장,2분기 세입/생산/정기교육,3분기 중추원,4분기 해외통치·권익. 조건 밖 보고 출력 금지.",
@@ -1176,20 +1049,19 @@
     "역사 배치": "역사/전쟁은 관련 정경외군황 일반사건 대체. 역사사건 먼저 제시. 사용자 특별요청만 별도 편성.",
     "중복 방지": "해결된 동일 목표는 새 근거 없이 재편성 금지. 현행 정책/능력·관련 해결주제·직전 결과/선택지1회 대조.",
     "보관": "10년마다 정리하되 직전10년 구간을 유지. 1931Q1에는1921이전 삭제,다음1941Q1. 미완료·대기는 나이로 삭제 금지.",
-    "전쟁": "평시 전쟁이벤트 없음. 전쟁 사건은 적과 실제대항만. 봉천군벌전 공통작전1건·12단계 유지. 전쟁사업 완료검증 단계는 장기완료 비대항 규칙 우선.",
+    "전쟁": "플레이어와 대신들이 확정한 단계표 직접 등록·정책경쟁 없음. 공격자 진척 전체 완료 시 공격자 승리·전쟁 전체 지속력6에서 실패−1/대실패−2·성공 시 회복 없음·0이면 방어자 승리. 방어전은 공격자 기준 역등급 적용. 종료 다음 턴 승자 요구 실제대항 강화협상·전쟁 승패 불변. 과거 결과 소급변경 없음. 작전 보정 세부는 war_operation_modifier·공군 기지/반경은 단계 공개 자료로 계산·전쟁 문서는 원장에서 출력.",
     "전쟁 완료 DC": "전황 조정은 전쟁 프로젝트 완료검증에만,성공−1/실패+1,누적±2. 일반중간 선택지 자동−2 금지.",
     "지원 자격": "실제 배속·기지·기종별 반경·폭장·가용전력 확인. 확보 전 기지/항공기/성능 선사용 금지.",
     "전후": "선전포고 상대 태도0,강화 후 합의조건으로 정상화. 전시특례는 전쟁 종료 후 중단.",
     "전쟁 기록": "1차대전기록은 강화 결과까지 보존·작성종료. 봉천군벌전 기록도 확정 전황만. 국내 증강을 전황으로 적지 않음.",
     "상시 생산": "전차:항공기:함선 예산1:1:1,연간8. 수량비 전투기:폭격기3:1·구축:순양:전함15:4:1. 훈련기/경비정/장갑순양함 추가생산 없음.",
-    "상시 판정": "매년2분기 전차·항공기·함선 통합성패1회. 국정성과는 생산전용 성공D2/대성공D3/초성공D4 공통1회·인수한 군만. 실패이하 상승0/손실없음. 이미 선납한 주기 인수 뒤 다음예산8.",
     "생산력": "착수능력120% 지속·시설120% 곱해144%. 명시 보정은 생산력에만·연간 주사위에 재가산 금지. 임의 추가조회 금지.",
     "생산 자금": "부족 시 다음주기 대기. 상시생산에 준비금·빚 자동사용 금지. 추가3년치 생산은 해당연도만.",
     "편제": "항공기·전차는 선택한 작전편제에 완성단위만 편입·잉여는 보유대수만. 단위별 정원 미복구이면 자동편제 중단.",
     "외국 현금": "외국 현금·수입·재투자 잔액 관리 중단. 외국 국정·태도·연간성장은 유지. 승인 지원금은 우리 국고만 반영.",
     "황실": "황후/황녀 고유·성장 사건 중단. 노동생활/사회복지/문화예술 위원장으로 관련 일반사건 참여. 새 경험 지급 없음.",
     "황실 과거평가": "과거 경험·단계는 보존하되 능력 점수를 추정하지 않음. 황녀는 생년만 표시·연령 반복표시 없음.",
-    "표시": "좌측 보고자 초상화·이름직책,우측 보고대사와 그 밑 선택지. 이름 직책 파벌—요약/유형·난이도·대항/대사·간략수치효과·우리보정기준.",
+    "표시": "좌측 보고자 초상화·이름직책, 우측 보고와 선택지. 선택지 제목/유형·난이도·대항/대사/우리 보정 기준/예상효과 한 줄. 표시값은 구조화된 원본에서 공통 생성·상대 보정 중복 없음.",
     "결과 표시": "각 참여자 주사위와 기본 보정 표시. 명시보정 이유/적용목록 생략·빠진 이름만. 수치결과는 전→후만,산출식·잔여·효과주사위 생략.",
     "정기 표시": "실제 정기 세입·생산·교육·외국성장은 정기정산표1개. 중복출력 금지. 생산은 수량과 국정증감만.",
     "검수": "전체사건 구성→사건내용검수→선택지구성/검수→보고작성→보고검수. 의존값 같으면 재사용. 오류는 내부수정,사용자 상세로그 불필요.",
@@ -1461,6 +1333,7 @@
       "choices_side": "right-below-speech",
       "results": [
         "대사",
+        "양측 주사위·총보정·최종값·차이·등급",
         "각 주사위·기본보정",
         "빠진 명시보정 이름만",
         "전→후 결과"
@@ -1471,12 +1344,13 @@
         "보정 이유",
         "자유명령 안내",
         "동점우선·최종상대1회 문구"
-      ]
+      ],
+      "actual_opponent": "보고 대사 아래·선택지 위: 실제 상대/실패 피해/상대 보정 기준과 항목별 값·합계·요구 줄 숨김"
     },
     "workflow_checkpoints": [
       "전체 사건 구성",
       "사건 내용 검수",
-      "선택지 생성·검수",
+      "선택지 생성·검수(현금 보상도 고려)",
       "고정 보고 출력",
       "보고 표시 검수"
     ],
@@ -1499,12 +1373,13 @@
         "보정치.md"
       ],
       "automatic_full_rewrite": false,
-      "notes": "AGENTS.md/README.md/규정집.md/보고틀.md/설정집.md 등도 수정 금지. 기존 파일 삭제하지 않음."
+      "notes": "AGENTS.md/README.md/규정집.md/보고틀.md/설정집.md 등도 수정 금지. 기존 파일 삭제하지 않음.",
+      "war_document_exception": "rules.war_document_exception에 등록된 전쟁 문서만 추가 허용"
     },
     "출력 표준화": "게임 텍스트는 출력틀.json 고정 구조에 확정 내용·대사·값만 치환한다. 틀 재설계·턴별 템플릿 생성 금지. 진행사업표/정기정산/사건·3선택지/일반결과/장기완료/안내를 유형별 재사용. 조건 없는 블록 생략·같은 보고 중복 금지. 일반 질문 답변은 자유 서술. 출력 중 계산·추첨·원장수정 없음.",
     "output_templates": {
       "file": "출력틀.json",
-      "version": 1,
+      "version": 6,
       "mode": "고정 구조·값 치환",
       "validation": "필수값·선택지3개·조건 해당 여부만. 틀 구조 재추론 금지",
       "historical_records": "기존 결과·보정판단 변경 없음"
@@ -1522,10 +1397,7 @@
       "source_policy": "웹 사전조사2026-10-18완료·후보마다 출처/근거 저장",
       "adaptation": "게임 개입 부분은 실제역사 그대로 강제하지 않음. 성립하지 않는 후보는 생략·웹으로 대체조사하지 않음"
     },
-    "상시 생산 성패": "초실패25%/대실패50%/실패75%/성공100%/대성공125%/초성공150%. 현금당 기본량×분야예산×생산력×성패배율+기종/함종별 이월. 정수만 인수·소수 진척 유지. 실패이하 국정상승0. 과거246턴 인수분 재계산 금지.",
     "공군 정기교육": "매년2분기 비대항 D20·DC11,공군+교육+친미파 기본보정과 저장 항공작전·운항 역량. 추가현금0·공군만 무료즉시형 성과. 다음1932Q2·일반군사사건 차지하지 않음.",
-    "장기 완료 판정유형": "모든 장기 완료검증은 비대항 D20 대 저장된 완료DC. 전쟁사업 완료검증도 처리단계가 완료검증이면 이 규칙 우선. 착수와 중간 전쟁 사건은 별도 규칙.",
-    "전쟁 보정": "전쟁은 적 상대 실제대항 D10 대 D10. 양측 국정점수 보정과 명시보정만 합산. 정치파벌·외국태도·자동 부정보정·추가예산 보정·난이도 가감은 합산하지 않음. 황권은 국정점수로서 기존 명시지정·턴당1회 제한 안에서만 추가 가능. 적은 적 자신의 국정점수 사용. 명시 역량 합계상한+5 유지. 보정 변경이므로 파벌 결과효과 규정까지 임의 변경하지 않음.",
     "judgment_type_policy": {
       "effective_from": "이번 승인 이후 신규 판정",
       "priority": [
@@ -1545,15 +1417,19 @@
         "opponent": "enemy",
         "die": "D10_each",
         "bonus_categories": [
-          "national",
-          "explicit"
+          "explicit",
+          "operation_modifier",
+          "additional_budget",
+          "nonduplicated_difficulty_adjustment"
         ],
         "political_faction_bonus": false,
         "attitude_bonus": false,
         "automatic_negative_bonus": false,
-        "additional_budget_bonus": false,
-        "difficulty_adjustment": 0,
-        "explicit_sovereign": "기존 국정 황권 명시지정·턴당1회 조건 유지"
+        "additional_budget_bonus": true,
+        "difficulty_adjustment": "선택 전에 공개한 difficulty_adjustment 적용",
+        "explicit_sovereign": "기존 국정 황권 명시지정·턴당1회 조건 유지",
+        "outcome_source": "rules.war_battle_outcome",
+        "military_national_bonus": "작전 보정으로 이동·기본보정 재가산 금지"
       },
       "history": {
         "allowed_interactions": [
@@ -1576,9 +1452,6 @@
         "completion_stage_rule_unchanged": true
       }
     },
-    "실제 상대 협상·회피": "실제 상대가 있는 사건은 모든 선택지를 실제대항 D10 대 D10으로 판정한다. 강경·협상·회피 여부로 비대항/DC판정으로 전환하지 않는다. 행동 구분은 기존 외국태도 효과에만 사용한다. 장기완료검증은 별도 비대항 전용 단계 규칙 유지. 과거 결과 소급변경 없음.",
-    "유료 보상 유형": "선택지 공개 시 reward_kind를 고정. 기본 유료안은 할인·절감으로 실제 기본비용0이 되어도 유료 보상표 유지. 추가예산만 지출한 경우 원래 무료/유료 보상 유형 유지·추가예산으로 보상표 승급 금지.",
-    "외국 태도 적용국 고정": "선택 전 각 안·각 측의 태도 보정 적용 국가 목록과 개수를 공개·고정한다. 판정 때 목록·개수 추가/교체 금지, 같은 나라 중복집계 금지. 복수 국가 허용 개수 상한은 이번 지시에서 새로 만들지 않음. 전쟁의 외국태도 보정 제외 규칙 우선.",
     "policy_competition_defeat_settlement": {
       "player_national_loss": true,
       "adopt_final_opponent_effect": true,
@@ -1593,7 +1466,8 @@
     "reward_kind_lock": {
       "at": "선택지 공개 전",
       "paid_even_when_base_cost_zero": true,
-      "extra_budget_changes_kind": false
+      "extra_budget_changes_kind": false,
+      "current_immediate_policy": "rules.cost_burden_rewards"
     },
     "foreign_attitude_scope": {
       "lock_before_choice": true,
@@ -1605,7 +1479,6 @@
       "runtime_country_inference": false,
       "war_attitude_excluded": true
     },
-    "생산 전용 국정성과": "상시생산 국정성과는 성공D2/대성공D3/초성공D4를 전체생산에1회만 추첨하여 실제 장비를 인수한 육군·공군·해군에 같은 원상승량 적용. 각 국정점수 감쇠·잔여 별도. 실패/대실패/초실패는 상승0·손실 없음·성과추첨 없음. 인수장비 없는 군은 상승0. 생산수량25~150%배율·소수진척과 독립. 과거결과 소급변경 없음.",
     "production_national_reward": {
       "effective_from": "이번 승인 이후 신규 정기생산 정산",
       "dice_sides": {
@@ -1645,7 +1518,531 @@
       ],
       "deny_all_other_md_writes": true,
       "deny_all_royal_md_reads": true,
-      "existing_symlinks_to_allowlisted_files_permitted": true
+      "existing_symlinks_to_allowlisted_files_permitted": true,
+      "war_document_exception": "rules.war_document_exception·등록된 실제 전쟁 파일만"
+    },
+    "foreign_annual_growth": {
+      "effective_year": 1932,
+      "quarter": 1,
+      "allocation_kind": "감쇠 전 원성장 배분",
+      "allocations": {
+        "미국": {
+          "농림수산": 3,
+          "산업·상업": 4,
+          "기술": 4,
+          "교육": 3,
+          "육군": 2,
+          "해군": 2,
+          "공군": 2
+        },
+        "영국": {
+          "농림수산": 2,
+          "산업·상업": 4,
+          "기술": 4,
+          "교육": 3,
+          "육군": 2,
+          "해군": 3,
+          "공군": 2
+        },
+        "일본": {
+          "농림수산": 2,
+          "산업·상업": 4,
+          "기술": 3,
+          "교육": 3,
+          "육군": 4,
+          "해군": 2,
+          "공군": 2
+        },
+        "프랑스": {
+          "농림수산": 2,
+          "산업·상업": 4,
+          "기술": 4,
+          "교육": 3,
+          "육군": 3,
+          "해군": 2,
+          "공군": 2
+        },
+        "독일": {
+          "농림수산": 2,
+          "산업·상업": 4,
+          "기술": 4,
+          "교육": 3,
+          "육군": 4,
+          "해군": 1,
+          "공군": 2
+        },
+        "소련": {
+          "농림수산": 3,
+          "산업·상업": 1,
+          "기술": 2,
+          "교육": 2,
+          "육군": 2,
+          "해군": 1,
+          "공군": 1
+        },
+        "중화민국": {
+          "농림수산": 3,
+          "산업·상업": 1,
+          "기술": 2,
+          "교육": 2,
+          "육군": 2,
+          "해군": 1,
+          "공군": 1
+        },
+        "오스만 제국": {
+          "농림수산": 3,
+          "산업·상업": 1,
+          "기술": 2,
+          "교육": 2,
+          "육군": 2,
+          "해군": 1,
+          "공군": 1
+        }
+      },
+      "country_totals": {
+        "미국": 20,
+        "영국": 20,
+        "일본": 20,
+        "프랑스": 20,
+        "독일": 20,
+        "소련": 12,
+        "중화민국": 12,
+        "오스만 제국": 12
+      },
+      "total_growth_increase": false,
+      "major_air_allocation": 2,
+      "other_air_allocation": 1,
+      "source": "기존 성장 총량 내 공군 몫 재배분 사용자 승인",
+      "historical_1931_scores_unchanged": true,
+      "attenuation_and_carry": "각 외국 국정점수의 기존 감쇠·잔여 적용",
+      "automatic_attitude_or_domestic_effect": false
+    },
+    "current_carry_reset": {
+      "as_of_turn": 246,
+      "national_and_foreign_score_carry": 0,
+      "future_accumulation_unchanged": true,
+      "production_fractional_progress_unchanged": true,
+      "source": "사용자 소수점잔여0 초기화 지시"
+    },
+    "common_turn_engine": {
+      "workflow": [
+        "start",
+        "prepare_events",
+        "prepare_actions",
+        "compute",
+        "commit",
+        "render"
+      ],
+      "runtime_validation": "현재 상태·이번 입력/이번 변경분만",
+      "historical_audit": "요청시 recovery 검수만",
+      "roll_reuse": "시작 전에 저장한 시드+사건/대상 키·확정 결과 재사용",
+      "state_commit": "원장 원자 저장·저장 전 의존값 확인·동시변경 잠금",
+      "output": "고정틀 재사용·기본 출력 요약·MD는 점수표/보정치 변경시에만",
+      "md_write_allowlist": [
+        "점수표.md",
+        "보정치.md"
+      ],
+      "saved_bonus_reuse": "사업목표/완료조건/활동범위가 같으면 저장된 적용판단 재사용. 숫자·구성 수 변화는 재추론하지 않고 현재 저장점수 적용.",
+      "input_contract": {
+        "start": "새 분기 정기정산·완료검증 및 분야별 유형D2를1회 처리하고 사건 구성 자료 반환",
+        "prepare_events": {
+          "payload": [
+            "turn",
+            "events",
+            "history_assessment(역사후보 제외시만)",
+            "cash_reward_considered(현금보상 미편성시 true)"
+          ],
+          "event_required": [
+            "id",
+            "field",
+            "title",
+            "reporter",
+            "speech",
+            "interaction_type",
+            "choices3개"
+          ],
+          "choice_required": [
+            "proposer_name",
+            "title",
+            "speech",
+            "bonus_basis",
+            "reward_kind",
+            "effect_plan"
+          ],
+          "type_override": "사용자 명시 지시가 있는 경우만 user_type_override+user_instruction",
+          "choice_optional": [
+            "effect_plan.cash_reward:true"
+          ]
+        },
+        "prepare_actions": {
+          "payload": [
+            "turn",
+            "actions"
+          ],
+          "action_required": [
+            "event_id",
+            "choice",
+            "named_bonuses",
+            "bonus_review"
+          ],
+          "optional": [
+            "sovereign",
+            "extra_cash",
+            "reserve_authorized",
+            "debt_authorized",
+            "custom_effect_plan+user_instruction+assessment"
+          ]
+        },
+        "compute": "준비된 입력에만 계산·고정 시드 사용·결과와 변경 필드만 임시 저장. 반복 호출은 저장 계산 재사용",
+        "commit": "선택적으로 speeches{id:결과대사}만 추가. 새 추첨 없이 의존값 검수 후 원장 저장·두MD만 출력",
+        "report": "저장 결과를 result 단일 상세틀로 출력·보고자 대사/주사위 비교/기본보정/빠진명시보정/전후값 유지·재판정 없음",
+        "review_projects": "사업 조건/활동범위가 바뀐 항목만 저장된 명시목록으로 재검토",
+        "sync": "문서 출력 실패 시 원장 재판정 없이 점수표/보정치만 복구",
+        "declare_war": [
+          "enemy",
+          "final_goal",
+          "player_role:attacker 또는 defender"
+        ],
+        "register_war_plan": [
+          "campaign_id",
+          "user_instruction",
+          "final_goal",
+          "critical_objectives",
+          "route",
+          "stages:[number,objective,critical_objectives]"
+        ]
+      },
+      "validation_reuse": "사건·선택지는 공개 전에1회 검수. 입력은 준비 때·결과는 이번 묶음만. 보관 원장 전체·원본 무결성 검사와 전체 테스트는 일상 턴에서 실행하지 않음.",
+      "ordinary_fields": [
+        "정",
+        "경",
+        "외",
+        "군"
+      ],
+      "historical_first": true,
+      "cash_reward_generation": "현금 보상안 편성 또는 가능성 확인1회·결과에 현금 +1/2/3·실패0·감쇠/주사위/부담배율 없음"
+    },
+    "읽기전용 설명문서": "수정 금지된 과거 MD의 복구상태 설명은 갱신하지 않는다. 최신 규칙·실행상태는 판정기준.json과 공통 코드가 기준.",
+    "canonical_rule_sources": {
+      "상시 생산 성패": [
+        "production.grade_multipliers",
+        "production.baseline_output",
+        "production.fractional_progress"
+      ],
+      "상시생산 성패판정": [
+        "production.annual_judgment"
+      ],
+      "생산 전용 국정성과": [
+        "rules.production_national_reward"
+      ],
+      "장기 완료 판정유형": [
+        "rules.judgment_type_policy.project_completion"
+      ],
+      "전쟁 보정": [
+        "rules.judgment_type_policy.war"
+      ],
+      "실제 상대 협상·회피": [
+        "rules.judgment_type_policy.actual_opponent"
+      ],
+      "유료 보상 유형": [
+        "rules.reward_kind_lock"
+      ],
+      "외국 태도 적용국 고정": [
+        "rules.foreign_attitude_scope"
+      ],
+      "외국 공군 연간성장": [
+        "rules.foreign_annual_growth"
+      ],
+      "상시 판정": [
+        "production.annual_judgment",
+        "production.annual_budget",
+        "rules.production_national_reward"
+      ],
+      "장기 완료": [
+        "rules.judgment_type_policy.project_completion",
+        "rules.improvement13.long_completion_reward_table",
+        "rules.improvement13.burden_reward_table.loss",
+        "rules.project_completion_execution"
+      ],
+      "부담별 즉시 보상": [
+        "rules.cost_burden_rewards"
+      ]
+    },
+    "production_project_storage": {
+      "source": "production",
+      "project_reference": "production_group_id",
+      "presentation": "공통 project_view에서 상태와 정산일 생성·중복값 저장 금지"
+    },
+    "project_completion_execution": {
+      "effect_draw_per_target": 1,
+      "on_failure": "사전 완료조건에 따른 집행",
+      "automatic_extension": false,
+      "production_exception_source": "rules.production_national_reward"
+    },
+    "choice_display": {
+      "source": "선택지표시.py",
+      "derived_fields": [
+        "proposer",
+        "mode",
+        "difficulty",
+        "opposition",
+        "basis",
+        "expected_effect"
+      ],
+      "stored_fields": [
+        "proposer_name",
+        "title",
+        "speech",
+        "bonus_basis",
+        "reward_kind",
+        "effect_plan"
+      ],
+      "expected_effect": "성공 시 예상효과를 한 줄 표시·해당 효과만·국정/현금/파벌/외국태도는 계산 입력에서 생성·특수 달성명은 실제 state_updates 항목의 achievement에만 저장",
+      "failure_effect": "국정/파벌 실패 시 방향 병기·성공 확정 표현 금지",
+      "historical_records_unchanged": true,
+      "faction_effect": "친미파↔친중파 형식·같은 파벌 이동 없음·복수 후보는 최종 비교 상대와만 이동",
+      "burden_rewards": "공개 코스트로 부담 점수 고정·예상효과에 주된 성과 크기 표시·부담 해설/주사위 수식 반복 없음",
+      "cash_reward": "예상효과에 현금 +1~3·현금 소모와 수입 구분"
+    },
+    "war_planning": {
+      "source": "플레이어가 대신들과 협의한 확정 결과",
+      "automatic_policy_competition": false,
+      "required": [
+        "final_goal",
+        "critical_objectives",
+        "route",
+        "stages"
+      ],
+      "stage_numbering": "1부터 전체 단계 수까지 연속 번호와 각 목표 명시",
+      "application": "추가 착수 대항판정 없이 전쟁프로젝트에 등록·AI 임의 단계 생성/변경 금지",
+      "progress": "전쟁 전투4등급에 따라 단계 -1/0/+1/+2 이동·임의 완료 단계 지정 대신 공통 처리",
+      "victory": "공격자 모든 단계 완료 시 공격자 승리·공격자 전쟁지속력0 시 방어자 승리·플레이어 방어 시 공격자 기준으로 결과 반전",
+      "peace_conference": "승패 확정 다음 턴 승자가 요구하는 실제대항 강화협상 특별사건·점령지/포로/배상금·협상 승패는 강화조건에만 영향·전쟁 승패 불변",
+      "unregistered_plan": "협의 결과 대기·정책경쟁 자동편성 및 턴종료 강제 없음",
+      "past_results_unchanged": true,
+      "completion_rule": "전쟁프로젝트는 날짜 도래형 장기완료 검증/보상에서 제외·단계 또는 전쟁지속력으로만 승패",
+      "stage_transition": "현재 단계 조건으로1회 판정·새 단계 조건은 다음 전투부터"
+    },
+    "해외통치 사건 범위": "현재 대한제국이 괴뢰정부 또는 확정된 이권을 보유한 지역에 한정한다. 단순 통상·협력·공급계약만으로 대상 지역을 추가하지 않는다. 지역 전체를 지배하는 것으로 확대 해석하지 않고 실제 지배·확정 권리 범위에서 구성한다.",
+    "war_battle_outcome": {
+      "version": "war_stage_v2",
+      "grade_thresholds": {
+        "대실패": "차이 -4 이하",
+        "실패": "차이 -3~-1",
+        "성공": "차이 0~3",
+        "대성공": "차이 +4 이상"
+      },
+      "stage_delta": {
+        "대실패": -1,
+        "실패": 0,
+        "성공": 1,
+        "대성공": 2
+      },
+      "super_grades": false,
+      "national_score_changes": false,
+      "automatic_sovereign_score_change": false,
+      "faction_transfer": false,
+      "foreign_attitude_change": false,
+      "other_success_state_effects": false,
+      "bounds": "진척0부터 등록 최종 단계까지·후퇴하면 해당 단계 완료 해제",
+      "cash": "공개 기본비용·플레이어 추가예산 지출만 유지",
+      "progress_only": true,
+      "past_results_unchanged": true,
+      "attacker_endurance": {
+        "initial": 6,
+        "loss_by_attacker_grade": {
+          "대실패": 2,
+          "실패": 1,
+          "성공": 0,
+          "대성공": 0
+        },
+        "automatic_recovery": false,
+        "scope": "전쟁 전체 하나·전선별 중복 생성 없음",
+        "defender_grade_inverse": {
+          "대성공": "대실패",
+          "성공": "실패",
+          "실패": "성공",
+          "대실패": "대성공"
+        }
+      },
+      "victory_conditions": {
+        "all_stages": "공격자 승리",
+        "attacker_endurance_zero": "방어자 승리"
+      }
+    },
+    "war_operation_modifier": {
+      "source": "작전보정.py",
+      "basis": "공격자 기준 병력비+군종 국정 보정 차이 평균+대표 지형",
+      "military_national_bonus_added_again": false,
+      "equipment_or_total_cap": null,
+      "personnel_cap": 3,
+      "personnel_domain": "육상전 실제 투입 인원만·함선/항공기 수량비 보정 없음",
+      "military_fields": "단계 공개 시 고정·양측 동일 군종·복수 군종 차이 평균",
+      "terrain": "대표 지형 하나·공격자0~-3·합산 중복 금지",
+      "stage_transition": "전투 시작 시 현재 단계의 적군/지형/비행장으로1회 판정·최대2단계 이동·이동 도중 재판정 없음",
+      "air_support": "공개 비행장 확보/운영/기종 적합성/해당 목표 거리≤실제 운용 기체 작전반경인 측만 공군 보정·양측 모두 불가능하면 공군은 평균 분모에서도 제외",
+      "enemy_explicit": "전쟁 등록 때 fixed_enemy_bonus_review로 확정·매 전투 생성 금지",
+      "separate_difficulty": "공개된 날씨/보급/협동/사용자 명령 사유만·병력/장비/지형 재가산 금지",
+      "loss_update": "war_defender_regrouping의 방어군30% 재합류만 적용·기타 손실률 미적용"
+    },
+    "war_document_exception": {
+      "source": "판정기준.json 전쟁 기록",
+      "writer": "전쟁문서.py",
+      "filename": "연도 적국전쟁.md",
+      "creation": "선전포고를 실제 등록한 턴",
+      "scope": "등록한 전쟁 전용MD만·JSON에서 출력·문서 수정으로 게임 상태 변경 금지",
+      "tables": [
+        "적/대한제국 전체 사단·병력·함종·기종 수",
+        "단계별 양측 투입 전력·지형·공격자 지형 보정·적용 군종",
+        "비행장 위치·소유측·사용 단계·기종·작전반경·목표 거리"
+      ],
+      "other_md_restrictions_unchanged": true
+    },
+    "war_defender_regrouping": {
+      "version": 1,
+      "source": "방어병력.py",
+      "initial_deployment": "등록한 방어 총병력을 단계별 최초 배치로 분할·전방 집중 기본·요새/수도 집중은 단계표 사전 공개",
+      "regroup_ratio": "3/10",
+      "rounding": "인원 정수 내림",
+      "remaining": "70%는 사상/포로/분산/재편 대기 등 재투입 불가 합계·사망자/포로로 임의 분류하지 않음",
+      "destination": "다음 미점령 방어 단계의 최초 잔여 병력에 가산",
+      "two_stage_breakthrough": "한 전투에서 돌파한 단계들의 방어 병력을 합쳐30%를1회 계산·최종 돌파 단계 다음으로 이동·추가 판정 없음",
+      "attacker_retreat": "앞으로 재배치되는 실제 방어 병력만 이동·기존 병력 재생성/중복 가산 금지",
+      "final_stage": "재합류 가능 잔여는 강화협상 대상으로 보관·단계 추가/전쟁 연장 없음",
+      "domains": "방어 지상병력만·함선/항공기 손실률 및 공격군 손실률 자동추가 없음",
+      "state": "단계표 최초값 보존·defender_deployment에 현재 위치/재투입불가/강화협상대상 잔여 저장",
+      "operation_modifier": "병력비는 최초 배치가 아닌 해당 단계 현재 방어 병력으로 계산",
+      "score_effects": "국정점수/전국 군사 재고 자동변동 없음",
+      "past_results_unchanged": true
+    },
+    "rule_change_propagation": {
+      "scope": [
+        "규칙 원장",
+        "출력틀",
+        "공통 계산/출력",
+        "입력·결과 검수",
+        "관련 조회/저장 경로",
+        "필요한 회귀검증"
+      ],
+      "policy": "규정 변경 지시 시 영향받는 모든 게임 파일에 함께 반영·중복 설명 추가 대신 공통 원본 참조",
+      "md_policy": "MD 금지/왕실 접근 금지 등 기존 명시 제한 유지·승인된 전쟁 문서 예외만 허용",
+      "past_results": "명시 재판정 요청 없이 과거 결과 변경 금지"
+    },
+    "actual_opponent_bonus_disclosure": {
+      "source": "선택지표시.actual_opponent_bonus",
+      "format": "상대 보정 기준: 항목명 목록 → 항목별 실제 보정값 = 총보정점수",
+      "timing": "실제대항 선택 전 상대 소개에1회",
+      "values": "실제 판정의 국정/파벌/고정 태도/등록 명시 보정과 상한 조정 동일 적용·전쟁은 상대 적용 작전 보정 포함",
+      "exclude": [
+        "주사위",
+        "우리 쪽 난이도 가감",
+        "미등록·미공개 추정 보정"
+      ],
+      "storage": "상대 bonus_basis와 등록 bonus_review에서 생성·문구/합계 중복 저장 안 함",
+      "validation": "사건 검수 때 같은 공통 계산 호출·계산 불가/누락 시 공개 차단",
+      "current_turn": "247턴 보고 재출력 없음·상대 합계만 별도 안내",
+      "position": "보고자 대사 바로 아래·선택지 위",
+      "visible_fields": [
+        "실제 상대",
+        "실패 피해",
+        "상대 보정 기준"
+      ],
+      "hide_fields": [
+        "요구",
+        "행동"
+      ],
+      "action_data": "요구/행동은 판정 근거로 원장에 유지·화면에서만 생략"
+    },
+    "cost_burden_rewards": {
+      "version": 1,
+      "effective_from": "247턴 미판정 선택지부터",
+      "dice": {
+        "0": {
+          "성공": 2,
+          "대성공": 4,
+          "초성공": 6
+        },
+        "1": {
+          "성공": 3,
+          "대성공": 5,
+          "초성공": 7
+        },
+        "2": {
+          "성공": 4,
+          "대성공": 6,
+          "초성공": 8
+        },
+        "3": {
+          "성공": 5,
+          "대성공": 7,
+          "초성공": 9
+        }
+      },
+      "automatic_categories": [
+        "현금 기본소모",
+        "외국 태도 감소",
+        "다른 우리 국정분야 감소"
+      ],
+      "counting": "각 종류당1점·합계3점 상한·추가예산은 별도 보정으로 중복 계산하지 않음",
+      "other_costs": "플레이어가 직접 명시한 경우만·AI 임의 추가 금지",
+      "lock": "선택지 공개 전 구조값으로 고정·불가능한 감소/같은 종류 중복 제외",
+      "primary_reward": "주된 국정 상승 대상 하나만 부담 가산·다른 효과/실패 손실은 부담으로 확대하지 않음",
+      "replace_paid_immediate_table": true,
+      "excluded": [
+        "전쟁",
+        "상시생산",
+        "기간별 장기완료 보상"
+      ],
+      "historical_results_unchanged": true
+    },
+    "유료 보상 유형": "신규 즉시 국정성과는 cost_burden_rewards로 무료/유료 통합·기본현금 소모를 부담1점으로 계산·기존 유료표와 중복 가산 없음·추가예산은 보상 승급에 사용하지 않음·과거 결과/장기완료/생산은 유지.",
+    "cash_reward_policy": {
+      "income_by_grade": {
+        "초실패": 0,
+        "대실패": 0,
+        "실패": 0,
+        "성공": 1,
+        "대성공": 2,
+        "초성공": 3
+      },
+      "application": "선택지 effect_plan.cash_reward:true·현금 주사위/감쇠 없음",
+      "costs": "공개 기본비용·추가예산은 기존대로 차감·현금 지출과 수입 별도 정산",
+      "burden_multiplier": false,
+      "expected_effect": "현금 +1~3·현금 소모와 구분",
+      "generation": "사건/선택지 생성 때 현금 보상도 고려·세금/관세/국영사업이익/사용료/임대료/배상금 등 관련 정책·분쟁에서 편성·매턴 무조건 편성 아님",
+      "generation_validation": "한 묶음에 현금 보상안이 있거나 cash_reward_considered:true 확인·별도 긴 검토문 작성 없음",
+      "recurring_income": "일회성 +1~3과 별개·금액과 지급 주기를 선택 전에 명시·자동 신설 없음",
+      "war": "전투에는 현금 보상 없음·강화협상 등 별도 사건에서만 가능",
+      "historical_results_unchanged": true,
+      "current_choices": "이미 공개한247턴 선택지는 임의 대체하지 않음"
+    },
+    "aircraft_model_production": {
+      "source": "production.aircraft_model",
+      "effective_from_turn": 247,
+      "new_builds": "향후 상시생산 인수 전투기/폭격기는 new로만 집계",
+      "legacy_stock": "기존211/72대는 현 성능 유지·개조는 다음턴 별도 사업 논의",
+      "inventory": "총 보유량과 legacy/new 합계 일치·훈련기 제외",
+      "air_operations": "실제 배치한 model 프로필의 반경만 사용·신형 생산 승인으로 기존 기체 반경 자동상향 금지"
+    },
+    "judgment_report_detail": {
+      "default": "보고자 초상화·이름직책·구체적 결과대사 유지",
+      "order": [
+        "결과 대사",
+        "우리/최종 비교상대 주사위+총보정+난이도가감=최종값·차이→등급",
+        "각 참여자 기본보정과 주사위",
+        "빠진 명시보정 이름만",
+        "수치·상태 결과와 현금 전후"
+      ],
+      "opposition": "복수 상대는 각자 기본보정 공개·저장된 최종 비교상대와 등급 설명",
+      "hide": [
+        "명시보정 적용/제외 이유",
+        "성과추첨식",
+        "감쇠·잔여식"
+      ],
+      "compact": "별도 간략 보고틀 폐기·사용자가 다른 출력을 직접 지시하기 전에는 기본 상세틀의 필수항목 생략 금지",
+      "current_turn": "247턴 확정 주사위/등급/수치 유지·출력 수정만",
+      "template": "출력틀.json result·comparison_opposed/comparison_nonopposed·basic_bonus",
+      "validation": "공통 출력부 validate_result_layout에서 비교식/기본보정/빠진명시보정/수치결과 존재·순서 검사"
     }
   },
   "explicit_bonuses": [
@@ -2993,10 +3390,1215 @@
         }
       ],
       "automatic": []
+    },
+    "turn247": {
+      "turn": 247,
+      "status": "판정 완료",
+      "judgments": [
+        {
+          "id": "sterling-settlement247",
+          "field": "경",
+          "choice": 2,
+          "reporter": "윤태희",
+          "grade": "대성공",
+          "interaction_type": "actual_opposition",
+          "player_die": 10,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "외교": 5,
+            "산업·상업": 5,
+            "친소파": 2
+          },
+          "player_bonus_sum": 17,
+          "difficulty_adjustment": -1,
+          "player_final": 26,
+          "opponents": [
+            {
+              "option_number": 0,
+              "name": "영국 결제은행단",
+              "die": 7,
+              "basic_bonuses": {
+                "영국 산업·상업": 4,
+                "영국 외교": 4,
+                "친미파": 4
+              },
+              "bonus_sum": 12,
+              "final": 19,
+              "political_faction": "친미파"
+            }
+          ],
+          "excluded_bonuses": [],
+          "changes": [
+            {
+              "target": "외교",
+              "before": 450,
+              "after": 451,
+              "change": 1
+            },
+            {
+              "target": "친소파",
+              "before": 28,
+              "after": 30
+            },
+            {
+              "target": "친미파",
+              "before": 45,
+              "after": 43
+            },
+            {
+              "target": "영국 태도",
+              "before": 100,
+              "after": 99
+            },
+            {
+              "target": "황권",
+              "before": 390,
+              "after": 390,
+              "change": 0
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "6a082c2c9b15c1ff3913b6727f9d8c5bee75fe2c28327c89b619ebb3408e4fbd",
+          "office_display_at_turn": "외무대신·친소파",
+          "speech": "폐하, 가치보장 없는 신규 파운드 거래를 보류하는 방침을 관철했습니다.",
+          "cash_change": {
+            "before": 2,
+            "after": 2
+          },
+          "reserve_change": {
+            "before": 2,
+            "after": 2
+          },
+          "opponent_die": 7,
+          "opponent_basic_bonuses": {
+            "영국 산업·상업": 4,
+            "영국 외교": 4,
+            "친미파": 4
+          },
+          "opponent_bonus_sum": 12,
+          "opponent_final": 19,
+          "comparison_opponent_number": 0
+        },
+        {
+          "id": "child-employment-schooling247",
+          "field": "중",
+          "choice": 3,
+          "reporter": "권세린",
+          "grade": "초성공",
+          "interaction_type": "policy_competition",
+          "player_die": 8,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "기술": 5,
+            "교육": 4,
+            "친소파": 3
+          },
+          "player_bonus_sum": 15,
+          "difficulty_adjustment": 0,
+          "player_final": 23,
+          "opponents": [
+            {
+              "option_number": 1,
+              "name": "유정연",
+              "die": 4,
+              "basic_bonuses": {
+                "교육": 4,
+                "민심": 5,
+                "보수당": 2
+              },
+              "bonus_sum": 11,
+              "final": 15,
+              "political_faction": "보수당"
+            },
+            {
+              "option_number": 2,
+              "name": "서복희",
+              "die": 3,
+              "basic_bonuses": {
+                "농림수산": 2,
+                "교육": 4,
+                "보수당": 2
+              },
+              "bonus_sum": 8,
+              "final": 11,
+              "political_faction": "보수당"
+            }
+          ],
+          "excluded_bonuses": [
+            "연구·기술개발 역량",
+            "산업·자원 생산 역량"
+          ],
+          "changes": [
+            {
+              "target": "기술",
+              "before": 410,
+              "after": 410,
+              "change": 0
+            },
+            {
+              "target": "친소파",
+              "before": 30,
+              "after": 32
+            },
+            {
+              "target": "보수당",
+              "before": 27,
+              "after": 25
+            },
+            {
+              "target": "황권",
+              "before": 390,
+              "after": 391,
+              "change": 1
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "6120a27ce9771e0187ef0909e25cca70d44d42f61fbee9549a236c1470cf0a1a",
+          "office_display_at_turn": "조선공업직종연합회장·친소파",
+          "speech": "폐하, 인가된 유급 도제교육의 예외를 채택하고 학습시간과 사업장의 안전 책임을 부과했습니다.",
+          "cash_change": {
+            "before": 2,
+            "after": 2
+          },
+          "reserve_change": {
+            "before": 2,
+            "after": 2
+          },
+          "opponent_die": 4,
+          "opponent_basic_bonuses": {
+            "교육": 4,
+            "민심": 5,
+            "보수당": 2
+          },
+          "opponent_bonus_sum": 11,
+          "opponent_final": 15,
+          "comparison_opponent_number": 1
+        },
+        {
+          "id": "local-tax-home-seizure247",
+          "field": "정",
+          "choice": 1,
+          "reporter": "민서하",
+          "grade": "실패",
+          "interaction_type": "policy_competition",
+          "player_die": 3,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "민심": 5,
+            "교육": 4,
+            "보수당": 2
+          },
+          "player_bonus_sum": 15,
+          "difficulty_adjustment": 0,
+          "player_final": 18,
+          "opponents": [
+            {
+              "option_number": 2,
+              "name": "서윤경",
+              "die": 7,
+              "basic_bonuses": {
+                "산업·상업": 5,
+                "민심": 5,
+                "친미파": 4
+              },
+              "bonus_sum": 14,
+              "final": 21,
+              "political_faction": "친미파"
+            },
+            {
+              "option_number": 3,
+              "name": "홍예진",
+              "die": 5,
+              "basic_bonuses": {
+                "민심": 5,
+                "교육": 4,
+                "친미파": 4
+              },
+              "bonus_sum": 13,
+              "final": 18,
+              "political_faction": "친미파"
+            }
+          ],
+          "excluded_bonuses": [],
+          "changes": [
+            {
+              "target": "민심",
+              "before": 476,
+              "after": 476,
+              "change": 0
+            },
+            {
+              "target": "산업·상업",
+              "before": 493,
+              "after": 493,
+              "change": 0
+            },
+            {
+              "target": "친미파",
+              "before": 43,
+              "after": 44
+            },
+            {
+              "target": "보수당",
+              "before": 25,
+              "after": 24
+            },
+            {
+              "target": "황권",
+              "before": 391,
+              "after": 391,
+              "change": 0
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "d8df40be7d3b8bf00df40ba38a095926f32ec0856cb0d4061a53aaca7669cbc9",
+          "office_display_at_turn": "내무대신·보수당",
+          "speech": "폐하, 유일 주거를 압류에서 제외하는 제안은 채택되지 못했습니다. 대신 납부 능력과 고의 체납을 독립 심사한 뒤 주택 압류를 허용하는 안이 채택됐습니다.",
+          "cash_change": {
+            "before": 2,
+            "after": 2
+          },
+          "reserve_change": {
+            "before": 2,
+            "after": 2
+          },
+          "opponent_die": 7,
+          "opponent_basic_bonuses": {
+            "산업·상업": 5,
+            "민심": 5,
+            "친미파": 4
+          },
+          "opponent_bonus_sum": 14,
+          "opponent_final": 21,
+          "comparison_opponent_number": 2,
+          "adopted_choice": 2,
+          "applied_grade": "성공",
+          "player_loss_applied": true
+        },
+        {
+          "id": "manchuria-loan-liability247",
+          "field": "외",
+          "choice": 1,
+          "reporter": "윤태희",
+          "grade": "초성공",
+          "interaction_type": "actual_opposition",
+          "player_die": 9,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "외교": 5,
+            "민심": 5,
+            "친소파": 3
+          },
+          "player_bonus_sum": 18,
+          "difficulty_adjustment": -1,
+          "player_final": 26,
+          "opponents": [
+            {
+              "option_number": 0,
+              "name": "중화민국 외교부 차관심의단",
+              "die": 2,
+              "basic_bonuses": {
+                "중화민국 외교": 1,
+                "중화민국 산업·상업": 3,
+                "보수당": 2
+              },
+              "bonus_sum": 6,
+              "final": 8,
+              "political_faction": "보수당"
+            }
+          ],
+          "excluded_bonuses": [],
+          "changes": [
+            {
+              "target": "외교",
+              "before": 451,
+              "after": 452,
+              "change": 1
+            },
+            {
+              "target": "친소파",
+              "before": 32,
+              "after": 35
+            },
+            {
+              "target": "보수당",
+              "before": 24,
+              "after": 21
+            },
+            {
+              "target": "중화민국 태도",
+              "before": 70,
+              "after": 69
+            },
+            {
+              "target": "황권",
+              "before": 391,
+              "after": 391,
+              "change": 0
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "1afd2baf8b0c3a5bd08097ecf41cb46775e98698b55c8792018f4f4941fd74bc",
+          "office_display_at_turn": "외무대신·친소파",
+          "speech": "폐하, 만주정부 신규 차관의 포괄적인 국고보증 요구를 거부하고 차입 당사자의 상환 책임을 주장하는 안을 관철했습니다.",
+          "cash_change": {
+            "before": 2,
+            "after": 2
+          },
+          "reserve_change": {
+            "before": 2,
+            "after": 2
+          },
+          "opponent_die": 2,
+          "opponent_basic_bonuses": {
+            "중화민국 외교": 1,
+            "중화민국 산업·상업": 3,
+            "보수당": 2
+          },
+          "opponent_bonus_sum": 6,
+          "opponent_final": 8,
+          "comparison_opponent_number": 0
+        },
+        {
+          "id": "military-civil-radio-spectrum247",
+          "field": "군",
+          "choice": 1,
+          "reporter": "서하진",
+          "grade": "초성공",
+          "interaction_type": "actual_opposition",
+          "player_die": 9,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "공군": 2,
+            "교육": 4,
+            "친미파": 4,
+            "황권": 4
+          },
+          "player_bonus_sum": 19,
+          "difficulty_adjustment": 0,
+          "player_final": 28,
+          "opponents": [
+            {
+              "option_number": 0,
+              "name": "민간 방송 운영단",
+              "die": 3,
+              "basic_bonuses": {
+                "산업·상업": 5,
+                "민심": 5,
+                "친소파": 3
+              },
+              "bonus_sum": 13,
+              "final": 16,
+              "political_faction": "친소파"
+            }
+          ],
+          "excluded_bonuses": [
+            "국가사업 집행·동원 역량"
+          ],
+          "changes": [
+            {
+              "target": "공군",
+              "before": 183,
+              "after": 185,
+              "change": 2
+            },
+            {
+              "target": "친미파",
+              "before": 44,
+              "after": 47
+            },
+            {
+              "target": "친소파",
+              "before": 35,
+              "after": 32
+            },
+            {
+              "target": "황권",
+              "before": 391,
+              "after": 391,
+              "change": 0
+            }
+          ],
+          "sovereign_explicit": true,
+          "input_signature": "577259507cd4ea41c84538f254e0ef9963b4d1e4ee2c2d7438775dd645655fa2",
+          "office_display_at_turn": "공군국장·친미파",
+          "speech": "폐하, 공군 연락용 보호 구간을 우선 확보했습니다. 민간 방송은 해당 구간 외의 송출을 유지하도록 했습니다.",
+          "cash_change": {
+            "before": 2,
+            "after": 2
+          },
+          "reserve_change": {
+            "before": 2,
+            "after": 2
+          },
+          "opponent_die": 3,
+          "opponent_basic_bonuses": {
+            "산업·상업": 5,
+            "민심": 5,
+            "친소파": 3
+          },
+          "opponent_bonus_sum": 13,
+          "opponent_final": 16,
+          "comparison_opponent_number": 0
+        }
+      ],
+      "automatic": [
+        {
+          "id": "longer-range-aircraft244-option3-project:1931년3분기",
+          "kind": "completion",
+          "reporter": "정유진",
+          "project": "전투기·폭격기 공통 지원체계와 통합 도입",
+          "grade": "성공",
+          "speech": "폐하, 전투기 행동반경 300km·폭격기 500km 신기종의 도입과 국내 시험생산권을 확보했습니다. 기존 보유기는 현재 성능을 유지하며, 일괄 개조와 추가 양산은 별도 결정입니다.",
+          "status": "완료",
+          "changes": [
+            {
+              "target": "공군",
+              "before": 182,
+              "after": 183,
+              "change": 1
+            },
+            {
+              "target": "산업·상업",
+              "before": 493,
+              "after": 493,
+              "change": 0
+            }
+          ],
+          "judgment": {
+            "id": "longer-range-aircraft244-option3-project:1931년3분기",
+            "interaction_type": "nonopposed",
+            "die_sides": 20,
+            "player_die": 5,
+            "player_basic_bonuses": {
+              "산업·상업": 5,
+              "공군": 2,
+              "친소파": 2
+            },
+            "player_bonus_sum": 14,
+            "player_final": 19,
+            "dc": 17,
+            "grade": "성공",
+            "excluded_bonuses": [],
+            "changes": [
+              {
+                "target": "공군",
+                "before": 182,
+                "after": 183,
+                "change": 1
+              },
+              {
+                "target": "산업·상업",
+                "before": 493,
+                "after": 493,
+                "change": 0
+              }
+            ],
+            "reporter": "정유진"
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "sterling-settlement247",
+          "field": "경",
+          "event_kind": "history",
+          "history_candidate_id": "history-19310921",
+          "topic_key": "영국 금태환 중단에 따른 파운드 결제조건 재협상",
+          "title": "역사·경제 — 영국의 금본위제 이탈과 결제조건",
+          "reporter": "김서령",
+          "interaction_type": "actual_opposition",
+          "speech": "폐하, 영국이 금태환을 중단했습니다. 이번 거래 협상에서 영국 결제은행단은 금 가치 보장 없이 파운드 표시 결제를 받아들이라고 요구합니다. 우리 수입업체의 거래 지속과 환율 부담을 어떻게 조정할지 정해야 합니다.",
+          "actual_opponent": {
+            "name": "영국 결제은행단",
+            "country": "영국",
+            "action": "추가 가치보장 없이 파운드 표시 결제조건 수용을 요구",
+            "failure_effect": "협상에서 밀린 정도에 따라 파운드 결제 요구를 수용하고 우리 가치보장 요구를 축소",
+            "bonus_basis": {
+              "national_fields": [
+                "산업·상업",
+                "외교"
+              ],
+              "political_faction": "친미파",
+              "national_country": "영국"
+            },
+            "bonuses": "산업·상업·외교 / 친미파"
+          },
+          "choices": [
+            {
+              "proposer_name": "김서령",
+              "title": "가격 재협상·분할결제 요구",
+              "speech": "폐하, 불리한 환율 부담을 수입업체에 그대로 넘길 수는 없습니다. 계약 가격과 지급 시기를 다시 협상해 분할결제를 요구하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "산업·상업",
+                  "외교"
+                ],
+                "political_faction": "보수당",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "산업·상업"
+                  }
+                ],
+                "cash_cost": 0
+              },
+              "difficulty_adjustment": -1,
+              "stance": "negotiate",
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "윤태희",
+              "title": "가치보장 없는 신규 거래 보류",
+              "speech": "폐하, 거래를 서두르기보다 가치보장 없는 신규 파운드 계약을 보류하십시오. 다른 결제조건을 제시할 때까지 우리 요구를 유지하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "외교",
+                  "산업·상업"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "외교"
+                  }
+                ],
+                "cash_cost": 0
+              },
+              "difficulty_adjustment": -1,
+              "stance": "hardline",
+              "burden_profile": {
+                "version": 1,
+                "types": [
+                  "foreign_attitude"
+                ],
+                "points": 1,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "한도연",
+              "title": "한정 거래와 국내 금융지원 병행",
+              "speech": "폐하, 일괄 보류 대신 거래 규모를 한정하고 단기 국내 금융지원에 현금 1을 쓰십시오. 은행단에는 짧은 지급기한과 금리 조정을 요구하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "산업·상업",
+                  "민심"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_paid",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "산업·상업"
+                  }
+                ],
+                "cash_cost": 1
+              },
+              "difficulty_adjustment": -1,
+              "stance": "negotiate",
+              "burden_profile": {
+                "version": 1,
+                "types": [
+                  "cash"
+                ],
+                "points": 1,
+                "primary_reward_index": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "child-employment-schooling247",
+          "field": "중",
+          "event_kind": "general",
+          "topic_key": "아동 취업 연령과 의무교육 우선권",
+          "title": "중추원 — 아동 취업과 의무교육의 경계",
+          "reporter": "유정연",
+          "interaction_type": "policy_competition",
+          "speech": "폐하, 공장과 농가가 아동의 일을 어디까지 허용할지 서로 다른 기준을 요구합니다. 중추원은 취학을 우선하는 공통 제한안을, 농업협동조합은 가족농 예외를, 직종연합회는 도제교육 예외를 주장합니다. 전국에 적용할 원칙을 정해 주십시오.",
+          "choices": [
+            {
+              "proposer_name": "유정연",
+              "title": "취학 연령 아동의 상시 취업 제한",
+              "speech": "폐하, 취학 연령 아동의 상시 취업을 제한하고, 생계가 어려운 가정의 취학 지원에 현금 1을 쓰십시오. 가족농과 공장 모두에 같은 원칙을 적용하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "교육",
+                  "민심"
+                ],
+                "political_faction": "보수당",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_paid",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "교육"
+                  }
+                ],
+                "cash_cost": 1,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.child_employment247",
+                    "value": "취학 연령 아동의 상시 취업 제한",
+                    "achievement": "아동 취학 우선 원칙"
+                  }
+                ]
+              },
+              "difficulty_adjustment": 0,
+              "burden_profile": {
+                "version": 1,
+                "types": [
+                  "cash"
+                ],
+                "points": 1,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "서복희",
+              "title": "가족농의 계절노동 예외 인정",
+              "speech": "폐하, 일률적인 취업 제한 대신 가족농의 농번기 일을 예외로 인정하십시오. 학교 출석을 보장하는 조건으로 농가가 계절 인력을 유지하게 하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "농림수산",
+                  "교육"
+                ],
+                "political_faction": "보수당",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "농림수산"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.child_employment247",
+                    "value": "가족농의 계절노동 예외 인정",
+                    "achievement": "가족농 계절노동 예외"
+                  }
+                ]
+              },
+              "difficulty_adjustment": 0,
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "권세린",
+              "title": "인가된 유급 도제교육 예외 인정",
+              "speech": "폐하, 취업 제한의 예외는 가족관계가 아니라 교육 내용으로 정하십시오. 인가된 사업장의 유급 도제교육을 허용하고 학습시간과 안전 책임을 부과하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "기술",
+                  "교육"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "기술"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.child_employment247",
+                    "value": "인가된 유급 도제교육 예외 인정",
+                    "achievement": "유급 도제교육 예외"
+                  }
+                ]
+              },
+              "difficulty_adjustment": 0,
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "local-tax-home-seizure247",
+          "field": "정",
+          "event_kind": "general",
+          "topic_key": "지방세 체납자의 실거주 주택 압류 범위",
+          "title": "정치 — 체납자의 실거주 주택을 압류할 것인가",
+          "reporter": "민서하",
+          "interaction_type": "policy_competition",
+          "speech": "폐하, 지방세 체납 징수에서 유일한 거주 주택까지 압류할 수 있는지를 두고 논쟁이 일어났습니다. 내무부는 주거 보호를, 재정부는 납세 형평을, 노동생활정책위원회는 체납 가정의 지원을 요구합니다. 징수권의 한계를 결정해야 합니다.",
+          "choices": [
+            {
+              "proposer_name": "민서하",
+              "title": "유일 주거 압류 제한·소득 분할징수",
+              "speech": "폐하, 유일한 실거주 주택은 압류에서 제외하고 소득과 다른 재산을 통해 분할 징수하십시오. 주거 상실을 막되 세금 채무는 유지하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "민심",
+                  "교육"
+                ],
+                "political_faction": "보수당",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "민심"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.local_tax_home247",
+                    "value": "유일 주거 압류 제한·소득 분할징수",
+                    "achievement": "체납자 유일 주거 보호"
+                  }
+                ]
+              },
+              "difficulty_adjustment": 0,
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "서윤경",
+              "title": "독립 심사를 거친 주택 압류 허용",
+              "speech": "폐하, 주택 소유자만 징수 예외를 받게 해서는 안 됩니다. 납부 능력과 고의 체납을 독립적으로 심사한 뒤 주택 압류도 허용하십시오.",
+              "bonus_basis": {
+                "national_fields": [
+                  "산업·상업",
+                  "민심"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "산업·상업"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.local_tax_home247",
+                    "value": "독립 심사를 거친 주택 압류 허용",
+                    "achievement": "심사 조건부 주택 압류"
+                  }
+                ]
+              },
+              "difficulty_adjustment": 0,
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "홍예진",
+              "title": "생계곤란 체납 가정의 긴급 지원",
+              "speech": "폐하, 압류 허용 여부만 정하기보다 생계곤란 가정을 먼저 지원하십시오. 현금 1로 긴급 생계 지원을 실시하고 심사 기간에는 해당 가정의 주택 처분을 유예하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "민심",
+                  "교육"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_paid",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "민심"
+                  }
+                ],
+                "cash_cost": 1,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.local_tax_home247",
+                    "value": "생계곤란 체납 가정의 긴급 지원",
+                    "achievement": "체납 가정 긴급 지원"
+                  }
+                ]
+              },
+              "difficulty_adjustment": 0,
+              "burden_profile": {
+                "version": 1,
+                "types": [
+                  "cash"
+                ],
+                "points": 1,
+                "primary_reward_index": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "manchuria-loan-liability247",
+          "field": "외",
+          "event_kind": "general",
+          "topic_key": "만주정부 대외차관에 대한 대한제국 보증책임 요구",
+          "title": "외교 — 만주정부 차관을 누가 책임지는가",
+          "reporter": "윤태희",
+          "interaction_type": "actual_opposition",
+          "speech": "폐하, 중화민국 측이 만주정부의 새 대외차관 협의를 문제 삼았습니다. 우리 감독 아래 이루어지는 차입이라면 대한제국이 상환 책임을 보증하라는 요구입니다. 만주정부의 재정과 우리 국고의 책임 범위를 정해야 합니다.",
+          "actual_opponent": {
+            "name": "중화민국 외교부 차관심의단",
+            "country": "중화민국",
+            "action": "만주정부의 신규 대외차관에 대한 대한제국의 포괄 상환보증 요구",
+            "failure_effect": "협상 패배 정도에 따라 보증책임 제한 요구가 후퇴하고 상대가 요구한 상환책임 조건을 수용",
+            "bonus_basis": {
+              "national_fields": [
+                "외교",
+                "산업·상업"
+              ],
+              "political_faction": "보수당",
+              "national_country": "중화민국"
+            },
+            "bonuses": "외교·산업·상업 / 보수당"
+          },
+          "choices": [
+            {
+              "proposer_name": "윤태희",
+              "title": "포괄보증 거부·별도 상환책임 주장",
+              "speech": "폐하, 감독 관계가 모든 채무의 국고보증을 뜻하지는 않습니다. 포괄보증 요구를 거부하고 차입 당사자가 상환 책임을 지도록 주장하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "외교",
+                  "민심"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "외교"
+                  }
+                ],
+                "cash_cost": 0
+              },
+              "difficulty_adjustment": -1,
+              "stance": "hardline",
+              "burden_profile": {
+                "version": 1,
+                "types": [
+                  "foreign_attitude"
+                ],
+                "points": 1,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "서윤경",
+              "title": "사업별 수입 담보·책임한도 협상",
+              "speech": "폐하, 전면 거부보다 사업별 상환재원과 책임한도를 협상하십시오. 대한제국 국고의 무제한 책임은 배제하고 각 사업 수입을 먼저 담보로 삼겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "산업·상업",
+                  "외교"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "산업·상업"
+                  }
+                ],
+                "cash_cost": 0
+              },
+              "difficulty_adjustment": -1,
+              "stance": "negotiate",
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "한도연",
+              "title": "신규 차관 보류·현재 재정으로 운영",
+              "speech": "폐하, 책임 범위가 정해지기 전에는 신규 차입을 보류하십시오. 차관 도입을 강행하기보다 현재 재정으로 운영하도록 하고 보증 요구를 다시 협의하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "민심",
+                  "외교"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "민심"
+                  }
+                ],
+                "cash_cost": 0
+              },
+              "difficulty_adjustment": -1,
+              "stance": "avoid",
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "military-civil-radio-spectrum247",
+          "field": "군",
+          "event_kind": "general",
+          "topic_key": "군용 무선과 민간 방송의 주파수 사용권 조정",
+          "title": "군사 — 군용 무선과 민간 방송의 사용권 충돌",
+          "reporter": "정유진",
+          "interaction_type": "actual_opposition",
+          "speech": "폐하, 민간 방송 운영단이 기존 송출 구간을 유지하겠다며 군용 무선의 우선 사용 요구에 반대합니다. 공군 연락, 해군 통신, 민간 방송 가운데 어떤 원칙으로 제한된 전파 사용권을 배분할지 정해야 합니다.",
+          "actual_opponent": {
+            "name": "민간 방송 운영단",
+            "country": null,
+            "action": "기존 민간 송출 구간 유지·군용 무선의 사용 확대 제한 요구",
+            "failure_effect": "협상 패배 정도에 따라 군용 우선 사용 요구를 줄이고 기존 민간 송출권을 수용",
+            "bonus_basis": {
+              "national_fields": [
+                "산업·상업",
+                "민심"
+              ],
+              "political_faction": "친소파"
+            },
+            "bonuses": "산업·상업·민심 / 친소파"
+          },
+          "choices": [
+            {
+              "proposer_name": "서하진",
+              "title": "공군 연락용 보호 구간 우선 확보",
+              "speech": "폐하, 비행 중 연락에 필요한 보호 구간을 우선 확보하십시오. 민간 방송의 해당 구간 사용을 제한하되 다른 송출 구간은 유지하도록 협상하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "공군",
+                  "교육"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "공군"
+                  }
+                ],
+                "cash_cost": 0
+              },
+              "difficulty_adjustment": 0,
+              "stance": "hardline",
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "홍세린",
+              "title": "해군 통신 시간대 우선 사용",
+              "speech": "폐하, 공군 보호 구간 확대보다 항해 안전에 필요한 해군 통신 시간대를 먼저 보장하십시오. 지정 시간에는 민간 송출이 양보하도록 요구하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "해군",
+                  "기술"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "해군"
+                  }
+                ],
+                "cash_cost": 0
+              },
+              "difficulty_adjustment": 0,
+              "stance": "negotiate",
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "정유진",
+              "title": "군민 분리 송출 전환 지원",
+              "speech": "폐하, 기존 방송을 제한하는 대신 현금 1로 군민 사용 구간 분리를 지원하십시오. 운영단과 전환 일정을 협상해 군용 연락과 민간 송출을 함께 유지하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "기술",
+                  "민심"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_paid",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "기술"
+                  }
+                ],
+                "cash_cost": 1
+              },
+              "difficulty_adjustment": 0,
+              "stance": "negotiate",
+              "burden_profile": {
+                "version": 1,
+                "types": [
+                  "cash"
+                ],
+                "points": 1,
+                "primary_reward_index": 0
+              }
+            }
+          ]
+        }
+      ],
+      "rolls": {
+        "complete:longer-range-aircraft244-option3-project:1931년3분기:D20": 5,
+        "complete-effect:longer-range-aircraft244-option3-project:1931년3분기:target:0:D4": 1,
+        "complete-effect:longer-range-aircraft244-option3-project:1931년3분기:target:1:D4": 1,
+        "field-type:중:D2": 1,
+        "field-type:정:D2": 1,
+        "field-type:경:D2": 2,
+        "field-type:외:D2": 2,
+        "field-type:군:D2": 2,
+        "sterling-settlement247:player:D10": 10,
+        "sterling-settlement247:opponent:0:D10": 7,
+        "sterling-settlement247:effect:target:0:D5": 5,
+        "sterling-settlement247:faction:D2": 2,
+        "child-employment-schooling247:player:D10": 8,
+        "child-employment-schooling247:opponent:1:D10": 4,
+        "child-employment-schooling247:opponent:2:D10": 3,
+        "child-employment-schooling247:effect:target:0:D6": 2,
+        "child-employment-schooling247:faction:D3": 2,
+        "local-tax-home-seizure247:player:D10": 3,
+        "local-tax-home-seizure247:opponent:2:D10": 7,
+        "local-tax-home-seizure247:opponent:3:D10": 5,
+        "local-tax-home-seizure247:own-loss:target:0:D2": 2,
+        "local-tax-home-seizure247:effect:target:0:D2": 2,
+        "local-tax-home-seizure247:faction:D1": 1,
+        "manchuria-loan-liability247:player:D10": 9,
+        "manchuria-loan-liability247:opponent:0:D10": 2,
+        "manchuria-loan-liability247:effect:target:0:D7": 5,
+        "manchuria-loan-liability247:faction:D3": 3,
+        "military-civil-radio-spectrum247:player:D10": 9,
+        "military-civil-radio-spectrum247:opponent:0:D10": 3,
+        "military-civil-radio-spectrum247:effect:target:0:D6": 2,
+        "military-civil-radio-spectrum247:faction:D3": 3
+      }
     }
   },
   "current_events": [],
-  "scheduled_events": [],
+  "scheduled_events": [
+    {
+      "id": "legacy-aircraft-retrofit248",
+      "turn": 248,
+      "field": "군",
+      "event_kind": "special",
+      "title": "구기종 전투기·폭격기의 신기종 개조 전환 사업",
+      "directive": "장기프로젝트 착수 논의. 신규 생산보다 높은 연간 전환 비율의 선택지3개를 제시. 연간 개조 비율·비용·성공등급별 처리량·총기간을 공개. 기존 보유기 개조이므로 총 대수 증가 없음·신규 생산과 별도 정산. 아직 사업 착수/비용 차감/개조 실행 없음.",
+      "aircraft_models": [
+        "fighter",
+        "bomber"
+      ],
+      "conversion_rate_preference": "신규 생산 대비 높은 연간 전환율"
+    }
+  ],
   "next_turn_directives": [],
   "annual_context": {
     "year": 1931,
@@ -3067,7 +4669,8 @@
         "해군": 1
       }
     },
-    "air_force_allocation": "기존총량/배분 자동확대 없음"
+    "air_force_allocation": "1931년 배분 기록은 보존. 1932년부터 rules.foreign_annual_growth의 공군 포함 배분 사용.",
+    "next_growth_policy": "rules.foreign_annual_growth"
   },
   "cash_system": {
     "last_income_period": "1931Q2",
@@ -3133,7 +4736,30 @@
       "성공": "1",
       "대성공": "5/4",
       "초성공": "3/2"
-    }
+    },
+    "annual_judgment": {
+      "effective_from": "1932년2분기 다음 정기생산 검증",
+      "quarter": 2,
+      "interaction_type": "nonopposed",
+      "die": "D20",
+      "dc": 17,
+      "difficulty": "매우 어려움",
+      "national_fields": [
+        "산업·상업",
+        "기술"
+      ],
+      "responsible_office": "군부대신",
+      "faction_source": "현재 담당 군부대신의 중앙파벌",
+      "explicit_bonuses": "생산력에만 적용·성패 주사위 재가산 없음",
+      "sovereign_automatic_addition": false,
+      "judgment_count_per_cycle": 1
+    },
+    "cycle_start": "1931년2분기",
+    "last_settlement": "1931년2분기",
+    "last_grade": "초성공",
+    "aircraft_model": "new",
+    "aircraft_model_effective_from_turn": 247,
+    "aircraft_model_source": "247턴 완료된 신기종 도입·국내 시험생산권 및 플레이어 상시생산 전환 지시"
   },
   "military_inventory_report": {
     "aircraft": {
@@ -3227,7 +4853,35 @@
       "fighter": 300,
       "bomber": 500
     },
-    "new_targets_active": false
+    "new_targets_active": false,
+    "verified_new_model_capabilities": {
+      "fighter_radius_km": 300,
+      "bomber_radius_km": 500,
+      "domestic_trial_production_rights": true,
+      "existing_aircraft_retrofit": false
+    },
+    "models": {
+      "fighter": {
+        "legacy": {
+          "count": 211,
+          "radius_km": 200
+        },
+        "new": {
+          "count": 0,
+          "radius_km": 300
+        }
+      },
+      "bomber": {
+        "legacy": {
+          "count": 72,
+          "radius_km": 350
+        },
+        "new": {
+          "count": 0,
+          "radius_km": 500
+        }
+      }
+    }
   },
   "peace_state": {
     "status": "평시",
@@ -3281,7 +4935,9 @@
     "university_autonomy245": "교수회의 연구·교과자치 확대·감사/법정학위기준유지",
     "commercial_advertising245": "소비자 광고·계약판단교육 우선·기존위법시정의무유지",
     "japan_salvage245": "미확인추가구조비·귀항허가보류철회·국고대납/무력충돌없음",
-    "military_research245": "연구팀 자료접근/반환책임·보호된 후속연구 우선·민간이전확대미시행"
+    "military_research245": "연구팀 자료접근/반환책임·보호된 후속연구 우선·민간이전확대미시행",
+    "child_employment247": "인가된 유급 도제교육 예외 인정",
+    "local_tax_home247": "독립 심사를 거친 주택 압류 허용"
   },
   "royal": {
     "detail_file": "현재 사용 폴더/왕실자료.json",
@@ -3351,7 +5007,12 @@
     "연구팀 자료접근/반환책임·보호된 후속연구 우선·민간이전확대미시행",
     "총리부 전략사업 조정권 이관",
     "중화민국 구호품 전달확인 합의",
-    "예비출신 참모교육 배제 철회"
+    "예비출신 참모교육 배제 철회",
+    "영국 금태환 중단에 따른 파운드 결제조건 재협상",
+    "아동 취업 연령과 의무교육 우선권",
+    "지방세 체납자의 실거주 주택 압류 범위",
+    "만주정부 대외차관에 대한 대한제국 보증책임 요구",
+    "군용 무선과 민간 방송의 주파수 사용권 조정"
   ],
   "completed_project_records": [
     {
@@ -3370,7 +5031,15 @@
     {
       "period_start": "1931Q1",
       "turn": 245,
-      "projects": []
+      "projects": [
+        {
+          "id": "longer-range-aircraft244-option3-project",
+          "name": "전투기·폭격기 공통 지원체계와 통합 도입",
+          "completion_turn": 247,
+          "grade": "성공",
+          "status": "완료"
+        }
+      ]
     }
   ],
   "processed_special_event_records": [
@@ -3388,7 +5057,7 @@
   "recovery": {
     "kind": "대화 기반 부분 복구·원본동일 아님",
     "recovered_through_turn": 246,
-    "current_game_turn_advanced": false,
+    "current_game_turn_advanced": true,
     "source_files": [
       "보관 자료/163턴 원본/판정기준.json",
       "현재 대화의 사용자 지시·도구 출력·결과 응답"
@@ -3402,13 +5071,6 @@
         "item": "164~241턴 원장·주사위 전체",
         "reason": "사용자 명령은 보이나 당시 응답·계산결과 전부가 제공되지 않음",
         "needed": "당시 채팅 내보내기 또는 최신 원장 백업"
-      },
-      {
-        "id": "national_remainders",
-        "severity": "계산",
-        "item": "농림수산·산업·육군·해군 국정 잔여",
-        "reason": "최근 출력으로 확정할 수 없는 누적 소수값",
-        "needed": "원장 또는 사용자 승인 초기화(현재는 초기화 안 함)"
       },
       {
         "id": "capacity_registry",
@@ -3434,9 +5096,9 @@
       {
         "id": "portrait_missing",
         "severity": "이미지",
-        "item": "이명희·이명서·서하진 승인 최종 초상화",
-        "reason": "기존40명 원본은 있으나 세 신규 원본/연결 정보 일부 부재",
-        "needed": "사용자가 첨부 예정. 생성·대체등록 안 함"
+        "item": "서하진 승인 최종 초상화",
+        "reason": "이명희·이명서 첨부 원본과 섬네일 등록 완료·서하진은 첨부 대기",
+        "needed": "사용자 제공 이미지·생성/대체등록 금지"
       },
       {
         "id": "policy_name_gaps",
@@ -3456,10 +5118,11 @@
     "baseline_sha256": "c01bb05e189735f5d972756bffd0eb300c9af9df5c3e1ab78c6a51c8ccd1379e",
     "portraits_generated": false,
     "missing_engine": {
-      "status": "미복구",
-      "item": "원 prepare→compute→commit 전체 실행부",
-      "implementation": "기계식 계산·조회·검수·보고만 재구현",
-      "needed": "원 Python 파일 또는 누락 동작을 검토한 새 구현의 별도 승인/검증"
+      "status": "원본 소스는 미복구·대체 공통 실행부 검증 완료",
+      "item": "원본과 동일한 복원은 아님",
+      "implementation": "턴 시작·정기정산·구조입력·성패/효과·부분 저장·고정보고 연결",
+      "constraints": "사건 내용·명시 역량 관련성·자유명령의 실행계획은 AI가1회 작성. 미지원 상태변경은 추측하지 않고 차단.",
+      "needed": "새 게임 진행에 원본 전체가 필수인 상태는 아님. 상세 구현은 common_turn_engine 참조."
     },
     "approved_estimates": {
       "approved_on": "2026-10-18",
@@ -3504,6 +5167,105 @@
         "reason": "좋은 다이스 적용 원칙만 있고 승인 최종 배수표 없음",
         "needed": "개선방안13 당시 승인 시안·판정기준 백업"
       }
-    ]
+    ],
+    "execution_engine": {
+      "status": "공통 재구현 연결·시험용 원장 검증 완료",
+      "original_source_identical": false,
+      "tested": [
+        "247턴 시작·장기완료",
+        "사건공개·선택·성패·저장·보고",
+        "부분판정과 명령 재시도·동시저장",
+        "1932년 외국성장·생산·교육·재투자",
+        "전쟁/실제대항·장기착수",
+        "금지MD 접근 차단"
+      ],
+      "production_game_advanced": true,
+      "limitations": "내용·역량 관련성·자유명령의 효과계획은 AI가1회 구조화. 미지원 효과/불명확한 실행조건은 임의 적용하지 않음."
+    },
+    "gameplay_after_recovery": {
+      "last_completed_turn": 247,
+      "period": "1931Q3",
+      "source": "이번 대화의 공통 실행부 실제 판정·원장 저장"
+    }
+  },
+  "runtime": {
+    "revision": 2,
+    "seed": "1aeab75ee443eac9c7baf87c8e512da6d39beeba6f83e082",
+    "work_items": {
+      "period": {
+        "turn": 247,
+        "year": 1931,
+        "quarter": 3,
+        "phase": "사건 구성 중"
+      },
+      "required_fields": [
+        "중",
+        "정",
+        "경",
+        "외",
+        "군"
+      ],
+      "history_candidates": [
+        {
+          "id": "history-19310918",
+          "date": "1931-09-18",
+          "date_precision": "day",
+          "title": "만주사변",
+          "summary": "일본군이 만주 침공의 구실로 삼은 류탸오후 사건을 일으켰다.",
+          "primary_field": "군사",
+          "priority": 1,
+          "topic_key": "history-19310918",
+          "adaptation_checks": [
+            "중국·만주·대일관계의 게임 내 변경 확인"
+          ],
+          "date_notes": [],
+          "game_use": "해당 분기 관련 일반분야 사건의 대체 후보. 게임에서 성립하는 원인·당사자·영향만 사용. 정책·점수·전쟁·피해·기술을 자동 반영하지 않음."
+        },
+        {
+          "id": "history-19310921",
+          "date": "1931-09-21",
+          "date_precision": "day",
+          "title": "영국 금본위제 이탈",
+          "summary": "영국의 금태환 중단으로 국제 통화·무역 질서가 흔들렸다.",
+          "primary_field": "경제",
+          "priority": 1,
+          "topic_key": "history-19310921",
+          "adaptation_checks": [],
+          "date_notes": [
+            "연도별 연표에는9월19일로 나오나 금본위제 중단법의 재가·시행일9월21일을 대표일로 사용."
+          ],
+          "game_use": "해당 분기 관련 일반분야 사건의 대체 후보. 게임에서 성립하는 원인·당사자·영향만 사용. 정책·점수·전쟁·피해·기술을 자동 반영하지 않음."
+        }
+      ],
+      "scheduled": [],
+      "directives": [],
+      "event_types": {
+        "중": "policy_competition",
+        "정": "policy_competition",
+        "경": "actual_opposition",
+        "외": "actual_opposition",
+        "군": "actual_opposition"
+      }
+    },
+    "start_rolls": {
+      "complete:longer-range-aircraft244-option3-project:1931년3분기:D20": 5,
+      "complete-effect:longer-range-aircraft244-option3-project:1931년3분기:target:0:D4": 1,
+      "complete-effect:longer-range-aircraft244-option3-project:1931년3분기:target:1:D4": 1,
+      "field-type:중:D2": 1,
+      "field-type:정:D2": 1,
+      "field-type:경:D2": 2,
+      "field-type:외:D2": 2,
+      "field-type:군:D2": 2
+    },
+    "last_judgment_ids": [
+      "sterling-settlement247",
+      "child-employment-schooling247",
+      "local-tax-home-seizure247",
+      "manchuria-loan-liability247",
+      "military-civil-radio-spectrum247"
+    ],
+    "prepared_events_signature": "083d9776e150f4b9dfa70497334f17247495b36ff0bb159a5e1d4e6e0928d1cd",
+    "type_rolls": {},
+    "last_committed_signature": "d28d821505f3f4bd8af4d56c2702ae82ebb9922b72629c1b2e564add1f92f819"
   }
 }

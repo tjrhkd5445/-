@@ -3,14 +3,27 @@ from 게임자료 import RecoveryRequired
 from fractions import Fraction
 
 def production_status(state,project=None):
-    if project and project.get('annual_cycle',{}).get('paid') is False:return '다음 생산주기 자금 대기'
+    if state['production'].get('paid') is False:return '다음 생산주기 자금 대기'
     return f"상시 생산 중 · 생산력 {state['production']['capacity_percent']}%"
 
 def apply_capacity_upgrade(state,new_percent,authorization):
     if not authorization or new_percent<0:raise ValueError('명시 생산력 변경 승인 필요')
     state['production']['capacity_percent']=new_percent
-    for p in state['projects']:
-        if p['project_type']=='recurring_production':p['production_capacity_percent']=new_percent
+
+def evaluate_annual_production(state,player_die):
+    """해당 연간주기의 성패만 계산한다. 주사위 추첨·장비인수·자금차감·저장은 별도."""
+    from 판정지원 import mechanical_basis,grade
+    policy=state['production']['annual_judgment'];period=state['period']
+    if period['quarter']!=policy['quarter'] or state['production']['next_settlement']!=f"{period['year']}년{period['quarter']}분기":raise ValueError('정기생산 검증 시점 아님')
+    if not state['production']['paid']:raise ValueError('미납 생산주기 검증 불가')
+    if type(player_die) is not int or not 1<=player_die<=20:raise ValueError('생산 성패 주사위는 D20')
+    people=[p for p in state['portraits'] if p.get('office')==policy['responsible_office']]
+    if len(people)!=1 or not people[0].get('faction'):raise ValueError('담당 군부대신·파벌 확인 필요')
+    basis={'national_fields':policy['national_fields'],'political_faction':people[0]['faction']}
+    bonuses=mechanical_basis(state,basis);total=player_die+sum(bonuses.values())
+    return {'interaction_type':'nonopposed','reporter':people[0]['name'],'player_die':player_die,'player_basic_bonuses':bonuses,
+            'player_bonus_sum':sum(bonuses.values()),'player_final':total,'dc':policy['dc'],'grade':grade(total-policy['dc']),
+            'explicit_bonuses_readded':False}
 
 def unified_annual_output(state,grade):
     p=state['production']
@@ -61,3 +74,12 @@ def settle_production_scores(state,grade,deliveries,die_value=None):
 
 def allocate_delivered_ships(state,deliveries):
     raise RecoveryRequired('함대별 편제·정원 미복구. 보유재고와 편제를 임의 합산하지 않습니다')
+
+
+def project_view(state,project):
+    """화면에 필요한 생산사업 값만 원장에서 계산. 저장/동기화 없음."""
+    if project.get('project_type')=='war_campaign':
+        return {**project,'phase':project['status']+f" · {'적 공격 ' if project.get('attacker_side')=='enemy' else ''}{len(project['completed_stages'])}/{len(project['stages'])}단계 완료 · 공격자 지속력{project.get('attacker_endurance',6)}",'due':'모든 단계 완료 시'}
+    if project.get('project_type')!='recurring_production':return project
+    p=state['production']
+    return {**project,'phase':production_status(state),'due':p['next_settlement']}

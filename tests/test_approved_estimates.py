@@ -9,12 +9,14 @@ from 사업보정재사용 import reuse
 from 사람용문서출력 import render_scoreboard,export
 
 class ApprovedEstimates(unittest.TestCase):
-    def setUp(self):self.s=load()
+    def setUp(self):
+        from game_fixture import baseline_state
+        self.s=baseline_state()
     def test_values_and_preserved_resources(self):
         m=self.s['military_inventory_report']
         self.assertEqual(self.s['national']['현금'],2);self.assertEqual(self.s['reserve']['score'],2)
         self.assertEqual(self.s['last_completed_turn'],246)
-        self.assertIsNone(self.s['score_change_carry']['national']['육군'])
+        self.assertEqual(self.s['score_change_carry']['national']['육군'],0)
         self.assertEqual(m['aircraft'],{'훈련기':12,'전투기':211,'폭격기':72})
         self.assertEqual(m['army']['standing_personnel'],16*12000)
         self.assertEqual(m['army']['reserve_mobilization_personnel'],34*10000)

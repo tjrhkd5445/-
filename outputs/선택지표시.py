@@ -1,0 +1,85 @@
+"""선택지 구조값을 표시문으로 변환. 추첨·추론·상태변경 없음."""
+from 판정유형 import is_war
+
+def expected_effect(state,event,choice):
+    plan=choice['effect_plan'];parts=[]
+    if is_war(event):
+        ident=plan.get('war_project_id') or event.get('war_project_id')
+        p=next(p for p in state['projects'] if p['id']==ident)
+        if p.get('attacker_side','player')=='enemy':
+            return '대실패: 적 2단계 진군 / 실패: 적 1단계 진군 / 성공: 적 유지·지속력 −1 / 대성공: 적 1단계 후퇴·지속력 −2'
+        return '대실패: 1단계 후퇴·지속력 −2 / 실패: 유지·지속력 −1 / 성공: 1단계 진군 / 대성공: 2단계 진군'
+    for index,target in enumerate(plan.get('targets',[])):
+        name=((target.get('country','')+' ') if target.get('country') else '')+target['target']
+        success=target.get('success_sign',1);failure=target.get('failure_sign',-1)
+        text=name+(' 증가' if success>0 else ' 감소' if success<0 else ' 변동 없음')
+        if failure: text+='(실패 시 '+('증가' if failure>0 else '감소')+')'
+        burden=choice.get('burden_profile')
+        if burden is not None and index==burden.get('primary_reward_index'):
+            text+='·성과 '+['작음','보통','큼','매우 큼'][burden['points']]
+        parts.append(text)
+    if plan.get('stage')=='project_start':
+        cash=plan['project_spec']['cash']
+        parts.append(f"현금 기본 {cash['base']} 소모")
+        parts.append('장기사업 착수')
+    else:parts.append(f"현금 {plan.get('cash_cost',0)} 소모")
+    if plan.get('cash_reward'):
+        values=state['rules']['cash_reward_policy']['income_by_grade']
+        parts.append(f"현금 +{values['성공']}~{values['초성공']}")
+    elif plan.get('cash_income'):parts.append(f"현금 {plan['cash_income']} 획득")
+    party=choice['bonus_basis'].get('political_faction');kind=event['interaction_type']
+    if kind=='actual_opposition':opponents=[event['actual_opponent']['bonus_basis'].get('political_faction')]
+    elif kind=='policy_competition':opponents=[c['bonus_basis'].get('political_faction') for c in event['choices'] if c is not choice]
+    else:opponents=[]
+    if party:
+        rivals=list(dict.fromkeys(p for p in opponents if p and p!=party))
+        if rivals:
+            text='·'.join(party+'↔'+rival for rival in rivals)
+            if len(set(opponents))>1:text+='(최종 비교 상대와 이동)'
+            parts.append(text)
+    if kind=='actual_opposition' and not is_war(event):
+        country=event['actual_opponent'].get('country');delta={'hardline':-1,'negotiate':1,'avoid':0}.get(choice.get('stance'),0)
+        if country and delta:parts.append(f'{country} 태도 {delta:+}')
+    # 특수 달성명은 실제 성공 시 상태변경 경로에만 붙인다. 별도 서술문을 만들지 않는다.
+    for update in plan.get('state_updates',[]):
+        if update.get('achievement'):parts.append(update['achievement']+' 달성')
+    return ' / '.join(parts)
+
+def choice_display(state,event,choice):
+    person=next(p for p in state['portraits'] if p['name']==choice['proposer_name'])
+    basis=choice['bonus_basis'];kind=event['interaction_type'];war=is_war(event)
+    if kind=='nonopposed':
+        dc=choice['dc'];label=next((name for name,value in state['rules']['difficulty'].items() if value==dc),'사용자 지정')
+        difficulty=f'{label}·DC{dc}';opposition='비대항'
+    else:
+        adjustment=choice.get('difficulty_adjustment',0)
+        label=next((name for name,value in state['rules']['opposed_difficulty'].items() if value==adjustment),'사용자 지정')
+        difficulty=label+'·DC 없음';opposition='개별대항' if kind=='policy_competition' else '실제대항'
+    if war:
+        from 작전보정 import calculate
+        op=calculate(state,event,choice)
+        fields='·'.join(op['military_fields']) or '지원 가능한 군종 없음'
+        return dict(proposer=person['name']+' '+person['office_display'],title=choice['title'],mode='즉시',difficulty=difficulty,opposition=opposition,speech=choice['speech'],basis='작전 보정: '+fields+' / 병력·대표 지형',expected_effect=expected_effect(state,event,choice))
+    fields='·'.join(basis['national_fields']);country=basis.get('national_country')
+    text=((country+' ') if country else '')+fields
+    if not war:
+        if basis.get('political_faction'):text+=' / '+basis['political_faction']
+        countries=basis.get('cooperating_countries') or ([basis['cooperating_country']] if basis.get('cooperating_country') else [])
+        if countries:text+=' / '+ '·'.join(countries)+' 태도'
+    return dict(proposer=person['name']+' '+person['office_display'],title=choice['title'],mode='장기' if choice['effect_plan'].get('stage')=='project_start' else '즉시',difficulty=difficulty,opposition=opposition,speech=choice['speech'],basis=text,expected_effect=expected_effect(state,event,choice))
+
+def actual_opponent_bonus(state,event):
+    """실제 판정과 같은 기준으로 상대 보정만 조회. 주사위·우리 난이도는 제외."""
+    from 판정지원 import mechanical_basis,named_bonuses
+    actual=event['actual_opponent']
+    parts=mechanical_basis(state,actual['bonus_basis'],event)
+    reviews=actual.get('bonus_review',[])
+    if reviews:
+        named,_=named_bonuses(state,reviews)
+        parts.update(named)
+    if is_war(event):
+        from 작전보정 import calculate
+        operation=calculate(state,event,event['choices'][0])
+        if operation['applied_to']=='enemy':parts['작전 보정']=operation['total']
+    total=sum(parts.values())
+    return {'components':parts,'total':total,'labels':', '.join(parts) or '없음','values_text':' '.join(f'{v:+g}' for v in parts.values()) or '+0','total_text':f'{total:+g}점'}

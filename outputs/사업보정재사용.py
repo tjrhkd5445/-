@@ -4,7 +4,10 @@ from 게임자료 import digest,RecoveryRequired
 
 def dependencies(state,project):
     names=project.get('player_named_bonuses',[])
-    return {'objective':project.get('objective'),'completion_condition':project.get('completion_condition'),'context_version':project.get('bonus_context_version',0),'capacities':[b for b in state['explicit_bonuses'] if b['keyword'] in names],'rule':state['rules']['capacity_bonus_system']}
+    # 숫자/구성 수 변화는 저장된 적용 판단을 다시 추론할 이유가 아니다.
+    return {'objective':project.get('objective'),'completion_condition':project.get('completion_condition'),'context_version':project.get('bonus_context_version',0),
+            'capacities':[{'keyword':b['keyword'],'scope':b['scope']} for b in state['explicit_bonuses'] if b['keyword'] in names],
+            'activity_rule':state['rules']['명시 보정']}
 
 def remember(state,project,reviews):
     project['saved_bonus_assessment']=copy.deepcopy(reviews)

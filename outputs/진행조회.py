@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 import argparse,json
 from 게임자료 import load,lookup
+from 상시생산 import project_view
 
 def query(state,stage='start'):
     base={k:state[k] for k in ['period','last_completed_turn','national','reserve']}
     base['factions']=state['factions']
-    base['projects']=[{k:p.get(k) for k in ['id','name','status','due','annual_cycle','recovery_status']} for p in state['projects']]
+    base['projects']=[{k:p.get(k) for k in ['id','name','status','due','phase','production_group_id','recovery_status']} for p in (project_view(state,x) for x in state['projects'])]
     base['recovery_warnings']=[{'id':x['id'],'item':x['item']} for x in state['recovery']['unresolved']]
     if stage in ['events','options']:base['current_events']=state['current_events']
     if stage=='judgment':base['judgments']=state['ledger'][f"turn{state['last_completed_turn']}"]['judgments']

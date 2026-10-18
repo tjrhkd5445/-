@@ -6,6 +6,6 @@ from string import Template
 TEMPLATE_FILE=Path(__file__).resolve().parent/'현재 사용 폴더'/'출력틀.json'
 TEMPLATES=json.loads(TEMPLATE_FILE.read_text(encoding='utf-8'))['templates']
 
-def fill(name,**values):
+def fill(template_name,**values):
     """값은 호출자가 표시용 이스케이프 후 전달한다. 필수 자리표시자 누락 시 실패."""
-    return Template(TEMPLATES[name]).substitute(values)
+    return Template(TEMPLATES[template_name]).substitute(values)

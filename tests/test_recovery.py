@@ -11,7 +11,9 @@ from 경량검수 import inspect
 from 보고출력 import render_results
 
 class RecoveryTests(unittest.TestCase):
-    def setUp(self):self.s=load()
+    def setUp(self):
+        from game_fixture import baseline_state
+        self.s=baseline_state()
     def test_snapshot_and_archive_integrity(self):
         self.assertEqual(self.s['national']['교육'],347);self.assertEqual(self.s['national']['외교'],450)
         self.assertEqual(self.s['national']['현금'],2);self.assertEqual(self.s['reserve']['score'],2)
@@ -25,7 +27,8 @@ class RecoveryTests(unittest.TestCase):
         for margin,value in [(8,'초성공'),(4,'대성공'),(0,'성공'),(-1,'실패'),(-4,'대실패'),(-8,'초실패')]:self.assertEqual(grade(margin,True),value)
         self.assertEqual(grade(0),'성공')
     def test_unknown_does_not_become_zero(self):
-        with self.assertRaises(RecoveryRequired):apply_national(self.s,'농림수산',1)
+        missing_carry=copy.deepcopy(self.s);missing_carry['score_change_carry']['national']['농림수산']=None
+        with self.assertRaises(RecoveryRequired):apply_national(missing_carry,'농림수산',1)
         missing=copy.deepcopy(self.s);next(f for f in missing['foreign'] if f['country']=='일본')['scores']=None
         with self.assertRaises(RecoveryRequired):mechanical_basis(missing,{'national_country':'일본','national_fields':['해군','외교'],'political_faction':'친일파'})
         with self.assertRaises(RecoveryRequired):named_bonuses(self.s,[{'keyword':'미등록 역량','apply':True,'reason':'미등록'}])
@@ -55,6 +58,11 @@ class RecoveryTests(unittest.TestCase):
         p=copy.deepcopy(self.s['projects'][-1]);remember(self.s,p,p['saved_bonus_assessment']);self.assertEqual(len(reuse(self.s,p)),3)
         p['objective']='변경된 목표'
         with self.assertRaises(RecoveryRequired):reuse(self.s,p)
+    def test_saved_review_does_not_reinfer_for_numeric_bonus_changes(self):
+        s=copy.deepcopy(self.s);p=s['projects'][-1]
+        remember(s,p,p['saved_bonus_assessment']);expected=reuse(s,p)
+        next(b for b in s['explicit_bonuses'] if b['keyword']==p['player_named_bonuses'][0])['bonus']+=1
+        self.assertEqual(reuse(s,p),expected)
     def test_failed_project_no_registration_or_due(self):
         d={'effect_plan':{'stage':'project_start'},'failure_execution':{'mode':'not_started','starts':False,'spent_cash':0,'basis':'예산거절','summary':'미착수'}}
         self.assertEqual(resolve(self.s,{'interaction_type':'actual_opposition'},d,{},'실패'),{'starts':False,'cost':0,'duration':None,'due':None})

@@ -25,6 +25,7 @@ class ProductionRewards(unittest.TestCase):
         self.assertEqual([(c['target'],c['change']) for c in changes],[('육군',2),('공군',4),('해군',3)])
         self.assertEqual(result['production'],s['production']);self.assertEqual(result['ledger'],s['ledger'])
         self.assertEqual(result['military_inventory_report'],s['military_inventory_report']);self.assertEqual(digest(s),before)
-        with self.assertRaises(RecoveryRequired):settle_production_scores(self.s,'초성공',quantities,4)
+        missing=copy.deepcopy(self.s);missing['score_change_carry']['national']['육군']=None
+        with self.assertRaises(RecoveryRequired):settle_production_scores(missing,'초성공',quantities,4)
 
 if __name__=='__main__':unittest.main()

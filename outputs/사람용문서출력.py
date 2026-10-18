@@ -1,3 +1,4 @@
+from 상시생산 import project_view
 #!/usr/bin/env python3
 """점수표·보정치의 실제 변경분만 저장. 왕실.md는 읽기·쓰기 금지."""
 import argparse
@@ -5,7 +6,7 @@ from 게임자료 import load,ROOT,known
 
 def render_scoreboard(s):
     m=s['military_inventory_report'];a=m['army'];marine=m['marines']
-    lines=['# 점수표 — '+str(s['last_completed_turn'])+'턴 완료','','외국 국정·전차·함선·사단정원·편제단위는 사용자 승인 추정값입니다. 국내 국정·현재 자원·항공기 보유량은 기존 확인값을 유지합니다.','','## 대한제국 국정표','','| 항목 | 현재 |','|---|---:|']
+    lines=['# 점수표 — '+str(s['period']['turn'])+('턴 진행 중' if s['period']['turn']>s['last_completed_turn'] else '턴 완료'),'','외국 국정·전차·함선·사단정원·편제단위는 사용자 승인 추정값입니다. 국내 국정·현재 자원·항공기 보유량은 기존 확인값을 유지합니다.','','## 대한제국 국정표','','| 항목 | 현재 |','|---|---:|']
     for field in ['현금','황권','외교','민심','농림수산','산업·상업','육군','기술','해군','교육','공군']:lines.append(f"| {field} | {s['national'][field]} |")
     lines+=['',f"비상준비금: **{s['reserve']['score']}**",'','## 정치세력','','| 파벌 | 세력 |','|---|---:|']
     lines +=[f"| {f['name']} | {f['score']} |" for f in s['factions']]
@@ -22,12 +23,15 @@ def render_scoreboard(s):
     for name,key in [('전투기','fighter'),('폭격기','bomber')]:
         f=m['formations'][key];lines.append(f"| {name} | {m['aircraft'][name]}대 | {m['formation_units'][key]}대 기준 {f['unit']} {f['units']}개 | {f['unassigned_equipment']}대 |")
     lines.append(f"| 훈련기 | {m['aircraft']['훈련기']}대 | 사관학교 교육용·전투편제 제외 | — |")
+    for kind,label in [('fighter','전투기'),('bomber','폭격기')]:
+        models=s.get('aircraft_operations',{}).get('models',{}).get(kind)
+        if models:lines.append(f"{label}: 구기종 {models['legacy']['count']}대·신기종 {models['new']['count']}대. 신규 생산은 신기종으로 전환하며 기존 기체는 별도 개조 전까지 현 성능을 유지합니다.")
     lines+=['','## 장기프로젝트','','| 사업 | 상태 | 다음 검증·정산 |','|---|---|---|']
-    for p in s['projects']:lines.append(f"| {p['name']} | {p.get('phase',p['status'])} | {p.get('due') or p.get('annual_cycle',{}).get('next_settlement')} |")
+    for p in (project_view(s,x) for x in s['projects']):lines.append(f"| {p['name']} | {p.get('phase',p['status'])} | {p.get('due') or p.get('annual_cycle',{}).get('next_settlement')} |")
     lines+=['','## 민간대표 중앙 지지파벌','','| 인물 | 직책 | 파벌 |','|---|---|---|']
     for p in s['portraits']:
         if p['name'] in ['정기은','권세린','오해린']:lines.append(f"| {p['name']} | {p['office']} | {p['faction']}·승인 추정 |")
-    lines+=['','국내 농림수산·산업·상업·육군·해군의 미확인 소수잔여는 초기화하지 않았습니다.']
+    lines+=['','현재 점수의 소수 잔여는246턴 종료 시점에0으로 초기화했습니다. 이후 기존 감쇠·잔여 누적을 적용합니다.']
     return '\n'.join(lines)+'\n'
 
 def render_modifiers(s):
@@ -53,14 +57,14 @@ def render_royal(s):
 
 RENDERERS={'점수표.md':render_scoreboard,'보정치.md':render_modifiers}
 
-def export(state,documents=None):
+def export(state,documents=None,root=None):
     documents=list(RENDERERS) if documents is None else list(documents)
     for name in documents:
         if name=='왕실.md':raise PermissionError('사용자 지시: 왕실.md 읽기·쓰기 금지')
         if name not in RENDERERS:raise ValueError('자동 수정 대상 문서 아님: '+name)
     changed=[]
     for name in documents:
-        path=ROOT/'현재 사용 폴더'/name;text=RENDERERS[name](state)
+        path=(ROOT if root is None else __import__('pathlib').Path(root))/'현재 사용 폴더'/name;text=RENDERERS[name](state)
         if not path.exists() or path.read_text()!=text:path.write_text(text);changed.append(name)
     return changed
 

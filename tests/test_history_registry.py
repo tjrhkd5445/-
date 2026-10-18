@@ -36,7 +36,8 @@ class HistoryRegistry(unittest.TestCase):
         with self.assertRaises(RecoveryRequired):candidates(1912,2)
         with self.assertRaises(RecoveryRequired):candidates(1946,1)
     def test_policy_and_old_state_preserved(self):
-        state=load();policy=state['rules']['history_candidate_registry']
+        from game_fixture import baseline_state
+        state=baseline_state();policy=state['rules']['history_candidate_registry']
         self.assertFalse(policy['runtime_network']);self.assertTrue(policy['registered_candidates_only'])
         self.assertEqual(state['last_completed_turn'],246);self.assertEqual(state['national']['현금'],2)
         self.assertEqual(len([e for e in self.data['events'] if (e['year'],e['quarter'])<(1931,3)]),3)

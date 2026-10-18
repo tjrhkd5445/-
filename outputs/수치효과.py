@@ -74,4 +74,28 @@ def choice_reward_sides(state,grade,choice,duration_quarters=None):
     """공개 때 고정한 성과 유형만 사용. 실제 기본지출0·추가예산으로 유형을 바꾸지 않는다."""
     kind=choice.get('reward_kind')
     if kind not in ['immediate_free','immediate_paid','project_completion']:raise ValueError('선택 전 고정한 reward_kind 필요')
+    if choice.get('burden_profile') is not None and grade in SUCCESS and kind!='project_completion':
+        from 부담보상 import sides
+        return sides(state,grade,choice['burden_profile'])
     return reward_sides(state,grade,kind,duration_quarters)
+
+def apply_foreign_annual_growth(state):
+    """승인 배분표의 해당연도1분기 성장만 계산·중복 정산 차단. 원장은 수정하지 않는다."""
+    policy=state['rules']['foreign_annual_growth'];year=state['period']['year']
+    if state['period']['quarter']!=policy['quarter'] or year<policy['effective_year']:raise ValueError('공군 포함 외국 성장 정산 시점 아님')
+    if state['annual_context']['last_q1_year']>=year:raise ValueError('이미 처리한 연간 외국 성장')
+    result=copy.deepcopy(state);changes=[]
+    for foreign in result['foreign']:
+        country=foreign['country'];allocations=policy['allocations'][country]
+        if sum(allocations.values())!=policy['country_totals'][country]:raise ValueError('외국 성장 총량 변경')
+        if any(type(raw) is not int or raw<0 for raw in allocations.values()):raise ValueError('외국 원성장 배분 오류')
+        scores=foreign['scores'];carry=result['score_change_carry']['foreign_national'][country];rows=[]
+        for field,raw in allocations.items():
+            before=scores[field]
+            after,remainder,delta=signed_change(before,carry[field],raw,attenuation(before))
+            scores[field]=after;carry[field]=remainder
+            rows.append({'target':field,'before':before,'after':after,'change':delta})
+        foreign['scores_as_of']=str(year)+'년1분기'
+        changes.append({'country':country,'changes':rows})
+    result['annual_context'].update(year=year,last_q1_year=year,growth_allocations=copy.deepcopy(policy['allocations']))
+    return result,changes

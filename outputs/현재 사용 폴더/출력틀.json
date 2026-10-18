@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 6,
   "scope": "게임 보고·선택지·판정·정기정산·안내의 고정 구조. 일반 질문 답변은 자유 서술.",
   "rules": [
     "틀·항목 순서·표 머리글은 매턴 재생성하지 않는다.",
@@ -7,15 +7,19 @@
     "조건 없는 항목은 블록째 생략한다. 출력 항목을 채우려고 사건·판정·수치를 만들지 않는다.",
     "미복구 역사자료는 미복구라고 표시한다. 신규 선택지 필수값 누락은 출력 전 수정한다.",
     "완료되지 않은 사업은 현황표, 완료 사업은 초상화가 포함된 결과 보고.",
-    "기존 초상화·보정 표시·산출식 생략 규칙 유지. 같은 내용 중복 출력 금지."
+    "기존 초상화·보정 표시·산출식 생략 규칙 유지. 같은 내용 중복 출력 금지.",
+    "즉시 보상은 공개된 부담 점수별 성과 크기를 예상효과에 표시·현금 유료표와 중복 가산 없음·기타 부담은 플레이어 직접 명시만.",
+    "현금 보상 선택지는 예상효과에 현금 +1~3 표시·지출과 구분·성공등급별 고정수입·부담 주사위/감쇠 적용 없음.",
+    "기본 판정 보고는 결과대사 뒤 저장 주사위·총보정·난이도가감·양측 최종값·차이→등급을 표시하고, 각 기본보정/빠진 명시보정/수치상태결과를 유지한다.",
+    "판정 결과는 result 단일 상세틀 사용·보고자 대사→판정 비교식→필요시 채택안→각 기본보정→빠진 명시보정→작전보정(해당시)→수치상태결과·현금 전후 유지. 별도 간략틀 없음."
   ],
   "templates": {
     "table": "| 보고자 | $title |\n|---|---|\n$rows",
     "row": "| $reporter | $content |",
-    "event": "**$title**<br><br>“$speech”<br><br>$choices$actual_opponent",
-    "choice": "**$number. $proposer — $title**<br>[$mode / $difficulty / $opposition]<br>“$speech”<br>**수치효과** $numeric_effect<br>**보정 기준** $basis",
-    "actual_opponent": "<br><br>**실제 상대** $name<br>행동: $action<br>실패 피해: $failure_effect<br>기본 보정: $bonuses",
-    "result": "**$heading**<br><br>$speech$adoption$comparison$bonuses<br><br>**빠진 명시 보정**<br>$excluded<br><br>**수치·상태 결과**<br>$changes",
+    "event": "**$title**<br><br>“$speech”$actual_opponent<br><br>$choices",
+    "choice": "**$number. $proposer — $title**<br>[$mode / $difficulty / $opposition]<br>“$speech”<br>**보정 기준** $basis<br>**예상효과:** $expected_effect",
+    "actual_opponent": "<br><br>**실제 상대:** $name<br>**실패 피해:** $failure_effect<br>**상대 보정 기준:** $bonuses → $bonus_values = $bonus_total",
+    "result": "**$heading**<br><br>$speech$comparison$adoption$bonuses<br><br>**빠진 명시 보정**<br>$excluded$operation<br><br>**수치·상태 결과**<br>$changes",
     "completion": "**$project — 완료판정 $grade**<br><br>“$speech”<br><br>$judgment<br><br>**완료 상태** $status<br>**수치·상태 결과**<br>$changes",
     "project_table": "| 사업 | 상태 | 다음 검증·정산 |\n|---|---|---|\n$rows",
     "periodic_table": "| 보고자 | 정기정산 |\n|---|---|\n$rows",
@@ -23,6 +27,9 @@
     "foreign_growth": "“$speech”<br>점수표에 반영했습니다.",
     "periodic": "“$speech”<br>$changes",
     "start": "**$turn턴 · $year년 $quarter분기**\n\n현금 **$cash** · 비상준비금 **$reserve**$projects$completions$periodic$events",
-    "notice": "**$title**\n\n$message"
+    "notice": "**$title**\n\n$message",
+    "comparison_opposed": "우리 D$die_sides $player_die+보정$player_bonus$adjustment=$player_final / $opponent_name D10 $opponent_die+보정$opponent_bonus=$opponent_final · 차이$margin → $grade",
+    "comparison_nonopposed": "우리 D$die_sides $player_die+보정$player_bonus$adjustment=$player_final / DC $dc · 차이$margin → $grade",
+    "basic_bonus": "**$label**<br>D$die_sides **$die**$basic$final"
   }
 }

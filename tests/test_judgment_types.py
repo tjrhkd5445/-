@@ -2,6 +2,7 @@ import copy,sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'outputs'))
 from 게임자료 import load,digest
+from war_fixture import stage as war_stage
 from 판정유형 import interaction_type,validate_interaction
 from 판정지원 import mechanical_basis,compare_war
 from 전쟁선택지검수 import validate_war_choice_diversity
@@ -26,14 +27,15 @@ class JudgmentTypes(unittest.TestCase):
     def test_no_faction_or_attitude_on_both_sides(self):
         ours={'national_fields':['육군','공군'],'political_faction':'친미파','cooperating_country':'영국'}
         enemy={'national_fields':['육군','공군'],'national_country':'일본','political_faction':'친일파','cooperating_country':'일본'}
-        war={'event_kind':'war','interaction_type':'actual_opposition'}
-        self.assertEqual(mechanical_basis(self.s,ours,war),{'육군':4,'공군':2})
-        self.assertEqual(mechanical_basis(self.s,enemy,war),{'일본 육군':4,'일본 공군':1})
+        war={'event_kind':'war','interaction_type':'actual_opposition','war_project_id':'작전시험','stage_number':1}
+        self.s['projects'].append({'id':'작전시험','project_type':'war_campaign','status':'진행 중','enemy':'일본','airfields':[],'fixed_enemy_bonus_review':[],'completed_stages':[],'stages':[war_stage()]})
+        self.assertEqual(mechanical_basis(self.s,ours,war),{})
+        self.assertEqual(mechanical_basis(self.s,enemy,war),{})
         before=digest(self.s)
         reviews=[{'keyword':'항공작전·운항 역량','apply':True,'reason':'공군지원'}]
         result=compare_war(self.s,war,ours,enemy,reviews,[],5,5)
-        self.assertEqual(result['player_final'],14);self.assertEqual(result['opponent_final'],10)
-        self.assertEqual(result['grade'],'대성공');self.assertEqual(digest(self.s),before)
+        self.assertEqual(result['player_final'],8);self.assertEqual(result['opponent_final'],5)
+        self.assertEqual(result['grade'],'성공');self.assertEqual(digest(self.s),before)
     def test_general_basis_unchanged(self):
         basis={'national_fields':['육군','공군'],'political_faction':'친미파','cooperating_country':'영국'}
         normal=mechanical_basis(self.s,basis)

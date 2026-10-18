@@ -1,8 +1,10 @@
+from 상시생산 import project_view
 """확정 데이터를 고정 보고틀에 표시한다. 보고 생성 중 계산/추첨/상태수정 없음."""
 from pathlib import Path
 import re
 from 게임자료 import ROOT,known
 from 출력틀 import fill
+from 선택지표시 import choice_display,actual_opponent_bonus
 from 판정유형 import validate_interaction,has_actual_opponent
 
 def korean_speech_errors(speech):
@@ -21,30 +23,80 @@ def person(state,name,office_override=None):
 def table(rows,title):
     return fill('table',title=title,rows='\n'.join(fill('row',reporter=left,content=right) for left,right in rows))
 
-def render_results(state,turn=None):
+def comparison_line(j):
+    """저장된 주사위·합계·결과로 판정 경위를 표시. 재추첨/재판정 없음."""
+    if j.get('player_die') is None:return '당시 주사위·보정값 미복구'
+    sides=j.get('die_sides',10);bonus=j['player_bonus_sum'];adjust=j.get('difficulty_adjustment',0)
+    extra=f"·난이도{adjust:+}" if adjust else ''
+    values={'die_sides':sides,'player_die':j['player_die'],'player_bonus':bonus,'adjustment':extra,'player_final':j['player_final'],'grade':j['grade']}
+    if sides==20:
+        return fill('comparison_nonopposed',**values,dc=j['dc'],margin=f"{j['player_final']-j['dc']:+}")
+    rivals=j.get('opponents') or [{'name':'상대','die':j.get('opponent_die'),'bonus_sum':j.get('opponent_bonus_sum'),'final':j['opponent_final']}]
+    rival=next((o for o in rivals if o.get('option_number')==j.get('comparison_opponent_number') and o['final']==j['opponent_final']),None) or next(o for o in rivals if o['final']==j['opponent_final'])
+    other_bonus=rival.get('bonus_sum')
+    if other_bonus is None:other_bonus=rival['final']-rival['die']
+    margin=j['player_final']-rival['final']
+    label=rival['name'] if len(rivals)>1 else '상대'
+    return fill('comparison_opposed',**values,opponent_name=label,opponent_die=rival['die'],opponent_bonus=other_bonus,opponent_final=rival['final'],margin=f'{margin:+}')
+
+def validate_result_layout(content,has_roll=True):
+    markers=(['우리 D','**우리 기본 보정**'] if has_roll else [])+['**빠진 명시 보정**','**수치·상태 결과**']
+    positions=[content.find(m) for m in markers]
+    if any(p<0 for p in positions) or positions!=sorted(positions):raise ValueError('기본 판정 보고 항목 누락/순서 오류')
+
+def render_results(state,turn=None,judgment_ids=None):
     turn=turn or state['last_completed_turn'];ledger=state['ledger'].get(f'turn{turn}')
-    if ledger is None:raise ValueError('해당 턴 원장 미복구')
-    rows=[]
+    if ledger is None:raise ValueError('해당 턴 원장 없음')
+    rows=[];wanted=set(judgment_ids) if judgment_ids is not None else None
     for j in ledger['judgments']:
+        if wanted is not None and j['id'] not in wanted:continue
         speech='“'+cell(j['speech'])+'”' if j.get('speech') else '당시 전체 대사 미복구. 판정값만 확인됨.'
         adoption=(f"<br><br>채택: {j['adopted_choice']}번 · 효과 적용: {j['applied_grade']}" if j.get('adopted_choice') else '')
+        sides=j.get('die_sides',10);bonuses=[]
+        def bonus_line(label,die,basic,final,show_final=False):
+            return fill('basic_bonus',label=cell(label),die_sides=sides,die=die,basic=(' · '+' · '.join(cell(f'{k} {v:+}') for k,v in basic.items())) if basic else '',final=f' · 최종 **{final}**' if show_final else '')
         if j.get('player_die') is not None:
-            comparison=f"우리 D10 {j['player_die']}+보정{j['player_bonus_sum']}"+(f"+난이도({j['difficulty_adjustment']:+})" if j.get('difficulty_adjustment') else '')+f"={j['player_final']} / 상대 D10 {j['opponent_die']}+보정{j['opponent_bonus_sum']}={j['opponent_final']}"
+            if 'player_basic_bonuses' in j:bonuses.append(bonus_line('우리 기본 보정',j['player_die'],j['player_basic_bonuses'],j['player_final']))
+            else:bonuses.append('**우리 기본 보정**<br>당시 세부 보정 항목 미복구')
+            if sides==20:comparison=f"비대항 · DC **{j['dc']}**"
+            else:
+                opponents=j.get('opponents') or ([{'name':'상대','die':j.get('opponent_die'),'basic_bonuses':j.get('opponent_basic_bonuses',{}),'final':j['opponent_final']}] if j.get('opponent_final') is not None else [])
+                for other in opponents:bonuses.append(bonus_line(other['name']+' 기본 보정',other['die'],other['basic_bonuses'],other['final'],len(opponents)>1))
+                comparison='최종 비교 상대 **'+cell(next((o['name'] for o in opponents if o['final']==j.get('opponent_final')),'상대'))+'**'
         else:comparison='당시 주사위·보정값 미복구'
-        bonuses=[]
-        for label,key,die in [('우리 기본 보정','player_basic_bonuses',j.get('player_die')),('상대 기본 보정','opponent_basic_bonuses',j.get('opponent_die'))]:
-            if key in j:bonuses.append('**'+label+'**<br>'+f'D10 **{die}** · '+' · '.join(cell(f'{k} {v:+}') for k,v in j[key].items()))
-        excluded=j.get('excluded_bonuses')
-        missing=' · '.join(map(cell,excluded)) if excluded else '없음.' if excluded==[] else '당시 목록 미복구'
+        operation_text=''
+        op=j.get('operation_modifier')
+        if op:
+            side='우리' if op['applied_to']=='player' else '적'
+            operation_text='<br><br>**'+side+' 작전 보정**<br>'+f"병력 {op['personnel']:+} · 군종 차이 {op['equipment']:+} · 지형 {op['terrain']:+} · 합계 **{op['total']:+}**"
+        excluded=j.get('excluded_bonuses');missing=' · '.join(map(cell,excluded)) if excluded else '없음.' if excluded==[] else '당시 목록 미복구'
         changes=[cell(f"{c['target']} **{c['before']}→{c['after']}**") for c in j['changes']]
         for key,label in [('cash_change','현금'),('reserve_change','비상준비금')]:
-            if j.get(key):
+            if j.get(key) and (key=='cash_change' or j[key]['before']!=j[key]['after']):
                 c=j[key];changes.append(f"{label} **{c['before']}→{c['after']}**")
-        content=fill('result',heading=cell(f"{j['field']}{j['choice']} — {j['grade']}"),speech=speech,
-                     adoption=adoption,comparison='<br><br>'+comparison,
-                     bonuses=''.join('<br><br>'+b for b in bonuses),excluded=missing,changes='<br>'.join(changes))
+        content=fill('result',heading=cell(f"{j['field']}{j['choice']} — {j['grade']}"),speech=speech,adoption=adoption,comparison='<br><br>'+cell(comparison_line(j)),
+                     bonuses=''.join('<br><br>'+v for v in bonuses),excluded=missing,operation=operation_text,changes='<br>'.join(changes))
+        validate_result_layout(content,j.get('player_die') is not None)
         rows.append((person(state,j['reporter'],j.get('office_display_at_turn')) if j.get('reporter') else '당시 보고자 미복구',content))
-    return f'**{turn}턴 결과 — 대화 근거 복구본**\n\n'+table(rows,'결과 보고')+'\n'
+    return f'**{turn}턴 결과**\n\n'+(table(rows,'결과 보고') if rows else '새 판정 결과 없음.')+'\n'
+
+
+def automatic_reports(records):
+    completions=[];periodic=[]
+    labels={'tank':'전차','fighter':'전투기','bomber':'폭격기','destroyer':'구축함','cruiser':'순양함','battleship':'전함'}
+    for record in records:
+        r=dict(record);kind=r.get('kind')
+        if kind not in ['completion','production','foreign_growth','periodic']:continue
+        if kind=='completion':
+            j=r['judgment'];base=' · '.join(f'{k} {v:+}' for k,v in j['player_basic_bonuses'].items())
+            r['judgment']=f"D20 **{j['player_die']}** · {base} · 최종 **{j['player_final']}** · DC **{j['dc']}**<br>빠진 명시 보정: "+(' · '.join(j['excluded_bonuses']) or '없음.')
+            r['changes']=' · '.join(f"{c['target']} **{c['before']}→{c['after']}**" for c in r['changes']) or '변동 없음.'
+            completions.append(r)
+        else:
+            if kind!='foreign_growth':r['changes']=' · '.join(f"{c['target']} **{c['before']}→{c['after']}**" for c in r['changes']) or '변동 없음.'
+            if kind=='production':r['quantities']=' · '.join(f'{labels[k]} {v}'+('척' if k in ['destroyer','cruiser','battleship'] else '대') for k,v in r['quantities'].items())
+            periodic.append(r)
+    return completions,periodic
 
 def render_events(state,events=None):
     rows=[]
@@ -53,9 +105,12 @@ def render_events(state,events=None):
         if len(e['choices'])!=3:raise ValueError('사건 선택지는 3개')
         choices=[]
         for i,c in enumerate(e['choices'],1):
-            choices.append(fill('choice',number=i,**{k:cell(c[k]) for k in ['proposer','title','mode','difficulty','opposition','speech','numeric_effect','basis']}))
+            choices.append(fill('choice',number=i,**{k:cell(v) for k,v in choice_display(state,e,c).items()}))
         actual=e.get('actual_opponent')
-        opponent=fill('actual_opponent',**{k:cell(actual[k]) for k in ['name','action','failure_effect','bonuses']}) if actual else ''
+        opponent=''
+        if actual:
+            summary=actual_opponent_bonus(state,e)
+            opponent=fill('actual_opponent',**{k:cell(actual[k]) for k in ['name','failure_effect']},bonuses=cell(summary['labels']),bonus_values=cell(summary['values_text']),bonus_total=cell(summary['total_text']))
         content=fill('event',title=cell(e['title']),speech=cell(e['speech']),choices='<br><br>'.join(choices),actual_opponent=opponent)
         rows.append((person(state,e['reporter']),content))
     return table(rows,'보고 및 선택지')
@@ -77,7 +132,7 @@ def render_periodic(state,records):
 
 def render_start(state,completions=None,periodic=None):
     rows=[]
-    for p in state['projects']:
+    for p in (project_view(state,x) for x in state['projects']):
         if p['status'] in ['completed','완료']:continue
         due=p.get('due') or p.get('annual_cycle',{}).get('next_settlement')
         rows.append('| '+cell(p['name'])+' | '+cell(p.get('phase',p['status']))+' | '+cell(known(due))+' |')
