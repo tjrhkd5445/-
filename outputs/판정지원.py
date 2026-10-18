@@ -1,0 +1,95 @@
+"""확인된 공통 계산의 재구현. 과거 판정 재추첨 기능은 제공하지 않는다."""
+from 게임자료 import require_number,RecoveryRequired
+from 보정공통 import normalize_reviews
+from 판정유형 import is_war
+
+def tier(score):
+    score=require_number(score,'국정점수')
+    return 0 if score<100 else 1 if score<150 else 2 if score<200 else int(score//100)+1
+
+def faction_tier(score):
+    score=require_number(score,'파벌점수')
+    return 0 if score<10 else min(4,int(score//10))
+
+def attitude_tier(score):
+    score=require_number(score,'대조선태도')
+    return -2 if score<20 else -1 if score<40 else 0 if score<60 else 1 if score<80 else 2
+
+def grade(m,opposed=False,state=None,turn=None):
+    great,superior=(4,8) if opposed else (5,10)
+    return '초성공' if m>=superior else '대성공' if m>=great else '성공' if m>=0 else '실패' if m>-great else '대실패' if m>-superior else '초실패'
+
+def difficulty_table(state):return dict(state['rules']['difficulty'])
+
+def attitude_countries(state,basis,disclosed_basis=None):
+    """선택 전 공개한 국가 목록·개수만 사용. 자동 국가 선택이나 중복 합산은 하지 않는다."""
+    if 'cooperating_countries' in basis:
+        names=basis['cooperating_countries']
+        count=basis.get('cooperating_country_count')
+        if not isinstance(names,list) or any(not isinstance(n,str) for n in names):raise ValueError('태도 보정 국가 목록 필요')
+        if type(count) is not int or count!=len(names):raise ValueError('선택 전 고정한 국가 개수 불일치')
+        if basis.get('cooperating_country') and names!=[basis['cooperating_country']]:raise ValueError('단일/복수 국가 지정 충돌')
+    else:
+        names=[basis['cooperating_country']] if basis.get('cooperating_country') else []
+    if len(set(names))!=len(names):raise ValueError('태도 보정 국가 중복 지정')
+    registered={f['country'] for f in state['foreign']}
+    if any(n not in registered for n in names):raise ValueError('태도 보정 국가 미등록')
+    if disclosed_basis is not None and names!=attitude_countries(state,disclosed_basis):raise ValueError('선택 전 공개한 국가 목록·개수 변경 금지')
+    return names
+
+def mechanical_basis(state,basis,event=None):
+    fields=basis['national_fields']
+    if len(fields)!=2 or len(set(fields))!=2:raise ValueError('서로 다른 관련 국정 두 분야 필요')
+    country=basis.get('national_country')
+    if country:
+        record=next(x for x in state['foreign'] if x['country']==country)
+        if record.get('scores') is None:raise RecoveryRequired(country+' 국정점수 미복구')
+        table=record['scores']
+    else:table=state['national']
+    result={((country+' ') if country else '')+f:tier(table[f]) for f in fields}
+    if is_war(event or basis):
+        # 황권은 국정점수이므로 기존의 명시 지정·턴당1회 제한 안에서만 추가한다.
+        if not country and basis.get('sovereign_explicit_addition'):result['황권']=tier(state['national']['황권'])
+        return result
+    party=basis.get('political_faction')
+    if party:
+        record=next((x for x in state['factions'] if x['name']==party),None)
+        if record is None:raise RecoveryRequired('미등록/과거 파벌 이름: '+party)
+        result[party]=faction_tier(record['score'])
+    if basis.get('sovereign_explicit_addition'):result['황권']=tier(state['national']['황권'])
+    for cooperating in attitude_countries(state,basis):
+        result[cooperating+' 태도']=attitude_tier(next(x for x in state['foreign'] if x['country']==cooperating)['attitude'])
+    return result
+
+def named_bonuses(state,reviews):
+    registry={x['keyword']:x for x in state['explicit_bonuses']};mods={};excluded=[]
+    for item in normalize_reviews(state,reviews):
+        if not item['apply']:excluded.append(item['keyword']);continue
+        mods[item['keyword']]=require_number(registry[item['keyword']]['bonus'],item['keyword']+' 유효보정')
+    cap=state['rules']['capacity_bonus_system']['compression']['event_cap'];overflow=max(0,sum(mods.values())-cap)
+    if overflow:mods['역량 합계 상한 조정']=-overflow
+    return mods,excluded
+
+def candidates(state,context):
+    requested=context.get('requested',[]);registry={b['keyword']:b for b in state['explicit_bonuses']}
+    return {'candidates':[registry[x] for x in dict.fromkeys(requested) if x in registry],'unregistered_requested':[x for x in requested if x not in registry],'negative_candidates':[x for x in state['negative_bonuses'] if x.get('active')]}
+
+def compare(player_die,player_bonus,opponent_die,opponent_bonus,difficulty_adjustment=0):
+    if not 1<=player_die<=10 or not 1<=opponent_die<=10:raise ValueError('대항 주사위는 D10')
+    ours=player_die+player_bonus+difficulty_adjustment;other=opponent_die+opponent_bonus
+    return {'player_final':ours,'opponent_final':other,'margin':ours-other,'grade':grade(ours-other,opposed=True)}
+
+def compare_war(state,event,player_basis,enemy_basis,player_reviews,enemy_reviews,player_die,enemy_die):
+    """전쟁 중간 사건: 양측 국정·명시보정만. 파벌·태도·자동부정·예산·난이도 가감 없음."""
+    from 판정유형 import validate_interaction,is_completion
+    if not is_war(event) or is_completion(event):raise ValueError('전쟁 실제대항 사건 전용')
+    validate_interaction(state,event)
+    ours=mechanical_basis(state,player_basis,event=event)
+    enemy=mechanical_basis(state,enemy_basis,event=event)
+    own_named,own_excluded=named_bonuses(state,player_reviews)
+    enemy_named,enemy_excluded=named_bonuses(state,enemy_reviews)
+    result=compare(player_die,sum(ours.values())+sum(own_named.values()),enemy_die,sum(enemy.values())+sum(enemy_named.values()))
+    result.update(player_basic_bonuses=ours,opponent_basic_bonuses=enemy,
+                  player_named_bonuses=own_named,opponent_named_bonuses=enemy_named,
+                  excluded_bonuses=own_excluded,opponent_excluded_bonuses=enemy_excluded)
+    return result

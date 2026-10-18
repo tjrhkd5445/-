@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "scope": "게임 보고·선택지·판정·정기정산·안내의 고정 구조. 일반 질문 답변은 자유 서술.",
+  "rules": [
+    "틀·항목 순서·표 머리글은 매턴 재생성하지 않는다.",
+    "사건 내용·대사·확정 수치만 채운다. 출력 중 계산·추첨·상태수정 금지.",
+    "조건 없는 항목은 블록째 생략한다. 출력 항목을 채우려고 사건·판정·수치를 만들지 않는다.",
+    "미복구 역사자료는 미복구라고 표시한다. 신규 선택지 필수값 누락은 출력 전 수정한다.",
+    "완료되지 않은 사업은 현황표, 완료 사업은 초상화가 포함된 결과 보고.",
+    "기존 초상화·보정 표시·산출식 생략 규칙 유지. 같은 내용 중복 출력 금지."
+  ],
+  "templates": {
+    "table": "| 보고자 | $title |\n|---|---|\n$rows",
+    "row": "| $reporter | $content |",
+    "event": "**$title**<br><br>“$speech”<br><br>$choices$actual_opponent",
+    "choice": "**$number. $proposer — $title**<br>[$mode / $difficulty / $opposition]<br>“$speech”<br>**수치효과** $numeric_effect<br>**보정 기준** $basis",
+    "actual_opponent": "<br><br>**실제 상대** $name<br>행동: $action<br>실패 피해: $failure_effect<br>기본 보정: $bonuses",
+    "result": "**$heading**<br><br>$speech$adoption$comparison$bonuses<br><br>**빠진 명시 보정**<br>$excluded<br><br>**수치·상태 결과**<br>$changes",
+    "completion": "**$project — 완료판정 $grade**<br><br>“$speech”<br><br>$judgment<br><br>**완료 상태** $status<br>**수치·상태 결과**<br>$changes",
+    "project_table": "| 사업 | 상태 | 다음 검증·정산 |\n|---|---|---|\n$rows",
+    "periodic_table": "| 보고자 | 정기정산 |\n|---|---|\n$rows",
+    "production": "“$speech”<br>**생산 수량** $quantities<br>**국정점수** $changes",
+    "foreign_growth": "“$speech”<br>점수표에 반영했습니다.",
+    "periodic": "“$speech”<br>$changes",
+    "start": "**$turn턴 · $year년 $quarter분기**\n\n현금 **$cash** · 비상준비금 **$reserve**$projects$completions$periodic$events",
+    "notice": "**$title**\n\n$message"
+  }
+}
