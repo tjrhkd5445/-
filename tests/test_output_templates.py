@@ -18,6 +18,13 @@ class OutputTemplates(unittest.TestCase):
         self.assertLess(report.index('[즉시'),report.index('제안합니다'))
         self.assertIn('3. '+self.name,report);self.assertNotIn('자유명령',report)
         self.assertEqual(digest(self.s),before)
+        from 선택지표시 import validate_choice_heading
+        p=self.s['portraits'][0]
+        heading='**1. '+self.name+' '+p['office_display']+' — 제안**<br>'
+        self.assertIn(heading,report)
+        validate_choice_heading(self.s,self.event()['choices'][0],1,heading)
+        with self.assertRaises(ValueError):
+            validate_choice_heading(self.s,self.event()['choices'][0],1,'**1. '+self.name+' — 제안**<br>')
     def test_missing_fields_not_filled_with_invention(self):
         e=self.event();del e['choices'][0]['bonus_basis']
         with self.assertRaises(KeyError):render_events(self.s,[e])

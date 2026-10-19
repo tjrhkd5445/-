@@ -1,6 +1,7 @@
 import copy,sys,tempfile,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'outputs'))
+from game_fixture import baseline_state
 from 게임자료 import load
 from 작전보정 import calculate,validate_project
 from 전쟁계획 import declare,register_plan
@@ -9,7 +10,7 @@ from war_fixture import stage
 
 class OperationModifier(unittest.TestCase):
     def setUp(self):
-        self.s=load();self.step=stage();self.p={'id':'작전','name':'일본 전쟁','enemy':'일본','project_type':'war_campaign','status':'진행 중','completed_stages':[],'stages':[self.step],'attacker_side':'player','airfields':[],'fixed_enemy_bonus_review':[],'attacker_endurance':6}
+        self.s=baseline_state();self.step=stage();self.p={'id':'작전','name':'일본 전쟁','enemy':'일본','project_type':'war_campaign','status':'진행 중','completed_stages':[],'stages':[self.step],'attacker_side':'player','airfields':[],'fixed_enemy_bonus_review':[],'attacker_endurance':6}
         self.s['projects'].append(self.p);self.e={'event_kind':'war','war_project_id':'작전','stage_number':1}
     def test_unlimited_equipment_and_total_no_duplicate(self):
         self.s['national']['육군']=1000
@@ -62,11 +63,17 @@ class OperationModifier(unittest.TestCase):
         self.e['stage_number']=2
         with self.assertRaises(ValueError):calculate(self.s,self.e)
     def test_war_document_is_derived_and_other_md_untouched(self):
-        s=load();declare(s,{'enemy':'일본','final_goal':'시험 목표','enemy_force_estimate':{'divisions':20,'personnel':200000,'ships':{'전함':2},'aircraft':{'전투기':24}}})
+        s=baseline_state()
+        declaration={'enemy':'일본','final_goal':'시험 목표','enemy_force_estimate':{'divisions':20,'personnel':200000,'ships':{'전함':2},'aircraft':{'전투기':24}}}
         with tempfile.TemporaryDirectory() as tmp:
             folder=Path(tmp)/'현재 사용 폴더';folder.mkdir()
             forbidden=folder/'설정집.md';forbidden.write_text('유지')
-            export(s,tmp);path=folder/'1931년 일본전쟁.md';self.assertIn('단계표',path.read_text())
+            self.assertEqual(export(s,tmp),[])
+            self.assertEqual(list(folder.glob('*전쟁.md')),[])
+            declare(s,declaration)
+            path=folder/f"{s['period']['year']}년 일본전쟁.md"
+            self.assertEqual(export(s,tmp),[path.name])
+            self.assertIn('단계표',path.read_text())
             p=register_plan(s,{'campaign_id':s['peace_state']['campaign']['id'],'user_instruction':'협의 확정','final_goal':'시험 목표','critical_objectives':['시험 목표'],'route':['목표도시'],'stages':[stage()]})
             export(s,tmp);self.assertIn('작전 단계',path.read_text());self.assertIn('우리 투입 전력',path.read_text())
             self.assertEqual(forbidden.read_text(),'유지')

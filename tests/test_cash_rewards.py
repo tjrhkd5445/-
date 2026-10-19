@@ -1,6 +1,7 @@
 import copy,sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'outputs'))
+from game_fixture import baseline_state
 from 게임자료 import load,digest
 from 현금보상 import income,validate,validate_consideration
 from 선택지표시 import expected_effect
@@ -9,7 +10,9 @@ from 판정지원 import mechanical_basis
 from 부담보상 import profile
 
 class CashRewards(unittest.TestCase):
-    def setUp(self):self.s=load()
+    def setUp(self):
+        self.s=baseline_state()
+        self.s['national']['현금']=1
     def test_income_table_no_burden_or_dice_multiplier(self):
         for g,n in [('초실패',0),('대실패',0),('실패',0),('성공',1),('대성공',2),('초성공',3)]:
             self.assertEqual(income(self.s,{'cash_reward':True,'burden_profile':{'points':3}},g),n)
@@ -29,6 +32,13 @@ class CashRewards(unittest.TestCase):
             self.assertEqual(j['grade'],g);self.assertEqual(result['national']['현금'],self.s['national']['현금']-1+n)
             self.assertEqual(j['cash_change']['after'],result['national']['현금'])
         self.assertEqual(digest(self.s),before)
+    def test_unfunded_cost_is_blocked_without_changing_state(self):
+        from 수치효과 import pay
+        state=copy.deepcopy(self.s);state['national']['현금']=0
+        before=digest(state)
+        with self.assertRaisesRegex(ValueError,'승인된 재원이 부족'):
+            pay(state,1)
+        self.assertEqual(digest(state),before)
     def test_display_income_and_cost_separately(self):
         out=expected_effect(self.s,{'interaction_type':'nonopposed'},{'bonus_basis':{},'effect_plan':{'cash_cost':1,'cash_reward':True}})
         self.assertEqual(out,'현금 1 소모 / 현금 +1~3')

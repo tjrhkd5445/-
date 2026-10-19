@@ -1,10 +1,11 @@
 from 상시생산 import project_view
 """확정 데이터를 고정 보고틀에 표시한다. 보고 생성 중 계산/추첨/상태수정 없음."""
+from 대사검수 import dialogue_errors
 from pathlib import Path
 import re
 from 게임자료 import ROOT,known
 from 출력틀 import fill
-from 선택지표시 import choice_display,actual_opponent_bonus
+from 선택지표시 import choice_display,actual_opponent_bonus,validate_choice_heading,cost_period_display
 from 판정유형 import validate_interaction,has_actual_opponent
 
 def korean_speech_errors(speech):
@@ -101,11 +102,16 @@ def automatic_reports(records):
 def render_events(state,events=None):
     rows=[]
     for e in events if events is not None else state['current_events']:
+        if state['period']['turn'] >= state['rules'].get('character_dialogue',{}).get('effective_from_turn',10**9):
+            for item in [e]+e['choices']:
+                if dialogue_errors(item.get('speech','')):raise ValueError('인물 대사에 진행자 관점 표현 혼입')
         if has_actual_opponent(e):validate_interaction(state,e)
         if len(e['choices'])!=3:raise ValueError('사건 선택지는 3개')
         choices=[]
         for i,c in enumerate(e['choices'],1):
-            choices.append(fill('choice',number=i,**{k:cell(v) for k,v in choice_display(state,e,c).items()}))
+            rendered=fill('choice',number=i,cost_period=cost_period_display(c),**{k:cell(v) for k,v in choice_display(state,e,c).items()})
+            validate_choice_heading(state,c,i,rendered)
+            choices.append(rendered)
         actual=e.get('actual_opponent')
         opponent=''
         if actual:

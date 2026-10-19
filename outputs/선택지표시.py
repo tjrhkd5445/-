@@ -1,6 +1,26 @@
 """선택지 구조값을 표시문으로 변환. 추첨·추론·상태변경 없음."""
 from 판정유형 import is_war
 
+def cost_period_display(choice):
+    """공개 사업안의 기본값과 최소값을 함께 표시한다. 기간 단위는 분기."""
+    plan=choice['effect_plan']
+    if plan.get('stage')!='project_start':return ''
+    spec=plan['project_spec'];cash=spec['cash'];schedule=spec['schedule']
+    return (f"**비용·기간:** 현금 {cash['base']} (최소 {cash['min']}) / "
+            f"{schedule['base']}분기 (최소 {schedule['min']}분기)<br>")
+
+def validate_choice_heading(state,choice,number,rendered):
+    """보고자와 제안자가 같아도 이름·현직책·파벌을 생략하지 않는다."""
+    person=next(p for p in state['portraits'] if p['name']==choice['proposer_name'])
+    office=person['office_display']
+    party=person.get('faction')
+    if not office or not party or party not in office:
+        raise ValueError('선택지 제안자의 현직책·파벌 표시 누락')
+    def escape(value):return str(value).replace('|',r'\|').replace('\n','<br>')
+    expected=f"**{number}. {escape(person['name']+' '+office)} — {escape(choice['title'])}**<br>"
+    if not rendered.startswith(expected):
+        raise ValueError('선택지 제목은 번호·이름·현직책·파벌·제목을 모두 표시해야 합니다')
+
 def expected_effect(state,event,choice):
     plan=choice['effect_plan'];parts=[]
     if is_war(event):

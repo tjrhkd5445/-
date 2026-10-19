@@ -11,13 +11,17 @@
     "즉시 보상은 공개된 부담 점수별 성과 크기를 예상효과에 표시·현금 유료표와 중복 가산 없음·기타 부담은 플레이어 직접 명시만.",
     "현금 보상 선택지는 예상효과에 현금 +1~3 표시·지출과 구분·성공등급별 고정수입·부담 주사위/감쇠 적용 없음.",
     "기본 판정 보고는 결과대사 뒤 저장 주사위·총보정·난이도가감·양측 최종값·차이→등급을 표시하고, 각 기본보정/빠진 명시보정/수치상태결과를 유지한다.",
-    "판정 결과는 result 단일 상세틀 사용·보고자 대사→판정 비교식→필요시 채택안→각 기본보정→빠진 명시보정→작전보정(해당시)→수치상태결과·현금 전후 유지. 별도 간략틀 없음."
+    "판정 결과는 result 단일 상세틀 사용·보고자 대사→판정 비교식→필요시 채택안→각 기본보정→빠진 명시보정→작전보정(해당시)→수치상태결과·현금 전후 유지. 별도 간략틀 없음.",
+    "모든 선택지 제목은 번호. 이름 현직책·정치파벌 — 제목 형식으로 표시한다. 보고자와 제안자가 같은 경우도 이름만으로 축약하지 않는다. 공통 render_events 출력 직전 validate_choice_heading으로 전체 표기를 검수한다.",
+    "장기 선택지는 비용·기간 줄에 기본 비용 옆 최소 비용, 기본 기간 옆 최소 기간을 반드시 병기한다. project_spec.cash/schedule의 base/min을 사용하고 기간은 분기로 표시한다.",
+    "250턴부터 인물 대사는 세계 내 확인 정보·판단·건의만 표현한다. 진행자 설명은 대사 밖에 둔다. 미확인 사건·보고를 새로 만들지 않는다. 공통 대사검수는 새 사건 출력 시 적용하며 249턴 및 과거 보고는 유지한다.",
+    "검수에 통과한 공통 보고 최종 출력은 채팅 최종 답변에 원문 그대로 전달한다. 대사·표·수식의 재작성·축약·재배열 금지. 오류는 입력/공통 출력부에서 고친 뒤 재출력·검수한다. 사용자 명시 형식변경과 일반 질문은 예외. 상세 규칙은 판정기준.json rules.report_delivery 참조."
   ],
   "templates": {
     "table": "| 보고자 | $title |\n|---|---|\n$rows",
     "row": "| $reporter | $content |",
     "event": "**$title**<br><br>“$speech”$actual_opponent<br><br>$choices",
-    "choice": "**$number. $proposer — $title**<br>[$mode / $difficulty / $opposition]<br>“$speech”<br>**보정 기준** $basis<br>**예상효과:** $expected_effect",
+    "choice": "**$number. $proposer — $title**<br>[$mode / $difficulty / $opposition]<br>“$speech”<br>$cost_period**보정 기준** $basis<br>**예상효과:** $expected_effect",
     "actual_opponent": "<br><br>**실제 상대:** $name<br>**실패 피해:** $failure_effect<br>**상대 보정 기준:** $bonuses → $bonus_values = $bonus_total",
     "result": "**$heading**<br><br>$speech$comparison$adoption$bonuses<br><br>**빠진 명시 보정**<br>$excluded$operation<br><br>**수치·상태 결과**<br>$changes",
     "completion": "**$project — 완료판정 $grade**<br><br>“$speech”<br><br>$judgment<br><br>**완료 상태** $status<br>**수치·상태 결과**<br>$changes",

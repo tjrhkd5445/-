@@ -55,6 +55,11 @@ def changes_text(changes):return ' · '.join(f"{c['target']} **{c['before']}→{
 
 def validate_events(state,events,required_fields=None):
     from 보고출력 import korean_speech_errors
+    from 대사검수 import dialogue_errors
+    if state['period']['turn'] >= state['rules'].get('character_dialogue',{}).get('effective_from_turn',10**9):
+        for event in events:
+            for item in [event]+event.get('choices',[]):
+                if dialogue_errors(item.get('speech','')):raise ValueError('인물 대사에 진행자 관점 표현 혼입')
     if not isinstance(events,list) or not events:raise ValueError('한 번에 구성한 사건 목록 필요')
     ids=set();people={p['name']:p for p in state['portraits']};covered=set()
     for e in events:
@@ -276,7 +281,7 @@ def evaluate_case(state,event,action,draws):
     j={'id':e['id'],'field':e['field'],'choice':action['choice'],'reporter':c['proposer_name'],'grade':g,'interaction_type':e['interaction_type'],
        'player_die':roll,'die_sides':die_sides,'player_basic_bonuses':basic,'player_bonus_sum':bonus,'difficulty_adjustment':difficulty,'player_final':final,
        'opponents':opponents,'excluded_bonuses':excluded,'changes':changes,'sovereign_explicit':bool(action.get('sovereign')),
-       'input_signature':digest(action),'office_display_at_turn':people[c['proposer_name']]['office_display'],'speech':f"폐하, {c['title']} 안의 판정은 {g}입니다.",
+       'input_signature':digest(action),'office_display_at_turn':people[c['proposer_name']]['office_display'],'speech':f"폐하, {c['title']} 안의 처리 경과를 보고드립니다.",
        'cash_change':{'before':initial_cash,'after':state['national']['현금']},'reserve_change':{'before':initial_reserve,'after':state['reserve']['score']}}
     if is_war(e):j.update(event_kind='war',result_rule='war_stage_v2',operation_modifier=operation)
     if die_sides==20:j['dc']=c['dc']
@@ -319,7 +324,7 @@ def automatic_settlements(state,draws):
     rows=[];period=state['period'];label=period_label(period);turn=period['turn'];q=period['quarter']
     if q==1:
         state,changes=apply_foreign_annual_growth(state)
-        rows.append({'id':f'foreign-growth-{period["year"]}','kind':'foreign_growth','reporter':reporter(state,'외무대신'),'speech':'폐하, 외국의 연간 국정 성장을 반영했습니다.','changes':changes})
+        rows.append({'id':f'foreign-growth-{period["year"]}','kind':'foreign_growth','reporter':reporter(state,'외무대신'),'speech':'폐하, 각국의 지난 한 해 국력 변화를 정리하여 보고드립니다.','changes':changes})
     if q==2:
         cash=state['cash_system'];yearkey=f"{period['year']}Q2"
         if cash.get('last_income_period')!=yearkey:
@@ -358,7 +363,7 @@ def automatic_settlements(state,draws):
             rows.append({'id':ident+':'+label,'kind':'periodic','reporter':who,'speech':'폐하, 공군 정기교육 평가를 마쳤습니다.','changes':changes,'judgment':j})
         else:
             if g in SUCCESS:apply_public_updates(state,plan)
-            record={'id':ident+':'+label,'kind':'completion','reporter':who,'project':p['name'],'grade':g,'speech':f"폐하, {p['name']} 사업의 완료검증은 {g}입니다.",'status':'완료' if g in SUCCESS else '완료검증 실패·자동연장 없음','changes':changes,'judgment':j}
+            record={'id':ident+':'+label,'kind':'completion','reporter':who,'project':p['name'],'grade':g,'speech':f"폐하, {p['name']} 사업의 검수 결과를 보고드립니다.",'status':'완료' if g in SUCCESS else '완료검증 실패·자동연장 없음','changes':changes,'judgment':j}
             rows.append(record)
             block=state['completed_project_records'][-1];block['projects'].append({'id':ident,'name':p['name'],'completion_turn':turn,'grade':g,'status':record['status']})
             state['projects']=[x for x in state['projects'] if x['id']!=ident]
