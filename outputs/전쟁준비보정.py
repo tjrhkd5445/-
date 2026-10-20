@@ -23,3 +23,13 @@ def consume(state,key):
     entry=next(b for b in state['explicit_bonuses'] if b['keyword']=='중국전쟁')
     if key in entry['used']:raise ValueError('이미 사용한 중국전쟁 준비 보정')
     entry['used'].append(key)
+
+
+def award_from_event(state,event,choice,grade):
+    award=choice.get('effect_plan',{}).get('campaign_preparation_award')
+    if not award or grade not in ('성공','대성공','초성공'):return
+    if event.get('event_kind')!='special' or award.get('scope')!='china-war-planning250':raise ValueError('준비계획 특별사건만 보정 조건을 확정할 수 있음')
+    entry=next(b for b in state['explicit_bonuses'] if b['keyword']=='중국전쟁')
+    allowed={'supply_front1_stage8','supply_front2_stage7'}
+    if set(award.get('conditions',[]))!=allowed or not award.get('evidence'):raise ValueError('정저우·우한 계획 근거 필요')
+    for key in allowed:entry['verified_bottlenecks'][key]={'verified':True,'evidence':award['evidence'],'source_event':event['id'],'grade':grade,'verification_basis':'사용자 승인: 작전계획 논의 성공 이상으로 적용조건 충족'}

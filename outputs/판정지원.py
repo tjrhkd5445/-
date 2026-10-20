@@ -70,6 +70,12 @@ def named_bonuses(state,reviews,event=None,action=None):
             from 전쟁준비보정 import eligible
             if not eligible(state,event,action):excluded.append(item['keyword']);continue
         mods[item['keyword']]=require_number(registry[item['keyword']]['bonus'],item['keyword']+' 유효보정')
+    automatic=registry.get('중국전쟁',{})
+    if automatic.get('automatic'):
+        from 전쟁준비보정 import eligible
+        if eligible(state,event,action):
+            mods['중국전쟁']=automatic['bonus']
+            excluded=[x for x in excluded if x!='중국전쟁']
     cap=state['rules']['capacity_bonus_system']['compression']['event_cap'];overflow=max(0,sum(mods.values())-cap)
     if overflow:mods['역량 합계 상한 조정']=-overflow
     return mods,excluded

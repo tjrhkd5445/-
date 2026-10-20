@@ -68,6 +68,7 @@ def expected_effect(state,event,choice):
     if kind=='actual_opposition' and not is_war(event):
         country=event['actual_opponent'].get('country');delta={'hardline':-1,'negotiate':1,'avoid':0}.get(choice.get('stance'),0)
         if country and delta:parts.append(f'{country} 태도 {delta:+}')
+    if plan.get('campaign_preparation_award'):parts.append('성공 이상: 중국전쟁 정저우·우한 보급차단 +1 각각1회 조건 충족')
     # 특수 달성명은 실제 성공 시 상태변경 경로에만 붙인다. 별도 서술문을 만들지 않는다.
     for update in plan.get('state_updates',[]):
         if update.get('achievement'):parts.append(update['achievement']+' 달성')

@@ -36,6 +36,22 @@ class WarPreparation(unittest.TestCase):
         self.assertIsNone(eligible(self.s,e,{'choice':1}))
         self.p['preparation_scope']='other'
         self.assertIsNone(eligible(self.s,e,{'choice':1}))
+    def test_automatic_bonus_does_not_require_named_review(self):
+        e=self.event('front1',8,{'supply_interdiction':True})
+        self.entry['automatic']=True
+        self.entry['verified_bottlenecks']['supply_front1_stage8']={'verified':True,'evidence':'시험 확인'}
+        self.assertEqual(named_bonuses(self.s,[],e,{'choice':1})[0],{'중국전쟁':1})
+        consume(self.s,'supply_front1_stage8')
+        self.assertEqual(named_bonuses(self.s,[],e,{'choice':1})[0],{})
+    def test_plan_success_unlocks_both_and_failure_does_not(self):
+        from 전쟁준비보정 import award_from_event
+        e={'id':'test-plan','event_kind':'special'}
+        c={'effect_plan':{'campaign_preparation_award':{'scope':'china-war-planning250','conditions':['supply_front1_stage8','supply_front2_stage7'],'evidence':'시험 계획 성공'}}}
+        self.entry['verified_bottlenecks']={}
+        award_from_event(self.s,e,c,'실패')
+        self.assertEqual(self.entry['verified_bottlenecks'],{})
+        award_from_event(self.s,e,c,'성공')
+        self.assertEqual(set(self.entry['verified_bottlenecks']),{'supply_front1_stage8','supply_front2_stage7'})
     def test_expiry_and_shared_cap(self):
         e=self.event('front1',8,{'supply_interdiction':True})
         self.entry['verified_bottlenecks']['supply_front1_stage8']={'verified':True,'evidence':'시험용 확인 자료'}

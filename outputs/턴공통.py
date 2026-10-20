@@ -46,6 +46,7 @@ def state_fingerprint(state,actions=None):
         elif isinstance(value,list):
             for item in value:collect(item)
     collect(actions);collect(state.get('current_events',[]));collect(state.get('projects',[]))
+    named.update(x['keyword'] for x in state.get('explicit_bonuses',[]) if x.get('automatic'))
     snapshot={k:state.get(k) for k in keys}
     snapshot['used_capacities']={x['keyword']:{k:x.get(k) for k in ('bonus','active','scope','activity_types','kind','used','verified_bottlenecks')} for x in state.get('explicit_bonuses',[]) if x['keyword'] in named}
     snapshot['used_people']={x['name']:{k:x.get(k) for k in ('office','faction')} for x in state.get('portraits',[]) if x['name'] in people}
@@ -288,6 +289,8 @@ def evaluate_case(state,event,action,draws):
             if country and stance in ['hardline','negotiate','avoid']:
                 f=next(f for f in state['foreign'] if f['country']==country);before=f['attitude'];f['attitude']=max(0,min(100,before+{'hardline':-1,'negotiate':1,'avoid':0}[stance]));changes.append({'target':country+' 태도','before':before,'after':f['attitude']})
         state,authority=apply_national(state,'황권',1 if g in SUCCESS else -1);changes.append(authority)
+    from 전쟁준비보정 import award_from_event
+    award_from_event(state,e,c,g)
     j={'id':e['id'],'field':e['field'],'choice':action['choice'],'reporter':c['proposer_name'],'grade':g,'interaction_type':e['interaction_type'],
        'player_die':roll,'die_sides':die_sides,'player_basic_bonuses':basic,'player_bonus_sum':bonus,'difficulty_adjustment':difficulty,'player_final':final,
        'opponents':opponents,'excluded_bonuses':excluded,'changes':changes,'sovereign_explicit':bool(action.get('sovereign')),

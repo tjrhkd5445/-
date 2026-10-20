@@ -1,13 +1,13 @@
 {
   "schema_version": "recovery-246-v1",
   "period": {
-    "turn": 251,
+    "turn": 252,
     "year": 1932,
-    "quarter": 3,
-    "phase": "판정 완료"
+    "quarter": 4,
+    "phase": "선택 대기"
   },
   "last_completed_turn": 251,
-  "active_ledger_turn": 251,
+  "active_ledger_turn": 252,
   "score_ceiling": 500,
   "national": {
     "황권": 400,
@@ -20,7 +20,7 @@
     "기술": 410,
     "해군": 279,
     "교육": 351,
-    "공군": 194
+    "공군": 201
   },
   "reserve": {
     "score": 0,
@@ -518,98 +518,6 @@
         "automatic_sovereign": false
       },
       "saved_bonus_signature": "e9b0b1b837e9843630dbddb931d07537f783a90bfe4644aa002a09c9e629ea7c"
-    },
-    {
-      "id": "legacy-aircraft-retrofit248",
-      "name": "집중 개조 — 연 100% 기준",
-      "objective": "기존 구기종만 검수 후 신형 성능으로 전환·신규 생산과 별도",
-      "completion_condition": "연차별 전환 검수 및 승인된 구기종 잔여 소진. 총 대수 증가 없음",
-      "completion_base_dc": 17,
-      "project_type": "aircraft_retrofit",
-      "retrofit_plan": {
-        "initial_stock": {
-          "fighter": 211,
-          "bomber": 72
-        },
-        "annual_rate_percent": 100,
-        "annual_quantities_by_grade": {
-          "성공": {
-            "fighter": 211,
-            "bomber": 72
-          },
-          "대성공": {
-            "fighter": 211,
-            "bomber": 72
-          },
-          "초성공": {
-            "fighter": 211,
-            "bomber": 72
-          }
-        },
-        "failure_quantities": {
-          "fighter": 0,
-          "bomber": 0
-        },
-        "annual_interval_quarters": 4,
-        "annual_additional_cash": 0,
-        "planned_years": 1,
-        "total_count_invariant": true,
-        "fractional_carry": true,
-        "stock_basis": "착수 시 승인 구기종 재고·종료 시 잔여 한도",
-        "annual_judgment": "D20 대 저장 DC·정치파벌·태도 없는 전쟁 중간판정으로 대체하지 않음",
-        "new_radius_km": {
-          "fighter": 300,
-          "bomber": 500
-        }
-      },
-      "status": "진행 중",
-      "start": "1931년4분기",
-      "start_turn": 248,
-      "duration": 4,
-      "reward_duration_quarters": 4,
-      "due": "1932년4분기",
-      "paid_cost": 4,
-      "effect_plan": {
-        "targets": [
-          {
-            "domain": "national",
-            "target": "공군"
-          }
-        ]
-      },
-      "completion_automatic_bonus_basis": {
-        "national_fields": [
-          "공군",
-          "기술"
-        ],
-        "political_faction": "친미파",
-        "cooperating_countries": [],
-        "cooperating_country_count": 0
-      },
-      "player_named_bonuses": [
-        "항공작전·운항 역량",
-        "군수생산·국산화 역량",
-        "산업·자원 생산 역량"
-      ],
-      "reporter": "강인아",
-      "saved_bonus_assessment": [
-        {
-          "keyword": "항공작전·운항 역량",
-          "apply": false,
-          "reason": "정비공장 개조사업 착수이며 항공작전·실제 운항을 실행하지 않음"
-        },
-        {
-          "keyword": "군수생산·국산화 역량",
-          "apply": true,
-          "reason": "국내 군용기 개조·신형 성능 전환 공정"
-        },
-        {
-          "keyword": "산업·자원 생산 역량",
-          "apply": true,
-          "reason": "기존 기체를 개조하는 산업 생산공정과 작업 설비 조직"
-        }
-      ],
-      "saved_bonus_signature": "c752486c31e94dd6cc084ff02c8d6ba4a70d3d91f12c0e1a5c98927b34ceccb9"
     }
   ],
   "portraits": [
@@ -2227,7 +2135,7 @@
       "readiness_policy": "현재 중국전쟁의 계획 추정으로 고정·전투마다 임의 재추정 금지·생산/배속/보급/정비 변화가 확정된 경우만 갱신",
       "loss_policy": "가동률은 해당 임무 사용 가능 비율·손실/재고 차감/영구 소모 아님·기존 손실규칙 유지"
     },
-    "china_war_preparation_bonus": "explicit_bonuses 중국전쟁 항목·고정+1·전쟁2/2단계 항공지원1회·전쟁1/8단계 정저우 및 전쟁2/7단계 우한 보급차단 각각1회. 지정 조건 확인 후 명시보정+5상한 포함·전쟁종료 만료·상시역량 구성 수 재계산 제외."
+    "china_war_preparation_bonus": "중국전쟁 고정+1·조건부 자동적용·사용자명시 불필요·기존 명시보정 합계+5 안에 포함. 전쟁2/2단계 항공지원1회·정저우 전쟁1/8단계 및 우한 전쟁2/7단계 보급차단 각각1회. 사용자가 추가한 작전계획 특별사건은 선택안 판정 성공 이상 시 두 병목 적용조건 충족으로 확정. 현재 선택 대기이므로 아직 두 병목을 확정하지 않음. 전쟁 종료 만료."
   },
   "explicit_bonuses": [
     {
@@ -2608,7 +2516,7 @@
         "251턴 군3: 연운항 교두보 항공지원 준비",
         "251턴 특략2: 중국군 철도·수운 보급 병목 분석"
       ],
-      "scope": "중국전쟁 전용 조건부 +1. 기존23개 상시역량과 별도 고정값이며 구성개수로 재산정하지 않음. 명시할 때만 적용·명시보정 합계+5 안에 포함. 적용처마다 최초 적격 판정1회 사용 후 소진·후퇴/재도전으로 재생성 없음. 전쟁 종료 시 미사용분 만료. 적 장비/보급/병력 자동감소 없음.",
+      "scope": "중국전쟁 전용 조건부 +1. 기존23개 상시역량과 별도 고정값이며 구성개수로 재산정하지 않음. 조건 충족 시 자동 적용·사용자 명시 불필요·다른 명시역량과 공유하는 합계+5 안에 포함. 적용처마다 최초 적격 판정1회 사용 후 소진·후퇴/재도전으로 재생성 없음. 전쟁 종료 시 미사용분 만료. 적 장비/보급/병력 자동감소 없음.",
       "application_rows": [
         [
           "교두보 항공지원 준비 +1",
@@ -2628,7 +2536,8 @@
       ],
       "used": [],
       "verified_bottlenecks": {},
-      "source_turn": 251
+      "source_turn": 251,
+      "automatic": true
     }
   ],
   "negative_bonuses": [
@@ -10251,9 +10160,912 @@
         "china-weakness251:effect:target:0:D2": 2,
         "china-weakness251:faction:D1": 1
       }
+    },
+    "turn252": {
+      "turn": 252,
+      "status": "선택 대기",
+      "judgments": [],
+      "automatic": [
+        {
+          "id": "legacy-aircraft-retrofit248:1932년4분기",
+          "kind": "completion",
+          "reporter": "강인아",
+          "project": "집중 개조 — 연 100% 기준",
+          "grade": "대성공",
+          "speech": "폐하, 집중 개조 — 연 100% 기준 사업의 검수 결과를 보고드립니다.",
+          "status": "완료",
+          "changes": [
+            {
+              "target": "공군",
+              "before": 194,
+              "after": 201,
+              "change": 7
+            }
+          ],
+          "judgment": {
+            "id": "legacy-aircraft-retrofit248:1932년4분기",
+            "interaction_type": "nonopposed",
+            "die_sides": 20,
+            "player_die": 6,
+            "player_basic_bonuses": {
+              "공군": 2,
+              "기술": 5,
+              "친미파": 4
+            },
+            "player_bonus_sum": 16,
+            "player_final": 22,
+            "dc": 17,
+            "grade": "대성공",
+            "excluded_bonuses": [
+              "항공작전·운항 역량"
+            ],
+            "changes": [
+              {
+                "target": "공군",
+                "before": 194,
+                "after": 201,
+                "change": 7
+              }
+            ],
+            "reporter": "강인아"
+          }
+        }
+      ],
+      "events": [],
+      "rolls": {
+        "complete:legacy-aircraft-retrofit248:1932년4분기:D20": 6,
+        "complete-effect:legacy-aircraft-retrofit248:1932년4분기:target:0:D8": 7,
+        "field-type:정:D2": 1,
+        "field-type:경:D2": 2,
+        "field-type:외:D2": 2,
+        "field-type:군:D2": 2,
+        "field-type:해:D2": 1
+      }
     }
   },
-  "current_events": [],
+  "current_events": [
+    {
+      "id": "us-transition252",
+      "field": "정",
+      "title": "역사·정치 — 미국 정권교체와 대외정책 조정",
+      "topic_key": "역사·정치 — 미국 정권교체와 대외정책 조정",
+      "reporter": "한도연",
+      "speech": "폐하, 미국 대통령 선거에서 루스벨트가 당선됐습니다. 새 행정부의 정책이 확정되기 전에 우리 부처의 교섭 원칙과 민간 계약 보호 방침을 정리해야 합니다.",
+      "interaction_type": "policy_competition",
+      "event_kind": "history",
+      "choices": [
+        {
+          "proposer_name": "한도연",
+          "title": "기존 합의 이행·부처 공동 대응",
+          "speech": "폐하, 기존 합의를 이행하면서 부처별 요청을 하나로 모아 새 행정부에 일관되게 전달하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "외교",
+              "교육"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "외교"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.us_transition252",
+                "value": "기존 합의·부처 공동 대응",
+                "achievement": "기존 합의 이행·부처 공동 대응"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "서윤경",
+          "title": "통상·결제 계약 영향 점검",
+          "speech": "폐하, 예상만으로 계약을 바꾸지 말고 통상과 결제조건에 미칠 영향을 먼저 점검하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "외교"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "산업·상업"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.us_transition252",
+                "value": "통상·결제 계약 점검",
+                "achievement": "통상·결제 계약 영향 점검"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "박은채",
+          "title": "학술·교육 교류 창구 유지",
+          "speech": "폐하, 기존 학술·교육 교류 창구를 유지하고 새 정책이 나오는 대로 해당 기관과 확인하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "교육",
+              "외교"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "교육"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.us_transition252",
+                "value": "학술·교육 창구 유지",
+                "achievement": "학술·교육 교류 창구 유지"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ],
+      "history_candidate_id": "history-19321108"
+    },
+    {
+      "id": "winter-coal252",
+      "field": "경",
+      "title": "경제 — 겨울철 민수 석탄 납품의 검수 조건",
+      "topic_key": "경제 — 겨울철 민수 석탄 납품의 검수 조건",
+      "reporter": "서윤경",
+      "speech": "폐하, 석탄 납품업체가 겨울 수송을 이유로 검수 전 대금 지급을 요구합니다. 수량·품질 확인과 민수 공급을 함께 지킬 조건이 필요합니다.",
+      "interaction_type": "actual_opposition",
+      "event_kind": "general",
+      "choices": [
+        {
+          "proposer_name": "서윤경",
+          "title": "검수 단위 분할·확인분만 지급",
+          "speech": "폐하, 납품을 작은 단위로 나눠 검수하고 확인된 물량에 대해서만 대금을 지급하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "기술"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "산업·상업"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.winter_coal252",
+                "value": "분할검수·확인분 지급",
+                "achievement": "검수 단위 분할·확인분만 지급"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "차도희",
+          "title": "도착·중량 공동기록으로 정산",
+          "speech": "폐하, 출발과 도착의 중량·수송 기록을 대조해 실제 인도된 물량만 정산하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "기술"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "산업·상업"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.winter_coal252",
+                "value": "도착·중량 대조정산",
+                "achievement": "도착·중량 공동기록으로 정산"
+              }
+            ],
+            "cash_reward": true
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "홍예진",
+          "title": "취약가구 공급 우선·손실분 분리",
+          "speech": "폐하, 취약가구 공급분을 우선 확인하고 운송손실 분쟁은 분리해 납품 전체가 지연되지 않게 하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "민심",
+              "산업·상업"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "민심"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.winter_coal252",
+                "value": "취약가구 우선·운송분쟁 분리",
+                "achievement": "취약가구 공급 우선·손실분 분리"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ],
+      "actual_opponent": {
+        "name": "석탄 납품업체 협의체",
+        "action": "겨울 수송 부담을 이유로 검수 전 대금 지급 요구",
+        "failure_effect": "선지급 제한 요구 후퇴·검수와 공급 조정이 불리해짐",
+        "bonus_basis": {
+          "national_fields": [
+            "산업·상업",
+            "민심"
+          ],
+          "political_faction": "보수당"
+        }
+      }
+    },
+    {
+      "id": "hongkong-neutral252",
+      "field": "외",
+      "title": "외교 — 홍콩 불점령 약속의 확인 절차",
+      "topic_key": "외교 — 홍콩 불점령 약속의 확인 절차",
+      "reporter": "윤태희",
+      "speech": "폐하, 영국 측은 홍콩 불점령 약속에 대해 통항·연락 지원을 무제한 군사 이용 허가로 해석하지 말라는 명시적 보장을 요구합니다. 홍콩의 관할권을 바꾸는 협상은 아닙니다.",
+      "interaction_type": "actual_opposition",
+      "event_kind": "general",
+      "choices": [
+        {
+          "proposer_name": "윤태희",
+          "title": "불점령·군수기지화 금지 문안 확인",
+          "speech": "폐하, 기존 불점령과 군수기지화 금지 원칙을 명확히 확인하되 민간 통상과 영사 업무는 구분하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "외교",
+              "민심"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "외교"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.hongkong_neutral252",
+                "value": "불점령·군수기지화 금지 확인",
+                "achievement": "불점령·군수기지화 금지 문안 확인"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "stance": "negotiate",
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "이진아",
+          "title": "민간·영사·군사 이용의 범위 구분",
+          "speech": "폐하, 민간·영사 업무와 군사 이용을 구분하는 문안을 마련해 관할권 침해 우려를 줄이겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "외교",
+              "교육"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "외교"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.hongkong_neutral252",
+                "value": "민간·영사·군사 이용 구분",
+                "achievement": "민간·영사·군사 이용의 범위 구분"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "stance": "negotiate",
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "한도연",
+          "title": "해당 항만을 군사보급 계획에서 제외",
+          "speech": "폐하, 군사보급은 다른 적법한 거점으로 계획하고 홍콩의 민간 이용만 별도로 보장받겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "외교",
+              "산업·상업"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "외교"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.hongkong_neutral252",
+                "value": "홍콩 군사보급 제외",
+                "achievement": "해당 항만을 군사보급 계획에서 제외"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "stance": "negotiate",
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ],
+      "actual_opponent": {
+        "name": "영국 홍콩 관할당국",
+        "country": "영국",
+        "action": "통항·연락 조항을 무제한 군사 이용으로 확대하지 않는다는 보장 요구",
+        "failure_effect": "제시한 확인 문안·이용 구분의 수용 범위 후퇴",
+        "bonus_basis": {
+          "national_country": "영국",
+          "national_fields": [
+            "외교",
+            "해군"
+          ],
+          "political_faction": "친미파"
+        }
+      }
+    },
+    {
+      "id": "army-acceptance252",
+      "field": "군",
+      "title": "군사 — 군수 납품의 급행 인수와 안전검사",
+      "topic_key": "군사 — 군수 납품의 급행 인수와 안전검사",
+      "reporter": "정유진",
+      "speech": "폐하, 군수 납품업체가 개전 준비 일정을 이유로 일부 안전검사의 사후 실시를 요구합니다. 이미 보유한 장비 수량을 바꾸지 않고 이후 인수 절차를 정할 사안입니다.",
+      "interaction_type": "actual_opposition",
+      "event_kind": "general",
+      "choices": [
+        {
+          "proposer_name": "정유진",
+          "title": "핵심 안전검사 유지·서류만 병행",
+          "speech": "폐하, 핵심 안전검사는 인수 전에 마치고 서류 확인만 병행해 일정을 줄이겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "기술"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "육군"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.army_acceptance252",
+                "value": "안전검사 유지·서류 병행",
+                "achievement": "핵심 안전검사 유지·서류만 병행"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "김우린",
+          "title": "고장 위험부품 우선검사·분할 인수",
+          "speech": "폐하, 고장 위험부품을 우선 검사하고 합격한 묶음부터 분할 인수하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "기술"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "육군"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.army_acceptance252",
+                "value": "위험부품 검사·분할 인수",
+                "achievement": "고장 위험부품 우선검사·분할 인수"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "서하진",
+          "title": "항공 장비 비행안전 검사 분리",
+          "speech": "폐하, 항공 장비는 지상시험과 비행안전 검사를 분리해 확인하고 미검증 기체의 출격을 막겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "공군",
+              "기술"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "공군"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.army_acceptance252",
+                "value": "항공장비 안전검사 분리",
+                "achievement": "항공 장비 비행안전 검사 분리"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ],
+      "actual_opponent": {
+        "name": "군수 납품업체 협의체",
+        "action": "급행 인수를 위해 일부 안전검사 사후 실시 요구",
+        "failure_effect": "사전검사 유지 요구 후퇴·인수 일정과 안전 확인 조정 악화",
+        "bonus_basis": {
+          "national_fields": [
+            "산업·상업",
+            "기술"
+          ],
+          "political_faction": "보수당"
+        }
+      }
+    },
+    {
+      "id": "manchuria-complaints252",
+      "field": "해",
+      "title": "해외통치 — 만주 현지 치안인계의 주민 이의접수",
+      "topic_key": "해외통치 — 만주 현지 치안인계의 주민 이의접수",
+      "reporter": "윤태희",
+      "speech": "폐하, 만주정부의 기존 치안인계 협약을 시행하면서 주민이 부당한 단속이나 재산 인수에 이의를 낼 창구를 정비해야 합니다. 현지 주권·민정과 기존 감독 범위는 유지합니다.",
+      "interaction_type": "policy_competition",
+      "event_kind": "general",
+      "choices": [
+        {
+          "proposer_name": "윤태희",
+          "title": "현지 민정 접수·감독기관 교차확인",
+          "speech": "폐하, 현지 민정이 이의를 접수하고 감독기관은 인계기록과 적법성을 교차확인하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "외교",
+              "민심"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "외교"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.manchuria_complaints252",
+                "value": "현지접수·감독 교차확인",
+                "achievement": "현지 민정 접수·감독기관 교차확인"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "이진아",
+          "title": "증빙 반환·기한부 이의심사",
+          "speech": "폐하, 인수증과 반환 기록을 주민에게 제공하고 기한을 정해 이의를 심사하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "민심",
+              "교육"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "민심"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.manchuria_complaints252",
+                "value": "인수·반환증빙·기한심사",
+                "achievement": "증빙 반환·기한부 이의심사"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "차도희",
+          "title": "수송거점 민원·치안 사건 분리",
+          "speech": "폐하, 수송거점의 상업 민원과 치안 사건을 나눠 접수하고 서로 책임을 떠넘기지 못하게 하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "외교"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "산업·상업"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.manchuria_complaints252",
+                "value": "수송민원·치안 분리",
+                "achievement": "수송거점 민원·치안 사건 분리"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "china-chokepoint-plan252",
+      "field": "특전",
+      "title": "특별·작전 — 정저우·우한 보급 병목 차단계획",
+      "topic_key": "특별·작전 — 정저우·우한 보급 병목 차단계획",
+      "reporter": "김우린",
+      "speech": "폐하, 정저우의 철도 연결과 우한의 철도·수운 접점을 대상으로 차단계획을 구체화하겠습니다. 두 곳 모두 적 우회로와 우리 후속 보급을 구분해야 합니다. 검토가 성립하면 각 전선의 해당 단계에서 활용할 준비성과로 남기겠습니다.",
+      "interaction_type": "policy_competition",
+      "event_kind": "special",
+      "choices": [
+        {
+          "proposer_name": "김우린",
+          "title": "전철·수운 결절 동시 분석·복구팀 연계",
+          "speech": "폐하, 정저우의 철도 분기와 우한의 철도·수운 환적을 함께 분석하겠습니다. 우회 가능성과 우리 복구팀의 재사용 계획까지 맞춰 두 곳의 차단안을 만들겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "기술"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "육군"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.china_chokepoint_plan252",
+                "value": "정저우 철도·우한 환적 병목 및 복구 연계",
+                "achievement": "전철·수운 결절 동시 분석·복구팀 연계"
+              }
+            ],
+            "campaign_preparation_award": {
+              "scope": "china-war-planning250",
+              "conditions": [
+                "supply_front1_stage8",
+                "supply_front2_stage7"
+              ],
+              "evidence": "252턴 전철·수운 결절 동시 분석·복구팀 연계의 작전계획 검토 성공·사용자 승인 기준에 따라 정저우/우한 적용조건 충족"
+            }
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "이태연",
+          "title": "양측 접근로 확보·우회 증원 차단",
+          "speech": "폐하, 두 도시의 보급 접근로를 통제하고 우회 증원로를 함께 견제하는 계획을 세우겠습니다. 민간 통로와 일본군 실제 지배지역은 작전 대상에서 구분하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "외교"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "육군"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.china_chokepoint_plan252",
+                "value": "정저우·우한 접근로 및 우회 증원 차단",
+                "achievement": "양측 접근로 확보·우회 증원 차단"
+              }
+            ],
+            "campaign_preparation_award": {
+              "scope": "china-war-planning250",
+              "conditions": [
+                "supply_front1_stage8",
+                "supply_front2_stage7"
+              ],
+              "evidence": "252턴 양측 접근로 확보·우회 증원 차단의 작전계획 검토 성공·사용자 승인 기준에 따라 정저우/우한 적용조건 충족"
+            }
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "홍세린",
+          "title": "우한 수운·정저우 철도 시간차 봉쇄",
+          "speech": "폐하, 우한의 수운과 정저우의 철도 수송을 각 단계에 맞춰 시간차로 압박하는 계획을 만들겠습니다. 함선의 도달 가능성과 지상부대 연결을 확인해 실행수단을 구분하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "해군",
+              "육군"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "해군"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.china_chokepoint_plan252",
+                "value": "정저우 철도·우한 수운 시간차 차단",
+                "achievement": "우한 수운·정저우 철도 시간차 봉쇄"
+              }
+            ],
+            "campaign_preparation_award": {
+              "scope": "china-war-planning250",
+              "conditions": [
+                "supply_front1_stage8",
+                "supply_front2_stage7"
+              ],
+              "evidence": "252턴 우한 수운·정저우 철도 시간차 봉쇄의 작전계획 검토 성공·사용자 승인 기준에 따라 정저우/우한 적용조건 충족"
+            }
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ]
+    }
+  ],
   "scheduled_events": [],
   "next_turn_directives": [],
   "annual_context": {
@@ -10754,6 +11566,13 @@
           "completion_turn": 247,
           "grade": "성공",
           "status": "완료"
+        },
+        {
+          "id": "legacy-aircraft-retrofit248",
+          "name": "집중 개조 — 연 100% 기준",
+          "completion_turn": 252,
+          "grade": "대성공",
+          "status": "완료"
         }
       ]
     }
@@ -10905,46 +11724,48 @@
     }
   },
   "runtime": {
-    "revision": 11,
-    "seed": "07678a73f8125ba3649cb024935f588efa67cf21c959b9c8",
+    "revision": 12,
+    "seed": "0c3540b62a81b8812e40303233ebc03fbbba2afb909e755b",
     "work_items": {
       "war_events": [],
       "period": {
-        "turn": 251,
+        "turn": 252,
         "year": 1932,
-        "quarter": 3,
+        "quarter": 4,
         "phase": "사건 구성 중"
       },
       "required_fields": [
-        "중",
         "정",
         "경",
         "외",
-        "군"
+        "군",
+        "해"
       ],
       "history_candidates": [
         {
-          "id": "history-19320820",
-          "date": "1932-08-20",
+          "id": "history-19321002",
+          "date": "1932-10-02",
           "date_precision": "day",
-          "title": "오타와 제국특혜무역 협정",
-          "summary": "영국과 자치령들이 제국 안의 관세 특혜를 강화했다.",
-          "primary_field": "경제",
+          "title": "리튼 보고서 공개",
+          "summary": "국제연맹 조사단이 만주사변과 만주국 문제에 관한 보고서를 공개했다.",
+          "primary_field": "외교",
           "priority": 1,
-          "topic_key": "history-19320820",
-          "adaptation_checks": [],
+          "topic_key": "history-19321002",
+          "adaptation_checks": [
+            "중국·만주·대일관계의 게임 내 변경 확인"
+          ],
           "date_notes": [],
           "game_use": "해당 분기 관련 일반분야 사건의 대체 후보. 게임에서 성립하는 원인·당사자·영향만 사용. 정책·점수·전쟁·피해·기술을 자동 반영하지 않음."
         },
         {
-          "id": "history-19320909",
-          "date": "1932-09-09",
+          "id": "history-19321108",
+          "date": "1932-11-08",
           "date_precision": "day",
-          "title": "차코 전쟁 본격화",
-          "summary": "볼리비아와 파라과이 사이의 차코 지역 전쟁이 본격화했다.",
-          "primary_field": "군사",
+          "title": "루스벨트 미국 대통령 당선",
+          "summary": "대공황 대응을 내세운 루스벨트가 미국 대통령에 당선됐다.",
+          "primary_field": "정치",
           "priority": 1,
-          "topic_key": "history-19320909",
+          "topic_key": "history-19321108",
           "adaptation_checks": [],
           "date_notes": [],
           "game_use": "해당 분기 관련 일반분야 사건의 대체 후보. 게임에서 성립하는 원인·당사자·영향만 사용. 정책·점수·전쟁·피해·기술을 자동 반영하지 않음."
@@ -10953,32 +11774,25 @@
       "scheduled": [],
       "directives": [],
       "event_types": {
-        "중": "policy_competition",
         "정": "policy_competition",
         "경": "actual_opposition",
-        "외": "policy_competition",
-        "군": "policy_competition"
+        "외": "actual_opposition",
+        "군": "actual_opposition",
+        "해": "policy_competition"
       }
     },
     "start_rolls": {
-      "field-type:중:D2": 1,
+      "complete:legacy-aircraft-retrofit248:1932년4분기:D20": 6,
+      "complete-effect:legacy-aircraft-retrofit248:1932년4분기:target:0:D8": 7,
       "field-type:정:D2": 1,
       "field-type:경:D2": 2,
-      "field-type:외:D2": 1,
-      "field-type:군:D2": 1
+      "field-type:외:D2": 2,
+      "field-type:군:D2": 2,
+      "field-type:해:D2": 1
     },
-    "last_judgment_ids": [
-      "ottawa251",
-      "council-petition251",
-      "disaster-compensation251",
-      "neutral-diplomacy251",
-      "landing-survey251",
-      "war-finance251",
-      "china-weakness251"
-    ],
-    "prepared_events_signature": "9bf9da163d112c80e3470711be26833d100538098f03c0c8680d1c2955440b21",
-    "type_rolls": {},
-    "last_committed_signature": "b09803405d0b7d28dc53d095d67cc5e62fa97b5aa0809f45d0e4de00e9248419"
+    "last_judgment_ids": [],
+    "prepared_events_signature": "c51ab1cb695e8760e9e2c63d295dc711c37789f53cd4f77b877deae3644dd8c2",
+    "type_rolls": {}
   },
   "korea_japan_china_agreement250": {
     "id": "korea-japan-china-agreement250",
