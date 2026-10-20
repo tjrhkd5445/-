@@ -17,7 +17,7 @@ def render(state,source):
         head='# '+source['name']+' — 두 전선\n\n공유 전쟁지속력: '+str(source['attacker_endurance'])+' / 전체 상태: '+source['status']+'\n\n'
         return head+'\n\n'.join(render(state,front_view(source,f['id'])) for f in source['fronts'])
     enemy=source.get('enemy_force_estimate',{});ours=own_forces(state)
-    rows=['# '+text(source.get('name',source['enemy']+'전쟁')),'','최종 목표: '+text(source['final_goal']),'','원본은 판정기준.json입니다. 아래 수량은 전력 현황이며 함선·항공기 수량비를 보정에 사용하지 않습니다.','','## 전체 보유 전력','','| 진영 | 육군·해병 사단 | 병력 | 함종별 보유 | 기종별 보유 |','|---|---|---|---|---|']
+    rows=['# '+text(source.get('name',source['enemy']+'전쟁')),'','최종 목표: '+text(source['final_goal']),'','원본은 판정기준.json입니다. 장비 전력비 규칙이 등록된 전쟁은 실제 사용 가능한 배치 장비의 가중 전력비를 작전 보정에 반영합니다.','','## 전체 보유 전력','','| 진영 | 육군·해병 사단 | 병력 | 함종별 보유 | 기종별 보유 |','|---|---|---|---|---|']
     for name,f in [(source['enemy']+'(추정)',enemy),('대한제국',ours)]:rows.append('| '+name+' | '+' | '.join(text(f.get(k)) for k in ('divisions','personnel','ships','aircraft'))+' |')
     if source.get('stages'):
         rows+=['','## 작전 단계','','진군 루트: '+text(source['route']),'','| 단계 | 목표 | 적 투입 전력 | 우리 투입 전력 | 지형 | 공격자 지형 보정 | 군종 | 공군 지원 기지 |','|---|---|---|---|---|---:|---|---|']
@@ -26,7 +26,7 @@ def render(state,source):
                 f=step['forces'][side]
                 from 방어병력 import current_personnel
                 actual=current_personnel(source,step,side)
-                return f"{f['divisions']}사단 · 최초 {f['personnel']}명 / 현재 {actual}명 · 함선: {text(f['ships'])} · 항공기: {text(f['aircraft'])}"
+                return f"{f['divisions']}사단 · 최초 {f['personnel']}명 / 현재 {actual}명 · 전차: {text(f.get('tanks'))} · 함선: {text(f['ships'])} · 항공기: {text(f['aircraft'])} · 가동률: {text(f.get('equipment_readiness',{}))}"
             air=step.get('air_operations',{});bases=' · '.join({'player':'우리','enemy':'적'}[side]+': '+','.join(v['base_ids']) for side,v in air.items()) or '없음'
             rows.append('| '+' | '.join(map(text,[step['number'],step['objective'],force('enemy'),force('player'),step['terrain']['description'],step['terrain']['attacker_modifier'],'·'.join(step['military_fields']),bases]))+' |')
         from 방어병력 import deployment

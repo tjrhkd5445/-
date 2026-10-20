@@ -33,6 +33,9 @@ def validate_stage(stage):
             if air.get('mission') not in ('fighter','bomber') or not isinstance(air.get('base_ids'),list):raise ValueError('항공 임무와 사용할 공개 비행장 목록 필요')
 
 def validate_project(project):
+    if project.get('equipment_rule_version')==1 and (project.get('fronts') or not project.get('equipment_pools')):
+        from 장비전력 import validate_equipment_project
+        validate_equipment_project(project)
     if project.get('fronts'):
         from 전쟁계획 import front_view
         ids=[f.get('id') for f in project['fronts']]
@@ -61,7 +64,7 @@ def air_available(state,project,stage,side):
     air=stage.get('air_operations',{}).get(side,{})
     mission=air.get('mission');number=stage['number']
     if not mission:return False
-    # 기체 수는 보정에 사용하지 않는다. 기체가 없는 경우 출격 가능 여부만 제한한다.
+    # 출격 가능 여부를 먼저 확인한다. 장비 수량비는 장비전력.py에서 별도로 계산한다.
     label={'fighter':'전투기','bomber':'폭격기'}[mission]
     if stage['forces'][side]['aircraft'].get(label,0)<=0:return False
     for b in project.get('airfields',[]):
@@ -107,4 +110,8 @@ def calculate(state,event,choice=None):
     from 방어병력 import current_personnel
     personnel=personnel_modifier(current_personnel(project,stage,side),current_personnel(project,stage,defender)) if '육군' in stage['military_fields'] else 0
     terrain=stage['terrain']['attacker_modifier']
-    return {'applied_to':side,'stage_number':stage['number'],'personnel':personnel,'equipment':equipment,'terrain':terrain,'total':personnel+equipment+terrain,'military_fields':fields,'military_gaps':gaps,'air_available':available}
+    gear={'total':0,'modifiers':{},'powers':{},'active_domains':[]}
+    if project.get('equipment_rule_version')==1:
+        from 장비전력 import equipment_modifier
+        gear=equipment_modifier(state,project,stage,side,defender)
+    return {'applied_to':side,'stage_number':stage['number'],'personnel':personnel,'equipment':equipment,'terrain':terrain,'total':personnel+equipment+terrain+gear['total'],'operational_quality':equipment,'equipment_ratio':gear['total'],'equipment_details':gear,'military_fields':fields,'military_gaps':gaps,'air_available':available}

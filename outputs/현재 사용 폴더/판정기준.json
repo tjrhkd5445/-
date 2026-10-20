@@ -1971,18 +1971,19 @@
     },
     "war_operation_modifier": {
       "source": "작전보정.py",
-      "basis": "공격자 기준 병력비+군종 국정 보정 차이 평균+대표 지형",
+      "basis": "공격자 기준 육상병력비+군종 운용능력차이 평균+장비전력비 보정 평균+대표지형",
       "military_national_bonus_added_again": false,
-      "equipment_or_total_cap": null,
+      "equipment_or_total_cap": "장비 군종별 -3~+3 후 평균·작전 총합 추가상한 없음",
       "personnel_cap": 3,
-      "personnel_domain": "육상전 실제 투입 인원만·함선/항공기 수량비 보정 없음",
+      "personnel_domain": "육상 실제 투입 인원만·장비 물량은war_equipment_ratio 경로에서 별도 반영",
       "military_fields": "단계 공개 시 고정·양측 동일 군종·복수 군종 차이 평균",
       "terrain": "대표 지형 하나·공격자0~-3·합산 중복 금지",
       "stage_transition": "전투 시작 시 현재 단계의 적군/지형/비행장으로1회 판정·최대2단계 이동·이동 도중 재판정 없음",
       "air_support": "공개 비행장 확보/운영/기종 적합성/해당 목표 거리≤실제 운용 기체 작전반경인 측만 공군 보정·양측 모두 불가능하면 공군은 평균 분모에서도 제외",
       "enemy_explicit": "전쟁 등록 때 fixed_enemy_bonus_review로 확정·매 전투 생성 금지",
       "separate_difficulty": "공개된 날씨/보급/협동/사용자 명령 사유만·병력/장비/지형 재가산 금지",
-      "loss_update": "war_defender_regrouping의 방어군30% 재합류만 적용·기타 손실률 미적용"
+      "loss_update": "war_defender_regrouping의 방어군30% 재합류만 적용·기타 손실률 미적용",
+      "equipment_ratio": "war_equipment_ratio 참조·장비보정은 작전합계에1회만 포함"
     },
     "war_document_exception": {
       "source": "판정기준.json 전쟁 기록",
@@ -2177,6 +2178,54 @@
       "enemy_regrouping": "동일 전선 안에서만30% 재합류",
       "completed_front": "전투사건 종료·부대 자동전환 없음",
       "activation": "254턴1933년2분기 실제 선전포고 및 승인 단계표 등록 시. 현재 평시 유지"
+    },
+    "war_equipment_ratio": {
+      "version": 1,
+      "activation": "사용자 승인 중국전쟁 준비계획 및 향후 등록 전쟁·과거 판정 소급 금지",
+      "formula": "작전보정=육상병력비+군종 운용능력차이 평균+장비전력비 보정 평균+대표지형",
+      "national_role": "육군/해군/공군 국정점수는 지휘·훈련·조직·운용 능력으로 해석·장비 물량/성능을 중복 포함하지 않음",
+      "ship_weights": {
+        "전함": 8,
+        "장갑순양함": 4,
+        "순양함": 3,
+        "구축함": 1,
+        "경비정": 0.25
+      },
+      "ratio_bands": [
+        "<1/2:-3",
+        "<2/3:-2",
+        "<4/5:-1",
+        "<5/4:0",
+        "<3/2:+1",
+        "<2:+2",
+        ">=2:+3"
+      ],
+      "zero": "양쪽0은 평균 제외·우리만 존재+3·적만 존재-3",
+      "aggregation": "육상전 전차/참가해군/동일임무 출격가능 공군의 보정 평균·합산 금지·반올림하지 않음",
+      "availability": "가동수=floor(배치수×공개가동률)·보급/정비·기지/반경을 충족한 기체만·함종별 개별 가동수 후 가중합",
+      "tank_terrain": {
+        "평야": 1,
+        "구릉": 0.75,
+        "도시": 0.5,
+        "산악/습지": 0.25,
+        "투입불가": 0
+      },
+      "model_coefficients": "현재 양측 전차·항공기 계수1·새 성능차는 확인/승인한 기종만·반경과 화력계수 구분",
+      "air_missions": "제공권은전투기·지상지원은폭격기·양측 동일임무별 비교·전투기/폭격기 무조건 합산 금지",
+      "readiness_estimates": {
+        "player": {
+          "tanks": 0.85,
+          "ships": 0.85,
+          "aircraft": 0.75
+        },
+        "enemy": {
+          "tanks": 0.7,
+          "ships": 0.75,
+          "aircraft": 0.7
+        }
+      },
+      "readiness_policy": "현재 중국전쟁의 계획 추정으로 고정·전투마다 임의 재추정 금지·생산/배속/보급/정비 변화가 확정된 경우만 갱신",
+      "loss_policy": "가동률은 해당 임무 사용 가능 비율·손실/재고 차감/영구 소모 아님·기존 손실규칙 유지"
     }
   },
   "explicit_bonuses": [
@@ -9862,7 +9911,8 @@
                 "terrain": {
                   "description": "관문·협로",
                   "kind": "관문·협로",
-                  "attacker_modifier": -2
+                  "attacker_modifier": -2,
+                  "tank_factor": 0.25
                 },
                 "forces": {
                   "player": {
@@ -9880,7 +9930,14 @@
                     "tanks": 180,
                     "standing_divisions": 5,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5
+                    "reserve_divisions": 5,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 7,
@@ -9893,7 +9950,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 24
+                    "tanks": 24,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -9933,7 +9997,8 @@
                 "terrain": {
                   "description": "도시",
                   "kind": "도시",
-                  "attacker_modifier": -2
+                  "attacker_modifier": -2,
+                  "tank_factor": 0.5
                 },
                 "forces": {
                   "player": {
@@ -9951,7 +10016,14 @@
                     "tanks": 180,
                     "standing_divisions": 5,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5
+                    "reserve_divisions": 5,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 8,
@@ -9964,7 +10036,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 24
+                    "tanks": 24,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -10003,7 +10082,8 @@
                 "terrain": {
                   "description": "도시",
                   "kind": "도시",
-                  "attacker_modifier": -2
+                  "attacker_modifier": -2,
+                  "tank_factor": 0.5
                 },
                 "forces": {
                   "player": {
@@ -10017,7 +10097,14 @@
                     "tanks": 180,
                     "standing_divisions": 5,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5
+                    "reserve_divisions": 5,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 9,
@@ -10027,7 +10114,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 24
+                    "tanks": 24,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -10066,7 +10160,8 @@
                 "terrain": {
                   "description": "도시",
                   "kind": "도시",
-                  "attacker_modifier": -1
+                  "attacker_modifier": -1,
+                  "tank_factor": 0.5
                 },
                 "forces": {
                   "player": {
@@ -10080,7 +10175,14 @@
                     "tanks": 180,
                     "standing_divisions": 5,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5
+                    "reserve_divisions": 5,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 6,
@@ -10090,7 +10192,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 24
+                    "tanks": 24,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -10129,7 +10238,8 @@
                 "terrain": {
                   "description": "분지·협로",
                   "kind": "분지·협로",
-                  "attacker_modifier": -2
+                  "attacker_modifier": -2,
+                  "tank_factor": 0.25
                 },
                 "forces": {
                   "player": {
@@ -10143,7 +10253,14 @@
                     "tanks": 180,
                     "standing_divisions": 5,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5
+                    "reserve_divisions": 5,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 5,
@@ -10153,7 +10270,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 24
+                    "tanks": 24,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -10192,7 +10316,8 @@
                 "terrain": {
                   "description": "도시",
                   "kind": "도시",
-                  "attacker_modifier": -2
+                  "attacker_modifier": -2,
+                  "tank_factor": 0.5
                 },
                 "forces": {
                   "player": {
@@ -10206,7 +10331,14 @@
                     "tanks": 180,
                     "standing_divisions": 5,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5
+                    "reserve_divisions": 5,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 5,
@@ -10216,7 +10348,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 24
+                    "tanks": 24,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -10256,7 +10395,8 @@
                 "terrain": {
                   "description": "구릉",
                   "kind": "구릉",
-                  "attacker_modifier": -1
+                  "attacker_modifier": -1,
+                  "tank_factor": 0.75
                 },
                 "forces": {
                   "player": {
@@ -10274,7 +10414,14 @@
                     "tanks": 180,
                     "standing_divisions": 5,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5
+                    "reserve_divisions": 5,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 5,
@@ -10287,7 +10434,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 24
+                    "tanks": 24,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -10326,7 +10480,8 @@
                 "terrain": {
                   "description": "도시",
                   "kind": "도시",
-                  "attacker_modifier": -1
+                  "attacker_modifier": -1,
+                  "tank_factor": 0.5
                 },
                 "forces": {
                   "player": {
@@ -10340,7 +10495,14 @@
                     "tanks": 180,
                     "standing_divisions": 5,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5
+                    "reserve_divisions": 5,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 5,
@@ -10350,7 +10512,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 24
+                    "tanks": 24,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -10389,7 +10558,8 @@
                 "terrain": {
                   "description": "도시",
                   "kind": "도시",
-                  "attacker_modifier": -2
+                  "attacker_modifier": -2,
+                  "tank_factor": 0.5
                 },
                 "forces": {
                   "player": {
@@ -10403,7 +10573,14 @@
                     "tanks": 180,
                     "standing_divisions": 5,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5
+                    "reserve_divisions": 5,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 5,
@@ -10413,7 +10590,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 6
+                    "tanks": 6,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -10452,7 +10636,8 @@
                 "terrain": {
                   "description": "하천·협로",
                   "kind": "하천·협로",
-                  "attacker_modifier": -2
+                  "attacker_modifier": -2,
+                  "tank_factor": 0.25
                 },
                 "forces": {
                   "player": {
@@ -10466,7 +10651,14 @@
                     "tanks": 36,
                     "standing_divisions": 5,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5
+                    "reserve_divisions": 5,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 4,
@@ -10476,7 +10668,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 6
+                    "tanks": 6,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -10515,7 +10714,8 @@
                 "terrain": {
                   "description": "사막·장거리축",
                   "kind": "사막·장거리축",
-                  "attacker_modifier": -2
+                  "attacker_modifier": -2,
+                  "tank_factor": 0.25
                 },
                 "forces": {
                   "player": {
@@ -10529,7 +10729,14 @@
                     "tanks": 0,
                     "standing_divisions": 5,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5
+                    "reserve_divisions": 5,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 3,
@@ -10539,7 +10746,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 6
+                    "tanks": 6,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -10580,7 +10794,8 @@
                 "terrain": {
                   "description": "산지·도시",
                   "kind": "산지·도시",
-                  "attacker_modifier": -2
+                  "attacker_modifier": -2,
+                  "tank_factor": 0.25
                 },
                 "forces": {
                   "player": {
@@ -10594,7 +10809,14 @@
                     "tanks": 0,
                     "standing_divisions": 5,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5
+                    "reserve_divisions": 5,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 3,
@@ -10604,7 +10826,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 6
+                    "tanks": 6,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -11168,7 +11397,8 @@
                 "terrain": {
                   "description": "해안",
                   "kind": "해안",
-                  "attacker_modifier": -1
+                  "attacker_modifier": -1,
+                  "tank_factor": 1
                 },
                 "forces": {
                   "player": {
@@ -11186,7 +11416,14 @@
                     "tanks": 108,
                     "standing_divisions": 4,
                     "marine_divisions": 1,
-                    "reserve_divisions": 4
+                    "reserve_divisions": 4,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 5,
@@ -11199,7 +11436,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 24
+                    "tanks": 24,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -11238,7 +11482,8 @@
                 "terrain": {
                   "description": "도시",
                   "kind": "도시",
-                  "attacker_modifier": -2
+                  "attacker_modifier": -2,
+                  "tank_factor": 0.5
                 },
                 "forces": {
                   "player": {
@@ -11252,7 +11497,14 @@
                     "tanks": 108,
                     "standing_divisions": 4,
                     "marine_divisions": 1,
-                    "reserve_divisions": 4
+                    "reserve_divisions": 4,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 5,
@@ -11262,7 +11514,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 24
+                    "tanks": 24,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -11302,7 +11561,8 @@
                 "terrain": {
                   "description": "수로 교차",
                   "kind": "수로 교차",
-                  "attacker_modifier": -2
+                  "attacker_modifier": -2,
+                  "tank_factor": 0.5
                 },
                 "forces": {
                   "player": {
@@ -11320,7 +11580,14 @@
                     "tanks": 108,
                     "standing_divisions": 4,
                     "marine_divisions": 1,
-                    "reserve_divisions": 4
+                    "reserve_divisions": 4,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 4,
@@ -11333,7 +11600,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 24
+                    "tanks": 24,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -11372,7 +11646,8 @@
                 "terrain": {
                   "description": "대하 도하·도시",
                   "kind": "대하 도하·도시",
-                  "attacker_modifier": -3
+                  "attacker_modifier": -3,
+                  "tank_factor": 0.5
                 },
                 "forces": {
                   "player": {
@@ -11386,7 +11661,14 @@
                     "tanks": 108,
                     "standing_divisions": 4,
                     "marine_divisions": 1,
-                    "reserve_divisions": 4
+                    "reserve_divisions": 4,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 5,
@@ -11396,7 +11678,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 24
+                    "tanks": 24,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -11435,7 +11724,8 @@
                 "terrain": {
                   "description": "대하 강변",
                   "kind": "대하 강변",
-                  "attacker_modifier": -2
+                  "attacker_modifier": -2,
+                  "tank_factor": 0.5
                 },
                 "forces": {
                   "player": {
@@ -11449,7 +11739,14 @@
                     "tanks": 108,
                     "standing_divisions": 4,
                     "marine_divisions": 0,
-                    "reserve_divisions": 4
+                    "reserve_divisions": 4,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 5,
@@ -11459,7 +11756,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 24
+                    "tanks": 24,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -11498,7 +11802,8 @@
                 "terrain": {
                   "description": "하천·도시",
                   "kind": "하천·도시",
-                  "attacker_modifier": -2
+                  "attacker_modifier": -2,
+                  "tank_factor": 0.5
                 },
                 "forces": {
                   "player": {
@@ -11512,7 +11817,14 @@
                     "tanks": 108,
                     "standing_divisions": 4,
                     "marine_divisions": 0,
-                    "reserve_divisions": 4
+                    "reserve_divisions": 4,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 4,
@@ -11522,7 +11834,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 24
+                    "tanks": 24,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -11561,7 +11880,8 @@
                 "terrain": {
                   "description": "대하 도하·도시",
                   "kind": "대하 도하·도시",
-                  "attacker_modifier": -3
+                  "attacker_modifier": -3,
+                  "tank_factor": 0.5
                 },
                 "forces": {
                   "player": {
@@ -11575,7 +11895,14 @@
                     "tanks": 108,
                     "standing_divisions": 4,
                     "marine_divisions": 0,
-                    "reserve_divisions": 4
+                    "reserve_divisions": 4,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 5,
@@ -11585,7 +11912,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 24
+                    "tanks": 24,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -11624,7 +11958,8 @@
                 "terrain": {
                   "description": "협곡 입구",
                   "kind": "협곡 입구",
-                  "attacker_modifier": -2
+                  "attacker_modifier": -2,
+                  "tank_factor": 0.25
                 },
                 "forces": {
                   "player": {
@@ -11638,7 +11973,14 @@
                     "tanks": 108,
                     "standing_divisions": 4,
                     "marine_divisions": 0,
-                    "reserve_divisions": 4
+                    "reserve_divisions": 4,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 4,
@@ -11648,7 +11990,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 24
+                    "tanks": 24,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -11687,7 +12036,8 @@
                 "terrain": {
                   "description": "산지·하천",
                   "kind": "산지·하천",
-                  "attacker_modifier": -3
+                  "attacker_modifier": -3,
+                  "tank_factor": 0.25
                 },
                 "forces": {
                   "player": {
@@ -11701,7 +12051,14 @@
                     "tanks": 36,
                     "standing_divisions": 4,
                     "marine_divisions": 0,
-                    "reserve_divisions": 4
+                    "reserve_divisions": 4,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 4,
@@ -11711,7 +12068,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 6
+                    "tanks": 6,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -11750,7 +12114,8 @@
                 "terrain": {
                   "description": "분지·도시",
                   "kind": "분지·도시",
-                  "attacker_modifier": -2
+                  "attacker_modifier": -2,
+                  "tank_factor": 0.5
                 },
                 "forces": {
                   "player": {
@@ -11764,7 +12129,14 @@
                     "tanks": 36,
                     "standing_divisions": 4,
                     "marine_divisions": 0,
-                    "reserve_divisions": 4
+                    "reserve_divisions": 4,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 3,
@@ -11774,7 +12146,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 6
+                    "tanks": 6,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -11815,7 +12194,8 @@
                 "terrain": {
                   "description": "산악 협로",
                   "kind": "산악 협로",
-                  "attacker_modifier": -3
+                  "attacker_modifier": -3,
+                  "tank_factor": 0.25
                 },
                 "forces": {
                   "player": {
@@ -11829,7 +12209,14 @@
                     "tanks": 36,
                     "standing_divisions": 4,
                     "marine_divisions": 0,
-                    "reserve_divisions": 4
+                    "reserve_divisions": 4,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   },
                   "enemy": {
                     "divisions": 3,
@@ -11839,7 +12226,14 @@
                       "전투기": 12,
                       "폭격기": 6
                     },
-                    "tanks": 6
+                    "tanks": 6,
+                    "equipment_readiness": {
+                      "tanks": 0.7,
+                      "ships": 0.75,
+                      "aircraft": 0.7
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1
                   }
                 },
                 "air_operations": {
@@ -12334,7 +12728,89 @@
         ],
         "stages": [],
         "airfields": [],
-        "completed_stages": []
+        "completed_stages": [],
+        "equipment_rule_version": 1,
+        "equipment_pools": {
+          "player": {
+            "available_stock": {
+              "tanks": 383,
+              "ships": {
+                "전함": 4,
+                "순양함": 15,
+                "구축함": 51,
+                "경비정": 24,
+                "장갑순양함": 4
+              },
+              "aircraft": {
+                "전투기": 225,
+                "폭격기": 76
+              }
+            },
+            "fronts": {
+              "front1": {
+                "tanks": 180,
+                "ships": {
+                  "전함": 1,
+                  "순양함": 2,
+                  "구축함": 6
+                },
+                "aircraft": {
+                  "전투기": 84,
+                  "폭격기": 24
+                }
+              },
+              "front2": {
+                "tanks": 108,
+                "ships": {
+                  "전함": 1,
+                  "순양함": 6,
+                  "구축함": 18
+                },
+                "aircraft": {
+                  "전투기": 60,
+                  "폭격기": 24
+                }
+              }
+            }
+          },
+          "enemy": {
+            "available_stock": {
+              "tanks": 72,
+              "ships": {
+                "순양함": 2,
+                "구축함": 8
+              },
+              "aircraft": {
+                "전투기": 60,
+                "폭격기": 24
+              }
+            },
+            "fronts": {
+              "front1": {
+                "tanks": 48,
+                "ships": {
+                  "순양함": 1,
+                  "구축함": 4
+                },
+                "aircraft": {
+                  "전투기": 36,
+                  "폭격기": 12
+                }
+              },
+              "front2": {
+                "tanks": 24,
+                "ships": {
+                  "순양함": 1,
+                  "구축함": 4
+                },
+                "aircraft": {
+                  "전투기": 24,
+                  "폭격기": 12
+                }
+              }
+            }
+          }
+        }
       },
       "endurance": "전쟁 전체 공유6·양 전선 실패-1/대실패-2 누적·자동회복 없음",
       "victory": "양 전선 필수 단계 모두 완료·공유 지속력0이면 패전 우선",

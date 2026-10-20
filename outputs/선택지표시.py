@@ -87,7 +87,7 @@ def choice_display(state,event,choice):
         from 작전보정 import calculate
         op=calculate(state,event,choice)
         fields='·'.join(op['military_fields']) or '지원 가능한 군종 없음'
-        return dict(proposer=person['name']+' '+person['office_display'],title=choice['title'],mode='즉시',difficulty=difficulty,opposition=opposition,speech=choice['speech'],basis='작전 보정: '+fields+' / 병력·대표 지형',expected_effect=expected_effect(state,event,choice))
+        return dict(proposer=person['name']+' '+person['office_display'],title=choice['title'],mode='즉시',difficulty=difficulty,opposition=opposition,speech=choice['speech'],basis='작전 보정: '+fields+' / 병력·운용능력·장비 전력비·대표 지형',expected_effect=expected_effect(state,event,choice))
     fields='·'.join(basis['national_fields']);country=basis.get('national_country')
     text=((country+' ') if country else '')+fields
     if not war:

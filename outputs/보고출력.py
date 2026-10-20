@@ -69,7 +69,7 @@ def render_results(state,turn=None,judgment_ids=None):
         op=j.get('operation_modifier')
         if op:
             side='우리' if op['applied_to']=='player' else '적'
-            operation_text='<br><br>**'+side+' 작전 보정**<br>'+f"병력 {op['personnel']:+} · 군종 차이 {op['equipment']:+} · 지형 {op['terrain']:+} · 합계 **{op['total']:+}**"
+            operation_text='<br><br>**'+side+' 작전 보정**<br>'+f"병력 {op['personnel']:+} · 운용능력 차이 {op['equipment']:+} · 장비 전력비 {op.get('equipment_ratio',0):+} · 지형 {op['terrain']:+} · 합계 **{op['total']:+}**"
         excluded=j.get('excluded_bonuses');missing=' · '.join(map(cell,excluded)) if excluded else '없음.' if excluded==[] else '당시 목록 미복구'
         changes=[cell(f"{c['target']} **{c['before']}→{c['after']}**") for c in j['changes']]
         for key,label in [('cash_change','현금'),('reserve_change','비상준비금')]:
