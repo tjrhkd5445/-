@@ -1,13 +1,13 @@
 {
   "schema_version": "recovery-246-v1",
   "period": {
-    "turn": 250,
+    "turn": 251,
     "year": 1932,
-    "quarter": 2,
-    "phase": "판정 완료"
+    "quarter": 3,
+    "phase": "선택 대기"
   },
   "last_completed_turn": 250,
-  "active_ledger_turn": 250,
+  "active_ledger_turn": 251,
   "score_ceiling": 500,
   "national": {
     "황권": 397,
@@ -8574,9 +8574,985 @@
       "diplomatic_agreements": [
         "korea-japan-china-agreement250"
       ]
+    },
+    "turn251": {
+      "turn": 251,
+      "status": "선택 대기",
+      "judgments": [],
+      "automatic": [],
+      "events": [],
+      "rolls": {
+        "field-type:중:D2": 1,
+        "field-type:정:D2": 1,
+        "field-type:경:D2": 2,
+        "field-type:외:D2": 1,
+        "field-type:군:D2": 1
+      }
     }
   },
-  "current_events": [],
+  "current_events": [
+    {
+      "id": "ottawa251",
+      "field": "경",
+      "title": "역사·경제 — 오타와 특혜무역과 대한제국 수출",
+      "topic_key": "역사·경제 — 오타와 특혜무역과 대한제국 수출",
+      "reporter": "윤태희",
+      "speech": "폐하, 영국과 자치령이 제국 안의 관세 특혜를 강화했습니다. 영국 측 통상 심사당국은 대한제국 상품이 특혜 대상이 아니라며 일반 관세 적용을 고수합니다. 기존 통상권을 지키면서 예외 적용이나 계약 조정을 협의해야 합니다.",
+      "interaction_type": "actual_opposition",
+      "event_kind": "history",
+      "choices": [
+        {
+          "proposer_name": "윤태희",
+          "title": "기존 조약상 대우·예외 품목 협상",
+          "speech": "폐하, 기존 조약의 대우 조항을 확인하고 대한제국 수출품의 예외 적용을 협상하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "외교",
+              "산업·상업"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "외교"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.ottawa251",
+                "value": "조약상 대우·예외품목 협상",
+                "achievement": "기존 조약상 대우·예외 품목 협상"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "stance": "negotiate",
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "김서령",
+          "title": "원산지 증빙·품목분류 재심 청구",
+          "speech": "폐하, 실제 원산지와 품목분류 증빙을 갖춰 잘못 부과된 관세의 재심을 청구하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "교육"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "산업·상업"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.ottawa251",
+                "value": "원산지·품목분류 재심",
+                "achievement": "원산지 증빙·품목분류 재심 청구"
+              }
+            ],
+            "cash_reward": true
+          },
+          "difficulty_adjustment": 0,
+          "stance": "negotiate",
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "한도연",
+          "title": "특혜권 밖 판매처로 계약 전환",
+          "speech": "폐하, 특혜를 받는다고 가정하지 말고 다른 시장으로 계약을 전환할 수 있도록 기존 수출업체의 협상을 지원하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "외교"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "산업·상업"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.ottawa251",
+                "value": "특혜권 밖 수출계약 전환",
+                "achievement": "특혜권 밖 판매처로 계약 전환"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "stance": "avoid",
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ],
+      "history_candidate_id": "history-19320820",
+      "actual_opponent": {
+        "name": "영국 통상 심사당국",
+        "country": "영국",
+        "action": "제국특혜 비대상 상품에 일반 관세 적용을 고수",
+        "failure_effect": "예외·분류 재심 또는 계약조건 조정 요구가 후퇴",
+        "bonus_basis": {
+          "national_country": "영국",
+          "national_fields": [
+            "산업·상업",
+            "외교"
+          ],
+          "political_faction": "친미파"
+        }
+      }
+    },
+    {
+      "id": "council-petition251",
+      "field": "중",
+      "title": "중추원 — 청원 심의의 이해충돌·표결 기록",
+      "topic_key": "중추원 — 청원 심의의 이해충돌·표결 기록",
+      "reporter": "유정연",
+      "speech": "폐하, 국민청원의 심의 우선권은 유지하되 이해관계가 있는 의원의 회피와 표결 기록을 어떻게 남길지 정해야 합니다. 이미 정한 심의권 자체를 다시 논의하는 안건은 아닙니다.",
+      "interaction_type": "policy_competition",
+      "event_kind": "general",
+      "choices": [
+        {
+          "proposer_name": "유정연",
+          "title": "이해관계 신고·회피 사유 기록",
+          "speech": "폐하, 직접 이해관계가 있는 의원의 신고와 회피 사유를 의사록에 남기겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "민심",
+              "교육"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "민심"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.council_petition251",
+                "value": "이해관계 신고·회피 사유 기록",
+                "achievement": "이해관계 신고·회피 사유 기록"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "배상희",
+          "title": "청원인 의견진술·회피 이의제기",
+          "speech": "폐하, 청원인에게 짧은 의견진술 기회를 주고 회피 여부에 이의를 제기할 절차를 두겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "민심",
+              "외교"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "민심"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.council_petition251",
+                "value": "청원인 진술·회피 이의제기",
+                "achievement": "청원인 의견진술·회피 이의제기"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "남기연",
+          "title": "익명 처리통계·표결 분리 집계",
+          "speech": "폐하, 민감한 신상은 가리고 심의기간과 표결 현황을 분리 집계해 반복되는 지연을 확인하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "교육",
+              "기술"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "교육"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.council_petition251",
+                "value": "익명 심의통계·표결 집계",
+                "achievement": "익명 처리통계·표결 분리 집계"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "disaster-compensation251",
+      "field": "정",
+      "title": "정치 — 재난 대피명령과 사유재산 임시사용",
+      "topic_key": "정치 — 재난 대피명령과 사유재산 임시사용",
+      "reporter": "민서하",
+      "speech": "폐하, 재난 시 대피명령과 창고·수송수단의 임시사용에 필요한 통지·보상 절차를 정비하려 합니다. 실제 재난 발생이나 재산 징발을 명령하는 것이 아니라 평시 기준을 마련하는 사안입니다.",
+      "interaction_type": "policy_competition",
+      "event_kind": "general",
+      "choices": [
+        {
+          "proposer_name": "민서하",
+          "title": "서면 사유·사용기한·사후 이의신청",
+          "speech": "폐하, 임시사용의 사유와 기한을 기록하고 소유자의 사후 이의신청을 보장하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "민심",
+              "외교"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "민심"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.disaster_compensation251",
+                "value": "서면 사유·기한·이의신청",
+                "achievement": "서면 사유·사용기한·사후 이의신청"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "이진아",
+          "title": "긴급성 독립심사·증빙 보상 기준",
+          "speech": "폐하, 긴급성은 독립적으로 심사하고 사용기간과 훼손 증빙에 따라 보상하도록 기준을 세우겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "민심",
+              "교육"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "민심"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.disaster_compensation251",
+                "value": "긴급성 심사·증빙 보상",
+                "achievement": "긴급성 독립심사·증빙 보상 기준"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "유하린",
+          "title": "인명구조 우선·위생시설 사용기록",
+          "speech": "폐하, 인명구조와 방역에 필요한 시설부터 사용하되 인수·반환 기록을 남겨 피해를 확인하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "민심",
+              "기술"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "민심"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.disaster_compensation251",
+                "value": "인명구조·시설 반환기록",
+                "achievement": "인명구조 우선·위생시설 사용기록"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "neutral-diplomacy251",
+      "field": "외",
+      "title": "외교 — 중립도시 관련 제3국 교섭 방침",
+      "topic_key": "외교 — 중립도시 관련 제3국 교섭 방침",
+      "reporter": "윤태희",
+      "speech": "폐하, 일본과 합의한 상하이·홍콩·마카오의 불점령 약속을 관련 열강에 설명할 방침을 정해야 합니다. 일본과의 실무합의는 마쳤지만 다른 나라의 동의까지 얻은 것은 아닙니다.",
+      "interaction_type": "policy_competition",
+      "event_kind": "general",
+      "choices": [
+        {
+          "proposer_name": "윤태희",
+          "title": "양국 불점령·민간 통상 보호 설명",
+          "speech": "폐하, 기존 권리를 일방적으로 바꾸지 않는다는 점과 양국의 불점령 약속을 먼저 설명하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "외교",
+              "민심"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "외교"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.neutral_diplomacy251",
+                "value": "불점령·민간통상 보호 설명",
+                "achievement": "양국 불점령·민간 통상 보호 설명"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "이진아",
+          "title": "관할권 불변·분쟁 심사 문안 정리",
+          "speech": "폐하, 제3국 관할권을 임의 변경하지 않는다는 문구와 민간 분쟁 처리안을 정리해 제시하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "외교",
+              "교육"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "외교"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.neutral_diplomacy251",
+                "value": "제3국 관할권 불변 문안",
+                "achievement": "관할권 불변·분쟁 심사 문안 정리"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "서윤경",
+          "title": "항만 결제·보험 계약 보호 교섭",
+          "speech": "폐하, 항만의 결제와 보험 계약이 중단되지 않도록 기존 상업권 보호를 중심으로 교섭하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "외교",
+              "산업·상업"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "산업·상업"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.neutral_diplomacy251",
+                "value": "항만 결제·보험 보호 교섭",
+                "achievement": "항만 결제·보험 계약 보호 교섭"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "landing-survey251",
+      "field": "군",
+      "title": "군사 — 연운항 상륙의 하역·후속수송 검증",
+      "topic_key": "군사 — 연운항 상륙의 하역·후속수송 검증",
+      "reporter": "홍세린",
+      "speech": "폐하, 연운항 상륙안은 항만 하역능력과 내륙 수송이 이어져야 성립합니다. 함대를 출동시키기 전에 공개 자료와 기존 수송 경험으로 준비 기준을 검토하겠습니다.",
+      "interaction_type": "policy_competition",
+      "event_kind": "general",
+      "choices": [
+        {
+          "proposer_name": "홍세린",
+          "title": "하역·소해·해상수송 순서 점검",
+          "speech": "폐하, 하역 순서와 소해 필요구역, 후속 수송 일정을 대조하겠습니다. 실제 출항은 별도 명령을 받겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "해군",
+              "기술"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "해군"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.landing_survey251",
+                "value": "하역·소해·후속수송 점검",
+                "achievement": "하역·소해·해상수송 순서 점검"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "김우린",
+          "title": "부두 복구·교량 중량·도로 병목 조사",
+          "speech": "폐하, 부두 복구와 내륙 교량의 통과 중량, 도로 병목을 확인할 조사 항목을 정하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "기술"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "육군"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.landing_survey251",
+                "value": "부두·교량·도로 조사 항목",
+                "achievement": "부두 복구·교량 중량·도로 병목 조사"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "서하진",
+          "title": "교두보 비행장·출격반경 검증",
+          "speech": "폐하, 교두보를 확보한 뒤 쓸 비행장 조건과 실제 기종의 지원반경을 검토하겠습니다. 첫 상륙부터 미확보 비행장을 쓸 수 있다고 가정하지 않겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "공군",
+              "기술"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "공군"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.landing_survey251",
+                "value": "교두보 기지·출격반경 검증",
+                "achievement": "교두보 비행장·출격반경 검증"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "war-finance251",
+      "field": "특재",
+      "title": "특별·재정 — 중국전쟁 비용을 어떻게 충당할 것인가",
+      "topic_key": "특별·재정 — 중국전쟁 비용을 어떻게 충당할 것인가",
+      "reporter": "서윤경",
+      "speech": "폐하, 준비비·전쟁 유지비·상시생산을 합친 3년 시나리오는 현금 66입니다. 현재 현금은 2이고, 올해 세입 10이 앞으로 3년간 같다고 가정해도 34가 부족합니다. 세입은 변할 수 있고 민정·복구비는 이 계산 밖입니다. 재원 패키지를 선택해 집행안을 마련해야 합니다.",
+      "interaction_type": "policy_competition",
+      "event_kind": "special",
+      "choices": [
+        {
+          "proposer_name": "서윤경",
+          "title": "3년 한시부담금·연 12 추가세입안",
+          "speech": "폐하, 1933~1935년 연 12, 합계 36을 목표로 한시부담금안을 마련하겠습니다. 납세능력과 생필품 보호·이의신청을 함께 설계하고 실제 징수는 별도 집행으로 올리겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "민심"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "산업·상업"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.war_finance251",
+                "value": {
+                  "package": "temporary_levy",
+                  "annual_target": 12,
+                  "years": [
+                    1933,
+                    1934,
+                    1935
+                  ],
+                  "total_target": 36,
+                  "status": "한시부담금 집행안 설계·징수 미실행"
+                },
+                "achievement": "3년 한시부담금·연 12 추가세입안"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "임수현",
+          "title": "국채 36 조달·전후 상환안",
+          "speech": "폐하, 자발적 국채로 원금 36을 조달하는 안을 준비하겠습니다. 연 이자 1, 1936년 원금상환을 가정하고 인수수요와 상환재원을 검증하겠습니다. 지금 국채를 발행하거나 현금을 받은 것으로 처리하지 않겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "외교"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "산업·상업"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.war_finance251",
+                "value": {
+                  "package": "war_bond",
+                  "principal_target": 36,
+                  "annual_interest_assumption": 1,
+                  "maturity_year": 1936,
+                  "status": "국채 인수·상환안 준비·발행/차입 미실행"
+                },
+                "achievement": "국채 36 조달·전후 상환안"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "한도연",
+          "title": "생산예산 재편·관세수입 보강안",
+          "speech": "폐하, 상시생산 연간예산을 8에서 4로 줄여 3년간 12를 절약하고 관세·사용료로 연 8씩 24를 보강하는 안을 준비하겠습니다. 장비 생산 감소와 수입 실현 가능성을 검증한 뒤 예산변경·징수는 별도 집행하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "교육"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "교육"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.war_finance251",
+                "value": {
+                  "package": "budget_and_revenue",
+                  "proposed_production_budget": 4,
+                  "annual_saving_target": 4,
+                  "annual_revenue_target": 8,
+                  "years": 3,
+                  "total_target": 36,
+                  "status": "예산재편·세입보강안 설계·생산예산 변경/징수 미실행"
+                },
+                "achievement": "생산예산 재편·관세수입 보강안"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "china-weakness251",
+      "field": "특략",
+      "title": "특별·전략 — 중국군의 약점을 무엇부터 확인·공략할 것인가",
+      "topic_key": "특별·전략 — 중국군의 약점을 무엇부터 확인·공략할 것인가",
+      "reporter": "이태연",
+      "speech": "폐하, 중국군의 병력과 장비 수는 아직 추정치입니다. 지휘 분산, 긴 보급축, 항공 전력의 집중도는 조사할 가설이지 확인된 약점은 아닙니다. 두 전선이 이용할 수 있는 취약점을 찾되 정보가 틀렸을 때의 대응까지 준비하겠습니다.",
+      "interaction_type": "policy_competition",
+      "event_kind": "special",
+      "choices": [
+        {
+          "proposer_name": "이태연",
+          "title": "중앙·지방군 지휘연결과 항복 경로 조사",
+          "speech": "폐하, 중앙군과 지방군의 실제 지휘관계·증원 경로를 대조하고 분리 교섭이 가능한지 조사하겠습니다. 확인 전에는 적 부대가 이탈한다고 가정하지 않겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "외교"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "육군"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.china_weakness251",
+                "value": {
+                  "priority": "command_links",
+                  "hypothesis": "지휘·증원 연결 취약 가능성",
+                  "verification": "현지 지휘관계·증원명령·항복권한 교차검증",
+                  "automatic_enemy_reduction": false
+                },
+                "achievement": "중앙·지방군 지휘연결과 항복 경로 조사"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "김우린",
+          "title": "철도·수운 보급 병목과 우회로 조사",
+          "speech": "폐하, 적 보급의 실제 병목과 우회로를 찾아 차단계획을 만들겠습니다. 민간 물자 통로와 우리 후속 보급에 필요한 시설도 구분하고 실제 차단은 개전 뒤 명령에 따르겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "기술"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "육군"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.china_weakness251",
+                "value": {
+                  "priority": "supply_chokepoints",
+                  "hypothesis": "장거리 보급의 병목 가능성",
+                  "verification": "노선 존재·용량·우회 가능성 및 민간 영향 확인",
+                  "automatic_enemy_reduction": false
+                },
+                "achievement": "철도·수운 보급 병목과 우회로 조사"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "서하진",
+          "title": "적 기지·기종·가동률과 방공 공백 조사",
+          "speech": "폐하, 적 비행장 위치와 운용 기종·가동률을 확인해 공군을 집중할 구역을 찾겠습니다. 기지를 확인했다고 즉시 파괴하거나 적 항공기를 줄인 것으로 간주하지 않겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "공군",
+              "기술"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "공군"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.china_weakness251",
+                "value": {
+                  "priority": "airfield_readiness",
+                  "hypothesis": "항공 전력의 분산·가동 제약 가능성",
+                  "verification": "기지 위치·기종·작전반경·가동률 교차검증",
+                  "automatic_enemy_reduction": false
+                },
+                "achievement": "적 기지·기종·가동률과 방공 공백 조사"
+              }
+            ]
+          },
+          "difficulty_adjustment": 0,
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ]
+    }
+  ],
   "scheduled_events": [],
   "next_turn_directives": [],
   "annual_context": {
@@ -9199,16 +10175,18 @@
     }
   },
   "runtime": {
-    "revision": 9,
-    "seed": "ab318d82322ad21ea44975bd88dcf5e39c8a4383dc28ae2a",
+    "revision": 10,
+    "seed": "07678a73f8125ba3649cb024935f588efa67cf21c959b9c8",
     "work_items": {
+      "war_events": [],
       "period": {
-        "turn": 250,
+        "turn": 251,
         "year": 1932,
-        "quarter": 2,
+        "quarter": 3,
         "phase": "사건 구성 중"
       },
       "required_fields": [
+        "중",
         "정",
         "경",
         "외",
@@ -9216,27 +10194,27 @@
       ],
       "history_candidates": [
         {
-          "id": "history-19320414",
-          "date": "1932-04-14",
+          "id": "history-19320820",
+          "date": "1932-08-20",
           "date_precision": "day",
-          "title": "가속기를 이용한 원자핵 분해",
-          "summary": "코크로프트와 월턴이 가속한 양성자로 리튬 원자핵을 분해했다.",
+          "title": "오타와 제국특혜무역 협정",
+          "summary": "영국과 자치령들이 제국 안의 관세 특혜를 강화했다.",
           "primary_field": "경제",
           "priority": 1,
-          "topic_key": "history-19320414",
+          "topic_key": "history-19320820",
           "adaptation_checks": [],
           "date_notes": [],
           "game_use": "해당 분기 관련 일반분야 사건의 대체 후보. 게임에서 성립하는 원인·당사자·영향만 사용. 정책·점수·전쟁·피해·기술을 자동 반영하지 않음."
         },
         {
-          "id": "history-19320515",
-          "date": "1932-05-15",
+          "id": "history-19320909",
+          "date": "1932-09-09",
           "date_precision": "day",
-          "title": "일본 5·15 사건",
-          "summary": "해군 장교 등이 총리를 암살한 사건으로 일본 정당정치가 타격을 받았다.",
-          "primary_field": "정치",
+          "title": "차코 전쟁 본격화",
+          "summary": "볼리비아와 파라과이 사이의 차코 지역 전쟁이 본격화했다.",
+          "primary_field": "군사",
           "priority": 1,
-          "topic_key": "history-19320515",
+          "topic_key": "history-19320909",
           "adaptation_checks": [],
           "date_notes": [],
           "game_use": "해당 분기 관련 일반분야 사건의 대체 후보. 게임에서 성립하는 원인·당사자·영향만 사용. 정책·점수·전쟁·피해·기술을 자동 반영하지 않음."
@@ -9245,31 +10223,23 @@
       "scheduled": [],
       "directives": [],
       "event_types": {
-        "정": "actual_opposition",
+        "중": "policy_competition",
+        "정": "policy_competition",
         "경": "actual_opposition",
         "외": "policy_competition",
         "군": "policy_competition"
       }
     },
     "start_rolls": {
-      "production:1932Q2:D20": 6,
-      "production-score:1932Q2:D2": 1,
-      "complete:air-command-training214:1932년2분기:D20": 4,
-      "complete-effect:air-command-training214:1932년2분기:target:0:D4": 2,
-      "field-type:정:D2": 2,
+      "field-type:중:D2": 1,
+      "field-type:정:D2": 1,
       "field-type:경:D2": 2,
       "field-type:외:D2": 1,
       "field-type:군:D2": 1
     },
-    "last_judgment_ids": [
-      "nuclear-instrument250",
-      "procurement-conflicts250",
-      "consular-authentication250",
-      "training-safety250"
-    ],
-    "prepared_events_signature": "e3feb6a8ba416d95d265aa56fa07a834ea4baea4912bf567ccba445af5c20cf7",
-    "type_rolls": {},
-    "last_committed_signature": "f30db76a9e69d04dc4dd96ecc7b9c1a559f73ccb7592ac31f557527b8345865e"
+    "last_judgment_ids": [],
+    "prepared_events_signature": "9bf9da163d112c80e3470711be26833d100538098f03c0c8680d1c2955440b21",
+    "type_rolls": {}
   },
   "korea_japan_china_agreement250": {
     "id": "korea-japan-china-agreement250",
