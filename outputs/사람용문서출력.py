@@ -39,6 +39,11 @@ def render_modifiers(s):
     for b in s['explicit_bonuses']:lines.append(f"| {b['keyword']} | {b['component_count']} | +{b['bonus']} |")
     for b in s['explicit_bonuses']:
         lines+=['','## '+b['keyword'], '']+['- '+c for c in b['components']]
+    for b in s['explicit_bonuses']:
+        if b.get('kind')=='campaign_preparation':
+            lines+=['','### 적용 제한','',b['scope'],'','| 준비성과 | 적용처 | 제한 |','|---|---|---|']
+            lines += ['| '+ ' | '.join(row)+' |' for row in b['application_rows']]
+            lines += ['', '사용 완료: '+(' · '.join(b.get('used',[])) or '없음'), '활성: '+('예' if b.get('active') else '아니오')]
     lines+=['','## 집계 제외된 통폐합 하위명','']
     for old,new in s['rules']['capacity_bonus_system'].get('component_aliases',{}).items():lines.append(f'- {old} → {new}에 포함·별도 집계하지 않음')
     lines+=['','## 활성 부정보정','']+['- '+b['keyword'] for b in s['negative_bonuses'] if b.get('active')]

@@ -62,10 +62,13 @@ def mechanical_basis(state,basis,event=None):
         result[cooperating+' 태도']=attitude_tier(next(x for x in state['foreign'] if x['country']==cooperating)['attitude'])
     return result
 
-def named_bonuses(state,reviews):
+def named_bonuses(state,reviews,event=None,action=None):
     registry={x['keyword']:x for x in state['explicit_bonuses']};mods={};excluded=[]
     for item in normalize_reviews(state,reviews):
         if not item['apply']:excluded.append(item['keyword']);continue
+        if registry[item['keyword']].get('kind')=='campaign_preparation':
+            from 전쟁준비보정 import eligible
+            if not eligible(state,event,action):excluded.append(item['keyword']);continue
         mods[item['keyword']]=require_number(registry[item['keyword']]['bonus'],item['keyword']+' 유효보정')
     cap=state['rules']['capacity_bonus_system']['compression']['event_cap'];overflow=max(0,sum(mods.values())-cap)
     if overflow:mods['역량 합계 상한 조정']=-overflow

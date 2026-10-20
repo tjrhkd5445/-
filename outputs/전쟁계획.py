@@ -36,6 +36,7 @@ def register_plan(state,payload):
     if any(p['id']==ident for p in state['projects']):raise ValueError('전쟁프로젝트 중복')
     project={'id':ident,'name':c['enemy']+' 전쟁','field':'전','project_type':'war_campaign','status':'진행 중','enemy':c['enemy'],'final_goal':c['final_goal'],'critical_objectives':copy.deepcopy(goals),'route':copy.deepcopy(payload['route']),'stages':copy.deepcopy(stages),'completed_stages':[],'attacker_side':'player' if c.get('player_role','attacker')=='attacker' else 'enemy','attacker_endurance':6,'start_turn':c['declaration_turn'],'plan_source':'플레이어·대신 협의 확정','user_instruction':payload['user_instruction']}
     project.update(airfields=copy.deepcopy(payload.get('airfields',[])),enemy_country=payload.get('enemy_country',c['enemy']),enemy_national_scores=copy.deepcopy(payload.get('enemy_national_scores')),fixed_enemy_bonus_review=copy.deepcopy(payload.get('fixed_enemy_bonus_review',[])),document_file=c['document_file'],enemy_force_estimate=c['enemy_force_estimate'])
+    if payload.get('preparation_scope'):project['preparation_scope']=payload['preparation_scope']
     if payload.get('equipment_rule_version')==1 or state['rules'].get('war_equipment_ratio',{}).get('version')==1:
         project['equipment_rule_version']=1
         if payload.get('equipment_pools'):project['equipment_pools']=copy.deepcopy(payload['equipment_pools'])
@@ -66,6 +67,9 @@ def finish_war(state,project,winner_side,reason):
     turn=state['period']['turn']
     project.update(status='승리' if winner=='player' else '패배',winner=winner,war_end_turn=turn,war_end_reason=reason)
     if winner=='player':project['victory_turn']=turn
+    if project.get('preparation_scope')=='china-war-planning250':
+        for bonus in state['explicit_bonuses']:
+            if bonus.get('keyword')=='중국전쟁':bonus['active']=False
     state['peace_state']['status']='전투 종료·강화협상 대기'
     ident=project['id']+'-peace'
     if not any(x.get('id')==ident for x in state['scheduled_events']):
@@ -131,6 +135,7 @@ def register_front_plan(state,payload):
     ident=c['id']+'-project'
     if any(p['id']==ident for p in state['projects']):raise ValueError('전쟁프로젝트 중복')
     project={'id':ident,'name':c['enemy']+' 전쟁','field':'전','project_type':'war_campaign','status':'진행 중','enemy':c['enemy'],'enemy_country':payload.get('enemy_country',c['enemy']),'final_goal':c['final_goal'],'critical_objectives':copy.deepcopy(goals),'route':copy.deepcopy(payload.get('route',[])),'stages':[],'completed_stages':[],'fronts':fronts,'attacker_side':'player' if c.get('player_role','attacker')=='attacker' else 'enemy','attacker_endurance':6,'start_turn':c['declaration_turn'],'plan_source':'플레이어·대신 협의 확정','user_instruction':payload['user_instruction'],'airfields':copy.deepcopy(payload.get('airfields',[])),'enemy_national_scores':copy.deepcopy(payload.get('enemy_national_scores')),'fixed_enemy_bonus_review':copy.deepcopy(payload.get('fixed_enemy_bonus_review',[])),'document_file':c['document_file'],'enemy_force_estimate':c['enemy_force_estimate']}
+    if payload.get('preparation_scope'):project['preparation_scope']=payload['preparation_scope']
     if payload.get('equipment_rule_version')==1 or state['rules'].get('war_equipment_ratio',{}).get('version')==1:
         project['equipment_rule_version']=1
         if payload.get('equipment_pools'):project['equipment_pools']=copy.deepcopy(payload['equipment_pools'])

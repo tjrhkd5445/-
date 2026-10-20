@@ -17,6 +17,7 @@ def refresh_capacities(state):
     """전체 구성표 변경 시 중복 검증 후 저장점수를 갱신한다. 판정에서는 호출하지 않는다."""
     seen=set();updates=[]
     for item in state['explicit_bonuses']:
+        if item.get('kind')=='campaign_preparation':continue
         members=item['components']
         if not isinstance(members,list):raise ValueError('역량 구성 목록 필요')
         for member in members:

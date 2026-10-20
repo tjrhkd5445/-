@@ -47,7 +47,7 @@ def state_fingerprint(state,actions=None):
             for item in value:collect(item)
     collect(actions);collect(state.get('current_events',[]));collect(state.get('projects',[]))
     snapshot={k:state.get(k) for k in keys}
-    snapshot['used_capacities']={x['keyword']:{k:x.get(k) for k in ('bonus','active','scope','activity_types')} for x in state.get('explicit_bonuses',[]) if x['keyword'] in named}
+    snapshot['used_capacities']={x['keyword']:{k:x.get(k) for k in ('bonus','active','scope','activity_types','kind','used','verified_bottlenecks')} for x in state.get('explicit_bonuses',[]) if x['keyword'] in named}
     snapshot['used_people']={x['name']:{k:x.get(k) for k in ('office','faction')} for x in state.get('portraits',[]) if x['name'] in people}
     return digest(snapshot)
 
@@ -205,7 +205,9 @@ def evaluate_case(state,event,action,draws):
     e=event;c=copy.deepcopy(e['choices'][action['choice']-1]);original=c
     if action.get('custom_effect_plan'):c['effect_plan']=copy.deepcopy(action['custom_effect_plan'])
     basis=copy.deepcopy(c['bonus_basis']);basis['sovereign_explicit_addition']=bool(action.get('sovereign'))
-    basic=mechanical_basis(state,basis,e);named,excluded=named_bonuses(state,action.get('bonus_review',[]))
+    basic=mechanical_basis(state,basis,e);named,excluded=named_bonuses(state,action.get('bonus_review',[]),e,action)
+    from 전쟁준비보정 import eligible,consume
+    preparation_key=eligible(state,e,action) if named.get('중국전쟁') else None
     extra=action.get('extra_cash',0)
     extra_bonus=extra;difficulty=0 if e['interaction_type']=='nonopposed' else c.get('difficulty_adjustment',0)
     initial_cash=state['national']['현금'];initial_reserve=state['reserve']['score'];people={p['name']:p for p in state['portraits']}
@@ -240,6 +242,7 @@ def evaluate_case(state,event,action,draws):
         if cost:state,_=pay(state,cost,action.get('reserve_authorized',False),action.get('debt_authorized',False))
         ident=plan.get('war_project_id') or e.get('war_project_id')
         changes=settle_battle(state,ident,g,e.get('front_id'))
+        if preparation_key:consume(state,preparation_key)
     else:
         values=[];plan=c['effect_plan'];execution_grade=g;actual_c=c
         if e['interaction_type']=='policy_competition' and g not in SUCCESS:
