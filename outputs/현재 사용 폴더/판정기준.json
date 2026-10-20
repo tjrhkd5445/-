@@ -4,13 +4,13 @@
     "turn": 250,
     "year": 1932,
     "quarter": 2,
-    "phase": "선택 대기"
+    "phase": "판정 완료"
   },
-  "last_completed_turn": 249,
+  "last_completed_turn": 250,
   "active_ledger_turn": 250,
   "score_ceiling": 500,
   "national": {
-    "황권": 395,
+    "황권": 397,
     "외교": 454,
     "민심": 477,
     "농림수산": 192,
@@ -19,8 +19,8 @@
     "육군": 312,
     "기술": 410,
     "해군": 279,
-    "교육": 348,
-    "공군": 190
+    "교육": 350,
+    "공군": 192
   },
   "reserve": {
     "score": 0,
@@ -30,12 +30,12 @@
   "factions": [
     {
       "name": "보수당",
-      "score": 28,
+      "score": 27,
       "kind": "political"
     },
     {
       "name": "친소파",
-      "score": 28,
+      "score": 29,
       "kind": "political"
     },
     {
@@ -335,7 +335,7 @@
     "national": {
       "황권": 0.5,
       "외교": 0.0,
-      "민심": 0.0,
+      "민심": 0.5,
       "농림수산": 0,
       "산업·상업": 0.75,
       "육군": 0.0,
@@ -7455,8 +7455,344 @@
     },
     "turn250": {
       "turn": 250,
-      "status": "선택 대기",
-      "judgments": [],
+      "status": "판정 완료",
+      "judgments": [
+        {
+          "id": "nuclear-instrument250",
+          "field": "경",
+          "choice": 1,
+          "reporter": "박은채",
+          "grade": "성공",
+          "interaction_type": "actual_opposition",
+          "player_die": 3,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "교육": 4,
+            "기술": 5,
+            "친미파": 4
+          },
+          "player_bonus_sum": 18,
+          "difficulty_adjustment": 0,
+          "player_final": 21,
+          "opponents": [
+            {
+              "option_number": 0,
+              "name": "민간 계측기 소유업체 협의체",
+              "die": 9,
+              "basic_bonuses": {
+                "기술": 5,
+                "산업·상업": 5,
+                "보수당": 2
+              },
+              "bonus_sum": 12,
+              "final": 21,
+              "political_faction": "보수당"
+            }
+          ],
+          "excluded_bonuses": [],
+          "changes": [
+            {
+              "target": "교육",
+              "before": 348,
+              "after": 348,
+              "change": 0
+            },
+            {
+              "target": "친미파",
+              "before": 44,
+              "after": 45
+            },
+            {
+              "target": "보수당",
+              "before": 28,
+              "after": 27
+            },
+            {
+              "target": "황권",
+              "before": 395,
+              "after": 396,
+              "change": 1
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "d9e387318df3b7542fb4ee5122598cfa7183e4b9b154d65d171f37a5c5dae813",
+          "office_display_at_turn": "학부대신·친미파",
+          "speech": "폐하, 업체와 영업비밀의 범위를 구분하고 대학이 작성한 학술 측정기록의 발표권을 확보했습니다. 공동사용을 이유로 발표권 전체를 넘기지는 않게 되었습니다.",
+          "cash_change": {
+            "before": 2,
+            "after": 2
+          },
+          "reserve_change": {
+            "before": 0,
+            "after": 0
+          },
+          "opponent_die": 9,
+          "opponent_basic_bonuses": {
+            "기술": 5,
+            "산업·상업": 5,
+            "보수당": 2
+          },
+          "opponent_bonus_sum": 12,
+          "opponent_final": 21,
+          "comparison_opponent_number": 0
+        },
+        {
+          "id": "procurement-conflicts250",
+          "field": "정",
+          "choice": 3,
+          "reporter": "한도연",
+          "grade": "대성공",
+          "interaction_type": "actual_opposition",
+          "player_die": 6,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "외교": 5,
+            "교육": 4,
+            "친소파": 2
+          },
+          "player_bonus_sum": 16,
+          "difficulty_adjustment": 0,
+          "player_final": 22,
+          "opponents": [
+            {
+              "option_number": 0,
+              "name": "정기은 상점상인연합회장",
+              "die": 5,
+              "basic_bonuses": {
+                "산업·상업": 5,
+                "민심": 5,
+                "보수당": 2
+              },
+              "bonus_sum": 12,
+              "final": 17,
+              "political_faction": "보수당"
+            }
+          ],
+          "excluded_bonuses": [
+            "공공정보·통신 역량"
+          ],
+          "changes": [
+            {
+              "target": "교육",
+              "before": 348,
+              "after": 350,
+              "change": 2
+            },
+            {
+              "target": "친소파",
+              "before": 28,
+              "after": 29
+            },
+            {
+              "target": "보수당",
+              "before": 27,
+              "after": 26
+            },
+            {
+              "target": "황권",
+              "before": 396,
+              "after": 396,
+              "change": 0
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "02c23c5828a1bb1732eb9a204a1b1a1f4995775237ef158fee7e82136094270c",
+          "office_display_at_turn": "총리대신·친소파",
+          "speech": "폐하, 계약별 이의제기가 접수되면 심사위원과 업체의 관계자료를 제출받고 허위 답변에 책임을 묻는 절차를 마련했습니다. 일괄 신고 대신 구체적인 계약을 대상으로 이해관계를 확인하게 됩니다.",
+          "cash_change": {
+            "before": 2,
+            "after": 2
+          },
+          "reserve_change": {
+            "before": 0,
+            "after": 0
+          },
+          "opponent_die": 5,
+          "opponent_basic_bonuses": {
+            "산업·상업": 5,
+            "민심": 5,
+            "보수당": 2
+          },
+          "opponent_bonus_sum": 12,
+          "opponent_final": 17,
+          "comparison_opponent_number": 0
+        },
+        {
+          "id": "consular-authentication250",
+          "field": "외",
+          "choice": 2,
+          "reporter": "이진아",
+          "grade": "성공",
+          "interaction_type": "policy_competition",
+          "player_die": 10,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "민심": 5,
+            "외교": 5,
+            "보수당": 2
+          },
+          "player_bonus_sum": 17,
+          "difficulty_adjustment": 0,
+          "player_final": 27,
+          "opponents": [
+            {
+              "option_number": 1,
+              "name": "윤태희",
+              "die": 3,
+              "basic_bonuses": {
+                "외교": 5,
+                "교육": 4,
+                "친소파": 2
+              },
+              "bonus_sum": 11,
+              "final": 14,
+              "political_faction": "친소파"
+            },
+            {
+              "option_number": 3,
+              "name": "서윤경",
+              "die": 10,
+              "basic_bonuses": {
+                "산업·상업": 5,
+                "외교": 5,
+                "친미파": 4
+              },
+              "bonus_sum": 14,
+              "final": 24,
+              "political_faction": "친미파"
+            }
+          ],
+          "excluded_bonuses": [],
+          "changes": [
+            {
+              "target": "민심",
+              "before": 477,
+              "after": 477,
+              "change": 0
+            },
+            {
+              "target": "보수당",
+              "before": 26,
+              "after": 27
+            },
+            {
+              "target": "친미파",
+              "before": 45,
+              "after": 44
+            },
+            {
+              "target": "황권",
+              "before": 396,
+              "after": 397,
+              "change": 1
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "95274b5b4a2d42e497ad4f964c8335d4b696faf31990e6fa5aeede9c3c457945",
+          "office_display_at_turn": "법무대신·보수당",
+          "speech": "폐하, 해외 제출 문서의 종류별 인증 문구와 이의신청 절차를 통일했습니다. 발급기관과 영사가 각자 확인한 사항에 책임을 지도록 정리했습니다.",
+          "cash_change": {
+            "before": 2,
+            "after": 2
+          },
+          "reserve_change": {
+            "before": 0,
+            "after": 0
+          },
+          "opponent_die": 10,
+          "opponent_basic_bonuses": {
+            "산업·상업": 5,
+            "외교": 5,
+            "친미파": 4
+          },
+          "opponent_bonus_sum": 14,
+          "opponent_final": 24,
+          "comparison_opponent_number": 3
+        },
+        {
+          "id": "training-safety250",
+          "field": "군",
+          "choice": 3,
+          "reporter": "서하진",
+          "grade": "대성공",
+          "interaction_type": "policy_competition",
+          "player_die": 5,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "공군": 2,
+            "교육": 4,
+            "친미파": 4,
+            "황권": 4
+          },
+          "player_bonus_sum": 19,
+          "difficulty_adjustment": 0,
+          "player_final": 24,
+          "opponents": [
+            {
+              "option_number": 1,
+              "name": "이태연",
+              "die": 6,
+              "basic_bonuses": {
+                "육군": 4,
+                "교육": 4,
+                "친미파": 4
+              },
+              "bonus_sum": 12,
+              "final": 18,
+              "political_faction": "친미파"
+            },
+            {
+              "option_number": 2,
+              "name": "홍세린",
+              "die": 2,
+              "basic_bonuses": {
+                "해군": 3,
+                "기술": 5,
+                "친미파": 4
+              },
+              "bonus_sum": 12,
+              "final": 14,
+              "political_faction": "친미파"
+            }
+          ],
+          "excluded_bonuses": [],
+          "changes": [
+            {
+              "target": "공군",
+              "before": 190,
+              "after": 192,
+              "change": 2
+            },
+            {
+              "target": "황권",
+              "before": 397,
+              "after": 397,
+              "change": 0
+            }
+          ],
+          "sovereign_explicit": true,
+          "input_signature": "3cdfe5367a68e19e041299399b3f6385c42a58d02efd10b88b433464d203d37a",
+          "office_display_at_turn": "공군국장·친미파",
+          "speech": "폐하, 공군 훈련의 익명 위험보고를 받고 사고 원인 조사와 징계 심사를 분리하도록 했습니다. 위험을 알렸다는 이유만으로 불이익을 주지 않는 원칙도 함께 세웠습니다.",
+          "cash_change": {
+            "before": 2,
+            "after": 2
+          },
+          "reserve_change": {
+            "before": 0,
+            "after": 0
+          },
+          "opponent_die": 6,
+          "opponent_basic_bonuses": {
+            "육군": 4,
+            "교육": 4,
+            "친미파": 4
+          },
+          "opponent_bonus_sum": 12,
+          "opponent_final": 18,
+          "comparison_opponent_number": 1
+        }
+      ],
       "automatic": [
         {
           "id": "income-1932Q2",
@@ -7596,7 +7932,552 @@
           }
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "id": "nuclear-instrument250",
+          "field": "경",
+          "title": "역사·경제 — 원자핵 분해 실험과 계측기 공동사용",
+          "topic_key": "역사·경제 — 원자핵 분해 실험과 계측기 공동사용",
+          "reporter": "박은채",
+          "speech": "폐하, 코크로프트와 월턴이 가속한 양성자로 리튬 원자핵을 분해했다는 연구 소식이 들어왔습니다. 국내 후속 검토에 필요한 민간 계측기의 공동사용을 협의하자 소유업체들이 측정기록의 독점 이용을 조건으로 요구합니다. 장치 건설이나 기술 확보가 아니라, 기존 기기의 사용과 기록 권한을 정할 사안입니다.",
+          "interaction_type": "actual_opposition",
+          "event_kind": "history",
+          "choices": [
+            {
+              "proposer_name": "박은채",
+              "title": "학술 측정기록의 공개권 확보",
+              "speech": "폐하, 영업비밀과 학술 측정기록을 구분하고, 대학이 작성한 기록의 발표권은 양도하지 않도록 협의하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "교육",
+                  "기술"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "교육"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.instrument_access250",
+                    "value": "학술 측정기록 발표권 확보",
+                    "achievement": "학술 측정기록의 공개권 확보"
+                  }
+                ]
+              },
+              "difficulty_adjustment": 0,
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "진서우",
+              "title": "기존 기기 교차검증·비독점 사용 협약",
+              "speech": "폐하, 여러 기관의 기존 기기를 교차 검증하고 업체에는 정비기록만 제공하는 비독점 사용 협약을 제시하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "기술",
+                  "교육"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "기술"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.instrument_access250",
+                    "value": "기존 계측기 교차검증·비독점 협약",
+                    "achievement": "기존 기기 교차검증·비독점 사용 협약"
+                  }
+                ]
+              },
+              "difficulty_adjustment": 0,
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "강인아",
+              "title": "시험사용료 지급·기록 권한 분리",
+              "speech": "폐하, 현금 1을 시험사용과 검교정에 배정하되 측정기록의 독점권은 주지 않는 계약으로 타협하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "기술",
+                  "산업·상업"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_paid",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "기술"
+                  }
+                ],
+                "cash_cost": 1,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.instrument_access250",
+                    "value": "유료 시험사용·측정기록 권한 분리",
+                    "achievement": "시험사용료 지급·기록 권한 분리"
+                  }
+                ]
+              },
+              "difficulty_adjustment": 0,
+              "burden_profile": {
+                "version": 1,
+                "types": [
+                  "cash"
+                ],
+                "points": 1,
+                "primary_reward_index": 0
+              }
+            }
+          ],
+          "history_candidate_id": "history-19320414",
+          "actual_opponent": {
+            "name": "민간 계측기 소유업체 협의체",
+            "action": "공동사용 허가의 조건으로 측정기록의 독점 이용권을 요구",
+            "failure_effect": "기록 권한 분리 요구가 후퇴하고 공동사용 조건 협상이 불리해짐",
+            "bonus_basis": {
+              "national_fields": [
+                "기술",
+                "산업·상업"
+              ],
+              "political_faction": "보수당"
+            }
+          }
+        },
+        {
+          "id": "procurement-conflicts250",
+          "field": "정",
+          "title": "정치 — 관급계약 심사위원의 이해관계 공개",
+          "topic_key": "정치 — 관급계약 심사위원의 이해관계 공개",
+          "reporter": "최은재",
+          "speech": "폐하, 관급계약 심사위원의 업체 지분·친족 관계를 신고받는 방안을 마련했습니다. 정기은 회장은 거래관계까지 공개하면 상인의 사생활과 영업비밀을 침해한다며 일괄 신고에 반대합니다. 신고 범위와 심사 회피 절차를 정해 주십시오.",
+          "interaction_type": "actual_opposition",
+          "event_kind": "general",
+          "choices": [
+            {
+              "proposer_name": "조현주",
+              "title": "직접 지분·친족 관계 신고와 심사 회피",
+              "speech": "폐하, 직접 지분과 가까운 친족 관계만 신고받고 해당 안건의 심사에서 빠지게 하겠습니다. 일반 거래내역까지 공개하지는 않겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "민심",
+                  "외교"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "민심"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.procurement_conflicts250",
+                    "value": "직접 지분·친족 신고 및 심사 회피",
+                    "achievement": "직접 지분·친족 관계 신고와 심사 회피"
+                  }
+                ]
+              },
+              "difficulty_adjustment": 0,
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "홍예진",
+              "title": "비공개 신고·독립 심사로 이해충돌 확인",
+              "speech": "폐하, 신고서는 비공개로 보관하고 독립 심사에서 이해충돌만 확인하겠습니다. 관련 노동자나 상인의 신상이 불필요하게 드러나지 않도록 하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "민심",
+                  "교육"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "민심"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.procurement_conflicts250",
+                    "value": "비공개 신고·독립 심사",
+                    "achievement": "비공개 신고·독립 심사로 이해충돌 확인"
+                  }
+                ]
+              },
+              "difficulty_adjustment": 0,
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "한도연",
+              "title": "특정 계약 이의제기 때 관계자료 제출",
+              "speech": "폐하, 일괄 신고 대신 계약별 이의제기가 접수되면 관계자료를 제출하게 하고 허위 답변에는 책임을 묻겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "외교",
+                  "교육"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "교육"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.procurement_conflicts250",
+                    "value": "계약별 이의제기·관계자료 제출",
+                    "achievement": "특정 계약 이의제기 때 관계자료 제출"
+                  }
+                ]
+              },
+              "difficulty_adjustment": 0,
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            }
+          ],
+          "actual_opponent": {
+            "name": "정기은 상점상인연합회장",
+            "action": "영업비밀·사생활 보호를 이유로 심사위원과 업체의 관계 일괄 신고에 반대",
+            "failure_effect": "신고 범위 축소 또는 적용 유예로 이해관계 확인이 제한됨",
+            "bonus_basis": {
+              "national_fields": [
+                "산업·상업",
+                "민심"
+              ],
+              "political_faction": "보수당"
+            }
+          }
+        },
+        {
+          "id": "consular-authentication250",
+          "field": "외",
+          "title": "외교 — 해외 제출 문서의 영사 인증 기준",
+          "topic_key": "외교 — 해외 제출 문서의 영사 인증 기준",
+          "reporter": "윤태희",
+          "speech": "폐하, 해외에 제출하는 상업 문서와 신분 문서의 영사 인증을 같은 절차로 처리할지 정해야 합니다. 인증이 서명 확인인지 내용의 진실성 보증인지 명시하지 않으면 책임 범위가 불분명해집니다.",
+          "interaction_type": "policy_competition",
+          "event_kind": "general",
+          "choices": [
+            {
+              "proposer_name": "윤태희",
+              "title": "서명·인장 확인으로 인증 범위 한정",
+              "speech": "폐하, 영사는 서명과 인장만 확인하고 거래 내용이나 채무 이행을 국가가 보증하지 않는다고 명시하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "외교",
+                  "교육"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "외교"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.consular_authentication250",
+                    "value": "서명·인장 인증 및 국가보증 제외",
+                    "achievement": "서명·인장 확인으로 인증 범위 한정"
+                  }
+                ]
+              },
+              "difficulty_adjustment": 0,
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "이진아",
+              "title": "문서별 책임 문구·이의신청 절차 통일",
+              "speech": "폐하, 문서 종류별 인증 문구와 이의신청 절차를 통일해 발급기관과 영사의 책임을 분명히 하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "민심",
+                  "외교"
+                ],
+                "political_faction": "보수당",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "민심"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.consular_authentication250",
+                    "value": "문서별 책임 문구·이의신청 통일",
+                    "achievement": "문서별 책임 문구·이의신청 절차 통일"
+                  }
+                ]
+              },
+              "difficulty_adjustment": 0,
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "서윤경",
+              "title": "상업 문서 신속심사·실비 수수료 정산",
+              "speech": "폐하, 상업 문서는 증빙 목록을 정해 신속히 심사하고 기존 영사 업무 안에서 실비 수수료를 정산하겠습니다. 새 정기세입으로 잡지는 않겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "산업·상업",
+                  "외교"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "산업·상업"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.consular_authentication250",
+                    "value": "상업 문서 신속심사·실비 수수료 정산",
+                    "achievement": "상업 문서 신속심사·실비 수수료 정산"
+                  }
+                ],
+                "cash_reward": true
+              },
+              "difficulty_adjustment": 0,
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "training-safety250",
+          "field": "군",
+          "title": "군사 — 평시 훈련 중단권과 사고 조사",
+          "topic_key": "군사 — 평시 훈련 중단권과 사고 조사",
+          "reporter": "정유진",
+          "speech": "폐하, 평시 훈련에서 위험을 발견한 현장 책임자가 훈련을 중단할 권한과 재개 절차를 정할 필요가 있습니다. 이번 인수 장비의 배속과는 별개로, 기존 훈련 지휘와 안전 확인 절차를 다듬는 건의입니다.",
+          "interaction_type": "policy_competition",
+          "event_kind": "general",
+          "choices": [
+            {
+              "proposer_name": "이태연",
+              "title": "현장 지휘관 중단권·상급부대 재개 심사",
+              "speech": "폐하, 현장 지휘관에게 즉시 중단권을 주고 위험요인 시정 뒤 상급부대가 재개 여부를 심사하도록 하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "육군",
+                  "교육"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "육군"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.training_safety250",
+                    "value": "현장 중단권·상급부대 재개 심사",
+                    "achievement": "현장 지휘관 중단권·상급부대 재개 심사"
+                  }
+                ]
+              },
+              "difficulty_adjustment": 0,
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "홍세린",
+              "title": "정비 책임자 공동서명·훈련 기록 대조",
+              "speech": "폐하, 지휘관과 정비 책임자가 함께 재개에 서명하고 장비 상태와 훈련 기록을 대조하도록 하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "해군",
+                  "기술"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "해군"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.training_safety250",
+                    "value": "정비 책임자 공동서명·기록 대조",
+                    "achievement": "정비 책임자 공동서명·훈련 기록 대조"
+                  }
+                ]
+              },
+              "difficulty_adjustment": 0,
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "서하진",
+              "title": "익명 위험보고·사고와 징계 조사 분리",
+              "speech": "폐하, 익명 위험보고를 받아 사고 원인 조사와 징계 심사를 분리하겠습니다. 위험을 알린 행위 자체로 불이익을 주지 않겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "공군",
+                  "교육"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "공군"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.training_safety250",
+                    "value": "익명 위험보고·사고 조사 분리",
+                    "achievement": "익명 위험보고·사고와 징계 조사 분리"
+                  }
+                ]
+              },
+              "difficulty_adjustment": 0,
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            }
+          ]
+        }
+      ],
       "rolls": {
         "production:1932Q2:D20": 6,
         "production-score:1932Q2:D2": 1,
@@ -7605,556 +8486,28 @@
         "field-type:정:D2": 2,
         "field-type:경:D2": 2,
         "field-type:외:D2": 1,
-        "field-type:군:D2": 1
+        "field-type:군:D2": 1,
+        "nuclear-instrument250:player:D10": 3,
+        "nuclear-instrument250:opponent:0:D10": 9,
+        "nuclear-instrument250:effect:target:0:D2": 1,
+        "nuclear-instrument250:faction:D1": 1,
+        "procurement-conflicts250:player:D10": 6,
+        "procurement-conflicts250:opponent:0:D10": 5,
+        "procurement-conflicts250:effect:target:0:D4": 3,
+        "procurement-conflicts250:faction:D2": 1,
+        "consular-authentication250:player:D10": 10,
+        "consular-authentication250:opponent:1:D10": 3,
+        "consular-authentication250:opponent:3:D10": 10,
+        "consular-authentication250:effect:target:0:D2": 2,
+        "consular-authentication250:faction:D1": 1,
+        "training-safety250:player:D10": 5,
+        "training-safety250:opponent:1:D10": 6,
+        "training-safety250:opponent:2:D10": 2,
+        "training-safety250:effect:target:0:D4": 2
       }
     }
   },
-  "current_events": [
-    {
-      "id": "nuclear-instrument250",
-      "field": "경",
-      "title": "역사·경제 — 원자핵 분해 실험과 계측기 공동사용",
-      "topic_key": "역사·경제 — 원자핵 분해 실험과 계측기 공동사용",
-      "reporter": "박은채",
-      "speech": "폐하, 코크로프트와 월턴이 가속한 양성자로 리튬 원자핵을 분해했다는 연구 소식이 들어왔습니다. 국내 후속 검토에 필요한 민간 계측기의 공동사용을 협의하자 소유업체들이 측정기록의 독점 이용을 조건으로 요구합니다. 장치 건설이나 기술 확보가 아니라, 기존 기기의 사용과 기록 권한을 정할 사안입니다.",
-      "interaction_type": "actual_opposition",
-      "event_kind": "history",
-      "choices": [
-        {
-          "proposer_name": "박은채",
-          "title": "학술 측정기록의 공개권 확보",
-          "speech": "폐하, 영업비밀과 학술 측정기록을 구분하고, 대학이 작성한 기록의 발표권은 양도하지 않도록 협의하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "교육",
-              "기술"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "교육"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.instrument_access250",
-                "value": "학술 측정기록 발표권 확보",
-                "achievement": "학술 측정기록의 공개권 확보"
-              }
-            ]
-          },
-          "difficulty_adjustment": 0,
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "진서우",
-          "title": "기존 기기 교차검증·비독점 사용 협약",
-          "speech": "폐하, 여러 기관의 기존 기기를 교차 검증하고 업체에는 정비기록만 제공하는 비독점 사용 협약을 제시하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "기술",
-              "교육"
-            ],
-            "political_faction": "친소파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "기술"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.instrument_access250",
-                "value": "기존 계측기 교차검증·비독점 협약",
-                "achievement": "기존 기기 교차검증·비독점 사용 협약"
-              }
-            ]
-          },
-          "difficulty_adjustment": 0,
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "강인아",
-          "title": "시험사용료 지급·기록 권한 분리",
-          "speech": "폐하, 현금 1을 시험사용과 검교정에 배정하되 측정기록의 독점권은 주지 않는 계약으로 타협하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "기술",
-              "산업·상업"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_paid",
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "기술"
-              }
-            ],
-            "cash_cost": 1,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.instrument_access250",
-                "value": "유료 시험사용·측정기록 권한 분리",
-                "achievement": "시험사용료 지급·기록 권한 분리"
-              }
-            ]
-          },
-          "difficulty_adjustment": 0,
-          "burden_profile": {
-            "version": 1,
-            "types": [
-              "cash"
-            ],
-            "points": 1,
-            "primary_reward_index": 0
-          }
-        }
-      ],
-      "history_candidate_id": "history-19320414",
-      "actual_opponent": {
-        "name": "민간 계측기 소유업체 협의체",
-        "action": "공동사용 허가의 조건으로 측정기록의 독점 이용권을 요구",
-        "failure_effect": "기록 권한 분리 요구가 후퇴하고 공동사용 조건 협상이 불리해짐",
-        "bonus_basis": {
-          "national_fields": [
-            "기술",
-            "산업·상업"
-          ],
-          "political_faction": "보수당"
-        }
-      }
-    },
-    {
-      "id": "procurement-conflicts250",
-      "field": "정",
-      "title": "정치 — 관급계약 심사위원의 이해관계 공개",
-      "topic_key": "정치 — 관급계약 심사위원의 이해관계 공개",
-      "reporter": "최은재",
-      "speech": "폐하, 관급계약 심사위원의 업체 지분·친족 관계를 신고받는 방안을 마련했습니다. 정기은 회장은 거래관계까지 공개하면 상인의 사생활과 영업비밀을 침해한다며 일괄 신고에 반대합니다. 신고 범위와 심사 회피 절차를 정해 주십시오.",
-      "interaction_type": "actual_opposition",
-      "event_kind": "general",
-      "choices": [
-        {
-          "proposer_name": "조현주",
-          "title": "직접 지분·친족 관계 신고와 심사 회피",
-          "speech": "폐하, 직접 지분과 가까운 친족 관계만 신고받고 해당 안건의 심사에서 빠지게 하겠습니다. 일반 거래내역까지 공개하지는 않겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "민심",
-              "외교"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "민심"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.procurement_conflicts250",
-                "value": "직접 지분·친족 신고 및 심사 회피",
-                "achievement": "직접 지분·친족 관계 신고와 심사 회피"
-              }
-            ]
-          },
-          "difficulty_adjustment": 0,
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "홍예진",
-          "title": "비공개 신고·독립 심사로 이해충돌 확인",
-          "speech": "폐하, 신고서는 비공개로 보관하고 독립 심사에서 이해충돌만 확인하겠습니다. 관련 노동자나 상인의 신상이 불필요하게 드러나지 않도록 하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "민심",
-              "교육"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "민심"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.procurement_conflicts250",
-                "value": "비공개 신고·독립 심사",
-                "achievement": "비공개 신고·독립 심사로 이해충돌 확인"
-              }
-            ]
-          },
-          "difficulty_adjustment": 0,
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "한도연",
-          "title": "특정 계약 이의제기 때 관계자료 제출",
-          "speech": "폐하, 일괄 신고 대신 계약별 이의제기가 접수되면 관계자료를 제출하게 하고 허위 답변에는 책임을 묻겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "외교",
-              "교육"
-            ],
-            "political_faction": "친소파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "교육"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.procurement_conflicts250",
-                "value": "계약별 이의제기·관계자료 제출",
-                "achievement": "특정 계약 이의제기 때 관계자료 제출"
-              }
-            ]
-          },
-          "difficulty_adjustment": 0,
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        }
-      ],
-      "actual_opponent": {
-        "name": "정기은 상점상인연합회장",
-        "action": "영업비밀·사생활 보호를 이유로 심사위원과 업체의 관계 일괄 신고에 반대",
-        "failure_effect": "신고 범위 축소 또는 적용 유예로 이해관계 확인이 제한됨",
-        "bonus_basis": {
-          "national_fields": [
-            "산업·상업",
-            "민심"
-          ],
-          "political_faction": "보수당"
-        }
-      }
-    },
-    {
-      "id": "consular-authentication250",
-      "field": "외",
-      "title": "외교 — 해외 제출 문서의 영사 인증 기준",
-      "topic_key": "외교 — 해외 제출 문서의 영사 인증 기준",
-      "reporter": "윤태희",
-      "speech": "폐하, 해외에 제출하는 상업 문서와 신분 문서의 영사 인증을 같은 절차로 처리할지 정해야 합니다. 인증이 서명 확인인지 내용의 진실성 보증인지 명시하지 않으면 책임 범위가 불분명해집니다.",
-      "interaction_type": "policy_competition",
-      "event_kind": "general",
-      "choices": [
-        {
-          "proposer_name": "윤태희",
-          "title": "서명·인장 확인으로 인증 범위 한정",
-          "speech": "폐하, 영사는 서명과 인장만 확인하고 거래 내용이나 채무 이행을 국가가 보증하지 않는다고 명시하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "외교",
-              "교육"
-            ],
-            "political_faction": "친소파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "외교"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.consular_authentication250",
-                "value": "서명·인장 인증 및 국가보증 제외",
-                "achievement": "서명·인장 확인으로 인증 범위 한정"
-              }
-            ]
-          },
-          "difficulty_adjustment": 0,
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "이진아",
-          "title": "문서별 책임 문구·이의신청 절차 통일",
-          "speech": "폐하, 문서 종류별 인증 문구와 이의신청 절차를 통일해 발급기관과 영사의 책임을 분명히 하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "민심",
-              "외교"
-            ],
-            "political_faction": "보수당",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "민심"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.consular_authentication250",
-                "value": "문서별 책임 문구·이의신청 통일",
-                "achievement": "문서별 책임 문구·이의신청 절차 통일"
-              }
-            ]
-          },
-          "difficulty_adjustment": 0,
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "서윤경",
-          "title": "상업 문서 신속심사·실비 수수료 정산",
-          "speech": "폐하, 상업 문서는 증빙 목록을 정해 신속히 심사하고 기존 영사 업무 안에서 실비 수수료를 정산하겠습니다. 새 정기세입으로 잡지는 않겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "산업·상업",
-              "외교"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "산업·상업"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.consular_authentication250",
-                "value": "상업 문서 신속심사·실비 수수료 정산",
-                "achievement": "상업 문서 신속심사·실비 수수료 정산"
-              }
-            ],
-            "cash_reward": true
-          },
-          "difficulty_adjustment": 0,
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        }
-      ]
-    },
-    {
-      "id": "training-safety250",
-      "field": "군",
-      "title": "군사 — 평시 훈련 중단권과 사고 조사",
-      "topic_key": "군사 — 평시 훈련 중단권과 사고 조사",
-      "reporter": "정유진",
-      "speech": "폐하, 평시 훈련에서 위험을 발견한 현장 책임자가 훈련을 중단할 권한과 재개 절차를 정할 필요가 있습니다. 이번 인수 장비의 배속과는 별개로, 기존 훈련 지휘와 안전 확인 절차를 다듬는 건의입니다.",
-      "interaction_type": "policy_competition",
-      "event_kind": "general",
-      "choices": [
-        {
-          "proposer_name": "이태연",
-          "title": "현장 지휘관 중단권·상급부대 재개 심사",
-          "speech": "폐하, 현장 지휘관에게 즉시 중단권을 주고 위험요인 시정 뒤 상급부대가 재개 여부를 심사하도록 하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "육군",
-              "교육"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "육군"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.training_safety250",
-                "value": "현장 중단권·상급부대 재개 심사",
-                "achievement": "현장 지휘관 중단권·상급부대 재개 심사"
-              }
-            ]
-          },
-          "difficulty_adjustment": 0,
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "홍세린",
-          "title": "정비 책임자 공동서명·훈련 기록 대조",
-          "speech": "폐하, 지휘관과 정비 책임자가 함께 재개에 서명하고 장비 상태와 훈련 기록을 대조하도록 하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "해군",
-              "기술"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "해군"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.training_safety250",
-                "value": "정비 책임자 공동서명·기록 대조",
-                "achievement": "정비 책임자 공동서명·훈련 기록 대조"
-              }
-            ]
-          },
-          "difficulty_adjustment": 0,
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "서하진",
-          "title": "익명 위험보고·사고와 징계 조사 분리",
-          "speech": "폐하, 익명 위험보고를 받아 사고 원인 조사와 징계 심사를 분리하겠습니다. 위험을 알린 행위 자체로 불이익을 주지 않겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "공군",
-              "교육"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "공군"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.training_safety250",
-                "value": "익명 위험보고·사고 조사 분리",
-                "achievement": "익명 위험보고·사고와 징계 조사 분리"
-              }
-            ]
-          },
-          "difficulty_adjustment": 0,
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        }
-      ]
-    }
-  ],
+  "current_events": [],
   "scheduled_events": [],
   "next_turn_directives": [],
   "annual_context": {
@@ -8507,7 +8860,11 @@
     "dominion_contacts248": "기존 창구 유지·법률 검토",
     "overseas_alert249": "기존 항공부대 통신·정비 점검",
     "appeal_publication249": "당사자 원문 열람·일반에는 판단 요지",
-    "supplier_tax249": "검수대금 지급·체납 별도 징수"
+    "supplier_tax249": "검수대금 지급·체납 별도 징수",
+    "instrument_access250": "학술 측정기록 발표권 확보",
+    "procurement_conflicts250": "계약별 이의제기·관계자료 제출",
+    "consular_authentication250": "문서별 책임 문구·이의신청 통일",
+    "training_safety250": "익명 위험보고·사고 조사 분리"
   },
   "royal": {
     "detail_file": "현재 사용 폴더/왕실자료.json",
@@ -8592,7 +8949,11 @@
     "역사·군사 — 상하이 충돌 경보와 군의 대응 범위",
     "정치 — 행정심판 결정문을 어디까지 공개할 것인가",
     "경제 — 납품대금과 체납 국세의 정산 순서",
-    "외교 — 일본 항만의 선원 신분자료 제출 요구"
+    "외교 — 일본 항만의 선원 신분자료 제출 요구",
+    "역사·경제 — 원자핵 분해 실험과 계측기 공동사용",
+    "정치 — 관급계약 심사위원의 이해관계 공개",
+    "외교 — 해외 제출 문서의 영사 인증 기준",
+    "군사 — 평시 훈련 중단권과 사고 조사"
   ],
   "completed_project_records": [
     {
@@ -8769,7 +9130,7 @@
     }
   },
   "runtime": {
-    "revision": 8,
+    "revision": 9,
     "seed": "ab318d82322ad21ea44975bd88dcf5e39c8a4383dc28ae2a",
     "work_items": {
       "period": {
@@ -8831,8 +9192,14 @@
       "field-type:외:D2": 1,
       "field-type:군:D2": 1
     },
-    "last_judgment_ids": [],
+    "last_judgment_ids": [
+      "nuclear-instrument250",
+      "procurement-conflicts250",
+      "consular-authentication250",
+      "training-safety250"
+    ],
     "prepared_events_signature": "e3feb6a8ba416d95d265aa56fa07a834ea4baea4912bf567ccba445af5c20cf7",
-    "type_rolls": {}
+    "type_rolls": {},
+    "last_committed_signature": "f30db76a9e69d04dc4dd96ecc7b9c1a559f73ccb7592ac31f557527b8345865e"
   }
 }
