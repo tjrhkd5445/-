@@ -2136,7 +2136,8 @@
       "loss_policy": "가동률은 해당 임무 사용 가능 비율·손실/재고 차감/영구 소모 아님·기존 손실규칙 유지"
     },
     "china_war_preparation_bonus": "중국전쟁 고정+1·조건부 자동적용·사용자명시 불필요·기존 명시보정 합계+5 안에 포함. 전쟁2/2단계 항공지원1회·정저우 전쟁1/8단계 및 우한 전쟁2/7단계 보급차단 각각1회. 사용자가 추가한 작전계획 특별사건은 선택안 판정 성공 이상 시 두 병목 적용조건 충족으로 확정. 252턴 특전3 성공으로 정저우·우한의 보급차단 적용조건 충족 확정·두 사용처는 각각 미사용. 전쟁 종료 만료.",
-    "china_assembly_order": "252턴 사용자 집결명령:254턴1933Q2까지 진저우 상비8·예비18·1함대,인천 상비8·예비16·해병2·2/3함대. china_assembly_order252와 전선별 allocation/stage forces를 기준으로 준비·이동완료는 실제 확인. 미래 생산분 미선계상·추정 집결지원인원 미가산·전투투입/후방 분리."
+    "china_assembly_order": "252턴 사용자 집결명령:254턴1933Q2까지 진저우 상비8·예비18·1함대,인천 상비8·예비16·해병2·2/3함대. china_assembly_order252와 전선별 allocation/stage forces를 기준으로 준비·이동완료는 실제 확인. 미래 생산분 미선계상·추정 집결지원인원 미가산·전투투입/후방 분리.",
+    "current_aircraft_models": "252턴 사용자 확정: 전투기225대·반경300km,폭격기76대·반경500km 모두 신기종. 현행 기종목록·전쟁계획·배분에서 구기종 항목 제거. 훈련기12대 별도·과거 원장/판정 소급변경 없음·미래 생산분 선계상 없음."
   },
   "explicit_bonuses": [
     {
@@ -11632,7 +11633,23 @@
     }
   },
   "current_events": [],
-  "scheduled_events": [],
+  "scheduled_events": [
+    {
+      "id": "landing-reinforcement253",
+      "turn": 253,
+      "field": "특상",
+      "event_kind": "special",
+      "title": "연운항 상륙 병력·장비 증강과 수송능력",
+      "user_requested": true,
+      "scope": "첫 상륙 선행36,000명·전차72대의 증강 방안 논의. 인천 집결268,000명·전차180대 안에서 선복/하역/호위/보급·후속제대와의 배분을 비교. 논의 전 실제 선행병력 증가는 없음.",
+      "topics": [
+        "상비·예비·해병의 선행파동 배분",
+        "전차 추가 투입과 하역능력",
+        "수송선 확보·왕복주기·호위",
+        "상륙지 공군기지 확보 전후 지원 구분"
+      ]
+    }
+  ],
   "next_turn_directives": [],
   "annual_context": {
     "year": 1932,
@@ -11904,8 +11921,8 @@
     "estimate_policy": "전차·함선·사단정원은 승인 추정. 항공기 보유량은 확인값. 수량은246턴 인수분 포함·과거 국정점수 추가상승 없음. 전선 배속·장비 정원 외 병력은 임의 추가하지 않음."
   },
   "aircraft_operations": {
-    "current_fighter_radius_km": 200,
-    "current_bomber_radius_km": 350,
+    "current_fighter_radius_km": 300,
+    "current_bomber_radius_km": 500,
     "trainer_combat": false,
     "distance_basis": "현대도시 대권거리×1.2 계획거리·행동반경은귀환/임무/예비연료포함",
     "improvised_fields": "전투기만",
@@ -11918,34 +11935,31 @@
       "fighter": 300,
       "bomber": 500
     },
-    "new_targets_active": false,
+    "new_targets_active": true,
     "verified_new_model_capabilities": {
       "fighter_radius_km": 300,
       "bomber_radius_km": 500,
       "domestic_trial_production_rights": true,
-      "existing_aircraft_retrofit": false
+      "existing_aircraft_retrofit": true
     },
     "models": {
       "fighter": {
-        "legacy": {
-          "count": 211,
-          "radius_km": 200
-        },
         "new": {
-          "count": 14,
+          "count": 225,
           "radius_km": 300
         }
       },
       "bomber": {
-        "legacy": {
-          "count": 72,
-          "radius_km": 350
-        },
         "new": {
-          "count": 4,
+          "count": 76,
           "radius_km": 500
         }
       }
+    },
+    "conversion_confirmation": {
+      "turn": 252,
+      "basis": "사용자 확정: 이번 신기종 전환·구기종 수량 및 반경을 현행에서 제거",
+      "total_counts_unchanged": true
     }
   },
   "peace_state": {
@@ -12692,35 +12706,35 @@
         ],
         "rows": [
           [
-            "전투기 구형/신형",
-            "101/7대",
-            "101/7대"
+            "신형 전투기",
+            "108대",
+            "108대"
           ],
           [
-            "폭격기 구형/신형",
-            "34/2대",
-            "34/2대"
+            "신형 폭격기",
+            "36대",
+            "36대"
           ],
           [
-            "현행 구형반경",
-            "전투200km·폭격350km",
-            "동일"
+            "전투기 행동반경",
+            "300km",
+            "300km"
           ],
           [
-            "현행 신형반경",
-            "전투300km·폭격500km",
-            "동일"
+            "폭격기 행동반경",
+            "500km",
+            "500km"
           ],
           [
             "첫 전투",
-            "기지 실제 운영·기종별 목표거리 확인",
+            "확보·운영 기지와 실제 거리 확인",
             "첫 상륙 기지 미확보·지상 공군지원0"
           ]
         ],
         "notes": [
-          "기종별 저장값만 사용·개조사업의 과거 완료판정·점수는 변경하지 않음. 장비 모델 전환 미기록 문제는 이번 배치에서 임의 보정하지 않는다.",
-          "신형7대가 반경에 들어와도 배치 전투기 전체를 지원 가능으로 계산하지 않는다. 조건 충족 기체만 가동률 적용한다.",
-          "폭격기는 기지·운영·거리 확인 전 수량 현황만 기록하고 제공권 보정에 합산하지 않는다."
+          "현재 보유 전투기225대·폭격기76대 모두 신기종으로 확정. 보유량 증가는 없음.",
+          "전투기9대·폭격기4대 예비 및 훈련기12대 유지.",
+          "기지·운영·거리 조건은 계속 적용. 신기종 전환만으로 미확보 상륙지에서 출격하지 않는다."
         ]
       },
       {
@@ -12970,12 +12984,10 @@
                     "rear_personnel": 60000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 65,
-                        "new": 7
+                        "new": 72
                       },
                       "bomber": {
-                        "legacy": 22,
-                        "new": 2
+                        "new": 24
                       }
                     }
                   },
@@ -13003,7 +13015,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front1-p-1"
                     ]
@@ -13070,12 +13082,10 @@
                     "rear_personnel": 60000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 65,
-                        "new": 7
+                        "new": 72
                       },
                       "bomber": {
-                        "legacy": 22,
-                        "new": 2
+                        "new": 24
                       }
                     }
                   },
@@ -13103,7 +13113,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front1-p-2"
                     ]
@@ -13163,12 +13173,10 @@
                     "rear_personnel": 80000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 65,
-                        "new": 7
+                        "new": 72
                       },
                       "bomber": {
-                        "legacy": 22,
-                        "new": 2
+                        "new": 24
                       }
                     }
                   },
@@ -13193,7 +13201,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front1-p-3"
                     ]
@@ -13253,12 +13261,10 @@
                     "rear_personnel": 80000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 65,
-                        "new": 7
+                        "new": 72
                       },
                       "bomber": {
-                        "legacy": 22,
-                        "new": 2
+                        "new": 24
                       }
                     }
                   },
@@ -13283,7 +13289,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front1-p-4"
                     ]
@@ -13343,12 +13349,10 @@
                     "rear_personnel": 80000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 65,
-                        "new": 7
+                        "new": 72
                       },
                       "bomber": {
-                        "legacy": 22,
-                        "new": 2
+                        "new": 24
                       }
                     }
                   },
@@ -13373,7 +13377,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front1-p-5"
                     ]
@@ -13433,12 +13437,10 @@
                     "rear_personnel": 80000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 65,
-                        "new": 7
+                        "new": 72
                       },
                       "bomber": {
-                        "legacy": 22,
-                        "new": 2
+                        "new": 24
                       }
                     }
                   },
@@ -13463,7 +13465,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front1-p-6"
                     ]
@@ -13530,12 +13532,10 @@
                     "rear_personnel": 80000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 65,
-                        "new": 7
+                        "new": 72
                       },
                       "bomber": {
-                        "legacy": 22,
-                        "new": 2
+                        "new": 24
                       }
                     }
                   },
@@ -13563,7 +13563,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front1-p-7"
                     ]
@@ -13623,12 +13623,10 @@
                     "rear_personnel": 80000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 65,
-                        "new": 7
+                        "new": 72
                       },
                       "bomber": {
-                        "legacy": 22,
-                        "new": 2
+                        "new": 24
                       }
                     }
                   },
@@ -13653,7 +13651,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front1-p-8"
                     ]
@@ -13713,12 +13711,10 @@
                     "rear_personnel": 104000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 41,
-                        "new": 7
+                        "new": 48
                       },
                       "bomber": {
-                        "legacy": 22,
-                        "new": 2
+                        "new": 24
                       }
                     }
                   },
@@ -13743,7 +13739,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front1-p-9"
                     ]
@@ -13803,12 +13799,10 @@
                     "rear_personnel": 124000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 41,
-                        "new": 7
+                        "new": 48
                       },
                       "bomber": {
-                        "legacy": 22,
-                        "new": 2
+                        "new": 24
                       }
                     }
                   },
@@ -13833,7 +13827,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front1-p-10"
                     ]
@@ -13893,12 +13887,10 @@
                     "rear_personnel": 148000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 29,
-                        "new": 7
+                        "new": 36
                       },
                       "bomber": {
-                        "legacy": 10,
-                        "new": 2
+                        "new": 12
                       }
                     }
                   },
@@ -13923,7 +13915,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front1-p-11"
                     ]
@@ -13985,12 +13977,10 @@
                     "rear_personnel": 148000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 29,
-                        "new": 7
+                        "new": 36
                       },
                       "bomber": {
-                        "legacy": 10,
-                        "new": 2
+                        "new": 12
                       }
                     }
                   },
@@ -14015,7 +14005,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front1-p-12"
                     ]
@@ -14619,12 +14609,10 @@
                     "rear_personnel": 232000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 89,
-                        "new": 7
+                        "new": 96
                       },
                       "bomber": {
-                        "legacy": 22,
-                        "new": 2
+                        "new": 24
                       }
                     }
                   },
@@ -14652,7 +14640,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front2-p-1"
                     ]
@@ -14713,12 +14701,10 @@
                     "rear_personnel": 110000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 89,
-                        "new": 7
+                        "new": 96
                       },
                       "bomber": {
-                        "legacy": 34,
-                        "new": 2
+                        "new": 36
                       }
                     }
                   },
@@ -14743,7 +14729,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front2-p-2"
                     ]
@@ -14810,12 +14796,10 @@
                     "rear_personnel": 46000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 89,
-                        "new": 7
+                        "new": 96
                       },
                       "bomber": {
-                        "legacy": 34,
-                        "new": 2
+                        "new": 36
                       }
                     }
                   },
@@ -14843,7 +14827,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front2-p-3"
                     ]
@@ -14903,12 +14887,10 @@
                     "rear_personnel": 46000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 89,
-                        "new": 7
+                        "new": 96
                       },
                       "bomber": {
-                        "legacy": 34,
-                        "new": 2
+                        "new": 36
                       }
                     }
                   },
@@ -14933,7 +14915,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front2-p-4"
                     ]
@@ -14993,12 +14975,10 @@
                     "rear_personnel": 46000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 89,
-                        "new": 7
+                        "new": 96
                       },
                       "bomber": {
-                        "legacy": 34,
-                        "new": 2
+                        "new": 36
                       }
                     }
                   },
@@ -15023,7 +15003,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front2-p-5"
                     ]
@@ -15083,12 +15063,10 @@
                     "rear_personnel": 72000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 89,
-                        "new": 7
+                        "new": 96
                       },
                       "bomber": {
-                        "legacy": 34,
-                        "new": 2
+                        "new": 36
                       }
                     }
                   },
@@ -15113,7 +15091,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front2-p-6"
                     ]
@@ -15173,12 +15151,10 @@
                     "rear_personnel": 72000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 89,
-                        "new": 7
+                        "new": 96
                       },
                       "bomber": {
-                        "legacy": 34,
-                        "new": 2
+                        "new": 36
                       }
                     }
                   },
@@ -15203,7 +15179,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front2-p-7"
                     ]
@@ -15263,12 +15239,10 @@
                     "rear_personnel": 72000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 89,
-                        "new": 7
+                        "new": 96
                       },
                       "bomber": {
-                        "legacy": 34,
-                        "new": 2
+                        "new": 36
                       }
                     }
                   },
@@ -15293,7 +15267,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front2-p-8"
                     ]
@@ -15353,12 +15327,10 @@
                     "rear_personnel": 116000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 65,
-                        "new": 7
+                        "new": 72
                       },
                       "bomber": {
-                        "legacy": 22,
-                        "new": 2
+                        "new": 24
                       }
                     }
                   },
@@ -15383,7 +15355,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front2-p-9"
                     ]
@@ -15443,12 +15415,10 @@
                     "rear_personnel": 116000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 65,
-                        "new": 7
+                        "new": 72
                       },
                       "bomber": {
-                        "legacy": 22,
-                        "new": 2
+                        "new": 24
                       }
                     }
                   },
@@ -15473,7 +15443,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front2-p-10"
                     ]
@@ -15535,12 +15505,10 @@
                     "rear_personnel": 116000,
                     "aircraft_models": {
                       "fighter": {
-                        "legacy": 65,
-                        "new": 7
+                        "new": 72
                       },
                       "bomber": {
-                        "legacy": 22,
-                        "new": 2
+                        "new": 24
                       }
                     }
                   },
@@ -15565,7 +15533,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "mixed",
+                    "model": "new",
                     "base_ids": [
                       "front2-p-11"
                     ]
@@ -16088,12 +16056,10 @@
               },
               "aircraft_models": {
                 "fighter": {
-                  "legacy": 211,
-                  "new": 14
+                  "new": 225
                 },
                 "bomber": {
-                  "legacy": 72,
-                  "new": 4
+                  "new": 76
                 }
               }
             },
@@ -16113,12 +16079,10 @@
                 },
                 "aircraft_models": {
                   "fighter": {
-                    "legacy": 101,
-                    "new": 7
+                    "new": 108
                   },
                   "bomber": {
-                    "legacy": 34,
-                    "new": 2
+                    "new": 36
                   }
                 }
               },
@@ -16137,12 +16101,10 @@
                 },
                 "aircraft_models": {
                   "fighter": {
-                    "legacy": 101,
-                    "new": 7
+                    "new": 108
                   },
                   "bomber": {
-                    "legacy": 34,
-                    "new": 2
+                    "new": 36
                   }
                 }
               }
@@ -16323,7 +16285,7 @@
       "인천 집결은 중국 상륙 완료가 아님·첫 교두보36,000명과 후속제대 구분",
       "함대 구성은 계획 배속·실제 항해/항만 입항 완료를 자동 확정하지 않음",
       "1933년2분기 신규 생산분은 미리 더하지 않고 실제 인수 후 배분 갱신",
-      "기존 구형기 개조사업 완료판정은 유지하되 현재 기종별 수량/반경 저장값을 임의 변경하지 않음"
+      "사용자 확정에 따라 전투기225대/300km·폭격기76대/500km 전량 신기종 기준 적용"
     ],
     "budget_review": "기존 현금66은 초기30만명 규모 가정. 새 집결544,000명에 맞춘 동원/수송/유지비 재산정 필요·현금 자동차감/차입 없음"
   }

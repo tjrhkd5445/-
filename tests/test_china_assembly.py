@@ -30,15 +30,23 @@ class ChinaAssembly(unittest.TestCase):
     def test_only_in_range_models_contribute(self):
         f=front_view(self.p,'front1');stage=f['stages'][0];base=f['airfields'][0]
         base['distance_km_by_stage']['1']=203
-        self.assertEqual(available_aircraft(self.s,f,stage,'player'),7)
+        self.assertEqual(available_aircraft(self.s,f,stage,'player'),72)
         trial=copy.deepcopy(self.s);f['id']='mixed-test';trial['projects'].append(f)
         op=calculate(trial,{'war_project_id':f['id'],'stage_number':1})
-        self.assertEqual(op['equipment_details']['powers']['player']['공군'],5)
+        self.assertEqual(op['equipment_details']['powers']['player']['공군'],54)
         base['distance_km_by_stage']['1']=301
         self.assertEqual(available_aircraft(self.s,f,stage,'player'),0)
+    def test_current_aircraft_are_all_new_and_next_turn_discussion_is_scheduled(self):
+        air=self.s['aircraft_operations']
+        self.assertEqual(set(air['models']['fighter']),{'new'})
+        self.assertEqual(set(air['models']['bomber']),{'new'})
+        self.assertEqual(air['models']['fighter']['new'],{'count':225,'radius_km':300})
+        self.assertEqual(air['models']['bomber']['new'],{'count':76,'radius_km':500})
+        self.assertEqual(sum(f['allocation']['fighters'] for f in self.p['fronts'])+9,225)
+        self.assertTrue(any(e.get('id')=='landing-reinforcement253' and e['turn']==253 for e in self.s['scheduled_events']))
     def test_beyond_model_pool_is_rejected(self):
         f=self.p['fronts'][0]['stages'][0]['forces']['player']
-        f['aircraft_models']['fighter']['new']+=1;f['aircraft_models']['fighter']['legacy']-=1
+        f['aircraft_models']['fighter']['new']=109;f['aircraft']['전투기']=109
         with self.assertRaisesRegex(ValueError,'기종별 배분'):validate_project(self.p)
 
 if __name__=='__main__':unittest.main()

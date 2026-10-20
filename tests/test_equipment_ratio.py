@@ -13,6 +13,7 @@ class EquipmentRatio(unittest.TestCase):
         self.st=self.p['stages'][0]
         for force in self.st['forces'].values():force.pop('aircraft_models',None)
         self.e={'war_project_id':self.p['id'],'stage_number':1}
+        self.s['aircraft_operations']['models']['fighter']['legacy']={'count':225,'radius_km':200}
         self.st['air_operations']['player']['model']='legacy'
         self.st['military_fields']=['육군'];self.st['terrain'].update(attacker_modifier=0,tank_factor=1)
         for side in ['player','enemy']:

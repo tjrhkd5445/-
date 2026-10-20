@@ -71,7 +71,7 @@ def _air_profile_available(state,project,stage,side):
         if b['id'] not in air.get('base_ids',[]) or b['side']!=side or b['available_from_stage']>number or number>b.get('available_through_stage',len(project['stages'])):continue
         if not b.get('operational',True) or mission not in b.get('supported_types',['fighter','bomber']):continue
         if side=='player':
-            model=air.get('model','legacy');models=state['aircraft_operations'].get('models',{}).get(mission)
+            model=air.get('model','new' if state['aircraft_operations'].get('new_targets_active') else 'legacy');models=state['aircraft_operations'].get('models',{}).get(mission)
             if models is not None:
                 if model not in models:raise ValueError('배치 항공기 구형/신형 프로필 미등록')
                 if models[model]['count']<=0:return False

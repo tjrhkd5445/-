@@ -25,7 +25,7 @@ def render_scoreboard(s):
     lines.append(f"| 훈련기 | {m['aircraft']['훈련기']}대 | 사관학교 교육용·전투편제 제외 | — |")
     for kind,label in [('fighter','전투기'),('bomber','폭격기')]:
         models=s.get('aircraft_operations',{}).get('models',{}).get(kind)
-        if models:lines.append(f"{label}: 구기종 {models['legacy']['count']}대·신기종 {models['new']['count']}대. 신규 생산은 신기종으로 전환하며 기존 기체는 별도 개조 전까지 현 성능을 유지합니다.")
+        if models:lines.append(label+': '+' · '.join(('신기종' if name=='new' else '이전 기종')+f" {profile['count']}대·행동반경 {profile['radius_km']}km" for name,profile in models.items())+'.')
     lines+=['','## 장기프로젝트','','| 사업 | 상태 | 다음 검증·정산 |','|---|---|---|']
     for p in (project_view(s,x) for x in s['projects']):lines.append(f"| {p['name']} | {p.get('phase',p['status'])} | {p.get('due') or p.get('annual_cycle',{}).get('next_settlement')} |")
     lines+=['','## 민간대표 중앙 지지파벌','','| 인물 | 직책 | 파벌 |','|---|---|---|']

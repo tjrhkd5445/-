@@ -11,6 +11,7 @@ class WarPreparation(unittest.TestCase):
         self.s=load();self.p=copy.deepcopy(self.s['china_war_planning250']['detailed_campaign']['project_template'])
         self.p['id']='preparation-test';self.s['projects'].append(self.p)
         self.entry=next(b for b in self.s['explicit_bonuses'] if b['keyword']=='중국전쟁')
+        self.entry['verified_bottlenecks']={};self.entry['used']=[];self.entry['active']=True
         self.review=[{'keyword':'중국전쟁','apply':True,'reason':'명시한 지정 단계 준비성과'}]
     def event(self,front,number,context):
         f=next(f for f in self.p['fronts'] if f['id']==front);f['completed_stages']=list(range(1,number))
