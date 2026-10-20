@@ -60,7 +60,7 @@ def validate_project(project):
                 base=next((b for b in bases if b['id']==ident and b['side']==side),None)
                 if not base or str(stage['number']) not in base['distance_km_by_stage']:raise ValueError('단계별 항공지원 비행장/거리 미공개')
 
-def air_available(state,project,stage,side):
+def _air_profile_available(state,project,stage,side):
     air=stage.get('air_operations',{}).get(side,{})
     mission=air.get('mission');number=stage['number']
     if not mission:return False
@@ -82,6 +82,34 @@ def air_available(state,project,stage,side):
         if radius is None or distance is None:raise ValueError('기체 작전반경/목표 거리 미확인')
         if distance<=radius:return True
     return False
+
+def available_aircraft(state,project,stage,side):
+    """혼성 배치의 기종별 반경을 따로 확인해 실제 지원 가능 수량만 반환한다."""
+    air=stage.get('air_operations',{}).get(side,{})
+    mission=air.get('mission')
+    if not mission:return 0
+    label={'fighter':'전투기','bomber':'폭격기'}[mission]
+    force=stage['forces'][side];count=force['aircraft'].get(label,0)
+    models=force.get('aircraft_models',{}).get(mission) if side=='player' else None
+    if models is None:return count if _air_profile_available(state,project,stage,side) else 0
+    if any(type(v) is not int or v<0 for v in models.values()) or sum(models.values())!=count:raise ValueError('기종별 배치 합계 불일치')
+    total=0
+    import copy
+    for model,number in models.items():
+        if not number:continue
+        profile=state['aircraft_operations']['models'][mission].get(model)
+        if profile is None or number>profile['count']:raise ValueError('보유 기종 수량 초과')
+        test=copy.deepcopy(stage);test['air_operations'][side]['model']=model;test['forces'][side]['aircraft'][label]=number
+        if _air_profile_available(state,project,test,side):total+=number
+    return total
+
+
+def air_available(state,project,stage,side):
+    from fractions import Fraction
+    count=available_aircraft(state,project,stage,side)
+    rate=stage['forces'][side].get('equipment_readiness',{}).get('aircraft',1)
+    return int(count*Fraction(str(rate)))>0
+
 
 def personnel_modifier(attacker,defender):
     from fractions import Fraction

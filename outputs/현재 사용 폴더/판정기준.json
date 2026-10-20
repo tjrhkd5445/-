@@ -2135,7 +2135,8 @@
       "readiness_policy": "현재 중국전쟁의 계획 추정으로 고정·전투마다 임의 재추정 금지·생산/배속/보급/정비 변화가 확정된 경우만 갱신",
       "loss_policy": "가동률은 해당 임무 사용 가능 비율·손실/재고 차감/영구 소모 아님·기존 손실규칙 유지"
     },
-    "china_war_preparation_bonus": "중국전쟁 고정+1·조건부 자동적용·사용자명시 불필요·기존 명시보정 합계+5 안에 포함. 전쟁2/2단계 항공지원1회·정저우 전쟁1/8단계 및 우한 전쟁2/7단계 보급차단 각각1회. 사용자가 추가한 작전계획 특별사건은 선택안 판정 성공 이상 시 두 병목 적용조건 충족으로 확정. 현재 선택 대기이므로 아직 두 병목을 확정하지 않음. 전쟁 종료 만료."
+    "china_war_preparation_bonus": "중국전쟁 고정+1·조건부 자동적용·사용자명시 불필요·기존 명시보정 합계+5 안에 포함. 전쟁2/2단계 항공지원1회·정저우 전쟁1/8단계 및 우한 전쟁2/7단계 보급차단 각각1회. 사용자가 추가한 작전계획 특별사건은 선택안 판정 성공 이상 시 두 병목 적용조건 충족으로 확정. 현재 선택 대기이므로 아직 두 병목을 확정하지 않음. 전쟁 종료 만료.",
+    "china_assembly_order": "252턴 사용자 집결명령:254턴1933Q2까지 진저우 상비8·예비18·1함대,인천 상비8·예비16·해병2·2/3함대. china_assembly_order252와 전선별 allocation/stage forces를 기준으로 준비·이동완료는 실제 확인. 미래 생산분 미선계상·추정 집결지원인원 미가산·전투투입/후방 분리."
   },
   "explicit_bonuses": [
     {
@@ -11255,7 +11256,30 @@
         "armored_cruisers": 4
       },
       "fleet_count": 3,
-      "estimate_status": "사용자 승인 추정·기존3함대 유지·함대별 배속 자동 변경 없음"
+      "estimate_status": "사용자 승인 추정·기존3함대 유지·함대별 배속 자동 변경 없음",
+      "planned_fleet_composition": {
+        "1함대": {
+          "전함": 1,
+          "장갑순양함": 1,
+          "순양함": 5,
+          "구축함": 17,
+          "경비정": 8
+        },
+        "2함대": {
+          "전함": 2,
+          "장갑순양함": 2,
+          "순양함": 5,
+          "구축함": 17,
+          "경비정": 8
+        },
+        "3함대": {
+          "전함": 1,
+          "장갑순양함": 1,
+          "순양함": 5,
+          "구축함": 17,
+          "경비정": 8
+        }
+      }
     },
     "army": {
       "active_divisions": 16,
@@ -11923,9 +11947,9 @@
   "china_war_planning250": {
     "id": "china-war-planning250",
     "as_of": {
-      "turn": 250,
+      "turn": 252,
       "year": 1932,
-      "quarter": 2
+      "quarter": 4
     },
     "status": "전쟁 준비 참고계획·미개전",
     "authority": "사용자 요청: 봉천군벌전.md 항목 참고·현재 세계관 기반 세부수치 임의 추정 허용",
@@ -11937,145 +11961,65 @@
         "title": "집결·초기 진출",
         "columns": [
           "항목",
-          "수치·내용",
-          "구분"
+          "전쟁1",
+          "전쟁2"
         ],
         "rows": [
           [
-            "기준 시점",
-            "250턴·1932년2분기 / 공동 개전 254턴·1933년2분기",
-            "확정"
+            "집결지",
+            "진저우",
+            "인천"
           ],
           [
-            "대한제국 목표",
-            "북부 영향권 점령·직접통치 또는 친대한제국 종속정부 수립",
-            "합의한 목표·미달성"
+            "완료기한",
+            "1933년2분기·254턴",
+            "1933년2분기·254턴"
           ],
           [
-            "대한제국 보병 보유",
-            "상비16개 사단192,000명 + 예비34개 사단340,000명 = 동원 정원532,000명",
-            "현행 승인 추정값"
+            "상비사단",
+            "8개96,000명",
+            "8개96,000명"
           ],
           [
-            "해병 보유",
-            "3개 사단18,000명·사단당6,000명",
-            "현행 승인 추정값"
+            "예비사단",
+            "18개180,000명",
+            "16개160,000명"
           ],
           [
-            "전차 보유",
-            "383대 / 36대 편제10개 대대360대·미배속23대",
-            "현행 저장값"
+            "해병사단",
+            "0",
+            "2개12,000명"
           ],
           [
-            "항공기 보유",
-            "전투기225대·폭격기76대·훈련기12대",
-            "현행 저장값"
+            "사단·병력 합계",
+            "26개276,000명",
+            "26개268,000명"
           ],
           [
-            "해군 보유",
-            "3개 함대 / 전함4·순양함15·구축함51·장갑순양함4·경비정24척",
-            "현행 승인 추정값"
+            "함대",
+            "1함대",
+            "2·3함대"
           ],
           [
-            "대한제국 초기 보병 파견",
-            "상비12개 사단144,000명 + 예비12개 사단120,000명 = 264,000명",
-            "계획 추정·동원 미실행"
+            "전차",
+            "180대·5개대대",
+            "180대·5개대대"
           ],
           [
-            "대한제국 초기 해병 파견",
-            "2개 사단12,000명",
-            "계획 추정"
+            "전투기",
+            "108대·9개대대",
+            "108대·9개대대"
           ],
           [
-            "대한제국 별도 지원인력",
-            "공병·수송·의무·통신·전차 등24,000명 / 보병·해병 정원 외 별도 추정",
-            "계획 추정·현역 총인원에 소급 가산하지 않음"
-          ],
-          [
-            "대한제국 초기 총인원",
-            "보병264,000 + 해병12,000 + 별도지원24,000 = 300,000명",
-            "계획 추정"
-          ],
-          [
-            "대한제국 잔류 보병·해병",
-            "상비4개48,000명·미동원 예비22개220,000명·해병1개6,000명",
-            "계획 배분·예비 전원 상근 아님"
-          ],
-          [
-            "대한제국 초기 전차",
-            "8개 대대288대 / 비투입95대",
-            "계획 추정·실제 배속 미변경"
-          ],
-          [
-            "대한제국 초기 항공",
-            "전투12개 대대144대·폭격8개 대대48대 / 비투입 전투기81대·폭격기28대",
-            "계획 추정"
-          ],
-          [
-            "대한제국 기종 배분",
-            "전투기 구형132+신형12 / 폭격기 구형44+신형4",
-            "계획 추정·신형 보유량 한도 준수"
-          ],
-          [
-            "대한제국 해상 파견",
-            "전함2·순양함8·구축함24·경비정12척 / 3함대 중2함대 규모로 임시 편성",
-            "계획 추정·정식 함대 배속 미변경"
-          ],
-          [
-            "일본 육상 총가용",
-            "육군24개 사단432,000명·별도지원48,000명·해병24,000명 = 504,000명",
-            "세계관 기반 신규 추정"
-          ],
-          [
-            "일본 초기 남부 파견",
-            "육군12개 사단216,000명·별도지원24,000명·해병12,000명 = 252,000명",
-            "세계관 기반 신규 추정·조약 최소 의무 아님"
-          ],
-          [
-            "일본 초기 파견 장비",
-            "전차180대·전투기144대·폭격기72대 / 전함2·순양함6·구축함16척",
-            "세계관 기반 신규 추정"
-          ],
-          [
-            "중국 총 육군",
-            "150개 사단 상당·1,800,000명 / 별도 미동원 보충인력600,000명",
-            "세계관 기반 신규 추정·사단당 평균12,000명"
-          ],
-          [
-            "중국 전구 배분",
-            "북부900,000명·남부600,000명·서부300,000명 = 1,800,000명",
-            "세계관 기반 신규 추정·중앙군/지방군 합산·중복 없음"
-          ],
-          [
-            "중국 장비 총량",
-            "전차120대·전투기96대·폭격기36대 / 순양함4·구축함12·소형포함24척",
-            "세계관 기반 신규 추정"
-          ],
-          [
-            "중국 북부 초기 가용장비",
-            "전차72대·전투기60대·폭격기24대 / 나머지는 남부·서부에 분산",
-            "세계관 기반 신규 추정"
-          ],
-          [
-            "만주정부 군사 참여",
-            "신규모집·자동참전0 / 기존 현지 치안인력 교육·적법 인계만 유지",
-            "확정 제한"
-          ],
-          [
-            "개전 전 준비 예산",
-            "총 현금6 가정: 수송2·보급창2·비행장1·연락/의무1 / 현재 현금2이므로 추가재원4 필요",
-            "예산 시나리오·승인/차감 없음"
-          ],
-          [
-            "전시 유지 예산",
-            "분기당 현금3 가정: 육상/지원2·해공군1 / 상시생산 연간8과 별도",
-            "추정 시나리오·자동지출 없음"
+            "폭격기",
+            "36대·6개대대",
+            "36대·6개대대"
           ]
         ],
         "notes": [
-          "최초 투입안은 전선 준비용 추정이며 사용자 동원명령이나 전쟁계획 승인 자체가 아니다. 일본의 파견 수치는 실행을 보장하지 않는다.",
-          "1933년2분기 추가 생산 인수분·향후 손실·개조 완료는 아직 반영하지 않는다. 개전 전 실제 저장값으로 갱신한다.",
-          "상대국 국정은 중국 육군233·해군197·공군42, 일본 육군333·해군327·공군105. 실제 판정은 당시 원장 수치를 사용하며 추정 병력만으로 점수를 재산정하지 않는다."
+          "별도 지원병과 정원 미확정·기존24,000명 지원인력 추정을 집결 총인원에 덧붙이지 않는다.",
+          "총544,000명은 지정 사단의 동원정원. 예비군 동원과 집결 완료를 지금 달성한 것으로 간주하지 않는다.",
+          "본토에 미배정된 상비·예비 보병사단0·해병1개6,000명. 전선 내 후방·예비는 단계별로 별도 배치한다."
         ]
       },
       {
@@ -12157,66 +12101,41 @@
       {
         "title": "항공 지원",
         "columns": [
-          "항목",
-          "기준·수치",
-          "적용"
+          "구분",
+          "전쟁1",
+          "전쟁2"
         ],
         "rows": [
           [
-            "구형 행동반경",
-            "전투기200km·폭격기350km",
-            "현재 유효"
+            "전투기 구형/신형",
+            "101/7대",
+            "101/7대"
           ],
           [
-            "신형 행동반경",
-            "전투기300km·폭격기500km",
-            "신형 기체에만 적용"
+            "폭격기 구형/신형",
+            "34/2대",
+            "34/2대"
           ],
           [
-            "검증 폭격기 기지",
-            "선양·창춘·하얼빈 3개소",
-            "확정·신규 점령지 자동 기지화 금지"
+            "현행 구형반경",
+            "전투200km·폭격350km",
+            "동일"
           ],
           [
-            "임시비행장",
-            "전투기만 사용",
-            "기존 제한 유지"
+            "현행 신형반경",
+            "전투300km·폭격500km",
+            "동일"
           ],
           [
-            "전방 기지 계획",
-            "베이핑·지난·정저우·난징·우한·청두·란저우·우루무치 8개 권역",
-            "신설/복구 후보·미확보"
-          ],
-          [
-            "기지 운영 추정",
-            "권역당 전투기24대·폭격기12대 수용 / 8곳 동시 완비 의무 아님",
-            "후보 용량·현재 배속144/48대 한도 내 순차 운영"
-          ],
-          [
-            "초기 가동률 추정",
-            "전투기75%→108대·폭격기75%→36대 임무 가능",
-            "계획 가정·전투 손실 아님"
-          ],
-          [
-            "거리 계산",
-            "현대 도시 대권거리×1.2의 계획거리",
-            "행동반경에 귀환·임무·예비연료 포함"
-          ],
-          [
-            "구형 개조",
-            "기존 개조사업 검증1932년4분기",
-            "완료 전 일괄 신형 반경 적용 금지"
-          ],
-          [
-            "중립지대",
-            "상하이·마카오·홍콩을 비행장·군수기지로 사용하지 않음",
-            "조약상 군사기지화 금지"
+            "첫 전투",
+            "기지 실제 운영·기종별 목표거리 확인",
+            "첫 상륙 기지 미확보·지상 공군지원0"
           ]
         ],
         "notes": [
-          "항공 지원은 확보된 기지·배속·실제 기종 반경이 모두 충족될 때만 적용한다. 기지 후보와 추정 수용량은 지원권이 아니다.",
-          "훈련기12대는 전투 투입하지 않는다. 일본 항공기와 자국 항공기는 공동지휘·상호기지 사용이 확인되지 않으면 합산 지원하지 않는다.",
-          "상세 단계표는 임시 전투기장·구형 전투기 반경200km로 보수적으로 검토한다. 폭격기는 현행 검증기지3곳 외의 전진기지 운영이 확인되기 전 지원 보정에 사용하지 않는다."
+          "기종별 저장값만 사용·개조사업의 과거 완료판정·점수는 변경하지 않음. 장비 모델 전환 미기록 문제는 이번 배치에서 임의 보정하지 않는다.",
+          "신형7대가 반경에 들어와도 배치 전투기 전체를 지원 가능으로 계산하지 않는다. 조건 충족 기체만 가동률 적용한다.",
+          "폭격기는 기지·운영·거리 확인 전 수량 현황만 기록하고 제공권 보정에 합산하지 않는다."
         ]
       },
       {
@@ -12439,28 +12358,41 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 10,
-                    "personnel": 110000,
+                    "divisions": 20,
+                    "personnel": 216000,
                     "ships": {
                       "전함": 1,
-                      "순양함": 2,
-                      "구축함": 6
+                      "장갑순양함": 1,
+                      "순양함": 5,
+                      "구축함": 17,
+                      "경비정": 8
                     },
                     "aircraft": {
-                      "전투기": 36,
-                      "폭격기": 12
+                      "전투기": 72,
+                      "폭격기": 24
                     },
                     "tanks": 180,
-                    "standing_divisions": 5,
+                    "standing_divisions": 8,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5,
+                    "reserve_divisions": 12,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 60000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 65,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 22,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 7,
@@ -12486,7 +12418,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front1-p-1"
                     ]
@@ -12502,7 +12434,8 @@
                   "supply_hub": "만주 진저우 방면 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "진저우"
                 },
                 "planning_air_distance_km": 203,
                 "baseline_turn": 254
@@ -12525,28 +12458,41 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 10,
-                    "personnel": 110000,
+                    "divisions": 20,
+                    "personnel": 216000,
                     "ships": {
                       "전함": 1,
-                      "순양함": 2,
-                      "구축함": 6
+                      "장갑순양함": 1,
+                      "순양함": 5,
+                      "구축함": 17,
+                      "경비정": 8
                     },
                     "aircraft": {
-                      "전투기": 36,
-                      "폭격기": 12
+                      "전투기": 72,
+                      "폭격기": 24
                     },
                     "tanks": 180,
-                    "standing_divisions": 5,
+                    "standing_divisions": 8,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5,
+                    "reserve_divisions": 12,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 60000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 65,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 22,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 8,
@@ -12572,7 +12518,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front1-p-2"
                     ]
@@ -12588,7 +12534,8 @@
                   "supply_hub": "산해관 관문 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "진저우"
                 },
                 "planning_air_distance_km": 287,
                 "baseline_turn": 255
@@ -12610,24 +12557,35 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 10,
-                    "personnel": 110000,
+                    "divisions": 18,
+                    "personnel": 196000,
                     "ships": {},
                     "aircraft": {
-                      "전투기": 36,
-                      "폭격기": 12
+                      "전투기": 72,
+                      "폭격기": 24
                     },
                     "tanks": 180,
-                    "standing_divisions": 5,
+                    "standing_divisions": 8,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5,
+                    "reserve_divisions": 10,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 80000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 65,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 22,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 9,
@@ -12650,7 +12608,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front1-p-3"
                     ]
@@ -12666,7 +12624,8 @@
                   "supply_hub": "톈진 도시·항만 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "진저우"
                 },
                 "planning_air_distance_km": 132,
                 "baseline_turn": 256
@@ -12688,24 +12647,35 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 10,
-                    "personnel": 110000,
+                    "divisions": 18,
+                    "personnel": 196000,
                     "ships": {},
                     "aircraft": {
-                      "전투기": 36,
-                      "폭격기": 12
+                      "전투기": 72,
+                      "폭격기": 24
                     },
                     "tanks": 180,
-                    "standing_divisions": 5,
+                    "standing_divisions": 8,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5,
+                    "reserve_divisions": 10,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 80000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 65,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 22,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 6,
@@ -12728,7 +12698,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front1-p-4"
                     ]
@@ -12744,7 +12714,8 @@
                   "supply_hub": "베이핑 권역 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "진저우"
                 },
                 "planning_air_distance_km": 316,
                 "baseline_turn": 257
@@ -12766,24 +12737,35 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 10,
-                    "personnel": 110000,
+                    "divisions": 18,
+                    "personnel": 196000,
                     "ships": {},
                     "aircraft": {
-                      "전투기": 36,
-                      "폭격기": 12
+                      "전투기": 72,
+                      "폭격기": 24
                     },
                     "tanks": 180,
-                    "standing_divisions": 5,
+                    "standing_divisions": 8,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5,
+                    "reserve_divisions": 10,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 80000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 65,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 22,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 5,
@@ -12806,7 +12788,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front1-p-5"
                     ]
@@ -12822,7 +12804,8 @@
                   "supply_hub": "스자좡 교통결절 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "진저우"
                 },
                 "planning_air_distance_km": 207,
                 "baseline_turn": 258
@@ -12844,24 +12827,35 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 10,
-                    "personnel": 110000,
+                    "divisions": 18,
+                    "personnel": 196000,
                     "ships": {},
                     "aircraft": {
-                      "전투기": 36,
-                      "폭격기": 12
+                      "전투기": 72,
+                      "폭격기": 24
                     },
                     "tanks": 180,
-                    "standing_divisions": 5,
+                    "standing_divisions": 8,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5,
+                    "reserve_divisions": 10,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 80000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 65,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 22,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 5,
@@ -12884,7 +12878,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front1-p-6"
                     ]
@@ -12900,7 +12894,8 @@
                   "supply_hub": "타이위안 권역 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "진저우"
                 },
                 "planning_air_distance_km": 512,
                 "baseline_turn": 259
@@ -12923,28 +12918,41 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 10,
-                    "personnel": 110000,
+                    "divisions": 18,
+                    "personnel": 196000,
                     "ships": {
                       "전함": 1,
-                      "순양함": 2,
-                      "구축함": 6
+                      "장갑순양함": 1,
+                      "순양함": 5,
+                      "구축함": 17,
+                      "경비정": 8
                     },
                     "aircraft": {
-                      "전투기": 36,
-                      "폭격기": 12
+                      "전투기": 72,
+                      "폭격기": 24
                     },
                     "tanks": 180,
-                    "standing_divisions": 5,
+                    "standing_divisions": 8,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5,
+                    "reserve_divisions": 10,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 80000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 65,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 22,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 5,
@@ -12970,7 +12978,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front1-p-7"
                     ]
@@ -12986,7 +12994,8 @@
                   "supply_hub": "지난 권역 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "진저우"
                 },
                 "planning_air_distance_km": 315,
                 "baseline_turn": 260
@@ -13008,24 +13017,35 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 10,
-                    "personnel": 110000,
+                    "divisions": 18,
+                    "personnel": 196000,
                     "ships": {},
                     "aircraft": {
-                      "전투기": 36,
-                      "폭격기": 12
+                      "전투기": 72,
+                      "폭격기": 24
                     },
                     "tanks": 180,
-                    "standing_divisions": 5,
+                    "standing_divisions": 8,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5,
+                    "reserve_divisions": 10,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 80000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 65,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 22,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 5,
@@ -13048,7 +13068,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front1-p-8"
                     ]
@@ -13064,7 +13084,8 @@
                   "supply_hub": "칭다오 외곽 중국 측 지역 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "진저우"
                 },
                 "planning_air_distance_km": 723,
                 "baseline_turn": 261
@@ -13086,24 +13107,35 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 10,
-                    "personnel": 110000,
+                    "divisions": 16,
+                    "personnel": 172000,
                     "ships": {},
                     "aircraft": {
-                      "전투기": 36,
-                      "폭격기": 12
+                      "전투기": 48,
+                      "폭격기": 24
                     },
-                    "tanks": 180,
-                    "standing_divisions": 5,
+                    "tanks": 144,
+                    "standing_divisions": 6,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5,
+                    "reserve_divisions": 10,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 104000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 41,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 22,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 5,
@@ -13126,7 +13158,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front1-p-9"
                     ]
@@ -13142,7 +13174,8 @@
                   "supply_hub": "정저우·허난 중부 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "진저우"
                 },
                 "planning_air_distance_km": 518,
                 "baseline_turn": 262
@@ -13164,24 +13197,35 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 10,
-                    "personnel": 110000,
+                    "divisions": 14,
+                    "personnel": 152000,
                     "ships": {},
                     "aircraft": {
-                      "전투기": 36,
-                      "폭격기": 12
+                      "전투기": 48,
+                      "폭격기": 24
                     },
-                    "tanks": 36,
-                    "standing_divisions": 5,
+                    "tanks": 144,
+                    "standing_divisions": 6,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5,
+                    "reserve_divisions": 8,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 124000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 41,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 22,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 4,
@@ -13204,7 +13248,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front1-p-10"
                     ]
@@ -13220,7 +13264,8 @@
                   "supply_hub": "시안·관중 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "진저우"
                 },
                 "planning_air_distance_km": 602,
                 "baseline_turn": 263
@@ -13242,24 +13287,35 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 10,
-                    "personnel": 110000,
+                    "divisions": 12,
+                    "personnel": 128000,
                     "ships": {},
                     "aircraft": {
                       "전투기": 36,
                       "폭격기": 12
                     },
-                    "tanks": 0,
-                    "standing_divisions": 5,
+                    "tanks": 72,
+                    "standing_divisions": 4,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5,
+                    "reserve_divisions": 8,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 148000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 29,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 10,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 3,
@@ -13282,7 +13338,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front1-p-11"
                     ]
@@ -13298,7 +13354,8 @@
                   "supply_hub": "란저우·간쑤 중심 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "진저우"
                 },
                 "planning_air_distance_km": 745,
                 "baseline_turn": 264
@@ -13322,24 +13379,35 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 10,
-                    "personnel": 110000,
+                    "divisions": 12,
+                    "personnel": 128000,
                     "ships": {},
                     "aircraft": {
                       "전투기": 36,
                       "폭격기": 12
                     },
-                    "tanks": 0,
-                    "standing_divisions": 5,
+                    "tanks": 72,
+                    "standing_divisions": 4,
                     "marine_divisions": 0,
-                    "reserve_divisions": 5,
+                    "reserve_divisions": 8,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 148000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 29,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 10,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 3,
@@ -13362,7 +13430,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front1-p-12"
                     ]
@@ -13378,7 +13446,8 @@
                   "supply_hub": "허시회랑·주취안 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "진저우"
                 },
                 "planning_air_distance_km": 1211,
                 "baseline_turn": 265
@@ -13844,15 +13913,28 @@
             ],
             "completed_stages": [],
             "allocation": {
-              "standing_divisions": 7,
-              "reserve_divisions": 7,
+              "standing_divisions": 8,
+              "reserve_divisions": 18,
               "marines": 0,
-              "combat_personnel": 154000,
-              "support_personnel": 14000,
-              "total_personnel": 168000,
+              "combat_personnel": 276000,
+              "support_personnel": null,
+              "total_personnel": 276000,
+              "personnel_scope": "지정 보병사단 정원만·별도지원 인원 미포함",
+              "division_count": 26,
               "tanks": 180,
-              "fighters": 84,
-              "bombers": 24
+              "fighters": 108,
+              "bombers": 36,
+              "assembly_location": "진저우",
+              "fleets": [
+                "1함대"
+              ],
+              "ships": {
+                "전함": 1,
+                "장갑순양함": 1,
+                "순양함": 5,
+                "구축함": 17,
+                "경비정": 8
+              }
             },
             "defender_deployment": {
               "remaining_by_stage": {
@@ -13911,7 +13993,7 @@
                 "number": 1,
                 "objective": "연운항(하이저우) 상륙",
                 "critical_objectives": [],
-                "completion_condition": "연운항(하이저우) 상륙의 핵심거점·연결 수송축 확보 및 후방 유지. 해병 교두보·하역능력 확보",
+                "completion_condition": "해병2개·상비2개 사단36,000명의 선행 교두보 확보와 하역장 운영. 나머지232,000명은 인천/수송대기·후속제대. 분기 내 후속 해상수송능력 검증 전 전원 상륙으로 처리하지 않음",
                 "military_fields": [
                   "육군",
                   "해군",
@@ -13925,28 +14007,41 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 9,
-                    "personnel": 94000,
+                    "divisions": 4,
+                    "personnel": 36000,
                     "ships": {
-                      "전함": 1,
-                      "순양함": 6,
-                      "구축함": 18
+                      "전함": 3,
+                      "장갑순양함": 3,
+                      "순양함": 10,
+                      "구축함": 34,
+                      "경비정": 16
                     },
                     "aircraft": {
-                      "전투기": 24,
-                      "폭격기": 12
+                      "전투기": 96,
+                      "폭격기": 24
                     },
-                    "tanks": 108,
-                    "standing_divisions": 4,
-                    "marine_divisions": 1,
-                    "reserve_divisions": 4,
+                    "tanks": 72,
+                    "standing_divisions": 2,
+                    "marine_divisions": 2,
+                    "reserve_divisions": 0,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 232000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 89,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 22,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 5,
@@ -13972,7 +14067,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front2-p-1"
                     ]
@@ -13988,7 +14083,9 @@
                   "supply_hub": "연운항 교두보 임시 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "인천",
+                  "transport_requirement": "첫 전투투입36,000명·전차72대 및 군수품을 수송할 선복·호위·하역능력 개전 전 확인. 배정 전투함을 수송선으로 간주하지 않음"
                 },
                 "planning_air_distance_km": 30,
                 "baseline_turn": 254
@@ -14010,24 +14107,35 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 9,
-                    "personnel": 94000,
+                    "divisions": 15,
+                    "personnel": 158000,
                     "ships": {},
                     "aircraft": {
-                      "전투기": 24,
-                      "폭격기": 12
+                      "전투기": 96,
+                      "폭격기": 36
                     },
-                    "tanks": 108,
-                    "standing_divisions": 4,
+                    "tanks": 180,
+                    "standing_divisions": 6,
                     "marine_divisions": 1,
-                    "reserve_divisions": 4,
+                    "reserve_divisions": 8,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 110000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 89,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 34,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 5,
@@ -14050,7 +14158,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front2-p-2"
                     ]
@@ -14066,7 +14174,8 @@
                   "supply_hub": "하이저우 연안권 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "인천"
                 },
                 "planning_air_distance_km": 226,
                 "baseline_turn": 255
@@ -14089,28 +14198,41 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 9,
-                    "personnel": 94000,
+                    "divisions": 21,
+                    "personnel": 222000,
                     "ships": {
-                      "전함": 1,
-                      "순양함": 6,
-                      "구축함": 18
+                      "전함": 3,
+                      "장갑순양함": 3,
+                      "순양함": 10,
+                      "구축함": 34,
+                      "경비정": 16
                     },
                     "aircraft": {
-                      "전투기": 24,
-                      "폭격기": 12
+                      "전투기": 96,
+                      "폭격기": 36
                     },
-                    "tanks": 108,
-                    "standing_divisions": 4,
+                    "tanks": 180,
+                    "standing_divisions": 8,
                     "marine_divisions": 1,
-                    "reserve_divisions": 4,
+                    "reserve_divisions": 12,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 46000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 89,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 34,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 4,
@@ -14136,7 +14258,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front2-p-3"
                     ]
@@ -14152,7 +14274,8 @@
                   "supply_hub": "쉬저우 결절 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "인천"
                 },
                 "planning_air_distance_km": 352,
                 "baseline_turn": 256
@@ -14174,24 +14297,35 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 9,
-                    "personnel": 94000,
+                    "divisions": 21,
+                    "personnel": 222000,
                     "ships": {},
                     "aircraft": {
-                      "전투기": 24,
-                      "폭격기": 12
+                      "전투기": 96,
+                      "폭격기": 36
                     },
-                    "tanks": 108,
-                    "standing_divisions": 4,
+                    "tanks": 180,
+                    "standing_divisions": 8,
                     "marine_divisions": 1,
-                    "reserve_divisions": 4,
+                    "reserve_divisions": 12,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 46000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 89,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 34,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 5,
@@ -14214,7 +14348,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front2-p-4"
                     ]
@@ -14230,7 +14364,8 @@
                   "supply_hub": "양저우·운하 북안 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "인천"
                 },
                 "planning_air_distance_km": 83,
                 "baseline_turn": 257
@@ -14252,24 +14387,35 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 8,
-                    "personnel": 88000,
+                    "divisions": 21,
+                    "personnel": 222000,
                     "ships": {},
                     "aircraft": {
-                      "전투기": 24,
-                      "폭격기": 12
+                      "전투기": 96,
+                      "폭격기": 36
                     },
-                    "tanks": 108,
-                    "standing_divisions": 4,
-                    "marine_divisions": 0,
-                    "reserve_divisions": 4,
+                    "tanks": 180,
+                    "standing_divisions": 8,
+                    "marine_divisions": 1,
+                    "reserve_divisions": 12,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 46000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 89,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 34,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 5,
@@ -14292,7 +14438,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front2-p-5"
                     ]
@@ -14308,7 +14454,8 @@
                   "supply_hub": "난징·장쑤 핵심권 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "인천"
                 },
                 "planning_air_distance_km": 284,
                 "baseline_turn": 258
@@ -14330,24 +14477,35 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 8,
-                    "personnel": 88000,
+                    "divisions": 18,
+                    "personnel": 196000,
                     "ships": {},
                     "aircraft": {
-                      "전투기": 24,
-                      "폭격기": 12
+                      "전투기": 96,
+                      "폭격기": 36
                     },
-                    "tanks": 108,
-                    "standing_divisions": 4,
+                    "tanks": 180,
+                    "standing_divisions": 8,
                     "marine_divisions": 0,
-                    "reserve_divisions": 4,
+                    "reserve_divisions": 10,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 72000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 89,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 34,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 4,
@@ -14370,7 +14528,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front2-p-6"
                     ]
@@ -14386,7 +14544,8 @@
                   "supply_hub": "안칭·안후이 강변 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "인천"
                 },
                 "planning_air_distance_km": 596,
                 "baseline_turn": 259
@@ -14408,24 +14567,35 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 8,
-                    "personnel": 88000,
+                    "divisions": 18,
+                    "personnel": 196000,
                     "ships": {},
                     "aircraft": {
-                      "전투기": 24,
-                      "폭격기": 12
+                      "전투기": 96,
+                      "폭격기": 36
                     },
-                    "tanks": 108,
-                    "standing_divisions": 4,
+                    "tanks": 180,
+                    "standing_divisions": 8,
                     "marine_divisions": 0,
-                    "reserve_divisions": 4,
+                    "reserve_divisions": 10,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 72000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 89,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 34,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 5,
@@ -14448,7 +14618,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front2-p-7"
                     ]
@@ -14464,7 +14634,8 @@
                   "supply_hub": "샹양 북후베이 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "인천"
                 },
                 "planning_air_distance_km": 313,
                 "baseline_turn": 260
@@ -14486,24 +14657,35 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 8,
-                    "personnel": 88000,
+                    "divisions": 18,
+                    "personnel": 196000,
                     "ships": {},
                     "aircraft": {
-                      "전투기": 24,
-                      "폭격기": 12
+                      "전투기": 96,
+                      "폭격기": 36
                     },
-                    "tanks": 108,
-                    "standing_divisions": 4,
+                    "tanks": 180,
+                    "standing_divisions": 8,
                     "marine_divisions": 0,
-                    "reserve_divisions": 4,
+                    "reserve_divisions": 10,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 72000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 89,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 34,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 4,
@@ -14526,7 +14708,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front2-p-8"
                     ]
@@ -14542,7 +14724,8 @@
                   "supply_hub": "우한 권역 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "인천"
                 },
                 "planning_air_distance_km": 346,
                 "baseline_turn": 261
@@ -14564,24 +14747,35 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 8,
-                    "personnel": 88000,
+                    "divisions": 14,
+                    "personnel": 152000,
                     "ships": {},
                     "aircraft": {
-                      "전투기": 24,
-                      "폭격기": 12
+                      "전투기": 72,
+                      "폭격기": 24
                     },
-                    "tanks": 36,
-                    "standing_divisions": 4,
+                    "tanks": 72,
+                    "standing_divisions": 6,
                     "marine_divisions": 0,
-                    "reserve_divisions": 4,
+                    "reserve_divisions": 8,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 116000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 65,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 22,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 4,
@@ -14604,7 +14798,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front2-p-9"
                     ]
@@ -14620,7 +14814,8 @@
                   "supply_hub": "이창·서후베이 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "인천"
                 },
                 "planning_air_distance_km": 567,
                 "baseline_turn": 262
@@ -14642,24 +14837,35 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 8,
-                    "personnel": 88000,
+                    "divisions": 14,
+                    "personnel": 152000,
                     "ships": {},
                     "aircraft": {
-                      "전투기": 24,
-                      "폭격기": 12
+                      "전투기": 72,
+                      "폭격기": 24
                     },
-                    "tanks": 36,
-                    "standing_divisions": 4,
+                    "tanks": 72,
+                    "standing_divisions": 6,
                     "marine_divisions": 0,
-                    "reserve_divisions": 4,
+                    "reserve_divisions": 8,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 116000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 65,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 22,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 3,
@@ -14682,7 +14888,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front2-p-10"
                     ]
@@ -14698,7 +14904,8 @@
                   "supply_hub": "충칭·동쓰촨 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "인천"
                 },
                 "planning_air_distance_km": 317,
                 "baseline_turn": 263
@@ -14722,24 +14929,35 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 8,
-                    "personnel": 88000,
+                    "divisions": 14,
+                    "personnel": 152000,
                     "ships": {},
                     "aircraft": {
-                      "전투기": 24,
-                      "폭격기": 12
+                      "전투기": 72,
+                      "폭격기": 24
                     },
-                    "tanks": 36,
-                    "standing_divisions": 4,
+                    "tanks": 72,
+                    "standing_divisions": 6,
                     "marine_divisions": 0,
-                    "reserve_divisions": 4,
+                    "reserve_divisions": 8,
                     "equipment_readiness": {
                       "tanks": 0.85,
                       "ships": 0.85,
                       "aircraft": 0.75
                     },
                     "tank_model_coefficient": 1,
-                    "aircraft_model_coefficient": 1
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 116000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "legacy": 65,
+                        "new": 7
+                      },
+                      "bomber": {
+                        "legacy": 22,
+                        "new": 2
+                      }
+                    }
                   },
                   "enemy": {
                     "divisions": 3,
@@ -14762,7 +14980,7 @@
                 "air_operations": {
                   "player": {
                     "mission": "fighter",
-                    "model": "legacy",
+                    "model": "mixed",
                     "base_ids": [
                       "front2-p-11"
                     ]
@@ -14778,7 +14996,8 @@
                   "supply_hub": "청두 분지 확보 후 전방 전투기장",
                   "condition": "선행 확보거점에서 보급로가 연결될 것",
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
-                  "separate_difficulty": 0
+                  "separate_difficulty": 0,
+                  "assembly_origin": "인천"
                 },
                 "planning_air_distance_km": 321,
                 "baseline_turn": 264
@@ -15206,15 +15425,29 @@
             ],
             "completed_stages": [],
             "allocation": {
-              "standing_divisions": 5,
-              "reserve_divisions": 5,
+              "standing_divisions": 8,
+              "reserve_divisions": 16,
               "marines": 2,
-              "combat_personnel": 122000,
-              "support_personnel": 10000,
-              "total_personnel": 132000,
-              "tanks": 108,
-              "fighters": 60,
-              "bombers": 24
+              "combat_personnel": 268000,
+              "support_personnel": null,
+              "total_personnel": 268000,
+              "personnel_scope": "지정 보병·해병사단 정원만·별도지원 인원 미포함",
+              "division_count": 26,
+              "tanks": 180,
+              "fighters": 108,
+              "bombers": 36,
+              "assembly_location": "인천",
+              "fleets": [
+                "2함대",
+                "3함대"
+              ],
+              "ships": {
+                "전함": 3,
+                "장갑순양함": 3,
+                "순양함": 10,
+                "구축함": 34,
+                "경비정": 16
+              }
             },
             "defender_deployment": {
               "remaining_by_stage": {
@@ -15267,6 +15500,16 @@
               "aircraft": {
                 "전투기": 225,
                 "폭격기": 76
+              },
+              "aircraft_models": {
+                "fighter": {
+                  "legacy": 211,
+                  "new": 14
+                },
+                "bomber": {
+                  "legacy": 72,
+                  "new": 4
+                }
               }
             },
             "fronts": {
@@ -15274,24 +15517,48 @@
                 "tanks": 180,
                 "ships": {
                   "전함": 1,
-                  "순양함": 2,
-                  "구축함": 6
+                  "장갑순양함": 1,
+                  "순양함": 5,
+                  "구축함": 17,
+                  "경비정": 8
                 },
                 "aircraft": {
-                  "전투기": 84,
-                  "폭격기": 24
+                  "전투기": 108,
+                  "폭격기": 36
+                },
+                "aircraft_models": {
+                  "fighter": {
+                    "legacy": 101,
+                    "new": 7
+                  },
+                  "bomber": {
+                    "legacy": 34,
+                    "new": 2
+                  }
                 }
               },
               "front2": {
-                "tanks": 108,
+                "tanks": 180,
                 "ships": {
-                  "전함": 1,
-                  "순양함": 6,
-                  "구축함": 18
+                  "전함": 3,
+                  "장갑순양함": 3,
+                  "순양함": 10,
+                  "구축함": 34,
+                  "경비정": 16
                 },
                 "aircraft": {
-                  "전투기": 60,
-                  "폭격기": 24
+                  "전투기": 108,
+                  "폭격기": 36
+                },
+                "aircraft_models": {
+                  "fighter": {
+                    "legacy": 101,
+                    "new": 7
+                  },
+                  "bomber": {
+                    "legacy": 34,
+                    "new": 2
+                  }
                 }
               }
             }
@@ -15334,7 +15601,8 @@
             }
           }
         },
-        "preparation_scope": "china-war-planning250"
+        "preparation_scope": "china-war-planning250",
+        "assembly_order_id": "china-assembly252"
       },
       "endurance": "전쟁 전체 공유6·양 전선 실패-1/대실패-2 누적·자동회복 없음",
       "victory": "양 전선 필수 단계 모두 완료·공유 지속력0이면 패전 우선",
@@ -15363,8 +15631,115 @@
         "production_total": 24,
         "combined_total": 66,
         "automatic_deduction": false,
-        "note": "전쟁1+전쟁2 합산 분기유지3 가정·이중 부과 없음·3년 시나리오 총66·지출 승인 아님"
-      }
+        "note": "전쟁1+전쟁2 합산 분기유지3 가정·이중 부과 없음·3년 시나리오 총66·지출 승인 아님",
+        "status": "이전30만명 규모 참고값·252턴 확대집결로 재산정 필요"
+      },
+      "assembly_order_id": "china-assembly252"
     }
+  },
+  "china_assembly_order252": {
+    "id": "china-assembly252",
+    "issued_turn": 252,
+    "status": "집결 준비명령 확정·이동완료 미확정",
+    "ready_by": {
+      "turn": 254,
+      "year": 1933,
+      "quarter": 2
+    },
+    "fronts": [
+      {
+        "standing_divisions": 8,
+        "reserve_divisions": 18,
+        "marines": 0,
+        "combat_personnel": 276000,
+        "support_personnel": null,
+        "total_personnel": 276000,
+        "personnel_scope": "지정 보병사단 정원만·별도지원 인원 미포함",
+        "division_count": 26,
+        "tanks": 180,
+        "fighters": 108,
+        "bombers": 36,
+        "assembly_location": "진저우",
+        "fleets": [
+          "1함대"
+        ],
+        "ships": {
+          "전함": 1,
+          "장갑순양함": 1,
+          "순양함": 5,
+          "구축함": 17,
+          "경비정": 8
+        }
+      },
+      {
+        "standing_divisions": 8,
+        "reserve_divisions": 16,
+        "marines": 2,
+        "combat_personnel": 268000,
+        "support_personnel": null,
+        "total_personnel": 268000,
+        "personnel_scope": "지정 보병·해병사단 정원만·별도지원 인원 미포함",
+        "division_count": 26,
+        "tanks": 180,
+        "fighters": 108,
+        "bombers": 36,
+        "assembly_location": "인천",
+        "fleets": [
+          "2함대",
+          "3함대"
+        ],
+        "ships": {
+          "전함": 3,
+          "장갑순양함": 3,
+          "순양함": 10,
+          "구축함": 34,
+          "경비정": 16
+        }
+      }
+    ],
+    "fleet_composition": {
+      "1함대": {
+        "전함": 1,
+        "장갑순양함": 1,
+        "순양함": 5,
+        "구축함": 17,
+        "경비정": 8
+      },
+      "2함대": {
+        "전함": 2,
+        "장갑순양함": 2,
+        "순양함": 5,
+        "구축함": 17,
+        "경비정": 8
+      },
+      "3함대": {
+        "전함": 1,
+        "장갑순양함": 1,
+        "순양함": 5,
+        "구축함": 17,
+        "경비정": 8
+      }
+    },
+    "fleet_composition_basis": "기존 함대별 세부 배속 미확인이므로 이번 재배치 요청에 따라 현재 총보유 한도에서 계획 배속 추정",
+    "reserve_equipment": {
+      "tanks": 23,
+      "fighters": 9,
+      "bombers": 4,
+      "trainers": 12,
+      "marine_divisions": 1,
+      "marine_personnel": 6000
+    },
+    "domestic_remaining_infantry": {
+      "standing_divisions": 0,
+      "reserve_divisions": 0
+    },
+    "conditions": [
+      "개전 전 예비 동원·육상 이동·항만 집결·철도/선박 수송 완료 확인",
+      "인천 집결은 중국 상륙 완료가 아님·첫 교두보36,000명과 후속제대 구분",
+      "함대 구성은 계획 배속·실제 항해/항만 입항 완료를 자동 확정하지 않음",
+      "1933년2분기 신규 생산분은 미리 더하지 않고 실제 인수 후 배분 갱신",
+      "기존 구형기 개조사업 완료판정은 유지하되 현재 기종별 수량/반경 저장값을 임의 변경하지 않음"
+    ],
+    "budget_review": "기존 현금66은 초기30만명 규모 가정. 새 집결544,000명에 맞춘 동원/수송/유지비 재산정 필요·현금 자동차감/차입 없음"
   }
 }

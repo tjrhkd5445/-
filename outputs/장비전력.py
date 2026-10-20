@@ -7,7 +7,7 @@ def ratio_modifier(ours,theirs):
     return personnel_modifier(ours,theirs)
 
 def effective_equipment(state,project,stage,side):
-    from 작전보정 import air_available
+    from 작전보정 import available_aircraft
     rules=state['rules']['war_equipment_ratio'];force=stage['forces'][side]
     rates=force.get('equipment_readiness')
     if not isinstance(rates,dict):raise ValueError('양측 장비 가동률 사전 공개 필요')
@@ -36,7 +36,7 @@ def effective_equipment(state,project,stage,side):
         mission=stage['air_operations'][side]['mission'];label={'fighter':'전투기','bomber':'폭격기'}[mission]
         # 서로 다른 임무 전력을 하나의 비율로 비교하지 않는다.
         if mission!=stage['air_operations']['enemy' if side=='player' else 'player']['mission']:raise ValueError('공군 장비 비교는 양측 동일 임무 필요')
-        result['공군']=ready(force['aircraft'].get(label,0),'aircraft')*Fraction(str(force.get('aircraft_model_coefficient',1))) if air_available(state,project,stage,side) else Fraction(0)
+        result['공군']=ready(available_aircraft(state,project,stage,side),'aircraft')*Fraction(str(force.get('aircraft_model_coefficient',1)))
     return result
 
 def equipment_modifier(state,project,stage,attacker,defender):
@@ -66,9 +66,14 @@ def validate_equipment_project(project):
                     if isinstance(v,bool) or not isinstance(v,(int,float)) or v<=0:raise ValueError('양측 기종계수 필요')
                 for kind in f['ships']:
                     if kind not in ('전함','장갑순양함','순양함','구축함','경비정'):raise ValueError('미등록 함종')
+                models=f.get('aircraft_models',{})
+                for mission,label in [('fighter','전투기'),('bomber','폭격기')]:
+                    if mission in models and (any(type(v) is not int or v<0 for v in models[mission].values()) or sum(models[mission].values())!=f['aircraft'].get(label,0)):raise ValueError('기종별 단계 배치 합계 불일치')
                 if pools:
                     pool=pools[side]['fronts'][front['id']]
                     if f['tanks']>pool['tanks']:raise ValueError('전선 전차 배분 초과')
+                    for mission,counts in models.items():
+                        if any(n>pool.get('aircraft_models',{}).get(mission,{}).get(model,0) for model,n in counts.items()):raise ValueError('전선 기종별 배분 초과')
                     for category in ('ships','aircraft'):
                         if any(n>pool[category].get(k,0) for k,n in f[category].items()):raise ValueError('전선 장비 배분 초과')
     for side,data in pools.items():
@@ -77,3 +82,7 @@ def validate_equipment_project(project):
         for category in ('ships','aircraft'):
             for kind in set(k for f in fs for k in f[category]):
                 if sum(f[category].get(kind,0) for f in fs)>stock[category].get(kind,0):raise ValueError('양 전선 장비 중복배분')
+
+        for mission in stock.get('aircraft_models',{}):
+            for model,number in stock['aircraft_models'][mission].items():
+                if sum(f.get('aircraft_models',{}).get(mission,{}).get(model,0) for f in fs)>number:raise ValueError('양 전선 기종별 중복배분')

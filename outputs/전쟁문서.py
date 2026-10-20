@@ -26,7 +26,7 @@ def render(state,source):
                 f=step['forces'][side]
                 from 방어병력 import current_personnel
                 actual=current_personnel(source,step,side)
-                return f"{f['divisions']}사단 · 최초 {f['personnel']}명 / 현재 {actual}명 · 전차: {text(f.get('tanks'))} · 함선: {text(f['ships'])} · 항공기: {text(f['aircraft'])} · 가동률: {text(f.get('equipment_readiness',{}))}"
+                return f"{f['divisions']}사단 · 최초 {f['personnel']}명 / 현재 {actual}명 · 전차: {text(f.get('tanks'))} · 함선: {text(f['ships'])} · 항공기: {text(f['aircraft'])} · 기종별: {text(f.get('aircraft_models',{}))} · 가동률: {text(f.get('equipment_readiness',{}))}"
             air=step.get('air_operations',{});bases=' · '.join({'player':'우리','enemy':'적'}[side]+': '+','.join(v['base_ids']) for side,v in air.items()) or '없음'
             rows.append('| '+' | '.join(map(text,[step['number'],step['objective'],force('enemy'),force('player'),step['terrain']['description'],step['terrain']['attacker_modifier'],'·'.join(step['military_fields']),bases]))+' |')
         from 방어병력 import deployment

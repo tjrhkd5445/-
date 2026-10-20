@@ -10,7 +10,10 @@ class EquipmentRatio(unittest.TestCase):
     def setUp(self):
         self.s=load();root=copy.deepcopy(self.s['china_war_planning250']['detailed_campaign']['project_template'])
         self.p=front_view(root,'front1');self.p['id']='equipment-test';self.s['projects'].append(self.p)
-        self.st=self.p['stages'][0];self.e={'war_project_id':self.p['id'],'stage_number':1}
+        self.st=self.p['stages'][0]
+        for force in self.st['forces'].values():force.pop('aircraft_models',None)
+        self.e={'war_project_id':self.p['id'],'stage_number':1}
+        self.st['air_operations']['player']['model']='legacy'
         self.st['military_fields']=['육군'];self.st['terrain'].update(attacker_modifier=0,tank_factor=1)
         for side in ['player','enemy']:
             f=self.st['forces'][side];f['tanks']=10;f['equipment_readiness']={'tanks':1,'ships':1,'aircraft':1}
