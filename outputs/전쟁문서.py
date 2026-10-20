@@ -12,6 +12,10 @@ def own_forces(state):
     return {'divisions':{'상비':a['active_divisions'],'예비':a['reserve_divisions'],'해병':mar['divisions']},'personnel':{'상비':a['standing_personnel'],'예비 동원정원':a['reserve_mobilization_personnel'],'해병':mar['personnel']},'ships':{ {'patrol_boats':'경비정','destroyers':'구축함','cruisers':'순양함','armored_cruisers':'장갑순양함','battleships':'전함'}[k]:v for k,v in m['navy']['holdings'].items()},'aircraft':m['aircraft']}
 
 def render(state,source):
+    if source.get('fronts'):
+        from 전쟁계획 import front_view
+        head='# '+source['name']+' — 두 전선\n\n공유 전쟁지속력: '+str(source['attacker_endurance'])+' / 전체 상태: '+source['status']+'\n\n'
+        return head+'\n\n'.join(render(state,front_view(source,f['id'])) for f in source['fronts'])
     enemy=source.get('enemy_force_estimate',{});ours=own_forces(state)
     rows=['# '+text(source.get('name',source['enemy']+'전쟁')),'','최종 목표: '+text(source['final_goal']),'','원본은 판정기준.json입니다. 아래 수량은 전력 현황이며 함선·항공기 수량비를 보정에 사용하지 않습니다.','','## 전체 보유 전력','','| 진영 | 육군·해병 사단 | 병력 | 함종별 보유 | 기종별 보유 |','|---|---|---|---|---|']
     for name,f in [(source['enemy']+'(추정)',enemy),('대한제국',ours)]:rows.append('| '+name+' | '+' | '.join(text(f.get(k)) for k in ('divisions','personnel','ships','aircraft'))+' |')

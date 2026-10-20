@@ -20,6 +20,7 @@ def declare(state,payload):
     return c
 
 def register_plan(state,payload):
+    if payload.get('fronts'):return register_front_plan(state,payload)
     c=pending_plan(state)
     if not c or payload.get('campaign_id')!=c['id']:raise ValueError('현재 전쟁의 미등록 단계표만 등록 가능')
     if not payload.get('user_instruction'):raise ValueError('플레이어가 확정한 협의 결과 필요')
@@ -47,6 +48,7 @@ def register_plan(state,payload):
 def complete_stages(state,project_id,numbers):
     p=next((p for p in state['projects'] if p['id']==project_id and p['project_type']=='war_campaign'),None)
     if not p:raise ValueError('등록된 전쟁프로젝트 필요')
+    if p.get('fronts'):raise ValueError('두 전선은 front_id를 지정한 전투 판정으로만 진행')
     if not isinstance(numbers,list) or not numbers or any(type(n) is not int or not 1<=n<=len(p['stages']) for n in numbers) or len(set(numbers))!=len(numbers):raise ValueError('완료 단계 번호 오류')
     before=set(p['completed_stages']);done=before|set(numbers)
     if done!=set(range(1,max(done)+1)):raise ValueError('앞 단계 완료 전 후속 단계 완료 처리 금지')
@@ -70,15 +72,17 @@ def advance(state,project_id,grade):
     delta={'대실패':-1,'실패':0,'성공':1,'대성공':2}[grade]
     p=next((p for p in state['projects'] if p['id']==project_id and p['project_type']=='war_campaign'),None)
     if not p or p['status']!='진행 중':raise ValueError('진행 중인 전쟁프로젝트 필요')
+    if p.get('fronts'):raise ValueError('두 전선은 front_id를 지정한 전투 판정으로만 진행')
     before=len(p['completed_stages']);after=max(0,min(len(p['stages']),before+delta))
     if after>before:complete_stages(state,project_id,list(range(before+1,after+1)))
     else:p['completed_stages']=list(range(1,after+1))
     return {'target':'전쟁 단계','before':before,'after':after}
 
 
-def settle_battle(state,project_id,player_grade):
+def settle_battle(state,project_id,player_grade,front_id=None):
     project=next((p for p in state['projects'] if p['id']==project_id and p['project_type']=='war_campaign'),None)
     if not project or project['status']!='진행 중':raise ValueError('진행 중인 전쟁프로젝트 필요')
+    if project.get('fronts'):return settle_front_battle(state,project,front_id,player_grade)
     defender=project.get('attacker_side','player')=='enemy'
     attacker_grade={'대성공':'대실패','성공':'실패','실패':'성공','대실패':'대성공'}[player_grade] if defender else player_grade
     before=project.get('attacker_endurance',6)
@@ -93,3 +97,68 @@ def settle_battle(state,project_id,player_grade):
     result=[change,{'target':('적 ' if defender else '우리 ')+'공격자 전쟁지속력','before':before,'after':after}]
     if movement:project['last_defender_movement']=movement
     return result
+
+
+def front_view(project,front_id):
+    front=next((f for f in project.get('fronts',[]) if f['id']==front_id),None)
+    if front is None:raise ValueError('전선 식별자 필요')
+    view={**project,**front};view.pop('fronts',None)
+    # 전선 이름과 전쟁 프로젝트 식별자를 구분한다.
+    view['id']=project['id'];view['name']=project['name']+' / '+front['label']
+    view['status']=project['status'];view['attacker_endurance']=project['attacker_endurance']
+    return view
+
+
+def register_front_plan(state,payload):
+    c=pending_plan(state)
+    if not c or payload.get('campaign_id')!=c['id']:raise ValueError('현재 전쟁의 미등록 단계표만 등록 가능')
+    if not payload.get('user_instruction') or payload.get('final_goal')!=c['final_goal']:raise ValueError('최종목표·사용자 확정 필요')
+    fronts=copy.deepcopy(payload['fronts'])
+    if len(fronts)!=2 or [f.get('label') for f in fronts]!=['전쟁1','전쟁2']:raise ValueError('전쟁1·전쟁2 두 전선 필요')
+    goals=payload.get('critical_objectives',[])
+    if not goals or len(set(goals))!=len(goals):raise ValueError('핵심 목표 목록 오류')
+    covered=[]
+    for f in fronts:
+        steps=f.get('stages',[])
+        if not steps or [x.get('number') for x in steps]!=list(range(1,len(steps)+1)):raise ValueError('전선별 연속 단계 필요')
+        if not f.get('route') or not f.get('final_goal'):raise ValueError('전선별 목표·경로 필요')
+        f['completed_stages']=[];f.pop('attacker_endurance',None);f.pop('defender_deployment',None);f.pop('last_battle_turn',None)
+        covered.extend(g for step in steps for g in step.get('critical_objectives',[]))
+    if set(covered)!=set(goals):raise ValueError('핵심 목표의 전선 단계 연결 필요')
+    ident=c['id']+'-project'
+    if any(p['id']==ident for p in state['projects']):raise ValueError('전쟁프로젝트 중복')
+    project={'id':ident,'name':c['enemy']+' 전쟁','field':'전','project_type':'war_campaign','status':'진행 중','enemy':c['enemy'],'enemy_country':payload.get('enemy_country',c['enemy']),'final_goal':c['final_goal'],'critical_objectives':copy.deepcopy(goals),'route':copy.deepcopy(payload.get('route',[])),'stages':[],'completed_stages':[],'fronts':fronts,'attacker_side':'player' if c.get('player_role','attacker')=='attacker' else 'enemy','attacker_endurance':6,'start_turn':c['declaration_turn'],'plan_source':'플레이어·대신 협의 확정','user_instruction':payload['user_instruction'],'airfields':copy.deepcopy(payload.get('airfields',[])),'enemy_national_scores':copy.deepcopy(payload.get('enemy_national_scores')),'fixed_enemy_bonus_review':copy.deepcopy(payload.get('fixed_enemy_bonus_review',[])),'document_file':c['document_file'],'enemy_force_estimate':c['enemy_force_estimate']}
+    from 작전보정 import validate_project
+    from 보정공통 import normalize_reviews
+    from 방어병력 import deployment
+    validate_project(project);normalize_reviews(state,project['fixed_enemy_bonus_review'])
+    for f in fronts:f['defender_deployment']=deployment(front_view(project,f['id']))
+    state['projects'].append(project);state['peace_state']['campaign']={'id':c['id'],'project_id':ident}
+    return project
+
+
+def settle_front_battle(state,project,front_id,player_grade):
+    f=next((f for f in project['fronts'] if f['id']==front_id),None)
+    if f is None:raise ValueError('전선 식별자 필요')
+    turn=state['period']['turn']
+    if f.get('last_battle_turn')==turn:raise ValueError('전선별 턴당1회만 판정 가능')
+    before=len(f['completed_stages'])
+    if before==len(f['stages']):raise ValueError('완료 전선은 전투사건 없음')
+    defender=project.get('attacker_side','player')=='enemy'
+    grade={'대성공':'대실패','성공':'실패','실패':'성공','대실패':'대성공'}[player_grade] if defender else player_grade
+    after=max(0,min(len(f['stages']),before+{'대실패':-1,'실패':0,'성공':1,'대성공':2}[grade]))
+    f['completed_stages']=list(range(1,after+1));f['last_battle_turn']=turn
+    from 방어병력 import redistribute
+    view=front_view(project,front_id);movement=redistribute(view,before,after)
+    f['defender_deployment']=view['defender_deployment']
+    if movement:f['last_defender_movement']=movement
+    endurance=project['attacker_endurance'];project['attacker_endurance']=max(0,endurance-{'대실패':2,'실패':1,'성공':0,'대성공':0}[grade])
+    return [{'target':f['label']+' 단계','before':before,'after':after},{'target':'공유 공격자 전쟁지속력','before':endurance,'after':project['attacker_endurance']}]
+
+
+def finalize_front_wars(state):
+    # 같은 분기의 두 전투를 모두 계산한 뒤 종료한다. 지속력0의 패전이 우선한다.
+    for p in state['projects']:
+        if p.get('project_type')!='war_campaign' or p.get('status')!='진행 중' or not p.get('fronts'):continue
+        if p['attacker_endurance']==0:finish_war(state,p,'defender','공유 공격자 전쟁지속력 소진')
+        elif all(len(f['completed_stages'])==len(f['stages']) for f in p['fronts']):finish_war(state,p,'attacker','두 전선 필수 단계 모두 완료')

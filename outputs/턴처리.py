@@ -130,7 +130,7 @@ class TurnProcessor:
                 scheduled={x['id'] for x in rt['work_items']['scheduled'] if x.get('id')}
                 covered={e.get('scheduled_id',e['id']) for e in events}
                 if not scheduled<=covered:raise ValueError('예약 사건 누락')
-                field_order={'중':0,'정':1,'경':2,'외':3,'군':4,'전':4,'해':5}
+                field_order={'중':0,'정':1,'경':2,'외':3,'군':4,'전':4,'전쟁1':4,'전쟁2':5,'해':6}
                 events.sort(key=lambda e:(0 if e.get('event_kind')=='history' else 2 if e.get('event_kind')=='special' else 1,field_order.get(e.get('replaces_field',e['field']),6)))
                 for event in events:
                     for choice in event['choices']:
@@ -161,6 +161,8 @@ class TurnProcessor:
             work=copy.deepcopy(s);events={e['id']:e for e in s['current_events']};draws=Draws(rt['seed']);rows=[]
             for action in pending['actions']:
                 work,j=evaluate_case(work,events[action['event_id']],action,draws);rows.append(j)
+            from 전쟁계획 import finalize_front_wars
+            finalize_front_wars(work)
             self._check(work,rows)
             excluded={'runtime','ledger','current_events'}
             updates={k:v for k,v in work.items() if k not in excluded and v!=s.get(k)}
@@ -188,7 +190,8 @@ class TurnProcessor:
             ledger['events'] +=[e for e in result['current_events'] if e['id'] in ids]
             consumed={e.get('scheduled_id',e['id']) for e in result['current_events'] if e['id'] in ids}
             result['scheduled_events']=[x for x in result.get('scheduled_events',[]) if x.get('id') not in consumed]
-            result['current_events']=[e for e in result['current_events'] if e['id'] not in ids]
+            ended={p['id'] for p in result['projects'] if p.get('project_type')=='war_campaign' and p.get('status')!='진행 중'}
+            result['current_events']=[e for e in result['current_events'] if e['id'] not in ids and not (e.get('event_kind')=='war' and e.get('war_project_id') in ended)]
             rr=result['runtime'];rr['last_judgment_ids']=[j['id'] for j in rows];rr['last_committed_signature']=preview['signature'];rr['revision']=rr.get('revision',0)+1
             rr.pop('preview',None);rr.pop('pending',None)
             complete=not result['current_events']

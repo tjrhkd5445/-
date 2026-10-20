@@ -7,6 +7,9 @@ def stage_context(state,event,choice=None):
     ident=(choice or {}).get('effect_plan',{}).get('war_project_id') or event.get('war_project_id')
     project=next((p for p in state['projects'] if p['id']==ident and p['project_type']=='war_campaign'),None)
     if not project or project['status']!='진행 중':raise ValueError('진행 중인 전쟁프로젝트 필요')
+    if project.get('fronts'):
+        from 전쟁계획 import front_view
+        project=front_view(project,event.get('front_id'))
     number=len(project['completed_stages'])+1
     if event.get('stage_number')!=number:raise ValueError('현재 단계와 공개 사건 단계가 다릅니다')
     return project,project['stages'][number-1]
@@ -30,6 +33,12 @@ def validate_stage(stage):
             if air.get('mission') not in ('fighter','bomber') or not isinstance(air.get('base_ids'),list):raise ValueError('항공 임무와 사용할 공개 비행장 목록 필요')
 
 def validate_project(project):
+    if project.get('fronts'):
+        from 전쟁계획 import front_view
+        ids=[f.get('id') for f in project['fronts']]
+        if any(not x for x in ids) or len(ids)!=len(set(ids)):raise ValueError('전선 식별자 중복/누락')
+        for ident in ids:validate_project(front_view(project,ident))
+        return
     bases=project.get('airfields',[])
     if not isinstance(bases,list):raise ValueError('공개 비행장 목록 필요')
     ids=set()
