@@ -1,6 +1,14 @@
 """선택지 구조값을 표시문으로 변환. 추첨·추론·상태변경 없음."""
 from 판정유형 import is_war
 
+def validate_reporter_first_choice(state,event):
+    """적용 턴부터 1번 제안자 일치를 검사하며 공개된 과거 선택지는 보존한다."""
+    rule=state['rules'].get('reporter_first_choice',{})
+    if state['period']['turn']<rule.get('effective_from_turn',251):return
+    choices=event.get('choices',[])
+    if not event.get('reporter') or not choices or choices[0].get('proposer_name')!=event['reporter']:
+        raise ValueError('1번 선택지 제안자는 보고자와 같아야 합니다: '+str(event.get('id','')))
+
 def cost_period_display(choice):
     """공개 사업안의 기본값과 최소값을 함께 표시한다. 기간 단위는 분기."""
     plan=choice['effect_plan']

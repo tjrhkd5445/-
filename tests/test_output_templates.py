@@ -29,6 +29,37 @@ class OutputTemplates(unittest.TestCase):
         e=self.event();del e['choices'][0]['bonus_basis']
         with self.assertRaises(KeyError):render_events(self.s,[e])
         with self.assertRaises(KeyError):fill('notice',title='안내')
+    def test_reporter_first_choice_enforced_at_input_and_output_from_251(self):
+        from 턴공통 import validate_events
+        e=self.event();e.update(id='reporter-first-choice-test',field='정')
+        self.s['period']['turn']=251
+        validate_events(self.s,[e]);render_events(self.s,[e])
+        e['reporter']=next(p['name'] for p in self.s['portraits'] if p['name']!=self.name)
+        before=digest(self.s);event_before=digest(e)
+        for check in (validate_events,render_events):
+            with self.subTest(check=check.__name__):
+                with self.assertRaisesRegex(ValueError,'1번 선택지 제안자는 보고자와 같아야'):
+                    check(self.s,[e])
+        self.assertEqual(digest(self.s),before);self.assertEqual(digest(e),event_before)
+
+    def test_current_250_choices_remain_usable_without_rewriting(self):
+        from 턴공통 import validate_events
+        e=self.event();e.update(id='reporter-first-choice-test',field='정')
+        e['reporter']=next(p['name'] for p in self.s['portraits'] if p['name']!=self.name)
+        self.s['period']['turn']=250
+        before=digest(self.s);event_before=digest(e)
+        validate_events(self.s,[e]);render_events(self.s,[e])
+        self.assertEqual(digest(self.s),before);self.assertEqual(digest(e),event_before)
+
+    def test_reporter_first_choice_uses_configured_effective_turn(self):
+        from 선택지표시 import validate_reporter_first_choice
+        e=self.event();e['reporter']='다른 보고자'
+        self.s['rules']['reporter_first_choice']['effective_from_turn']=252
+        self.s['period']['turn']=251
+        validate_reporter_first_choice(self.s,e)
+        self.s['period']['turn']=252
+        with self.assertRaisesRegex(ValueError,'1번 선택지 제안자는 보고자와 같아야'):
+            validate_reporter_first_choice(self.s,e)
     def test_expected_effect_is_single_line_and_only_applicable(self):
         from 선택지표시 import choice_display
         e=self.event();c=e['choices'][0];view=choice_display(self.s,e,c)

@@ -75,6 +75,8 @@ def validate_events(state,events,required_fields=None):
         validate_council_reporter(state,e)
         if korean_speech_errors(e['speech']):raise ValueError('한국어 보고 대사 필요')
         if len(e['choices'])!=3:raise ValueError('선택지는3개')
+        from 선택지표시 import validate_reporter_first_choice
+        validate_reporter_first_choice(state,e)
         validate_interaction(state,e)
         scheduled=next((x for x in state.get('scheduled_events',[]) if x.get('id')==e.get('scheduled_id',e['id'])),None)
         if scheduled and scheduled.get('war_result_locked'):

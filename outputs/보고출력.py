@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 from 게임자료 import ROOT,known
 from 출력틀 import fill
-from 선택지표시 import choice_display,actual_opponent_bonus,validate_choice_heading,cost_period_display
+from 선택지표시 import choice_display,actual_opponent_bonus,validate_choice_heading,cost_period_display,validate_reporter_first_choice
 from 판정유형 import validate_interaction,has_actual_opponent
 
 def korean_speech_errors(speech):
@@ -107,6 +107,7 @@ def render_events(state,events=None):
                 if dialogue_errors(item.get('speech','')):raise ValueError('인물 대사에 진행자 관점 표현 혼입')
         if has_actual_opponent(e):validate_interaction(state,e)
         if len(e['choices'])!=3:raise ValueError('사건 선택지는 3개')
+        validate_reporter_first_choice(state,e)
         choices=[]
         for i,c in enumerate(e['choices'],1):
             rendered=fill('choice',number=i,cost_period=cost_period_display(c),**{k:cell(v) for k,v in choice_display(state,e,c).items()})
