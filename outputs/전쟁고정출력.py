@@ -92,7 +92,7 @@ def render_comparison(state,source):
         for key,units in front.get('equipment_deployment',{}).get('units',{}).items():
             turn=state['period']['turn'];equipment.append([key,len(units),sum(u['status']=='available' and u['from_turn']<=turn for u in units),sum(u['status']=='available' and u['from_turn']>turn for u in units),sum(u['status']=='reserve' for u in units),sum(u['status']=='unavailable' for u in units)])
         fronts.append(fill('war_comparison_front',label=text(label),goal=text(front.get('final_goal')),holdings=table('holdings',holdings),stages=table('stages',stages),support=table('support',support_rows(state,front)),airfields=table('airfields',bases),personnel=table('personnel',trooprows),equipment=table('equipment',equipment),progress=progress(front)))
-    return fill('war_comparison',name=text(source.get('name',source['enemy']+'전쟁')),period=period(state),status=text(source.get('status','단계표 등록 대기')),endurance=source.get('attacker_endurance','미확인'),fronts='\n\n'.join(fronts))
+    return fill('war_comparison',name=text(source.get('name',source['enemy']+'전쟁')),period=period(state),status=text(source.get('status','단계표 등록 대기')),endurance=source.get('attacker_endurance','미확인'),fronts='\n\n'.join(fronts),**record_sections(state,source))
 
 def render_overview(state,source):
     plan=state.get('china_assembly_order252',{}) if source.get('assembly_order_id')==state.get('china_assembly_order252',{}).get('id') else {}
@@ -128,4 +128,8 @@ def render_overview(state,source):
     agreement=state.get('korea_japan_china_agreement250',{}) if plan else {}
     rules.extend([['협정명',agreement.get('name')],['통치·영향권',agreement.get('spheres')],['중립지대',agreement.get('neutral_zones')],['협정 조건',agreement.get('reciprocal_terms')],['후속 군사협의',agreement.get('working_level_settlement')]])
     budget=[['현재 현금',state['national']['현금']],['비상준비금',state['reserve']['score']],['저장된 비용 검토',plan.get('budget_review')],['집결기한(원계획)',plan.get('ready_by')]]
-    return fill('war_overview',name=text(source.get('name',source['enemy']+'전쟁')),period=period(state),status=text(source.get('status','단계표 등록 대기')),endurance=source.get('attacker_endurance','미확인'),assembly=table('assembly',assembly),routes=table('routes',routes),air=table('air',air),fleets=table('fleets',fleets),reserves=table('reserves',reserves),fronts='\n\n'.join(land),conditions=table('conditions',conditions),rules=table('rules',rules),budget=table('budget',budget),progress=progress(source))
+    return fill('war_overview',name=text(source.get('name',source['enemy']+'전쟁')),period=period(state),status=text(source.get('status','단계표 등록 대기')),endurance=source.get('attacker_endurance','미확인'),assembly=table('assembly',assembly),routes=table('routes',routes),air=table('air',air),fleets=table('fleets',fleets),reserves=table('reserves',reserves),fronts='\n\n'.join(land),conditions=table('conditions',conditions),rules=table('rules',rules),budget=table('budget',budget),progress=progress(source),**record_sections(state,source))
+
+def record_sections(state,source):
+    from 전쟁결과출력 import render_sections
+    return render_sections(state,source)

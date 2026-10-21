@@ -103,7 +103,9 @@ def settle_battle(state,project_id,player_grade,front_id=None,tactic=None):
     project['attacker_endurance']=after
     if after==0:finish_war(state,project,'defender','공격자 전쟁지속력 소진')
     result=[change,{'target':('적 ' if defender else '우리 ')+'공격자 전쟁지속력','before':before,'after':after}]
-    if movement:project['last_defender_movement']=movement
+    if movement:
+        project['last_defender_movement']=movement
+        project.setdefault('defender_movement_history',[]).append({'turn':state['period']['turn'],**movement})
     return result
 
 
@@ -172,7 +174,9 @@ def settle_front_battle(state,project,front_id,player_grade,tactic=None):
     view=front_view(project,front_id);movement=redistribute(view,before,after)
     f['defender_deployment']=view['defender_deployment']
     redistribute_equipment(state,view,before,after)
-    if movement:f['last_defender_movement']=movement
+    if movement:
+        f['last_defender_movement']=movement
+        f.setdefault('defender_movement_history',[]).append({'turn':turn,**movement})
     endurance=project['attacker_endurance'];project['attacker_endurance']=max(0,endurance-loss)
     return [{'target':f['label']+' 단계','before':before,'after':after},{'target':'공유 공격자 전쟁지속력','before':endurance,'after':project['attacker_endurance']}]
 

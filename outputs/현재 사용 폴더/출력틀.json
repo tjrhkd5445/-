@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "scope": "게임 보고·선택지·판정·정기정산·안내의 고정 구조. 일반 질문 답변은 자유 서술.",
   "rules": [
     "틀·항목 순서·표 머리글은 매턴 재생성하지 않는다.",
@@ -39,12 +39,15 @@
     "basic_bonus": "**$label**<br>D$die_sides **$die**$basic$final",
     "war_air_support_table": "| 전력조건 | 우리 / 적 |\n|---|---|\n$rows\n\n기지·행동반경·가동률을 반영한 실제 지원 가능 대수입니다.",
     "war_air_support_row": "| $label 지원 | $values |",
-    "war_overview": "# $name — 전쟁 개요\n\n$period · 상태: $status · 공유 전쟁지속력: $endurance\n\n원본: 판정기준.json. 현재값·최초 계획·확정 결과를 구분하며 미확인 값은 추정하지 않습니다.\n\n## 집결·초기 진출\n\n$assembly\n\n## 진출 경로\n\n$routes\n\n## 항공 지원\n\n$air\n\n## 함대별 계획 편성\n\n$fleets\n\n## 잔여 장비·기종별 배분\n\n$reserves\n\n$fronts\n\n## 집결·수송 완료 조건\n\n$conditions\n\n## 유지되는 전쟁·조약 규칙\n\n$rules\n\n## 비용 재검토\n\n$budget\n\n## 현재 진행·전황\n\n$progress\n",
+    "war_overview": "# $name — 전쟁 개요\n\n$period · 상태: $status · 공유 전쟁지속력: $endurance\n\n원본: 판정기준.json. 현재값·최초 계획·확정 결과를 구분하며 미확인 값은 추정하지 않습니다.\n\n## 집결·초기 진출\n\n$assembly\n\n## 진출 경로\n\n$routes\n\n## 항공 지원\n\n$air\n\n## 함대별 계획 편성\n\n$fleets\n\n## 잔여 장비·기종별 배분\n\n$reserves\n\n$fronts\n\n## 집결·수송 완료 조건\n\n$conditions\n\n## 유지되는 전쟁·조약 규칙\n\n$rules\n\n## 비용 재검토\n\n$budget\n\n## 현재 진행·전황\n\n$progress\n\n$battle_report\n\n$peace_report\n",
     "war_overview_front": "## $label 단계별 육상·항공 배치\n\n$land\n\n### $label 단계별 해군·항공지원·장비보정\n\n$support",
-    "war_comparison": "# $name — 전력 비교\n\n$period · 상태: $status · 공유 전쟁지속력: $endurance\n\n현재 단계는 현재 배치, 다른 단계는 최초 계획입니다. 과거 전투의 당시 보정·지원 수량은 확정 판정 원장을 참조하며 현재값으로 재계산하지 않습니다.\n\n$fronts\n",
+    "war_comparison": "# $name — 전력 비교\n\n$period · 상태: $status · 공유 전쟁지속력: $endurance\n\n현재 단계는 현재 배치, 다른 단계는 최초 계획입니다. 과거 전투의 당시 보정·지원 수량은 확정 판정 원장을 참조하며 현재값으로 재계산하지 않습니다.\n\n$fronts\n\n$battle_report\n\n$peace_report\n",
     "war_comparison_front": "## $label\n\n최종 목표: $goal\n\n### 전체 보유 전력\n\n$holdings\n\n### 작전 단계\n\n$stages\n\n### 전력조건·항공지원\n\n$support\n\n### 공개 비행장\n\n$airfields\n\n### 방어 병력 잔존·재합류\n\n$personnel\n\n### 장비 잔존·재합류\n\n$equipment\n\n### 현재 진행\n\n$progress",
     "war_fixed_table": "| $header |\n| $separator |\n$rows",
-    "war_fixed_row": "| $cells |"
+    "war_fixed_row": "| $cells |",
+    "war_battle_report": "## 전투 종료·재합류 보고\n\n$content",
+    "war_peace_report": "## 종전·강화협상 보고\n\n$content",
+    "war_record_subsection": "### $title\n\n$content"
   },
   "war_document_columns": {
     "assembly": [
@@ -170,6 +173,45 @@
     "budget": [
       "항목",
       "값"
+    ],
+    "battle_records": [
+      "턴",
+      "전선",
+      "결과",
+      "선택",
+      "단계 전후",
+      "이번 확보 거점",
+      "판정 직후 다음 목표",
+      "지속력 전후",
+      "확정 보고"
+    ],
+    "troop_regroup_records": [
+      "턴",
+      "전선",
+      "격파 대상 병력",
+      "재합류 병력",
+      "재투입 불가",
+      "목적 단계"
+    ],
+    "equipment_regroup_records": [
+      "턴",
+      "전선",
+      "장비",
+      "투입",
+      "잔존·재합류",
+      "재투입 불가",
+      "목적 단계/전역 예비",
+      "합류 가능 턴"
+    ],
+    "confirmed_war_end": [
+      "항목",
+      "확정 결과"
+    ],
+    "confirmed_peace_records": [
+      "턴",
+      "협상 사건",
+      "판정 결과",
+      "확정 보고"
     ]
   }
 }

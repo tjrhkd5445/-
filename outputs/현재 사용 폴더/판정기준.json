@@ -2964,7 +2964,16 @@
                 }
               }
             ]
-          }
+          },
+          "defender_movement_history": [
+            {
+              "turn": 256,
+              "defeated_personnel": 183300,
+              "regrouped_personnel": 54990,
+              "unavailable_personnel": 128310,
+              "destination_stage": 8
+            }
+          ]
         },
         {
           "id": "front2",
@@ -5013,7 +5022,16 @@
                 }
               }
             ]
-          }
+          },
+          "defender_movement_history": [
+            {
+              "turn": 256,
+              "defeated_personnel": 187400,
+              "regrouped_personnel": 56220,
+              "unavailable_personnel": 131180,
+              "destination_stage": 8
+            }
+          ]
         }
       ],
       "attacker_side": "player",
@@ -6007,7 +6025,7 @@
     "출력 표준화": "게임 텍스트는 출력틀.json 고정 구조에 확정 내용·대사·값만 치환한다. 틀 재설계·턴별 템플릿 생성 금지. 진행사업표/정기정산/사건·3선택지/일반결과/장기완료/안내를 유형별 재사용. 조건 없는 블록 생략·같은 보고 중복 금지. 일반 질문 답변은 자유 서술. 출력 중 계산·추첨·원장수정 없음.",
     "output_templates": {
       "file": "출력틀.json",
-      "version": 8,
+      "version": 9,
       "mode": "고정 구조·값 치환",
       "validation": "필수값·선택지3개·조건 해당 여부·모든 선택지의 이름/현직책/정치파벌 전체 표기. 251턴부터 보고자와 1번 제안자 일치 검사. 보고자 동일인 생략 금지. 틀 구조 재추론 금지",
       "historical_records": "기존 결과·보정판단 변경 없음"
@@ -6546,7 +6564,20 @@
       ],
       "columns_schema": "출력틀.json:war_document_columns",
       "archived_opt_out": "document_file=None인 보관전용 문서는 자동생성하지 않음",
-      "current_vs_plan": "현재 단계 현재값·나머지 최초계획·과거 당시 보정 재계산 금지"
+      "current_vs_plan": "현재 단계 현재값·나머지 최초계획·과거 당시 보정 재계산 금지",
+      "confirmed_reports": {
+        "sections": [
+          "전투 종료·재합류 보고",
+          "종전·강화협상 보고"
+        ],
+        "sources": [
+          "확정 ledger 전투/강화 판정",
+          "저장된 병력·장비 재합류 이력",
+          "war_end_turn/winner/war_end_reason"
+        ],
+        "unconfirmed": "미확정 본문·예상 강화조건·미확인 손실 생성 금지·확정 기록 없는 종전 구역은 제목만 유지",
+        "historical": "과거 원장 재계산 금지·저장된 최신 병력 재합류부터 이력 누적"
+      }
     },
     "war_defender_regrouping": {
       "version": 1,
