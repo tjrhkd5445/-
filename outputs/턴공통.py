@@ -99,6 +99,8 @@ def validate_events(state,events,required_fields=None):
             for key in ['proposer_name','title','speech','bonus_basis','reward_kind','effect_plan']:
                 if not c.get(key):raise ValueError('선택지 필수값 누락: '+key)
             if c['proposer_name'] not in people:raise ValueError('선택지 제안자 미등록')
+            from 제안자소관 import validate as validate_jurisdiction
+            validate_jurisdiction(state,c)
             party=people[c['proposer_name']].get('faction')
             if not is_war(e) and party and c['bonus_basis'].get('political_faction')!=party:raise ValueError('제안자 중앙파벌 보정 불일치')
             if e['interaction_type']=='actual_opposition' and not is_war(e) and party and party==e['actual_opponent']['bonus_basis'].get('political_faction'):raise ValueError('실제상대 지지파벌은 우리 제안자 제외')

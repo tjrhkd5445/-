@@ -19,6 +19,8 @@ def cost_period_display(choice):
 
 def validate_choice_heading(state,choice,number,rendered):
     """보고자와 제안자가 같아도 이름·현직책·파벌을 생략하지 않는다."""
+    from 제안자소관 import validate as validate_jurisdiction
+    validate_jurisdiction(state,choice)
     person=next(p for p in state['portraits'] if p['name']==choice['proposer_name'])
     office=person['office_display']
     party=person.get('faction')
