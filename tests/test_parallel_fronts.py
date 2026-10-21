@@ -12,6 +12,12 @@ from 전쟁문서 import render
 class ParallelFronts(unittest.TestCase):
     def setUp(self):
         self.s=load();self.template=copy.deepcopy(self.s['china_war_planning250']['detailed_campaign']['project_template'])
+        # 읽어 온 복사본만 평시 시험 상태로 초기화한다. 실제 원장은 저장하지 않는다.
+        self.s['peace_state']={'status':'평시'}
+        self.s['projects']=[p for p in self.s['projects'] if p.get('project_type')!='war_campaign']
+        self.s['scheduled_events']=[e for e in self.s.get('scheduled_events',[]) if not e.get('war_project_id')]
+        # 이 검사는 전술 도입 전 기본 진군 규칙을 검증한다.
+        self.s['rules'].pop('war_tactics',None)
         c=declare(self.s,{'enemy':'중화민국','final_goal':self.template['final_goal']})
         payload={**self.template,'campaign_id':c['id'],'user_instruction':'승인한 두 전선 계획'}
         self.p=register_plan(self.s,payload)
