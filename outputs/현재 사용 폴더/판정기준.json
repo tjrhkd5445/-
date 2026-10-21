@@ -5791,7 +5791,23 @@
         "min": 80,
         "bonus": 5
       }
-    ]
+    ],
+    "war_equipment_difference": {
+      "effective_from_turn": 255,
+      "point_thresholds": {
+        "전차": 36,
+        "해군": 8,
+        "전투기": 24,
+        "폭격기": 24
+      },
+      "component_cap": 3,
+      "total_cap": 3,
+      "aggregation": "항목별 제한 후 항공=(전투기+폭격기)/2, 전체=전차+해군+항공·소수 유지·전체 상한 적용 후0방향 버림·잔여이월없음",
+      "zero": "양측0은0·한쪽0도 절대 전력차로 계산",
+      "availability": "기존 가동률·함종계수·전차지형계수 유지·기종별 기지 지원/운영/거리/반경 별도 확인",
+      "operational_quality": "전투기 또는 폭격기 출격 가능 시 공군 국정차이1회 적용",
+      "historical_results_unchanged": true
+    }
   },
   "explicit_bonuses": [
     {

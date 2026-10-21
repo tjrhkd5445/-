@@ -8,7 +8,7 @@ from 장비전력 import ratio_modifier
 
 class EquipmentRatio(unittest.TestCase):
     def setUp(self):
-        self.s=load();root=copy.deepcopy(self.s['china_war_planning250']['detailed_campaign']['project_template'])
+        self.s=load();self.s['rules'].pop('war_equipment_difference',None);root=copy.deepcopy(self.s['china_war_planning250']['detailed_campaign']['project_template'])
         self.p=front_view(root,'front1');self.p['id']='equipment-test';self.s['projects'].append(self.p)
         self.st=self.p['stages'][0]
         for force in self.st['forces'].values():force.pop('aircraft_models',None)

@@ -106,6 +106,10 @@ def available_aircraft(state,project,stage,side):
 
 def air_available(state,project,stage,side):
     from fractions import Fraction
+    from 장비전력 import difference_rule,mission_aircraft
+    if difference_rule(state):
+        rate=Fraction(str(stage['forces'][side].get('equipment_readiness',{}).get('aircraft',1)))
+        return any(int(mission_aircraft(state,project,stage,side,mission)*rate)>0 for mission in ('fighter','bomber'))
     count=available_aircraft(state,project,stage,side)
     rate=stage['forces'][side].get('equipment_readiness',{}).get('aircraft',1)
     return int(count*Fraction(str(rate)))>0

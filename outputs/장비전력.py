@@ -2,6 +2,18 @@
 from fractions import Fraction
 from math import floor
 
+def difference_rule(state):
+    rule=state['rules'].get('war_equipment_difference')
+    return rule if rule and state['period']['turn']>=rule['effective_from_turn'] else None
+
+def mission_aircraft(state,project,stage,side,mission):
+    import copy
+    from 작전보정 import available_aircraft
+    test=copy.deepcopy(stage)
+    test['air_operations'][side]['mission']=mission
+    test['air_operations'][side].pop('model',None)
+    return available_aircraft(state,project,test,side)
+
 def ratio_modifier(ours,theirs):
     from 작전보정 import personnel_modifier
     return personnel_modifier(ours,theirs)
@@ -33,6 +45,10 @@ def effective_equipment(state,project,stage,side):
             total+=ready(n,'ships')*Fraction(str(weights[kind]))
         result['해군']=total
     if '공군' in stage['military_fields']:
+        if difference_rule(state):
+            for mission,label in [('fighter','전투기'),('bomber','폭격기')]:
+                result[label]=ready(mission_aircraft(state,project,stage,side,mission),'aircraft')*Fraction(str(force['aircraft_model_coefficient']))
+            return result
         mission=stage['air_operations'][side]['mission'];label={'fighter':'전투기','bomber':'폭격기'}[mission]
         # 서로 다른 임무 전력을 하나의 비율로 비교하지 않는다.
         if mission!=stage['air_operations']['enemy' if side=='player' else 'player']['mission']:raise ValueError('공군 장비 비교는 양측 동일 임무 필요')
@@ -41,6 +57,19 @@ def effective_equipment(state,project,stage,side):
 
 def equipment_modifier(state,project,stage,attacker,defender):
     powers={side:effective_equipment(state,project,stage,side) for side in ('player','enemy')}
+    rule=difference_rule(state)
+    if rule:
+        parts={}
+        cap=Fraction(str(rule['component_cap']))
+        for key in powers[attacker]:
+            gap=powers[attacker][key]-powers[defender][key]
+            parts[key]=max(-cap,min(cap,gap/Fraction(str(rule['point_thresholds'][key]))))
+        modifiers={key:value for key,value in parts.items() if key not in ('전투기','폭격기')}
+        if '공군' in stage['military_fields']:
+            modifiers['공군']=(parts['전투기']+parts['폭격기'])/2
+        subtotal=sum(modifiers.values(),Fraction(0))
+        total=int(max(-rule['total_cap'],min(rule['total_cap'],subtotal)))
+        return {'total':total,'modifiers':{k:float(v) for k,v in modifiers.items()},'component_modifiers':{k:float(v) for k,v in parts.items()},'unrounded_total':float(subtotal),'powers':{s:{k:float(v) for k,v in values.items()} for s,values in powers.items()},'active_domains':[k for k in modifiers if k!='공군' and (powers[attacker][k] or powers[defender][k])]+(['공군'] if any(powers[s].get(k,0) for s in powers for k in ('전투기','폭격기')) else [])}
     active=[key for key in powers[attacker] if powers[attacker][key] or powers[defender][key]]
     modifiers={key:ratio_modifier(powers[attacker][key],powers[defender][key]) for key in active}
     return {'total':sum(modifiers.values())/len(modifiers) if modifiers else 0,'modifiers':modifiers,'powers':{side:{key:float(v) for key,v in values.items()} for side,values in powers.items()},'active_domains':active}
