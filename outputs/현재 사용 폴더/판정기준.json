@@ -1,13 +1,13 @@
 {
   "schema_version": "recovery-246-v1",
   "period": {
-    "turn": 255,
+    "turn": 256,
     "year": 1933,
-    "quarter": 3,
-    "phase": "판정 완료"
+    "quarter": 4,
+    "phase": "선택 대기"
   },
   "last_completed_turn": 255,
-  "active_ledger_turn": 255,
+  "active_ledger_turn": 256,
   "score_ceiling": 500,
   "national": {
     "황권": 403,
@@ -20959,9 +20959,854 @@
           }
         }
       ]
+    },
+    "turn256": {
+      "turn": 256,
+      "status": "선택 대기",
+      "judgments": [],
+      "automatic": [],
+      "events": [],
+      "rolls": {
+        "field-type:정:D2": 1,
+        "field-type:경:D2": 1,
+        "field-type:외:D2": 2,
+        "field-type:해:D2": 1,
+        "field-type:전쟁1:D2": 2,
+        "field-type:전쟁2:D2": 2
+      }
     }
   },
-  "current_events": [],
+  "current_events": [
+    {
+      "id": "german-league256",
+      "field": "외",
+      "title": "역사·외교 — 독일 국제연맹 이탈 선언과 지지성명 요구",
+      "topic_key": "german-league256",
+      "reporter": "이진아",
+      "speech": "폐하, 독일이 국제연맹과 군축체제에서 이탈하겠다고 선언했습니다. 독일 공사관은 우리에게 그 입장을 지지하는 성명을 요청합니다. 우리 조약상 의무와 기존 민간 교류를 구분해 대응해야 합니다.",
+      "event_kind": "history",
+      "interaction_type": "actual_opposition",
+      "choices": [
+        {
+          "proposer_name": "이진아",
+          "title": "강경 — 이탈 지지성명 거부",
+          "speech": "폐하, 우리 조약상 의무를 확인하고 이탈 지지성명 요청을 명확히 거부하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "외교",
+              "민심"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "외교"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.german_league256",
+                "value": "강경 — 이탈 지지성명 거부",
+                "achievement": "강경 — 이탈 지지성명 거부"
+              }
+            ]
+          },
+          "stance": "hardline",
+          "jurisdiction_review": {
+            "office": "법무대신",
+            "domain": "법령심사",
+            "basis": "우리 조약상 법적 의무와 지지성명의 관계 심사는 법무부 법령심사 소관. 국가 성명은 외무부와 집행"
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [
+              "foreign_attitude"
+            ],
+            "points": 1,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "정유진",
+          "title": "협상 — 기존 교류와 지지성명 분리",
+          "speech": "폐하, 군부 소관의 기존 적법한 군사교류 범위를 확인하고, 이를 이탈 지지성명과 분리하도록 외무부와 협의하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "외교",
+              "교육"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "외교"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.german_league256",
+                "value": "협상 — 기존 교류와 지지성명 분리",
+                "achievement": "협상 — 기존 교류와 지지성명 분리"
+              }
+            ]
+          },
+          "stance": "negotiate",
+          "jurisdiction_review": {
+            "office": "군부대신",
+            "domain": "국방행정",
+            "basis": "독일과의 기존 군사교류 확인은 군부 국방행정 범위로 한정. 지지성명과의 분리는 외무부 공동업무"
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "서윤경",
+          "title": "회피 — 성명 유보·국고계약 영향 확인",
+          "speech": "폐하, 성명 발표는 유보하고 국고의 대독 계약에 미치는 확인된 영향만 점검하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "외교"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "산업·상업"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.german_league256",
+                "value": "회피 — 성명 유보·국고계약 영향 확인",
+                "achievement": "회피 — 성명 유보·국고계약 영향 확인"
+              }
+            ]
+          },
+          "stance": "avoid",
+          "jurisdiction_review": {
+            "office": "재정대신",
+            "domain": "국고재정",
+            "basis": "국고 대독 계약의 영향 확인은 재정대신 국고재정 범위로 한정. 성명 유보는 정부 공동결정"
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ],
+      "history_candidate_id": "history-19331014",
+      "actual_opponent": {
+        "name": "독일 공사관",
+        "country": "독일",
+        "action": "국제연맹·군축체제 이탈 입장 지지성명 요청",
+        "failure_effect": "우리 대외입장의 독자성 후퇴",
+        "bonus_basis": {
+          "national_fields": [
+            "외교",
+            "교육"
+          ],
+          "national_country": "독일",
+          "political_faction": "친소파"
+        }
+      }
+    },
+    {
+      "id": "acting-official256",
+      "field": "정",
+      "title": "정치 — 전시 지방관 결원의 대행 권한",
+      "topic_key": "acting-official256",
+      "reporter": "민서하",
+      "speech": "폐하, 전시 업무에 차출된 지방 실무자의 자리를 대행할 때 결재권과 책임 범위를 통일해야 합니다. 기존 조직 안에서 대행을 지정하고 무단 권한 확대를 막겠습니다.",
+      "event_kind": "general",
+      "interaction_type": "policy_competition",
+      "choices": [
+        {
+          "proposer_name": "민서하",
+          "title": "대행 지정서·결재범위 통일",
+          "speech": "폐하, 대행 지정서에 결재 범위와 책임자를 명시하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "민심",
+              "교육"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "민심"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.acting_official256",
+                "value": "대행 지정서·결재범위 통일",
+                "achievement": "대행 지정서·결재범위 통일"
+              }
+            ]
+          },
+          "jurisdiction_review": {
+            "office": "내무대신",
+            "domain": "지방행정",
+            "basis": "지방관청 대행자의 지정과 결재 책임은 내무부 지방행정 소관"
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "한도연",
+          "title": "부처별 대행 명부·상호 확인",
+          "speech": "폐하, 부처별 대행 명부를 맞춰 같은 업무의 책임자가 겹치지 않게 하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "교육",
+              "민심"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "교육"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.acting_official256",
+                "value": "부처별 대행 명부·상호 확인",
+                "achievement": "부처별 대행 명부·상호 확인"
+              }
+            ]
+          },
+          "jurisdiction_review": {
+            "office": "총리대신",
+            "domain": "부처조정",
+            "basis": "부처 간 대행명부 중복과 책임조정은 총리의 부처조정 소관"
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "이진아",
+          "title": "권한 초과 처분의 신속 심사",
+          "speech": "폐하, 대행자의 권한 초과 처분을 신속히 심사하고 시정하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "민심",
+              "교육"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "민심"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.acting_official256",
+                "value": "권한 초과 처분의 신속 심사",
+                "achievement": "권한 초과 처분의 신속 심사"
+              }
+            ]
+          },
+          "jurisdiction_review": {
+            "office": "법무대신",
+            "domain": "권리구제절차",
+            "basis": "권한 초과 처분의 심사·시정은 법무부 권리구제 소관"
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "port-civilian256",
+      "field": "경",
+      "title": "경제 — 군수·민수 화물의 항만 반출 순서",
+      "topic_key": "port-civilian256",
+      "reporter": "김서령",
+      "speech": "폐하, 항만에서 군수 화물과 민수 화물의 반출 동선이 겹치고 있습니다. 새 시설을 짓기보다 기존 부두와 창고의 작업 순서를 정비할 필요가 있습니다.",
+      "event_kind": "general",
+      "interaction_type": "policy_competition",
+      "choices": [
+        {
+          "proposer_name": "김서령",
+          "title": "생활필수품·군수품 반출 시간대 분리",
+          "speech": "폐하, 군수품과 생활필수품의 반출 시간대를 나눠 부두 혼잡을 줄이겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "민심"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "산업·상업"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.port_civilian256",
+                "value": "생활필수품·군수품 반출 시간대 분리",
+                "achievement": "생활필수품·군수품 반출 시간대 분리"
+              }
+            ]
+          },
+          "jurisdiction_review": {
+            "office": "농상공부대신",
+            "domain": "산업통상",
+            "basis": "산업·생활필수품의 항만 반출순서 조정은 농상공부 산업통상 소관"
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "차도희",
+          "title": "철도 인수시각·부두 작업표 연동",
+          "speech": "폐하, 열차 인수시각과 부두 작업표를 맞춰 화물이 같은 곳에 쌓이지 않게 하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "기술"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "산업·상업"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.port_civilian256",
+                "value": "철도 인수시각·부두 작업표 연동",
+                "achievement": "철도 인수시각·부두 작업표 연동"
+              }
+            ]
+          },
+          "jurisdiction_review": {
+            "office": "철도청장",
+            "domain": "철도물류",
+            "basis": "열차 인수시각과 부두 접속의 조정은 철도청 철도물류 소관"
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "박진아",
+          "title": "화주별 반출 예약·미수령 통보",
+          "speech": "폐하, 화주별 반출 예약과 미수령 통보를 운영해 창고 점유를 줄이겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "교육"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "교육"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.port_civilian256",
+                "value": "화주별 반출 예약·미수령 통보",
+                "achievement": "화주별 반출 예약·미수령 통보"
+              }
+            ]
+          },
+          "jurisdiction_review": {
+            "office": "조선상공회의소 회장",
+            "domain": "상공업지원",
+            "basis": "민간 화주 반출예약과 수령안내는 상공회의소 상공업지원 소관"
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "front1-battle256",
+      "field": "전쟁1",
+      "title": "전쟁1 — 더저우·지난",
+      "topic_key": "front1-battle256",
+      "reporter": "이태연",
+      "speech": "폐하, 196,000명·전차180대로 더저우·지난 작전을 준비합니다. 적 재합류를 반영한 방어병력은123,300명입니다. 우리 전투기는 목표거리512km로 행동반경 밖입니다.",
+      "event_kind": "war",
+      "interaction_type": "actual_opposition",
+      "choices": [
+        {
+          "proposer_name": "이태연",
+          "title": "신중한 확보",
+          "speech": "폐하, 더저우·지난 접근로와 철도 보급축을 확보하고 한 단계 진군에 집중하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "공군"
+            ],
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [],
+            "cash_cost": 0,
+            "war_project_id": "war-254-project",
+            "preparation_context": {
+              "supply_interdiction": true
+            }
+          },
+          "war_tactic": "cautious",
+          "jurisdiction_review": {
+            "office": "육군국장",
+            "domain": "육군작전",
+            "basis": "육군의 접근로·도시 확보 전술은 육군국장 작전 소관"
+          },
+          "burden_profile": null
+        },
+        {
+          "proposer_name": "김우린",
+          "title": "균형 공세",
+          "speech": "폐하, 도시 진입과 수송축 확보를 병행해 후방을 유지하며 진군하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "공군"
+            ],
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [],
+            "cash_cost": 0,
+            "war_project_id": "war-254-project",
+            "preparation_context": {
+              "supply_interdiction": true
+            }
+          },
+          "war_tactic": "balanced",
+          "jurisdiction_review": {
+            "office": "공병감",
+            "domain": "군사수송로",
+            "basis": "철도 보급축과 도시 진입로의 공병 지원은 공병감 군사수송로 소관"
+          },
+          "burden_profile": null
+        },
+        {
+          "proposer_name": "정유진",
+          "title": "과감한 돌파",
+          "speech": "폐하, 우리 전투기 지원 없이 지상부대와 전차로 도시를 돌파하고 다음 거점을 연속 압박하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "공군"
+            ],
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [],
+            "cash_cost": 0,
+            "war_project_id": "war-254-project",
+            "preparation_context": {
+              "supply_interdiction": true
+            }
+          },
+          "war_tactic": "bold",
+          "jurisdiction_review": {
+            "office": "군부대신",
+            "domain": "군사작전",
+            "basis": "육상 주력의 돌파·후속거점 압박 지휘는 군부대신 군사작전 소관"
+          },
+          "burden_profile": null
+        }
+      ],
+      "actual_opponent": {
+        "name": "중화민국 더저우·지난 방어군",
+        "action": "도시·수송축 방어 및 우리 진출 저지",
+        "failure_effect": "전술별 진군 정체·후퇴와 공유 지속력 손실",
+        "bonus_basis": {
+          "national_fields": [
+            "육군",
+            "공군"
+          ],
+          "national_country": "중화민국"
+        },
+        "bonus_review": []
+      },
+      "war_project_id": "war-254-project",
+      "front_id": "front1",
+      "stage_number": 6
+    },
+    {
+      "id": "front2-battle256",
+      "field": "전쟁2",
+      "title": "전쟁2 — 허페이·안칭",
+      "topic_key": "front2-battle256",
+      "reporter": "김우린",
+      "speech": "폐하, 222,000명·전차180대로 허페이·안칭 작전을 준비합니다. 적 재합류를 반영한 방어병력은97,400명입니다. 우리 전투기96대는 목표거리284km로 지원 가능합니다. 교두보 항공지원 준비성과는 이미 사용했으며 이번에 재사용하지 않습니다.",
+      "event_kind": "war",
+      "interaction_type": "actual_opposition",
+      "choices": [
+        {
+          "proposer_name": "김우린",
+          "title": "신중한 확보",
+          "speech": "폐하, 하천 접근로와 교량·보급 연결을 먼저 점검하고 한 단계 확보에 집중하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "공군"
+            ],
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [],
+            "cash_cost": 0,
+            "war_project_id": "war-254-project"
+          },
+          "war_tactic": "cautious",
+          "jurisdiction_review": {
+            "office": "공병감",
+            "domain": "군사공병",
+            "basis": "하천 접근로와 교량 연결 확인은 공병감 군사공병 소관"
+          },
+          "burden_profile": null
+        },
+        {
+          "proposer_name": "이태연",
+          "title": "균형 공세",
+          "speech": "폐하, 허페이·안칭의 거점 공격과 강변 보급축 확보를 함께 추진하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "공군"
+            ],
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [],
+            "cash_cost": 0,
+            "war_project_id": "war-254-project"
+          },
+          "war_tactic": "balanced",
+          "jurisdiction_review": {
+            "office": "육군국장",
+            "domain": "육군작전",
+            "basis": "육상부대의 강변거점·보급축 확보는 육군국장 작전 소관"
+          },
+          "burden_profile": null
+        },
+        {
+          "proposer_name": "서하진",
+          "title": "과감한 돌파",
+          "speech": "폐하, 전투기 지원과 지상 돌파를 연계해 강변 거점을 빠르게 확보하고 후속 목표를 압박하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "공군"
+            ],
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [],
+            "cash_cost": 0,
+            "war_project_id": "war-254-project"
+          },
+          "war_tactic": "bold",
+          "jurisdiction_review": {
+            "office": "공군국장",
+            "domain": "항공작전",
+            "basis": "전투기 지원과 지상돌파 연계의 항공 지휘는 공군국장 항공작전 소관"
+          },
+          "burden_profile": null
+        }
+      ],
+      "actual_opponent": {
+        "name": "중화민국 허페이·안칭 방어군",
+        "action": "도시·수송축 방어 및 우리 진출 저지",
+        "failure_effect": "전술별 진군 정체·후퇴와 공유 지속력 손실",
+        "bonus_basis": {
+          "national_fields": [
+            "육군",
+            "공군"
+          ],
+          "national_country": "중화민국"
+        },
+        "bonus_review": []
+      },
+      "war_project_id": "war-254-project",
+      "front_id": "front2",
+      "stage_number": 5
+    },
+    {
+      "id": "manchuria-record256",
+      "field": "해",
+      "title": "해외통치 — 만주 치안인계 기록의 보관 책임",
+      "topic_key": "manchuria-record256",
+      "reporter": "윤태희",
+      "speech": "폐하, 만주정부와 기존 치안인계 협약을 이행하면서 인계목록과 주민 재산의 인수증을 누가 보관할지 정리해야 합니다. 현지 민정과 주권, 기존 감독 범위 안에서 기록을 관리하겠습니다.",
+      "event_kind": "general",
+      "interaction_type": "policy_competition",
+      "choices": [
+        {
+          "proposer_name": "윤태희",
+          "title": "현지 원본 보관·감독기관 사본 대조",
+          "speech": "폐하, 현지 민정이 원본을 보관하고 감독기관은 사본을 대조하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "외교",
+              "교육"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "외교"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.manchuria_record256",
+                "value": "현지 원본 보관·감독기관 사본 대조",
+                "achievement": "현지 원본 보관·감독기관 사본 대조"
+              }
+            ]
+          },
+          "jurisdiction_review": {
+            "office": "외무대신",
+            "domain": "외교협상",
+            "basis": "만주정부와의 기존 협약상 원본·사본 대조 책임은 외무대신 협약 이행 소관"
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "이진아",
+          "title": "주민 인수증 발급·열람권 보장",
+          "speech": "폐하, 주민에게 인수증을 발급하고 자기 재산 관련 기록의 열람권을 보장하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "민심",
+              "교육"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "민심"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.manchuria_record256",
+                "value": "주민 인수증 발급·열람권 보장",
+                "achievement": "주민 인수증 발급·열람권 보장"
+              }
+            ]
+          },
+          "jurisdiction_review": {
+            "office": "법무대신",
+            "domain": "권리구제절차",
+            "basis": "주민 인수증과 자기재산 기록 열람권은 법무부 권리구제절차 소관"
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "차도희",
+          "title": "수송거점 인계목록·창고기록 대조",
+          "speech": "폐하, 수송거점 인계목록을 창고기록과 맞춰 물품 누락을 확인하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "외교"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "산업·상업"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.manchuria_record256",
+                "value": "수송거점 인계목록·창고기록 대조",
+                "achievement": "수송거점 인계목록·창고기록 대조"
+              }
+            ]
+          },
+          "jurisdiction_review": {
+            "office": "철도청장",
+            "domain": "철도물류",
+            "basis": "철도 수송거점의 인계목록과 창고기록 대조는 철도청 물류 소관"
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ]
+    }
+  ],
   "scheduled_events": [],
   "next_turn_directives": [],
   "annual_context": {
@@ -21745,47 +22590,60 @@
     }
   },
   "runtime": {
-    "revision": 20,
-    "seed": "f0bca4760bd8388db2ee69d66adb15c5b7e75bc4d77186d2",
+    "revision": 21,
+    "seed": "efd56d1558124d4eb9b8744c5e7885ec72ae9788497d8128",
     "work_items": {
       "war_events": [
         {
           "field": "전쟁1",
           "front_id": "front1",
           "war_project_id": "war-254-project",
-          "stage_number": 4
+          "stage_number": 6
         },
         {
           "field": "전쟁2",
           "front_id": "front2",
           "war_project_id": "war-254-project",
-          "stage_number": 2
+          "stage_number": 5
         }
       ],
       "period": {
-        "turn": 255,
+        "turn": 256,
         "year": 1933,
-        "quarter": 3,
+        "quarter": 4,
         "phase": "사건 구성 중"
       },
       "required_fields": [
-        "중",
         "정",
         "경",
         "외",
+        "해",
         "전쟁1",
         "전쟁2"
       ],
       "history_candidates": [
         {
-          "id": "history-19330727",
-          "date": "1933-07-27",
+          "id": "history-19331014",
+          "date": "1933-10-14",
           "date_precision": "day",
-          "title": "런던 세계경제회의 종료",
-          "summary": "런던 세계경제회의가 통화 안정 등에 관한 합의를 이루지 못한 채 종료됐다.",
-          "primary_field": "경제",
+          "title": "독일 국제연맹·군축회의 이탈 선언",
+          "summary": "독일이 국제연맹과 국제 군축체제에서 이탈하겠다고 선언했다.",
+          "primary_field": "외교",
           "priority": 1,
-          "topic_key": "history-19330727",
+          "topic_key": "history-19331014",
+          "adaptation_checks": [],
+          "date_notes": [],
+          "game_use": "해당 분기 관련 일반분야 사건의 대체 후보. 게임에서 성립하는 원인·당사자·영향만 사용. 정책·점수·전쟁·피해·기술을 자동 반영하지 않음."
+        },
+        {
+          "id": "history-19331116",
+          "date": "1933-11-16",
+          "date_precision": "day",
+          "title": "미국의 소련 승인",
+          "summary": "미국이 소련을 외교적으로 승인했다.",
+          "primary_field": "외교",
+          "priority": 1,
+          "topic_key": "history-19331116",
           "adaptation_checks": [],
           "date_notes": [],
           "game_use": "해당 분기 관련 일반분야 사건의 대체 후보. 게임에서 성립하는 원인·당사자·영향만 사용. 정책·점수·전쟁·피해·기술을 자동 반영하지 않음."
@@ -21794,33 +22652,25 @@
       "scheduled": [],
       "directives": [],
       "event_types": {
-        "중": "actual_opposition",
         "정": "policy_competition",
-        "경": "actual_opposition",
+        "경": "policy_competition",
         "외": "actual_opposition",
+        "해": "policy_competition",
         "전쟁1": "actual_opposition",
         "전쟁2": "actual_opposition"
       }
     },
     "start_rolls": {
-      "field-type:중:D2": 2,
       "field-type:정:D2": 1,
-      "field-type:경:D2": 2,
+      "field-type:경:D2": 1,
       "field-type:외:D2": 2,
+      "field-type:해:D2": 1,
       "field-type:전쟁1:D2": 2,
       "field-type:전쟁2:D2": 2
     },
-    "last_judgment_ids": [
-      "london-end255",
-      "council-disclosure255",
-      "family-payment255",
-      "japan-detail255",
-      "front1-battle255",
-      "front2-battle255"
-    ],
-    "prepared_events_signature": "73c3fa347bdacd3580f979322b4ab138edd0a1e8f08628df63342d786a63cc8d",
-    "type_rolls": {},
-    "last_committed_signature": "cf5f3129aa2f7deb531b19f6136efaa46d0ec4621e61c387077d7946a5dac004"
+    "last_judgment_ids": [],
+    "prepared_events_signature": "482a04bfb22492e621a3b9ceed9589c7147f2c528fa7b0ad9c70d7f957ccaedc",
+    "type_rolls": {}
   },
   "korea_japan_china_agreement250": {
     "id": "korea-japan-china-agreement250",
