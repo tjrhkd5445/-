@@ -7,9 +7,14 @@ def tier(score):
     score=require_number(score,'국정점수')
     return 0 if score<100 else 1 if score<150 else 2 if score<200 else int(score//100)+1
 
-def faction_tier(score):
+def faction_tier(score,state=None):
     score=require_number(score,'파벌점수')
-    return 0 if score<10 else min(4,int(score//10))
+    if state is not None:
+        bands=state['rules'].get('political_faction_bands')
+        if bands is None:return 0 if score<10 else min(4,int(score//10))
+    else:
+        bands=[{'min':0,'bonus':0},{'min':10,'bonus':1},{'min':20,'bonus':2},{'min':30,'bonus':3},{'min':50,'bonus':4},{'min':80,'bonus':5}]
+    return next(row['bonus'] for row in reversed(bands) if score>=row['min'])
 
 def attitude_tier(score):
     score=require_number(score,'대조선태도')
@@ -57,7 +62,7 @@ def mechanical_basis(state,basis,event=None):
     if party:
         record=next((x for x in state['factions'] if x['name']==party),None)
         if record is None:raise RecoveryRequired('미등록/과거 파벌 이름: '+party)
-        result[party]=faction_tier(record['score'])
+        result[party]=faction_tier(record['score'],state)
     if basis.get('sovereign_explicit_addition'):result['황권']=tier(state['national']['황권'])
     for cooperating in attitude_countries(state,basis):
         result[cooperating+' 태도']=attitude_tier(next(x for x in state['foreign'] if x['country']==cooperating)['attitude'])
