@@ -12567,14 +12567,14 @@
       "title": "특별·상륙 — 연운항 선행파동 증강과 수송능력",
       "topic_key": "landing-reinforcement253",
       "reporter": "홍세린",
-      "speech": "폐하, 현재 선행파동은 36,000명과 전차 72대입니다. 인천 집결 268,000명과 전차 180대 범위에서 증강을 검토하되 선복·하역·호위·보급이 먼저 확인돼야 합니다. 기지 확보 전후 항공지원도 구분하겠습니다.",
+      "speech": "폐하, 선행파동 36,000명·전차72대를 세 가지 배분안으로 구체화했습니다. 전쟁2 총배속268,000명·전차180대 안에서 재배분하며, 지원은2·3함대 전체를 유지합니다. 첫 상륙 공군지원은0대이고 현지 기지 확보 후 전투기108대·폭격기36대가 지원 대기합니다.",
       "event_kind": "special",
       "interaction_type": "policy_competition",
       "choices": [
         {
           "proposer_name": "홍세린",
-          "title": "선복·하역능력 실측 후 증강안 산정",
-          "speech": "폐하, 선종별 탑재와 하역시간·호위 여력을 대조한 뒤 가능한 선행파동 증강안을 산정하겠습니다. 수치 확정 전에는 현 배속을 유지하겠습니다.",
+          "title": "균형 증강 — 60,000명·전차108대",
+          "speech": "폐하, 상비4개 사단과 해병2개 사단, 합계60,000명·전차108대를 선행파동에 배분하겠습니다. 전함3·장갑순양함3·순양함10·구축함34·경비정16척으로 지원하며 첫 상륙 공군지원은0대입니다.",
           "bonus_basis": {
             "national_fields": [
               "해군",
@@ -12598,10 +12598,61 @@
             "state_updates": [
               {
                 "path": "recent_policy_results.landing_reinforcement253",
-                "value": "선복·하역능력 실측 후 증강안 산정",
-                "achievement": "선복·하역능력 실측 후 증강안 산정"
+                "value": "균형 증강 — 60,000명·전차108대",
+                "achievement": "균형 증강 — 60,000명·전차108대"
               }
-            ]
+            ],
+            "campaign_stage_allocation": {
+              "planning_key": "china_war_planning250",
+              "front_id": "front2",
+              "stage_number": 1,
+              "player_force": {
+                "divisions": 6,
+                "personnel": 60000,
+                "ships": {
+                  "전함": 3,
+                  "장갑순양함": 3,
+                  "순양함": 10,
+                  "구축함": 34,
+                  "경비정": 16
+                },
+                "aircraft": {
+                  "전투기": 108,
+                  "폭격기": 36
+                },
+                "tanks": 108,
+                "standing_divisions": 4,
+                "marine_divisions": 2,
+                "reserve_divisions": 0,
+                "equipment_readiness": {
+                  "tanks": 0.85,
+                  "ships": 0.85,
+                  "aircraft": 0.75
+                },
+                "tank_model_coefficient": 1,
+                "aircraft_model_coefficient": 1,
+                "rear_personnel": 208000,
+                "aircraft_models": {
+                  "fighter": {
+                    "new": 108
+                  },
+                  "bomber": {
+                    "new": 36
+                  }
+                }
+              },
+              "completion_condition": "선행60,000명·전차108대의 교두보 확보와 하역장 운영. 나머지208,000명은 후속제대. 후속 수송 완료를 자동 인정하지 않음",
+              "transport_requirement": "선행60,000명·전차108대 및 군수품 수송·호위·하역능력 확보가 이 안의 준비 목표. 전투함을 수송선으로 간주하지 않음. 개전 전 해당 용량 확인 필요",
+              "air_support_before_base": {
+                "전투기": 0,
+                "폭격기": 0
+              },
+              "air_support_after_base": {
+                "전투기": 108,
+                "폭격기": 36
+              },
+              "authority": "253턴 사용자 명시: 선택안별 확정 전력과 병력·장비차 보정 연결"
+            }
           },
           "burden_profile": {
             "version": 1,
@@ -12612,8 +12663,8 @@
         },
         {
           "proposer_name": "김우린",
-          "title": "전차 하역·부두 확보 우선 검토",
-          "speech": "폐하, 전차를 먼저 늘릴 때 필요한 하역장비와 부두 확보 순서를 검토하고 후속제대 보급과 함께 비교하겠습니다.",
+          "title": "전차 중점 — 48,000명·전차144대",
+          "speech": "폐하, 상비3개 사단과 해병2개 사단, 합계48,000명·전차144대를 선행파동에 배분하겠습니다. 전함3·장갑순양함3·순양함10·구축함34·경비정16척으로 지원하며 첫 상륙 공군지원은0대입니다.",
           "bonus_basis": {
             "national_fields": [
               "육군",
@@ -12637,10 +12688,61 @@
             "state_updates": [
               {
                 "path": "recent_policy_results.landing_reinforcement253",
-                "value": "전차 하역·부두 확보 우선 검토",
-                "achievement": "전차 하역·부두 확보 우선 검토"
+                "value": "전차 중점 — 48,000명·전차144대",
+                "achievement": "전차 중점 — 48,000명·전차144대"
               }
-            ]
+            ],
+            "campaign_stage_allocation": {
+              "planning_key": "china_war_planning250",
+              "front_id": "front2",
+              "stage_number": 1,
+              "player_force": {
+                "divisions": 5,
+                "personnel": 48000,
+                "ships": {
+                  "전함": 3,
+                  "장갑순양함": 3,
+                  "순양함": 10,
+                  "구축함": 34,
+                  "경비정": 16
+                },
+                "aircraft": {
+                  "전투기": 108,
+                  "폭격기": 36
+                },
+                "tanks": 144,
+                "standing_divisions": 3,
+                "marine_divisions": 2,
+                "reserve_divisions": 0,
+                "equipment_readiness": {
+                  "tanks": 0.85,
+                  "ships": 0.85,
+                  "aircraft": 0.75
+                },
+                "tank_model_coefficient": 1,
+                "aircraft_model_coefficient": 1,
+                "rear_personnel": 220000,
+                "aircraft_models": {
+                  "fighter": {
+                    "new": 108
+                  },
+                  "bomber": {
+                    "new": 36
+                  }
+                }
+              },
+              "completion_condition": "선행48,000명·전차144대의 교두보 확보와 하역장 운영. 나머지220,000명은 후속제대. 후속 수송 완료를 자동 인정하지 않음",
+              "transport_requirement": "선행48,000명·전차144대 및 군수품 수송·호위·하역능력 확보가 이 안의 준비 목표. 전투함을 수송선으로 간주하지 않음. 개전 전 해당 용량 확인 필요",
+              "air_support_before_base": {
+                "전투기": 0,
+                "폭격기": 0
+              },
+              "air_support_after_base": {
+                "전투기": 108,
+                "폭격기": 36
+              },
+              "authority": "253턴 사용자 명시: 선택안별 확정 전력과 병력·장비차 보정 연결"
+            }
           },
           "burden_profile": {
             "version": 1,
@@ -12651,8 +12753,8 @@
         },
         {
           "proposer_name": "이태연",
-          "title": "선행 보병·후속 전차 파동 비교",
-          "speech": "폐하, 상비·예비·해병의 선행 비율과 후속 전차 파동을 비교하겠습니다. 상륙지 기지가 없을 때 가능한 항공지원만 반영하겠습니다.",
+          "title": "보병 중점 — 84,000명·전차72대",
+          "speech": "폐하, 상비6개 사단과 해병2개 사단, 합계84,000명·전차72대를 선행파동에 배분하겠습니다. 전함3·장갑순양함3·순양함10·구축함34·경비정16척으로 지원하며 첫 상륙 공군지원은0대입니다.",
           "bonus_basis": {
             "national_fields": [
               "육군",
@@ -12676,10 +12778,61 @@
             "state_updates": [
               {
                 "path": "recent_policy_results.landing_reinforcement253",
-                "value": "선행 보병·후속 전차 파동 비교",
-                "achievement": "선행 보병·후속 전차 파동 비교"
+                "value": "보병 중점 — 84,000명·전차72대",
+                "achievement": "보병 중점 — 84,000명·전차72대"
               }
-            ]
+            ],
+            "campaign_stage_allocation": {
+              "planning_key": "china_war_planning250",
+              "front_id": "front2",
+              "stage_number": 1,
+              "player_force": {
+                "divisions": 8,
+                "personnel": 84000,
+                "ships": {
+                  "전함": 3,
+                  "장갑순양함": 3,
+                  "순양함": 10,
+                  "구축함": 34,
+                  "경비정": 16
+                },
+                "aircraft": {
+                  "전투기": 108,
+                  "폭격기": 36
+                },
+                "tanks": 72,
+                "standing_divisions": 6,
+                "marine_divisions": 2,
+                "reserve_divisions": 0,
+                "equipment_readiness": {
+                  "tanks": 0.85,
+                  "ships": 0.85,
+                  "aircraft": 0.75
+                },
+                "tank_model_coefficient": 1,
+                "aircraft_model_coefficient": 1,
+                "rear_personnel": 184000,
+                "aircraft_models": {
+                  "fighter": {
+                    "new": 108
+                  },
+                  "bomber": {
+                    "new": 36
+                  }
+                }
+              },
+              "completion_condition": "선행84,000명·전차72대의 교두보 확보와 하역장 운영. 나머지184,000명은 후속제대. 후속 수송 완료를 자동 인정하지 않음",
+              "transport_requirement": "선행84,000명·전차72대 및 군수품 수송·호위·하역능력 확보가 이 안의 준비 목표. 전투함을 수송선으로 간주하지 않음. 개전 전 해당 용량 확인 필요",
+              "air_support_before_base": {
+                "전투기": 0,
+                "폭격기": 0
+              },
+              "air_support_after_base": {
+                "전투기": 108,
+                "폭격기": 36
+              },
+              "authority": "253턴 사용자 명시: 선택안별 확정 전력과 병력·장비차 보정 연결"
+            }
           },
           "burden_profile": {
             "version": 1,
@@ -13397,7 +13550,7 @@
     }
   },
   "runtime": {
-    "revision": 14,
+    "revision": 15,
     "seed": "e91109bab5cd53fc48bc04970fae27422c4c3f3568849d49",
     "work_items": {
       "war_events": [],
@@ -13486,7 +13639,7 @@
       "field-type:군:D2": 1
     },
     "last_judgment_ids": [],
-    "prepared_events_signature": "13203766b2e7f6401f2473126d8dda04b0478079e64a41ea243df5275f856cd5",
+    "prepared_events_signature": "dde374e26865b51049d735a9e294d068d04e52a83bea8fbb04b7ad728c10815d",
     "type_rolls": {}
   },
   "korea_japan_china_agreement250": {

@@ -194,6 +194,9 @@ def apply_effects(state,values):
     return state,changes
 
 def apply_public_updates(state,plan):
+    if plan.get('campaign_stage_allocation'):
+        from 전쟁계획 import apply_stage_allocation
+        apply_stage_allocation(state,plan['campaign_stage_allocation'])
     allowed={'aircraft_operations','peace_state','recent_policy_results','manchurian_client_government239'}
     for u in plan.get('state_updates',[]):
         path=u['path'].split('.')

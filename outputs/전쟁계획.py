@@ -175,3 +175,26 @@ def finalize_front_wars(state):
         if p.get('project_type')!='war_campaign' or p.get('status')!='진행 중' or not p.get('fronts'):continue
         if p['attacker_endurance']==0:finish_war(state,p,'defender','공유 공격자 전쟁지속력 소진')
         elif all(len(f['completed_stages'])==len(f['stages']) for f in p['fronts']):finish_war(state,p,'attacker','두 전선 필수 단계 모두 완료')
+
+
+def apply_stage_allocation(state,allocation):
+    """공개 선택안의 전선 내 재배분을 준비 단계표에 적용한다. 전투/생산은 하지 않는다."""
+    key=allocation['planning_key']
+    if key!='china_war_planning250' or state['peace_state']['status']=='전쟁 중':
+        raise ValueError('평시 승인 준비계획만 재배분 가능')
+    project=copy.deepcopy(state[key]['detailed_campaign']['project_template'])
+    front=next(f for f in project['fronts'] if f['id']==allocation['front_id'])
+    stage=next(x for x in front['stages'] if x['number']==allocation['stage_number'])
+    force=copy.deepcopy(allocation['player_force']);pool=front['allocation']
+    counts=[force[k] for k in ('standing_divisions','reserve_divisions','marine_divisions')]
+    if any(type(n) is not int or n<0 for n in counts):raise ValueError('사단 수 오류')
+    if (force['standing_divisions']>pool['standing_divisions'] or force['reserve_divisions']>pool['reserve_divisions'] or force['marine_divisions']>pool['marines']):raise ValueError('전선 사단 배속 초과')
+    if force['divisions']!=sum(counts) or force['personnel']!=counts[0]*12000+counts[1]*10000+counts[2]*6000:raise ValueError('사단 정원 합계 불일치')
+    if force['rear_personnel']!=pool['total_personnel']-force['personnel']:raise ValueError('후속제대 합계 불일치')
+    stage['forces']['player']=force
+    stage['completion_condition']=allocation['completion_condition']
+    stage['logistics']['transport_requirement']=allocation['transport_requirement']
+    from 작전보정 import validate_project
+    validate_project(project)
+    state[key]['detailed_campaign']['project_template']=project
+    state.setdefault('recent_policy_results',{})['landing_allocation']=copy.deepcopy(allocation)
