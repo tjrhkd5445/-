@@ -32,6 +32,14 @@ def validate_choice_heading(state,choice,number,rendered):
 def expected_effect(state,event,choice):
     plan=choice['effect_plan'];parts=[]
     if is_war(event):
+        from 전쟁전술 import select
+        tactic=select(state,event,choice)
+        if tactic:
+            parts=[]
+            for grade,(advance,loss) in tactic['outcomes'].items():
+                movement=f'{advance}단계 진군' if advance>0 else f'{-advance}단계 후퇴' if advance<0 else '유지'
+                parts.append(grade+': '+movement+(f'·지속력 −{loss}' if loss else ''))
+            return f"전술 {tactic['modifier']:+} / "+' / '.join(parts)
         ident=plan.get('war_project_id') or event.get('war_project_id')
         p=next(p for p in state['projects'] if p['id']==ident)
         if p.get('attacker_side','player')=='enemy':

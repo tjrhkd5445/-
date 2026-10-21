@@ -79,6 +79,9 @@ def allocate_delivered_ships(state,deliveries):
 def project_view(state,project):
     """화면에 필요한 생산사업 값만 원장에서 계산. 저장/동기화 없음."""
     if project.get('project_type')=='war_campaign':
+        if project.get('fronts'):
+            progress=' · '.join(f"{f['label']} {len(f['completed_stages'])}/{len(f['stages'])}" for f in project['fronts'])
+            return {**project,'phase':project['status']+' · '+progress+f" · 공유 지속력{project.get('attacker_endurance',6)}",'due':'모든 단계 완료 시'}
         return {**project,'phase':project['status']+f" · {'적 공격 ' if project.get('attacker_side')=='enemy' else ''}{len(project['completed_stages'])}/{len(project['stages'])}단계 완료 · 공격자 지속력{project.get('attacker_endurance',6)}",'due':'모든 단계 완료 시'}
     if project.get('project_type')!='recurring_production':return project
     p=state['production']
