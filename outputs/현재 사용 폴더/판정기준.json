@@ -5875,7 +5875,7 @@
     "출력 표준화": "게임 텍스트는 출력틀.json 고정 구조에 확정 내용·대사·값만 치환한다. 틀 재설계·턴별 템플릿 생성 금지. 진행사업표/정기정산/사건·3선택지/일반결과/장기완료/안내를 유형별 재사용. 조건 없는 블록 생략·같은 보고 중복 금지. 일반 질문 답변은 자유 서술. 출력 중 계산·추첨·원장수정 없음.",
     "output_templates": {
       "file": "출력틀.json",
-      "version": 7,
+      "version": 8,
       "mode": "고정 구조·값 치환",
       "validation": "필수값·선택지3개·조건 해당 여부·모든 선택지의 이름/현직책/정치파벌 전체 표기. 251턴부터 보고자와 1번 제안자 일치 검사. 보고자 동일인 생략 금지. 틀 구조 재추론 금지",
       "historical_records": "기존 결과·보정판단 변경 없음"
@@ -6385,16 +6385,36 @@
     },
     "war_document_exception": {
       "source": "판정기준.json 전쟁 기록",
-      "writer": "전쟁문서.py",
-      "filename": "연도 적국전쟁.md",
+      "writer": "전쟁문서.py·전쟁고정출력.py",
+      "filename": "연도 적국전쟁.md 및 연도 적국전쟁_전력비교.md",
       "creation": "선전포고를 실제 등록한 턴",
       "scope": "등록한 전쟁 전용MD만·JSON에서 출력·문서 수정으로 게임 상태 변경 금지",
       "tables": [
-        "적/대한제국 전체 사단·병력·함종·기종 수",
-        "단계별 양측 투입 전력·지형·공격자 지형 보정·적용 군종",
-        "비행장 위치·소유측·사용 단계·기종·작전반경·목표 거리"
+        "assembly",
+        "routes",
+        "air",
+        "fleets",
+        "reserves",
+        "land",
+        "support",
+        "holdings",
+        "stages",
+        "airfields",
+        "personnel",
+        "equipment",
+        "progress",
+        "conditions",
+        "rules",
+        "budget"
       ],
-      "other_md_restrictions_unchanged": true
+      "other_md_restrictions_unchanged": true,
+      "templates": [
+        "war_overview",
+        "war_comparison"
+      ],
+      "columns_schema": "출력틀.json:war_document_columns",
+      "archived_opt_out": "document_file=None인 보관전용 문서는 자동생성하지 않음",
+      "current_vs_plan": "현재 단계 현재값·나머지 최초계획·과거 당시 보정 재계산 금지"
     },
     "war_defender_regrouping": {
       "version": 1,

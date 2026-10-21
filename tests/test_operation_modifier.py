@@ -72,10 +72,11 @@ class OperationModifier(unittest.TestCase):
             self.assertEqual(list(folder.glob('*전쟁.md')),[])
             declare(s,declaration)
             path=folder/f"{s['period']['year']}년 일본전쟁.md"
-            self.assertEqual(export(s,tmp),[path.name])
+            comparison=folder/(path.stem+'_전력비교.md')
+            self.assertEqual(export(s,tmp),[path.name,comparison.name])
             self.assertIn('단계표',path.read_text())
             p=register_plan(s,{'campaign_id':s['peace_state']['campaign']['id'],'user_instruction':'협의 확정','final_goal':'시험 목표','critical_objectives':['시험 목표'],'route':['목표도시'],'stages':[stage()]})
-            export(s,tmp);self.assertIn('작전 단계',path.read_text());self.assertIn('우리 투입 전력',path.read_text())
+            export(s,tmp);self.assertIn('작전 단계',comparison.read_text());self.assertIn('우리 투입 전력',comparison.read_text())
             self.assertEqual(forbidden.read_text(),'유지')
             self.assertEqual(export(s,tmp),[])
     def test_war_project_not_sent_to_timed_completion(self):
