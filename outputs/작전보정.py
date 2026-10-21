@@ -12,7 +12,8 @@ def stage_context(state,event,choice=None):
         project=front_view(project,event.get('front_id'))
     number=len(project['completed_stages'])+1
     if event.get('stage_number')!=number:raise ValueError('현재 단계와 공개 사건 단계가 다릅니다')
-    return project,project['stages'][number-1]
+    from 장비재합류 import current_stage
+    return project,current_stage(state,project,project['stages'][number-1])
 
 def validate_stage(stage):
     fields=stage.get('military_fields')

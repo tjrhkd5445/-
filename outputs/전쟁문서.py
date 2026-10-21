@@ -23,7 +23,8 @@ def render(state,source):
         rows+=['','## 작전 단계','','진군 루트: '+text(source['route']),'','| 단계 | 목표 | 적 투입 전력 | 우리 투입 전력 | 지형 | 공격자 지형 보정 | 군종 | 공군 지원 기지 |','|---|---|---|---|---|---:|---|---|']
         for step in source['stages']:
             def force(side):
-                f=step['forces'][side]
+                from 장비재합류 import current_stage
+                f=current_stage(state,source,step)['forces'][side] if step['number']>len(source['completed_stages']) else step['forces'][side]
                 from 방어병력 import current_personnel
                 actual=current_personnel(source,step,side)
                 return f"{f['divisions']}사단 · 최초 {f['personnel']}명 / 현재 {actual}명 · 전차: {text(f.get('tanks'))} · 함선: {text(f['ships'])} · 항공기: {text(f['aircraft'])} · 기종별: {text(f.get('aircraft_models',{}))} · 가동률: {text(f.get('equipment_readiness',{}))}"

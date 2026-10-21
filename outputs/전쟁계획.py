@@ -151,6 +151,8 @@ def register_front_plan(state,payload):
 
 
 def settle_front_battle(state,project,front_id,player_grade,tactic=None):
+    from 장비재합류 import initialize,redistribute as redistribute_equipment
+    initialize(state,project)
     f=next((f for f in project['fronts'] if f['id']==front_id),None)
     if f is None:raise ValueError('전선 식별자 필요')
     turn=state['period']['turn']
@@ -169,6 +171,7 @@ def settle_front_battle(state,project,front_id,player_grade,tactic=None):
     from 방어병력 import redistribute
     view=front_view(project,front_id);movement=redistribute(view,before,after)
     f['defender_deployment']=view['defender_deployment']
+    redistribute_equipment(state,view,before,after)
     if movement:f['last_defender_movement']=movement
     endurance=project['attacker_endurance'];project['attacker_endurance']=max(0,endurance-loss)
     return [{'target':f['label']+' 단계','before':before,'after':after},{'target':'공유 공격자 전쟁지속력','before':endurance,'after':project['attacker_endurance']}]
