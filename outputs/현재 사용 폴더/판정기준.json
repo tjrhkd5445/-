@@ -5557,7 +5557,20 @@
       "beachhead_defeat": "0단계로 철수·다음 분기 재상륙 가능",
       "shared_endurance_effect": 0,
       "scope": "도시 및 연결 교통로 확보·성 전체 치안 확보 아님",
-      "source": "현재 대화 일본 전선 시안 사용자 승인"
+      "source": "현재 대화 일본 전선 시안 사용자 승인",
+      "endurance": {
+        "start_turn": 255,
+        "initial": 6,
+        "scope": "일본 세 전역 공유·우리 지속력과 독립",
+        "loss_by_result": {
+          "패배": 2,
+          "정체": 1,
+          "승리": 0,
+          "대승": 0
+        },
+        "zero_effect": "이번 분기 세 전역 동시 판정 후 일본 공세 종료·자동 재개 없음",
+        "retroactive": false
+      }
     }
   },
   "explicit_bonuses": [
@@ -22823,6 +22836,8 @@
         ],
         "completed_stages": 0
       }
-    ]
+    ],
+    "endurance": 6,
+    "status": "진행 중"
   }
 }
