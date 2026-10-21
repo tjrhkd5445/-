@@ -138,6 +138,7 @@ def render_periodic(state,records):
     return fill('periodic_table',rows='\n'.join(rows)) if rows else ''
 
 def render_start(state,completions=None,periodic=None):
+    from 항공지원표시 import render as render_air_support
     rows=[]
     for p in (project_view(state,x) for x in state['projects']):
         if p['status'] in ['completed','완료']:continue
@@ -146,7 +147,7 @@ def render_start(state,completions=None,periodic=None):
     blocks={'projects':fill('project_table',rows='\n'.join(rows)) if rows else '',
             'completions':'\n\n'.join(render_completion(state,r) for r in completions or []),
             'periodic':render_periodic(state,periodic or []),
-            'events':render_events(state) if state['current_events'] else ''}
+            'events':(render_events(state)+'\n\n'+render_air_support(state['current_events'])).rstrip() if state['current_events'] else ''}
     return fill('start',turn=state['period']['turn'],year=state['period']['year'],quarter=state['period']['quarter'],
                 cash=state['national']['현금'],reserve=state['reserve']['score'],
                 **{k:'\n\n'+v if v else '' for k,v in blocks.items()})+'\n'

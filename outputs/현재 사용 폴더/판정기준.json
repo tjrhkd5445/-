@@ -5840,7 +5840,8 @@
       "actual_opponent": "보고 대사 아래·선택지 위: 실제 상대/실패 피해/상대 보정 기준과 항목별 값·합계·요구 줄 숨김",
       "choice_heading": "모든 선택지 제목은 번호. 이름 현직책·정치파벌 — 제목 형식으로 표시한다. 보고자와 제안자가 같은 경우도 이름만으로 축약하지 않는다. 공통 render_events 출력 직전 validate_choice_heading으로 전체 표기를 검수한다.",
       "choice_order": "251턴부터 1번은 보고자 본인 제안, 2·3번은 다른 인물의 대안. 출력 직전 validate_reporter_first_choice로 1번 일치를 검사하고 불일치 시 출력을 중단한다. 250턴 공개 선택지는 유지한다.",
-      "project_cost_period": "장기 선택지는 비용·기간 줄에 기본 비용 옆 최소 비용, 기본 기간 옆 최소 기간을 반드시 병기한다. project_spec.cash/schedule의 base/min을 사용하고 기간은 분기로 표시한다."
+      "project_cost_period": "장기 선택지는 비용·기간 줄에 기본 비용 옆 최소 비용, 기본 기간 옆 최소 기간을 반드시 병기한다. project_spec.cash/schedule의 base/min을 사용하고 기간은 분기로 표시한다.",
+      "war_air_support": "전력조건에는 전투기 지원과 폭격기 지원을 각각 한 행으로 표시·양측 기지/반경/가동률 반영 실제 지원 대수·사건 준비 때 저장하고 출력 시 재계산 없음"
     },
     "workflow_checkpoints": [
       "전체 사건 구성",
@@ -21548,7 +21549,29 @@
       },
       "war_project_id": "war-254-project",
       "front_id": "front1",
-      "stage_number": 6
+      "stage_number": 6,
+      "air_support_display": {
+        "전투기": {
+          "player": {
+            "eligible": 0,
+            "ready": 0
+          },
+          "enemy": {
+            "eligible": 15,
+            "ready": 10
+          }
+        },
+        "폭격기": {
+          "player": {
+            "eligible": 0,
+            "ready": 0
+          },
+          "enemy": {
+            "eligible": 0,
+            "ready": 0
+          }
+        }
+      }
     },
     {
       "id": "front2-battle256",
@@ -21660,7 +21683,29 @@
       },
       "war_project_id": "war-254-project",
       "front_id": "front2",
-      "stage_number": 5
+      "stage_number": 5,
+      "air_support_display": {
+        "전투기": {
+          "player": {
+            "eligible": 96,
+            "ready": 72
+          },
+          "enemy": {
+            "eligible": 15,
+            "ready": 10
+          }
+        },
+        "폭격기": {
+          "player": {
+            "eligible": 0,
+            "ready": 0
+          },
+          "enemy": {
+            "eligible": 0,
+            "ready": 0
+          }
+        }
+      }
     },
     {
       "id": "manchuria-record256",

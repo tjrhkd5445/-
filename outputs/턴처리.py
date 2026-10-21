@@ -109,6 +109,9 @@ class TurnProcessor:
                 if payload.get('append_war_plan'):raise ValueError('전쟁계획 정책경쟁 취소·register_war_plan으로 협의 결과 등록')
                 if rt.get('prepared_events_signature'):raise ValueError('이미 공개한 사건을 암묵적으로 덮어쓸 수 없음')
                 events=copy.deepcopy(payload['events']);draws=Draws(rt['seed'])
+                from 항공지원표시 import snapshot as air_support_snapshot
+                for event in events:
+                    if event.get('event_kind')=='war':event['air_support_display']=air_support_snapshot(s,event)
                 from 판정유형 import interaction_type
                 for e in events:
                     field=e.get('replaces_field',e['field']);planned=rt['work_items']['event_types'].get(field)

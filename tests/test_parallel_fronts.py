@@ -65,6 +65,9 @@ class ParallelFronts(unittest.TestCase):
             choices=[{'proposer_name':'정유진','title':'진격','speech':'폐하, 보급을 확인하며 전진하겠습니다.','bonus_basis':{'national_fields':['육군','공군']},'reward_kind':'immediate_free','effect_plan':{'stage':'immediate','war_project_id':self.p['id'],'cash_cost':0}} for _ in range(3)]
             events.append({'id':f['id']+'-battle','field':f['label'],'front_id':f['id'],'war_project_id':self.p['id'],'stage_number':1,'event_kind':'war','interaction_type':'actual_opposition','title':f['label'],'reporter':'정유진','speech':'폐하, 전선 상황을 보고합니다.','choices':choices,'actual_opponent':{'name':'중국군','action':'거점 방어','failure_effect':'진격 저지','bonus_basis':{'national_fields':['육군','공군'],'national_country':'중화민국'}}})
         s['ledger'][f'turn{turn}']={'turn':turn,'judgments':[],'events':[],'automatic':[]}
+        for event in events:
+            for choice in event['choices']:
+                choice['jurisdiction_review']={'office':'군부대신','domain':'군사작전','basis':'군부대신이 승인 전선의 군사작전을 지휘·조정한다.'}
         s['runtime']={'seed':'two-front-test','work_items':{'required_fields':['전쟁1','전쟁2'],'event_types':{},'scheduled':[],'history_candidates':[]},'revision':1}
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);(root/'현재 사용 폴더').mkdir();save(s,root/'현재 사용 폴더'/'판정기준.json');t=TurnProcessor(root)
