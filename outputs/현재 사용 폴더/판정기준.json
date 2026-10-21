@@ -4,22 +4,22 @@
     "turn": 253,
     "year": 1933,
     "quarter": 1,
-    "phase": "선택 대기"
+    "phase": "판정 완료"
   },
-  "last_completed_turn": 252,
+  "last_completed_turn": 253,
   "active_ledger_turn": 253,
   "score_ceiling": 500,
   "national": {
-    "황권": 401,
+    "황권": 402,
     "외교": 455,
     "민심": 478,
     "농림수산": 192,
     "산업·상업": 497,
     "현금": 8,
-    "육군": 313,
+    "육군": 314,
     "기술": 410,
     "해군": 280,
-    "교육": 351,
+    "교육": 352,
     "공군": 204
   },
   "reserve": {
@@ -30,17 +30,17 @@
   "factions": [
     {
       "name": "보수당",
-      "score": 24,
+      "score": 25,
       "kind": "political"
     },
     {
       "name": "친소파",
-      "score": 32,
+      "score": 33,
       "kind": "political"
     },
     {
       "name": "친미파",
-      "score": 44,
+      "score": 42,
       "kind": "political"
     },
     {
@@ -333,15 +333,15 @@
   ],
   "score_change_carry": {
     "national": {
-      "황권": 0.5,
+      "황권": 0.25,
       "외교": 0.0,
-      "민심": 0.0,
+      "민심": 0.75,
       "농림수산": 0,
       "산업·상업": 0.25,
       "육군": 0.0,
       "기술": 0.75,
       "해군": 0.5,
-      "교육": 0.0,
+      "교육": 0.5,
       "공군": 0.0
     },
     "foreign_national": {
@@ -11633,8 +11633,456 @@
     },
     "turn253": {
       "turn": 253,
-      "status": "선택 대기",
-      "judgments": [],
+      "status": "판정 완료",
+      "judgments": [
+        {
+          "id": "german-contract253",
+          "field": "정",
+          "choice": 3,
+          "reporter": "박은채",
+          "grade": "대성공",
+          "interaction_type": "actual_opposition",
+          "player_die": 6,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "교육": 4,
+            "외교": 5,
+            "친미파": 4
+          },
+          "player_bonus_sum": 16,
+          "difficulty_adjustment": 0,
+          "player_final": 22,
+          "opponents": [
+            {
+              "option_number": 0,
+              "name": "독일 거래업체 협의체",
+              "die": 5,
+              "basic_bonuses": {
+                "산업·상업": 5,
+                "외교": 5,
+                "보수당": 2
+              },
+              "bonus_sum": 12,
+              "final": 17,
+              "political_faction": "보수당"
+            }
+          ],
+          "excluded_bonuses": [
+            "다자외교·국제분쟁 대응 역량"
+          ],
+          "changes": [
+            {
+              "target": "교육",
+              "before": 351,
+              "after": 352,
+              "change": 1
+            },
+            {
+              "target": "친미파",
+              "before": 44,
+              "after": 45
+            },
+            {
+              "target": "보수당",
+              "before": 24,
+              "after": 23
+            },
+            {
+              "target": "황권",
+              "before": 401,
+              "after": 401,
+              "change": 0
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "b0c15b83673b80451c09d4f0c4794c5ce9e440f2f05b805fb327c49e1c79adae",
+          "office_display_at_turn": "학부대신·친미파",
+          "speech": "폐하, 독일 현지 계약정보 제공과 신규 보증 유보 방침을 관철했습니다. 민간 계약의 권리를 확인하되 포괄적인 국고보증은 추가하지 않았습니다.",
+          "cash_change": {
+            "before": 8,
+            "after": 8
+          },
+          "reserve_change": {
+            "before": 0,
+            "after": 0
+          },
+          "opponent_die": 5,
+          "opponent_basic_bonuses": {
+            "산업·상업": 5,
+            "외교": 5,
+            "보수당": 2
+          },
+          "opponent_bonus_sum": 12,
+          "opponent_final": 17,
+          "comparison_opponent_number": 0
+        },
+        {
+          "id": "bank-liquidity253",
+          "field": "경",
+          "choice": 3,
+          "reporter": "김서령",
+          "grade": "대성공",
+          "interaction_type": "policy_competition",
+          "player_die": 7,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "산업·상업": 5,
+            "민심": 5,
+            "보수당": 2
+          },
+          "player_bonus_sum": 17,
+          "difficulty_adjustment": 0,
+          "player_final": 24,
+          "opponents": [
+            {
+              "option_number": 1,
+              "name": "임수현",
+              "die": 2,
+              "basic_bonuses": {
+                "산업·상업": 5,
+                "기술": 5,
+                "친미파": 4
+              },
+              "bonus_sum": 14,
+              "final": 16,
+              "political_faction": "친미파"
+            },
+            {
+              "option_number": 2,
+              "name": "서윤경",
+              "die": 4,
+              "basic_bonuses": {
+                "산업·상업": 5,
+                "외교": 5,
+                "친미파": 4
+              },
+              "bonus_sum": 14,
+              "final": 18,
+              "political_faction": "친미파"
+            }
+          ],
+          "excluded_bonuses": [],
+          "changes": [
+            {
+              "target": "민심",
+              "before": 478,
+              "after": 478,
+              "change": 0
+            },
+            {
+              "target": "보수당",
+              "before": 23,
+              "after": 24
+            },
+            {
+              "target": "친미파",
+              "before": 45,
+              "after": 44
+            },
+            {
+              "target": "황권",
+              "before": 401,
+              "after": 402,
+              "change": 1
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "0a712b52d235a05846c3442f245b48d863f9176035958708b4fdd5c1dd5aa643",
+          "office_display_at_turn": "농상공부대신·보수당",
+          "speech": "폐하, 수출업체에 확인된 대미 결제정보를 공동으로 안내하는 방안을 채택했습니다. 은행별 확인자료를 모아 미확인 소문에 따른 거래 중단을 줄이겠습니다.",
+          "cash_change": {
+            "before": 8,
+            "after": 8
+          },
+          "reserve_change": {
+            "before": 0,
+            "after": 0
+          },
+          "opponent_die": 4,
+          "opponent_basic_bonuses": {
+            "산업·상업": 5,
+            "외교": 5,
+            "친미파": 4
+          },
+          "opponent_bonus_sum": 14,
+          "opponent_final": 18,
+          "comparison_opponent_number": 2
+        },
+        {
+          "id": "merchant-identification253",
+          "field": "외",
+          "choice": 3,
+          "reporter": "이진아",
+          "grade": "성공",
+          "interaction_type": "policy_competition",
+          "player_die": 1,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "외교": 5,
+            "민심": 5,
+            "보수당": 2,
+            "황권": 5
+          },
+          "player_bonus_sum": 22,
+          "difficulty_adjustment": 0,
+          "player_final": 23,
+          "opponents": [
+            {
+              "option_number": 1,
+              "name": "윤태희",
+              "die": 2,
+              "basic_bonuses": {
+                "외교": 5,
+                "교육": 4,
+                "친소파": 3
+              },
+              "bonus_sum": 12,
+              "final": 14,
+              "political_faction": "친소파"
+            },
+            {
+              "option_number": 2,
+              "name": "박진아",
+              "die": 9,
+              "basic_bonuses": {
+                "산업·상업": 5,
+                "외교": 5,
+                "친미파": 4
+              },
+              "bonus_sum": 14,
+              "final": 23,
+              "political_faction": "친미파"
+            }
+          ],
+          "excluded_bonuses": [
+            "교통·물류 역량"
+          ],
+          "changes": [
+            {
+              "target": "민심",
+              "before": 478,
+              "after": 478,
+              "change": 0
+            },
+            {
+              "target": "보수당",
+              "before": 24,
+              "after": 25
+            },
+            {
+              "target": "친미파",
+              "before": 44,
+              "after": 43
+            },
+            {
+              "target": "황권",
+              "before": 402,
+              "after": 402,
+              "change": 0
+            }
+          ],
+          "sovereign_explicit": true,
+          "input_signature": "10cb93975a7b4e01c2d3ae84936ca8750a75d4897b4601028c6c909f4f4306ed",
+          "office_display_at_turn": "법무대신·보수당",
+          "speech": "폐하, 민간 화물의 분류와 부당한 억류에 대한 이의절차를 명시하는 안이 채택됐습니다. 기존 통상권 안에서 상선의 권리구제를 지원하겠습니다.",
+          "cash_change": {
+            "before": 8,
+            "after": 8
+          },
+          "reserve_change": {
+            "before": 0,
+            "after": 0
+          },
+          "opponent_die": 9,
+          "opponent_basic_bonuses": {
+            "산업·상업": 5,
+            "외교": 5,
+            "친미파": 4
+          },
+          "opponent_bonus_sum": 14,
+          "opponent_final": 23,
+          "comparison_opponent_number": 2
+        },
+        {
+          "id": "medical-evacuation253",
+          "field": "군",
+          "choice": 1,
+          "reporter": "정유진",
+          "grade": "실패",
+          "interaction_type": "policy_competition",
+          "player_die": 4,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "육군": 4,
+            "교육": 4,
+            "친미파": 4
+          },
+          "player_bonus_sum": 17,
+          "difficulty_adjustment": 0,
+          "player_final": 21,
+          "opponents": [
+            {
+              "option_number": 2,
+              "name": "김우린",
+              "die": 10,
+              "basic_bonuses": {
+                "육군": 4,
+                "기술": 5,
+                "친소파": 3
+              },
+              "bonus_sum": 12,
+              "final": 22,
+              "political_faction": "친소파"
+            },
+            {
+              "option_number": 3,
+              "name": "유하린",
+              "die": 8,
+              "basic_bonuses": {
+                "교육": 4,
+                "민심": 5,
+                "친미파": 4
+              },
+              "bonus_sum": 13,
+              "final": 21,
+              "political_faction": "친미파"
+            }
+          ],
+          "excluded_bonuses": [
+            "공공정보·통신 역량"
+          ],
+          "changes": [
+            {
+              "target": "육군",
+              "before": 313,
+              "after": 313,
+              "change": 0
+            },
+            {
+              "target": "친소파",
+              "before": 32,
+              "after": 33
+            },
+            {
+              "target": "친미파",
+              "before": 43,
+              "after": 42
+            },
+            {
+              "target": "황권",
+              "before": 402,
+              "after": 402,
+              "change": 0
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "b24667bb507e82587c54da6b34fc1a059098c41e83ca71d1601bcb3d37d321a1",
+          "office_display_at_turn": "군부대신·친미파",
+          "speech": "폐하, 제 인계기록 통일안은 채택되지 못했습니다. 김우린 공병감의 후송 동선·병참 동선 교차 점검안을 채택하여 환자 후송과 군수수송이 겹치는 구간을 조정하겠습니다.",
+          "cash_change": {
+            "before": 8,
+            "after": 8
+          },
+          "reserve_change": {
+            "before": 0,
+            "after": 0
+          },
+          "opponent_die": 10,
+          "opponent_basic_bonuses": {
+            "육군": 4,
+            "기술": 5,
+            "친소파": 3
+          },
+          "opponent_bonus_sum": 12,
+          "opponent_final": 22,
+          "comparison_opponent_number": 2,
+          "adopted_choice": 2,
+          "applied_grade": "성공",
+          "player_loss_applied": true
+        },
+        {
+          "id": "landing-reinforcement253",
+          "field": "특상",
+          "choice": 3,
+          "reporter": "이태연",
+          "grade": "초성공",
+          "interaction_type": "policy_competition",
+          "player_die": 7,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "육군": 4,
+            "해군": 3,
+            "친미파": 4
+          },
+          "player_bonus_sum": 16,
+          "difficulty_adjustment": 0,
+          "player_final": 23,
+          "opponents": [
+            {
+              "option_number": 1,
+              "name": "홍세린",
+              "die": 1,
+              "basic_bonuses": {
+                "해군": 3,
+                "기술": 5,
+                "친미파": 4
+              },
+              "bonus_sum": 12,
+              "final": 13,
+              "political_faction": "친미파"
+            },
+            {
+              "option_number": 2,
+              "name": "김우린",
+              "die": 1,
+              "basic_bonuses": {
+                "육군": 4,
+                "기술": 5,
+                "친소파": 3
+              },
+              "bonus_sum": 12,
+              "final": 13,
+              "political_faction": "친소파"
+            }
+          ],
+          "excluded_bonuses": [],
+          "changes": [
+            {
+              "target": "육군",
+              "before": 313,
+              "after": 314,
+              "change": 1
+            },
+            {
+              "target": "황권",
+              "before": 402,
+              "after": 402,
+              "change": 0
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "efb19500863fe1dc045b112e7c57050778558a2536830debaa3b67996d1e48ac",
+          "office_display_at_turn": "육군국장·친미파",
+          "speech": "폐하, 선행파동을 상비6개·해병2개 사단84,000명과 전차72대로 확정했습니다. 후속184,000명·전차108대와 구분하여 전쟁 단계표에 반영했습니다. 첫 상륙 공군지원은0대이며, 기지 확보·운영과 행동반경 충족 후 전투기108대·폭격기36대의 지원을 준비하겠습니다.",
+          "cash_change": {
+            "before": 8,
+            "after": 8
+          },
+          "reserve_change": {
+            "before": 0,
+            "after": 0
+          },
+          "opponent_die": 1,
+          "opponent_basic_bonuses": {
+            "해군": 3,
+            "기술": 5,
+            "친미파": 4
+          },
+          "opponent_bonus_sum": 12,
+          "opponent_final": 13,
+          "comparison_opponent_number": 1
+        }
+      ],
       "automatic": [
         {
           "id": "foreign-growth-1933",
@@ -12021,846 +12469,854 @@
           ]
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "id": "german-contract253",
+          "field": "정",
+          "title": "역사·정치 — 독일 정권교체와 민간계약 보증 요구",
+          "topic_key": "german-contract253",
+          "reporter": "한도연",
+          "speech": "폐하, 히틀러의 독일 총리 취임 소식이 들어왔습니다. 독일 거래업체 협의체는 정권교체에 따른 계약 위험까지 정부가 보증해 달라고 요구합니다. 기존 계약의 권리와 정부가 새로 떠안을 책임을 구분해야 합니다.",
+          "event_kind": "history",
+          "interaction_type": "actual_opposition",
+          "choices": [
+            {
+              "proposer_name": "한도연",
+              "title": "기존 권리 보호·포괄 정부보증 거부",
+              "speech": "폐하, 기존 계약은 보호하되 새로운 정치적 위험까지 국고가 보증하지는 않겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "외교",
+                  "민심"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "외교"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.german_contract253",
+                    "value": "기존 권리 보호·포괄 정부보증 거부",
+                    "achievement": "기존 권리 보호·포괄 정부보증 거부"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "서윤경",
+              "title": "증빙심사·민간 위험분담",
+              "speech": "폐하, 계약별 증빙과 보험 가능 범위를 심사하고 손실 부담은 민간과 나누겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "산업·상업",
+                  "기술"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "산업·상업"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.german_contract253",
+                    "value": "증빙심사·민간 위험분담",
+                    "achievement": "증빙심사·민간 위험분담"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "박은채",
+              "title": "계약정보 제공·신규 보증 유보",
+              "speech": "폐하, 현지 제도와 계약 정보를 제공하고 신규 보증은 확인이 끝날 때까지 유보하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "교육",
+                  "외교"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "교육"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.german_contract253",
+                    "value": "계약정보 제공·신규 보증 유보",
+                    "achievement": "계약정보 제공·신규 보증 유보"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            }
+          ],
+          "history_candidate_id": "history-19330130",
+          "actual_opponent": {
+            "name": "독일 거래업체 협의체",
+            "action": "독일 정권교체 관련 민간계약 위험의 포괄 정부보증 요구",
+            "failure_effect": "민간 위험을 분리하려던 정부 방침 후퇴·계약관리 신뢰 악화",
+            "bonus_basis": {
+              "national_fields": [
+                "산업·상업",
+                "외교"
+              ],
+              "political_faction": "보수당"
+            }
+          }
+        },
+        {
+          "id": "bank-liquidity253",
+          "field": "경",
+          "title": "역사·경제 — 미국 긴급은행법과 대미 결제 점검",
+          "topic_key": "bank-liquidity253",
+          "reporter": "임수현",
+          "speech": "폐하, 미국이 은행 위기에 대응해 긴급은행법을 제정했습니다. 우리 은행에도 같은 위기가 발생했다고 단정할 수는 없지만 대미 결제와 예치금 노출을 점검해야 합니다.",
+          "event_kind": "history",
+          "interaction_type": "policy_competition",
+          "choices": [
+            {
+              "proposer_name": "임수현",
+              "title": "은행별 대미 결제노출 점검",
+              "speech": "폐하, 예치·송금 현황을 은행별로 확인하고 결제 만기별 유동성을 점검하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "산업·상업",
+                  "기술"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "산업·상업"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.bank_liquidity253",
+                    "value": "은행별 대미 결제노출 점검",
+                    "achievement": "은행별 대미 결제노출 점검"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "서윤경",
+              "title": "국고 결제 우선순위 정리",
+              "speech": "폐하, 국고의 대외 지급일정과 민간 결제를 구분해 불필요한 현금 묶임을 줄이겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "산업·상업",
+                  "외교"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "산업·상업"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.bank_liquidity253",
+                    "value": "국고 결제 우선순위 정리",
+                    "achievement": "국고 결제 우선순위 정리"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "김서령",
+              "title": "수출업체 결제정보 공동안내",
+              "speech": "폐하, 수출업체에 확인된 결제정보를 모아 안내하고 미확인 소문에 따른 거래 중단을 줄이겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "산업·상업",
+                  "민심"
+                ],
+                "political_faction": "보수당",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "민심"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.bank_liquidity253",
+                    "value": "수출업체 결제정보 공동안내",
+                    "achievement": "수출업체 결제정보 공동안내"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            }
+          ],
+          "history_candidate_id": "history-19330309"
+        },
+        {
+          "id": "merchant-identification253",
+          "field": "외",
+          "title": "외교 — 재외 상선의 민간 신분 확인 안내",
+          "topic_key": "merchant-identification253",
+          "reporter": "윤태희",
+          "speech": "폐하, 해외에서 운항하는 우리 상선의 민간 신분과 화물서류를 일관되게 설명할 지침이 필요합니다. 제삼국의 동의나 새로운 항행권을 전제하지 않고 기존 권리 안에서 안내하겠습니다.",
+          "event_kind": "general",
+          "interaction_type": "policy_competition",
+          "choices": [
+            {
+              "proposer_name": "윤태희",
+              "title": "영사관 서류확인 창구 통일",
+              "speech": "폐하, 영사관의 서류확인 창구를 통일하고 민간 화물의 증빙을 일관되게 안내하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "외교",
+                  "교육"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "외교"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.merchant_identification253",
+                    "value": "영사관 서류확인 창구 통일",
+                    "achievement": "영사관 서류확인 창구 통일"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "박진아",
+              "title": "상선별 증빙 묶음 작성",
+              "speech": "폐하, 선주가 선적·보험·화물 증빙을 함께 갖추도록 상공회의소에서 안내하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "산업·상업",
+                  "외교"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "산업·상업"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.merchant_identification253",
+                    "value": "상선별 증빙 묶음 작성",
+                    "achievement": "상선별 증빙 묶음 작성"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "이진아",
+              "title": "민간 화물 분류·이의절차 명시",
+              "speech": "폐하, 민간 화물 분류와 부당한 억류에 대한 이의절차를 문서로 정리하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "외교",
+                  "민심"
+                ],
+                "political_faction": "보수당",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "민심"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.merchant_identification253",
+                    "value": "민간 화물 분류·이의절차 명시",
+                    "achievement": "민간 화물 분류·이의절차 명시"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "medical-evacuation253",
+          "field": "군",
+          "title": "군사 — 야전 의무후송 인계 절차",
+          "topic_key": "medical-evacuation253",
+          "reporter": "정유진",
+          "speech": "폐하, 집결부대의 의무후송에서 응급처치와 철도·항만 인계 책임을 분명히 해야 합니다. 병력과 장비 배속은 유지하며 기존 인력으로 인계 절차를 점검하겠습니다.",
+          "event_kind": "general",
+          "interaction_type": "policy_competition",
+          "choices": [
+            {
+              "proposer_name": "정유진",
+              "title": "부대·병원 인계기록 통일",
+              "speech": "폐하, 부대 응급처치와 후송병원 인계기록을 통일해 환자 누락을 막겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "육군",
+                  "교육"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "육군"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.medical_evacuation253",
+                    "value": "부대·병원 인계기록 통일",
+                    "achievement": "부대·병원 인계기록 통일"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "김우린",
+              "title": "후송 동선·병참 동선 교차 점검",
+              "speech": "폐하, 환자 후송과 군수 수송이 서로 막히는 구간을 찾아 시간표를 조정하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "육군",
+                  "기술"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "육군"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.medical_evacuation253",
+                    "value": "후송 동선·병참 동선 교차 점검",
+                    "achievement": "후송 동선·병참 동선 교차 점검"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "유하린",
+              "title": "중증도 분류·위생 인계 교육",
+              "speech": "폐하, 중증도 분류와 감염방지 인계를 교육하고 이동 중 처치기록을 이어가겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "교육",
+                  "민심"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "교육"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.medical_evacuation253",
+                    "value": "중증도 분류·위생 인계 교육",
+                    "achievement": "중증도 분류·위생 인계 교육"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "landing-reinforcement253",
+          "field": "특상",
+          "title": "특별·상륙 — 연운항 선행파동 증강과 수송능력",
+          "topic_key": "landing-reinforcement253",
+          "reporter": "홍세린",
+          "speech": "폐하, 선행파동 36,000명·전차72대를 세 가지 배분안으로 구체화했습니다. 전쟁2 총배속268,000명·전차180대 안에서 재배분하며, 지원은2·3함대 전체를 유지합니다. 첫 상륙 공군지원은0대이고 현지 기지 확보 후 전투기108대·폭격기36대가 지원 대기합니다.",
+          "event_kind": "special",
+          "interaction_type": "policy_competition",
+          "choices": [
+            {
+              "proposer_name": "홍세린",
+              "title": "균형 증강 — 60,000명·전차108대",
+              "speech": "폐하, 상비4개 사단과 해병2개 사단, 합계60,000명·전차108대를 선행파동에 배분하겠습니다. 전함3·장갑순양함3·순양함10·구축함34·경비정16척으로 지원하며 첫 상륙 공군지원은0대입니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "해군",
+                  "기술"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "해군"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.landing_reinforcement253",
+                    "value": "균형 증강 — 60,000명·전차108대",
+                    "achievement": "균형 증강 — 60,000명·전차108대"
+                  }
+                ],
+                "campaign_stage_allocation": {
+                  "planning_key": "china_war_planning250",
+                  "front_id": "front2",
+                  "stage_number": 1,
+                  "player_force": {
+                    "divisions": 6,
+                    "personnel": 60000,
+                    "ships": {
+                      "전함": 3,
+                      "장갑순양함": 3,
+                      "순양함": 10,
+                      "구축함": 34,
+                      "경비정": 16
+                    },
+                    "aircraft": {
+                      "전투기": 108,
+                      "폭격기": 36
+                    },
+                    "tanks": 108,
+                    "standing_divisions": 4,
+                    "marine_divisions": 2,
+                    "reserve_divisions": 0,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 208000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "new": 108
+                      },
+                      "bomber": {
+                        "new": 36
+                      }
+                    }
+                  },
+                  "completion_condition": "선행60,000명·전차108대의 교두보 확보와 하역장 운영. 나머지208,000명은 후속제대. 후속 수송 완료를 자동 인정하지 않음",
+                  "transport_requirement": "선행60,000명·전차108대 및 군수품 수송·호위·하역능력 확보가 이 안의 준비 목표. 전투함을 수송선으로 간주하지 않음. 개전 전 해당 용량 확인 필요",
+                  "air_support_before_base": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "air_support_after_base": {
+                    "전투기": 108,
+                    "폭격기": 36
+                  },
+                  "authority": "253턴 사용자 명시: 선택안별 확정 전력과 병력·장비차 보정 연결"
+                }
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "김우린",
+              "title": "전차 중점 — 48,000명·전차144대",
+              "speech": "폐하, 상비3개 사단과 해병2개 사단, 합계48,000명·전차144대를 선행파동에 배분하겠습니다. 전함3·장갑순양함3·순양함10·구축함34·경비정16척으로 지원하며 첫 상륙 공군지원은0대입니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "육군",
+                  "기술"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "육군"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.landing_reinforcement253",
+                    "value": "전차 중점 — 48,000명·전차144대",
+                    "achievement": "전차 중점 — 48,000명·전차144대"
+                  }
+                ],
+                "campaign_stage_allocation": {
+                  "planning_key": "china_war_planning250",
+                  "front_id": "front2",
+                  "stage_number": 1,
+                  "player_force": {
+                    "divisions": 5,
+                    "personnel": 48000,
+                    "ships": {
+                      "전함": 3,
+                      "장갑순양함": 3,
+                      "순양함": 10,
+                      "구축함": 34,
+                      "경비정": 16
+                    },
+                    "aircraft": {
+                      "전투기": 108,
+                      "폭격기": 36
+                    },
+                    "tanks": 144,
+                    "standing_divisions": 3,
+                    "marine_divisions": 2,
+                    "reserve_divisions": 0,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 220000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "new": 108
+                      },
+                      "bomber": {
+                        "new": 36
+                      }
+                    }
+                  },
+                  "completion_condition": "선행48,000명·전차144대의 교두보 확보와 하역장 운영. 나머지220,000명은 후속제대. 후속 수송 완료를 자동 인정하지 않음",
+                  "transport_requirement": "선행48,000명·전차144대 및 군수품 수송·호위·하역능력 확보가 이 안의 준비 목표. 전투함을 수송선으로 간주하지 않음. 개전 전 해당 용량 확인 필요",
+                  "air_support_before_base": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "air_support_after_base": {
+                    "전투기": 108,
+                    "폭격기": 36
+                  },
+                  "authority": "253턴 사용자 명시: 선택안별 확정 전력과 병력·장비차 보정 연결"
+                }
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "이태연",
+              "title": "보병 중점 — 84,000명·전차72대",
+              "speech": "폐하, 상비6개 사단과 해병2개 사단, 합계84,000명·전차72대를 선행파동에 배분하겠습니다. 전함3·장갑순양함3·순양함10·구축함34·경비정16척으로 지원하며 첫 상륙 공군지원은0대입니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "육군",
+                  "해군"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "육군"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.landing_reinforcement253",
+                    "value": "보병 중점 — 84,000명·전차72대",
+                    "achievement": "보병 중점 — 84,000명·전차72대"
+                  }
+                ],
+                "campaign_stage_allocation": {
+                  "planning_key": "china_war_planning250",
+                  "front_id": "front2",
+                  "stage_number": 1,
+                  "player_force": {
+                    "divisions": 8,
+                    "personnel": 84000,
+                    "ships": {
+                      "전함": 3,
+                      "장갑순양함": 3,
+                      "순양함": 10,
+                      "구축함": 34,
+                      "경비정": 16
+                    },
+                    "aircraft": {
+                      "전투기": 108,
+                      "폭격기": 36
+                    },
+                    "tanks": 72,
+                    "standing_divisions": 6,
+                    "marine_divisions": 2,
+                    "reserve_divisions": 0,
+                    "equipment_readiness": {
+                      "tanks": 0.85,
+                      "ships": 0.85,
+                      "aircraft": 0.75
+                    },
+                    "tank_model_coefficient": 1,
+                    "aircraft_model_coefficient": 1,
+                    "rear_personnel": 184000,
+                    "aircraft_models": {
+                      "fighter": {
+                        "new": 108
+                      },
+                      "bomber": {
+                        "new": 36
+                      }
+                    }
+                  },
+                  "completion_condition": "선행84,000명·전차72대의 교두보 확보와 하역장 운영. 나머지184,000명은 후속제대. 후속 수송 완료를 자동 인정하지 않음",
+                  "transport_requirement": "선행84,000명·전차72대 및 군수품 수송·호위·하역능력 확보가 이 안의 준비 목표. 전투함을 수송선으로 간주하지 않음. 개전 전 해당 용량 확인 필요",
+                  "air_support_before_base": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "air_support_after_base": {
+                    "전투기": 108,
+                    "폭격기": 36
+                  },
+                  "authority": "253턴 사용자 명시: 선택안별 확정 전력과 병력·장비차 보정 연결"
+                }
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            }
+          ]
+        }
+      ],
       "rolls": {
         "field-type:정:D2": 2,
         "field-type:경:D2": 1,
         "field-type:외:D2": 1,
-        "field-type:군:D2": 1
+        "field-type:군:D2": 1,
+        "german-contract253:player:D10": 6,
+        "german-contract253:opponent:0:D10": 5,
+        "german-contract253:effect:target:0:D4": 3,
+        "german-contract253:faction:D2": 1,
+        "bank-liquidity253:player:D10": 7,
+        "bank-liquidity253:opponent:1:D10": 2,
+        "bank-liquidity253:opponent:2:D10": 4,
+        "bank-liquidity253:effect:target:0:D4": 2,
+        "bank-liquidity253:faction:D2": 1,
+        "merchant-identification253:player:D10": 1,
+        "merchant-identification253:opponent:1:D10": 2,
+        "merchant-identification253:opponent:2:D10": 9,
+        "merchant-identification253:effect:target:0:D2": 1,
+        "merchant-identification253:faction:D1": 1,
+        "medical-evacuation253:player:D10": 4,
+        "medical-evacuation253:opponent:2:D10": 10,
+        "medical-evacuation253:opponent:3:D10": 8,
+        "medical-evacuation253:own-loss:target:0:D2": 1,
+        "medical-evacuation253:effect:target:0:D2": 1,
+        "medical-evacuation253:faction:D1": 1,
+        "landing-reinforcement253:player:D10": 7,
+        "landing-reinforcement253:opponent:1:D10": 1,
+        "landing-reinforcement253:opponent:2:D10": 1,
+        "landing-reinforcement253:effect:target:0:D6": 2
       }
     }
   },
-  "current_events": [
-    {
-      "id": "german-contract253",
-      "field": "정",
-      "title": "역사·정치 — 독일 정권교체와 민간계약 보증 요구",
-      "topic_key": "german-contract253",
-      "reporter": "한도연",
-      "speech": "폐하, 히틀러의 독일 총리 취임 소식이 들어왔습니다. 독일 거래업체 협의체는 정권교체에 따른 계약 위험까지 정부가 보증해 달라고 요구합니다. 기존 계약의 권리와 정부가 새로 떠안을 책임을 구분해야 합니다.",
-      "event_kind": "history",
-      "interaction_type": "actual_opposition",
-      "choices": [
-        {
-          "proposer_name": "한도연",
-          "title": "기존 권리 보호·포괄 정부보증 거부",
-          "speech": "폐하, 기존 계약은 보호하되 새로운 정치적 위험까지 국고가 보증하지는 않겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "외교",
-              "민심"
-            ],
-            "political_faction": "친소파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "외교"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.german_contract253",
-                "value": "기존 권리 보호·포괄 정부보증 거부",
-                "achievement": "기존 권리 보호·포괄 정부보증 거부"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "서윤경",
-          "title": "증빙심사·민간 위험분담",
-          "speech": "폐하, 계약별 증빙과 보험 가능 범위를 심사하고 손실 부담은 민간과 나누겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "산업·상업",
-              "기술"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "산업·상업"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.german_contract253",
-                "value": "증빙심사·민간 위험분담",
-                "achievement": "증빙심사·민간 위험분담"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "박은채",
-          "title": "계약정보 제공·신규 보증 유보",
-          "speech": "폐하, 현지 제도와 계약 정보를 제공하고 신규 보증은 확인이 끝날 때까지 유보하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "교육",
-              "외교"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "교육"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.german_contract253",
-                "value": "계약정보 제공·신규 보증 유보",
-                "achievement": "계약정보 제공·신규 보증 유보"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        }
-      ],
-      "history_candidate_id": "history-19330130",
-      "actual_opponent": {
-        "name": "독일 거래업체 협의체",
-        "action": "독일 정권교체 관련 민간계약 위험의 포괄 정부보증 요구",
-        "failure_effect": "민간 위험을 분리하려던 정부 방침 후퇴·계약관리 신뢰 악화",
-        "bonus_basis": {
-          "national_fields": [
-            "산업·상업",
-            "외교"
-          ],
-          "political_faction": "보수당"
-        }
-      }
-    },
-    {
-      "id": "bank-liquidity253",
-      "field": "경",
-      "title": "역사·경제 — 미국 긴급은행법과 대미 결제 점검",
-      "topic_key": "bank-liquidity253",
-      "reporter": "임수현",
-      "speech": "폐하, 미국이 은행 위기에 대응해 긴급은행법을 제정했습니다. 우리 은행에도 같은 위기가 발생했다고 단정할 수는 없지만 대미 결제와 예치금 노출을 점검해야 합니다.",
-      "event_kind": "history",
-      "interaction_type": "policy_competition",
-      "choices": [
-        {
-          "proposer_name": "임수현",
-          "title": "은행별 대미 결제노출 점검",
-          "speech": "폐하, 예치·송금 현황을 은행별로 확인하고 결제 만기별 유동성을 점검하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "산업·상업",
-              "기술"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "산업·상업"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.bank_liquidity253",
-                "value": "은행별 대미 결제노출 점검",
-                "achievement": "은행별 대미 결제노출 점검"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "서윤경",
-          "title": "국고 결제 우선순위 정리",
-          "speech": "폐하, 국고의 대외 지급일정과 민간 결제를 구분해 불필요한 현금 묶임을 줄이겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "산업·상업",
-              "외교"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "산업·상업"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.bank_liquidity253",
-                "value": "국고 결제 우선순위 정리",
-                "achievement": "국고 결제 우선순위 정리"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "김서령",
-          "title": "수출업체 결제정보 공동안내",
-          "speech": "폐하, 수출업체에 확인된 결제정보를 모아 안내하고 미확인 소문에 따른 거래 중단을 줄이겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "산업·상업",
-              "민심"
-            ],
-            "political_faction": "보수당",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "민심"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.bank_liquidity253",
-                "value": "수출업체 결제정보 공동안내",
-                "achievement": "수출업체 결제정보 공동안내"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        }
-      ],
-      "history_candidate_id": "history-19330309"
-    },
-    {
-      "id": "merchant-identification253",
-      "field": "외",
-      "title": "외교 — 재외 상선의 민간 신분 확인 안내",
-      "topic_key": "merchant-identification253",
-      "reporter": "윤태희",
-      "speech": "폐하, 해외에서 운항하는 우리 상선의 민간 신분과 화물서류를 일관되게 설명할 지침이 필요합니다. 제삼국의 동의나 새로운 항행권을 전제하지 않고 기존 권리 안에서 안내하겠습니다.",
-      "event_kind": "general",
-      "interaction_type": "policy_competition",
-      "choices": [
-        {
-          "proposer_name": "윤태희",
-          "title": "영사관 서류확인 창구 통일",
-          "speech": "폐하, 영사관의 서류확인 창구를 통일하고 민간 화물의 증빙을 일관되게 안내하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "외교",
-              "교육"
-            ],
-            "political_faction": "친소파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "외교"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.merchant_identification253",
-                "value": "영사관 서류확인 창구 통일",
-                "achievement": "영사관 서류확인 창구 통일"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "박진아",
-          "title": "상선별 증빙 묶음 작성",
-          "speech": "폐하, 선주가 선적·보험·화물 증빙을 함께 갖추도록 상공회의소에서 안내하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "산업·상업",
-              "외교"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "산업·상업"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.merchant_identification253",
-                "value": "상선별 증빙 묶음 작성",
-                "achievement": "상선별 증빙 묶음 작성"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "이진아",
-          "title": "민간 화물 분류·이의절차 명시",
-          "speech": "폐하, 민간 화물 분류와 부당한 억류에 대한 이의절차를 문서로 정리하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "외교",
-              "민심"
-            ],
-            "political_faction": "보수당",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "민심"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.merchant_identification253",
-                "value": "민간 화물 분류·이의절차 명시",
-                "achievement": "민간 화물 분류·이의절차 명시"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        }
-      ]
-    },
-    {
-      "id": "medical-evacuation253",
-      "field": "군",
-      "title": "군사 — 야전 의무후송 인계 절차",
-      "topic_key": "medical-evacuation253",
-      "reporter": "정유진",
-      "speech": "폐하, 집결부대의 의무후송에서 응급처치와 철도·항만 인계 책임을 분명히 해야 합니다. 병력과 장비 배속은 유지하며 기존 인력으로 인계 절차를 점검하겠습니다.",
-      "event_kind": "general",
-      "interaction_type": "policy_competition",
-      "choices": [
-        {
-          "proposer_name": "정유진",
-          "title": "부대·병원 인계기록 통일",
-          "speech": "폐하, 부대 응급처치와 후송병원 인계기록을 통일해 환자 누락을 막겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "육군",
-              "교육"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "육군"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.medical_evacuation253",
-                "value": "부대·병원 인계기록 통일",
-                "achievement": "부대·병원 인계기록 통일"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "김우린",
-          "title": "후송 동선·병참 동선 교차 점검",
-          "speech": "폐하, 환자 후송과 군수 수송이 서로 막히는 구간을 찾아 시간표를 조정하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "육군",
-              "기술"
-            ],
-            "political_faction": "친소파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "육군"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.medical_evacuation253",
-                "value": "후송 동선·병참 동선 교차 점검",
-                "achievement": "후송 동선·병참 동선 교차 점검"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "유하린",
-          "title": "중증도 분류·위생 인계 교육",
-          "speech": "폐하, 중증도 분류와 감염방지 인계를 교육하고 이동 중 처치기록을 이어가겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "교육",
-              "민심"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "교육"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.medical_evacuation253",
-                "value": "중증도 분류·위생 인계 교육",
-                "achievement": "중증도 분류·위생 인계 교육"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        }
-      ]
-    },
-    {
-      "id": "landing-reinforcement253",
-      "field": "특상",
-      "title": "특별·상륙 — 연운항 선행파동 증강과 수송능력",
-      "topic_key": "landing-reinforcement253",
-      "reporter": "홍세린",
-      "speech": "폐하, 선행파동 36,000명·전차72대를 세 가지 배분안으로 구체화했습니다. 전쟁2 총배속268,000명·전차180대 안에서 재배분하며, 지원은2·3함대 전체를 유지합니다. 첫 상륙 공군지원은0대이고 현지 기지 확보 후 전투기108대·폭격기36대가 지원 대기합니다.",
-      "event_kind": "special",
-      "interaction_type": "policy_competition",
-      "choices": [
-        {
-          "proposer_name": "홍세린",
-          "title": "균형 증강 — 60,000명·전차108대",
-          "speech": "폐하, 상비4개 사단과 해병2개 사단, 합계60,000명·전차108대를 선행파동에 배분하겠습니다. 전함3·장갑순양함3·순양함10·구축함34·경비정16척으로 지원하며 첫 상륙 공군지원은0대입니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "해군",
-              "기술"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "해군"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.landing_reinforcement253",
-                "value": "균형 증강 — 60,000명·전차108대",
-                "achievement": "균형 증강 — 60,000명·전차108대"
-              }
-            ],
-            "campaign_stage_allocation": {
-              "planning_key": "china_war_planning250",
-              "front_id": "front2",
-              "stage_number": 1,
-              "player_force": {
-                "divisions": 6,
-                "personnel": 60000,
-                "ships": {
-                  "전함": 3,
-                  "장갑순양함": 3,
-                  "순양함": 10,
-                  "구축함": 34,
-                  "경비정": 16
-                },
-                "aircraft": {
-                  "전투기": 108,
-                  "폭격기": 36
-                },
-                "tanks": 108,
-                "standing_divisions": 4,
-                "marine_divisions": 2,
-                "reserve_divisions": 0,
-                "equipment_readiness": {
-                  "tanks": 0.85,
-                  "ships": 0.85,
-                  "aircraft": 0.75
-                },
-                "tank_model_coefficient": 1,
-                "aircraft_model_coefficient": 1,
-                "rear_personnel": 208000,
-                "aircraft_models": {
-                  "fighter": {
-                    "new": 108
-                  },
-                  "bomber": {
-                    "new": 36
-                  }
-                }
-              },
-              "completion_condition": "선행60,000명·전차108대의 교두보 확보와 하역장 운영. 나머지208,000명은 후속제대. 후속 수송 완료를 자동 인정하지 않음",
-              "transport_requirement": "선행60,000명·전차108대 및 군수품 수송·호위·하역능력 확보가 이 안의 준비 목표. 전투함을 수송선으로 간주하지 않음. 개전 전 해당 용량 확인 필요",
-              "air_support_before_base": {
-                "전투기": 0,
-                "폭격기": 0
-              },
-              "air_support_after_base": {
-                "전투기": 108,
-                "폭격기": 36
-              },
-              "authority": "253턴 사용자 명시: 선택안별 확정 전력과 병력·장비차 보정 연결"
-            }
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "김우린",
-          "title": "전차 중점 — 48,000명·전차144대",
-          "speech": "폐하, 상비3개 사단과 해병2개 사단, 합계48,000명·전차144대를 선행파동에 배분하겠습니다. 전함3·장갑순양함3·순양함10·구축함34·경비정16척으로 지원하며 첫 상륙 공군지원은0대입니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "육군",
-              "기술"
-            ],
-            "political_faction": "친소파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "육군"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.landing_reinforcement253",
-                "value": "전차 중점 — 48,000명·전차144대",
-                "achievement": "전차 중점 — 48,000명·전차144대"
-              }
-            ],
-            "campaign_stage_allocation": {
-              "planning_key": "china_war_planning250",
-              "front_id": "front2",
-              "stage_number": 1,
-              "player_force": {
-                "divisions": 5,
-                "personnel": 48000,
-                "ships": {
-                  "전함": 3,
-                  "장갑순양함": 3,
-                  "순양함": 10,
-                  "구축함": 34,
-                  "경비정": 16
-                },
-                "aircraft": {
-                  "전투기": 108,
-                  "폭격기": 36
-                },
-                "tanks": 144,
-                "standing_divisions": 3,
-                "marine_divisions": 2,
-                "reserve_divisions": 0,
-                "equipment_readiness": {
-                  "tanks": 0.85,
-                  "ships": 0.85,
-                  "aircraft": 0.75
-                },
-                "tank_model_coefficient": 1,
-                "aircraft_model_coefficient": 1,
-                "rear_personnel": 220000,
-                "aircraft_models": {
-                  "fighter": {
-                    "new": 108
-                  },
-                  "bomber": {
-                    "new": 36
-                  }
-                }
-              },
-              "completion_condition": "선행48,000명·전차144대의 교두보 확보와 하역장 운영. 나머지220,000명은 후속제대. 후속 수송 완료를 자동 인정하지 않음",
-              "transport_requirement": "선행48,000명·전차144대 및 군수품 수송·호위·하역능력 확보가 이 안의 준비 목표. 전투함을 수송선으로 간주하지 않음. 개전 전 해당 용량 확인 필요",
-              "air_support_before_base": {
-                "전투기": 0,
-                "폭격기": 0
-              },
-              "air_support_after_base": {
-                "전투기": 108,
-                "폭격기": 36
-              },
-              "authority": "253턴 사용자 명시: 선택안별 확정 전력과 병력·장비차 보정 연결"
-            }
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "이태연",
-          "title": "보병 중점 — 84,000명·전차72대",
-          "speech": "폐하, 상비6개 사단과 해병2개 사단, 합계84,000명·전차72대를 선행파동에 배분하겠습니다. 전함3·장갑순양함3·순양함10·구축함34·경비정16척으로 지원하며 첫 상륙 공군지원은0대입니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "육군",
-              "해군"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "육군"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.landing_reinforcement253",
-                "value": "보병 중점 — 84,000명·전차72대",
-                "achievement": "보병 중점 — 84,000명·전차72대"
-              }
-            ],
-            "campaign_stage_allocation": {
-              "planning_key": "china_war_planning250",
-              "front_id": "front2",
-              "stage_number": 1,
-              "player_force": {
-                "divisions": 8,
-                "personnel": 84000,
-                "ships": {
-                  "전함": 3,
-                  "장갑순양함": 3,
-                  "순양함": 10,
-                  "구축함": 34,
-                  "경비정": 16
-                },
-                "aircraft": {
-                  "전투기": 108,
-                  "폭격기": 36
-                },
-                "tanks": 72,
-                "standing_divisions": 6,
-                "marine_divisions": 2,
-                "reserve_divisions": 0,
-                "equipment_readiness": {
-                  "tanks": 0.85,
-                  "ships": 0.85,
-                  "aircraft": 0.75
-                },
-                "tank_model_coefficient": 1,
-                "aircraft_model_coefficient": 1,
-                "rear_personnel": 184000,
-                "aircraft_models": {
-                  "fighter": {
-                    "new": 108
-                  },
-                  "bomber": {
-                    "new": 36
-                  }
-                }
-              },
-              "completion_condition": "선행84,000명·전차72대의 교두보 확보와 하역장 운영. 나머지184,000명은 후속제대. 후속 수송 완료를 자동 인정하지 않음",
-              "transport_requirement": "선행84,000명·전차72대 및 군수품 수송·호위·하역능력 확보가 이 안의 준비 목표. 전투함을 수송선으로 간주하지 않음. 개전 전 해당 용량 확인 필요",
-              "air_support_before_base": {
-                "전투기": 0,
-                "폭격기": 0
-              },
-              "air_support_after_base": {
-                "전투기": 108,
-                "폭격기": 36
-              },
-              "authority": "253턴 사용자 명시: 선택안별 확정 전력과 병력·장비차 보정 연결"
-            }
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        }
-      ]
-    }
-  ],
-  "scheduled_events": [
-    {
-      "id": "landing-reinforcement253",
-      "turn": 253,
-      "field": "특상",
-      "event_kind": "special",
-      "title": "연운항 상륙 병력·장비 증강과 수송능력",
-      "user_requested": true,
-      "scope": "첫 상륙 선행36,000명·전차72대의 증강 방안 논의. 인천 집결268,000명·전차180대 안에서 선복/하역/호위/보급·후속제대와의 배분을 비교. 논의 전 실제 선행병력 증가는 없음.",
-      "topics": [
-        "상비·예비·해병의 선행파동 배분",
-        "전차 추가 투입과 하역능력",
-        "수송선 확보·왕복주기·호위",
-        "상륙지 공군기지 확보 전후 지원 구분"
-      ]
-    }
-  ],
+  "current_events": [],
+  "scheduled_events": [],
   "next_turn_directives": [],
   "annual_context": {
     "year": 1933,
@@ -13264,7 +13720,63 @@
     "hongkong_neutral252": "민간·영사·군사 이용 구분",
     "army_acceptance252": "항공장비 안전검사 분리",
     "manchuria_complaints252": "현지접수·감독 교차확인",
-    "china_chokepoint_plan252": "정저우 철도·우한 수운 시간차 차단"
+    "china_chokepoint_plan252": "정저우 철도·우한 수운 시간차 차단",
+    "german_contract253": "계약정보 제공·신규 보증 유보",
+    "bank_liquidity253": "수출업체 결제정보 공동안내",
+    "merchant_identification253": "민간 화물 분류·이의절차 명시",
+    "medical_evacuation253": "후송 동선·병참 동선 교차 점검",
+    "landing_allocation": {
+      "planning_key": "china_war_planning250",
+      "front_id": "front2",
+      "stage_number": 1,
+      "player_force": {
+        "divisions": 8,
+        "personnel": 84000,
+        "ships": {
+          "전함": 3,
+          "장갑순양함": 3,
+          "순양함": 10,
+          "구축함": 34,
+          "경비정": 16
+        },
+        "aircraft": {
+          "전투기": 108,
+          "폭격기": 36
+        },
+        "tanks": 72,
+        "standing_divisions": 6,
+        "marine_divisions": 2,
+        "reserve_divisions": 0,
+        "equipment_readiness": {
+          "tanks": 0.85,
+          "ships": 0.85,
+          "aircraft": 0.75
+        },
+        "tank_model_coefficient": 1,
+        "aircraft_model_coefficient": 1,
+        "rear_personnel": 184000,
+        "aircraft_models": {
+          "fighter": {
+            "new": 108
+          },
+          "bomber": {
+            "new": 36
+          }
+        }
+      },
+      "completion_condition": "선행84,000명·전차72대의 교두보 확보와 하역장 운영. 나머지184,000명은 후속제대. 후속 수송 완료를 자동 인정하지 않음",
+      "transport_requirement": "선행84,000명·전차72대 및 군수품 수송·호위·하역능력 확보가 이 안의 준비 목표. 전투함을 수송선으로 간주하지 않음. 개전 전 해당 용량 확인 필요",
+      "air_support_before_base": {
+        "전투기": 0,
+        "폭격기": 0
+      },
+      "air_support_after_base": {
+        "전투기": 108,
+        "폭격기": 36
+      },
+      "authority": "253턴 사용자 명시: 선택안별 확정 전력과 병력·장비차 보정 연결"
+    },
+    "landing_reinforcement253": "보병 중점 — 84,000명·전차72대"
   },
   "royal": {
     "detail_file": "현재 사용 폴더/왕실자료.json",
@@ -13366,7 +13878,12 @@
     "외교 — 홍콩 불점령 약속의 확인 절차",
     "군사 — 군수 납품의 급행 인수와 안전검사",
     "해외통치 — 만주 현지 치안인계의 주민 이의접수",
-    "특별·작전 — 정저우·우한 보급 병목 차단계획"
+    "특별·작전 — 정저우·우한 보급 병목 차단계획",
+    "german-contract253",
+    "bank-liquidity253",
+    "merchant-identification253",
+    "medical-evacuation253",
+    "landing-reinforcement253"
   ],
   "completed_project_records": [
     {
@@ -13550,7 +14067,7 @@
     }
   },
   "runtime": {
-    "revision": 15,
+    "revision": 16,
     "seed": "e91109bab5cd53fc48bc04970fae27422c4c3f3568849d49",
     "work_items": {
       "war_events": [],
@@ -13638,9 +14155,16 @@
       "field-type:외:D2": 1,
       "field-type:군:D2": 1
     },
-    "last_judgment_ids": [],
+    "last_judgment_ids": [
+      "german-contract253",
+      "bank-liquidity253",
+      "merchant-identification253",
+      "medical-evacuation253",
+      "landing-reinforcement253"
+    ],
     "prepared_events_signature": "dde374e26865b51049d735a9e294d068d04e52a83bea8fbb04b7ad728c10815d",
-    "type_rolls": {}
+    "type_rolls": {},
+    "last_committed_signature": "b092e41cdf32c7b3d8515cf1c4a4ecad8cde75248cb2e3b4e3e941f7c340b0fc"
   },
   "korea_japan_china_agreement250": {
     "id": "korea-japan-china-agreement250",
@@ -15793,7 +16317,7 @@
                 "number": 1,
                 "objective": "연운항(하이저우) 상륙",
                 "critical_objectives": [],
-                "completion_condition": "해병2개·상비2개 사단36,000명의 선행 교두보 확보와 하역장 운영. 나머지232,000명은 인천/수송대기·후속제대. 분기 내 후속 해상수송능력 검증 전 전원 상륙으로 처리하지 않음",
+                "completion_condition": "선행84,000명·전차72대의 교두보 확보와 하역장 운영. 나머지184,000명은 후속제대. 후속 수송 완료를 자동 인정하지 않음",
                 "military_fields": [
                   "육군",
                   "해군",
@@ -15807,8 +16331,8 @@
                 },
                 "forces": {
                   "player": {
-                    "divisions": 4,
-                    "personnel": 36000,
+                    "divisions": 8,
+                    "personnel": 84000,
                     "ships": {
                       "전함": 3,
                       "장갑순양함": 3,
@@ -15817,11 +16341,11 @@
                       "경비정": 16
                     },
                     "aircraft": {
-                      "전투기": 96,
-                      "폭격기": 24
+                      "전투기": 108,
+                      "폭격기": 36
                     },
                     "tanks": 72,
-                    "standing_divisions": 2,
+                    "standing_divisions": 6,
                     "marine_divisions": 2,
                     "reserve_divisions": 0,
                     "equipment_readiness": {
@@ -15831,13 +16355,13 @@
                     },
                     "tank_model_coefficient": 1,
                     "aircraft_model_coefficient": 1,
-                    "rear_personnel": 232000,
+                    "rear_personnel": 184000,
                     "aircraft_models": {
                       "fighter": {
-                        "new": 96
+                        "new": 108
                       },
                       "bomber": {
-                        "new": 24
+                        "new": 36
                       }
                     }
                   },
@@ -15883,7 +16407,7 @@
                   "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
                   "separate_difficulty": 0,
                   "assembly_origin": "인천",
-                  "transport_requirement": "첫 전투투입36,000명·전차72대 및 군수품을 수송할 선복·호위·하역능력 개전 전 확인. 배정 전투함을 수송선으로 간주하지 않음"
+                  "transport_requirement": "선행84,000명·전차72대 및 군수품 수송·호위·하역능력 확보가 이 안의 준비 목표. 전투함을 수송선으로 간주하지 않음. 개전 전 해당 용량 확인 필요"
                 },
                 "planning_air_distance_km": 30,
                 "baseline_turn": 254
