@@ -7189,6 +7189,15 @@
       "unavailable": "70% 재투입 불가·전부 파괴로 단정하지 않음",
       "past_results_unchanged": true,
       "activation_note": "과거 전투 손실 소급 없음·현재 승인 전선 장비 풀에서 새 원장 시작"
+    },
+    "policy_choice_distinctness": {
+      "effective_from_turn": 257,
+      "scope": "policy_competition만·실제대항/전쟁/장기완료 제외",
+      "national_pairs": "국정 두 분야 조합은 순서 무관 세 안 모두 달라야 함·파벌 변경은 차별화 아님",
+      "rewards": "주된 상승 국정 분야 세 안 모두 달라야 함",
+      "coincidental_totals": "국정 구간에 따른 합계 우연 일치는 허용",
+      "causality": "행동·소관·효과 인과관계 우선·무관한 분야/비용 억지 추가 금지·관련 세 조합 불가 시 쟁점 확대 또는 교체",
+      "historical_results_unchanged": true
     }
   },
   "explicit_bonuses": [
@@ -23159,8 +23168,8 @@
       "choices": [
         {
           "proposer_name": "김효진",
-          "title": "확인된 보도·논평 구분 표시",
-          "speech": "폐하, 확인된 보도와 논평을 구분하고 오보 정정 창구를 운영하겠습니다.",
+          "title": "언론 자율 — 사실·논평 구분과 정정",
+          "speech": "폐하, 언론인협회가 사실과 논평의 구분 및 오보 정정을 맡아 보도 신뢰를 높이겠습니다.",
           "bonus_basis": {
             "national_fields": [
               "교육",
@@ -23173,95 +23182,7 @@
           "jurisdiction_review": {
             "office": "언론인협회 대표",
             "domain": "공공정보전달",
-            "basis": "언론인협회의 보도 사실확인·정정 안내 소관"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "교육"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.austria_information257",
-                "value": "확인된 보도·논평 구분 표시",
-                "achievement": "확인된 보도·논평 구분 표시"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "박은채",
-          "title": "학교 시사교육 자료의 출처 표시",
-          "speech": "폐하, 학교 시사교육 자료에 출처를 붙이고 확인되지 않은 주장을 교재에 섞지 않겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "교육",
-              "민심"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "학부대신",
-            "domain": "교육",
-            "basis": "학부의 학교 시사교육 자료·교재 기준 소관"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "교육"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.austria_information257",
-                "value": "학교 시사교육 자료의 출처 표시",
-                "achievement": "학교 시사교육 자료의 출처 표시"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "한도연",
-          "title": "부처 발표 내용·용어 공동 확인",
-          "speech": "폐하, 부처별 발표의 사실과 용어를 맞춰 서로 다른 설명이 나오지 않게 하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "민심",
-              "교육"
-            ],
-            "political_faction": "친소파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "총리대신",
-            "domain": "부처조정",
-            "basis": "총리의 부처 간 발표조정 소관"
+            "basis": "언론인협회가 사실·논평 표시와 정정 절차로 공공 보도의 신뢰를 높인다."
           },
           "reward_kind": "immediate_free",
           "difficulty_adjustment": 0,
@@ -23277,8 +23198,96 @@
             "state_updates": [
               {
                 "path": "recent_policy_results.austria_information257",
-                "value": "부처 발표 내용·용어 공동 확인",
-                "achievement": "부처 발표 내용·용어 공동 확인"
+                "value": "언론 자율 — 사실·논평 구분과 정정",
+                "achievement": "언론 자율 — 사실·논평 구분과 정정"
+              }
+            ]
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "윤태희",
+          "title": "정부 사실자료 제공 — 해외 정세 확인·안내",
+          "speech": "폐하, 외무부가 현지에서 확인한 사실을 모아 공공 안내자료로 제공하고 논평은 언론에 맡기겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "외교",
+              "교육"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "jurisdiction_review": {
+            "office": "외무대신",
+            "domain": "외교협상",
+            "basis": "외무부가 해외 정세를 확인하여 공공 안내에 제공하는 외교 정보 업무."
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "외교"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.austria_information257",
+                "value": "정부 사실자료 제공 — 해외 정세 확인·안내",
+                "achievement": "정부 사실자료 제공 — 해외 정세 확인·안내"
+              }
+            ]
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "진서우",
+          "title": "공공통신 전달 — 확인 소식의 배포 절차 정비",
+          "speech": "폐하, 공공통신망의 전송·정정 전달 절차를 정비하여 확인된 소식을 일관되게 배포하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "기술",
+              "교육"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "jurisdiction_review": {
+            "office": "통신국장",
+            "domain": "공공통신",
+            "basis": "통신국이 확인 소식과 정정 내용의 전송·배포 절차를 개선한다."
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "기술"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.austria_information257",
+                "value": "공공통신 전달 — 확인 소식의 배포 절차 정비",
+                "achievement": "공공통신 전달 — 확인 소식의 배포 절차 정비"
               }
             ]
           },
@@ -23348,8 +23357,8 @@
         },
         {
           "proposer_name": "이진아",
-          "title": "보장·불가침 문구의 법적 관계 검토",
-          "speech": "폐하, 우리 약정의 보장·불가침 문구와 제삼국 선언의 법적 관계를 검토하겠습니다.",
+          "title": "약정상 권리·의무의 법적 안내",
+          "speech": "폐하, 우리 약정의 보장·불가침 문구를 검토하고 국민에게 해당하는 권리와 의무를 설명하여 잘못된 기대를 줄이겠습니다.",
           "bonus_basis": {
             "national_fields": [
               "외교",
@@ -23371,15 +23380,15 @@
             "targets": [
               {
                 "domain": "national",
-                "target": "외교"
+                "target": "민심"
               }
             ],
             "cash_cost": 0,
             "state_updates": [
               {
                 "path": "recent_policy_results.german_polish257",
-                "value": "보장·불가침 문구의 법적 관계 검토",
-                "achievement": "보장·불가침 문구의 법적 관계 검토"
+                "value": "약정상 권리·의무의 법적 안내",
+                "achievement": "약정상 권리·의무의 법적 안내"
               }
             ]
           },
@@ -23393,11 +23402,11 @@
         {
           "proposer_name": "한도연",
           "title": "부처별 대외 설명의 일관성 확인",
-          "speech": "폐하, 군부와 외무부의 기존 약정 설명이 어긋나지 않게 조정하겠습니다.",
+          "speech": "폐하, 부처 공동 설명자료와 담당자 교육을 마련하여 국민에게 서로 다른 약정 해석을 안내하지 않도록 하겠습니다.",
           "bonus_basis": {
             "national_fields": [
               "교육",
-              "외교"
+              "민심"
             ],
             "political_faction": "친소파",
             "cooperating_countries": [],
@@ -24662,7 +24671,7 @@
     }
   },
   "runtime": {
-    "revision": 24,
+    "revision": 25,
     "seed": "5bd88434931067a87fbf69df6fb6b933529a1aab5756f89c",
     "work_items": {
       "war_events": [
@@ -24738,7 +24747,7 @@
       "field-type:전쟁2:D2": 2
     },
     "last_judgment_ids": [],
-    "prepared_events_signature": "858f4f556c83521b96abd067bc9a5b20fcb211fef8aaf8b772af282f8768e247",
+    "prepared_events_signature": "fc126bd56d308e707f9d29e2672e9aa31be13fb6a3662f8aeb6d018bf34652e2",
     "type_rolls": {}
   },
   "korea_japan_china_agreement250": {

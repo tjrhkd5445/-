@@ -107,6 +107,8 @@ def render_events(state,events=None):
                 if dialogue_errors(item.get('speech','')):raise ValueError('인물 대사에 진행자 관점 표현 혼입')
         if has_actual_opponent(e):validate_interaction(state,e)
         if len(e['choices'])!=3:raise ValueError('사건 선택지는 3개')
+        from 정책선택지검수 import validate as validate_policy_choices
+        validate_policy_choices(state,e)
         validate_reporter_first_choice(state,e)
         choices=[]
         for i,c in enumerate(e['choices'],1):

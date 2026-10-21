@@ -76,6 +76,8 @@ def validate_events(state,events,required_fields=None):
         validate_council_reporter(state,e)
         if korean_speech_errors(e['speech']):raise ValueError('한국어 보고 대사 필요')
         if len(e['choices'])!=3:raise ValueError('선택지는3개')
+        from 정책선택지검수 import validate as validate_policy_choices
+        validate_policy_choices(state,e)
         from 선택지표시 import validate_reporter_first_choice
         validate_reporter_first_choice(state,e)
         validate_interaction(state,e)
