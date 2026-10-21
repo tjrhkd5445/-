@@ -4402,21 +4402,22 @@
     "capacity_bonus_system": {
       "compression": {
         "enabled": true,
-        "effective_from": "이번 승인 이후 신규 판정",
+        "effective_from": "254턴 완료 후 승인 이후 신규 판정",
         "component_bands": {
           "0": 0,
           "1": 1,
-          "2~3": 2,
-          "4~6": 3,
-          "7~10": 4,
-          "11이상": 5
+          "2~3": 1,
+          "4~6": 2,
+          "7~10": 3,
+          "11이상": 3
         },
-        "individual_cap": 5,
-        "event_cap": 5
+        "individual_cap": 3,
+        "event_cap": 5,
+        "rebalance_version": 2
       },
       "classification": "한 보정치 한 역량·현존 목록 기반 새 분류",
       "refresh": "구성 변경 때만 계산·일반 판정 구성조회 금지",
-      "historical_results": "246턴까지 소급변경 금지",
+      "historical_results": "254턴까지 확정된 판정 소급변경 금지",
       "component_aliases": {
         "국가핵심특허·발명자 보상": "국가 연구·특허·기술사업화 체계",
         "특허·공동연구·국산기계 생산": "국가 연구·특허·기술사업화 체계"
@@ -5532,7 +5533,7 @@
     {
       "capacity_id": "1",
       "keyword": "행정·권리구제 역량",
-      "bonus": 4,
+      "bonus": 3,
       "scope": "행정·권리구제 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "민형사법체계",
@@ -5550,7 +5551,7 @@
     {
       "capacity_id": "2",
       "keyword": "감사·공정감독 역량",
-      "bonus": 3,
+      "bonus": 2,
       "scope": "감사·공정감독 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "중앙 감독·독립 심사 체계",
@@ -5565,7 +5566,7 @@
     {
       "capacity_id": "3",
       "keyword": "국가사업 집행·동원 역량",
-      "bonus": 3,
+      "bonus": 2,
       "scope": "국가사업 집행·동원 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "국가 중요사업 강제집행법",
@@ -5581,7 +5582,7 @@
     {
       "capacity_id": "count-04",
       "keyword": "기준조정·정책자료 관리 역량",
-      "bonus": 2,
+      "bonus": 1,
       "scope": "기준조정·정책자료 관리 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "국가표준조정위원회",
@@ -5595,7 +5596,7 @@
     {
       "capacity_id": "5",
       "keyword": "치안·수사 역량",
-      "bonus": 3,
+      "bonus": 2,
       "scope": "치안·수사 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "치안유지법",
@@ -5610,7 +5611,7 @@
     {
       "capacity_id": "count-06",
       "keyword": "공공정보·통신 역량",
-      "bonus": 3,
+      "bonus": 2,
       "scope": "공공정보·통신 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "영국 부설 국제해저전신선",
@@ -5626,7 +5627,7 @@
     {
       "capacity_id": "count-07",
       "keyword": "다자외교·국제분쟁 대응 역량",
-      "bonus": 4,
+      "bonus": 3,
       "scope": "다자외교·국제분쟁 대응 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "다자 주권지지 연락망",
@@ -5646,7 +5647,7 @@
     {
       "capacity_id": "8",
       "keyword": "통상·해외민간 지원 역량",
-      "bonus": 3,
+      "bonus": 2,
       "scope": "통상·해외민간 지원 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "기본 통상조약 공통 원칙",
@@ -5662,7 +5663,7 @@
     {
       "capacity_id": "count-09",
       "keyword": "영국 협력 역량",
-      "bonus": 2,
+      "bonus": 1,
       "scope": "영국 협력 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "영국 제한 상호방위 약정",
@@ -5687,7 +5688,7 @@
     {
       "capacity_id": "13",
       "keyword": "연구·기술개발 역량",
-      "bonus": 3,
+      "bonus": 2,
       "scope": "연구·기술개발 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "대전 연구신도시",
@@ -5702,7 +5703,7 @@
     {
       "capacity_id": "18",
       "keyword": "공교육·인력양성 역량",
-      "bonus": 3,
+      "bonus": 2,
       "scope": "공교육·인력양성 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "국가 공통교육과정",
@@ -5718,7 +5719,7 @@
     {
       "capacity_id": "count-13",
       "keyword": "의료·보건 역량",
-      "bonus": 2,
+      "bonus": 1,
       "scope": "의료·보건 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "농촌 공동 순회의료",
@@ -5732,7 +5733,7 @@
     {
       "capacity_id": "count-14",
       "keyword": "산업안전·재난대응 역량",
-      "bonus": 3,
+      "bonus": 2,
       "scope": "산업안전·재난대응 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "산업안전 검사망",
@@ -5747,7 +5748,7 @@
     {
       "capacity_id": "count-15",
       "keyword": "금융·통화 운영 역량",
-      "bonus": 3,
+      "bonus": 2,
       "scope": "금융·통화 운영 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "중앙은행",
@@ -5763,7 +5764,7 @@
     {
       "capacity_id": "23",
       "keyword": "군 인력양성·동원준비 역량",
-      "bonus": 3,
+      "bonus": 2,
       "scope": "군 인력양성·동원준비 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "전국 예비군 등록·동원훈련 체계",
@@ -5778,7 +5779,7 @@
     {
       "capacity_id": "24",
       "keyword": "군수생산·국산화 역량",
-      "bonus": 4,
+      "bonus": 3,
       "scope": "군수생산·국산화 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "평양·남포 육해공 합작 조병창",
@@ -5796,7 +5797,7 @@
     {
       "capacity_id": "count-18",
       "keyword": "육군 지상작전 역량",
-      "bonus": 3,
+      "bonus": 2,
       "scope": "육군 지상작전 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "육군 정예사단 편제·지속운용 체계",
@@ -5812,7 +5813,7 @@
     {
       "capacity_id": "count-19",
       "keyword": "해군·상륙작전 역량",
-      "bonus": 4,
+      "bonus": 3,
       "scope": "해군·상륙작전 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "함대 편제·지속운용 체계",
@@ -5833,7 +5834,7 @@
     {
       "capacity_id": "count-20",
       "keyword": "항공작전·운항 역량",
-      "bonus": 3,
+      "bonus": 2,
       "scope": "항공작전·운항 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "공군사관학교 교육·실습체계",
@@ -5848,7 +5849,7 @@
     {
       "capacity_id": "count-21",
       "keyword": "농림수산 생산·유통 역량",
-      "bonus": 3,
+      "bonus": 2,
       "scope": "농림수산 생산·유통 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "집산지 연계 농업 수리망",
@@ -5864,7 +5865,7 @@
     {
       "capacity_id": "count-22",
       "keyword": "산업·자원 생산 역량",
-      "bonus": 3,
+      "bonus": 2,
       "scope": "산업·자원 생산 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "문경 광업·금속·기계권",
@@ -5881,7 +5882,7 @@
     {
       "capacity_id": "count-23",
       "keyword": "교통·물류 역량",
-      "bonus": 4,
+      "bonus": 3,
       "scope": "교통·물류 활동을 실제 수행하는 명령에만 적용",
       "components": [
         "국내·국제철도 및 시베리아 연계 수송망",

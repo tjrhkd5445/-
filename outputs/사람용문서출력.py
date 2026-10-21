@@ -35,7 +35,9 @@ def render_scoreboard(s):
     return '\n'.join(lines)+'\n'
 
 def render_modifiers(s):
-    lines=['# 보정치 — 역량별 구성·점수','','현존 복구 목록을 바탕으로 사용자 승인한 새 분류입니다. 과거 전체 목록의 완전 복원은 아닙니다. 246턴까지의 결과는 소급 변경하지 않습니다.','','0개 +0 / 1개 +1 / 2~3개 +2 / 4~6개 +3 / 7~10개 +4 / 11개 이상 +5.','','개별 역량 상한 +5, 판정당 명시 역량 합계 상한 +5. 국정·파벌·황권은 별도입니다. 한 보정치는 한 역량에만 편입하고 삭제·옛 명칭·통폐합 하위명·조약 조항은 중복 집계하지 않습니다. 구성 변경 시에만 점수를 갱신하며 평소에는 명시한 역량의 저장점수만 조회합니다.','','| 역량 | 보정치 수 | 보정 |','|---|---:|---:|']
+    compression=s['rules']['capacity_bonus_system']['compression']
+    bands=' / '.join(f'{band}개 +{value}' for band,value in compression['component_bands'].items())+'.'
+    lines=['# 보정치 — 역량별 구성·점수','','현존 복구 목록을 바탕으로 사용자 승인한 새 분류입니다. 과거 전체 목록의 완전 복원은 아닙니다. 확정된 과거 판정 결과는 소급 변경하지 않습니다.','',bands,'',f'개별 역량 상한 +{compression["individual_cap"]}, 판정당 명시 역량 합계 상한 +{compression["event_cap"]}. 국정·파벌·황권은 별도입니다. 한 보정치는 한 역량에만 편입하고 삭제·옛 명칭·통폐합 하위명·조약 조항은 중복 집계하지 않습니다. 구성 변경 시에만 점수를 갱신하며 평소에는 명시한 역량의 저장점수만 조회합니다.','','| 역량 | 보정치 수 | 보정 |','|---|---:|---:|']
     for b in s['explicit_bonuses']:lines.append(f"| {b['keyword']} | {b['component_count']} | +{b['bonus']} |")
     for b in s['explicit_bonuses']:
         lines+=['','## '+b['keyword'], '']+['- '+c for c in b['components']]
