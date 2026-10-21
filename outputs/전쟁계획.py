@@ -87,10 +87,10 @@ def advance(state,project_id,grade):
     return {'target':'전쟁 단계','before':before,'after':after}
 
 
-def settle_battle(state,project_id,player_grade,front_id=None):
+def settle_battle(state,project_id,player_grade,front_id=None,tactic=None):
     project=next((p for p in state['projects'] if p['id']==project_id and p['project_type']=='war_campaign'),None)
     if not project or project['status']!='진행 중':raise ValueError('진행 중인 전쟁프로젝트 필요')
-    if project.get('fronts'):return settle_front_battle(state,project,front_id,player_grade)
+    if project.get('fronts'):return settle_front_battle(state,project,front_id,player_grade,tactic)
     defender=project.get('attacker_side','player')=='enemy'
     attacker_grade={'대성공':'대실패','성공':'실패','실패':'성공','대실패':'대성공'}[player_grade] if defender else player_grade
     before=project.get('attacker_endurance',6)
@@ -150,7 +150,7 @@ def register_front_plan(state,payload):
     return project
 
 
-def settle_front_battle(state,project,front_id,player_grade):
+def settle_front_battle(state,project,front_id,player_grade,tactic=None):
     f=next((f for f in project['fronts'] if f['id']==front_id),None)
     if f is None:raise ValueError('전선 식별자 필요')
     turn=state['period']['turn']
@@ -159,13 +159,18 @@ def settle_front_battle(state,project,front_id,player_grade):
     if before==len(f['stages']):raise ValueError('완료 전선은 전투사건 없음')
     defender=project.get('attacker_side','player')=='enemy'
     grade={'대성공':'대실패','성공':'실패','실패':'성공','대실패':'대성공'}[player_grade] if defender else player_grade
-    after=max(0,min(len(f['stages']),before+{'대실패':-1,'실패':0,'성공':1,'대성공':2}[grade]))
+    from 전쟁전술 import outcome
+    delta,loss=outcome(tactic,grade)
+    if tactic and delta>1:
+        # 추가 진군은 현재 단계에 승인된 한도까지. 미확인 수송·보급은 자동 승인하지 않는다.
+        delta=min(delta,f['stages'][before].get('approved_advance_limit',1))
+    after=max(0,min(len(f['stages']),before+delta))
     f['completed_stages']=list(range(1,after+1));f['last_battle_turn']=turn
     from 방어병력 import redistribute
     view=front_view(project,front_id);movement=redistribute(view,before,after)
     f['defender_deployment']=view['defender_deployment']
     if movement:f['last_defender_movement']=movement
-    endurance=project['attacker_endurance'];project['attacker_endurance']=max(0,endurance-{'대실패':2,'실패':1,'성공':0,'대성공':0}[grade])
+    endurance=project['attacker_endurance'];project['attacker_endurance']=max(0,endurance-loss)
     return [{'target':f['label']+' 단계','before':before,'after':after},{'target':'공유 공격자 전쟁지속력','before':endurance,'after':project['attacker_endurance']}]
 
 

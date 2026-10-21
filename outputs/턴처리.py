@@ -119,6 +119,8 @@ class TurnProcessor:
                     if not e.get('interaction_type'):
                         die=draws.roll(e['id']+':type',2) if e.get('event_kind') not in ['war'] and not e.get('actual_opponent') else None
                         e['interaction_type']=interaction_type(s,e,die)
+                from 전쟁전술 import assign
+                for event in events:assign(s,event)
                 from 부담보상 import profile
                 for event in events:
                     for choice in event['choices']:

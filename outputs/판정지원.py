@@ -42,7 +42,8 @@ def attitude_countries(state,basis,disclosed_basis=None):
 
 def mechanical_basis(state,basis,event=None):
     if is_war(event or basis):
-        return {'황권':tier(state['national']['황권'])} if basis.get('sovereign_explicit_addition') and not basis.get('national_country') else {}
+        if basis.get('sovereign_explicit_addition'):raise ValueError('전쟁 선택지에는 황권보정 사용 불가')
+        return {}
     fields=basis['national_fields']
     if len(fields)!=2 or len(set(fields))!=2:raise ValueError('서로 다른 관련 국정 두 분야 필요')
     country=basis.get('national_country')
@@ -89,7 +90,7 @@ def compare(player_die,player_bonus,opponent_die,opponent_bonus,difficulty_adjus
     ours=player_die+player_bonus+difficulty_adjustment;other=opponent_die+opponent_bonus
     return {'player_final':ours,'opponent_final':other,'margin':ours-other,'grade':grade(ours-other,opposed=True)}
 
-def compare_war(state,event,player_basis,enemy_basis,player_reviews,enemy_reviews,player_die,enemy_die,additional_budget_bonus=0,difficulty_adjustment=0):
+def compare_war(state,event,player_basis,enemy_basis,player_reviews,enemy_reviews,player_die,enemy_die,additional_budget_bonus=0,difficulty_adjustment=0,choice=None):
     """전쟁 중간 사건: 양측 국정·명시보정만. 파벌·태도·자동부정 제외. 추가예산·난이도 가감 허용."""
     from 판정유형 import validate_interaction,is_completion
     if not is_war(event) or is_completion(event):raise ValueError('전쟁 실제대항 사건 전용')
@@ -103,9 +104,12 @@ def compare_war(state,event,player_basis,enemy_basis,player_reviews,enemy_review
     enemy_named,enemy_excluded=named_bonuses(state,enemy_reviews)
     if type(additional_budget_bonus) is not int or not 0<=additional_budget_bonus<=state['rules']['additional_budget_bonus']['max_bonus_per_event']:raise ValueError('추가예산 보정 범위 오류')
     op=calculate(state,event)
+    from 전쟁전술 import select
+    tactic=select(state,event,choice)
+    if tactic:op['tactic']=tactic
     own_op=op['total'] if op['applied_to']=='player' else 0
     enemy_op=op['total'] if op['applied_to']=='enemy' else 0
-    result=compare(player_die,sum(ours.values())+sum(own_named.values())+additional_budget_bonus+own_op,enemy_die,sum(enemy.values())+sum(enemy_named.values())+enemy_op,difficulty_adjustment)
+    result=compare(player_die,sum(ours.values())+sum(own_named.values())+additional_budget_bonus+own_op+(tactic['modifier'] if tactic else 0),enemy_die,sum(enemy.values())+sum(enemy_named.values())+enemy_op,difficulty_adjustment)
     result['operation_modifier']=op
     result['grade']=war_grade(result['margin'])
     result.update(player_basic_bonuses=ours,opponent_basic_bonuses=enemy,

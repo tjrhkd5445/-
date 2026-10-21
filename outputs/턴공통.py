@@ -153,6 +153,7 @@ def validate_actions(state,actions):
         reviews=normalize_reviews(state,a.get('bonus_review',[]))
         requested=list(dict.fromkeys(a.get('named_bonuses',[])))
         if set(requested)!={x['keyword'] for x in reviews}:raise ValueError('플레이어가 명시한 역량만1회 판단해야 함')
+        if is_war(events[a['event_id']]) and a.get('sovereign'):raise ValueError('전쟁 선택지에는 황권보정 사용 불가')
         sovereign+=bool(a.get('sovereign'))
         extra=a.get('extra_cash',0)
         if type(extra) is not int or not 0<=extra<=2:raise ValueError('추가예산은0~2')
@@ -222,6 +223,11 @@ def evaluate_case(state,event,action,draws):
     if is_war(e):
         from 작전보정 import calculate
         operation=calculate(state,e,c)
+        from 전쟁전술 import select
+        tactic=select(state,e,c)
+        if tactic:
+            bonus+=tactic['modifier']
+            operation['tactic']=tactic
         if operation['applied_to']=='player':bonus+=operation['total']
     final=roll+bonus+difficulty;opponents=[];selected_opponent=None;adopted=action['choice'];applied=None
     if e['interaction_type']=='nonopposed':g=grade(final-c['dc'])
@@ -245,7 +251,7 @@ def evaluate_case(state,event,action,draws):
         plan=c['effect_plan'];cost=plan.get('cash_cost',0)
         if cost:state,_=pay(state,cost,action.get('reserve_authorized',False),action.get('debt_authorized',False))
         ident=plan.get('war_project_id') or e.get('war_project_id')
-        changes=settle_battle(state,ident,g,e.get('front_id'))
+        changes=settle_battle(state,ident,g,e.get('front_id'),tactic=tactic)
         if preparation_key:consume(state,preparation_key)
     else:
         values=[];plan=c['effect_plan'];execution_grade=g;actual_c=c
