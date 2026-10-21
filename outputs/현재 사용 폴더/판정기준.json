@@ -5527,6 +5527,37 @@
       "advance_limits": "승인 단계표 내 육상 진군 최대3단계. 연운항 첫 상륙은 하역·기지 조건 미확인으로 최대1단계. 추가 진군은 저장된 단계별 전력·보급 조건 안에서만, 첫 상륙 항공0 유지.",
       "sovereign_bonus_allowed": false,
       "sovereign_instruction": "현재 254턴부터 모든 전쟁 선택지 황권보정 금지. 일반 사건의 명시·턴당1회 규칙 유지."
+    },
+    "japan_fronts": {
+      "start_turn": 254,
+      "frequency": "매 분기 턴 종료 시 각 미완료 전역 D6 1회",
+      "territories": [
+        "윈난",
+        "광둥",
+        "후난",
+        "구이저우",
+        "광시",
+        "장시",
+        "푸젠",
+        "저장"
+      ],
+      "excluded": [
+        "후베이",
+        "상하이",
+        "홍콩",
+        "마카오"
+      ],
+      "outcomes": {
+        "1": -1,
+        "2~3": 0,
+        "4~5": 1,
+        "6": 2
+      },
+      "first_landing_limit": 1,
+      "beachhead_defeat": "0단계로 철수·다음 분기 재상륙 가능",
+      "shared_endurance_effect": 0,
+      "scope": "도시 및 연결 교통로 확보·성 전체 치안 확보 아님",
+      "source": "현재 대화 일본 전선 시안 사용자 승인"
     }
   },
   "explicit_bonuses": [
@@ -17968,8 +17999,48 @@
         "front1-battle254:player:D10": 9,
         "front1-battle254:opponent:0:D10": 4,
         "front2-battle254:player:D10": 8,
-        "front2-battle254:opponent:0:D10": 7
-      }
+        "front2-battle254:opponent:0:D10": 7,
+        "japan-front:254:southeast:D6": 3,
+        "japan-front:254:southcentral:D6": 4,
+        "japan-front:254:southwest:D6": 3
+      },
+      "japan_fronts": [
+        {
+          "front_id": "southeast",
+          "name": "동남 연안",
+          "die": 3,
+          "result": "정체",
+          "before": 0,
+          "after": 0,
+          "secured": [],
+          "current": "상륙 전",
+          "next": "닝보 상륙"
+        },
+        {
+          "front_id": "southcentral",
+          "name": "중남부",
+          "die": 4,
+          "result": "승리",
+          "before": 0,
+          "after": 1,
+          "secured": [
+            "광둥 해안 상륙"
+          ],
+          "current": "광둥 해안 상륙",
+          "next": "광저우"
+        },
+        {
+          "front_id": "southwest",
+          "name": "서남부",
+          "die": 3,
+          "result": "정체",
+          "before": 0,
+          "after": 0,
+          "secured": [],
+          "current": "상륙 전",
+          "next": "광시 해안 상륙"
+        }
+      ]
     }
   },
   "current_events": [],
@@ -22693,5 +22764,65 @@
       "사용자 확정에 따라 전투기225대/300km·폭격기76대/500km 전량 신기종 기준 적용"
     ],
     "budget_review": "기존 현금66은 초기30만명 규모 가정. 새 집결544,000명에 맞춘 동원/수송/유지비 재산정 필요·현금 자동차감/차입 없음"
+  },
+  "japan_fronts": {
+    "fronts": [
+      {
+        "id": "southeast",
+        "name": "동남 연안",
+        "territories": [
+          "저장",
+          "푸젠",
+          "장시"
+        ],
+        "route": [
+          "닝보 상륙",
+          "항저우",
+          "원저우",
+          "푸저우",
+          "샤먼",
+          "난창"
+        ],
+        "completed_stages": 0
+      },
+      {
+        "id": "southcentral",
+        "name": "중남부",
+        "territories": [
+          "광둥",
+          "후난"
+        ],
+        "route": [
+          "광둥 해안 상륙",
+          "광저우",
+          "사오관",
+          "헝양",
+          "창사"
+        ],
+        "completed_stages": 1
+      },
+      {
+        "id": "southwest",
+        "name": "서남부",
+        "territories": [
+          "광시",
+          "구이저우",
+          "윈난"
+        ],
+        "route": [
+          "광시 해안 상륙",
+          "난닝",
+          "류저우",
+          "구이린",
+          "구이양",
+          "쿤밍"
+        ],
+        "stop_stages": [
+          5,
+          6
+        ],
+        "completed_stages": 0
+      }
+    ]
   }
 }

@@ -199,6 +199,8 @@ class TurnProcessor:
             complete=not result['current_events']
             if complete:
                 result['last_completed_turn']=result['period']['turn'];result['period']['phase']='판정 완료';ledger['status']='판정 완료'
+                from 일본전선 import resolve as resolve_japan
+                resolve_japan(result)
             self._check(result,rows);self.save(result);self._documents(result,'explicit_bonuses' in preview['updates'])
             return {'status':'저장 완료','ids':rr['last_judgment_ids'],'turn_complete':complete}
     def report(self,start_report=False,turn=None):
@@ -209,7 +211,9 @@ class TurnProcessor:
             completions,periodic=automatic_reports(ledger.get('automatic',[]))
             return render_start(s,completions,periodic)
         ids=None if turn is not None else s.get('runtime',{}).get('last_judgment_ids')
-        return render_results(s,turn or s['active_ledger_turn'],judgment_ids=ids)
+        from 일본전선 import report as japan_report
+        report_turn=turn or s['active_ledger_turn']
+        return render_results(s,report_turn,judgment_ids=ids)+japan_report(s['ledger'].get(f'turn{report_turn}',{}).get('japan_fronts',[]))
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('mode',choices=['status','start','report','validate','prepare','compute','commit','sync','review_projects','declare_war','register_war_plan']);p.add_argument('--root');p.add_argument('--start-report',action='store_true');p.add_argument('--turn',type=int);p.add_argument('--input');p.add_argument('--detail',action='store_true');a=p.parse_args();t=TurnProcessor(a.root)
