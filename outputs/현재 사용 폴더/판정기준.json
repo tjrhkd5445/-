@@ -1,13 +1,13 @@
 {
   "schema_version": "recovery-246-v1",
   "period": {
-    "turn": 253,
+    "turn": 254,
     "year": 1933,
-    "quarter": 1,
-    "phase": "판정 완료"
+    "quarter": 2,
+    "phase": "선택 대기"
   },
   "last_completed_turn": 253,
-  "active_ledger_turn": 253,
+  "active_ledger_turn": 254,
   "score_ceiling": 500,
   "national": {
     "황권": 402,
@@ -15,12 +15,12 @@
     "민심": 478,
     "농림수산": 192,
     "산업·상업": 497,
-    "현금": 8,
+    "현금": 10,
     "육군": 314,
     "기술": 410,
     "해군": 280,
     "교육": 352,
-    "공군": 204
+    "공군": 207
   },
   "reserve": {
     "score": 0,
@@ -157,7 +157,7 @@
     },
     {
       "country": "중화민국",
-      "attitude": 69,
+      "attitude": 0,
       "scores": {
         "육군": 235,
         "민심": 119,
@@ -342,7 +342,7 @@
       "기술": 0.75,
       "해군": 0.5,
       "교육": 0.5,
-      "공군": 0.0
+      "공군": 0.75
     },
     "foreign_national": {
       "미국": {
@@ -484,10 +484,10 @@
       "field": "공군",
       "project_type": "recurring_training",
       "status": "진행 중",
-      "due": "1933년2분기",
+      "due": "1934년2분기",
       "last_evaluation": {
-        "turn": 250,
-        "grade": "대성공"
+        "turn": 254,
+        "grade": "초성공"
       },
       "saved_bonus_assessment": [
         {
@@ -518,6 +518,3265 @@
         "automatic_sovereign": false
       },
       "saved_bonus_signature": "e9b0b1b837e9843630dbddb931d07537f783a90bfe4644aa002a09c9e629ea7c"
+    },
+    {
+      "id": "war-254-project",
+      "name": "중화민국 전쟁",
+      "field": "전",
+      "project_type": "war_campaign",
+      "status": "진행 중",
+      "enemy": "중화민국",
+      "enemy_country": "중화민국",
+      "final_goal": "북부 합의 영향권의 핵심 거점·수송축 확보와 직접통치 또는 종속정부 수립 조건 성립",
+      "critical_objectives": [
+        "전쟁1 최종목표",
+        "전쟁2 최종목표"
+      ],
+      "route": [
+        "산하이관 육상전선·화북/서부",
+        "연운항 상륙전선·화중/쓰촨"
+      ],
+      "stages": [],
+      "completed_stages": [],
+      "fronts": [
+        {
+          "id": "front1",
+          "label": "전쟁1",
+          "name": "산하이관 육상전선·화북/서부",
+          "final_goal": "전쟁1 최종목표",
+          "route": [
+            "산하이관·친황다오",
+            "탕산·톈진",
+            "베이핑",
+            "바오딩·스자좡",
+            "타이위안·산시",
+            "더저우·지난",
+            "산둥 잔여거점·칭다오 경계",
+            "정저우·허난",
+            "시안·관중",
+            "바오지·란저우",
+            "칭하이·허시회랑",
+            "하미·투루판·우루무치"
+          ],
+          "stages": [
+            {
+              "number": 1,
+              "objective": "산하이관·친황다오",
+              "critical_objectives": [],
+              "completion_condition": "산하이관·친황다오의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "해군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "관문·협로",
+                "kind": "관문·협로",
+                "attacker_modifier": -2,
+                "tank_factor": 0.25
+              },
+              "forces": {
+                "player": {
+                  "divisions": 20,
+                  "personnel": 216000,
+                  "ships": {
+                    "전함": 1,
+                    "장갑순양함": 1,
+                    "순양함": 5,
+                    "구축함": 17,
+                    "경비정": 8
+                  },
+                  "aircraft": {
+                    "전투기": 72,
+                    "폭격기": 24
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 8,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 12,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 60000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 72
+                    },
+                    "bomber": {
+                      "new": 24
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 7,
+                  "personnel": 80000,
+                  "ships": {
+                    "구축함": 4,
+                    "순양함": 1
+                  },
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 24,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front1-p-1"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front1-e-1"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "만주 진저우 방면 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "진저우"
+              },
+              "planning_air_distance_km": 203,
+              "baseline_turn": 254
+            },
+            {
+              "number": 2,
+              "objective": "탕산·톈진",
+              "critical_objectives": [],
+              "completion_condition": "탕산·톈진의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "해군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "도시",
+                "kind": "도시",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 20,
+                  "personnel": 216000,
+                  "ships": {
+                    "전함": 1,
+                    "장갑순양함": 1,
+                    "순양함": 5,
+                    "구축함": 17,
+                    "경비정": 8
+                  },
+                  "aircraft": {
+                    "전투기": 72,
+                    "폭격기": 24
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 8,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 12,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 60000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 72
+                    },
+                    "bomber": {
+                      "new": 24
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 8,
+                  "personnel": 90000,
+                  "ships": {
+                    "구축함": 4,
+                    "순양함": 1
+                  },
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 24,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front1-p-2"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front1-e-2"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "산해관 관문 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "진저우"
+              },
+              "planning_air_distance_km": 287,
+              "baseline_turn": 255
+            },
+            {
+              "number": 3,
+              "objective": "베이핑",
+              "critical_objectives": [],
+              "completion_condition": "베이핑의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "도시",
+                "kind": "도시",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 18,
+                  "personnel": 196000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 72,
+                    "폭격기": 24
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 8,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 10,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 80000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 72
+                    },
+                    "bomber": {
+                      "new": 24
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 9,
+                  "personnel": 100000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 24,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front1-p-3"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front1-e-3"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "톈진 도시·항만 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "진저우"
+              },
+              "planning_air_distance_km": 132,
+              "baseline_turn": 256
+            },
+            {
+              "number": 4,
+              "objective": "바오딩·스자좡",
+              "critical_objectives": [],
+              "completion_condition": "바오딩·스자좡의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "도시",
+                "kind": "도시",
+                "attacker_modifier": -1,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 18,
+                  "personnel": 196000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 72,
+                    "폭격기": 24
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 8,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 10,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 80000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 72
+                    },
+                    "bomber": {
+                      "new": 24
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 6,
+                  "personnel": 70000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 24,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front1-p-4"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front1-e-4"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "베이핑 권역 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "진저우"
+              },
+              "planning_air_distance_km": 316,
+              "baseline_turn": 257
+            },
+            {
+              "number": 5,
+              "objective": "타이위안·산시",
+              "critical_objectives": [],
+              "completion_condition": "타이위안·산시의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "분지·협로",
+                "kind": "분지·협로",
+                "attacker_modifier": -2,
+                "tank_factor": 0.25
+              },
+              "forces": {
+                "player": {
+                  "divisions": 18,
+                  "personnel": 196000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 72,
+                    "폭격기": 24
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 8,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 10,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 80000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 72
+                    },
+                    "bomber": {
+                      "new": 24
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 5,
+                  "personnel": 60000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 24,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front1-p-5"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front1-e-5"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "스자좡 교통결절 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "진저우"
+              },
+              "planning_air_distance_km": 207,
+              "baseline_turn": 258
+            },
+            {
+              "number": 6,
+              "objective": "더저우·지난",
+              "critical_objectives": [],
+              "completion_condition": "더저우·지난의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "도시",
+                "kind": "도시",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 18,
+                  "personnel": 196000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 72,
+                    "폭격기": 24
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 8,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 10,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 80000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 72
+                    },
+                    "bomber": {
+                      "new": 24
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 5,
+                  "personnel": 60000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 24,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front1-p-6"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front1-e-6"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "타이위안 권역 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "진저우"
+              },
+              "planning_air_distance_km": 512,
+              "baseline_turn": 259
+            },
+            {
+              "number": 7,
+              "objective": "산둥 잔여거점·칭다오 경계",
+              "critical_objectives": [],
+              "completion_condition": "산둥 잔여거점·칭다오 경계의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "해군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "구릉",
+                "kind": "구릉",
+                "attacker_modifier": -1,
+                "tank_factor": 0.75
+              },
+              "forces": {
+                "player": {
+                  "divisions": 18,
+                  "personnel": 196000,
+                  "ships": {
+                    "전함": 1,
+                    "장갑순양함": 1,
+                    "순양함": 5,
+                    "구축함": 17,
+                    "경비정": 8
+                  },
+                  "aircraft": {
+                    "전투기": 72,
+                    "폭격기": 24
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 8,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 10,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 80000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 72
+                    },
+                    "bomber": {
+                      "new": 24
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 5,
+                  "personnel": 60000,
+                  "ships": {
+                    "구축함": 4,
+                    "순양함": 1
+                  },
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 24,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front1-p-7"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front1-e-7"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "지난 권역 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "진저우"
+              },
+              "planning_air_distance_km": 315,
+              "baseline_turn": 260
+            },
+            {
+              "number": 8,
+              "objective": "정저우·허난",
+              "critical_objectives": [],
+              "completion_condition": "정저우·허난의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "도시",
+                "kind": "도시",
+                "attacker_modifier": -1,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 18,
+                  "personnel": 196000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 72,
+                    "폭격기": 24
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 8,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 10,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 80000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 72
+                    },
+                    "bomber": {
+                      "new": 24
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 5,
+                  "personnel": 50000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 24,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front1-p-8"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front1-e-8"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "칭다오 외곽 중국 측 지역 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "진저우"
+              },
+              "planning_air_distance_km": 723,
+              "baseline_turn": 261
+            },
+            {
+              "number": 9,
+              "objective": "시안·관중",
+              "critical_objectives": [],
+              "completion_condition": "시안·관중의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "도시",
+                "kind": "도시",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 16,
+                  "personnel": 172000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 48,
+                    "폭격기": 24
+                  },
+                  "tanks": 144,
+                  "standing_divisions": 6,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 10,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 104000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 48
+                    },
+                    "bomber": {
+                      "new": 24
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 5,
+                  "personnel": 50000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 6,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front1-p-9"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front1-e-9"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "정저우·허난 중부 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "진저우"
+              },
+              "planning_air_distance_km": 518,
+              "baseline_turn": 262
+            },
+            {
+              "number": 10,
+              "objective": "바오지·란저우",
+              "critical_objectives": [],
+              "completion_condition": "바오지·란저우의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "하천·협로",
+                "kind": "하천·협로",
+                "attacker_modifier": -2,
+                "tank_factor": 0.25
+              },
+              "forces": {
+                "player": {
+                  "divisions": 14,
+                  "personnel": 152000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 48,
+                    "폭격기": 24
+                  },
+                  "tanks": 144,
+                  "standing_divisions": 6,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 8,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 124000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 48
+                    },
+                    "bomber": {
+                      "new": 24
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 4,
+                  "personnel": 40000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 6,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front1-p-10"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front1-e-10"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "시안·관중 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "진저우"
+              },
+              "planning_air_distance_km": 602,
+              "baseline_turn": 263
+            },
+            {
+              "number": 11,
+              "objective": "칭하이·허시회랑",
+              "critical_objectives": [],
+              "completion_condition": "칭하이·허시회랑의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "사막·장거리축",
+                "kind": "사막·장거리축",
+                "attacker_modifier": -2,
+                "tank_factor": 0.25
+              },
+              "forces": {
+                "player": {
+                  "divisions": 12,
+                  "personnel": 128000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 36,
+                    "폭격기": 12
+                  },
+                  "tanks": 72,
+                  "standing_divisions": 4,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 8,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 148000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 36
+                    },
+                    "bomber": {
+                      "new": 12
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 3,
+                  "personnel": 30000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 6,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front1-p-11"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front1-e-11"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "란저우·간쑤 중심 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "진저우"
+              },
+              "planning_air_distance_km": 745,
+              "baseline_turn": 264
+            },
+            {
+              "number": 12,
+              "objective": "하미·투루판·우루무치",
+              "critical_objectives": [
+                "전쟁1 최종목표"
+              ],
+              "completion_condition": "하미·투루판·우루무치의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "산지·도시",
+                "kind": "산지·도시",
+                "attacker_modifier": -2,
+                "tank_factor": 0.25
+              },
+              "forces": {
+                "player": {
+                  "divisions": 12,
+                  "personnel": 128000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 36,
+                    "폭격기": 12
+                  },
+                  "tanks": 72,
+                  "standing_divisions": 4,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 8,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 148000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 36
+                    },
+                    "bomber": {
+                      "new": 12
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 3,
+                  "personnel": 30000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 6,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front1-p-12"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front1-e-12"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "허시회랑·주취안 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "진저우"
+              },
+              "planning_air_distance_km": 1211,
+              "baseline_turn": 265
+            }
+          ],
+          "airfields": [
+            {
+              "id": "front1-p-1",
+              "name": "만주 진저우 방면 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 1,
+              "available_through_stage": 1,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "1": 203
+              },
+              "planning_condition": "단계 진입 전 이전 거점 확보·전투기장 복구 운영을 확인. 현재 소유/개설을 뜻하지 않음",
+              "coordinates_approx": [
+                41.1,
+                121.13
+              ]
+            },
+            {
+              "id": "front1-e-1",
+              "name": "산해관 관문 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 1,
+              "available_through_stage": 1,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "1": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front1-p-2",
+              "name": "산해관 관문 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 2,
+              "available_through_stage": 2,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "2": 287
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                40.0,
+                119.75
+              ]
+            },
+            {
+              "id": "front1-e-2",
+              "name": "톈진 도시·항만 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 2,
+              "available_through_stage": 2,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "2": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front1-p-3",
+              "name": "톈진 도시·항만 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 3,
+              "available_through_stage": 3,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "3": 132
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                39.13,
+                117.2
+              ]
+            },
+            {
+              "id": "front1-e-3",
+              "name": "베이핑 권역 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 3,
+              "available_through_stage": 3,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "3": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front1-p-4",
+              "name": "베이핑 권역 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 4,
+              "available_through_stage": 4,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "4": 316
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                39.9,
+                116.4
+              ]
+            },
+            {
+              "id": "front1-e-4",
+              "name": "스자좡 교통결절 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 4,
+              "available_through_stage": 4,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "4": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front1-p-5",
+              "name": "스자좡 교통결절 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 5,
+              "available_through_stage": 5,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "5": 207
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                38.04,
+                114.51
+              ]
+            },
+            {
+              "id": "front1-e-5",
+              "name": "타이위안 권역 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 5,
+              "available_through_stage": 5,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "5": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front1-p-6",
+              "name": "타이위안 권역 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 6,
+              "available_through_stage": 6,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "6": 512
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                37.87,
+                112.55
+              ]
+            },
+            {
+              "id": "front1-e-6",
+              "name": "지난 권역 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 6,
+              "available_through_stage": 6,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "6": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front1-p-7",
+              "name": "지난 권역 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 7,
+              "available_through_stage": 7,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "7": 315
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                36.65,
+                117.12
+              ]
+            },
+            {
+              "id": "front1-e-7",
+              "name": "칭다오 외곽 중국 측 지역 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 7,
+              "available_through_stage": 7,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "7": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front1-p-8",
+              "name": "칭다오 외곽 중국 측 지역 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 8,
+              "available_through_stage": 8,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "8": 723
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                36.28,
+                120.02
+              ]
+            },
+            {
+              "id": "front1-e-8",
+              "name": "정저우·허난 중부 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 8,
+              "available_through_stage": 8,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "8": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front1-p-9",
+              "name": "정저우·허난 중부 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 9,
+              "available_through_stage": 9,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "9": 518
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                34.75,
+                113.63
+              ]
+            },
+            {
+              "id": "front1-e-9",
+              "name": "시안·관중 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 9,
+              "available_through_stage": 9,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "9": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front1-p-10",
+              "name": "시안·관중 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 10,
+              "available_through_stage": 10,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "10": 602
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                34.34,
+                108.94
+              ]
+            },
+            {
+              "id": "front1-e-10",
+              "name": "란저우·간쑤 중심 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 10,
+              "available_through_stage": 10,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "10": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front1-p-11",
+              "name": "란저우·간쑤 중심 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 11,
+              "available_through_stage": 11,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "11": 745
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                36.06,
+                103.83
+              ]
+            },
+            {
+              "id": "front1-e-11",
+              "name": "허시회랑·주취안 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 11,
+              "available_through_stage": 11,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "11": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front1-p-12",
+              "name": "허시회랑·주취안 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 12,
+              "available_through_stage": 12,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "12": 1211
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                39.73,
+                98.49
+              ]
+            },
+            {
+              "id": "front1-e-12",
+              "name": "우루무치·북부 종전목표 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 12,
+              "available_through_stage": 12,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "12": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            }
+          ],
+          "completed_stages": [],
+          "allocation": {
+            "standing_divisions": 8,
+            "reserve_divisions": 18,
+            "marines": 0,
+            "combat_personnel": 276000,
+            "support_personnel": null,
+            "total_personnel": 276000,
+            "personnel_scope": "지정 보병사단 정원만·별도지원 인원 미포함",
+            "division_count": 26,
+            "tanks": 180,
+            "fighters": 108,
+            "bombers": 36,
+            "assembly_location": "진저우",
+            "fleets": [
+              "1함대"
+            ],
+            "ships": {
+              "전함": 1,
+              "장갑순양함": 1,
+              "순양함": 5,
+              "구축함": 17,
+              "경비정": 8
+            }
+          },
+          "defender_deployment": {
+            "remaining_by_stage": {
+              "1": 80000,
+              "2": 90000,
+              "3": 100000,
+              "4": 70000,
+              "5": 60000,
+              "6": 60000,
+              "7": 60000,
+              "8": 50000,
+              "9": 50000,
+              "10": 40000,
+              "11": 30000,
+              "12": 30000
+            },
+            "reinforcements_by_stage": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0
+            },
+            "initial_total": 720000,
+            "unavailable_personnel": 0,
+            "peace_remaining_personnel": 0
+          }
+        },
+        {
+          "id": "front2",
+          "label": "전쟁2",
+          "name": "연운항 상륙전선·화중/쓰촨",
+          "final_goal": "전쟁2 최종목표",
+          "route": [
+            "연운항(하이저우) 상륙",
+            "쉬저우",
+            "장쑤 북부·양저우",
+            "난징·장쑤 핵심권",
+            "허페이·안칭",
+            "샹양·후베이 북부",
+            "우한",
+            "이창",
+            "충칭·동쓰촨",
+            "청두",
+            "쓰촨 잔여거점 항복·통치 인계"
+          ],
+          "stages": [
+            {
+              "number": 1,
+              "objective": "연운항(하이저우) 상륙",
+              "critical_objectives": [],
+              "completion_condition": "선행84,000명·전차72대의 교두보 확보와 하역장 운영. 나머지184,000명은 후속제대. 후속 수송 완료를 자동 인정하지 않음",
+              "military_fields": [
+                "육군",
+                "해군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "해안",
+                "kind": "해안",
+                "attacker_modifier": -1,
+                "tank_factor": 1
+              },
+              "forces": {
+                "player": {
+                  "divisions": 8,
+                  "personnel": 84000,
+                  "ships": {
+                    "전함": 3,
+                    "장갑순양함": 3,
+                    "순양함": 10,
+                    "구축함": 34,
+                    "경비정": 16
+                  },
+                  "aircraft": {
+                    "전투기": 108,
+                    "폭격기": 36
+                  },
+                  "tanks": 72,
+                  "standing_divisions": 6,
+                  "marine_divisions": 2,
+                  "reserve_divisions": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 184000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 108
+                    },
+                    "bomber": {
+                      "new": 36
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 5,
+                  "personnel": 60000,
+                  "ships": {
+                    "구축함": 4,
+                    "순양함": 1
+                  },
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 24,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front2-p-1"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front2-e-1"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "연운항 교두보 임시 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "인천",
+                "transport_requirement": "선행84,000명·전차72대 및 군수품 수송·호위·하역능력 확보가 이 안의 준비 목표. 전투함을 수송선으로 간주하지 않음. 개전 전 해당 용량 확인 필요"
+              },
+              "planning_air_distance_km": 30,
+              "baseline_turn": 254
+            },
+            {
+              "number": 2,
+              "objective": "쉬저우",
+              "critical_objectives": [],
+              "completion_condition": "쉬저우의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "도시",
+                "kind": "도시",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 15,
+                  "personnel": 158000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 96,
+                    "폭격기": 36
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 6,
+                  "marine_divisions": 1,
+                  "reserve_divisions": 8,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 110000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 96
+                    },
+                    "bomber": {
+                      "new": 36
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 5,
+                  "personnel": 50000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 24,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front2-p-2"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front2-e-2"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "하이저우 연안권 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "인천"
+              },
+              "planning_air_distance_km": 226,
+              "baseline_turn": 255
+            },
+            {
+              "number": 3,
+              "objective": "장쑤 북부·양저우",
+              "critical_objectives": [],
+              "completion_condition": "장쑤 북부·양저우의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "해군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "수로 교차",
+                "kind": "수로 교차",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 21,
+                  "personnel": 222000,
+                  "ships": {
+                    "전함": 3,
+                    "장갑순양함": 3,
+                    "순양함": 10,
+                    "구축함": 34,
+                    "경비정": 16
+                  },
+                  "aircraft": {
+                    "전투기": 96,
+                    "폭격기": 36
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 8,
+                  "marine_divisions": 1,
+                  "reserve_divisions": 12,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 46000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 96
+                    },
+                    "bomber": {
+                      "new": 36
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 4,
+                  "personnel": 40000,
+                  "ships": {
+                    "구축함": 4,
+                    "순양함": 1
+                  },
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 24,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front2-p-3"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front2-e-3"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "쉬저우 결절 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "인천"
+              },
+              "planning_air_distance_km": 352,
+              "baseline_turn": 256
+            },
+            {
+              "number": 4,
+              "objective": "난징·장쑤 핵심권",
+              "critical_objectives": [],
+              "completion_condition": "난징·장쑤 핵심권의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "대하 도하·도시",
+                "kind": "대하 도하·도시",
+                "attacker_modifier": -3,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 21,
+                  "personnel": 222000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 96,
+                    "폭격기": 36
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 8,
+                  "marine_divisions": 1,
+                  "reserve_divisions": 12,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 46000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 96
+                    },
+                    "bomber": {
+                      "new": 36
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 5,
+                  "personnel": 50000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 24,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front2-p-4"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front2-e-4"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "양저우·운하 북안 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "인천"
+              },
+              "planning_air_distance_km": 83,
+              "baseline_turn": 257
+            },
+            {
+              "number": 5,
+              "objective": "허페이·안칭",
+              "critical_objectives": [],
+              "completion_condition": "허페이·안칭의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "대하 강변",
+                "kind": "대하 강변",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 21,
+                  "personnel": 222000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 96,
+                    "폭격기": 36
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 8,
+                  "marine_divisions": 1,
+                  "reserve_divisions": 12,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 46000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 96
+                    },
+                    "bomber": {
+                      "new": 36
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 5,
+                  "personnel": 50000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 24,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front2-p-5"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front2-e-5"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "난징·장쑤 핵심권 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "인천"
+              },
+              "planning_air_distance_km": 284,
+              "baseline_turn": 258
+            },
+            {
+              "number": 6,
+              "objective": "샹양·후베이 북부",
+              "critical_objectives": [],
+              "completion_condition": "샹양·후베이 북부의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "하천·도시",
+                "kind": "하천·도시",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 18,
+                  "personnel": 196000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 96,
+                    "폭격기": 36
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 8,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 10,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 72000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 96
+                    },
+                    "bomber": {
+                      "new": 36
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 4,
+                  "personnel": 40000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 24,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front2-p-6"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front2-e-6"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "안칭·안후이 강변 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "인천"
+              },
+              "planning_air_distance_km": 596,
+              "baseline_turn": 259
+            },
+            {
+              "number": 7,
+              "objective": "우한",
+              "critical_objectives": [],
+              "completion_condition": "우한의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "대하 도하·도시",
+                "kind": "대하 도하·도시",
+                "attacker_modifier": -3,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 18,
+                  "personnel": 196000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 96,
+                    "폭격기": 36
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 8,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 10,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 72000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 96
+                    },
+                    "bomber": {
+                      "new": 36
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 5,
+                  "personnel": 50000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 24,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front2-p-7"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front2-e-7"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "샹양 북후베이 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "인천"
+              },
+              "planning_air_distance_km": 313,
+              "baseline_turn": 260
+            },
+            {
+              "number": 8,
+              "objective": "이창",
+              "critical_objectives": [],
+              "completion_condition": "이창의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "협곡 입구",
+                "kind": "협곡 입구",
+                "attacker_modifier": -2,
+                "tank_factor": 0.25
+              },
+              "forces": {
+                "player": {
+                  "divisions": 18,
+                  "personnel": 196000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 96,
+                    "폭격기": 36
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 8,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 10,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 72000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 96
+                    },
+                    "bomber": {
+                      "new": 36
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 4,
+                  "personnel": 40000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 24,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front2-p-8"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front2-e-8"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "우한 권역 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "인천"
+              },
+              "planning_air_distance_km": 346,
+              "baseline_turn": 261
+            },
+            {
+              "number": 9,
+              "objective": "충칭·동쓰촨",
+              "critical_objectives": [],
+              "completion_condition": "충칭·동쓰촨의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "산지·하천",
+                "kind": "산지·하천",
+                "attacker_modifier": -3,
+                "tank_factor": 0.25
+              },
+              "forces": {
+                "player": {
+                  "divisions": 14,
+                  "personnel": 152000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 72,
+                    "폭격기": 24
+                  },
+                  "tanks": 72,
+                  "standing_divisions": 6,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 8,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 116000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 72
+                    },
+                    "bomber": {
+                      "new": 24
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 4,
+                  "personnel": 40000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 6,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front2-p-9"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front2-e-9"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "이창·서후베이 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "인천"
+              },
+              "planning_air_distance_km": 567,
+              "baseline_turn": 262
+            },
+            {
+              "number": 10,
+              "objective": "청두",
+              "critical_objectives": [],
+              "completion_condition": "청두의 핵심거점·연결 수송축 확보 및 후방 유지. 미확보 전구 병행목표는 같은 단계 내 분견대 운용·완료 전 진척 금지",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "분지·도시",
+                "kind": "분지·도시",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 14,
+                  "personnel": 152000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 72,
+                    "폭격기": 24
+                  },
+                  "tanks": 72,
+                  "standing_divisions": 6,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 8,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 116000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 72
+                    },
+                    "bomber": {
+                      "new": 24
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 3,
+                  "personnel": 30000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 6,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front2-p-10"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front2-e-10"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "충칭·동쓰촨 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "인천"
+              },
+              "planning_air_distance_km": 317,
+              "baseline_turn": 263
+            },
+            {
+              "number": 11,
+              "objective": "쓰촨 잔여거점 항복·통치 인계",
+              "critical_objectives": [
+                "전쟁2 최종목표"
+              ],
+              "completion_condition": "쓰촨 잔여 중국군 지휘거점 항복·통치 인계의 군사적 조건 확보. 정식 강화협상은 전쟁 종료 다음 턴",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "산악 협로",
+                "kind": "산악 협로",
+                "attacker_modifier": -3,
+                "tank_factor": 0.25
+              },
+              "forces": {
+                "player": {
+                  "divisions": 14,
+                  "personnel": 152000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 72,
+                    "폭격기": 24
+                  },
+                  "tanks": 72,
+                  "standing_divisions": 6,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 8,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 116000,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 72
+                    },
+                    "bomber": {
+                      "new": 24
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 3,
+                  "personnel": 30000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 12,
+                    "폭격기": 6
+                  },
+                  "tanks": 6,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "model": "new",
+                  "base_ids": [
+                    "front2-p-11"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front2-e-11"
+                  ]
+                }
+              },
+              "logistics": {
+                "supply_hub": "청두 분지 확보 후 전방 전투기장",
+                "condition": "선행 확보거점에서 보급로가 연결될 것",
+                "route_check": "철도/수운 존재·용량을 실제 확인. 미연결 구간은 도로·수레·동물운송을 검증",
+                "separate_difficulty": 0,
+                "assembly_origin": "인천"
+              },
+              "planning_air_distance_km": 321,
+              "baseline_turn": 264
+            }
+          ],
+          "airfields": [
+            {
+              "id": "front2-p-1",
+              "name": "연운항 교두보 임시 전투기장",
+              "side": "player",
+              "available_from_stage": 1,
+              "available_through_stage": 1,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": false,
+              "distance_km_by_stage": {
+                "1": 30
+              },
+              "planning_condition": "첫 상륙 단계에는 미확보·공군 지원 불가. 항공모함 보유를 가정하지 않음",
+              "coordinates_approx": [
+                34.26,
+                117.19
+              ]
+            },
+            {
+              "id": "front2-e-1",
+              "name": "하이저우 연안권 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 1,
+              "available_through_stage": 1,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "1": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front2-p-2",
+              "name": "하이저우 연안권 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 2,
+              "available_through_stage": 2,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "2": 226
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                34.6,
+                119.2
+              ]
+            },
+            {
+              "id": "front2-e-2",
+              "name": "쉬저우 결절 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 2,
+              "available_through_stage": 2,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "2": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front2-p-3",
+              "name": "쉬저우 결절 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 3,
+              "available_through_stage": 3,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "3": 352
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                34.26,
+                117.19
+              ]
+            },
+            {
+              "id": "front2-e-3",
+              "name": "양저우·운하 북안 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 3,
+              "available_through_stage": 3,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "3": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front2-p-4",
+              "name": "양저우·운하 북안 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 4,
+              "available_through_stage": 4,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "4": 83
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                32.39,
+                119.42
+              ]
+            },
+            {
+              "id": "front2-e-4",
+              "name": "난징·장쑤 핵심권 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 4,
+              "available_through_stage": 4,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "4": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front2-p-5",
+              "name": "난징·장쑤 핵심권 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 5,
+              "available_through_stage": 5,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "5": 284
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                32.06,
+                118.8
+              ]
+            },
+            {
+              "id": "front2-e-5",
+              "name": "안칭·안후이 강변 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 5,
+              "available_through_stage": 5,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "5": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front2-p-6",
+              "name": "안칭·안후이 강변 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 6,
+              "available_through_stage": 6,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "6": 596
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                30.54,
+                117.06
+              ]
+            },
+            {
+              "id": "front2-e-6",
+              "name": "샹양 북후베이 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 6,
+              "available_through_stage": 6,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "6": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front2-p-7",
+              "name": "샹양 북후베이 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 7,
+              "available_through_stage": 7,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "7": 313
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                32.01,
+                112.12
+              ]
+            },
+            {
+              "id": "front2-e-7",
+              "name": "우한 권역 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 7,
+              "available_through_stage": 7,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "7": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front2-p-8",
+              "name": "우한 권역 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 8,
+              "available_through_stage": 8,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "8": 346
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                30.59,
+                114.3
+              ]
+            },
+            {
+              "id": "front2-e-8",
+              "name": "이창·서후베이 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 8,
+              "available_through_stage": 8,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "8": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front2-p-9",
+              "name": "이창·서후베이 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 9,
+              "available_through_stage": 9,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "9": 567
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                30.69,
+                111.29
+              ]
+            },
+            {
+              "id": "front2-e-9",
+              "name": "충칭·동쓰촨 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 9,
+              "available_through_stage": 9,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "9": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front2-p-10",
+              "name": "충칭·동쓰촨 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 10,
+              "available_through_stage": 10,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "10": 317
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                29.56,
+                106.55
+              ]
+            },
+            {
+              "id": "front2-e-10",
+              "name": "청두 분지 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 10,
+              "available_through_stage": 10,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "10": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            },
+            {
+              "id": "front2-p-11",
+              "name": "청두 분지 확보 후 전방 전투기장",
+              "side": "player",
+              "available_from_stage": 11,
+              "available_through_stage": 11,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "distance_km_by_stage": {
+                "11": 321
+              },
+              "planning_condition": "앞 단계 확보지역에서 실제 전투기장 운영 및 복합목표 지원거리 확인 후 사용·거리 수치는 계획용 추정",
+              "coordinates_approx": [
+                30.57,
+                104.07
+              ]
+            },
+            {
+              "id": "front2-e-11",
+              "name": "광위안 북부 출구 방어 전투기장",
+              "side": "enemy",
+              "available_from_stage": 11,
+              "available_through_stage": 11,
+              "supported_types": [
+                "fighter"
+              ],
+              "operational": true,
+              "radius_km": {
+                "fighter": 180,
+                "bomber": 300
+              },
+              "distance_km_by_stage": {
+                "11": 40
+              },
+              "planning_condition": "계획용 현지 기지 추정·기체는 동일 전구 풀의 재배치"
+            }
+          ],
+          "completed_stages": [],
+          "allocation": {
+            "standing_divisions": 8,
+            "reserve_divisions": 16,
+            "marines": 2,
+            "combat_personnel": 268000,
+            "support_personnel": null,
+            "total_personnel": 268000,
+            "personnel_scope": "지정 보병·해병사단 정원만·별도지원 인원 미포함",
+            "division_count": 26,
+            "tanks": 180,
+            "fighters": 108,
+            "bombers": 36,
+            "assembly_location": "인천",
+            "fleets": [
+              "2함대",
+              "3함대"
+            ],
+            "ships": {
+              "전함": 3,
+              "장갑순양함": 3,
+              "순양함": 10,
+              "구축함": 34,
+              "경비정": 16
+            }
+          },
+          "defender_deployment": {
+            "remaining_by_stage": {
+              "1": 60000,
+              "2": 50000,
+              "3": 40000,
+              "4": 50000,
+              "5": 50000,
+              "6": 40000,
+              "7": 50000,
+              "8": 40000,
+              "9": 40000,
+              "10": 30000,
+              "11": 30000
+            },
+            "reinforcements_by_stage": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0,
+              "10": 0,
+              "11": 0
+            },
+            "initial_total": 480000,
+            "unavailable_personnel": 0,
+            "peace_remaining_personnel": 0
+          }
+        }
+      ],
+      "attacker_side": "player",
+      "attacker_endurance": 6,
+      "start_turn": 254,
+      "plan_source": "플레이어·대신 협의 확정",
+      "user_instruction": "사용자 확정:254턴 시작 시 선전포고한 것으로 처리하고 승인 전선1·2 즉시 투입. 전쟁 문서 신규생성 없이 대화 보고.",
+      "airfields": [],
+      "enemy_national_scores": null,
+      "fixed_enemy_bonus_review": [],
+      "document_file": null,
+      "enemy_force_estimate": {},
+      "assembly_order_id": "china-assembly252",
+      "preparation_scope": "china-war-planning250",
+      "equipment_rule_version": 1,
+      "equipment_pools": {
+        "player": {
+          "available_stock": {
+            "tanks": 383,
+            "ships": {
+              "전함": 4,
+              "순양함": 15,
+              "구축함": 51,
+              "경비정": 24,
+              "장갑순양함": 4
+            },
+            "aircraft": {
+              "전투기": 225,
+              "폭격기": 76
+            },
+            "aircraft_models": {
+              "fighter": {
+                "new": 225
+              },
+              "bomber": {
+                "new": 76
+              }
+            }
+          },
+          "fronts": {
+            "front1": {
+              "tanks": 180,
+              "ships": {
+                "전함": 1,
+                "장갑순양함": 1,
+                "순양함": 5,
+                "구축함": 17,
+                "경비정": 8
+              },
+              "aircraft": {
+                "전투기": 108,
+                "폭격기": 36
+              },
+              "aircraft_models": {
+                "fighter": {
+                  "new": 108
+                },
+                "bomber": {
+                  "new": 36
+                }
+              }
+            },
+            "front2": {
+              "tanks": 180,
+              "ships": {
+                "전함": 3,
+                "장갑순양함": 3,
+                "순양함": 10,
+                "구축함": 34,
+                "경비정": 16
+              },
+              "aircraft": {
+                "전투기": 108,
+                "폭격기": 36
+              },
+              "aircraft_models": {
+                "fighter": {
+                  "new": 108
+                },
+                "bomber": {
+                  "new": 36
+                }
+              }
+            }
+          }
+        },
+        "enemy": {
+          "available_stock": {
+            "tanks": 72,
+            "ships": {
+              "순양함": 2,
+              "구축함": 8
+            },
+            "aircraft": {
+              "전투기": 60,
+              "폭격기": 24
+            }
+          },
+          "fronts": {
+            "front1": {
+              "tanks": 48,
+              "ships": {
+                "순양함": 1,
+                "구축함": 4
+              },
+              "aircraft": {
+                "전투기": 36,
+                "폭격기": 12
+              }
+            },
+            "front2": {
+              "tanks": 24,
+              "ships": {
+                "순양함": 1,
+                "구축함": 4
+              },
+              "aircraft": {
+                "전투기": 24,
+                "폭격기": 12
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "portraits": [
@@ -13313,9 +16572,715 @@
         "landing-reinforcement253:opponent:2:D10": 1,
         "landing-reinforcement253:effect:target:0:D6": 2
       }
+    },
+    "turn254": {
+      "turn": 254,
+      "status": "선택 대기",
+      "judgments": [],
+      "automatic": [
+        {
+          "id": "income-1933Q2",
+          "kind": "periodic",
+          "reporter": "서윤경",
+          "speech": "폐하, 올해 세입을 국고에 반영했습니다.",
+          "changes": [
+            {
+              "target": "현금",
+              "before": 8,
+              "after": 18
+            }
+          ]
+        },
+        {
+          "id": "production-1933Q2",
+          "kind": "production",
+          "reporter": "정유진",
+          "speech": "폐하, 올해 생산 장비를 인수했습니다.",
+          "quantities": {
+            "tank": 17,
+            "fighter": 11,
+            "bomber": 4,
+            "destroyer": 3,
+            "cruiser": 0,
+            "battleship": 0
+          },
+          "changes": [],
+          "judgment": {
+            "interaction_type": "nonopposed",
+            "reporter": "정유진",
+            "player_die": 1,
+            "player_basic_bonuses": {
+              "산업·상업": 5,
+              "기술": 5,
+              "친미파": 4
+            },
+            "player_bonus_sum": 14,
+            "player_final": 15,
+            "dc": 17,
+            "grade": "실패",
+            "explicit_bonuses_readded": false,
+            "id": "production-1933Q2",
+            "changes": [],
+            "die_sides": 20
+          },
+          "effect_die": null
+        },
+        {
+          "id": "funding-1933Q2",
+          "kind": "periodic",
+          "reporter": "정유진",
+          "speech": "폐하, 다음 연간 생산주기 자금을 투입했습니다.",
+          "changes": [
+            {
+              "target": "현금",
+              "before": 18,
+              "after": 10
+            }
+          ]
+        },
+        {
+          "id": "air-command-training214:1933년2분기",
+          "kind": "periodic",
+          "reporter": "정유진",
+          "speech": "폐하, 공군 정기교육 평가를 마쳤습니다.",
+          "changes": [
+            {
+              "target": "공군",
+              "before": 204,
+              "after": 207,
+              "change": 3
+            }
+          ],
+          "judgment": {
+            "id": "air-command-training214:1933년2분기",
+            "interaction_type": "nonopposed",
+            "die_sides": 20,
+            "player_die": 11,
+            "player_basic_bonuses": {
+              "공군": 3,
+              "교육": 4,
+              "친미파": 4
+            },
+            "player_bonus_sum": 14,
+            "player_final": 25,
+            "dc": 11,
+            "grade": "초성공",
+            "excluded_bonuses": [],
+            "changes": [
+              {
+                "target": "공군",
+                "before": 204,
+                "after": 207,
+                "change": 3
+              }
+            ],
+            "reporter": "정유진"
+          }
+        }
+      ],
+      "events": [],
+      "rolls": {
+        "production:1933Q2:D20": 1,
+        "complete:air-command-training214:1933년2분기:D20": 11,
+        "complete-effect:air-command-training214:1933년2분기:target:0:D6": 5,
+        "field-type:정:D2": 1,
+        "field-type:경:D2": 2,
+        "field-type:외:D2": 1,
+        "field-type:군:D2": 1
+      }
     }
   },
-  "current_events": [],
+  "current_events": [
+    {
+      "id": "gold-clause254",
+      "field": "경",
+      "title": "역사·경제 — 미국 금 지급조항 무효화와 민간 손실보증",
+      "topic_key": "gold-clause254",
+      "reporter": "임수현",
+      "speech": "폐하, 미국 의회가 채권자의 금 지급 요구권을 무효화하는 결의를 통과시켰습니다. 대미 금조항 채권자단은 이 변화로 생길 민간 손실의 국고보증을 요구합니다. 국내 금본위나 국고 책임을 자동 변경하지 않고 대응해야 합니다.",
+      "event_kind": "history",
+      "interaction_type": "actual_opposition",
+      "choices": [
+        {
+          "proposer_name": "임수현",
+          "title": "계약별 지급조건 확인·일괄 보증 거부",
+          "speech": "폐하, 계약과 지급조건을 확인하되 민간 손실의 일괄 국고보증은 거부하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "기술"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "산업·상업"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.gold_clause254",
+                "value": "계약별 지급조건 확인·일괄 보증 거부",
+                "achievement": "계약별 지급조건 확인·일괄 보증 거부"
+              }
+            ]
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "서윤경",
+          "title": "민간 위험분담·상환일정 조정 협의",
+          "speech": "폐하, 채권자와 거래은행이 위험을 분담하도록 상환일정 조정 협의를 지원하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "외교"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "산업·상업"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.gold_clause254",
+                "value": "민간 위험분담·상환일정 조정 협의",
+                "achievement": "민간 위험분담·상환일정 조정 협의"
+              }
+            ]
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "차도희",
+          "title": "신규 노출 축소·기존 거래 증빙 보전",
+          "speech": "폐하, 금조항에 의존하는 신규 거래를 줄이고 기존 거래의 청구 증빙을 보전하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "교육"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "교육"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.gold_clause254",
+                "value": "신규 노출 축소·기존 거래 증빙 보전",
+                "achievement": "신규 노출 축소·기존 거래 증빙 보전"
+              }
+            ]
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ],
+      "history_candidate_id": "history-19330605",
+      "actual_opponent": {
+        "name": "대미 금조항 채권자단",
+        "action": "미국 금 지급조항 변경에 따른 민간 채권 손실의 국고보증 요구",
+        "failure_effect": "민간 손실과 국고 책임의 분리 후퇴·대외 금융계약 관리 악화",
+        "bonus_basis": {
+          "national_fields": [
+            "산업·상업",
+            "민심"
+          ],
+          "political_faction": "보수당"
+        }
+      }
+    },
+    {
+      "id": "london-conference254",
+      "field": "외",
+      "title": "역사·외교 — 런던 세계경제회의와 전시 통상 설명",
+      "topic_key": "london-conference254",
+      "reporter": "윤태희",
+      "speech": "폐하, 런던에서 통화와 무역 문제를 논의하는 세계경제회의가 열렸습니다. 개전한 우리도 기존 민간 통상과 제삼국 권리를 존중한다는 입장을 설명할 필요가 있습니다. 회의의 승인이나 외국의 지지는 미리 확정하지 않겠습니다.",
+      "event_kind": "history",
+      "interaction_type": "policy_competition",
+      "choices": [
+        {
+          "proposer_name": "윤태희",
+          "title": "다자 창구로 기존 통상권 존중 설명",
+          "speech": "폐하, 다자 외교창구로 기존 통상권과 제삼국 권리를 존중한다는 입장을 설명하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "외교",
+              "교육"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "외교"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.london_conference254",
+                "value": "다자 창구로 기존 통상권 존중 설명",
+                "achievement": "다자 창구로 기존 통상권 존중 설명"
+              }
+            ]
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "박진아",
+          "title": "민간 무역계약 이행 자료 제공",
+          "speech": "폐하, 상공회의소가 민간 무역계약 이행자료를 모아 대외 설명을 뒷받침하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "외교"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "산업·상업"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.london_conference254",
+                "value": "민간 무역계약 이행 자료 제공",
+                "achievement": "민간 무역계약 이행 자료 제공"
+              }
+            ]
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "이진아",
+          "title": "전시 민간권리 보호 원칙 명문화",
+          "speech": "폐하, 민간인의 재산과 이의제기 권리를 보호하는 원칙을 문서로 제시하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "민심",
+              "외교"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "민심"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.london_conference254",
+                "value": "전시 민간권리 보호 원칙 명문화",
+                "achievement": "전시 민간권리 보호 원칙 명문화"
+              }
+            ]
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ],
+      "history_candidate_id": "history-19330612"
+    },
+    {
+      "id": "mobilization-notice254",
+      "field": "정",
+      "title": "정치 — 전시 동원명령의 민간 통지 책임",
+      "topic_key": "mobilization-notice254",
+      "reporter": "한도연",
+      "speech": "폐하, 대중 선전포고와 두 전선 투입을 등록했습니다. 개전 뒤 민간에 전달하는 동원명령에서 발령기관과 이의접수 책임을 분명히 해야 합니다. 이미 승인된 병력 배분은 유지합니다.",
+      "event_kind": "general",
+      "interaction_type": "policy_competition",
+      "choices": [
+        {
+          "proposer_name": "한도연",
+          "title": "부처 공동 발령대장·단일 책임창구",
+          "speech": "폐하, 부처 공동 발령대장으로 명령을 확인하고 책임창구를 하나로 묶겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "교육",
+              "민심"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "교육"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.mobilization_notice254",
+                "value": "부처 공동 발령대장·단일 책임창구",
+                "achievement": "부처 공동 발령대장·단일 책임창구"
+              }
+            ]
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "민서하",
+          "title": "지방별 대면 통지·접수 책임",
+          "speech": "폐하, 지방관청이 명령 원문을 대면 통지하고 누락과 오인을 접수하도록 하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "민심",
+              "교육"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "민심"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.mobilization_notice254",
+                "value": "지방별 대면 통지·접수 책임",
+                "achievement": "지방별 대면 통지·접수 책임"
+              }
+            ]
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "이진아",
+          "title": "명령 근거·이의제기 기한 명시",
+          "speech": "폐하, 동원명령의 법적 근거와 이의제기 기한을 함께 알려 적법성을 확보하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "민심",
+              "외교"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "민심"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.mobilization_notice254",
+                "value": "명령 근거·이의제기 기한 명시",
+                "achievement": "명령 근거·이의제기 기한 명시"
+              }
+            ]
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "front1-battle254",
+      "field": "전쟁1",
+      "title": "전쟁1 — 산하이관·친황다오",
+      "topic_key": "front1-battle254",
+      "reporter": "이태연",
+      "speech": "폐하, 산하이관·친황다오에 상비8·예비12개 사단216,000명과 전차180대를 투입합니다. 적 첫 방어병력은80,000명·전차24대입니다. 1함대와 전투기72대의 지원을 활용하며 폭격기24대도 배치하되 이번 항공 비교 임무는 전투기입니다. 후방60,000명은 첫 전투 병력비에서 제외합니다.",
+      "event_kind": "war",
+      "interaction_type": "actual_opposition",
+      "choices": [
+        {
+          "proposer_name": "이태연",
+          "title": "관문 정면압박·측방 공병 협동",
+          "speech": "폐하, 관문 정면을 압박하면서 공병이 측방 접근로와 연결 수송축을 확보하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "해군"
+            ],
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [],
+            "cash_cost": 0,
+            "war_project_id": "war-254-project"
+          },
+          "burden_profile": null
+        },
+        {
+          "proposer_name": "김우린",
+          "title": "장애물 개척·철도축 연결 우선",
+          "speech": "폐하, 장애물을 개척하고 철도 연결축을 확보해 주력의 진입과 보급을 이어가겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "해군"
+            ],
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [],
+            "cash_cost": 0,
+            "war_project_id": "war-254-project"
+          },
+          "burden_profile": null
+        },
+        {
+          "proposer_name": "홍세린",
+          "title": "해안 함포지원·육상 진출 연계",
+          "speech": "폐하, 친황다오 해안의 함포지원과 육상 진출을 연계하겠습니다. 확보한 거점과 후방 연결을 함께 유지하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "해군"
+            ],
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [],
+            "cash_cost": 0,
+            "war_project_id": "war-254-project"
+          },
+          "burden_profile": null
+        }
+      ],
+      "actual_opponent": {
+        "name": "중화민국 산하이관·친황다오 방어군",
+        "action": "거점 방어·우리 공격 및 상륙 저지",
+        "failure_effect": "진군 정체·공유 전쟁지속력 감소. 대실패 시 단계 후퇴",
+        "bonus_basis": {
+          "national_fields": [
+            "육군",
+            "해군"
+          ],
+          "national_country": "중화민국"
+        },
+        "bonus_review": []
+      },
+      "war_project_id": "war-254-project",
+      "front_id": "front1",
+      "stage_number": 1
+    },
+    {
+      "id": "front2-battle254",
+      "field": "전쟁2",
+      "title": "전쟁2 — 연운항(하이저우) 상륙",
+      "topic_key": "front2-battle254",
+      "reporter": "홍세린",
+      "speech": "폐하, 연운항에 상비6·해병2개 사단84,000명과 전차72대를 투입합니다. 적 첫 방어병력은60,000명·전차24대입니다. 2·3함대를 지원에 쓰고 후속184,000명·전차108대는 첫 전투에서 제외합니다. 첫 상륙의 우리 공군지원은0대이며 적 전투기12대는 지원 가능합니다.",
+      "event_kind": "war",
+      "interaction_type": "actual_opposition",
+      "choices": [
+        {
+          "proposer_name": "홍세린",
+          "title": "함포 엄호·해병 선도·상비군 연결",
+          "speech": "폐하, 함포 엄호 아래 해병이 상륙로를 열고 상비6개 사단을 연결해 교두보와 하역장을 확보하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "해군"
+            ],
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [],
+            "cash_cost": 0,
+            "war_project_id": "war-254-project"
+          },
+          "burden_profile": null
+        },
+        {
+          "proposer_name": "김우린",
+          "title": "상륙 장애물 개척·하역장 확보",
+          "speech": "폐하, 상륙 장애물을 개척하고 하역장과 전차 출구를 확보해72대의 전차를 지상부대와 연결하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "해군"
+            ],
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [],
+            "cash_cost": 0,
+            "war_project_id": "war-254-project"
+          },
+          "burden_profile": null
+        },
+        {
+          "proposer_name": "이태연",
+          "title": "보병 교두보 확대·후속 보급로 방호",
+          "speech": "폐하, 84,000명의 보병·해병으로 교두보를 넓히고 하역장 접근로와 후속 보급로를 방호하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "해군"
+            ],
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [],
+            "cash_cost": 0,
+            "war_project_id": "war-254-project"
+          },
+          "burden_profile": null
+        }
+      ],
+      "actual_opponent": {
+        "name": "중화민국 연운항 방어군",
+        "action": "거점 방어·우리 공격 및 상륙 저지",
+        "failure_effect": "진군 정체·공유 전쟁지속력 감소. 대실패 시 단계 후퇴",
+        "bonus_basis": {
+          "national_fields": [
+            "육군",
+            "해군"
+          ],
+          "national_country": "중화민국"
+        },
+        "bonus_review": []
+      },
+      "war_project_id": "war-254-project",
+      "front_id": "front2",
+      "stage_number": 1
+    }
+  ],
   "scheduled_events": [],
   "next_turn_directives": [],
   "annual_context": {
@@ -13399,7 +17364,7 @@
     "next_growth_policy": "rules.foreign_annual_growth"
   },
   "cash_system": {
-    "last_income_period": "1932Q2",
+    "last_income_period": "1933Q2",
     "last_income": 10,
     "recurring_income_total": 1,
     "recurring_income_source": "정기수입10과 확인된 산식·다른 조건에서 계산한 반복수입 합계1. 개별 사업명 미복구",
@@ -13431,7 +17396,7 @@
       "경비정",
       "장갑순양함"
     ],
-    "next_settlement": "1933년2분기",
+    "next_settlement": "1934년2분기",
     "paid": true,
     "baseline_output": {
       "tank": "6",
@@ -13442,12 +17407,12 @@
       "battleship": "1/15"
     },
     "fractional_progress": {
-      "tank": "1/25",
-      "fighter": "2/5",
-      "bomber": "4/5",
-      "destroyer": "21/25",
-      "cruiser": "3/125",
-      "battleship": "32/125"
+      "tank": "8/25",
+      "fighter": "1/5",
+      "bomber": "2/5",
+      "destroyer": "18/25",
+      "cruiser": "99/125",
+      "battleship": "56/125"
     },
     "baseline_output_basis": "각 분야에 배분한 현금1당 기본 수량. 전차/항공기/함선에 전체8의1/3씩. 생산력144%와 성패배율은 별도1회.",
     "progress_reset": {
@@ -13480,9 +17445,9 @@
       "sovereign_automatic_addition": false,
       "judgment_count_per_cycle": 1
     },
-    "cycle_start": "1932년2분기",
-    "last_settlement": "1932년2분기",
-    "last_grade": "성공",
+    "cycle_start": "1933년2분기",
+    "last_settlement": "1933년2분기",
+    "last_grade": "실패",
     "aircraft_model": "new",
     "aircraft_model_effective_from_turn": 247,
     "aircraft_model_source": "247턴 완료된 신기종 도입·국내 시험생산권 및 플레이어 상시생산 전환 지시"
@@ -13490,15 +17455,15 @@
   "military_inventory_report": {
     "aircraft": {
       "훈련기": 12,
-      "전투기": 225,
-      "폭격기": 76
+      "전투기": 236,
+      "폭격기": 80
     },
     "ground_equipment": {
-      "표준전차": 383
+      "표준전차": 400
     },
     "navy": {
       "holdings": {
-        "destroyers": 51,
+        "destroyers": 54,
         "cruisers": 15,
         "battleships": 4,
         "patrol_boats": 24,
@@ -13557,32 +17522,32 @@
       "bomber": 6
     },
     "last_deliveries": {
-      "turn": 250,
-      "표준전차": 23,
-      "전투기": 14,
+      "turn": 254,
+      "표준전차": 17,
+      "전투기": 11,
       "폭격기": 4,
       "구축함": 3,
-      "순양함": 1,
+      "순양함": 0,
       "전함": 0
     },
     "formations": {
       "tank": {
         "unit": "전차대대",
-        "units": 10,
-        "assigned_equipment": 360,
-        "unassigned_equipment": 23
+        "units": 11,
+        "assigned_equipment": 396,
+        "unassigned_equipment": 4
       },
       "fighter": {
         "unit": "전투비행대대",
-        "units": 18,
-        "assigned_equipment": 216,
-        "unassigned_equipment": 9
+        "units": 19,
+        "assigned_equipment": 228,
+        "unassigned_equipment": 8
       },
       "bomber": {
         "unit": "폭격비행대대",
-        "units": 12,
-        "assigned_equipment": 72,
-        "unassigned_equipment": 4
+        "units": 13,
+        "assigned_equipment": 78,
+        "unassigned_equipment": 2
       }
     },
     "estimate_policy": "전차·함선·사단정원은 승인 추정. 항공기 보유량은 확인값. 수량은246턴 인수분 포함·과거 국정점수 추가상승 없음. 전선 배속·장비 정원 외 병력은 임의 추가하지 않음."
@@ -13612,13 +17577,13 @@
     "models": {
       "fighter": {
         "new": {
-          "count": 225,
+          "count": 236,
           "radius_km": 300
         }
       },
       "bomber": {
         "new": {
-          "count": 76,
+          "count": 80,
           "radius_km": 500
         }
       }
@@ -13630,9 +17595,13 @@
     }
   },
   "peace_state": {
-    "status": "평시",
+    "status": "전쟁 중",
     "ww1": "강화 완료",
-    "fengtian": "239턴 군사승리·공식항복/종속정부 수립"
+    "fengtian": "239턴 군사승리·공식항복/종속정부 수립",
+    "campaign": {
+      "id": "war-254",
+      "project_id": "war-254-project"
+    }
   },
   "manchurian_client_government239": {
     "name": "친대한제국 만주정부",
@@ -14067,104 +18036,86 @@
     }
   },
   "runtime": {
-    "revision": 16,
-    "seed": "e91109bab5cd53fc48bc04970fae27422c4c3f3568849d49",
+    "revision": 17,
+    "seed": "4c011bfcc96180cc574ab79d3dc07186867ec56c237938a6",
     "work_items": {
-      "war_events": [],
+      "war_events": [
+        {
+          "field": "전쟁1",
+          "front_id": "front1",
+          "war_project_id": "war-254-project",
+          "stage_number": 1
+        },
+        {
+          "field": "전쟁2",
+          "front_id": "front2",
+          "war_project_id": "war-254-project",
+          "stage_number": 1
+        }
+      ],
       "period": {
-        "turn": 253,
+        "turn": 254,
         "year": 1933,
-        "quarter": 1,
+        "quarter": 2,
         "phase": "사건 구성 중"
       },
       "required_fields": [
         "정",
         "경",
         "외",
-        "군"
+        "전쟁1",
+        "전쟁2"
       ],
       "history_candidates": [
         {
-          "id": "history-19330130",
-          "date": "1933-01-30",
+          "id": "history-19330605",
+          "date": "1933-06-05",
           "date_precision": "day",
-          "title": "히틀러 독일 총리 취임",
-          "summary": "히틀러가 독일 총리로 임명됐다.",
-          "primary_field": "정치",
-          "priority": 1,
-          "topic_key": "history-19330130",
-          "adaptation_checks": [],
-          "date_notes": [],
-          "game_use": "해당 분기 관련 일반분야 사건의 대체 후보. 게임에서 성립하는 원인·당사자·영향만 사용. 정책·점수·전쟁·피해·기술을 자동 반영하지 않음."
-        },
-        {
-          "id": "history-19330309",
-          "date": "1933-03-09",
-          "date_precision": "day",
-          "title": "미국 긴급은행법",
-          "summary": "미국이 은행 위기 수습을 위한 긴급은행법을 제정했다.",
+          "title": "미국 금 지급조항 무효화 결의",
+          "summary": "미국 의회가 채권자의 금 지급 요구권을 무효화하는 공동결의를 통과시켰다.",
           "primary_field": "경제",
           "priority": 1,
-          "topic_key": "history-19330309",
+          "topic_key": "history-19330605",
           "adaptation_checks": [],
           "date_notes": [],
           "game_use": "해당 분기 관련 일반분야 사건의 대체 후보. 게임에서 성립하는 원인·당사자·영향만 사용. 정책·점수·전쟁·피해·기술을 자동 반영하지 않음."
         },
         {
-          "id": "history-19330327",
-          "date": "1933-03-27",
+          "id": "history-19330612",
+          "date": "1933-06-12",
           "date_precision": "day",
-          "title": "일본 국제연맹 탈퇴 통고",
-          "summary": "일본이 국제연맹 탈퇴를 통고했다. 발효는 1935년이다.",
-          "primary_field": "외교",
+          "title": "런던 세계경제회의 개막",
+          "summary": "대공황과 통화·무역 문제를 논의하는 국제회의가 런던에서 열렸다.",
+          "primary_field": "경제",
           "priority": 1,
-          "topic_key": "history-19330327",
+          "topic_key": "history-19330612",
           "adaptation_checks": [],
           "date_notes": [],
           "game_use": "해당 분기 관련 일반분야 사건의 대체 후보. 게임에서 성립하는 원인·당사자·영향만 사용. 정책·점수·전쟁·피해·기술을 자동 반영하지 않음."
         }
       ],
-      "scheduled": [
-        {
-          "id": "landing-reinforcement253",
-          "turn": 253,
-          "field": "특상",
-          "event_kind": "special",
-          "title": "연운항 상륙 병력·장비 증강과 수송능력",
-          "user_requested": true,
-          "scope": "첫 상륙 선행36,000명·전차72대의 증강 방안 논의. 인천 집결268,000명·전차180대 안에서 선복/하역/호위/보급·후속제대와의 배분을 비교. 논의 전 실제 선행병력 증가는 없음.",
-          "topics": [
-            "상비·예비·해병의 선행파동 배분",
-            "전차 추가 투입과 하역능력",
-            "수송선 확보·왕복주기·호위",
-            "상륙지 공군기지 확보 전후 지원 구분"
-          ]
-        }
-      ],
+      "scheduled": [],
       "directives": [],
       "event_types": {
-        "정": "actual_opposition",
-        "경": "policy_competition",
+        "정": "policy_competition",
+        "경": "actual_opposition",
         "외": "policy_competition",
-        "군": "policy_competition"
+        "전쟁1": "actual_opposition",
+        "전쟁2": "actual_opposition"
       }
     },
     "start_rolls": {
-      "field-type:정:D2": 2,
-      "field-type:경:D2": 1,
+      "production:1933Q2:D20": 1,
+      "complete:air-command-training214:1933년2분기:D20": 11,
+      "complete-effect:air-command-training214:1933년2분기:target:0:D6": 5,
+      "field-type:정:D2": 1,
+      "field-type:경:D2": 2,
       "field-type:외:D2": 1,
       "field-type:군:D2": 1
     },
-    "last_judgment_ids": [
-      "german-contract253",
-      "bank-liquidity253",
-      "merchant-identification253",
-      "medical-evacuation253",
-      "landing-reinforcement253"
-    ],
-    "prepared_events_signature": "dde374e26865b51049d735a9e294d068d04e52a83bea8fbb04b7ad728c10815d",
-    "type_rolls": {},
-    "last_committed_signature": "b092e41cdf32c7b3d8515cf1c4a4ecad8cde75248cb2e3b4e3e941f7c340b0fc"
+    "last_judgment_ids": [],
+    "prepared_events_signature": "207e1fbff525023f6c6cc177375825689eb1bced8c4acb539af033da50dcfd71",
+    "type_rolls": {}
   },
   "korea_japan_china_agreement250": {
     "id": "korea-japan-china-agreement250",
@@ -14299,7 +18250,7 @@
       "year": 1932,
       "quarter": 4
     },
-    "status": "전쟁 준비 참고계획·미개전",
+    "status": "254턴 개전·승인 두 전선 단계표 등록 완료",
     "authority": "사용자 요청: 봉천군벌전.md 항목 참고·현재 세계관 기반 세부수치 임의 추정 허용",
     "source_document": "봉천군벌전.md의 6개 항목 구성",
     "treaty_id": "korea-japan-china-agreement250",
@@ -17936,7 +21887,7 @@
   "china_assembly_order252": {
     "id": "china-assembly252",
     "issued_turn": 252,
-    "status": "집결 준비명령 확정·이동완료 미확정",
+    "status": "254턴 사용자 확정에 따라 양 전선 투입 등록·첫 전투 결과 대기",
     "ready_by": {
       "turn": 254,
       "year": 1933,
