@@ -1,13 +1,13 @@
 {
   "schema_version": "recovery-246-v1",
   "period": {
-    "turn": 257,
+    "turn": 258,
     "year": 1934,
-    "quarter": 1,
-    "phase": "판정 완료"
+    "quarter": 2,
+    "phase": "선택 대기"
   },
   "last_completed_turn": 257,
-  "active_ledger_turn": 257,
+  "active_ledger_turn": 258,
   "score_ceiling": 500,
   "national": {
     "황권": 404,
@@ -15,12 +15,12 @@
     "민심": 483,
     "농림수산": 192,
     "산업·상업": 498,
-    "현금": 10,
-    "육군": 314,
+    "현금": 12,
+    "육군": 315,
     "기술": 411,
-    "해군": 280,
+    "해군": 282,
     "교육": 357,
-    "공군": 207
+    "공군": 213
   },
   "reserve": {
     "score": 0,
@@ -338,11 +338,11 @@
       "민심": 0.0,
       "농림수산": 0,
       "산업·상업": 0.5,
-      "육군": 0.0,
+      "육군": 0.5,
       "기술": 0.25,
-      "해군": 0.5,
+      "해군": 0.75,
       "교육": 0.5,
-      "공군": 0.75
+      "공군": 0.0
     },
     "foreign_national": {
       "미국": {
@@ -484,9 +484,9 @@
       "field": "공군",
       "project_type": "recurring_training",
       "status": "진행 중",
-      "due": "1934년2분기",
+      "due": "1935년2분기",
       "last_evaluation": {
-        "turn": 254,
+        "turn": 258,
         "grade": "초성공"
       },
       "saved_bonus_assessment": [
@@ -24529,9 +24529,899 @@
           }
         }
       ]
+    },
+    "turn258": {
+      "turn": 258,
+      "status": "선택 대기",
+      "judgments": [],
+      "automatic": [
+        {
+          "id": "income-1934Q2",
+          "kind": "periodic",
+          "reporter": "서윤경",
+          "speech": "폐하, 올해 세입을 국고에 반영했습니다.",
+          "changes": [
+            {
+              "target": "현금",
+              "before": 10,
+              "after": 20
+            }
+          ]
+        },
+        {
+          "id": "production-1934Q2",
+          "kind": "production",
+          "reporter": "정유진",
+          "speech": "폐하, 올해 생산 장비를 인수했습니다.",
+          "quantities": {
+            "tank": 34,
+            "fighter": 21,
+            "bomber": 7,
+            "destroyer": 6,
+            "cruiser": 2,
+            "battleship": 0
+          },
+          "changes": [
+            {
+              "target": "육군",
+              "before": 314,
+              "after": 315,
+              "change": 1
+            },
+            {
+              "target": "공군",
+              "before": 207,
+              "after": 210,
+              "change": 3
+            },
+            {
+              "target": "해군",
+              "before": 280,
+              "after": 282,
+              "change": 2
+            }
+          ],
+          "judgment": {
+            "interaction_type": "nonopposed",
+            "reporter": "정유진",
+            "player_die": 20,
+            "player_basic_bonuses": {
+              "산업·상업": 5,
+              "기술": 5,
+              "친미파": 3
+            },
+            "player_bonus_sum": 13,
+            "player_final": 33,
+            "dc": 17,
+            "grade": "초성공",
+            "explicit_bonuses_readded": false,
+            "id": "production-1934Q2",
+            "changes": [
+              {
+                "target": "육군",
+                "before": 314,
+                "after": 315,
+                "change": 1
+              },
+              {
+                "target": "공군",
+                "before": 207,
+                "after": 210,
+                "change": 3
+              },
+              {
+                "target": "해군",
+                "before": 280,
+                "after": 282,
+                "change": 2
+              }
+            ],
+            "die_sides": 20
+          },
+          "effect_die": 3
+        },
+        {
+          "id": "funding-1934Q2",
+          "kind": "periodic",
+          "reporter": "정유진",
+          "speech": "폐하, 다음 연간 생산주기 자금을 투입했습니다.",
+          "changes": [
+            {
+              "target": "현금",
+              "before": 20,
+              "after": 12
+            }
+          ]
+        },
+        {
+          "id": "air-command-training214:1934년2분기",
+          "kind": "periodic",
+          "reporter": "정유진",
+          "speech": "폐하, 공군 정기교육 평가를 마쳤습니다.",
+          "changes": [
+            {
+              "target": "공군",
+              "before": 210,
+              "after": 213,
+              "change": 3
+            }
+          ],
+          "judgment": {
+            "id": "air-command-training214:1934년2분기",
+            "interaction_type": "nonopposed",
+            "die_sides": 20,
+            "player_die": 10,
+            "player_basic_bonuses": {
+              "공군": 3,
+              "교육": 4,
+              "친미파": 3
+            },
+            "player_bonus_sum": 12,
+            "player_final": 22,
+            "dc": 11,
+            "grade": "초성공",
+            "excluded_bonuses": [],
+            "changes": [
+              {
+                "target": "공군",
+                "before": 210,
+                "after": 213,
+                "change": 3
+              }
+            ],
+            "reporter": "정유진"
+          }
+        }
+      ],
+      "events": [],
+      "rolls": {
+        "production:1934Q2:D20": 20,
+        "production-score:1934Q2:D4": 3,
+        "complete:air-command-training214:1934년2분기:D20": 10,
+        "complete-effect:air-command-training214:1934년2분기:target:0:D6": 4,
+        "field-type:정:D2": 1,
+        "field-type:경:D2": 2,
+        "field-type:외:D2": 2,
+        "field-type:전쟁1:D2": 2,
+        "field-type:전쟁2:D2": 1
+      }
     }
   },
-  "current_events": [],
+  "current_events": [
+    {
+      "id": "germany-information258",
+      "field": "정",
+      "title": "역사·정치 — 독일 숙청 소식과 공공 대응",
+      "topic_key": "germany-information258",
+      "reporter": "윤태희",
+      "speech": "폐하, 독일에서 돌격대 지도자와 정적들에 대한 숙청이 시작됐다는 소식입니다. 현지 상황 확인, 교육자료 취급, 국내 소식 전달을 구분해 대응할 방침을 정해야 합니다. 우리 국민의 피해가 발생했다고 미리 단정하지 않겠습니다.",
+      "event_kind": "history",
+      "interaction_type": "policy_competition",
+      "choices": [
+        {
+          "proposer_name": "윤태희",
+          "title": "현지 확인·공관 문의 안내",
+          "speech": "폐하, 공관이 확인한 현지 상황과 문의 경로를 안내하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "외교",
+              "민심"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "jurisdiction_review": {
+            "office": "외무대신",
+            "domain": "재외국민지원",
+            "basis": "외무부 공관의 현지 확인·국민 문의 안내 소관"
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "외교"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.germany_information258",
+                "value": "현지 확인·공관 문의 안내",
+                "achievement": "현지 확인·공관 문의 안내"
+              }
+            ]
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "박은채",
+          "title": "학교 시사자료 출처·사실 확인",
+          "speech": "폐하, 학교 시사자료의 출처와 사실을 확인하고 미확인 주장을 제외하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "교육",
+              "외교"
+            ],
+            "political_faction": "친미파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "jurisdiction_review": {
+            "office": "학부대신",
+            "domain": "교육",
+            "basis": "학부의 학교 시사교육 자료 검토 소관"
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "교육"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.germany_information258",
+                "value": "학교 시사자료 출처·사실 확인",
+                "achievement": "학교 시사자료 출처·사실 확인"
+              }
+            ]
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "진서우",
+          "title": "확인 소식·정정의 전달경로 정비",
+          "speech": "폐하, 확인 소식과 정정이 같은 경로로 전달되도록 공공통신 운영을 정비하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "기술",
+              "민심"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "jurisdiction_review": {
+            "office": "통신국장",
+            "domain": "공공통신",
+            "basis": "통신국의 공공정보 전송·정정 전달 소관"
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "민심"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.germany_information258",
+                "value": "확인 소식·정정의 전달경로 정비",
+                "achievement": "확인 소식·정정의 전달경로 정비"
+              }
+            ]
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ],
+      "history_candidate_id": "history-19340630"
+    },
+    {
+      "id": "securities-disclosure258",
+      "field": "경",
+      "title": "역사·경제 — 미국 증권감독 정비와 국내 투자권유 표시",
+      "topic_key": "securities-disclosure258",
+      "reporter": "신유정",
+      "speech": "폐하, 미국 증권거래법이 금융시장 감독체계를 정비했습니다. 국내 투자중개업자 협의회는 해외 증권 권유자료의 위험표시를 생략하도록 요구합니다. 미국 제도를 국내법으로 자동 도입하지 않고 투자권유의 표시 책임을 정해야 합니다.",
+      "event_kind": "history",
+      "interaction_type": "actual_opposition",
+      "choices": [
+        {
+          "proposer_name": "신유정",
+          "title": "투자권유의 위험표시·허위광고 감독",
+          "speech": "폐하, 투자권유자료의 위험표시와 허위광고를 감독하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "민심"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "jurisdiction_review": {
+            "office": "공정거래감독관",
+            "domain": "공정거래",
+            "basis": "공정거래감독관의 투자권유 표시·허위광고 시장감독 소관"
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "민심"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.securities_disclosure258",
+                "value": "투자권유의 위험표시·허위광고 감독",
+                "achievement": "투자권유의 위험표시·허위광고 감독"
+              }
+            ]
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "이진아",
+          "title": "권유문서 책임·피해 이의절차 확인",
+          "speech": "폐하, 권유문서의 법적 책임과 피해 이의절차를 확인하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "민심",
+              "교육"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "jurisdiction_review": {
+            "office": "법무대신",
+            "domain": "권리구제절차",
+            "basis": "법무부의 투자권유문서 책임·피해구제절차 소관"
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "교육"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.securities_disclosure258",
+                "value": "권유문서 책임·피해 이의절차 확인",
+                "achievement": "권유문서 책임·피해 이의절차 확인"
+              }
+            ]
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "최은재",
+          "title": "공공기관 관련 거래자료 감사",
+          "speech": "폐하, 공공기관이 관여한 증권거래의 권유자료와 증빙을 감사하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "산업·상업",
+              "교육"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "jurisdiction_review": {
+            "office": "감사원장",
+            "domain": "공공감사",
+            "basis": "감사원의 공공기관 관련 거래자료 검사 소관"
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "산업·상업"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.securities_disclosure258",
+                "value": "공공기관 관련 거래자료 감사",
+                "achievement": "공공기관 관련 거래자료 감사"
+              }
+            ]
+          },
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ],
+      "history_candidate_id": "history-19340606",
+      "actual_opponent": {
+        "name": "투자중개업자 협의회",
+        "action": "해외 증권 권유자료의 위험표시 생략 요구",
+        "failure_effect": "투자권유자료의 위험표시·책임 확인 후퇴",
+        "bonus_basis": {
+          "national_fields": [
+            "산업·상업",
+            "기술"
+          ],
+          "political_faction": "친미파"
+        }
+      }
+    },
+    {
+      "id": "wuhan-warehouse258",
+      "field": "외",
+      "title": "외교 — 우한 민간창고의 무장경비 출입 요구",
+      "topic_key": "wuhan-warehouse258",
+      "reporter": "윤태희",
+      "speech": "폐하, 프랑스 공사관이 우한의 자국 민간창고 보호를 이유로 무장경비의 상시 출입을 요구합니다. 기존 민간 권리는 존중하되 새로운 무장 출입권을 자동 인정하지 않고 범위를 협의해야 합니다.",
+      "event_kind": "general",
+      "interaction_type": "actual_opposition",
+      "choices": [
+        {
+          "proposer_name": "윤태희",
+          "title": "강경 — 무장 상시출입 요구 거부",
+          "speech": "폐하, 기존 민간 권리는 존중하되 무장경비의 상시출입 요구는 거부하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "외교",
+              "민심"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "jurisdiction_review": {
+            "office": "외무대신",
+            "domain": "외교협상",
+            "basis": "외무대신의 외국 공사관 무장 출입범위 교섭 소관"
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "외교"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.wuhan_warehouse258",
+                "value": "강경 — 무장 상시출입 요구 거부",
+                "achievement": "강경 — 무장 상시출입 요구 거부"
+              }
+            ]
+          },
+          "stance": "hardline",
+          "burden_profile": {
+            "version": 1,
+            "types": [
+              "foreign_attitude"
+            ],
+            "points": 1,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "이진아",
+          "title": "협상 — 기존 권리·출입절차 법적 구분",
+          "speech": "폐하, 기존 재산권과 무장 출입의 법적 근거를 구분해 필요한 보호절차를 협의하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "외교",
+              "교육"
+            ],
+            "political_faction": "보수당",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "jurisdiction_review": {
+            "office": "법무대신",
+            "domain": "법령심사",
+            "basis": "법무부의 재산권·무장출입 법적 근거 검토. 대외 집행은 외무부와 공동"
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "외교"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.wuhan_warehouse258",
+                "value": "협상 — 기존 권리·출입절차 법적 구분",
+                "achievement": "협상 — 기존 권리·출입절차 법적 구분"
+              }
+            ]
+          },
+          "stance": "negotiate",
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        },
+        {
+          "proposer_name": "한도연",
+          "title": "회피 — 신규 허가 유보·기존 민간창구 유지",
+          "speech": "폐하, 새 무장 출입허가는 유보하고 부처 간 기존 민간 보호창구를 유지하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "민심",
+              "교육"
+            ],
+            "political_faction": "친소파",
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "jurisdiction_review": {
+            "office": "총리대신",
+            "domain": "부처조정",
+            "basis": "총리의 점령행정·외무부 민간 보호창구 조정 소관"
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [
+              {
+                "domain": "national",
+                "target": "민심"
+              }
+            ],
+            "cash_cost": 0,
+            "state_updates": [
+              {
+                "path": "recent_policy_results.wuhan_warehouse258",
+                "value": "회피 — 신규 허가 유보·기존 민간창구 유지",
+                "achievement": "회피 — 신규 허가 유보·기존 민간창구 유지"
+              }
+            ]
+          },
+          "stance": "avoid",
+          "burden_profile": {
+            "version": 1,
+            "types": [],
+            "points": 0,
+            "primary_reward_index": 0
+          }
+        }
+      ],
+      "actual_opponent": {
+        "name": "프랑스 공사관",
+        "country": "프랑스",
+        "action": "우한 자국 민간창고 보호를 위한 무장경비 상시출입 요구",
+        "failure_effect": "무장 출입허가 범위에 대한 우리 통제 후퇴",
+        "bonus_basis": {
+          "national_fields": [
+            "외교",
+            "육군"
+          ],
+          "national_country": "프랑스",
+          "political_faction": "친미파"
+        }
+      }
+    },
+    {
+      "id": "front1-battle258",
+      "field": "전쟁1",
+      "title": "전쟁1 — 정저우·허난",
+      "topic_key": "front1-battle258",
+      "reporter": "이태연",
+      "speech": "폐하, 196,000명·전차180대로 정저우·허난 작전을 준비합니다. 적 재합류 포함 방어병력은104,990명입니다. 우리 항공지원은 없습니다. 정저우 철도 보급 병목 준비성과는 소진됐으며 재사용하지 않습니다.",
+      "event_kind": "war",
+      "interaction_type": "actual_opposition",
+      "choices": [
+        {
+          "proposer_name": "이태연",
+          "title": "신중한 확보",
+          "speech": "폐하, 접근로와 보급 연결을 우선 확인해 한 단계 거점 확보에 집중하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "공군"
+            ],
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "jurisdiction_review": {
+            "office": "육군국장",
+            "domain": "육군작전",
+            "basis": "해당 직책의 육군작전 권한 안에서 접근로와 보급 연결을 우선 확인해 한 단계 거점 확보에 집중하겠습니다."
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [],
+            "cash_cost": 0,
+            "war_project_id": "war-254-project"
+          },
+          "war_tactic": "cautious",
+          "burden_profile": null
+        },
+        {
+          "proposer_name": "김우린",
+          "title": "균형 공세",
+          "speech": "폐하, 거점 공격과 수송축 확보를 병행하는 균형 공세를 펼치겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "공군"
+            ],
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "jurisdiction_review": {
+            "office": "공병감",
+            "domain": "군사수송로",
+            "basis": "해당 직책의 군사수송로 권한 안에서 거점 공격과 수송축 확보를 병행하는 균형 공세를 펼치겠습니다."
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [],
+            "cash_cost": 0,
+            "war_project_id": "war-254-project"
+          },
+          "war_tactic": "balanced",
+          "burden_profile": null
+        },
+        {
+          "proposer_name": "정유진",
+          "title": "과감한 돌파",
+          "speech": "폐하, 지상부대와 전차로 핵심거점을 돌파하고 승인된 후속 목표를 연속 압박하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "공군"
+            ],
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "jurisdiction_review": {
+            "office": "군부대신",
+            "domain": "군사작전",
+            "basis": "해당 직책의 군사작전 권한 안에서 지상부대와 전차로 핵심거점을 돌파하고 승인된 후속 목표를 연속 압박하겠습니다."
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [],
+            "cash_cost": 0,
+            "war_project_id": "war-254-project"
+          },
+          "war_tactic": "bold",
+          "burden_profile": null
+        }
+      ],
+      "actual_opponent": {
+        "name": "중화민국 정저우·허난 방어군",
+        "action": "거점·수송축 방어 및 우리 진출 저지",
+        "failure_effect": "전술별 진군 정체·후퇴와 공유 지속력 손실",
+        "bonus_basis": {
+          "national_fields": [
+            "육군",
+            "공군"
+          ],
+          "national_country": "중화민국"
+        },
+        "bonus_review": []
+      },
+      "war_project_id": "war-254-project",
+      "front_id": "front1",
+      "stage_number": 8,
+      "air_support_display": {
+        "전투기": {
+          "player": {
+            "eligible": 0,
+            "ready": 0
+          },
+          "enemy": {
+            "eligible": 16,
+            "ready": 11
+          }
+        },
+        "폭격기": {
+          "player": {
+            "eligible": 0,
+            "ready": 0
+          },
+          "enemy": {
+            "eligible": 0,
+            "ready": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "front2-battle258",
+      "field": "전쟁2",
+      "title": "전쟁2 — 청두",
+      "topic_key": "front2-battle258",
+      "reporter": "김우린",
+      "speech": "폐하, 152,000명·전차72대로 청두 작전을 준비합니다. 적 재합류 포함 방어병력은70,866명입니다. 우리 항공지원은 없습니다. 청두 이후에는 쓰촨 잔여거점 항복·통치 인계 단계가 남아 있습니다.",
+      "event_kind": "war",
+      "interaction_type": "actual_opposition",
+      "choices": [
+        {
+          "proposer_name": "김우린",
+          "title": "신중한 확보",
+          "speech": "폐하, 접근로와 보급 연결을 우선 확인해 한 단계 거점 확보에 집중하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "공군"
+            ],
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "jurisdiction_review": {
+            "office": "공병감",
+            "domain": "군사공병",
+            "basis": "해당 직책의 군사공병 권한 안에서 접근로와 보급 연결을 우선 확인해 한 단계 거점 확보에 집중하겠습니다."
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [],
+            "cash_cost": 0,
+            "war_project_id": "war-254-project"
+          },
+          "war_tactic": "cautious",
+          "burden_profile": null
+        },
+        {
+          "proposer_name": "이태연",
+          "title": "균형 공세",
+          "speech": "폐하, 거점 공격과 수송축 확보를 병행하는 균형 공세를 펼치겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "공군"
+            ],
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "jurisdiction_review": {
+            "office": "육군국장",
+            "domain": "육군작전",
+            "basis": "해당 직책의 육군작전 권한 안에서 거점 공격과 수송축 확보를 병행하는 균형 공세를 펼치겠습니다."
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [],
+            "cash_cost": 0,
+            "war_project_id": "war-254-project"
+          },
+          "war_tactic": "balanced",
+          "burden_profile": null
+        },
+        {
+          "proposer_name": "정유진",
+          "title": "과감한 돌파",
+          "speech": "폐하, 지상부대와 전차로 핵심거점을 돌파하고 승인된 후속 목표를 연속 압박하겠습니다.",
+          "bonus_basis": {
+            "national_fields": [
+              "육군",
+              "공군"
+            ],
+            "cooperating_countries": [],
+            "cooperating_country_count": 0
+          },
+          "jurisdiction_review": {
+            "office": "군부대신",
+            "domain": "군사작전",
+            "basis": "해당 직책의 군사작전 권한 안에서 지상부대와 전차로 핵심거점을 돌파하고 승인된 후속 목표를 연속 압박하겠습니다."
+          },
+          "reward_kind": "immediate_free",
+          "difficulty_adjustment": 0,
+          "effect_plan": {
+            "stage": "immediate",
+            "targets": [],
+            "cash_cost": 0,
+            "war_project_id": "war-254-project"
+          },
+          "war_tactic": "bold",
+          "burden_profile": null
+        }
+      ],
+      "actual_opponent": {
+        "name": "중화민국 청두 방어군",
+        "action": "거점·수송축 방어 및 우리 진출 저지",
+        "failure_effect": "전술별 진군 정체·후퇴와 공유 지속력 손실",
+        "bonus_basis": {
+          "national_fields": [
+            "육군",
+            "공군"
+          ],
+          "national_country": "중화민국"
+        },
+        "bonus_review": []
+      },
+      "war_project_id": "war-254-project",
+      "front_id": "front2",
+      "stage_number": 10,
+      "air_support_display": {
+        "전투기": {
+          "player": {
+            "eligible": 0,
+            "ready": 0
+          },
+          "enemy": {
+            "eligible": 1,
+            "ready": 0
+          }
+        },
+        "폭격기": {
+          "player": {
+            "eligible": 0,
+            "ready": 0
+          },
+          "enemy": {
+            "eligible": 0,
+            "ready": 0
+          }
+        }
+      }
+    }
+  ],
   "scheduled_events": [],
   "next_turn_directives": [],
   "annual_context": {
@@ -24615,7 +25505,7 @@
     "next_growth_policy": "rules.foreign_annual_growth"
   },
   "cash_system": {
-    "last_income_period": "1933Q2",
+    "last_income_period": "1934Q2",
     "last_income": 10,
     "recurring_income_total": 1,
     "recurring_income_source": "정기수입10과 확인된 산식·다른 조건에서 계산한 반복수입 합계1. 개별 사업명 미복구",
@@ -24647,7 +25537,7 @@
       "경비정",
       "장갑순양함"
     ],
-    "next_settlement": "1934년2분기",
+    "next_settlement": "1935년2분기",
     "paid": true,
     "baseline_output": {
       "tank": "6",
@@ -24658,12 +25548,12 @@
       "battleship": "1/15"
     },
     "fractional_progress": {
-      "tank": "8/25",
-      "fighter": "1/5",
-      "bomber": "2/5",
-      "destroyer": "18/25",
-      "cruiser": "99/125",
-      "battleship": "56/125"
+      "tank": "22/25",
+      "fighter": "4/5",
+      "bomber": "3/5",
+      "destroyer": "12/25",
+      "cruiser": "41/125",
+      "battleship": "104/125"
     },
     "baseline_output_basis": "각 분야에 배분한 현금1당 기본 수량. 전차/항공기/함선에 전체8의1/3씩. 생산력144%와 성패배율은 별도1회.",
     "progress_reset": {
@@ -24696,9 +25586,9 @@
       "sovereign_automatic_addition": false,
       "judgment_count_per_cycle": 1
     },
-    "cycle_start": "1933년2분기",
-    "last_settlement": "1933년2분기",
-    "last_grade": "실패",
+    "cycle_start": "1934년2분기",
+    "last_settlement": "1934년2분기",
+    "last_grade": "초성공",
     "aircraft_model": "new",
     "aircraft_model_effective_from_turn": 247,
     "aircraft_model_source": "247턴 완료된 신기종 도입·국내 시험생산권 및 플레이어 상시생산 전환 지시"
@@ -24706,16 +25596,16 @@
   "military_inventory_report": {
     "aircraft": {
       "훈련기": 12,
-      "전투기": 236,
-      "폭격기": 80
+      "전투기": 257,
+      "폭격기": 87
     },
     "ground_equipment": {
-      "표준전차": 400
+      "표준전차": 434
     },
     "navy": {
       "holdings": {
-        "destroyers": 54,
-        "cruisers": 15,
+        "destroyers": 60,
+        "cruisers": 17,
         "battleships": 4,
         "patrol_boats": 24,
         "armored_cruisers": 4
@@ -24773,32 +25663,32 @@
       "bomber": 6
     },
     "last_deliveries": {
-      "turn": 254,
-      "표준전차": 17,
-      "전투기": 11,
-      "폭격기": 4,
-      "구축함": 3,
-      "순양함": 0,
+      "turn": 258,
+      "표준전차": 34,
+      "전투기": 21,
+      "폭격기": 7,
+      "구축함": 6,
+      "순양함": 2,
       "전함": 0
     },
     "formations": {
       "tank": {
         "unit": "전차대대",
-        "units": 11,
-        "assigned_equipment": 396,
-        "unassigned_equipment": 4
+        "units": 12,
+        "assigned_equipment": 432,
+        "unassigned_equipment": 2
       },
       "fighter": {
         "unit": "전투비행대대",
-        "units": 19,
-        "assigned_equipment": 228,
-        "unassigned_equipment": 8
+        "units": 21,
+        "assigned_equipment": 252,
+        "unassigned_equipment": 5
       },
       "bomber": {
         "unit": "폭격비행대대",
-        "units": 13,
-        "assigned_equipment": 78,
-        "unassigned_equipment": 2
+        "units": 14,
+        "assigned_equipment": 84,
+        "unassigned_equipment": 3
       }
     },
     "estimate_policy": "전차·함선·사단정원은 승인 추정. 항공기 보유량은 확인값. 수량은246턴 인수분 포함·과거 국정점수 추가상승 없음. 전선 배속·장비 정원 외 병력은 임의 추가하지 않음."
@@ -24828,13 +25718,13 @@
     "models": {
       "fighter": {
         "new": {
-          "count": 236,
+          "count": 257,
           "radius_km": 300
         }
       },
       "bomber": {
         "new": {
-          "count": 80,
+          "count": 87,
           "radius_km": 500
         }
       }
@@ -25329,8 +26219,8 @@
     }
   },
   "runtime": {
-    "revision": 26,
-    "seed": "5bd88434931067a87fbf69df6fb6b933529a1aab5756f89c",
+    "revision": 27,
+    "seed": "2356d139521c50c5b1d9d51bf8e5e5428ac29faa33664d64",
     "work_items": {
       "war_events": [
         {
@@ -25343,13 +26233,13 @@
           "field": "전쟁2",
           "front_id": "front2",
           "war_project_id": "war-254-project",
-          "stage_number": 8
+          "stage_number": 10
         }
       ],
       "period": {
-        "turn": 257,
+        "turn": 258,
         "year": 1934,
-        "quarter": 1,
+        "quarter": 2,
         "phase": "사건 구성 중"
       },
       "required_fields": [
@@ -25361,27 +26251,27 @@
       ],
       "history_candidates": [
         {
-          "id": "history-19340126",
-          "date": "1934-01-26",
+          "id": "history-19340606",
+          "date": "1934-06-06",
           "date_precision": "day",
-          "title": "독일·폴란드 불가침선언",
-          "summary": "독일과 폴란드가 불가침선언을 체결했다.",
-          "primary_field": "외교",
+          "title": "미국 증권거래위원회 설치법",
+          "summary": "미국 증권거래법이 금융시장 감독체계를 정비했다.",
+          "primary_field": "경제",
           "priority": 1,
-          "topic_key": "history-19340126",
+          "topic_key": "history-19340606",
           "adaptation_checks": [],
           "date_notes": [],
           "game_use": "해당 분기 관련 일반분야 사건의 대체 후보. 게임에서 성립하는 원인·당사자·영향만 사용. 정책·점수·전쟁·피해·기술을 자동 반영하지 않음."
         },
         {
-          "id": "history-19340212",
-          "date": "1934-02-12",
+          "id": "history-19340630",
+          "date": "1934-06-30",
           "date_precision": "day",
-          "title": "오스트리아 내전 발발",
-          "summary": "오스트리아 정부와 사회민주주의 진영의 무력충돌이 발생했다.",
+          "title": "독일 장검의 밤 숙청 시작",
+          "summary": "나치 지도부가 돌격대 지도자와 정적들을 숙청했다.",
           "primary_field": "정치",
           "priority": 1,
-          "topic_key": "history-19340212",
+          "topic_key": "history-19340630",
           "adaptation_checks": [],
           "date_notes": [],
           "game_use": "해당 분기 관련 일반분야 사건의 대체 후보. 게임에서 성립하는 원인·당사자·영향만 사용. 정책·점수·전쟁·피해·기술을 자동 반영하지 않음."
@@ -25392,28 +26282,25 @@
       "event_types": {
         "정": "policy_competition",
         "경": "actual_opposition",
-        "외": "policy_competition",
+        "외": "actual_opposition",
         "전쟁1": "actual_opposition",
-        "전쟁2": "actual_opposition"
+        "전쟁2": "policy_competition"
       }
     },
     "start_rolls": {
+      "production:1934Q2:D20": 20,
+      "production-score:1934Q2:D4": 3,
+      "complete:air-command-training214:1934년2분기:D20": 10,
+      "complete-effect:air-command-training214:1934년2분기:target:0:D6": 4,
       "field-type:정:D2": 1,
       "field-type:경:D2": 2,
-      "field-type:외:D2": 1,
+      "field-type:외:D2": 2,
       "field-type:전쟁1:D2": 2,
-      "field-type:전쟁2:D2": 2
+      "field-type:전쟁2:D2": 1
     },
-    "last_judgment_ids": [
-      "austria-information257",
-      "german-polish257",
-      "procurement-invoice257",
-      "front1-battle257",
-      "front2-battle257"
-    ],
-    "prepared_events_signature": "fc126bd56d308e707f9d29e2672e9aa31be13fb6a3662f8aeb6d018bf34652e2",
-    "type_rolls": {},
-    "last_committed_signature": "ee557e828893ab41c3f0ceb4bbb4d5c27b246f304405d0f5b76370b1fa13be75"
+    "last_judgment_ids": [],
+    "prepared_events_signature": "6887e8a816e324e7aff8dbf4cc6463431348c8a92a40c7c5b68519a4e05f11de",
+    "type_rolls": {}
   },
   "korea_japan_china_agreement250": {
     "id": "korea-japan-china-agreement250",
