@@ -165,20 +165,8 @@ def settle_front_battle(state,project,front_id,player_grade,tactic=None):
     grade={'대성공':'대실패','성공':'실패','실패':'성공','대실패':'대성공'}[player_grade] if defender else player_grade
     from 전쟁전술 import outcome
     delta,loss=outcome(tactic,grade)
-    if tactic and delta>1:
-        # 추가 진군은 현재 단계에 승인된 한도까지. 미확인 수송·보급은 자동 승인하지 않는다.
-        delta=min(delta,f['stages'][before].get('approved_advance_limit',1))
     from 전시인력 import active,battle
     manpower_active=active(state,project)
-    if manpower_active and delta>1:
-        # 기존 진군 한도만으로 후속 방어선을 자동 소멸시키지 않는다.
-        approved_delta=delta
-        delta=1
-        for step in f['stages'][before+1:before+delta+2]:
-            if delta>=approved_delta:break
-            if not step.get('follow_on_clearance',{}).get('approved'):break
-            if not step.get('follow_on_clearance',{}).get('supply_verified'):break
-            delta+=1
     after=max(0,min(len(f['stages']),before+delta))
     manpower_changes=battle(state,project,f,grade,tactic,before,after) if manpower_active else []
     f['completed_stages']=list(range(1,after+1));f['last_battle_turn']=turn

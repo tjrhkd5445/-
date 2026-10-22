@@ -1,5 +1,4 @@
 """승인된 지속동원·양측 인력손실. 과거 전투와 장비 손실은 변경하지 않는다."""
-from fractions import Fraction
 
 def active(state,project):
     return bool(project.get('manpower') and state['period']['turn']>=state['rules']['war_manpower']['effective_from_turn'])
@@ -12,7 +11,7 @@ def initialize(state,project):
         project['manpower']['countries'][side]={'training':0,'recruits':[],'transit':[],'home':6000 if side=='player' else 0,'support':0,'other_theater_new':0,'permanent':0,'recoveries':[],'recruited_total':0,'opening_home':6000 if side=='player' else 0}
     for f in project['fronts']:
         remaining=f['defender_deployment']['remaining_by_stage']
-        f['manpower']={'player':f['allocation']['total_personnel']-24000,'enemy':sum(remaining.values()),'enemy_reserve':0,'player_reserve':0,'history':[],'noncombat_rate':'0.01','supply_connected':True}
+        f['manpower']={'player':f['allocation']['total_personnel']-24000,'enemy':sum(remaining.values()),'enemy_reserve':0,'player_reserve':0,'history':[]}
         project['manpower']['countries']['player']['transit'].append({'due':turn+1,'destination':'home','count':24000,'kind':'home_transfer'})
         for stage in f['stages'][len(f['completed_stages']):]:
             stage['logistics']['personnel_supply_cap']=stage['forces']['player']['personnel']
@@ -39,12 +38,11 @@ def quarter(state):
                     f=next(f for f in p['fronts'] if f['id']==item['front'])
                     f['manpower'][side]+=item['count'];f['manpower'][side+'_reserve']+=item['count'];c['recoveries'].remove(item)
             for item in list(c['transit']):
-                if item['due']>turn:continue
+                if item['due']>turn and item.get('kind')!='new':continue
                 destination=item['destination']
                 if destination in ('home','support','other_theater_new'):c[destination]+=item['count']
                 else:
                     f=next(f for f in p['fronts'] if f['id']==destination)
-                    if not f['manpower']['supply_connected']:continue
                     f['manpower'][side]+=item['count'];f['manpower'][side+'_reserve']+=item['count']
                 c['transit'].remove(item)
             eligible=sum(x['count'] for x in c['recruits'] if x['due']<=turn)
@@ -56,8 +54,11 @@ def quarter(state):
             allocation=rule[side]['allocation'];assigned=0
             for dest,count in allocation.items():
                 n=trained*count//cap;assigned+=n
-                c['transit'].append({'due':turn+1,'destination':dest,'count':n,'kind':'new'})
-            if trained>assigned:c['transit'].append({'due':turn+1,'destination':'home','count':trained-assigned,'kind':'new'})
+                if dest in ('home','support','other_theater_new'):c[dest]+=n
+                else:
+                    f=next(f for f in p['fronts'] if f['id']==dest)
+                    f['manpower'][side]+=n;f['manpower'][side+'_reserve']+=n
+            if trained>assigned:c['home']+=trained-assigned
             waiting=sum(x['count'] for x in c['recruits']);recruited=min(rule[side]['recruit'],max(0,2*cap-waiting))
             c['recruits'].append({'due':turn+1,'count':recruited});c['recruited_total']+=recruited;c['training']=waiting+recruited
             m['history'].append({'turn':turn,'side':side,'recruited':recruited,'trained':trained,'training':c['training']})
@@ -99,17 +100,7 @@ def battle(state,p,f,grade,tactic,before,after):
     return [{'target':f['label']+' '+('우리' if side=='player' else '적')+' 전투이탈','before':engaged[side],'after':engaged[side]-losses[side]} for side in ('player','enemy')]
 
 def end_quarter(state):
-    turn=state['period']['turn']
-    for p in state['projects']:
-        if not active(state,p) or p.get('status') not in ('진행 중','승리','패배'):continue
-        if p.get('war_end_turn',turn)<turn:continue
-        if p['manpower'].get('last_attrition',0)>=turn:continue
-        for f in p['fronts']:
-            rate=Fraction(f['manpower']['noncombat_rate']);row={'turn':turn,'noncombat':{}}
-            for side in ('player','enemy'):
-                n=int(f['manpower'][side]*rate);row['noncombat'][side]=remove(state,p,f,side,n,10,'noncombat')
-            f['manpower']['history'].append(row)
-        p['manpower']['last_attrition']=turn
+    return None
 
 def report(state,p):
     if not p.get('manpower'):return ''
@@ -122,7 +113,9 @@ def report(state,p):
         n=len(f['completed_stages']);view={**p,**f};stage=f['stages'][min(n,len(f['stages'])-1)]
         engaged=[current(view,stage,side) if n<len(f['stages']) else 0 for side in ('player','enemy')]
         lines.append(f"| {f['label']} | {f['manpower']['player']:,} | {f['manpower']['enemy']:,} | {engaged[0]:,} | {engaged[1]:,} |")
-    lines+=['','모집 다음분기 훈련·무장 완료, 이후1분기 수송. 258턴 신규 도착0명. 본토전환48,000명은259턴 도착 예정.','사단 내부 지원은 정원 포함. 사단 외부 지원은 별도 신병에서 편성하며 세부 편제 미확정.','투입 상한은 기존 승인 편제·보급 규모 유지. 초과병력은 후방대기, 보급 단절시 증원 도착 연기.','전투손실(공격/방어): 대실패10/3%, 실패6/4%, 성공4/7%, 대성공3/10%. 공격측 신중−1%p·균형0·돌파+1%p, 지정 험지+1%p.','비전투 이탈: 양호0.5%·불안1%·단절2%. 전투이탈30%·비전투이탈10% 복귀불가, 나머지2·4분기 후 절반씩 복귀.','후속 방어선 철수·무력화 및 보급 확인 없이는 추가 진군 불가. 생존 방어군은 다음 방어선으로 이동하며70% 자동 소멸 없음.','중국 일본전구 신규 배분은 별도 인력계정으로 누적하며 기존 일본 간이D6 전황을 인원으로 환산하지 않는다.']
+    lines+=['','모집 다음분기 훈련·무장 완료 후 배정 전선에 즉시 합류.','사단 내부 지원은 정원 포함. 사단 외부 지원은 별도 신병에서 편성하며 세부 편제 미확정.','투입 상한은 기존 승인 편제·보급 규모 유지. 초과병력은 후방대기.','전투손실(공격/방어): 대실패10/3%, 실패6/4%, 성공4/7%, 대성공3/10%. 공격측 신중−1%p·균형0·돌파+1%p, 지정 험지+1%p.','전투이탈30% 복귀불가, 나머지2·4분기 후 절반씩 복귀.','생존 방어군은 다음 방어선으로 이동하며70% 자동 소멸 없음.','중국 일본전구 신규 배분은 별도 인력계정으로 누적하며 기존 일본 간이D6 전황을 인원으로 환산하지 않는다.']
     for f in p['fronts']:
-        for row in f['manpower']['history']:lines.append(f"\n{f['label']} 인력 기록: {row}")
+        for row in f['manpower']['history']:
+            if 'noncombat' in row:continue
+            lines.append(f"\n{f['label']} 인력 기록: {row}")
     return '\n'.join(lines)

@@ -81,7 +81,7 @@ def render_comparison(state,source):
         stages=[]
         for original in front.get('stages',[]):
             st,basis=stage_data(state,front,original);current=basis=='현재 원장'
-            stages.append([st['number'],st['objective'],basis,force(state,front,st,'enemy',current),force(state,front,st,'player',current),st['terrain']['description'],st['terrain']['attacker_modifier'],st['terrain'].get('tank_factor'),st['military_fields'],st.get('air_operations'),st.get('approved_advance_limit')])
+            stages.append([st['number'],st['objective'],basis,force(state,front,st,'enemy',current),force(state,front,st,'player',current),st['terrain']['description'],st['terrain']['attacker_modifier'],st['terrain'].get('tank_factor'),st['military_fields'],st.get('air_operations')])
         bases=[]
         for b in front.get('airfields',[]):
             radius=b.get('radius_km') if b['side']=='enemy' else {m:state['aircraft_operations'].get('models',{}).get(m) for m in ('fighter','bomber')}
