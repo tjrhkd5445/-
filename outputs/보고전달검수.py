@@ -21,6 +21,11 @@ def validate_body(state,body,start_report=False):
                 expected=person(state,j['reporter']).split('<br>',1)[0]
                 if expected not in body:raise ValueError('결과 보고자 초상화 누락: '+j['reporter'])
     if start_report:
+        from 선택지표시 import expected_effect
+        from 보고출력 import cell
+        for event in state['current_events']:
+            for choice in event['choices']:
+                if cell(expected_effect(state,event,choice)) not in body:raise ValueError('선택지 예상효과와 실제 구조값 불일치: '+event['id'])
         for event in state['current_events']:
             expected=person(state,event['reporter']).split('<br>',1)[0]
             if expected not in body:raise ValueError('보고자 초상화 누락: '+event['reporter'])

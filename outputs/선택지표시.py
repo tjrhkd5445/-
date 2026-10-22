@@ -51,16 +51,15 @@ def expected_effect(state,event,choice):
         name=((target.get('country','')+' ') if target.get('country') else '')+target['target']
         success=target.get('success_sign',1);failure=target.get('failure_sign',-1)
         text=name+(' 증가' if success>0 else ' 감소' if success<0 else ' 변동 없음')
-        if failure: text+='(실패 시 '+('증가' if failure>0 else '감소')+')'
         burden=choice.get('burden_profile')
-        if burden is not None and index==burden.get('primary_reward_index'):
-            text+='·성과 '+['작음','보통','큼','매우 큼'][burden['points']]
+        if success>0 and burden is not None and index==burden.get('primary_reward_index'):
+            text+=' '+['작음','보통','큼','매우 큼'][burden['points']]
         parts.append(text)
     if plan.get('stage')=='project_start':
         cash=plan['project_spec']['cash']
         parts.append(f"현금 기본 {cash['base']} 소모")
         parts.append('장기사업 착수')
-    else:parts.append(f"현금 {plan.get('cash_cost',0)} 소모")
+    else:parts.append(f"현금 {plan.get('cash_cost',0)}")
     if plan.get('cash_reward'):
         values=state['rules']['cash_reward_policy']['income_by_grade']
         parts.append(f"현금 +{values['성공']}~{values['초성공']}")
@@ -77,12 +76,13 @@ def expected_effect(state,event,choice):
             parts.append(text)
     if kind=='actual_opposition' and not is_war(event):
         country=event['actual_opponent'].get('country');delta={'hardline':-1,'negotiate':1,'avoid':0}.get(choice.get('stance'),0)
-        if country and delta:parts.append(f'{country} 태도 {delta:+}')
+        if country and choice.get('stance')=='hardline':parts.append(f'{country} 태도 **성패와 무관하게 −1**')
+        elif country and choice.get('stance')=='negotiate':parts.append(f'{country} 태도 **성공 시 +1·실패 시 0**')
     if plan.get('campaign_preparation_award'):parts.append('성공 이상: 중국전쟁 정저우·우한 보급차단 +1 각각1회 조건 충족')
     # 특수 달성명은 실제 성공 시 상태변경 경로에만 붙인다. 별도 서술문을 만들지 않는다.
     for update in plan.get('state_updates',[]):
         if update.get('achievement'):parts.append(update['achievement']+' 달성')
-    return ' / '.join(parts)
+    return ' · '.join(parts)
 
 def choice_display(state,event,choice):
     person=next(p for p in state['portraits'] if p['name']==choice['proposer_name'])

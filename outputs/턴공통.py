@@ -297,10 +297,10 @@ def evaluate_case(state,event,action,draws):
             if ours and theirs and ours!=theirs:
                 amount=draws.roll(e['id']+':faction',{'성공':1,'실패':1,'대성공':2,'대실패':2,'초성공':3,'초실패':3}[g])
                 state,moves=transfer_faction(state,ours if g in SUCCESS else theirs,theirs if g in SUCCESS else ours,amount);changes+=moves
-        if e['interaction_type']=='actual_opposition' and not is_war(e) and g in SUCCESS:
+        if e['interaction_type']=='actual_opposition' and not is_war(e):
             country=e['actual_opponent'].get('country');stance=c.get('stance')
             if country and stance in ['hardline','negotiate','avoid']:
-                f=next(f for f in state['foreign'] if f['country']==country);before=f['attitude'];f['attitude']=max(0,min(100,before+{'hardline':-1,'negotiate':1,'avoid':0}[stance]));changes.append({'target':country+' 태도','before':before,'after':f['attitude']})
+                f=next(f for f in state['foreign'] if f['country']==country);before=f['attitude'];f['attitude']=max(0,min(100,before+(-1 if stance=='hardline' else 1 if stance=='negotiate' and g in SUCCESS else 0)));changes.append({'target':country+' 태도','before':before,'after':f['attitude']})
         state,authority=apply_national(state,'황권',1 if g in SUCCESS else -1);changes.append(authority)
     from 전쟁준비보정 import award_from_event
     award_from_event(state,e,c,g)
