@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "scope": "게임 보고·선택지·판정·정기정산·안내의 고정 구조. 일반 질문 답변은 자유 서술.",
   "rules": [
     "틀·항목 순서·표 머리글은 매턴 재생성하지 않는다.",
@@ -51,7 +51,8 @@
     "war_record_subsection": "### $title\n\n$content",
     "war_choice_details": "<br>**전술:** $tactic · 보정 $modifier<br>**결과별 효과**<br>$outcomes<br>**전투이탈률(공격/방어):** $loss_rates<br>양측 중 적은 교전 병력 기준·소수 버림·전술/험지 손실률 가감 없음. 진군은 남은 단계 수까지만 적용.",
     "war_operation_details": "<br>**군종별 운용능력 차이:** $gaps<br>**장비 항목별 보정:** $equipment<br>**전술 보정:** $tactic $modifier",
-    "war_loss_details": "<br><br>**전투이탈**<br>공통 기준 병력 $basis명 · 적용률(공격/방어) $rates<br>우리 $player명 · 적 $enemy명<br>전사·부상·실종 등을 포함한 전투이탈 인원입니다."
+    "war_loss_details": "<br><br>**전투이탈**<br>공통 기준 병력 $basis명 · 적용률(공격/방어) $rates<br>우리 $player명 · 적 $enemy명<br>전사·부상·실종 등을 포함한 전투이탈 인원입니다.",
+    "war_mobilization": "## 동원·전력화 기반 추정\n\n| 국가 | 훈련 가동률% | 군수 가동률% | 분기 훈련 인원 | 분기 장비 인원분 | 전력화 인원 |\n|---|---|---|---|---|---|\n$rows\n\n인구 제외·양측 공통 산식·100명 단위 버림. 점령 기반은 중국에서만 제외하며 점령국 자동 가산 없음. 261턴부터 신규 전력화·모집에 적용, 260턴 정산 유지. 신규 병력은 미완료 전선에 균등배분하며 회복 인원은 별도."
   },
   "war_document_columns": {
     "assembly": [

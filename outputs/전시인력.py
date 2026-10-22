@@ -13,9 +13,6 @@ def initialize(state,project):
         remaining=f['defender_deployment']['remaining_by_stage']
         f['manpower']={'player':f['allocation']['total_personnel']-24000,'enemy':sum(remaining.values()),'enemy_reserve':0,'player_reserve':0,'history':[]}
         project['manpower']['countries']['player']['transit'].append({'due':turn+1,'destination':'home','count':24000,'kind':'home_transfer'})
-        for stage in f['stages'][len(f['completed_stages']):]:
-            stage['logistics']['personnel_supply_cap']=stage['forces']['player']['personnel']
-            stage['logistics']['supply_cap_basis']='기존 승인 단계 투입 규모 유지·증대는 수송 검증 후 별도 승인'
 
 def current(project,stage,side):
     m=project.get('manpower')
@@ -31,6 +28,8 @@ def current(project,stage,side):
 
 def quarter(state):
     turn=state['period']['turn']
+    from 동원기반 import refresh,estimate
+    refresh(state)
     for p in state['projects']:
         if p.get('status')!='진행 중' or not active(state,p):continue
         m=p['manpower']
@@ -50,20 +49,26 @@ def quarter(state):
                     f['manpower'][side]+=item['count'];f['manpower'][side+'_reserve']+=item['count']
                 c['transit'].remove(item)
             eligible=sum(x['count'] for x in c['recruits'] if x['due']<=turn)
-            cap=rule[side]['trained'];trained=min(cap,eligible);left=trained
+            dynamic=state['rules'].get('mobilization_capacity',{})
+            use_dynamic=turn>=dynamic.get('effective_turn',10**9)
+            country='대한제국' if side=='player' else p.get('enemy_country',p['enemy'])
+            cap=estimate(state,country)['trained'] if use_dynamic else rule[side]['trained']
+            trained=min(cap,eligible);left=trained
             for item in c['recruits']:
                 if item['due']<=turn:
                     n=min(left,item['count']);item['count']-=n;left-=n
             c['recruits']=[x for x in c['recruits'] if x['count']]
-            allocation=rule[side]['allocation'];assigned=0
+            fronts=[f for f in p['fronts'] if len(f['completed_stages'])<len(f['stages'])]
+            allocation=({f['id']:1 for f in fronts} or {'home':1}) if use_dynamic else rule[side]['allocation']
+            denominator=sum(allocation.values());assigned=0
             for dest,count in allocation.items():
-                n=trained*count//cap;assigned+=n
+                n=trained*count//denominator;assigned+=n
                 if dest in ('home','support','other_theater_new'):c[dest]+=n
                 else:
                     f=next(f for f in p['fronts'] if f['id']==dest)
                     f['manpower'][side]+=n;f['manpower'][side+'_reserve']+=n
             if trained>assigned:c['home']+=trained-assigned
-            waiting=sum(x['count'] for x in c['recruits']);recruited=min(rule[side]['recruit'],max(0,2*cap-waiting))
+            waiting=sum(x['count'] for x in c['recruits']);recruited=min(cap if use_dynamic else rule[side]['recruit'],max(0,2*cap-waiting))
             c['recruits'].append({'due':turn+1,'count':recruited});c['recruited_total']+=recruited;c['training']=waiting+recruited
             m['history'].append({'turn':turn,'side':side,'recruited':recruited,'trained':trained,'training':c['training']})
         m['last_quarter']=turn
@@ -108,8 +113,13 @@ def end_quarter(state):
 
 def report(state,p):
     if not p.get('manpower'):return ''
-    m=p['manpower'];r=state['rules']['war_manpower']
-    lines=['## 지속 동원·인력 현황 — 258턴부터 적용','전선 폭 계산 없음. 과거 손실·판정은 소급 변경하지 않는다. 기존 단계별 배치는 최초계획이며 현재 인력은 아래 별도 원장을 따른다.','', '| 구분 | 대한제국 | 중국 |','|---|---:|---:|',f"| 분기 모집 목표 | {r['player']['recruit']:,} | {r['enemy']['recruit']:,} |",f"| 분기 전력화 상한 | {r['player']['trained']:,} | {r['enemy']['trained']:,} |"]
+    import copy
+    m=p['manpower'];r=copy.deepcopy(state['rules']['war_manpower'])
+    if 'mobilization_capacity' in state['rules']:
+        from 동원기반 import estimate
+        for side,country in [('player','대한제국'),('enemy',p.get('enemy_country',p['enemy']))]:
+            n=estimate(state,country)['trained'];r[side]['recruit']=n;r[side]['trained']=n
+    lines=['## 지속 동원·인력 현황 — 258턴부터 적용','전선 폭 계산 없음. 과거 손실·판정은 소급 변경하지 않는다. 기존 단계별 배치는 최초계획이며 현재 인력은 아래 별도 원장을 따른다.','', '261턴부터 신규 모집·전력화 기준. 기존 훈련 대기·확정 병력은 유지.','| 구분 | 대한제국 | 중국 |','|---|---:|---:|',f"| 분기 모집 목표 | {r['player']['recruit']:,} | {r['enemy']['recruit']:,} |",f"| 분기 전력화 상한 | {r['player']['trained']:,} | {r['enemy']['trained']:,} |"]
     for key,label in [('training','훈련 대기'),('home','본토·중앙예비'),('support','신규 외부지원'),('permanent','258턴 이후 복귀 불가')]:
         lines.append('| '+label+' | '+' | '.join(f"{m['countries'][side][key]:,}" for side in ('player','enemy'))+' |')
     lines+=['','| 전선 | 우리 현존 | 적 현존 | 현재 우리 교전 투입 | 현재 적 교전 투입 |','|---|---:|---:|---:|---:|']

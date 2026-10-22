@@ -154,6 +154,8 @@ def render_start(state,completions=None,periodic=None):
             'completions':'\n\n'.join(render_completion(state,r) for r in completions or []),
             'periodic':render_periodic(state,periodic or []),
             'events':(render_events(state)+'\n\n'+render_air_support(state['current_events'])).rstrip() if state['current_events'] else ''}
+    from 동원기반 import report as mobilization_report
+    if any(e.get('event_kind')=='war' for e in state['current_events']):blocks['events']+='\n\n'+mobilization_report(state)
     return fill('start',turn=state['period']['turn'],year=state['period']['year'],quarter=state['period']['quarter'],
                 cash=state['national']['현금'],reserve=state['reserve']['score'],
                 **{k:'\n\n'+v if v else '' for k,v in blocks.items()})+'\n'

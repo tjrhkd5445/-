@@ -14,7 +14,8 @@ def render(state,source):
 def render_documents(state,source):
     from 전쟁고정출력 import render_overview
     from 전시인력 import report
-    extra=report(state,source)
+    from 동원기반 import report as mobilization_report
+    extra=report(state,source)+'\n\n'+mobilization_report(state)
     return {'overview':render_overview(state,source)+('\n\n'+extra if extra else ''),'comparison':render(state,source)+('\n\n'+extra if extra else '')}
 
 def export(state,root):

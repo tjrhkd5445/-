@@ -7845,6 +7845,275 @@
       "equipment": "인력 규칙만 교체·기존 장비재합류 별도 유지·장비 신규 생성 없음",
       "battle_loss_basis": "양측 중 적은 실제 교전 병력×결과별 손실률, 소수 버림. 전술·험지 손실률 가감 없음. 259턴 전투부터 적용.",
       "deployment": "양측 동일: 전선 현존 병력−현재 목표 외 명시 거점 배치−detached_personnel 후방/주둔 배치. 증원·회복 동일 적용. 최초 계획 병력·personnel_supply_cap 투입 상한 폐지. 260턴부터 적용, 과거 판정 유지."
+    },
+    "mobilization_capacity": {
+      "base": 20000,
+      "score_base": 200,
+      "effective_turn": 261,
+      "approved_turn": 260,
+      "basis": "게임용 추정·인구 제외·훈련과 장비공급 중 최소·100명 단위 버림",
+      "training_formula": "20000×육군/200×훈련기반 가동률",
+      "equipment_formula": "20000×산업상업/200×기술/200×군수기반 가동률",
+      "china_stage_weights": {
+        "front1": [
+          {
+            "stage": 1,
+            "objective": "산하이관·친황다오",
+            "training": 1,
+            "equipment": 1
+          },
+          {
+            "stage": 2,
+            "objective": "탕산·톈진",
+            "training": 4,
+            "equipment": 6
+          },
+          {
+            "stage": 3,
+            "objective": "베이핑",
+            "training": 5,
+            "equipment": 3
+          },
+          {
+            "stage": 4,
+            "objective": "바오딩·스자좡",
+            "training": 3,
+            "equipment": 3
+          },
+          {
+            "stage": 5,
+            "objective": "타이위안·산시",
+            "training": 4,
+            "equipment": 5
+          },
+          {
+            "stage": 6,
+            "objective": "더저우·지난",
+            "training": 3,
+            "equipment": 3
+          },
+          {
+            "stage": 7,
+            "objective": "산둥 잔여거점·칭다오 경계",
+            "training": 1,
+            "equipment": 1
+          },
+          {
+            "stage": 8,
+            "objective": "정저우·허난",
+            "training": 4,
+            "equipment": 4
+          },
+          {
+            "stage": 9,
+            "objective": "시안·관중",
+            "training": 3,
+            "equipment": 2
+          },
+          {
+            "stage": 10,
+            "objective": "바오지·란저우",
+            "training": 1,
+            "equipment": 1
+          },
+          {
+            "stage": 11,
+            "objective": "칭하이·허시회랑",
+            "training": 0.5,
+            "equipment": 0.5
+          },
+          {
+            "stage": 12,
+            "objective": "하미·투루판·우루무치",
+            "training": 0.5,
+            "equipment": 0.5
+          }
+        ],
+        "front2": [
+          {
+            "stage": 1,
+            "objective": "연운항(하이저우) 상륙",
+            "training": 1,
+            "equipment": 0.5
+          },
+          {
+            "stage": 2,
+            "objective": "쉬저우",
+            "training": 3,
+            "equipment": 2
+          },
+          {
+            "stage": 3,
+            "objective": "장쑤 북부·양저우",
+            "training": 2,
+            "equipment": 2
+          },
+          {
+            "stage": 4,
+            "objective": "난징·장쑤 핵심권",
+            "training": 5,
+            "equipment": 7
+          },
+          {
+            "stage": 5,
+            "objective": "허페이·안칭",
+            "training": 3,
+            "equipment": 2
+          },
+          {
+            "stage": 6,
+            "objective": "샹양·후베이 북부",
+            "training": 2,
+            "equipment": 2
+          },
+          {
+            "stage": 7,
+            "objective": "우한",
+            "training": 6,
+            "equipment": 10
+          },
+          {
+            "stage": 8,
+            "objective": "이창",
+            "training": 2,
+            "equipment": 1
+          },
+          {
+            "stage": 9,
+            "objective": "충칭·동쓰촨",
+            "training": 5,
+            "equipment": 8
+          },
+          {
+            "stage": 10,
+            "objective": "청두",
+            "training": 5,
+            "equipment": 5
+          },
+          {
+            "stage": 11,
+            "objective": "쓰촨 잔여거점 항복·통치 인계",
+            "training": 1,
+            "equipment": 0.5
+          }
+        ],
+        "southeast": [
+          {
+            "stage": 1,
+            "objective": "닝보 상륙",
+            "training": 0.5,
+            "equipment": 0.5
+          },
+          {
+            "stage": 2,
+            "objective": "항저우",
+            "training": 3,
+            "equipment": 3
+          },
+          {
+            "stage": 3,
+            "objective": "원저우",
+            "training": 1,
+            "equipment": 1
+          },
+          {
+            "stage": 4,
+            "objective": "푸저우",
+            "training": 2,
+            "equipment": 2
+          },
+          {
+            "stage": 5,
+            "objective": "샤먼",
+            "training": 1,
+            "equipment": 1
+          },
+          {
+            "stage": 6,
+            "objective": "난창",
+            "training": 2.5,
+            "equipment": 2.5
+          }
+        ],
+        "southcentral": [
+          {
+            "stage": 1,
+            "objective": "광둥 해안 상륙",
+            "training": 0.5,
+            "equipment": 0.5
+          },
+          {
+            "stage": 2,
+            "objective": "광저우",
+            "training": 4,
+            "equipment": 4
+          },
+          {
+            "stage": 3,
+            "objective": "사오관",
+            "training": 1,
+            "equipment": 1
+          },
+          {
+            "stage": 4,
+            "objective": "헝양",
+            "training": 1.5,
+            "equipment": 1.5
+          },
+          {
+            "stage": 5,
+            "objective": "창사",
+            "training": 3,
+            "equipment": 3
+          }
+        ],
+        "southwest": [
+          {
+            "stage": 1,
+            "objective": "광시 해안 상륙",
+            "training": 0.5,
+            "equipment": 0.25
+          },
+          {
+            "stage": 2,
+            "objective": "난닝",
+            "training": 2,
+            "equipment": 1
+          },
+          {
+            "stage": 3,
+            "objective": "류저우",
+            "training": 1,
+            "equipment": 0.5
+          },
+          {
+            "stage": 4,
+            "objective": "구이린",
+            "training": 1,
+            "equipment": 0.5
+          },
+          {
+            "stage": 5,
+            "objective": "구이양",
+            "training": 2.5,
+            "equipment": 1.25
+          },
+          {
+            "stage": 6,
+            "objective": "쿤밍",
+            "training": 3,
+            "equipment": 1.5
+          }
+        ]
+      },
+      "unassigned_china": {
+        "training": 5,
+        "equipment": 5
+      },
+      "occupation": "현재 확보 단계만 중국 기반에서 제외·탈환시 회복. 점령국 자동 가산 없음. 성 전체 점령 비율 아님. 대한제국/일본 확인된 본토 손실0으로100%.",
+      "allocation": "양측 동일·미완료 두 전선 균등배분·완료 전선 제외·전선없으면 본토. 나머지는 본토. 지원 자동공제 없음.",
+      "transition": "260턴 시작 정산은 유지·현재 가동률 공개·261턴부터 신규 전력화/모집 적용·회복 별도·과거 판정 재생성 없음",
+      "equipment_stock": "장비 완편세트 재고 미등록으로 분기 공급 추정만 사용·잉여 자동 누적 없음·실제 재고 등록시 대체"
     }
   },
   "explicit_bonuses": [
@@ -34002,5 +34271,34 @@
     ],
     "endurance": 0,
     "status": "공세 종료"
+  },
+  "mobilization_estimates": {
+    "turn": 260,
+    "countries": [
+      {
+        "country": "대한제국",
+        "training_rate": 100.0,
+        "equipment_rate": 100.0,
+        "training": 31500.0,
+        "equipment": 102339.0,
+        "trained": 31500
+      },
+      {
+        "country": "중화민국",
+        "training_rate": 30.0,
+        "equipment_rate": 26.75,
+        "training": 7080.0,
+        "equipment": 7416.17,
+        "trained": 7000
+      },
+      {
+        "country": "일본",
+        "training_rate": 100.0,
+        "equipment_rate": 100.0,
+        "training": 33700.0,
+        "equipment": 52612.5,
+        "trained": 33700
+      }
+    ]
   }
 }
