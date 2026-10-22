@@ -1,0 +1,48 @@
+"""실제 전달 본문 검수·원장/본문 해시 고정. 채팅 응답 자체를 통제하지 않는다."""
+import hashlib,json,re
+from pathlib import Path
+from 게임자료 import digest
+
+def body_digest(body):return hashlib.sha256(body.encode()).hexdigest()
+
+def validate_body(state,body,start_report=False):
+    from 보고출력 import person
+    for alt,path in re.findall(r'!\[([^\]]*)\]\(([^)]+)\)',body):
+        target=Path(path)
+        if not target.is_absolute() or not target.is_file():raise ValueError('보고 초상화 파일 없음: '+path)
+        matches=[p for p in state['portraits'] if p['name'] in alt]
+        if not matches:raise ValueError('보고 초상화 인물 미등록: '+alt)
+        expected=person(state,matches[0]['name']).split('](',1)[1].split(')',1)[0]
+        if path!=expected:raise ValueError('보고 초상화 등록 경로 불일치: '+alt)
+    if start_report:
+        for event in state['current_events']:
+            expected=person(state,event['reporter']).split('<br>',1)[0]
+            if expected not in body:raise ValueError('보고자 초상화 누락: '+event['reporter'])
+        if any(e.get('event_kind')=='war' for e in state['current_events']):
+            for marker in ['전술:','결과별 효과','전투이탈률(공격/방어)','전투기 지원','폭격기 지원']:
+                if marker not in body:raise ValueError('전쟁 필수 공개 누락: '+marker)
+            if 'mobilization_capacity' in state['rules']:
+                for marker in ['동원·전력화 기반 추정','전선별 합류·투입 현황']:
+                    if marker not in body:raise ValueError('동원 필수 공개 누락: '+marker)
+
+def certify(processor,start_report=False,turn=None):
+    state=processor.load();processor._check(state)
+    body=processor.report(start_report,turn)
+    if digest(processor.load())!=digest(state):raise ValueError('보고 생성 중 원장 변경·다시 생성 필요')
+    validate_body(state,body,start_report)
+    folder=processor.root/'보고전달';folder.mkdir(exist_ok=True)
+    receipt={'status':'보고 본문 검수 완료','turn':turn or state['period']['turn'],'start_report':start_report,'report_turn_argument':turn,'state_hash':digest(state),'body_hash':body_digest(body)}
+    (folder/'최종보고.txt').write_text(body,encoding='utf-8')
+    (folder/'검수기록.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    return verify(processor)
+
+def verify(processor):
+    folder=processor.root/'보고전달'
+    receipt=json.loads((folder/'검수기록.json').read_text(encoding='utf-8'))
+    body=(folder/'최종보고.txt').read_text(encoding='utf-8')
+    if digest(processor.load())!=receipt['state_hash']:raise ValueError('검수 후 원장 변경·다시 생성 필요')
+    if body_digest(body)!=receipt['body_hash']:raise ValueError('검수 후 보고 본문 변경·전달 중단')
+    fresh=processor.report(receipt['start_report'],receipt.get('report_turn_argument'))
+    if fresh!=body:raise ValueError('현재 공통 출력과 검수 본문 불일치·다시 생성 필요')
+    validate_body(processor.load(),body,receipt['start_report'])
+    return body

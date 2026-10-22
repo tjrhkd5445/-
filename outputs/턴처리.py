@@ -221,9 +221,12 @@ class TurnProcessor:
         return render_results(s,report_turn,judgment_ids=ids)+japan_report(s['ledger'].get(f'turn{report_turn}',{}).get('japan_fronts',[]))
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('mode',choices=['status','start','report','validate','prepare','compute','commit','sync','review_projects','declare_war','register_war_plan']);p.add_argument('--root');p.add_argument('--start-report',action='store_true');p.add_argument('--turn',type=int);p.add_argument('--input');p.add_argument('--detail',action='store_true');a=p.parse_args();t=TurnProcessor(a.root)
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['status','start','report','deliver_report','validate','prepare','compute','commit','sync','review_projects','declare_war','register_war_plan']);p.add_argument('--root');p.add_argument('--start-report',action='store_true');p.add_argument('--turn',type=int);p.add_argument('--input');p.add_argument('--detail',action='store_true');a=p.parse_args();t=TurnProcessor(a.root)
     try:
-        if a.mode=='report':print(t.report(a.start_report,a.turn));return
+        if a.mode in ('report','deliver_report'):
+            from 보고전달검수 import certify,verify
+            body=certify(t,a.start_report,a.turn) if a.mode=='report' else verify(t)
+            print(body,end='');return
         if a.mode=='status':
             s=t.load();rt=s.get('runtime',{})
             next_step='sync' if rt.get('documents_pending') else 'start' if s['period']['turn']==s['last_completed_turn'] else 'commit' if rt.get('preview') else 'compute' if rt.get('pending') else 'prepare_events' if not rt.get('prepared_events_signature') else 'prepare_actions'
