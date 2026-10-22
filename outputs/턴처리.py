@@ -105,7 +105,9 @@ class TurnProcessor:
             if payload.get('turn')!=turn:raise ValueError('입력 턴 불일치')
             if 'events' in payload:
                 key=digest(payload['events'])
-                if rt.get('prepared_events_signature')==key:return {'status':'동일 사건 재사용','count':len(s['current_events'])}
+                if rt.get('prepared_events_signature')==key:
+                    self._certify_report(True)
+                    return {'status':'동일 사건 재사용·보고 본문 검수 완료','count':len(s['current_events'])}
                 if payload.get('append_war_plan'):raise ValueError('전쟁계획 정책경쟁 취소·register_war_plan으로 협의 결과 등록')
                 if rt.get('prepared_events_signature'):raise ValueError('이미 공개한 사건을 암묵적으로 덮어쓸 수 없음')
                 events=copy.deepcopy(payload['events']);draws=Draws(rt['seed'])
@@ -142,8 +144,11 @@ class TurnProcessor:
                         for derived in ('proposer','mode','difficulty','opposition','numeric_effect','basis'):
                             choice.pop(derived,None)
                 s['current_events']=events;rt['prepared_events_signature']=key;rt['type_rolls']=draws.values
-                s['period']['phase']='선택 대기';s['ledger'][f'turn{turn}']['status']='선택 대기';self.save(s)
-                return {'status':'사건·선택지 확정','count':len(events)}
+                s['period']['phase']='선택 대기';s['ledger'][f'turn{turn}']['status']='선택 대기'
+                self._validate_report_state(s,True)
+                self.save(s)
+                self._certify_report(True)
+                return {'status':'사건·선택지 확정·보고 본문 검수 완료','count':len(events)}
             actions=payload.get('actions',[]);key=digest(actions)
             old={j['id']:j for j in s['ledger'][f'turn{turn}']['judgments']}
             if actions and all(a['event_id'] in old and old[a['event_id']].get('input_signature')==digest(a) for a in actions):return {'status':'이미 저장된 명령','ids':[a['event_id'] for a in actions]}
@@ -178,7 +183,9 @@ class TurnProcessor:
         with self.locked():
             s=self.load();rt=s.get('runtime',{});preview=rt.get('preview')
             if not preview:
-                if rt.get('last_committed_signature'):return {'status':'이미 저장됨','ids':rt.get('last_judgment_ids',[])}
+                if rt.get('last_committed_signature'):
+                    self._certify_report(False)
+                    return {'status':'이미 저장됨·보고 본문 검수 완료','ids':rt.get('last_judgment_ids',[])}
                 raise ValueError('compute로 확정한 계산 없음')
             if preview['base_fingerprint']!=state_fingerprint(s):raise ValueError('저장 전 의존값 변경·재검토 필요')
             result=copy.deepcopy(s)
@@ -206,11 +213,24 @@ class TurnProcessor:
                 resolve_japan(result)
                 from 전시인력 import end_quarter
                 end_quarter(result)
-            self._check(result,rows);self.save(result);self._documents(result,'explicit_bonuses' in preview['updates'])
-            return {'status':'저장 완료','ids':rr['last_judgment_ids'],'turn_complete':complete}
-    def report(self,start_report=False,turn=None):
+            self._check(result,rows)
+            self._validate_report_state(result,False)
+            self.save(result);self._documents(result,'explicit_bonuses' in preview['updates'])
+            self._certify_report(False)
+            return {'status':'저장·보고 본문 검수 완료','ids':rr['last_judgment_ids'],'turn_complete':complete}
+    def _validate_report_state(self,state,start_report=False):
+        from 보고전달검수 import validate_body
+        validate_body(state,self.report(start_report,_state=state),start_report)
+
+    def _certify_report(self,start_report=False):
+        from 보고전달검수 import certify
+        try:certify(self,start_report)
+        except Exception as exc:
+            raise RuntimeError('원장 저장 완료·보고 본문 검수 미완료. report로 재생성·검수 필요: '+str(exc)) from exc
+
+    def report(self,start_report=False,turn=None,_state=None):
         from 보고출력 import render_start,render_results,automatic_reports
-        s=self.load()
+        s=self.load() if _state is None else _state
         if start_report:
             ledger=s['ledger'].get(f"turn{s['period']['turn']}",{})
             completions,periodic=automatic_reports(ledger.get('automatic',[]))

@@ -14,6 +14,12 @@ def validate_body(state,body,start_report=False):
         if not matches:raise ValueError('보고 초상화 인물 미등록: '+alt)
         expected=person(state,matches[0]['name']).split('](',1)[1].split(')',1)[0]
         if path!=expected:raise ValueError('보고 초상화 등록 경로 불일치: '+alt)
+    result_turn=re.search(r'\*\*(\d+)턴 결과\*\*',body)
+    if result_turn:
+        for j in state['ledger'].get('turn'+result_turn.group(1),{}).get('judgments',[]):
+            if f"**{j['field']}{j['choice']} —" in body and j.get('reporter'):
+                expected=person(state,j['reporter']).split('<br>',1)[0]
+                if expected not in body:raise ValueError('결과 보고자 초상화 누락: '+j['reporter'])
     if start_report:
         for event in state['current_events']:
             expected=person(state,event['reporter']).split('<br>',1)[0]

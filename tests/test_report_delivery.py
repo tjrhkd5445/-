@@ -11,7 +11,9 @@ class DeliveryTests(unittest.TestCase):
         self.s=load();self.body=TurnProcessor().report(True)
     def test_correct_report(self):validate_body(self.s,self.body,True)
     def test_wrong_portrait(self):
-        with self.assertRaises(ValueError):validate_body(self.s,self.body.replace('10-statistics-director.png','12-statistics-director.png'),True)
+        import re
+        path=re.search(r'!\[[^\]]*\]\(([^)]+)\)',self.body).group(1)
+        with self.assertRaises(ValueError):validate_body(self.s,self.body.replace(path,path+'.missing'),True)
     def test_missing_arrivals(self):
         with self.assertRaises(ValueError):validate_body(self.s,self.body.replace('전선별 합류·투입 현황','삭제'),True)
     def test_tampering_and_stale_state(self):
