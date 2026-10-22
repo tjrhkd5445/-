@@ -13,7 +13,9 @@ def render(state,source):
 
 def render_documents(state,source):
     from 전쟁고정출력 import render_overview
-    return {'overview':render_overview(state,source),'comparison':render(state,source)}
+    from 전시인력 import report
+    extra=report(state,source)
+    return {'overview':render_overview(state,source)+('\n\n'+extra if extra else ''),'comparison':render(state,source)+('\n\n'+extra if extra else '')}
 
 def export(state,root):
     sources=[p for p in state['projects'] if p.get('project_type')=='war_campaign' and p.get('document_file')]
@@ -31,4 +33,14 @@ def export(state,root):
             value=documents[kind]
             if not path.exists() or path.read_text()!=value:
                 path.write_text(value);changed.append(path.name)
+    # 사용자 승인: 기존 보관 중국전쟁 파일을 현행 원장으로 갱신. 새 문서 생성 없음.
+    for source in state['projects']:
+        if not source.get('manpower') or not source.get('archived_document_files'):continue
+        documents=render_documents(state,source)
+        for kind,name in source['archived_document_files'].items():
+            if name not in ('중국전쟁.md','중국전쟁_전력배치.md'):raise ValueError('허용된 보관 전쟁 파일만 갱신')
+            path=Path(root)/'보관 자료'/name
+            if path.is_symlink() or not path.is_file():raise ValueError('기존 보관 전쟁 파일 필요')
+            value=documents[kind]+'\n'
+            if path.read_text()!=value:path.write_text(value);changed.append(name)
     return changed

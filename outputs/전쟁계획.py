@@ -168,17 +168,29 @@ def settle_front_battle(state,project,front_id,player_grade,tactic=None):
     if tactic and delta>1:
         # 추가 진군은 현재 단계에 승인된 한도까지. 미확인 수송·보급은 자동 승인하지 않는다.
         delta=min(delta,f['stages'][before].get('approved_advance_limit',1))
+    from 전시인력 import active,battle
+    manpower_active=active(state,project)
+    if manpower_active and delta>1:
+        # 기존 진군 한도만으로 후속 방어선을 자동 소멸시키지 않는다.
+        approved_delta=delta
+        delta=1
+        for step in f['stages'][before+1:before+delta+2]:
+            if delta>=approved_delta:break
+            if not step.get('follow_on_clearance',{}).get('approved'):break
+            if not step.get('follow_on_clearance',{}).get('supply_verified'):break
+            delta+=1
     after=max(0,min(len(f['stages']),before+delta))
+    manpower_changes=battle(state,project,f,grade,tactic,before,after) if manpower_active else []
     f['completed_stages']=list(range(1,after+1));f['last_battle_turn']=turn
     from 방어병력 import redistribute
-    view=front_view(project,front_id);movement=redistribute(view,before,after)
+    view=front_view(project,front_id);movement=None if manpower_active else redistribute(view,before,after)
     f['defender_deployment']=view['defender_deployment']
     redistribute_equipment(state,view,before,after)
     if movement:
         f['last_defender_movement']=movement
         f.setdefault('defender_movement_history',[]).append({'turn':turn,**movement})
     endurance=project['attacker_endurance'];project['attacker_endurance']=max(0,endurance-loss)
-    return [{'target':f['label']+' 단계','before':before,'after':after},{'target':'공유 공격자 전쟁지속력','before':endurance,'after':project['attacker_endurance']}]
+    return manpower_changes+[{'target':f['label']+' 단계','before':before,'after':after},{'target':'공유 공격자 전쟁지속력','before':endurance,'after':project['attacker_endurance']}]
 
 
 def finalize_front_wars(state):

@@ -12,6 +12,9 @@ def deployment(project):
     return {'remaining_by_stage':initial,'reinforcements_by_stage':{k:0 for k in initial},'initial_total':sum(initial.values()),'unavailable_personnel':0,'peace_remaining_personnel':0}
 
 def current_personnel(project,stage,side):
+    from 전시인력 import current
+    value=current(project,stage,side)
+    if value is not None:return value
     if side!=defending_side(project):return stage['forces'][side]['personnel']
     return deployment(project)['remaining_by_stage'][str(stage['number'])]
 

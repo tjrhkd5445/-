@@ -347,6 +347,8 @@ def receive_equipment(state,quantities):
 
 def automatic_settlements(state,draws):
     from 상시생산 import evaluate_annual_production,unified_annual_output,production_reward_sides,settle_production_scores
+    from 전시인력 import quarter
+    quarter(state)
     rows=[];period=state['period'];label=period_label(period);turn=period['turn'];q=period['quarter']
     if q==1:
         state,changes=apply_foreign_annual_growth(state)

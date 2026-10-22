@@ -204,6 +204,8 @@ class TurnProcessor:
                 result['last_completed_turn']=result['period']['turn'];result['period']['phase']='판정 완료';ledger['status']='판정 완료'
                 from 일본전선 import resolve as resolve_japan
                 resolve_japan(result)
+                from 전시인력 import end_quarter
+                end_quarter(result)
             self._check(result,rows);self.save(result);self._documents(result,'explicit_bonuses' in preview['updates'])
             return {'status':'저장 완료','ids':rr['last_judgment_ids'],'turn_complete':complete}
     def report(self,start_report=False,turn=None):
