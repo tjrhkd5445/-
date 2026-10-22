@@ -42,7 +42,7 @@ def render_sections(state,source):
                 kind=kind.replace('tanks','전차').replace('ships:','').replace('aircraft:','')
                 equipmentrows.append([item['turn'],front.get('label',''),kind,change['engaged'],change['regrouped'],change['unavailable'],change.get('destination_stage') if change['regrouped'] and change.get('destination_stage') else '전역 예비' if change['regrouped'] else '',item['turn']+1 if change['regrouped'] else ''])
     parts=[]
-    for title,kind,data in [('전투 결과','battle_records',rows),('병력 재합류','troop_regroup_records',trooprows),('장비 재합류','equipment_regroup_records',equipmentrows)]:
+    for title,kind,data in [('전투 결과','battle_records',rows),('장비 재합류','equipment_regroup_records',equipmentrows)]:
         if data:parts.append(fill('war_record_subsection',title=title,content=table(kind,data)))
     battle_report=fill('war_battle_report',content='\n\n'.join(parts))
     endrows=[[label,source[key]] for key,label in [('war_end_turn','종전 턴'),('status','승패'),('winner','승자'),('war_end_reason','종료 사유')] if 'war_end_turn' in source and key in source]

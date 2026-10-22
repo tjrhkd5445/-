@@ -46,7 +46,7 @@ def support_rows(state,front):
     from fractions import Fraction
     from 작전보정 import calculate
     rows=[];done=len(front.get('completed_stages',[]))
-    for original in front.get('stages',[]):
+    for original in front.get('stages',[])[len(front.get('completed_stages',[])):] :
         st,basis=stage_data(state,front,original);n=st['number'];counts={};base_info=[]
         for side in ('player','enemy'):
             readiness=st['forces'][side].get('equipment_readiness',{}).get('aircraft')
@@ -65,7 +65,7 @@ def support_rows(state,front):
 
 def land_rows(state,front):
     rows=[]
-    for original in front.get('stages',[]):
+    for original in front.get('stages',[])[len(front.get('completed_stages',[])):] :
         st,basis=stage_data(state,front,original);f=st['forces']['player']
         rows.append([f'{st["number"]}·{st["objective"]}',basis,'/'.join(str(f.get(k,'미확인')) for k in ('standing_divisions','reserve_divisions','marine_divisions')),f['personnel'],f.get('rear_personnel'),f.get('tanks'),f['aircraft'].get('전투기'),f['aircraft'].get('폭격기')])
     return rows
@@ -79,7 +79,7 @@ def render_comparison(state,source):
         for name,data in [(source['enemy']+'(추정)',source.get('enemy_force_estimate',{})),('대한제국',own_forces(state))]:
             holdings.append([name,data.get('divisions'),data.get('personnel'),data.get('tanks'),data.get('ships'),data.get('aircraft')])
         stages=[]
-        for original in front.get('stages',[]):
+        for original in front.get('stages',[])[len(front.get('completed_stages',[])):] :
             st,basis=stage_data(state,front,original);current=basis=='현재 원장'
             stages.append([st['number'],st['objective'],basis,force(state,front,st,'enemy',current),force(state,front,st,'player',current),st['terrain']['description'],st['terrain']['attacker_modifier'],st['terrain'].get('tank_factor'),st['military_fields'],st.get('air_operations')])
         bases=[]
@@ -87,7 +87,7 @@ def render_comparison(state,source):
             radius=b.get('radius_km') if b['side']=='enemy' else {m:state['aircraft_operations'].get('models',{}).get(m) for m in ('fighter','bomber')}
             bases.append([b['id']+'·'+b['name'],b['side'],f'{b["available_from_stage"]}~{b.get("available_through_stage",len(front.get("stages",[])))}',b.get('supported_types',['fighter','bomber']),b.get('operational',True),radius,b['distance_km_by_stage']])
         troops=deployment(front) if front.get('stages') else {}
-        trooprows=[[key,troops.get(key)] for key in ('initial_total','remaining_by_stage','reinforcements_by_stage','unavailable_personnel','peace_remaining_personnel')]
+        trooprows=[[key,troops.get(key)] for key in ('remaining_by_stage','peace_remaining_personnel')]
         equipment=[]
         for key,units in front.get('equipment_deployment',{}).get('units',{}).items():
             turn=state['period']['turn'];equipment.append([key,len(units),sum(u['status']=='available' and u['from_turn']<=turn for u in units),sum(u['status']=='available' and u['from_turn']>turn for u in units),sum(u['status']=='reserve' for u in units),sum(u['status']=='unavailable' for u in units)])
@@ -118,13 +118,7 @@ def render_overview(state,source):
             total=stock.get(category) if kind is None else stock[category][kind]
             used=sum(f.get(category,0) if kind is None else f.get(category,{}).get(kind,0) for f in assigned.values())
             reserves.append([side,kind or category,total,used,total-used if total is not None else None])
-    keys=('mobilization_capacity','war_manpower','war_tactics','war_equipment_difference','war_equipment_regrouping')
-    rules=[[key,state['rules'].get(key)] for key in keys]
-    ratio=state['rules'].get('war_equipment_ratio',{})
-    rules.extend([[key,ratio.get(key)] for key in ('ship_weights','readiness_estimates','tank_terrain','model_coefficients')])
-    parallel=state['rules'].get('war_parallel_fronts',{})
-    rules.extend([[key,parallel.get(key)] for key in ('frequency','victory','completed_front')])
-    rules.append(['본 전쟁 승인 근거',source.get('user_instruction')])
+    rules=[['진군','전술별 결과대로 신중 최대1·균형 최대2·돌파 최대3단계, 남은 단계까지만. 사전 승인 제한 없음.'],['병력','양측 현존에서 다른 거점·명시 후방 배치만 제외.'],['손실','양측 중 적은 교전 병력 기준. 공격/방어 대실패12/1·실패7/3·성공3/7·대성공1/12%.'],['동원','공통 국정 산식과 훈련·군수 가동률 적용. 상세는 중국전쟁_현행규칙.md 참조.']]
     agreement=state.get('korea_japan_china_agreement250',{}) if plan else {}
     rules.extend([['협정명',agreement.get('name')],['통치·영향권',agreement.get('spheres')],['중립지대',agreement.get('neutral_zones')],['협정 조건',agreement.get('reciprocal_terms')],['후속 군사협의',agreement.get('working_level_settlement')]])
     budget=[['현재 현금',state['national']['현금']],['비상준비금',state['reserve']['score']],['저장된 비용 검토',plan.get('budget_review')],['집결기한(원계획)',plan.get('ready_by')]]

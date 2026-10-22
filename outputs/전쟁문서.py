@@ -16,6 +16,13 @@ def render_documents(state,source):
     from 전시인력 import report
     from 동원기반 import report as mobilization_report
     extra=report(state,source)+'\n\n'+mobilization_report(state)
+    if source.get('fronts') and state.get('japan_fronts'):
+        from 출력틀 import fill
+        j=state['japan_fronts'];rows=[]
+        for f in j['fronts']:
+            n=f['completed_stages'];route=f['route']
+            rows.append('| '+' | '.join([f['name'],str(n)+'/'+str(len(route)),route[n-1] if n else '상륙 전',route[n] if n<len(route) else '완료'])+' |')
+        extra+='\n\n'+fill('war_japan_status',status=j['status'],endurance=j['endurance'],rows='\n'.join(rows))
     return {'overview':render_overview(state,source)+('\n\n'+extra if extra else ''),'comparison':render(state,source)+('\n\n'+extra if extra else '')}
 
 def export(state,root):
@@ -23,6 +30,17 @@ def export(state,root):
     campaign=state.get('peace_state',{}).get('campaign',{})
     if campaign.get('document_file'):sources.append(campaign)
     changed=[];folder=Path(root)/'현재 사용 폴더'
+    for archived in state['projects']:
+        files=archived.get('archived_document_files',{})
+        if not files or not archived.get('fronts'):continue
+        documents=render_documents(state,archived)
+        for kind,name in files.items():
+            if kind not in documents or Path(name).name!=name:raise ValueError('보관 전쟁 문서 경로 오류')
+            path=Path(root)/'보관 자료'/name
+            if not path.exists() or path.read_text()!=documents[kind]:path.write_text(documents[kind]);changed.append(str(path))
+        path=Path(root)/'보관 자료'/'중국전쟁_현행규칙.md'
+        value=render_current_rules(state)
+        if not path.exists() or path.read_text()!=value:path.write_text(value);changed.append(str(path))
     for source in sources:
         name=source['document_file']
         if not isinstance(name,str) or not re.fullmatch(r'[^/\\]+전쟁\.md',name):raise ValueError('허용된 전쟁 문서 경로만 출력 가능')
@@ -45,3 +63,10 @@ def export(state,root):
             value=documents[kind]+'\n'
             if path.read_text()!=value:path.write_text(value);changed.append(name)
     return changed
+
+
+def render_current_rules(state):
+    from 전쟁고정출력 import table
+    from 출력틀 import fill
+    keys=('war_tactics','war_manpower','mobilization_capacity','war_equipment_difference','war_equipment_regrouping')
+    return fill('war_rule_document',rules=table('rules',[[k,state['rules'][k]] for k in keys if k in state['rules']]))

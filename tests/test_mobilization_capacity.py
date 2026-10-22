@@ -22,7 +22,7 @@ class CapacityTests(unittest.TestCase):
         self.assertEqual(estimate(self.s,'중화민국')['training_rate'],5)
         self.assertEqual(estimate(self.s,'대한제국'),original)
     def test_quarter_allocation_and_idempotence(self):
-        self.s['period']['turn']=261
+        self.s['period']['turn']=max(261,self.s['period']['turn']+1)
         p=next(p for p in self.s['projects'] if p.get('fronts'))
         before={side:[f['manpower'][side] for f in p['fronts']] for side in ('player','enemy')}
         for c in p['manpower']['countries'].values():c['recoveries']=[];c['transit']=[]

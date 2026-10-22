@@ -1,5 +1,5 @@
 {
-  "version": 12,
+  "version": 13,
   "scope": "게임 보고·선택지·판정·정기정산·안내의 고정 구조. 일반 질문 답변은 자유 서술.",
   "rules": [
     "틀·항목 순서·표 머리글은 매턴 재생성하지 않는다.",
@@ -40,10 +40,10 @@
     "basic_bonus": "**$label**<br>D$die_sides **$die**$basic$final",
     "war_air_support_table": "| 전력조건 | 우리 / 적 |\n|---|---|\n$rows\n\n기지·행동반경·가동률을 반영한 실제 지원 가능 대수입니다.",
     "war_air_support_row": "| $label 지원 | $values |",
-    "war_overview": "# $name — 전쟁 개요\n\n$period · 상태: $status · 공유 전쟁지속력: $endurance\n\n원본: 판정기준.json. 현재값·최초 계획·확정 결과를 구분하며 미확인 값은 추정하지 않습니다.\n\n## 집결·초기 진출\n\n$assembly\n\n## 진출 경로\n\n$routes\n\n## 항공 지원\n\n$air\n\n## 함대별 계획 편성\n\n$fleets\n\n## 잔여 장비·기종별 배분\n\n$reserves\n\n$fronts\n\n## 집결·수송 완료 조건\n\n$conditions\n\n## 유지되는 전쟁·조약 규칙\n\n$rules\n\n## 비용 재검토\n\n$budget\n\n## 현재 진행·전황\n\n$progress\n\n$battle_report\n\n$peace_report\n",
-    "war_overview_front": "## $label 단계별 육상·항공 배치\n\n$land\n\n### $label 단계별 해군·항공지원·장비보정\n\n$support",
-    "war_comparison": "# $name — 전력 비교\n\n$period · 상태: $status · 공유 전쟁지속력: $endurance\n\n현재 단계는 현재 배치, 다른 단계는 최초 계획입니다. 과거 전투의 당시 보정·지원 수량은 확정 판정 원장을 참조하며 현재값으로 재계산하지 않습니다.\n\n$fronts\n\n$battle_report\n\n$peace_report\n",
-    "war_comparison_front": "## $label\n\n최종 목표: $goal\n\n### 전체 보유 전력\n\n$holdings\n\n### 작전 단계\n\n$stages\n\n### 전력조건·항공지원\n\n$support\n\n### 공개 비행장\n\n$airfields\n\n### 방어 병력 잔존·재합류\n\n$personnel\n\n### 장비 잔존·재합류\n\n$equipment\n\n### 현재 진행\n\n$progress",
+    "war_overview": "# $name — 현재 전황\n\n$period · 상태: $status · 공유 전쟁지속력: $endurance\n\n## 현재 진행·다음 목표\n\n$progress\n\n## 확보·진출 경로\n\n$routes\n\n## 함대별 배정\n\n$fleets\n\n## 장비 배정·미배정 재고\n\n$reserves\n\n$fronts\n\n## 현재 적용 규칙·유효 협정\n\n$rules\n\n$battle_report\n\n$peace_report\n",
+    "war_overview_front": "## $label 현재·남은 단계 배치\n\n$land\n\n### 해군·항공지원·작전 보정\n\n$support",
+    "war_comparison": "# $name — 전력 비교\n\n$period · 상태: $status · 공유 전쟁지속력: $endurance\n\n현재 단계는 현재 배치, 남은 단계는 최초 계획입니다. 과거 전투의 당시 보정·지원 수량은 확정 판정 원장을 참조하며 현재값으로 재계산하지 않습니다.\n\n$fronts\n\n$battle_report\n\n$peace_report\n",
+    "war_comparison_front": "## $label\n\n최종 목표: $goal\n\n### 현재·남은 단계 전력\n\n$stages\n\n### 전력조건·항공지원\n\n$support\n\n### 공개 비행장\n\n$airfields\n\n### 현재 방어 병력 배치\n\n$personnel\n\n### 장비 잔존·재합류\n\n$equipment\n\n### 현재 진행\n\n$progress",
     "war_fixed_table": "| $header |\n| $separator |\n$rows",
     "war_fixed_row": "| $cells |",
     "war_battle_report": "## 전투 종료·재합류 보고\n\n$content",
@@ -53,7 +53,9 @@
     "war_operation_details": "<br>**군종별 운용능력 차이:** $gaps<br>**장비 항목별 보정:** $equipment<br>**전술 보정:** $tactic $modifier",
     "war_loss_details": "<br><br>**전투이탈**<br>공통 기준 병력 $basis명 · 적용률(공격/방어) $rates<br>우리 $player명 · 적 $enemy명<br>전사·부상·실종 등을 포함한 전투이탈 인원입니다.",
     "war_mobilization": "## 동원·전력화 기반 추정\n\n| 국가 | 훈련 가동률% | 군수 가동률% | 분기 훈련 인원 | 분기 장비 인원분 | 전력화 인원 |\n|---|---|---|---|---|---|\n$rows\n\n인구 제외·양측 공통 산식·100명 단위 버림. 점령 기반은 중국에서만 제외하며 점령국 자동 가산 없음. 261턴부터 신규 전력화·모집에 적용, 260턴 정산 유지. 신규 병력은 미완료 전선에 균등배분하며 회복 인원은 별도.",
-    "war_front_arrivals": "## 전선별 합류·투입 현황\n\n| 턴 | 전선 | 국가 | 이번 신규 합류 | 이번 회복 복귀 | 전선 현존 | 다른 거점·후방 등 제외 | 현재 투입 가능 | 다음 턴 신규 예상 | 다음 턴 회복 예정 |\n|---|---|---|---|---|---|---|---|---|---|\n$rows\n\n단위: 명. 이번 합류는 저장된 실제 정산만 표시하며 과거 미기록을0으로 대체하지 않습니다. 다음 턴 신규 예상은 현재 점수·가동률·훈련 대기·미완료 전선 균등배분 기준으로, 전황 변화 시 달라집니다. 전선 현존은 합류 외 전투 손실 등도 반영합니다."
+    "war_front_arrivals": "## 전선별 합류·투입 현황\n\n| 턴 | 전선 | 국가 | 이번 신규 합류 | 이번 회복 복귀 | 전선 현존 | 다른 거점·후방 등 제외 | 현재 투입 가능 | 다음 턴 신규 예상 | 다음 턴 회복 예정 |\n|---|---|---|---|---|---|---|---|---|---|\n$rows\n\n단위: 명. 이번 합류는 저장된 실제 정산만 표시하며 과거 미기록을0으로 대체하지 않습니다. 다음 턴 신규 예상은 현재 점수·가동률·훈련 대기·미완료 전선 균등배분 기준으로, 전황 변화 시 달라집니다. 전선 현존은 합류 외 전투 손실 등도 반영합니다.",
+    "war_rule_document": "# 중국전쟁 — 현행 규칙\n\n$rules\n\n과거 확정 결과는 별도 원장과 정리 전 자료에 보존합니다.\n",
+    "war_japan_status": "## 일본 전황\n\n상태: $status · 공유 지속력: $endurance\n\n| 전역 | 완료 단계 | 현재 거점 | 다음 목표 |\n|---|---|---|---|\n$rows\n"
   },
   "war_document_columns": {
     "assembly": [
