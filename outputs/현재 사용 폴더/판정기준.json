@@ -4,13 +4,13 @@
     "turn": 262,
     "year": 1935,
     "quarter": 2,
-    "phase": "선택 대기"
+    "phase": "판정 완료"
   },
-  "last_completed_turn": 261,
+  "last_completed_turn": 262,
   "active_ledger_turn": 262,
   "score_ceiling": 500,
   "national": {
-    "황권": 406,
+    "황권": 407,
     "외교": 456,
     "민심": 484,
     "농림수산": 192,
@@ -19,7 +19,7 @@
     "육군": 316,
     "기술": 411,
     "해군": 283,
-    "교육": 365,
+    "교육": 369,
     "공군": 214
   },
   "reserve": {
@@ -30,12 +30,12 @@
   "factions": [
     {
       "name": "보수당",
-      "score": 28,
+      "score": 25,
       "kind": "political"
     },
     {
       "name": "친소파",
-      "score": 28,
+      "score": 31,
       "kind": "political"
     },
     {
@@ -333,7 +333,7 @@
   ],
   "score_change_carry": {
     "national": {
-      "황권": 0.75,
+      "황권": 0.5,
       "외교": 0.75,
       "민심": 0.75,
       "농림수산": 0,
@@ -2127,7 +2127,8 @@
             7,
             8,
             9,
-            10
+            10,
+            11
           ],
           "allocation": {
             "standing_divisions": 8,
@@ -2165,8 +2166,8 @@
               "8": 0,
               "9": 0,
               "10": 0,
-              "11": 174301,
-              "12": 30000
+              "11": 0,
+              "12": 184869
             },
             "reinforcements_by_stage": {
               "1": 0,
@@ -2186,7 +2187,7 @@
             "unavailable_personnel": 465010,
             "peace_remaining_personnel": 0
           },
-          "last_battle_turn": 261,
+          "last_battle_turn": 262,
           "last_defender_movement": {
             "defeated_personnel": 183300,
             "regrouped_personnel": 54990,
@@ -3087,6 +3088,43 @@
                     "destination_stage": null
                   }
                 }
+              },
+              {
+                "turn": 262,
+                "before": 10,
+                "after": 11,
+                "changes": {
+                  "tanks": {
+                    "engaged": 0,
+                    "regrouped": 0,
+                    "unavailable": 0,
+                    "destination_stage": 12
+                  },
+                  "ships:순양함": {
+                    "engaged": 0,
+                    "regrouped": 0,
+                    "unavailable": 0,
+                    "destination_stage": null
+                  },
+                  "ships:구축함": {
+                    "engaged": 0,
+                    "regrouped": 0,
+                    "unavailable": 0,
+                    "destination_stage": null
+                  },
+                  "aircraft:전투기": {
+                    "engaged": 0,
+                    "regrouped": 0,
+                    "unavailable": 0,
+                    "destination_stage": 12
+                  },
+                  "aircraft:폭격기": {
+                    "engaged": 0,
+                    "regrouped": 0,
+                    "unavailable": 0,
+                    "destination_stage": null
+                  }
+                }
               }
             ]
           },
@@ -3100,8 +3138,8 @@
             }
           ],
           "manpower": {
-            "player": 277613,
-            "enemy": 307848,
+            "player": 269285,
+            "enemy": 288416,
             "enemy_reserve": 103547,
             "player_reserve": 67970,
             "history": [
@@ -3273,6 +3311,47 @@
                 },
                 "advance": 1,
                 "loss_basis": 254946,
+                "loss_rates": [
+                  3,
+                  7
+                ]
+              },
+              {
+                "turn": 262,
+                "engaged": {
+                  "player": 277613,
+                  "enemy": 277848
+                },
+                "losses": {
+                  "player": 8328,
+                  "enemy": 19432
+                },
+                "grade": "성공",
+                "tactic": {
+                  "name": "신중한 확보",
+                  "modifier": 2,
+                  "outcomes": {
+                    "대실패": [
+                      0,
+                      1
+                    ],
+                    "실패": [
+                      0,
+                      0
+                    ],
+                    "성공": [
+                      1,
+                      0
+                    ],
+                    "대성공": [
+                      1,
+                      0
+                    ]
+                  },
+                  "key": "cautious"
+                },
+                "advance": 1,
+                "loss_basis": 277613,
                 "loss_rates": [
                   3,
                   7
@@ -5649,7 +5728,9 @@
             "푸저우",
             "샤먼·남부 잔여 지휘부 항복 조건 확보"
           ],
-          "completed_stages": [],
+          "completed_stages": [
+            1
+          ],
           "stages": [
             {
               "number": 1,
@@ -6517,16 +6598,58 @@
             "assembly_location": "쓰촨 확보지역"
           },
           "manpower": {
-            "player": 234691,
-            "enemy": 63300,
+            "player": 234558,
+            "enemy": 61704,
             "enemy_reserve": 3300,
             "player_reserve": 15750,
-            "history": []
+            "history": [
+              {
+                "turn": 262,
+                "engaged": {
+                  "player": 234691,
+                  "enemy": 13300
+                },
+                "losses": {
+                  "player": 133,
+                  "enemy": 1596
+                },
+                "grade": "대성공",
+                "tactic": {
+                  "name": "신중한 확보",
+                  "modifier": 2,
+                  "outcomes": {
+                    "대실패": [
+                      0,
+                      1
+                    ],
+                    "실패": [
+                      0,
+                      0
+                    ],
+                    "성공": [
+                      1,
+                      0
+                    ],
+                    "대성공": [
+                      1,
+                      0
+                    ]
+                  },
+                  "key": "cautious"
+                },
+                "advance": 1,
+                "loss_basis": 13300,
+                "loss_rates": [
+                  1,
+                  12
+                ]
+              }
+            ]
           },
           "defender_deployment": {
             "remaining_by_stage": {
-              "1": 10000,
-              "2": 10000,
+              "1": 0,
+              "2": 18404,
               "3": 6000,
               "4": 5000,
               "5": 4000,
@@ -6563,7 +6686,33 @@
               "aircraft:전투기": [],
               "aircraft:폭격기": []
             },
-            "history": []
+            "history": [
+              {
+                "turn": 262,
+                "before": 0,
+                "after": 1,
+                "changes": {
+                  "tanks": {
+                    "engaged": 0,
+                    "regrouped": 0,
+                    "unavailable": 0,
+                    "destination_stage": 2
+                  },
+                  "aircraft:전투기": {
+                    "engaged": 0,
+                    "regrouped": 0,
+                    "unavailable": 0,
+                    "destination_stage": null
+                  },
+                  "aircraft:폭격기": {
+                    "engaged": 0,
+                    "regrouped": 0,
+                    "unavailable": 0,
+                    "destination_stage": null
+                  }
+                }
+              }
+            ]
           },
           "basis_stage_links": {
             "1": [
@@ -6633,7 +6782,8 @@
               }
             ]
           },
-          "expansion_note": "261턴 사용자 명령:기존 일본전역 중 중국 측 미점령 거점만3단계부터 연결. 전쟁1 잔여·일본 실효점령·중립도시 제외. 기존 적6만 재분배, 추가생성 없음. 미등록 티베트 등 새 지역은 이 확대에 포함하지 않음."
+          "expansion_note": "261턴 사용자 명령:기존 일본전역 중 중국 측 미점령 거점만3단계부터 연결. 전쟁1 잔여·일본 실효점령·중립도시 제외. 기존 적6만 재분배, 추가생성 없음. 미등록 티베트 등 새 지역은 이 확대에 포함하지 않음.",
+          "last_battle_turn": 262
         }
       ],
       "attacker_side": "player",
@@ -6806,7 +6956,7 @@
             "home": 74000,
             "support": 20000,
             "other_theater_new": 0,
-            "permanent": 22523,
+            "permanent": 25060,
             "recoveries": [
               {
                 "due": 263,
@@ -6867,6 +7017,30 @@
                 "front": "front2",
                 "count": 1802,
                 "kind": "battle"
+              },
+              {
+                "due": 264,
+                "front": "front1",
+                "count": 2915,
+                "kind": "battle"
+              },
+              {
+                "due": 266,
+                "front": "front1",
+                "count": 2915,
+                "kind": "battle"
+              },
+              {
+                "due": 264,
+                "front": "front3",
+                "count": 47,
+                "kind": "battle"
+              },
+              {
+                "due": 266,
+                "front": "front3",
+                "count": 47,
+                "kind": "battle"
               }
             ],
             "recruited_total": 206000,
@@ -6892,7 +7066,7 @@
             "home": 20000,
             "support": 0,
             "other_theater_new": 0,
-            "permanent": 22645,
+            "permanent": 28952,
             "recoveries": [
               {
                 "due": 263,
@@ -6952,6 +7126,30 @@
                 "due": 265,
                 "front": "front2",
                 "count": 4204,
+                "kind": "battle"
+              },
+              {
+                "due": 264,
+                "front": "front1",
+                "count": 6801,
+                "kind": "battle"
+              },
+              {
+                "due": 266,
+                "front": "front1",
+                "count": 6802,
+                "kind": "battle"
+              },
+              {
+                "due": 264,
+                "front": "front3",
+                "count": 559,
+                "kind": "battle"
+              },
+              {
+                "due": 266,
+                "front": "front3",
+                "count": 559,
                 "kind": "battle"
               }
             ],
@@ -33074,8 +33272,532 @@
     },
     "turn262": {
       "turn": 262,
-      "status": "선택 대기",
-      "judgments": [],
+      "status": "판정 완료",
+      "judgments": [
+        {
+          "id": "stresa262",
+          "field": "외",
+          "choice": 3,
+          "reporter": "진서우",
+          "grade": "초성공",
+          "interaction_type": "policy_competition",
+          "player_die": 10,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "교육": 4,
+            "기술": 5,
+            "친소파": 2,
+            "황권": 5
+          },
+          "player_bonus_sum": 17,
+          "difficulty_adjustment": 0,
+          "player_final": 27,
+          "opponents": [
+            {
+              "option_number": 1,
+              "name": "윤태희",
+              "die": 2,
+              "basic_bonuses": {
+                "외교": 5,
+                "교육": 4,
+                "친소파": 2
+              },
+              "bonus_sum": 11,
+              "final": 13,
+              "political_faction": "친소파"
+            },
+            {
+              "option_number": 2,
+              "name": "이진아",
+              "die": 4,
+              "basic_bonuses": {
+                "민심": 5,
+                "외교": 5,
+                "보수당": 2
+              },
+              "bonus_sum": 12,
+              "final": 16,
+              "political_faction": "보수당"
+            }
+          ],
+          "excluded_bonuses": [
+            "다자외교·국제분쟁 대응 역량",
+            "프랑스 협력 역량",
+            "영국 협력 역량"
+          ],
+          "changes": [
+            {
+              "target": "교육",
+              "before": 365,
+              "after": 367,
+              "change": 2
+            },
+            {
+              "target": "친소파",
+              "before": 28,
+              "after": 29
+            },
+            {
+              "target": "보수당",
+              "before": 28,
+              "after": 27
+            },
+            {
+              "target": "황권",
+              "before": 406,
+              "after": 407,
+              "change": 1
+            }
+          ],
+          "sovereign_explicit": true,
+          "input_signature": "22b29fc0b435fa345ca623d9bbda2fd653bbfe44e929c085182b8646f659e0df",
+          "office_display_at_turn": "통신국장·친소파",
+          "speech": "폐하, 공동선언 원문과 정정정보 전달자료를 정비했습니다. 확인된 내용을 같은 공공통신 경로로 안내하겠습니다.",
+          "cash_change": {
+            "before": 14,
+            "after": 14
+          },
+          "reserve_change": {
+            "before": 0,
+            "after": 0
+          },
+          "opponent_die": 4,
+          "opponent_basic_bonuses": {
+            "민심": 5,
+            "외교": 5,
+            "보수당": 2
+          },
+          "opponent_bonus_sum": 12,
+          "opponent_final": 16,
+          "comparison_opponent_number": 2
+        },
+        {
+          "id": "employment-proof262",
+          "field": "정",
+          "choice": 3,
+          "reporter": "한도연",
+          "grade": "대성공",
+          "interaction_type": "actual_opposition",
+          "player_die": 9,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "교육": 4,
+            "민심": 5,
+            "친소파": 2
+          },
+          "player_bonus_sum": 15,
+          "difficulty_adjustment": 0,
+          "player_final": 24,
+          "opponents": [
+            {
+              "option_number": 0,
+              "name": "고용주 협의회",
+              "die": 4,
+              "basic_bonuses": {
+                "산업·상업": 5,
+                "기술": 5,
+                "친미파": 3
+              },
+              "bonus_sum": 13,
+              "final": 17,
+              "political_faction": "친미파"
+            }
+          ],
+          "excluded_bonuses": [
+            "감사·공정감독 역량"
+          ],
+          "changes": [
+            {
+              "target": "교육",
+              "before": 367,
+              "after": 368,
+              "change": 1
+            },
+            {
+              "target": "친소파",
+              "before": 29,
+              "after": 31
+            },
+            {
+              "target": "친미파",
+              "before": 44,
+              "after": 42
+            },
+            {
+              "target": "황권",
+              "before": 407,
+              "after": 407,
+              "change": 0
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "32e0c13f04a5d23b5f5ce0a1e8c49c3856b4f312be96b1e2b0b3e3287c4e8d31",
+          "office_display_at_turn": "총리대신·친소파",
+          "speech": "폐하, 군부 동원기록과 내무부 확인창구를 연결해 기존 고용관계 증명 요청이 누락되지 않도록 조정했습니다.",
+          "cash_change": {
+            "before": 14,
+            "after": 14
+          },
+          "reserve_change": {
+            "before": 0,
+            "after": 0
+          },
+          "opponent_die": 4,
+          "opponent_basic_bonuses": {
+            "산업·상업": 5,
+            "기술": 5,
+            "친미파": 3
+          },
+          "opponent_bonus_sum": 13,
+          "opponent_final": 17,
+          "comparison_opponent_number": 0
+        },
+        {
+          "id": "factory-training262",
+          "field": "경",
+          "choice": 2,
+          "reporter": "유하린",
+          "grade": "초성공",
+          "interaction_type": "actual_opposition",
+          "player_die": 8,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "교육": 4,
+            "민심": 5,
+            "친미파": 3
+          },
+          "player_bonus_sum": 17,
+          "difficulty_adjustment": 0,
+          "player_final": 25,
+          "opponents": [
+            {
+              "option_number": 0,
+              "name": "공장주 협의회",
+              "die": 3,
+              "basic_bonuses": {
+                "산업·상업": 5,
+                "기술": 5,
+                "보수당": 2
+              },
+              "bonus_sum": 12,
+              "final": 15,
+              "political_faction": "보수당"
+            }
+          ],
+          "excluded_bonuses": [],
+          "changes": [
+            {
+              "target": "교육",
+              "before": 368,
+              "after": 369,
+              "change": 1
+            },
+            {
+              "target": "친미파",
+              "before": 42,
+              "after": 44
+            },
+            {
+              "target": "보수당",
+              "before": 27,
+              "after": 25
+            },
+            {
+              "target": "황권",
+              "before": 407,
+              "after": 407,
+              "change": 0
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "69255dff94802730791e2aeb3d10f6f396bb19ebbbd0e91c85939ecc1b3b739d",
+          "office_display_at_turn": "위생국장·친미파",
+          "speech": "폐하, 군수공장 교대인력의 유해요인·응급처치 교육내용을 의료보건 기준으로 확인하고 필수 교육을 유지했습니다.",
+          "cash_change": {
+            "before": 14,
+            "after": 14
+          },
+          "reserve_change": {
+            "before": 0,
+            "after": 0
+          },
+          "opponent_die": 3,
+          "opponent_basic_bonuses": {
+            "산업·상업": 5,
+            "기술": 5,
+            "보수당": 2
+          },
+          "opponent_bonus_sum": 12,
+          "opponent_final": 15,
+          "comparison_opponent_number": 0
+        },
+        {
+          "id": "front1-battle262",
+          "field": "전쟁1",
+          "choice": 1,
+          "reporter": "이태연",
+          "grade": "성공",
+          "interaction_type": "actual_opposition",
+          "player_die": 5,
+          "die_sides": 10,
+          "player_basic_bonuses": {},
+          "player_bonus_sum": 3.0,
+          "difficulty_adjustment": 0,
+          "player_final": 8.0,
+          "opponents": [
+            {
+              "option_number": 0,
+              "name": "중화민국 칭하이·허시회랑 방어군",
+              "die": 5,
+              "basic_bonuses": {},
+              "bonus_sum": 0,
+              "final": 5,
+              "political_faction": null
+            }
+          ],
+          "excluded_bonuses": [],
+          "changes": [
+            {
+              "target": "전쟁1 우리 전투이탈",
+              "before": 277613,
+              "after": 269285
+            },
+            {
+              "target": "전쟁1 적 전투이탈",
+              "before": 277848,
+              "after": 258416
+            },
+            {
+              "target": "전쟁1 단계",
+              "before": 10,
+              "after": 11
+            },
+            {
+              "target": "공유 공격자 전쟁지속력",
+              "before": 1,
+              "after": 1
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "16e0e1b1f7f24a88c03b6e4dfd039b07f84f4331c12fd06bb5d0295921f3a9ca",
+          "office_display_at_turn": "육군국장·친미파",
+          "speech": "폐하, 신중한 확보작전이 성공해 칭하이·허시회랑의 핵심거점과 수송축을 확보했습니다. 마지막 목표는 하미·투루판·우루무치입니다. 우리 전투이탈8,328명·적19,432명을 반영했고 공유 전쟁지속력은1을 유지합니다.",
+          "cash_change": {
+            "before": 14,
+            "after": 14
+          },
+          "reserve_change": {
+            "before": 0,
+            "after": 0
+          },
+          "event_kind": "war",
+          "result_rule": "war_stage_v2",
+          "operation_modifier": {
+            "applied_to": "player",
+            "stage_number": 11,
+            "personnel": 0,
+            "equipment": 1.0,
+            "terrain": -2,
+            "total": -1.0,
+            "operational_quality": 1.0,
+            "equipment_ratio": 0,
+            "equipment_details": {
+              "total": 0,
+              "modifiers": {
+                "전차": 0.4236111111111111,
+                "공군": 0.0
+              },
+              "component_modifiers": {
+                "전차": 0.4236111111111111,
+                "전투기": 0.0,
+                "폭격기": 0.0
+              },
+              "unrounded_total": 0.4236111111111111,
+              "powers": {
+                "player": {
+                  "전차": 15.25,
+                  "전투기": 0.0,
+                  "폭격기": 0.0
+                },
+                "enemy": {
+                  "전차": 0.0,
+                  "전투기": 0.0,
+                  "폭격기": 0.0
+                }
+              },
+              "active_domains": [
+                "전차"
+              ]
+            },
+            "military_fields": [
+              "육군"
+            ],
+            "military_gaps": {
+              "육군": 1
+            },
+            "air_available": {
+              "player": false,
+              "enemy": false
+            },
+            "tactic": {
+              "name": "신중한 확보",
+              "modifier": 2,
+              "outcomes": {
+                "대실패": [
+                  0,
+                  1
+                ],
+                "실패": [
+                  0,
+                  0
+                ],
+                "성공": [
+                  1,
+                  0
+                ],
+                "대성공": [
+                  1,
+                  0
+                ]
+              },
+              "key": "cautious"
+            }
+          },
+          "opponent_die": 5,
+          "opponent_basic_bonuses": {},
+          "opponent_bonus_sum": 0,
+          "opponent_final": 5,
+          "comparison_opponent_number": 0
+        },
+        {
+          "id": "front3-battle262",
+          "field": "전쟁3",
+          "choice": 1,
+          "reporter": "김우린",
+          "grade": "대성공",
+          "interaction_type": "actual_opposition",
+          "player_die": 10,
+          "die_sides": 10,
+          "player_basic_bonuses": {},
+          "player_bonus_sum": 5.0,
+          "difficulty_adjustment": 0,
+          "player_final": 15.0,
+          "opponents": [
+            {
+              "option_number": 0,
+              "name": "중화민국 구이양 방어군",
+              "die": 6,
+              "basic_bonuses": {},
+              "bonus_sum": 0,
+              "final": 6,
+              "political_faction": null
+            }
+          ],
+          "excluded_bonuses": [],
+          "changes": [
+            {
+              "target": "전쟁3 우리 전투이탈",
+              "before": 234691,
+              "after": 234558
+            },
+            {
+              "target": "전쟁3 적 전투이탈",
+              "before": 13300,
+              "after": 11704
+            },
+            {
+              "target": "전쟁3 단계",
+              "before": 0,
+              "after": 1
+            },
+            {
+              "target": "공유 공격자 전쟁지속력",
+              "before": 1,
+              "after": 1
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "cf128061fed29358b1151e03580fe4d3f6c70545d7bb08b1181322bb6bd6590b",
+          "office_display_at_turn": "공병감·친소파",
+          "speech": "폐하, 구이양의 신중한 확보작전이 대성공했습니다. 신중전술에 따라1단계를 확보했고 다음 목표는 쿤밍·윈난 잔여 지휘부 항복 조건 확보입니다. 우리 전투이탈133명·적1,596명을 반영했고 공유 전쟁지속력은1을 유지합니다.",
+          "cash_change": {
+            "before": 14,
+            "after": 14
+          },
+          "reserve_change": {
+            "before": 0,
+            "after": 0
+          },
+          "event_kind": "war",
+          "result_rule": "war_stage_v2",
+          "operation_modifier": {
+            "applied_to": "player",
+            "stage_number": 1,
+            "personnel": 3,
+            "equipment": 1.0,
+            "terrain": -3,
+            "total": 1.0,
+            "operational_quality": 1.0,
+            "equipment_ratio": 0,
+            "equipment_details": {
+              "total": 0,
+              "modifiers": {
+                "전차": 0.4236111111111111
+              },
+              "component_modifiers": {
+                "전차": 0.4236111111111111
+              },
+              "unrounded_total": 0.4236111111111111,
+              "powers": {
+                "player": {
+                  "전차": 15.25
+                },
+                "enemy": {
+                  "전차": 0.0
+                }
+              },
+              "active_domains": [
+                "전차"
+              ]
+            },
+            "military_fields": [
+              "육군"
+            ],
+            "military_gaps": {
+              "육군": 1
+            },
+            "air_available": {},
+            "tactic": {
+              "name": "신중한 확보",
+              "modifier": 2,
+              "outcomes": {
+                "대실패": [
+                  0,
+                  1
+                ],
+                "실패": [
+                  0,
+                  0
+                ],
+                "성공": [
+                  1,
+                  0
+                ],
+                "대성공": [
+                  1,
+                  0
+                ]
+              },
+              "key": "cautious"
+            }
+          },
+          "opponent_die": 6,
+          "opponent_basic_bonuses": {},
+          "opponent_bonus_sum": 0,
+          "opponent_final": 6,
+          "comparison_opponent_number": 0
+        }
+      ],
       "automatic": [
         {
           "id": "income-1935Q2",
@@ -33215,7 +33937,733 @@
           }
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "id": "stresa262",
+          "field": "외",
+          "title": "역사·외교 — 스트레사 공동전선과 기존 의무 구분",
+          "topic_key": "stresa262",
+          "reporter": "윤태희",
+          "speech": "폐하, 영국·프랑스·이탈리아가 독일의 조약 위반에 공동 대응하겠다고 선언했습니다. 이를 우리 참전의무나 자동 지지로 해석하지 않고 기존 약정과 설명 범위를 정리하겠습니다.",
+          "event_kind": "history",
+          "interaction_type": "policy_competition",
+          "choices": [
+            {
+              "proposer_name": "윤태희",
+              "title": "외교창구의 선언·기존 약정 구분",
+              "speech": "폐하, 외교창구가 공동선언과 우리 기존 약정의 적용범위를 구분해 설명하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "외교",
+                  "교육"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "외무대신",
+                "domain": "외교협상",
+                "basis": "외무부의 공동선언·기존 대외약정 설명"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "외교"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.stresa262",
+                    "value": "외교창구의 선언·기존 약정 구분",
+                    "achievement": "외교창구의 선언·기존 약정 구분"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "이진아",
+              "title": "국민의 계약·여행 관련 권리 안내",
+              "speech": "폐하, 기존 계약·여행 관련 권리와 선언의 법적 관계를 확인해 안내하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "민심",
+                  "외교"
+                ],
+                "political_faction": "보수당",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "법무대신",
+                "domain": "법령심사",
+                "basis": "법무부의 대외선언과 국민 권리·의무 관계 검토"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "민심"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.stresa262",
+                    "value": "국민의 계약·여행 관련 권리 안내",
+                    "achievement": "국민의 계약·여행 관련 권리 안내"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "진서우",
+              "title": "공동선언 원문·정정정보 전달 정비",
+              "speech": "폐하, 확인된 공동선언 원문과 정정정보 전달자료를 정비하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "교육",
+                  "기술"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "통신국장",
+                "domain": "공공통신",
+                "basis": "통신국의 공적 대외선언 원문·정정 전달자료 정비"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "교육"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.stresa262",
+                    "value": "공동선언 원문·정정정보 전달 정비",
+                    "achievement": "공동선언 원문·정정정보 전달 정비"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            }
+          ],
+          "history_candidate_id": "history-19350414"
+        },
+        {
+          "id": "employment-proof262",
+          "field": "정",
+          "title": "정치 — 동원자의 기존 고용관계 확인",
+          "topic_key": "employment-proof262",
+          "reporter": "민서하",
+          "speech": "폐하, 고용주 협의회가 동원자의 기존 재직기록 확인을 생략하도록 요구합니다. 새 급여나 고용을 자동 보장하지 않으면서도 기존 기록과 권리를 확인할 절차가 필요합니다.",
+          "event_kind": "general",
+          "interaction_type": "actual_opposition",
+          "choices": [
+            {
+              "proposer_name": "민서하",
+              "title": "기존 재직기록·행정증명 확인",
+              "speech": "폐하, 지방관청이 기존 재직기록과 행정증명을 확인하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "민심",
+                  "교육"
+                ],
+                "political_faction": "보수당",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "내무대신",
+                "domain": "지방행정",
+                "basis": "내무부 지방관청의 재직기록 행정증명 확인"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "민심"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.employment_proof262",
+                    "value": "기존 재직기록·행정증명 확인",
+                    "achievement": "기존 재직기록·행정증명 확인"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "이진아",
+              "title": "고용계약상 권리·이의절차 안내",
+              "speech": "폐하, 고용계약상 확인 가능한 권리와 이의절차를 안내하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "민심",
+                  "산업·상업"
+                ],
+                "political_faction": "보수당",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "법무대신",
+                "domain": "계약법",
+                "basis": "법무부의 기존 고용계약상 권리·분쟁 절차 검토"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "교육"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.employment_proof262",
+                    "value": "고용계약상 권리·이의절차 안내",
+                    "achievement": "고용계약상 권리·이의절차 안내"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "한도연",
+              "title": "군부·내무부 기록 요청창구 조정",
+              "speech": "폐하, 군부 동원기록과 내무부 확인창구를 연결해 요청이 누락되지 않도록 하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "교육",
+                  "민심"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "총리대신",
+                "domain": "부처조정",
+                "basis": "총리의 군부·내무부 동원·행정증명 업무 연결"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "교육"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.employment_proof262",
+                    "value": "군부·내무부 기록 요청창구 조정",
+                    "achievement": "군부·내무부 기록 요청창구 조정"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            }
+          ],
+          "actual_opponent": {
+            "name": "고용주 협의회",
+            "action": "동원자의 기존 재직기록 확인 생략 요구",
+            "failure_effect": "기존 고용관계 증빙·권리 확인 후퇴",
+            "bonus_basis": {
+              "national_fields": [
+                "산업·상업",
+                "기술"
+              ],
+              "political_faction": "친미파"
+            }
+          }
+        },
+        {
+          "id": "factory-training262",
+          "field": "경",
+          "title": "경제 — 군수공장 교대인력의 안전교육",
+          "topic_key": "factory-training262",
+          "reporter": "홍예진",
+          "speech": "폐하, 공장주 협의회는 생산 속도를 이유로 교대인력의 기존 안전교육을 줄이자고 요구합니다. 기존 인력과 교육시간을 활용해 작업 인계와 건강보호를 유지할 방식을 정해야 합니다.",
+          "event_kind": "general",
+          "interaction_type": "actual_opposition",
+          "choices": [
+            {
+              "proposer_name": "홍예진",
+              "title": "교대 인계·노동시간과 교육 조정",
+              "speech": "폐하, 교대 인계와 노동시간을 조정해 필수 안전교육을 유지하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "산업·상업",
+                  "민심"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "노동생활정책위원장",
+                "domain": "노동정책",
+                "basis": "노동생활정책위원장의 교대 노동시간·교육시간 조정"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "민심"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.factory_training262",
+                    "value": "교대 인계·노동시간과 교육 조정",
+                    "achievement": "교대 인계·노동시간과 교육 조정"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "유하린",
+              "title": "유해요인·응급처치 교육 확인",
+              "speech": "폐하, 작업 중 유해요인과 응급처치 교육내용을 의료보건 기준으로 확인하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "교육",
+                  "민심"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "위생국장",
+                "domain": "의료보건",
+                "basis": "위생국의 작업 관련 유해요인·응급처치 교육 내용 확인"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "교육"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.factory_training262",
+                    "value": "유해요인·응급처치 교육 확인",
+                    "achievement": "유해요인·응급처치 교육 확인"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            },
+            {
+              "proposer_name": "권세린",
+              "title": "공업직종별 작업 인계·실습 점검",
+              "speech": "폐하, 공업직종별 작업 인계와 기존 실습 내용을 점검하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "산업·상업",
+                  "기술"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "조선공업직종연합회장",
+                "domain": "산업인력",
+                "basis": "공업직종연합회의 직종별 작업인계·산업인력 실습 관리"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "산업·상업"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.factory_training262",
+                    "value": "공업직종별 작업 인계·실습 점검",
+                    "achievement": "공업직종별 작업 인계·실습 점검"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              }
+            }
+          ],
+          "actual_opponent": {
+            "name": "공장주 협의회",
+            "action": "생산 속도를 이유로 교대인력 기존 안전교육 축소 요구",
+            "failure_effect": "교대 인계·작업교육 유지 후퇴",
+            "bonus_basis": {
+              "national_fields": [
+                "산업·상업",
+                "기술"
+              ],
+              "political_faction": "보수당"
+            }
+          }
+        },
+        {
+          "id": "front1-battle262",
+          "field": "전쟁1",
+          "title": "전쟁1 — 칭하이·허시회랑",
+          "topic_key": "front1-battle262",
+          "reporter": "이태연",
+          "speech": "폐하, 현존 투입병력277,613명·전차72대로 칭하이·허시회랑 작전을 준비합니다. 적 현재 방어병력은277,848명입니다. 양측 항공지원은 없습니다. 남은 단계는 칭하이·허시회랑과 하미·투루판·우루무치입니다.",
+          "event_kind": "war",
+          "interaction_type": "actual_opposition",
+          "choices": [
+            {
+              "proposer_name": "이태연",
+              "title": "신중한 확보",
+              "speech": "폐하, 접근로와 보급 연결을 확인하고 한 단계 확보에 집중하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "육군",
+                  "공군"
+                ],
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "육군국장",
+                "domain": "육군작전",
+                "basis": "해당 직책의 육군작전 권한 안에서 접근로와 보급 연결을 확인하고 한 단계 확보에 집중하겠습니다."
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [],
+                "cash_cost": 0,
+                "war_project_id": "war-254-project"
+              },
+              "war_tactic": "cautious",
+              "burden_profile": null
+            },
+            {
+              "proposer_name": "김우린",
+              "title": "균형 공세",
+              "speech": "폐하, 거점 공격과 수송축 확보를 병행하는 균형 공세를 펼치겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "육군",
+                  "공군"
+                ],
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "공병감",
+                "domain": "군사수송로",
+                "basis": "해당 직책의 군사수송로 권한 안에서 거점 공격과 수송축 확보를 병행하는 균형 공세를 펼치겠습니다."
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [],
+                "cash_cost": 0,
+                "war_project_id": "war-254-project"
+              },
+              "war_tactic": "balanced",
+              "burden_profile": null
+            },
+            {
+              "proposer_name": "정유진",
+              "title": "과감한 돌파",
+              "speech": "폐하, 지상부대와 전차를 집중해 현재 목표를 돌파하고 남은 후속 목표를 압박하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "육군",
+                  "공군"
+                ],
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "군부대신",
+                "domain": "군사작전",
+                "basis": "해당 직책의 군사작전 권한 안에서 지상부대와 전차를 집중해 현재 목표를 돌파하고 남은 후속 목표를 압박하겠습니다."
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [],
+                "cash_cost": 0,
+                "war_project_id": "war-254-project"
+              },
+              "war_tactic": "bold",
+              "burden_profile": null
+            }
+          ],
+          "actual_opponent": {
+            "name": "중화민국 칭하이·허시회랑 방어군",
+            "action": "지휘거점·수송축 방어 및 우리 진출 저지",
+            "failure_effect": "전술별 진군 정체·후퇴와 공유 지속력 손실",
+            "bonus_basis": {
+              "national_fields": [
+                "육군",
+                "공군"
+              ],
+              "national_country": "중화민국"
+            },
+            "bonus_review": []
+          },
+          "war_project_id": "war-254-project",
+          "front_id": "front1",
+          "stage_number": 11,
+          "air_support_display": {
+            "전투기": {
+              "player": {
+                "eligible": 0,
+                "ready": 0
+              },
+              "enemy": {
+                "eligible": 0,
+                "ready": 0
+              }
+            },
+            "폭격기": {
+              "player": {
+                "eligible": 0,
+                "ready": 0
+              },
+              "enemy": {
+                "eligible": 0,
+                "ready": 0
+              }
+            }
+          }
+        },
+        {
+          "id": "front3-battle262",
+          "field": "전쟁3",
+          "title": "전쟁3 — 구이양",
+          "topic_key": "front3-battle262",
+          "reporter": "김우린",
+          "speech": "폐하, 현존 투입병력234,691명·전차72대로 구이양 작전을 준비합니다. 적 현재 방어병력은13,300명입니다. 양측 항공지원은 없습니다. 등록된 전쟁3은 쓰촨에서 재배치한 병력으로 구이양부터 시작합니다. 쓰촨 주둔병력은 별도로 유지합니다.",
+          "event_kind": "war",
+          "interaction_type": "actual_opposition",
+          "choices": [
+            {
+              "proposer_name": "김우린",
+              "title": "신중한 확보",
+              "speech": "폐하, 접근로와 보급 연결을 확인하고 한 단계 확보에 집중하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "육군",
+                  "공군"
+                ],
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "공병감",
+                "domain": "군사공병",
+                "basis": "해당 직책의 군사공병 권한 안에서 접근로와 보급 연결을 확인하고 한 단계 확보에 집중하겠습니다."
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [],
+                "cash_cost": 0,
+                "war_project_id": "war-254-project"
+              },
+              "war_tactic": "cautious",
+              "burden_profile": null
+            },
+            {
+              "proposer_name": "이태연",
+              "title": "균형 공세",
+              "speech": "폐하, 거점 공격과 수송축 확보를 병행하는 균형 공세를 펼치겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "육군",
+                  "공군"
+                ],
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "육군국장",
+                "domain": "육군작전",
+                "basis": "해당 직책의 육군작전 권한 안에서 거점 공격과 수송축 확보를 병행하는 균형 공세를 펼치겠습니다."
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [],
+                "cash_cost": 0,
+                "war_project_id": "war-254-project"
+              },
+              "war_tactic": "balanced",
+              "burden_profile": null
+            },
+            {
+              "proposer_name": "정유진",
+              "title": "과감한 돌파",
+              "speech": "폐하, 지상부대와 전차를 집중해 현재 목표를 돌파하고 남은 후속 목표를 압박하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "육군",
+                  "공군"
+                ],
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "군부대신",
+                "domain": "군사작전",
+                "basis": "해당 직책의 군사작전 권한 안에서 지상부대와 전차를 집중해 현재 목표를 돌파하고 남은 후속 목표를 압박하겠습니다."
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [],
+                "cash_cost": 0,
+                "war_project_id": "war-254-project"
+              },
+              "war_tactic": "bold",
+              "burden_profile": null
+            }
+          ],
+          "actual_opponent": {
+            "name": "중화민국 구이양 방어군",
+            "action": "지휘거점·수송축 방어 및 우리 진출 저지",
+            "failure_effect": "전술별 진군 정체·후퇴와 공유 지속력 손실",
+            "bonus_basis": {
+              "national_fields": [
+                "육군",
+                "공군"
+              ],
+              "national_country": "중화민국"
+            },
+            "bonus_review": []
+          },
+          "war_project_id": "war-254-project",
+          "front_id": "front3",
+          "stage_number": 1,
+          "air_support_display": {
+            "전투기": {
+              "player": {
+                "eligible": 0,
+                "ready": 0
+              },
+              "enemy": {
+                "eligible": 0,
+                "ready": 0
+              }
+            },
+            "폭격기": {
+              "player": {
+                "eligible": 0,
+                "ready": 0
+              },
+              "enemy": {
+                "eligible": 0,
+                "ready": 0
+              }
+            }
+          }
+        }
+      ],
       "rolls": {
         "production:1935Q2:D20": 15,
         "production-score:1935Q2:D4": 1,
@@ -33225,737 +34673,29 @@
         "field-type:경:D2": 2,
         "field-type:외:D2": 1,
         "field-type:전쟁1:D2": 1,
-        "field-type:전쟁3:D2": 2
-      }
+        "field-type:전쟁3:D2": 2,
+        "stresa262:player:D10": 10,
+        "stresa262:opponent:1:D10": 2,
+        "stresa262:opponent:2:D10": 4,
+        "stresa262:effect:target:0:D6": 4,
+        "stresa262:faction:D3": 1,
+        "employment-proof262:player:D10": 9,
+        "employment-proof262:opponent:0:D10": 4,
+        "employment-proof262:effect:target:0:D4": 3,
+        "employment-proof262:faction:D2": 2,
+        "factory-training262:player:D10": 8,
+        "factory-training262:opponent:0:D10": 3,
+        "factory-training262:effect:target:0:D6": 1,
+        "factory-training262:faction:D3": 2,
+        "front1-battle262:player:D10": 5,
+        "front1-battle262:opponent:0:D10": 5,
+        "front3-battle262:player:D10": 10,
+        "front3-battle262:opponent:0:D10": 6
+      },
+      "japan_fronts": []
     }
   },
-  "current_events": [
-    {
-      "id": "stresa262",
-      "field": "외",
-      "title": "역사·외교 — 스트레사 공동전선과 기존 의무 구분",
-      "topic_key": "stresa262",
-      "reporter": "윤태희",
-      "speech": "폐하, 영국·프랑스·이탈리아가 독일의 조약 위반에 공동 대응하겠다고 선언했습니다. 이를 우리 참전의무나 자동 지지로 해석하지 않고 기존 약정과 설명 범위를 정리하겠습니다.",
-      "event_kind": "history",
-      "interaction_type": "policy_competition",
-      "choices": [
-        {
-          "proposer_name": "윤태희",
-          "title": "외교창구의 선언·기존 약정 구분",
-          "speech": "폐하, 외교창구가 공동선언과 우리 기존 약정의 적용범위를 구분해 설명하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "외교",
-              "교육"
-            ],
-            "political_faction": "친소파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "외무대신",
-            "domain": "외교협상",
-            "basis": "외무부의 공동선언·기존 대외약정 설명"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "외교"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.stresa262",
-                "value": "외교창구의 선언·기존 약정 구분",
-                "achievement": "외교창구의 선언·기존 약정 구분"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "이진아",
-          "title": "국민의 계약·여행 관련 권리 안내",
-          "speech": "폐하, 기존 계약·여행 관련 권리와 선언의 법적 관계를 확인해 안내하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "민심",
-              "외교"
-            ],
-            "political_faction": "보수당",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "법무대신",
-            "domain": "법령심사",
-            "basis": "법무부의 대외선언과 국민 권리·의무 관계 검토"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "민심"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.stresa262",
-                "value": "국민의 계약·여행 관련 권리 안내",
-                "achievement": "국민의 계약·여행 관련 권리 안내"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "진서우",
-          "title": "공동선언 원문·정정정보 전달 정비",
-          "speech": "폐하, 확인된 공동선언 원문과 정정정보 전달자료를 정비하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "교육",
-              "기술"
-            ],
-            "political_faction": "친소파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "통신국장",
-            "domain": "공공통신",
-            "basis": "통신국의 공적 대외선언 원문·정정 전달자료 정비"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "교육"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.stresa262",
-                "value": "공동선언 원문·정정정보 전달 정비",
-                "achievement": "공동선언 원문·정정정보 전달 정비"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        }
-      ],
-      "history_candidate_id": "history-19350414"
-    },
-    {
-      "id": "employment-proof262",
-      "field": "정",
-      "title": "정치 — 동원자의 기존 고용관계 확인",
-      "topic_key": "employment-proof262",
-      "reporter": "민서하",
-      "speech": "폐하, 고용주 협의회가 동원자의 기존 재직기록 확인을 생략하도록 요구합니다. 새 급여나 고용을 자동 보장하지 않으면서도 기존 기록과 권리를 확인할 절차가 필요합니다.",
-      "event_kind": "general",
-      "interaction_type": "actual_opposition",
-      "choices": [
-        {
-          "proposer_name": "민서하",
-          "title": "기존 재직기록·행정증명 확인",
-          "speech": "폐하, 지방관청이 기존 재직기록과 행정증명을 확인하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "민심",
-              "교육"
-            ],
-            "political_faction": "보수당",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "내무대신",
-            "domain": "지방행정",
-            "basis": "내무부 지방관청의 재직기록 행정증명 확인"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "민심"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.employment_proof262",
-                "value": "기존 재직기록·행정증명 확인",
-                "achievement": "기존 재직기록·행정증명 확인"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "이진아",
-          "title": "고용계약상 권리·이의절차 안내",
-          "speech": "폐하, 고용계약상 확인 가능한 권리와 이의절차를 안내하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "민심",
-              "산업·상업"
-            ],
-            "political_faction": "보수당",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "법무대신",
-            "domain": "계약법",
-            "basis": "법무부의 기존 고용계약상 권리·분쟁 절차 검토"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "교육"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.employment_proof262",
-                "value": "고용계약상 권리·이의절차 안내",
-                "achievement": "고용계약상 권리·이의절차 안내"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "한도연",
-          "title": "군부·내무부 기록 요청창구 조정",
-          "speech": "폐하, 군부 동원기록과 내무부 확인창구를 연결해 요청이 누락되지 않도록 하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "교육",
-              "민심"
-            ],
-            "political_faction": "친소파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "총리대신",
-            "domain": "부처조정",
-            "basis": "총리의 군부·내무부 동원·행정증명 업무 연결"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "교육"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.employment_proof262",
-                "value": "군부·내무부 기록 요청창구 조정",
-                "achievement": "군부·내무부 기록 요청창구 조정"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        }
-      ],
-      "actual_opponent": {
-        "name": "고용주 협의회",
-        "action": "동원자의 기존 재직기록 확인 생략 요구",
-        "failure_effect": "기존 고용관계 증빙·권리 확인 후퇴",
-        "bonus_basis": {
-          "national_fields": [
-            "산업·상업",
-            "기술"
-          ],
-          "political_faction": "친미파"
-        }
-      }
-    },
-    {
-      "id": "factory-training262",
-      "field": "경",
-      "title": "경제 — 군수공장 교대인력의 안전교육",
-      "topic_key": "factory-training262",
-      "reporter": "홍예진",
-      "speech": "폐하, 공장주 협의회는 생산 속도를 이유로 교대인력의 기존 안전교육을 줄이자고 요구합니다. 기존 인력과 교육시간을 활용해 작업 인계와 건강보호를 유지할 방식을 정해야 합니다.",
-      "event_kind": "general",
-      "interaction_type": "actual_opposition",
-      "choices": [
-        {
-          "proposer_name": "홍예진",
-          "title": "교대 인계·노동시간과 교육 조정",
-          "speech": "폐하, 교대 인계와 노동시간을 조정해 필수 안전교육을 유지하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "산업·상업",
-              "민심"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "노동생활정책위원장",
-            "domain": "노동정책",
-            "basis": "노동생활정책위원장의 교대 노동시간·교육시간 조정"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "민심"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.factory_training262",
-                "value": "교대 인계·노동시간과 교육 조정",
-                "achievement": "교대 인계·노동시간과 교육 조정"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "유하린",
-          "title": "유해요인·응급처치 교육 확인",
-          "speech": "폐하, 작업 중 유해요인과 응급처치 교육내용을 의료보건 기준으로 확인하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "교육",
-              "민심"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "위생국장",
-            "domain": "의료보건",
-            "basis": "위생국의 작업 관련 유해요인·응급처치 교육 내용 확인"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "교육"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.factory_training262",
-                "value": "유해요인·응급처치 교육 확인",
-                "achievement": "유해요인·응급처치 교육 확인"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "권세린",
-          "title": "공업직종별 작업 인계·실습 점검",
-          "speech": "폐하, 공업직종별 작업 인계와 기존 실습 내용을 점검하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "산업·상업",
-              "기술"
-            ],
-            "political_faction": "친소파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "조선공업직종연합회장",
-            "domain": "산업인력",
-            "basis": "공업직종연합회의 직종별 작업인계·산업인력 실습 관리"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "산업·상업"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.factory_training262",
-                "value": "공업직종별 작업 인계·실습 점검",
-                "achievement": "공업직종별 작업 인계·실습 점검"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        }
-      ],
-      "actual_opponent": {
-        "name": "공장주 협의회",
-        "action": "생산 속도를 이유로 교대인력 기존 안전교육 축소 요구",
-        "failure_effect": "교대 인계·작업교육 유지 후퇴",
-        "bonus_basis": {
-          "national_fields": [
-            "산업·상업",
-            "기술"
-          ],
-          "political_faction": "보수당"
-        }
-      }
-    },
-    {
-      "id": "front1-battle262",
-      "field": "전쟁1",
-      "title": "전쟁1 — 칭하이·허시회랑",
-      "topic_key": "front1-battle262",
-      "reporter": "이태연",
-      "speech": "폐하, 현존 투입병력277,613명·전차72대로 칭하이·허시회랑 작전을 준비합니다. 적 현재 방어병력은277,848명입니다. 양측 항공지원은 없습니다. 남은 단계는 칭하이·허시회랑과 하미·투루판·우루무치입니다.",
-      "event_kind": "war",
-      "interaction_type": "actual_opposition",
-      "choices": [
-        {
-          "proposer_name": "이태연",
-          "title": "신중한 확보",
-          "speech": "폐하, 접근로와 보급 연결을 확인하고 한 단계 확보에 집중하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "육군",
-              "공군"
-            ],
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "육군국장",
-            "domain": "육군작전",
-            "basis": "해당 직책의 육군작전 권한 안에서 접근로와 보급 연결을 확인하고 한 단계 확보에 집중하겠습니다."
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [],
-            "cash_cost": 0,
-            "war_project_id": "war-254-project"
-          },
-          "war_tactic": "cautious",
-          "burden_profile": null
-        },
-        {
-          "proposer_name": "김우린",
-          "title": "균형 공세",
-          "speech": "폐하, 거점 공격과 수송축 확보를 병행하는 균형 공세를 펼치겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "육군",
-              "공군"
-            ],
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "공병감",
-            "domain": "군사수송로",
-            "basis": "해당 직책의 군사수송로 권한 안에서 거점 공격과 수송축 확보를 병행하는 균형 공세를 펼치겠습니다."
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [],
-            "cash_cost": 0,
-            "war_project_id": "war-254-project"
-          },
-          "war_tactic": "balanced",
-          "burden_profile": null
-        },
-        {
-          "proposer_name": "정유진",
-          "title": "과감한 돌파",
-          "speech": "폐하, 지상부대와 전차를 집중해 현재 목표를 돌파하고 남은 후속 목표를 압박하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "육군",
-              "공군"
-            ],
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "군부대신",
-            "domain": "군사작전",
-            "basis": "해당 직책의 군사작전 권한 안에서 지상부대와 전차를 집중해 현재 목표를 돌파하고 남은 후속 목표를 압박하겠습니다."
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [],
-            "cash_cost": 0,
-            "war_project_id": "war-254-project"
-          },
-          "war_tactic": "bold",
-          "burden_profile": null
-        }
-      ],
-      "actual_opponent": {
-        "name": "중화민국 칭하이·허시회랑 방어군",
-        "action": "지휘거점·수송축 방어 및 우리 진출 저지",
-        "failure_effect": "전술별 진군 정체·후퇴와 공유 지속력 손실",
-        "bonus_basis": {
-          "national_fields": [
-            "육군",
-            "공군"
-          ],
-          "national_country": "중화민국"
-        },
-        "bonus_review": []
-      },
-      "war_project_id": "war-254-project",
-      "front_id": "front1",
-      "stage_number": 11,
-      "air_support_display": {
-        "전투기": {
-          "player": {
-            "eligible": 0,
-            "ready": 0
-          },
-          "enemy": {
-            "eligible": 0,
-            "ready": 0
-          }
-        },
-        "폭격기": {
-          "player": {
-            "eligible": 0,
-            "ready": 0
-          },
-          "enemy": {
-            "eligible": 0,
-            "ready": 0
-          }
-        }
-      }
-    },
-    {
-      "id": "front3-battle262",
-      "field": "전쟁3",
-      "title": "전쟁3 — 구이양",
-      "topic_key": "front3-battle262",
-      "reporter": "김우린",
-      "speech": "폐하, 현존 투입병력234,691명·전차72대로 구이양 작전을 준비합니다. 적 현재 방어병력은13,300명입니다. 양측 항공지원은 없습니다. 등록된 전쟁3은 쓰촨에서 재배치한 병력으로 구이양부터 시작합니다. 쓰촨 주둔병력은 별도로 유지합니다.",
-      "event_kind": "war",
-      "interaction_type": "actual_opposition",
-      "choices": [
-        {
-          "proposer_name": "김우린",
-          "title": "신중한 확보",
-          "speech": "폐하, 접근로와 보급 연결을 확인하고 한 단계 확보에 집중하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "육군",
-              "공군"
-            ],
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "공병감",
-            "domain": "군사공병",
-            "basis": "해당 직책의 군사공병 권한 안에서 접근로와 보급 연결을 확인하고 한 단계 확보에 집중하겠습니다."
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [],
-            "cash_cost": 0,
-            "war_project_id": "war-254-project"
-          },
-          "war_tactic": "cautious",
-          "burden_profile": null
-        },
-        {
-          "proposer_name": "이태연",
-          "title": "균형 공세",
-          "speech": "폐하, 거점 공격과 수송축 확보를 병행하는 균형 공세를 펼치겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "육군",
-              "공군"
-            ],
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "육군국장",
-            "domain": "육군작전",
-            "basis": "해당 직책의 육군작전 권한 안에서 거점 공격과 수송축 확보를 병행하는 균형 공세를 펼치겠습니다."
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [],
-            "cash_cost": 0,
-            "war_project_id": "war-254-project"
-          },
-          "war_tactic": "balanced",
-          "burden_profile": null
-        },
-        {
-          "proposer_name": "정유진",
-          "title": "과감한 돌파",
-          "speech": "폐하, 지상부대와 전차를 집중해 현재 목표를 돌파하고 남은 후속 목표를 압박하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "육군",
-              "공군"
-            ],
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "군부대신",
-            "domain": "군사작전",
-            "basis": "해당 직책의 군사작전 권한 안에서 지상부대와 전차를 집중해 현재 목표를 돌파하고 남은 후속 목표를 압박하겠습니다."
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [],
-            "cash_cost": 0,
-            "war_project_id": "war-254-project"
-          },
-          "war_tactic": "bold",
-          "burden_profile": null
-        }
-      ],
-      "actual_opponent": {
-        "name": "중화민국 구이양 방어군",
-        "action": "지휘거점·수송축 방어 및 우리 진출 저지",
-        "failure_effect": "전술별 진군 정체·후퇴와 공유 지속력 손실",
-        "bonus_basis": {
-          "national_fields": [
-            "육군",
-            "공군"
-          ],
-          "national_country": "중화민국"
-        },
-        "bonus_review": []
-      },
-      "war_project_id": "war-254-project",
-      "front_id": "front3",
-      "stage_number": 1,
-      "air_support_display": {
-        "전투기": {
-          "player": {
-            "eligible": 0,
-            "ready": 0
-          },
-          "enemy": {
-            "eligible": 0,
-            "ready": 0
-          }
-        },
-        "폭격기": {
-          "player": {
-            "eligible": 0,
-            "ready": 0
-          },
-          "enemy": {
-            "eligible": 0,
-            "ready": 0
-          }
-        }
-      }
-    }
-  ],
+  "current_events": [],
   "scheduled_events": [],
   "next_turn_directives": [],
   "annual_context": {
@@ -34477,7 +35217,10 @@
     "manchu_winter260": "철도청·외무부 연락창구 조정",
     "war_statistics261": "확인 수치·정정의 전달창구 통일",
     "warehouse_rotation261": "품목별 보관구획·반출순서 정리",
-    "saar_statement261": "협상 — 군사보장 확대와 분리"
+    "saar_statement261": "협상 — 군사보장 확대와 분리",
+    "stresa262": "공동선언 원문·정정정보 전달 정비",
+    "employment_proof262": "군부·내무부 기록 요청창구 조정",
+    "factory_training262": "유해요인·응급처치 교육 확인"
   },
   "royal": {
     "detail_file": "현재 사용 폴더/왕실자료.json",
@@ -34611,7 +35354,10 @@
     "manchu-winter260",
     "war-statistics261",
     "warehouse-rotation261",
-    "saar-statement261"
+    "saar-statement261",
+    "stresa262",
+    "employment-proof262",
+    "factory-training262"
   ],
   "completed_project_records": [
     {
@@ -34795,7 +35541,7 @@
     }
   },
   "runtime": {
-    "revision": 35,
+    "revision": 36,
     "seed": "22acdf9e60614c9f5c47634baf1c35457ab2341ad3e1ee25",
     "work_items": {
       "war_events": [
@@ -34874,9 +35620,16 @@
       "field-type:전쟁1:D2": 1,
       "field-type:전쟁3:D2": 2
     },
-    "last_judgment_ids": [],
+    "last_judgment_ids": [
+      "stresa262",
+      "employment-proof262",
+      "factory-training262",
+      "front1-battle262",
+      "front3-battle262"
+    ],
     "prepared_events_signature": "a8729e3f87b8721ba70d9410b72701a661f1dff820668e8229d71de29c2e9614",
-    "type_rolls": {}
+    "type_rolls": {},
+    "last_committed_signature": "e09abae66d092113df325485b4598890b422fa91c4381cb9efb88b71e037c295"
   },
   "korea_japan_china_agreement250": {
     "id": "korea-japan-china-agreement250",
