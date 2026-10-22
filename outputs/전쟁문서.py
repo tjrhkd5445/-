@@ -16,6 +16,10 @@ def render_documents(state,source):
     from 전시인력 import report
     from 동원기반 import report as mobilization_report
     extra=report(state,source)+'\n\n'+mobilization_report(state)
+    links=[[f['label'],f['basis_stage_links']] for f in source.get('fronts',[]) if f.get('basis_stage_links')]
+    if links:
+        from 전쟁고정출력 import table
+        extra+='\n\n## 확대 전선·기반 거점 연결\n\n'+table('rules',links)
     if source.get('redeployments'):
         from 전쟁고정출력 import table
         extra+='\n\n## 전선 재배치 기록\n\n'+table('rules',[[str(r['turn'])+'턴',r] for r in source['redeployments']])

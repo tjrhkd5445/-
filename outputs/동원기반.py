@@ -9,12 +9,18 @@ def estimate(state,country):
         project=next(p for p in state['projects'] if p.get('fronts'))
         progress={f['id']:len(f['completed_stages']) for f in project['fronts']}
         progress.update({f['id']:f['completed_stages'] for f in state['japan_fronts']['fronts']})
+        controlled={key:set(range(1,count+1)) for key,count in progress.items()}
         for front in project['fronts']:
             link=front.get('basis_progress_link')
-            if link and front['completed_stages']:progress[link['front_id']]=max(progress.get(link['front_id'],0),link['offset']+len(front['completed_stages']))
+            if link and front['completed_stages']:
+                controlled.setdefault(link['front_id'],set()).update(range(1,link['offset']+len(front['completed_stages'])+1))
+            for n in front['completed_stages']:
+                for link in front.get('basis_stage_links',{}).get(str(n),[]):
+                    controlled.setdefault(link['front_id'],set()).add(link['stage'])
         for front,rows in rule['china_stage_weights'].items():
-            for row in rows[:progress[front]]:
-                lost[0]+=Fraction(str(row['training']));lost[1]+=Fraction(str(row['equipment']))
+            for n,row in enumerate(rows,1):
+                if n in controlled.get(front,set()):
+                    lost[0]+=Fraction(str(row['training']));lost[1]+=Fraction(str(row['equipment']))
     rates=[1-x/100 for x in lost]
     training=Fraction(rule['base']*scores['육군'],rule['score_base'])*rates[0]
     equipment=Fraction(rule['base']*scores['산업·상업']*scores['기술'],rule['score_base']**2)*rates[1]
