@@ -23,7 +23,11 @@ def render_documents(state,source):
             n=f['completed_stages'];route=f['route']
             rows.append('| '+' | '.join([f['name'],str(n)+'/'+str(len(route)),route[n-1] if n else '상륙 전',route[n] if n<len(route) else '완료'])+' |')
         extra+='\n\n'+fill('war_japan_status',status=j['status'],endurance=j['endurance'],rows='\n'.join(rows))
-    return {'overview':render_overview(state,source)+('\n\n'+extra if extra else ''),'comparison':render(state,source)+('\n\n'+extra if extra else '')}
+    if source.get('enemy_country')=='중화민국' and 'mobilization_capacity' in state['rules']:
+        from 전쟁고정출력 import table
+        r=state['rules']['mobilization_capacity']
+        extra+='\n\n## 중국전쟁 고유 기반 비중\n\n'+table('rules',[[k,v] for k,v in r['china_stage_weights'].items()]+[['전선 밖 잔존 기반',r['unassigned_china']],['점령 반영',r['occupation']]])
+    return {'combined':(render_overview(state,source,True)+'\n\n'+extra).rstrip()+'\n','overview':render_overview(state,source)+('\n\n'+extra if extra else ''),'comparison':render(state,source)+('\n\n'+extra if extra else '')}
 
 def export(state,root):
     sources=[p for p in state['projects'] if p.get('project_type')=='war_campaign' and p.get('document_file')]
@@ -38,7 +42,7 @@ def export(state,root):
             if kind not in documents or Path(name).name!=name:raise ValueError('보관 전쟁 문서 경로 오류')
             path=Path(root)/'보관 자료'/name
             if not path.exists() or path.read_text()!=documents[kind]:path.write_text(documents[kind]);changed.append(str(path))
-        path=Path(root)/'보관 자료'/'중국전쟁_현행규칙.md'
+        path=Path(root)/'보관 자료'/'전쟁규칙.md'
         value=render_current_rules(state)
         if not path.exists() or path.read_text()!=value:path.write_text(value);changed.append(str(path))
     for source in sources:
@@ -52,21 +56,21 @@ def export(state,root):
             value=documents[kind]
             if not path.exists() or path.read_text()!=value:
                 path.write_text(value);changed.append(path.name)
-    # 사용자 승인: 기존 보관 중국전쟁 파일을 현행 원장으로 갱신. 새 문서 생성 없음.
-    for source in state['projects']:
-        if not source.get('manpower') or not source.get('archived_document_files'):continue
-        documents=render_documents(state,source)
-        for kind,name in source['archived_document_files'].items():
-            if name not in ('중국전쟁.md','중국전쟁_전력배치.md'):raise ValueError('허용된 보관 전쟁 파일만 갱신')
-            path=Path(root)/'보관 자료'/name
-            if path.is_symlink() or not path.is_file():raise ValueError('기존 보관 전쟁 파일 필요')
-            value=documents[kind]+'\n'
-            if path.read_text()!=value:path.write_text(value);changed.append(name)
     return changed
 
 
 def render_current_rules(state):
+    import copy
     from 전쟁고정출력 import table
     from 출력틀 import fill
-    keys=('war_tactics','war_manpower','mobilization_capacity','war_equipment_difference','war_equipment_regrouping')
-    return fill('war_rule_document',rules=table('rules',[[k,state['rules'][k]] for k in keys if k in state['rules']]))
+    keys=('war_tactics','war_manpower','mobilization_capacity','war_operation_modifier','war_equipment_difference','war_equipment_ratio','war_equipment_regrouping')
+    rows=[]
+    for k in keys:
+        if k not in state['rules']:continue
+        value=copy.deepcopy(state['rules'][k])
+        if k=='war_manpower':
+            value.pop('home',None);value['scope']='지속동원·전투손실·회복의 공통 규칙. 전선별 배치는 각 전쟁 원장 참조.'
+        if k=='mobilization_capacity':
+            for field in ('china_stage_weights','unassigned_china','occupation'):value.pop(field,None)
+        rows.append([k,value])
+    return fill('war_rule_document',rules=table('rules',rows))
