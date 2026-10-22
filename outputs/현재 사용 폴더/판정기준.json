@@ -4599,7 +4599,8 @@
             6,
             7,
             8,
-            9
+            9,
+            10
           ],
           "allocation": {
             "standing_divisions": 8,
@@ -4637,8 +4638,8 @@
               "7": 0,
               "8": 0,
               "9": 0,
-              "10": 60070,
-              "11": 30000
+              "10": 0,
+              "11": 90070
             },
             "reinforcements_by_stage": {
               "1": 0,
@@ -4880,7 +4881,7 @@
                 {
                   "id": "front2:aircraft:전투기:0",
                   "status": "unavailable",
-                  "from_stage": 10,
+                  "from_stage": 11,
                   "from_turn": 260,
                   "regrouped": true
                 },
@@ -5236,13 +5237,13 @@
               {
                 "turn": 259,
                 "before": 8,
-                "after": 9,
+                "after": 10,
                 "changes": {
                   "tanks": {
                     "engaged": 0,
                     "regrouped": 0,
                     "unavailable": 0,
-                    "destination_stage": 10
+                    "destination_stage": 11
                   },
                   "ships:순양함": {
                     "engaged": 0,
@@ -5260,7 +5261,7 @@
                     "engaged": 1,
                     "regrouped": 0,
                     "unavailable": 1,
-                    "destination_stage": 10
+                    "destination_stage": 11
                   },
                   "aircraft:폭격기": {
                     "engaged": 0,
@@ -5371,7 +5372,7 @@
                   },
                   "key": "balanced"
                 },
-                "advance": 1
+                "advance": 2
               },
               {
                 "turn": 259,
@@ -27268,7 +27269,7 @@
             {
               "target": "전쟁2 단계",
               "before": 8,
-              "after": 9
+              "after": 10
             },
             {
               "target": "공유 공격자 전쟁지속력",
@@ -27279,7 +27280,7 @@
           "sovereign_explicit": false,
           "input_signature": "6e776fb6e3854e153643f3476e0a6e4bfc75df87f9cb2360565c32fb2e4636c2",
           "office_display_at_turn": "육군국장·친미파",
-          "speech": "폐하, 충칭·동쓰촨 균형공세가 대성공했습니다. 현재 승인 진군 한도에 따라1단계를 재확보했습니다. 다음 목표는 청두입니다. 우리 전투이탈4,560명·적6,775명을 반영했으며 공유 전쟁지속력은2를 유지합니다.",
+          "speech": "폐하, 충칭·동쓰촨 균형공세가 대성공하여 충칭·동쓰촨 재확보와 청두 확보까지 두 단계를 완료했습니다. 다음 목표는 쓰촨 잔여거점 항복·통치 인계입니다. 우리 전투이탈4,560명·적6,775명과 공유 전쟁지속력2는 유지합니다.",
           "cash_change": {
             "before": 12,
             "after": 12
@@ -27365,7 +27366,13 @@
           "opponent_basic_bonuses": {},
           "opponent_bonus_sum": 0,
           "opponent_final": 1,
-          "comparison_opponent_number": 0
+          "comparison_opponent_number": 0,
+          "result_correction": {
+            "reason": "사용자 명시 정정: 공개된 균형공세 대성공 효과대로 청두까지2단계 진군",
+            "previous_completed_stages": 9,
+            "corrected_completed_stages": 10,
+            "reroll": false
+          }
         }
       ],
       "automatic": [],
