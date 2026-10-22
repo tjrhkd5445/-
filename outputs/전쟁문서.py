@@ -16,6 +16,9 @@ def render_documents(state,source):
     from 전시인력 import report
     from 동원기반 import report as mobilization_report
     extra=report(state,source)+'\n\n'+mobilization_report(state)
+    if source.get('convergence'):
+        from 전쟁고정출력 import table
+        extra+='\n\n## 협공·합류 종전 조건\n\n'+table('rules',[[k,v] for k,v in source['convergence'].items()])
     links=[[f['label'],f['basis_stage_links']] for f in source.get('fronts',[]) if f.get('basis_stage_links')]
     if links:
         from 전쟁고정출력 import table

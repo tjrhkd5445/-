@@ -186,7 +186,7 @@ def finalize_front_wars(state):
     for p in state['projects']:
         if p.get('project_type')!='war_campaign' or p.get('status')!='진행 중' or not p.get('fronts'):continue
         if p['attacker_endurance']==0:finish_war(state,p,'defender','공유 공격자 전쟁지속력 소진')
-        elif all(len(f['completed_stages'])==len(f['stages']) for f in p['fronts']):finish_war(state,p,'attacker','등록된 모든 전선 필수 단계 완료')
+        elif all(len(f['completed_stages'])==len(f['stages']) for f in p['fronts']):finish_war(state,p,'attacker','전쟁3·전쟁4 담당 거점 및 중간 연결축 확보·합류 완료' if p.get('convergence') else '등록된 모든 전선 필수 단계 완료')
 
 
 def apply_stage_allocation(state,allocation):
