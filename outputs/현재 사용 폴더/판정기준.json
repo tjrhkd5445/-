@@ -527,10 +527,12 @@
       "status": "진행 중",
       "enemy": "중화민국",
       "enemy_country": "중화민국",
-      "final_goal": "북부 합의 영향권의 핵심 거점·수송축 확보와 직접통치 또는 종속정부 수립 조건 성립",
+      "final_goal": "북부 합의 영향권의 핵심 거점·수송축 확보와 직접통치 또는 종속정부 수립 조건 성립 및 구이저우·윈난 전쟁3 목표",
       "critical_objectives": [
         "전쟁1 최종목표",
-        "전쟁2 최종목표"
+        "전쟁2 최종목표",
+        "구이양 확보",
+        "구이양·쿤밍 확보 및 구이저우·윈난 잔여 지휘부 항복 조건 확보"
       ],
       "route": [
         "산하이관 육상전선·화북/서부",
@@ -4718,12 +4720,12 @@
             "standing_divisions": 8,
             "reserve_divisions": 16,
             "marines": 2,
-            "combat_personnel": 268000,
+            "combat_personnel": 30000,
             "support_personnel": null,
-            "total_personnel": 268000,
+            "total_personnel": 30000,
             "personnel_scope": "지정 보병·해병사단 정원만·별도지원 인원 미포함",
             "division_count": 26,
-            "tanks": 180,
+            "tanks": 108,
             "fighters": 108,
             "bombers": 36,
             "assembly_location": "인천",
@@ -5439,10 +5441,10 @@
             }
           ],
           "manpower": {
-            "player": 248941,
+            "player": 30000,
             "enemy": 159551,
             "enemy_reserve": 159551,
-            "player_reserve": 43853,
+            "player_reserve": 30000,
             "history": [
               {
                 "turn": 258,
@@ -5619,6 +5621,225 @@
               }
             ]
           }
+        },
+        {
+          "id": "front3",
+          "label": "전쟁3",
+          "name": "구이저우·윈난 전선",
+          "final_goal": "구이양·쿤밍 확보 및 구이저우·윈난 잔여 지휘부 항복 조건 확보",
+          "route": [
+            "구이양",
+            "쿤밍·윈난 잔여 지휘부 항복 조건 확보"
+          ],
+          "completed_stages": [],
+          "stages": [
+            {
+              "number": 1,
+              "objective": "구이양",
+              "critical_objectives": [
+                "구이양 확보"
+              ],
+              "completion_condition": "핵심 거점과 연결 교통로 군사적 확보",
+              "military_fields": [
+                "육군"
+              ],
+              "terrain": {
+                "description": "산악·고원 도시",
+                "kind": "산악",
+                "attacker_modifier": -3,
+                "tank_factor": 0.25
+              },
+              "forces": {
+                "player": {
+                  "divisions": 0,
+                  "personnel": 218941,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "tanks": 72,
+                  "standing_divisions": 0,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0
+                },
+                "enemy": {
+                  "divisions": 0,
+                  "personnel": 30000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "tanks": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "standing_divisions": 0,
+                  "reserve_divisions": 0,
+                  "marine_divisions": 0
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "base_ids": []
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": []
+                }
+              },
+              "logistics": {
+                "supply_hub": "쓰촨 확보지역",
+                "condition": "기존 공통 규칙·추가 진군 사전 승인 제한 없음",
+                "assembly_origin": "쓰촨",
+                "separate_difficulty": 0
+              }
+            },
+            {
+              "number": 2,
+              "objective": "쿤밍·윈난 잔여 지휘부 항복 조건 확보",
+              "critical_objectives": [
+                "구이양·쿤밍 확보 및 구이저우·윈난 잔여 지휘부 항복 조건 확보"
+              ],
+              "completion_condition": "핵심 거점과 연결 교통로 군사적 확보 및 잔여 지휘부 항복·통치 인계 조건 확보",
+              "military_fields": [
+                "육군"
+              ],
+              "terrain": {
+                "description": "산악·고원 도시",
+                "kind": "산악",
+                "attacker_modifier": -3,
+                "tank_factor": 0.25
+              },
+              "forces": {
+                "player": {
+                  "divisions": 0,
+                  "personnel": 218941,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "tanks": 72,
+                  "standing_divisions": 0,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0
+                },
+                "enemy": {
+                  "divisions": 0,
+                  "personnel": 30000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "tanks": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "standing_divisions": 0,
+                  "reserve_divisions": 0,
+                  "marine_divisions": 0
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "base_ids": []
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": []
+                }
+              },
+              "logistics": {
+                "supply_hub": "구이양",
+                "condition": "기존 공통 규칙·추가 진군 사전 승인 제한 없음",
+                "assembly_origin": "쓰촨",
+                "separate_difficulty": 0
+              }
+            }
+          ],
+          "airfields": [],
+          "allocation": {
+            "total_personnel": 218941,
+            "combat_personnel": 218941,
+            "support_personnel": 0,
+            "standing_divisions": 0,
+            "reserve_divisions": 0,
+            "marines": 0,
+            "division_count": 0,
+            "personnel_scope": "전쟁2 현존 병력에서 실제 재배치·재편 사단수 미확정·0은 신규사단 창설 없음",
+            "tanks": 72,
+            "fighters": 0,
+            "bombers": 0,
+            "ships": {},
+            "fleets": [],
+            "assembly_location": "쓰촨 확보지역"
+          },
+          "manpower": {
+            "player": 218941,
+            "enemy": 60000,
+            "enemy_reserve": 0,
+            "player_reserve": 0,
+            "history": []
+          },
+          "defender_deployment": {
+            "remaining_by_stage": {
+              "1": 30000,
+              "2": 30000
+            },
+            "reinforcements_by_stage": {
+              "1": 0,
+              "2": 0
+            },
+            "initial_total": 60000,
+            "unavailable_personnel": 0,
+            "peace_remaining_personnel": 0
+          },
+          "basis_progress_link": {
+            "front_id": "southwest",
+            "offset": 4
+          },
+          "deployment_authority": "사용자 전쟁3 신규전선 명령·구이양→쿤밍 계획용 배분. 쓰촨 주둔3만·적 기존 타전구6만 활용.",
+          "start_turn": 262,
+          "equipment_deployment": {
+            "initialized_turn": 261,
+            "units": {
+              "tanks": [],
+              "aircraft:전투기": [],
+              "aircraft:폭격기": []
+            },
+            "history": []
+          }
         }
       ],
       "attacker_side": "player",
@@ -5682,7 +5903,7 @@
               }
             },
             "front2": {
-              "tanks": 180,
+              "tanks": 108,
               "ships": {
                 "전함": 3,
                 "장갑순양함": 3,
@@ -5700,6 +5921,22 @@
                 },
                 "bomber": {
                   "new": 36
+                }
+              }
+            },
+            "front3": {
+              "tanks": 72,
+              "ships": {},
+              "aircraft": {
+                "전투기": 0,
+                "폭격기": 0
+              },
+              "aircraft_models": {
+                "fighter": {
+                  "new": 0
+                },
+                "bomber": {
+                  "new": 0
                 }
               }
             }
@@ -5738,6 +5975,14 @@
               "aircraft": {
                 "전투기": 24,
                 "폭격기": 12
+              }
+            },
+            "front3": {
+              "tanks": 0,
+              "ships": {},
+              "aircraft": {
+                "전투기": 0,
+                "폭격기": 0
               }
             }
           }
@@ -5888,7 +6133,7 @@
             "transit": [],
             "home": 20000,
             "support": 0,
-            "other_theater_new": 60000,
+            "other_theater_new": 0,
             "permanent": 22645,
             "recoveries": [
               {
@@ -6076,7 +6321,20 @@
       },
       "archived_document_files": {
         "combined": "중국전쟁.md"
-      }
+      },
+      "redeployments": [
+        {
+          "turn": 261,
+          "from": "front2",
+          "to": "front3",
+          "player_personnel": 218941,
+          "garrison_retained": 30000,
+          "tanks": 72,
+          "enemy_from": "other_theater_new",
+          "enemy_personnel": 60000,
+          "effective_first_battle_turn": 262
+        }
+      ]
     }
   ],
   "portraits": [
@@ -7652,17 +7910,18 @@
       "effective_from": "사용자 승인 중국전쟁 준비계획부터",
       "events": [
         "전쟁1",
-        "전쟁2"
+        "전쟁2",
+        "전쟁3"
       ],
       "frequency": "매분기 각 미완료 전선1회·같은 묶음 계산",
       "shared_endurance": 6,
       "loss": "양쪽 실패-1/대실패-2 합산·회복 없음",
-      "progress": "전선별 -1/0/+1/+2",
-      "victory": "양 전선 완료·지속력0 패전 우선",
-      "ordinary_military": "일반 군사사건 대신 전쟁1·전쟁2",
+      "progress": "공통 전술별 결과 적용·남은 단계까지만",
+      "victory": "등록된 모든 전선 완료·공유 지속력0이면 패전 우선",
+      "ordinary_military": "각 미완료 등록 전선 전투사건이 일반 군사사건 대체",
       "enemy_regrouping": "전시인력 활성 전쟁은 양측손실·회복·생존병력 이동 적용·그 외 기존30%",
       "completed_front": "전투사건 종료·부대 자동전환 없음",
-      "activation": "254턴1933년2분기 실제 선전포고 및 승인 단계표 등록 시. 현재 평시 유지"
+      "activation": "현재 중국전쟁 진행 중·전쟁3은262턴부터 편성"
     },
     "war_equipment_ratio": {
       "version": 1,
@@ -36917,24 +37176,24 @@
         "training_rate": 100.0,
         "equipment_rate": 100.0,
         "training": 31500.0,
-        "equipment": 102339.0,
+        "equipment": 102544.5,
         "trained": 31500
       },
       {
         "country": "중화민국",
-        "training_rate": 30.0,
-        "equipment_rate": 26.75,
-        "training": 7080.0,
-        "equipment": 7416.17,
-        "trained": 7000
+        "training_rate": 28.0,
+        "equipment_rate": 25.25,
+        "training": 6664.0,
+        "equipment": 7089.31625,
+        "trained": 6600
       },
       {
         "country": "일본",
         "training_rate": 100.0,
         "equipment_rate": 100.0,
-        "training": 33700.0,
-        "equipment": 52612.5,
-        "trained": 33700
+        "training": 33900.0,
+        "equipment": 53264.5,
+        "trained": 33900
       }
     ]
   },

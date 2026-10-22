@@ -16,6 +16,9 @@ def render_documents(state,source):
     from 전시인력 import report
     from 동원기반 import report as mobilization_report
     extra=report(state,source)+'\n\n'+mobilization_report(state)
+    if source.get('redeployments'):
+        from 전쟁고정출력 import table
+        extra+='\n\n## 전선 재배치 기록\n\n'+table('rules',[[str(r['turn'])+'턴',r] for r in source['redeployments']])
     if source.get('fronts') and state.get('japan_fronts'):
         from 출력틀 import fill
         j=state['japan_fronts'];rows=[]
@@ -63,7 +66,7 @@ def render_current_rules(state):
     import copy
     from 전쟁고정출력 import table
     from 출력틀 import fill
-    keys=('war_tactics','war_manpower','mobilization_capacity','war_operation_modifier','war_equipment_difference','war_equipment_ratio','war_equipment_regrouping')
+    keys=('war_parallel_fronts','war_tactics','war_manpower','mobilization_capacity','war_operation_modifier','war_equipment_difference','war_equipment_ratio','war_equipment_regrouping')
     rows=[]
     for k in keys:
         if k not in state['rules']:continue

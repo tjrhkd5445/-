@@ -9,6 +9,9 @@ def estimate(state,country):
         project=next(p for p in state['projects'] if p.get('fronts'))
         progress={f['id']:len(f['completed_stages']) for f in project['fronts']}
         progress.update({f['id']:f['completed_stages'] for f in state['japan_fronts']['fronts']})
+        for front in project['fronts']:
+            link=front.get('basis_progress_link')
+            if link and front['completed_stages']:progress[link['front_id']]=max(progress.get(link['front_id'],0),link['offset']+len(front['completed_stages']))
         for front,rows in rule['china_stage_weights'].items():
             for row in rows[:progress[front]]:
                 lost[0]+=Fraction(str(row['training']));lost[1]+=Fraction(str(row['equipment']))

@@ -98,7 +98,7 @@ def validate_equipment_project(project):
                 models=f.get('aircraft_models',{})
                 for mission,label in [('fighter','전투기'),('bomber','폭격기')]:
                     if mission in models and (any(type(v) is not int or v<0 for v in models[mission].values()) or sum(models[mission].values())!=f['aircraft'].get(label,0)):raise ValueError('기종별 단계 배치 합계 불일치')
-                if pools:
+                if pools and stage['number']>len(front.get('completed_stages',[])):
                     pool=pools[side]['fronts'][front['id']]
                     if f['tanks']>pool['tanks']:raise ValueError('전선 전차 배분 초과')
                     for mission,counts in models.items():

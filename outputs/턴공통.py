@@ -125,7 +125,7 @@ def validate_events(state,events,required_fields=None):
                 from 작전보정 import calculate,stage_context
                 calculate(state,e,c)
                 project,_=stage_context(state,e,c)
-                if e.get('front_id') and e['field']!=next(f['label'] for p in state['projects'] if p['id']==ident for f in p.get('fronts',[]) if f['id']==e['front_id']):raise ValueError('전선 사건명은 전쟁1·전쟁2와 일치해야 함')
+                if e.get('front_id') and e['field']!=next(f['label'] for p in state['projects'] if p['id']==ident for f in p.get('fronts',[]) if f['id']==e['front_id']):raise ValueError('전선 사건명은 등록된 전선 명칭과 일치해야 함')
                 if e['actual_opponent'].get('bonus_review',[])!=project.get('fixed_enemy_bonus_review',[]):raise ValueError('전쟁 등록 때 확정한 적 명시 보정만 허용')
                 if c.get('difficulty_adjustment') and (not c.get('difficulty_reason') or c.get('difficulty_category') not in ('weather','supply','coordination','user_directive')):raise ValueError('별도 난이도는 병력/장비/지형과 중복되지 않는 공개 사유 필요')
             for target in plan.get('targets',[]):
@@ -165,7 +165,7 @@ def validate_actions(state,actions):
     for project in state['projects']:
         if project.get('project_type')!='war_campaign' or not project.get('fronts') or project.get('status')!='진행 중':continue
         remaining={e['id'] for e in state['current_events'] if e.get('event_kind')=='war' and e.get('war_project_id')==project['id']}
-        if remaining & seen and not remaining<=seen:raise ValueError('공유 지속력의 전쟁1·전쟁2는 같은 묶음으로 판정해야 함')
+        if remaining & seen and not remaining<=seen:raise ValueError('공유 지속력의 미완료 전선은 같은 묶음으로 판정해야 함')
     if sovereign>1:raise ValueError('황권 추가는 턴당1회')
 
 def effect_raw(state,plan,g,kind,draws,key,duration=None,burden=None):

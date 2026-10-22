@@ -29,5 +29,5 @@ class CapacityTests(unittest.TestCase):
         quarter(self.s)
         for side,country in [('player','대한제국'),('enemy','중화민국')]:
             n=estimate(self.s,country)['trained']
-            self.assertEqual([f['manpower'][side]-b for f,b in zip(p['fronts'],before[side])],[n//2,n//2])
+            self.assertEqual([f['manpower'][side]-b for f,b in zip(p['fronts'],before[side])],[n//sum(len(x['completed_stages'])<len(x['stages']) for x in p['fronts']) if len(f['completed_stages'])<len(f['stages']) else 0 for f in p['fronts']])
         after=copy.deepcopy(self.s);quarter(self.s);self.assertEqual(after,self.s)
