@@ -70,6 +70,8 @@ def render_results(state,turn=None,judgment_ids=None):
         if op:
             side='우리' if op['applied_to']=='player' else '적'
             operation_text='<br><br>**'+side+' 작전 보정**<br>'+f"병력 {op['personnel']:+} · 운용능력 차이 {op['equipment']:+} · 장비 전력비 {op.get('equipment_ratio',0):+} · 지형 {op['terrain']:+} · 합계 **{op['total']:+}**"
+        from 전쟁공개표시 import operation_details,loss_details
+        operation_text+=operation_details(op)+loss_details(state,j,turn)
         excluded=j.get('excluded_bonuses');missing=' · '.join(map(cell,excluded)) if excluded else '없음.' if excluded==[] else '당시 목록 미복구'
         changes=[cell(f"{c['target']} **{c['before']}→{c['after']}**") for c in j['changes']]
         for key,label in [('cash_change','현금'),('reserve_change','비상준비금')]:
@@ -113,6 +115,8 @@ def render_events(state,events=None):
         choices=[]
         for i,c in enumerate(e['choices'],1):
             rendered=fill('choice',number=i,cost_period=cost_period_display(c),**{k:cell(v) for k,v in choice_display(state,e,c).items()})
+            from 전쟁공개표시 import choice_details
+            rendered+=choice_details(state,e,c)
             validate_choice_heading(state,c,i,rendered)
             choices.append(rendered)
         actual=e.get('actual_opponent')

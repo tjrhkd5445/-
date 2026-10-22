@@ -95,7 +95,7 @@ def battle(state,p,f,grade,tactic,before,after):
     elif after<before:
         remaining=f['defender_deployment']['remaining_by_stage'];origin=str(before+1);dest=str(after+1)
         remaining[dest]+=remaining[origin];remaining[origin]=0
-    row={'turn':turn,'engaged':engaged,'losses':losses,'grade':grade,'tactic':tactic,'advance':after-before}
+    row={'turn':turn,'engaged':engaged,'losses':losses,'grade':grade,'tactic':tactic,'advance':after-before,'loss_basis':basis,'loss_rates':rates}
     f['manpower']['history'].append(row)
     return [{'target':f['label']+' '+('우리' if side=='player' else '적')+' 전투이탈','before':engaged[side],'after':engaged[side]-losses[side]} for side in ('player','enemy')]
 

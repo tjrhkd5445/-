@@ -25,7 +25,9 @@ def render_sections(state,source):
         steps=front.get('stages',[])
         secured=' · '.join(st['objective'] for st in steps[before:after]) if stage and after>before else ''
         next_goal=steps[after]['objective'] if stage and after<len(steps) else ''
-        rows.append([turn,front.get('label',j.get('field','')),j['grade'],j.get('choice',''),f'{before}→{after}' if stage else '',secured,next_goal,f'{endurance["before"]}→{endurance["after"]}' if endurance else '',j.get('speech','')])
+        from 전쟁공개표시 import loss_details
+        details=loss_details(state,j,turn)
+        rows.append([turn,front.get('label',j.get('field','')),j['grade'],j.get('choice',''),f'{before}→{after}' if stage else '',secured,next_goal,f'{endurance["before"]}→{endurance["after"]}' if endurance else '',j.get('speech','')+details])
     trooprows=[];equipmentrows=[]
     for front in fronts.values():
         history=front.get('defender_movement_history',[])
