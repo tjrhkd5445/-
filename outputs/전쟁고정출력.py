@@ -118,7 +118,7 @@ def render_overview(state,source):
             total=stock.get(category) if kind is None else stock[category][kind]
             used=sum(f.get(category,0) if kind is None else f.get(category,{}).get(kind,0) for f in assigned.values())
             reserves.append([side,kind or category,total,used,total-used if total is not None else None])
-    keys=('mobilization_capacity','war_manpower','war_tactics','war_equipment_difference','war_defender_regrouping','war_equipment_regrouping')
+    keys=('mobilization_capacity','war_manpower','war_tactics','war_equipment_difference','war_equipment_regrouping')
     rules=[[key,state['rules'].get(key)] for key in keys]
     ratio=state['rules'].get('war_equipment_ratio',{})
     rules.extend([[key,ratio.get(key)] for key in ('ship_weights','readiness_estimates','tank_terrain','model_coefficients')])

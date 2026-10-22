@@ -7122,7 +7122,7 @@
       "air_support": "공개 비행장 확보/운영/기종 적합성/해당 목표 거리≤실제 운용 기체 작전반경인 측만 공군 보정·양측 모두 불가능하면 공군은 평균 분모에서도 제외",
       "enemy_explicit": "전쟁 등록 때 fixed_enemy_bonus_review로 확정·매 전투 생성 금지",
       "separate_difficulty": "공개된 날씨/보급/협동/사용자 명령 사유만·병력/장비/지형 재가산 금지",
-      "loss_update": "war_defender_regrouping의 방어군30% 재합류만 적용·기타 손실률 미적용",
+      "loss_update": "현행 war_manpower에 따라 실제 전투이탈 차감 후 생존 방어군 이동. 장비는 별도 재합류 규칙 적용.",
       "equipment_ratio": "war_equipment_ratio 참조·장비보정은 작전합계에1회만 포함"
     },
     "war_document_exception": {
@@ -7170,24 +7170,6 @@
         "unconfirmed": "미확정 본문·예상 강화조건·미확인 손실 생성 금지·확정 기록 없는 종전 구역은 제목만 유지",
         "historical": "과거 원장 재계산 금지·저장된 최신 병력 재합류부터 이력 누적"
       }
-    },
-    "war_defender_regrouping": {
-      "version": 1,
-      "source": "방어병력.py",
-      "initial_deployment": "등록한 방어 총병력을 단계별 최초 배치로 분할·전방 집중 기본·요새/수도 집중은 단계표 사전 공개",
-      "regroup_ratio": "3/10",
-      "rounding": "인원 정수 내림",
-      "remaining": "70%는 사상/포로/분산/재편 대기 등 재투입 불가 합계·사망자/포로로 임의 분류하지 않음",
-      "destination": "다음 미점령 방어 단계의 최초 잔여 병력에 가산",
-      "two_stage_breakthrough": "한 전투에서 돌파한 단계들의 방어 병력을 합쳐30%를1회 계산·최종 돌파 단계 다음으로 이동·추가 판정 없음",
-      "attacker_retreat": "앞으로 재배치되는 실제 방어 병력만 이동·기존 병력 재생성/중복 가산 금지",
-      "final_stage": "재합류 가능 잔여는 강화협상 대상으로 보관·단계 추가/전쟁 연장 없음",
-      "domains": "방어 지상병력만·함선/항공기 손실률 및 공격군 손실률 자동추가 없음",
-      "state": "단계표 최초값 보존·defender_deployment에 현재 위치/재투입불가/강화협상대상 잔여 저장",
-      "operation_modifier": "병력비는 최초 배치가 아닌 해당 단계 현재 방어 병력으로 계산",
-      "score_effects": "국정점수/전국 군사 재고 자동변동 없음",
-      "past_results_unchanged": true,
-      "superseded_for_manpower_projects_from_turn": 258
     },
     "rule_change_propagation": {
       "scope": [
@@ -7798,26 +7780,6 @@
       "scope": "승인된 병력 기준선을 가진 전쟁에 적용·현재 중국전쟁 활성",
       "front_width": false,
       "past_results_unchanged": true,
-      "player": {
-        "recruit": 60000,
-        "trained": 40000,
-        "allocation": {
-          "front1": 10000,
-          "front2": 10000,
-          "support": 10000,
-          "home": 10000
-        }
-      },
-      "enemy": {
-        "recruit": 200000,
-        "trained": 120000,
-        "allocation": {
-          "front1": 40000,
-          "front2": 40000,
-          "other_theater_new": 30000,
-          "home": 10000
-        }
-      },
       "battle_rates": {
         "대실패": [
           12,
@@ -7839,7 +7801,7 @@
       "recovery": "전투이탈30% 전쟁 중 복귀불가. 나머지2분기후 절반·4분기후 잔여 복귀",
       "transport": "모집 다음분기 훈련·무장 완료 후 배정 전선 즉시 합류",
       "recruit_limit": "훈련대기 상한 분기 전력화량2배·상한 도달 시 모집 감축·인구자료 미확정으로 연간 검토",
-      "support": "사단 내부 지원은 정원 포함·외부 지원 신규1만/분기 별도·전투비 제외·세부 정원 미확인",
+      "support": "사단 내부 지원 정원 포함. 기존 외부지원 인원은 보존하며 신규 지원 자동공제 없음.",
       "home": "기존6천+전선 후방 각2만4천 이동·259턴 도착·본토 최소5만4천",
       "advance": "추가 진군 사전 승인 조건 없음. 전술별 판정 결과의 진군 수를 적용하며 남은 단계 수만 상한으로 한다.",
       "equipment": "인력 규칙만 교체·기존 장비재합류 별도 유지·장비 신규 생성 없음",
@@ -34300,5 +34262,47 @@
         "trained": 33700
       }
     ]
+  },
+  "historical_rule_snapshots": {
+    "mobilization_before261": {
+      "player": {
+        "recruit": 60000,
+        "trained": 40000,
+        "allocation": {
+          "front1": 10000,
+          "front2": 10000,
+          "support": 10000,
+          "home": 10000
+        }
+      },
+      "enemy": {
+        "recruit": 200000,
+        "trained": 120000,
+        "allocation": {
+          "front1": 40000,
+          "front2": 40000,
+          "other_theater_new": 30000,
+          "home": 10000
+        }
+      }
+    },
+    "defender_regrouping_before258": {
+      "version": 1,
+      "source": "방어병력.py",
+      "initial_deployment": "등록한 방어 총병력을 단계별 최초 배치로 분할·전방 집중 기본·요새/수도 집중은 단계표 사전 공개",
+      "regroup_ratio": "3/10",
+      "rounding": "인원 정수 내림",
+      "remaining": "70%는 사상/포로/분산/재편 대기 등 재투입 불가 합계·사망자/포로로 임의 분류하지 않음",
+      "destination": "다음 미점령 방어 단계의 최초 잔여 병력에 가산",
+      "two_stage_breakthrough": "한 전투에서 돌파한 단계들의 방어 병력을 합쳐30%를1회 계산·최종 돌파 단계 다음으로 이동·추가 판정 없음",
+      "attacker_retreat": "앞으로 재배치되는 실제 방어 병력만 이동·기존 병력 재생성/중복 가산 금지",
+      "final_stage": "재합류 가능 잔여는 강화협상 대상으로 보관·단계 추가/전쟁 연장 없음",
+      "domains": "방어 지상병력만·함선/항공기 손실률 및 공격군 손실률 자동추가 없음",
+      "state": "단계표 최초값 보존·defender_deployment에 현재 위치/재투입불가/강화협상대상 잔여 저장",
+      "operation_modifier": "병력비는 최초 배치가 아닌 해당 단계 현재 방어 병력으로 계산",
+      "score_effects": "국정점수/전국 군사 재고 자동변동 없음",
+      "past_results_unchanged": true,
+      "superseded_for_manpower_projects_from_turn": 258
+    }
   }
 }

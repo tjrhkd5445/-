@@ -52,14 +52,14 @@ def quarter(state):
             dynamic=state['rules'].get('mobilization_capacity',{})
             use_dynamic=turn>=dynamic.get('effective_turn',10**9)
             country='대한제국' if side=='player' else p.get('enemy_country',p['enemy'])
-            cap=estimate(state,country)['trained'] if use_dynamic else rule[side]['trained']
+            cap=estimate(state,country)['trained'] if use_dynamic else state['historical_rule_snapshots']['mobilization_before261'][side]['trained']
             trained=min(cap,eligible);left=trained
             for item in c['recruits']:
                 if item['due']<=turn:
                     n=min(left,item['count']);item['count']-=n;left-=n
             c['recruits']=[x for x in c['recruits'] if x['count']]
             fronts=[f for f in p['fronts'] if len(f['completed_stages'])<len(f['stages'])]
-            allocation=({f['id']:1 for f in fronts} or {'home':1}) if use_dynamic else rule[side]['allocation']
+            allocation=({f['id']:1 for f in fronts} or {'home':1}) if use_dynamic else state['historical_rule_snapshots']['mobilization_before261'][side]['allocation']
             denominator=sum(allocation.values());assigned=0
             for dest,count in allocation.items():
                 n=trained*count//denominator;assigned+=n
@@ -68,7 +68,7 @@ def quarter(state):
                     f=next(f for f in p['fronts'] if f['id']==dest)
                     f['manpower'][side]+=n;f['manpower'][side+'_reserve']+=n
             if trained>assigned:c['home']+=trained-assigned
-            waiting=sum(x['count'] for x in c['recruits']);recruited=min(cap if use_dynamic else rule[side]['recruit'],max(0,2*cap-waiting))
+            waiting=sum(x['count'] for x in c['recruits']);recruited=min(cap if use_dynamic else state['historical_rule_snapshots']['mobilization_before261'][side]['recruit'],max(0,2*cap-waiting))
             c['recruits'].append({'due':turn+1,'count':recruited});c['recruited_total']+=recruited;c['training']=waiting+recruited
             m['history'].append({'turn':turn,'side':side,'recruited':recruited,'trained':trained,'training':c['training']})
         m['last_quarter']=turn
@@ -115,6 +115,7 @@ def report(state,p):
     if not p.get('manpower'):return ''
     import copy
     m=p['manpower'];r=copy.deepcopy(state['rules']['war_manpower'])
+    r.update(player={},enemy={})
     if 'mobilization_capacity' in state['rules']:
         from 동원기반 import estimate
         for side,country in [('player','대한제국'),('enemy',p.get('enemy_country',p['enemy']))]:
