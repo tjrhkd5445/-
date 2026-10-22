@@ -36,10 +36,11 @@ def quarter(state):
         if m['last_quarter']>=turn:continue
         rule=state['rules']['war_manpower']
         for side,c in m['countries'].items():
+            arrivals={f['id']:{'new':0,'recovery':0} for f in p['fronts']}
             for item in list(c['recoveries']):
                 if item['due']<=turn:
                     f=next(f for f in p['fronts'] if f['id']==item['front'])
-                    f['manpower'][side]+=item['count'];f['manpower'][side+'_reserve']+=item['count'];c['recoveries'].remove(item)
+                    f['manpower'][side]+=item['count'];f['manpower'][side+'_reserve']+=item['count'];arrivals[f['id']]['recovery']+=item['count'];c['recoveries'].remove(item)
             for item in list(c['transit']):
                 if item['due']>turn and item.get('kind')!='new':continue
                 destination=item['destination']
@@ -47,6 +48,7 @@ def quarter(state):
                 else:
                     f=next(f for f in p['fronts'] if f['id']==destination)
                     f['manpower'][side]+=item['count'];f['manpower'][side+'_reserve']+=item['count']
+                    arrivals[f['id']]['new']+=item['count']
                 c['transit'].remove(item)
             eligible=sum(x['count'] for x in c['recruits'] if x['due']<=turn)
             dynamic=state['rules'].get('mobilization_capacity',{})
@@ -67,10 +69,11 @@ def quarter(state):
                 else:
                     f=next(f for f in p['fronts'] if f['id']==dest)
                     f['manpower'][side]+=n;f['manpower'][side+'_reserve']+=n
+                    arrivals[f['id']]['new']+=n
             if trained>assigned:c['home']+=trained-assigned
             waiting=sum(x['count'] for x in c['recruits']);recruited=min(cap if use_dynamic else state['historical_rule_snapshots']['mobilization_before261'][side]['recruit'],max(0,2*cap-waiting))
             c['recruits'].append({'due':turn+1,'count':recruited});c['recruited_total']+=recruited;c['training']=waiting+recruited
-            m['history'].append({'turn':turn,'side':side,'recruited':recruited,'trained':trained,'training':c['training']})
+            m['history'].append({'turn':turn,'side':side,'recruited':recruited,'trained':trained,'training':c['training'],'front_arrivals':arrivals})
         m['last_quarter']=turn
 
 def remove(state,p,f,side,count,permanent_fraction,kind):

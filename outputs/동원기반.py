@@ -25,4 +25,27 @@ def report(state):
     if 'mobilization_capacity' not in state['rules']:return ''
     from 출력틀 import fill
     rows=[estimate(state,c) for c in ('대한제국','중화민국','일본')]
-    return fill('war_mobilization',rows='\n'.join('| '+ ' | '.join(str(r[k]) for k in ('country','training_rate','equipment_rate','training','equipment','trained'))+' |' for r in rows))
+    return fill('war_mobilization',rows='\n'.join('| '+ ' | '.join(str(r[k]) for k in ('country','training_rate','equipment_rate','training','equipment','trained'))+' |' for r in rows))+'\n\n'+front_arrivals_report(state)
+
+
+def front_arrivals_report(state):
+    from 출력틀 import fill
+    from 전시인력 import current
+    from 전쟁계획 import front_view
+    rows=[];turn=state['period']['turn']
+    for p in state['projects']:
+        if not p.get('manpower') or not p.get('fronts'):continue
+        active=[f for f in p['fronts'] if len(f['completed_stages'])<len(f['stages'])]
+        for side,country in [('player','대한제국'),('enemy',p.get('enemy_country',p['enemy']))]:
+            country_data=p['manpower']['countries'][side]
+            history=next((h for h in p['manpower']['history'] if h['turn']==turn and h['side']==side),{})
+            next_trained=min(estimate(state,country)['trained'],sum(x['count'] for x in country_data['recruits'] if x['due']<=turn+1))
+            for f in p['fronts']:
+                info=history.get('front_arrivals',{}).get(f['id'])
+                total=f['manpower'][side];done=len(f['completed_stages'])
+                engaged=current(front_view(p,f['id']),f['stages'][done],side) if done<len(f['stages']) else 0
+                recovery=sum(x['count'] for x in country_data['recoveries'] if x['front']==f['id'] and x['due']<=turn+1)
+                forecast=next_trained//len(active) if f in active else 0
+                cells=[turn,f['label'],country,info['new'] if info else '미기록',info['recovery'] if info else '미기록',total,total-engaged,engaged,forecast,recovery]
+                rows.append('| '+' | '.join(str(x) for x in cells)+' |')
+    return fill('war_front_arrivals',rows='\n'.join(rows)) if rows else ''
