@@ -3061,7 +3061,7 @@
             }
           ],
           "manpower": {
-            "player": 232491,
+            "player": 235110,
             "enemy": 229783,
             "enemy_reserve": 0,
             "player_reserve": 0,
@@ -3116,7 +3116,7 @@
                   "enemy": 142047
                 },
                 "losses": {
-                  "player": 6880,
+                  "player": 4261,
                   "enemy": 9943
                 },
                 "grade": "성공",
@@ -3143,7 +3143,12 @@
                   },
                   "key": "cautious"
                 },
-                "advance": 1
+                "advance": 1,
+                "loss_basis": 142047,
+                "loss_rates": [
+                  3,
+                  7
+                ]
               },
               {
                 "turn": 259,
@@ -4639,7 +4644,7 @@
               "8": 0,
               "9": 0,
               "10": 0,
-              "11": 90070
+              "11": 88715
             },
             "reinforcements_by_stage": {
               "1": 0,
@@ -5290,8 +5295,8 @@
             }
           ],
           "manpower": {
-            "player": 218244,
-            "enemy": 90070,
+            "player": 222127,
+            "enemy": 88715,
             "enemy_reserve": 0,
             "player_reserve": 0,
             "history": [
@@ -5345,8 +5350,8 @@
                   "enemy": 67754
                 },
                 "losses": {
-                  "player": 4560,
-                  "enemy": 6775
+                  "player": 677,
+                  "enemy": 8130
                 },
                 "grade": "대성공",
                 "tactic": {
@@ -5372,7 +5377,12 @@
                   },
                   "key": "balanced"
                 },
-                "advance": 2
+                "advance": 2,
+                "loss_basis": 67754,
+                "loss_rates": [
+                  1,
+                  12
+                ]
               },
               {
                 "turn": 259,
@@ -5552,7 +5562,7 @@
             "home": 54000,
             "support": 0,
             "other_theater_new": 0,
-            "permanent": 11725,
+            "permanent": 9774,
             "recoveries": [
               {
                 "due": 260,
@@ -5605,25 +5615,25 @@
               {
                 "due": 261,
                 "front": "front1",
-                "count": 2408,
+                "count": 1491,
                 "kind": "battle"
               },
               {
                 "due": 263,
                 "front": "front1",
-                "count": 2408,
+                "count": 1492,
                 "kind": "battle"
               },
               {
                 "due": 261,
                 "front": "front2",
-                "count": 1596,
+                "count": 237,
                 "kind": "battle"
               },
               {
                 "due": 263,
                 "front": "front2",
-                "count": 1596,
+                "count": 237,
                 "kind": "battle"
               },
               {
@@ -5695,7 +5705,7 @@
             "home": 0,
             "support": 0,
             "other_theater_new": 0,
-            "permanent": 9464,
+            "permanent": 9871,
             "recoveries": [
               {
                 "due": 260,
@@ -5760,13 +5770,13 @@
               {
                 "due": 261,
                 "front": "front2",
-                "count": 2371,
+                "count": 2845,
                 "kind": "battle"
               },
               {
                 "due": 263,
                 "front": "front2",
-                "count": 2372,
+                "count": 2846,
                 "kind": "battle"
               },
               {
@@ -7908,42 +7918,30 @@
       },
       "battle_rates": {
         "대실패": [
-          10,
-          3
+          12,
+          1
         ],
         "실패": [
-          6,
-          4
+          7,
+          3
         ],
         "성공": [
-          4,
+          3,
           7
         ],
         "대성공": [
-          3,
-          10
+          1,
+          12
         ]
       },
-      "tactic_adjustment": {
-        "cautious": -1,
-        "balanced": 0,
-        "bold": 1
-      },
-      "high_loss_terrain": [
-        "도시",
-        "강변",
-        "분지·도시",
-        "협곡 입구",
-        "산악",
-        "도하"
-      ],
       "recovery": "전투이탈30% 전쟁 중 복귀불가. 나머지2분기후 절반·4분기후 잔여 복귀",
       "transport": "모집 다음분기 훈련·무장 완료 후 배정 전선 즉시 합류",
       "recruit_limit": "훈련대기 상한 분기 전력화량2배·상한 도달 시 모집 감축·인구자료 미확정으로 연간 검토",
       "support": "사단 내부 지원은 정원 포함·외부 지원 신규1만/분기 별도·전투비 제외·세부 정원 미확인",
       "home": "기존6천+전선 후방 각2만4천 이동·259턴 도착·본토 최소5만4천",
       "advance": "추가 진군 사전 승인 조건 없음. 전술별 판정 결과의 진군 수를 적용하며 남은 단계 수만 상한으로 한다.",
-      "equipment": "인력 규칙만 교체·기존 장비재합류 별도 유지·장비 신규 생성 없음"
+      "equipment": "인력 규칙만 교체·기존 장비재합류 별도 유지·장비 신규 생성 없음",
+      "battle_loss_basis": "양측 중 적은 실제 교전 병력×결과별 손실률, 소수 버림. 전술·험지 손실률 가감 없음. 259턴 전투부터 적용."
     }
   },
   "explicit_bonuses": [
@@ -27118,7 +27116,7 @@
             {
               "target": "전쟁1 우리 전투이탈",
               "before": 172000,
-              "after": 165120
+              "after": 167739
             },
             {
               "target": "전쟁1 적 전투이탈",
@@ -27139,7 +27137,7 @@
           "sovereign_explicit": false,
           "input_signature": "ee1618694fd523f83576a41c9b1053a1d3a966a842b2e8a892ac956b490b67d4",
           "office_display_at_turn": "육군국장·친미파",
-          "speech": "폐하, 신중한 확보작전이 성공해 시안·관중 핵심거점과 연결 수송축을 확보했습니다. 다음 목표는 바오지·란저우입니다. 우리 전투이탈6,880명·적9,943명을 반영했으며 공유 전쟁지속력은2를 유지합니다.",
+          "speech": "폐하, 신중한 확보작전이 성공해 시안·관중 핵심거점과 연결 수송축을 확보했습니다. 다음 목표는 바오지·란저우입니다. 우리 전투이탈4,261명·적9,943명을 반영했으며 공유 전쟁지속력은2를 유지합니다. 새 손실규칙 적용으로 우리 전투이탈4,261명·적9,943명으로 정정했습니다.",
           "cash_change": {
             "before": 12,
             "after": 12
@@ -27228,7 +27226,23 @@
           "opponent_basic_bonuses": {},
           "opponent_bonus_sum": 0,
           "opponent_final": 3,
-          "comparison_opponent_number": 0
+          "comparison_opponent_number": 0,
+          "loss_correction": {
+            "previous": {
+              "player": 6880,
+              "enemy": 9943
+            },
+            "corrected": {
+              "player": 4261,
+              "enemy": 9943
+            },
+            "basis": 142047,
+            "rates": [
+              3,
+              7
+            ],
+            "reroll": false
+          }
         },
         {
           "id": "front2-battle259",
@@ -27259,12 +27273,12 @@
             {
               "target": "전쟁2 우리 전투이탈",
               "before": 152000,
-              "after": 147440
+              "after": 151323
             },
             {
               "target": "전쟁2 적 전투이탈",
               "before": 67754,
-              "after": 60979
+              "after": 59624
             },
             {
               "target": "전쟁2 단계",
@@ -27280,7 +27294,7 @@
           "sovereign_explicit": false,
           "input_signature": "6e776fb6e3854e153643f3476e0a6e4bfc75df87f9cb2360565c32fb2e4636c2",
           "office_display_at_turn": "육군국장·친미파",
-          "speech": "폐하, 충칭·동쓰촨 균형공세가 대성공하여 충칭·동쓰촨 재확보와 청두 확보까지 두 단계를 완료했습니다. 다음 목표는 쓰촨 잔여거점 항복·통치 인계입니다. 우리 전투이탈4,560명·적6,775명과 공유 전쟁지속력2는 유지합니다.",
+          "speech": "폐하, 충칭·동쓰촨 균형공세가 대성공하여 충칭·동쓰촨 재확보와 청두 확보까지 두 단계를 완료했습니다. 다음 목표는 쓰촨 잔여거점 항복·통치 인계입니다. 우리 전투이탈677명·적8,130명과 공유 전쟁지속력2는 유지합니다.",
           "cash_change": {
             "before": 12,
             "after": 12
@@ -27371,6 +27385,22 @@
             "reason": "사용자 명시 정정: 공개된 균형공세 대성공 효과대로 청두까지2단계 진군",
             "previous_completed_stages": 9,
             "corrected_completed_stages": 10,
+            "reroll": false
+          },
+          "loss_correction": {
+            "previous": {
+              "player": 4560,
+              "enemy": 6775
+            },
+            "corrected": {
+              "player": 677,
+              "enemy": 8130
+            },
+            "basis": 67754,
+            "rates": [
+              1,
+              12
+            ],
             "reroll": false
           }
         }
