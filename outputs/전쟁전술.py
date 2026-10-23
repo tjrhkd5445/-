@@ -5,10 +5,17 @@ def select(state,event,choice=None):
     if choice is None:raise ValueError('전술 판정에는 선택안 필요')
     key=choice.get('war_tactic')
     if key not in rule['profiles']:raise ValueError('전쟁 선택지별 전술 사전 지정 필요')
-    return dict(rule['profiles'][key],key=key)
+    profile=dict(rule['profiles'][key],key=key)
+    movement=state['rules'].get('war_two_stage_movement',{})
+    if movement and state['period']['turn']>=movement['effective_from_turn']:
+        import copy
+        profile['outcomes']=copy.deepcopy(movement['profiles'][key])
+    return profile
 
 def outcome(tactic,grade):
     from 전쟁손실 import movement_grade
+    if tactic is not None and grade in tactic['outcomes']:
+        return tuple(tactic['outcomes'][grade])
     grade=movement_grade(grade)
     if tactic is None:
         return {'대실패':(-1,2),'실패':(0,1),'성공':(1,0),'대성공':(2,0)}[grade]
