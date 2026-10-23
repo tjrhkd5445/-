@@ -4,9 +4,9 @@
     "turn": 264,
     "year": 1935,
     "quarter": 4,
-    "phase": "선택 대기"
+    "phase": "판정 완료"
   },
-  "last_completed_turn": 263,
+  "last_completed_turn": 264,
   "active_ledger_turn": 264,
   "score_ceiling": 500,
   "national": {
@@ -35,12 +35,12 @@
     },
     {
       "name": "친소파",
-      "score": 30,
+      "score": 32,
       "kind": "political"
     },
     {
       "name": "친미파",
-      "score": 43,
+      "score": 41,
       "kind": "political"
     },
     {
@@ -333,8 +333,8 @@
   ],
   "score_change_carry": {
     "national": {
-      "황권": 0.25,
-      "외교": 0.5,
+      "황권": 0.0,
+      "외교": -0.5,
       "민심": 0.75,
       "농림수산": 0,
       "산업·상업": 0.25,
@@ -38487,7 +38487,7 @@
     },
     "turn264": {
       "turn": 264,
-      "status": "선택 대기",
+      "status": "판정 완료",
       "judgments": [
         {
           "id": "front3-battle264",
@@ -39057,6 +39057,107 @@
             "공정거래·소비자보호 역량": 1,
             "사법·권리구제 역량": 2,
             "공공정보·언론 역량": 1
+          }
+        },
+        {
+          "id": "manchu-incident264",
+          "field": "해",
+          "choice": 3,
+          "reporter": "유하린",
+          "grade": "대실패",
+          "interaction_type": "policy_competition",
+          "player_die": 4,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "민심": 5,
+            "교육": 4,
+            "친미파": 3
+          },
+          "player_bonus_sum": 13,
+          "difficulty_adjustment": 0,
+          "player_final": 17,
+          "opponents": [
+            {
+              "option_number": 1,
+              "name": "윤태희",
+              "die": 9,
+              "basic_bonuses": {
+                "외교": 5,
+                "교육": 4,
+                "친소파": 3
+              },
+              "bonus_sum": 15,
+              "final": 24,
+              "political_faction": "친소파"
+            },
+            {
+              "option_number": 2,
+              "name": "차도희",
+              "die": 5,
+              "basic_bonuses": {
+                "산업·상업": 5,
+                "기술": 5,
+                "친소파": 3
+              },
+              "bonus_sum": 16,
+              "final": 21,
+              "political_faction": "친소파"
+            }
+          ],
+          "excluded_bonuses": [
+            "통계·정책평가 역량"
+          ],
+          "changes": [
+            {
+              "target": "외교",
+              "before": 457,
+              "after": 457,
+              "change": 0
+            },
+            {
+              "target": "친소파",
+              "before": 30,
+              "after": 32
+            },
+            {
+              "target": "친미파",
+              "before": 43,
+              "after": 41
+            },
+            {
+              "target": "황권",
+              "before": 409,
+              "after": 409,
+              "change": 0
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "33a82463f9c74b5feb30c32ac491b8fb9fa1b868832ac368ac3b080dcd68269f",
+          "office_display_at_turn": "위생국장·친미파",
+          "speech": "폐하, 의료 인계·응급처치 기록 정비안은 채택되지 못했습니다. 윤태희의 현지정부·감독기관 신고 책임 구분안이 채택됐으며, 그 안에 대실패 결과를 적용했습니다.",
+          "cash_change": {
+            "before": 14,
+            "after": 14
+          },
+          "reserve_change": {
+            "before": 0,
+            "after": 0
+          },
+          "opponent_die": 9,
+          "opponent_basic_bonuses": {
+            "외교": 5,
+            "교육": 4,
+            "친소파": 3
+          },
+          "opponent_bonus_sum": 15,
+          "opponent_final": 24,
+          "comparison_opponent_number": 1,
+          "adopted_choice": 1,
+          "applied_grade": "대실패",
+          "player_loss_applied": false,
+          "capacity_rule_version": 1,
+          "player_named_bonuses": {
+            "의료·보건 역량": 1
           }
         }
       ],
@@ -41270,6 +41371,590 @@
             "event_signature": "ee22b04a872e82c0e116bb3c390cd7fbf9158d2fd7411fde36e6de270605c8b6",
             "seal": "cc5500e94b5e7cfc612ec0359f084449d8ea2654eea6d755b85942e0eba402c1"
           }
+        },
+        {
+          "id": "manchu-incident264",
+          "field": "해",
+          "title": "해외통치 — 만주 연결 수송축 사고의 신고·인계",
+          "topic_key": "manchu-incident264",
+          "reporter": "윤태희",
+          "speech": "폐하, 만주 연결 수송축에서 사고가 발생했을 때 신고와 부상자 인계가 서로 다른 창구로 흩어지지 않도록 정리할 필요가 있습니다. 현지 관할과 기존 협약 범위 안에서 준비하겠습니다.",
+          "event_kind": "general",
+          "interaction_type": "policy_competition",
+          "choices": [
+            {
+              "proposer_name": "윤태희",
+              "title": "현지정부·감독기관 신고 책임 구분",
+              "speech": "폐하, 현지정부와 감독기관의 신고 책임을 협약상 범위에 맞춰 구분하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "외교",
+                  "교육"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "외무대신",
+                "domain": "외교협상",
+                "basis": "외무부의 기존 만주 수송협약상 신고·연락책임 조정"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "외교"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.manchu_incident264",
+                    "value": "현지정부·감독기관 신고 책임 구분",
+                    "achievement": "현지정부·감독기관 신고 책임 구분"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              },
+              "activity_types": [
+                "해/현지정부 협약·관할 협의"
+              ],
+              "record_capacity": "외교·조약·재외보호 역량"
+            },
+            {
+              "proposer_name": "차도희",
+              "title": "철도 사고접수·운행통제 연락 정비",
+              "speech": "폐하, 철도 사고접수와 연결 운행통제의 연락절차를 정비하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "산업·상업",
+                  "기술"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "철도청장",
+                "domain": "철도운영",
+                "basis": "철도청의 연결철도 사고접수·운행통제 연락절차"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "산업·상업"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.manchu_incident264",
+                    "value": "철도 사고접수·운행통제 연락 정비",
+                    "achievement": "철도 사고접수·운행통제 연락 정비"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              },
+              "activity_types": [
+                "해/운송사고 접수·통제"
+              ],
+              "record_capacity": "교통·물류 역량"
+            },
+            {
+              "proposer_name": "유하린",
+              "title": "부상자 인계·응급처치 기록 정비",
+              "speech": "폐하, 부상자 인계와 응급처치 기록을 의료보건 기준으로 정비하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "민심",
+                  "교육"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "위생국장",
+                "domain": "의무후송",
+                "basis": "위생국의 기존 의료기관 부상자 인계·응급처치 기록 기준"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "민심"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.manchu_incident264",
+                    "value": "부상자 인계·응급처치 기록 정비",
+                    "achievement": "부상자 인계·응급처치 기록 정비"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              },
+              "activity_types": [
+                "해/의료 인계"
+              ],
+              "record_capacity": "의료·보건 역량"
+            }
+          ],
+          "occurrence_basis": "폐하, 만주 연결 수송축에서 사고가 발생했을 때 신고와 부상자 인계가 서로 다른 창구로 흩어지지 않도록 정리할 필요가 있습니다. 현지 관할과 기존 협약 범위 안에서 준비하겠습니다.",
+          "resolution_scope": "사용자가 앞서 승인한 새 역량 기준으로 해3 및 새 역량을 지정. 기존 선택지·상대·보상 유지.",
+          "capacity_contract": {
+            "version": 1,
+            "published_turn": 264,
+            "choices": [
+              {
+                "display": {
+                  "proposer": "윤태희 외무대신·친소파",
+                  "title": "현지정부·감독기관 신고 책임 구분",
+                  "mode": "즉시",
+                  "difficulty": "보통·DC 없음",
+                  "opposition": "개별대항",
+                  "speech": "폐하, 현지정부와 감독기관의 신고 책임을 협약상 범위에 맞춰 구분하겠습니다.",
+                  "basis": "외교·교육 / 친소파",
+                  "expected_effect": "외교 증가 작음 · 현금 0 · 친소파↔친미파(최종 비교 상대와 이동) · 현지정부·감독기관 신고 책임 구분 달성"
+                },
+                "war_display": "",
+                "types": [
+                  "해/현지정부 협약·관할 협의"
+                ],
+                "capacities": [
+                  "외교·조약·재외보호 역량"
+                ],
+                "modifiers": {
+                  "외교·조약·재외보호 역량": 3
+                },
+                "basic": {
+                  "외교": 5,
+                  "교육": 4,
+                  "친소파": 3
+                },
+                "difficulty": 0,
+                "record_capacity": "외교·조약·재외보호 역량",
+                "operation": null,
+                "tactic": null,
+                "cash_cost": 0,
+                "outcomes": {
+                  "초실패": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "외교"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  },
+                  "대실패": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "외교"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "실패": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "외교"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "성공": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "외교"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "대성공": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "외교"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "초성공": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "외교"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  }
+                },
+                "total": 15
+              },
+              {
+                "display": {
+                  "proposer": "차도희 철도청장·친소파",
+                  "title": "철도 사고접수·운행통제 연락 정비",
+                  "mode": "즉시",
+                  "difficulty": "보통·DC 없음",
+                  "opposition": "개별대항",
+                  "speech": "폐하, 철도 사고접수와 연결 운행통제의 연락절차를 정비하겠습니다.",
+                  "basis": "산업·상업·기술 / 친소파",
+                  "expected_effect": "산업·상업 증가 작음 · 현금 0 · 친소파↔친미파(최종 비교 상대와 이동) · 철도 사고접수·운행통제 연락 정비 달성"
+                },
+                "war_display": "",
+                "types": [
+                  "해/운송사고 접수·통제"
+                ],
+                "capacities": [
+                  "교통·물류 역량"
+                ],
+                "modifiers": {
+                  "교통·물류 역량": 3
+                },
+                "basic": {
+                  "산업·상업": 5,
+                  "기술": 5,
+                  "친소파": 3
+                },
+                "difficulty": 0,
+                "record_capacity": "교통·물류 역량",
+                "operation": null,
+                "tactic": null,
+                "cash_cost": 0,
+                "outcomes": {
+                  "초실패": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "산업·상업"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  },
+                  "대실패": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "산업·상업"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "실패": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "산업·상업"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "성공": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "산업·상업"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "대성공": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "산업·상업"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "초성공": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "산업·상업"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  }
+                },
+                "total": 16
+              },
+              {
+                "display": {
+                  "proposer": "유하린 위생국장·친미파",
+                  "title": "부상자 인계·응급처치 기록 정비",
+                  "mode": "즉시",
+                  "difficulty": "보통·DC 없음",
+                  "opposition": "개별대항",
+                  "speech": "폐하, 부상자 인계와 응급처치 기록을 의료보건 기준으로 정비하겠습니다.",
+                  "basis": "민심·교육 / 친미파",
+                  "expected_effect": "민심 증가 작음 · 현금 0 · 친미파↔친소파 · 부상자 인계·응급처치 기록 정비 달성"
+                },
+                "war_display": "",
+                "types": [
+                  "해/의료 인계"
+                ],
+                "capacities": [
+                  "의료·보건 역량"
+                ],
+                "modifiers": {
+                  "의료·보건 역량": 1
+                },
+                "basic": {
+                  "민심": 5,
+                  "교육": 4,
+                  "친미파": 3
+                },
+                "difficulty": 0,
+                "record_capacity": "의료·보건 역량",
+                "operation": null,
+                "tactic": null,
+                "cash_cost": 0,
+                "outcomes": {
+                  "초실패": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  },
+                  "대실패": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "실패": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "성공": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "대성공": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "초성공": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  }
+                },
+                "total": 13
+              }
+            ],
+            "sovereign_bonus": 5,
+            "effect_rules": {
+              "improvement13": {
+                "national_dice": {
+                  "초실패": 6,
+                  "대실패": 4,
+                  "실패": 2,
+                  "성공": 2,
+                  "대성공": 4,
+                  "초성공": 6
+                },
+                "relation_dice": {
+                  "초실패": 3,
+                  "대실패": 2,
+                  "실패": 1,
+                  "성공": 1,
+                  "대성공": 2,
+                  "초성공": 3
+                },
+                "project_start_symmetric": {
+                  "version": 15,
+                  "order": [
+                    "schedule",
+                    "cash"
+                  ],
+                  "fixed_adjustments": {
+                    "초실패": 2,
+                    "대실패": 1,
+                    "실패": 0,
+                    "성공": 0,
+                    "대성공": 1,
+                    "초성공": 2
+                  }
+                },
+                "burden_reward_table": {
+                  "immediate_free": {
+                    "성공": 2,
+                    "대성공": 4,
+                    "초성공": 6
+                  },
+                  "immediate_paid": {
+                    "성공": 4,
+                    "대성공": 6,
+                    "초성공": 8
+                  },
+                  "loss": {
+                    "실패": 2,
+                    "대실패": 4,
+                    "초실패": 6
+                  }
+                },
+                "long_completion_reward_table": [
+                  {
+                    "min_quarters": 1,
+                    "max_quarters": 3,
+                    "성공": 4,
+                    "대성공": 6,
+                    "초성공": 8
+                  },
+                  {
+                    "min_quarters": 4,
+                    "max_quarters": 6,
+                    "성공": 6,
+                    "대성공": 8,
+                    "초성공": 10
+                  },
+                  {
+                    "min_quarters": 7,
+                    "max_quarters": null,
+                    "성공": 8,
+                    "대성공": 10,
+                    "초성공": 12
+                  }
+                ],
+                "recovery_note": "2026-10-18 사용자 승인 새 기준. 과거 결과 소급변경 없음. 장기 보상기간은 착수 확정기간, 실패손실 D2/D4/D6, 자동연장 없음."
+              },
+              "cash_reward_policy": {
+                "income_by_grade": {
+                  "초실패": 0,
+                  "대실패": 0,
+                  "실패": 0,
+                  "성공": 1,
+                  "대성공": 2,
+                  "초성공": 3
+                },
+                "application": "선택지 effect_plan.cash_reward:true·현금 주사위/감쇠 없음",
+                "costs": "공개 기본비용·추가예산은 기존대로 차감·현금 지출과 수입 별도 정산",
+                "burden_multiplier": false,
+                "expected_effect": "현금 +1~3·현금 소모와 구분",
+                "generation": "사건/선택지 생성 때 현금 보상도 고려·세금/관세/국영사업이익/사용료/임대료/배상금 등 관련 정책·분쟁에서 편성·매턴 무조건 편성 아님",
+                "generation_validation": "한 묶음에 현금 보상안이 있거나 cash_reward_considered:true 확인·별도 긴 검토문 작성 없음",
+                "recurring_income": "일회성 +1~3과 별개·금액과 지급 주기를 선택 전에 명시·자동 신설 없음",
+                "war": "전투에는 현금 보상 없음·강화협상 등 별도 사건에서만 가능",
+                "historical_results_unchanged": true,
+                "current_choices": "이미 공개한247턴 선택지는 임의 대체하지 않음"
+              }
+            },
+            "event_signature": "9ca3178b894674dc24767960a03712b3adfd723095639be775e31efb6e72f886",
+            "seal": "cdfbe747dc9700252189848550fc7c741b7eac20a9b757bdb93601d9026eb9ca"
+          }
         }
       ],
       "rolls": {
@@ -41295,156 +41980,17 @@
         "food-origin264:player:D10": 6,
         "food-origin264:opponent:0:D10": 8,
         "food-origin264:effect:target:0:D2": 2,
-        "food-origin264:faction:D1": 1
-      }
+        "food-origin264:faction:D1": 1,
+        "manchu-incident264:player:D10": 4,
+        "manchu-incident264:opponent:1:D10": 9,
+        "manchu-incident264:opponent:2:D10": 5,
+        "manchu-incident264:effect:target:0:D4": 4,
+        "manchu-incident264:faction:D2": 2
+      },
+      "japan_fronts": []
     }
   },
-  "current_events": [
-    {
-      "id": "manchu-incident264",
-      "field": "해",
-      "title": "해외통치 — 만주 연결 수송축 사고의 신고·인계",
-      "topic_key": "manchu-incident264",
-      "reporter": "윤태희",
-      "speech": "폐하, 만주 연결 수송축에서 사고가 발생했을 때 신고와 부상자 인계가 서로 다른 창구로 흩어지지 않도록 정리할 필요가 있습니다. 현지 관할과 기존 협약 범위 안에서 준비하겠습니다.",
-      "event_kind": "general",
-      "interaction_type": "policy_competition",
-      "choices": [
-        {
-          "proposer_name": "윤태희",
-          "title": "현지정부·감독기관 신고 책임 구분",
-          "speech": "폐하, 현지정부와 감독기관의 신고 책임을 협약상 범위에 맞춰 구분하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "외교",
-              "교육"
-            ],
-            "political_faction": "친소파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "외무대신",
-            "domain": "외교협상",
-            "basis": "외무부의 기존 만주 수송협약상 신고·연락책임 조정"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "외교"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.manchu_incident264",
-                "value": "현지정부·감독기관 신고 책임 구분",
-                "achievement": "현지정부·감독기관 신고 책임 구분"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "차도희",
-          "title": "철도 사고접수·운행통제 연락 정비",
-          "speech": "폐하, 철도 사고접수와 연결 운행통제의 연락절차를 정비하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "산업·상업",
-              "기술"
-            ],
-            "political_faction": "친소파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "철도청장",
-            "domain": "철도운영",
-            "basis": "철도청의 연결철도 사고접수·운행통제 연락절차"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "산업·상업"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.manchu_incident264",
-                "value": "철도 사고접수·운행통제 연락 정비",
-                "achievement": "철도 사고접수·운행통제 연락 정비"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "유하린",
-          "title": "부상자 인계·응급처치 기록 정비",
-          "speech": "폐하, 부상자 인계와 응급처치 기록을 의료보건 기준으로 정비하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "민심",
-              "교육"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "위생국장",
-            "domain": "의무후송",
-            "basis": "위생국의 기존 의료기관 부상자 인계·응급처치 기록 기준"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "민심"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.manchu_incident264",
-                "value": "부상자 인계·응급처치 기록 정비",
-                "achievement": "부상자 인계·응급처치 기록 정비"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        }
-      ]
-    }
-  ],
+  "current_events": [],
   "scheduled_events": [],
   "next_turn_directives": [],
   "annual_context": {
@@ -42120,7 +42666,8 @@
     "packing-reuse263",
     "italy-sanctions264",
     "relief-roster264",
-    "food-origin264"
+    "food-origin264",
+    "manchu-incident264"
   ],
   "completed_project_records": [
     {
@@ -42304,7 +42851,7 @@
     }
   },
   "runtime": {
-    "revision": 41,
+    "revision": 42,
     "seed": "d16f58f6e7f40fcc8f895638d7a7396173bf494e0761065d",
     "work_items": {
       "war_events": [
@@ -42383,13 +42930,11 @@
       "field-type:전쟁4:D2": 2
     },
     "last_judgment_ids": [
-      "italy-sanctions264",
-      "relief-roster264",
-      "food-origin264"
+      "manchu-incident264"
     ],
     "prepared_events_signature": "8ad4e08452cfdcb78596daca9a6d8a5a8b426790b0fa3bfdebbb019230a771df",
     "type_rolls": {},
-    "last_committed_signature": "6313a7af28003cd085f642d2057e7e145fc09bedfe209b6584272469b222aa3a"
+    "last_committed_signature": "585e959ea88792529aa5d98de74e21665697cad569e594a83218b3b064bf83e0"
   },
   "korea_japan_china_agreement250": {
     "id": "korea-japan-china-agreement250",
@@ -47648,6 +48193,14 @@
       ],
       "authority": "사용자 새 역량 기준 전환 확인: 그래",
       "preserved": "기존 선택지·상대·보상·전쟁 확정 결과"
+    },
+    {
+      "turn": 264,
+      "events": [
+        "manchu-incident264"
+      ],
+      "authority": "새 역량 적용 승인 후 해3 및 새 역량 명시",
+      "preserved": "기존 선택지·상대·보상"
     }
   ]
 }
