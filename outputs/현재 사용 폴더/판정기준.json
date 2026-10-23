@@ -11175,6 +11175,716 @@
       "delivery_gate": "턴처리.deliver_report는 본문 검수 후 원격 백업 검수 통과 시에만 전달",
       "failure": "로컬 저장과 원격 백업 미완료 구분·판정 재실행 금지·커밋/푸시/backup_verify만 재시도",
       "receipt": "백업 검수는 읽기 전용·자기참조 방지를 위해 검수기록 파일을 추가 생성하지 않음"
+    },
+    "event_capacity_system": {
+      "enabled": true,
+      "version": 1,
+      "effective_from": "승인 후 새로 구성·공개하는 사건부터. 현재 공개된 264턴 사건과 과거 결과 유지",
+      "capacities": [
+        "행정운영",
+        "사법·권리구제",
+        "공공감사·청렴",
+        "치안·수사",
+        "노동·고용",
+        "구휼·사회보장",
+        "교육·인력양성",
+        "의료·보건",
+        "공공정보·언론",
+        "통신운영",
+        "문화·종교",
+        "토지·주거",
+        "통계·정책평가",
+        "공공협의·의견수렴",
+        "농림수산·식량",
+        "산업·자원·에너지",
+        "교통·물류",
+        "통상·해외조달",
+        "금융·통화",
+        "재정·조세",
+        "국가사업 집행",
+        "연구·기술개발",
+        "표준·품질관리",
+        "공정거래·소비자보호",
+        "산업안전·재난대응",
+        "외교·조약·재외보호",
+        "군정·인력동원",
+        "군수개발·지원",
+        "육군 지상작전",
+        "해군·상륙작전",
+        "항공작전·운항"
+      ],
+      "type_map": {
+        "정/행정": "행정운영 역량",
+        "정/법률·권리구제": "사법·권리구제 역량",
+        "정/부패·권한남용": "공공감사·청렴 역량",
+        "정/치안·수사": "치안·수사 역량",
+        "정/노동·고용": "노동·고용 역량",
+        "정/구휼·사회보장": "구휼·사회보장 역량",
+        "정/교육": "교육·인력양성 역량",
+        "정/의료·위생": "의료·보건 역량",
+        "정/공공정보·언론": "공공정보·언론 역량",
+        "정/통신망": "통신운영 역량",
+        "정/문화·종교": "문화·종교 역량",
+        "정/토지·주거": "토지·주거 역량",
+        "정/통계·정책평가": "통계·정책평가 역량",
+        "경/농림수산·식량": "농림수산·식량 역량",
+        "경/산업·자원·에너지": "산업·자원·에너지 역량",
+        "경/물가·생필품": "산업·자원·에너지 역량",
+        "경/유통·수송": "교통·물류 역량",
+        "경/무역": "통상·해외조달 역량",
+        "경/금융·증권": "금융·통화 역량",
+        "경/통화·대외결제": "금융·통화 역량",
+        "경/조세·국고": "재정·조세 역량",
+        "경/공공사업": "국가사업 집행 역량",
+        "경/연구·기술": "연구·기술개발 역량",
+        "경/표준·품질": "표준·품질관리 역량",
+        "경/거래·소비자보호": "공정거래·소비자보호 역량",
+        "경/산업안전·재해": "산업안전·재난대응 역량",
+        "외/국가 간 관계·요구": "외교·조약·재외보호 역량",
+        "외/영토·국경·주권·관할권 분쟁": "외교·조약·재외보호 역량",
+        "외/조약·협정": "외교·조약·재외보호 역량",
+        "외/안보·군사협력": "외교·조약·재외보호 역량",
+        "외/통상·제재": "통상·해외조달 역량",
+        "외/해외 국민·민간재산 보호": "외교·조약·재외보호 역량",
+        "외/국제기구·회의": "외교·조약·재외보호 역량",
+        "외/역사사건 대외입장": "외교·조약·재외보호 역량",
+        "군/군 조직·인사": "군정·인력동원 역량",
+        "군/모집·동원준비": "군정·인력동원 역량",
+        "군/군인 공통교육": "군정·인력동원 역량",
+        "군/지상 교리·훈련": "육군 지상작전 역량",
+        "군/함대·상륙훈련": "해군·상륙작전 역량",
+        "군/항공 교리·훈련": "항공작전·운항 역량",
+        "군/장비 개발·생산·획득": "군수개발·지원 역량",
+        "군/보급·정비·비축·시설": "군수개발·지원 역량",
+        "군/군기·장병 처우": "군정·인력동원 역량",
+        "군/시설 사고": "산업안전·재난대응 역량",
+        "군/함정 운항사고": "해군·상륙작전 역량",
+        "군/항공기 운항사고": "항공작전·운항 역량",
+        "중/현안 심의·자문": "공공협의·의견수렴 역량",
+        "중/청원·민선 의견": "공공협의·의견수렴 역량",
+        "중/정부 보고 질의": "공공협의·의견수렴 역량",
+        "중/지출·계약 검증": "공공감사·청렴 역량",
+        "중/자료제출·열람권·비밀범위": "사법·권리구제 역량",
+        "중/심의결과 공개": "공공정보·언론 역량",
+        "중/심의절차": "공공협의·의견수렴 역량",
+        "중/이해충돌": "공공감사·청렴 역량",
+        "해/현지정부 협약·관할 협의": "외교·조약·재외보호 역량",
+        "해/행정·기록 인계": "행정운영 역량",
+        "해/치안 인계": "치안·수사 역량",
+        "해/주민 권리·재산권": "사법·권리구제 역량",
+        "해/개별 재산기록": "행정운영 역량",
+        "해/감독·계약 검증": "공공감사·청렴 역량",
+        "해/연결 수송·시설": "교통·물류 역량",
+        "해/운송사고 접수·통제": "교통·물류 역량",
+        "해/의료 인계": "의료·보건 역량",
+        "해/통상권익": "통상·해외조달 역량",
+        "전/육군": "육군 지상작전 역량",
+        "전/해군": "해군·상륙작전 역량",
+        "전/공군": "항공작전·운항 역량"
+      },
+      "conversion_bands": {
+        "0": 0,
+        "1~3": 1,
+        "4~6": 2,
+        "7~10": 3,
+        "11~15": 4,
+        "16이상": 5
+      },
+      "individual_range": [
+        -5,
+        5
+      ],
+      "event_range": [
+        -5,
+        5
+      ],
+      "negative": "긍정·부정 개수를 따로 환산한 차. 연결 역량은 명시 여부와 무관하게 양수·음수 모두 필수 적용",
+      "composition": "단일 유형 기본. 독립된 필수 실행 활동이 있는 경우만 복합. 배경·목적·단순 기록확인/연락으로 추가 금지. 구체 유형 우선",
+      "choices": "공통 유형+선택지별 유형. 공개 전 대응표 연결·중복 역량 1회. 전체 추가 역량 탐색 금지",
+      "free_action": "실행 가능성·활동 유형과 플레이어 명시 추가 역량만 검토. 원문·평가·확정 보정 사전 공개. 행위 변경 시만 필수 음수 역량 변경 가능",
+      "war": "등록 단계의 실제 참여 가능한 군종별 복합. 기지/반경/가동 조건 확인. 적만 지원받는 군종은 우리 역량 미적용. 육·해·공군 작전 명명. 전력/운용능력은 별도",
+      "extreme_record": "판정 방식 무관 초성공 긍정1/초실패 부정1. 사건ID당 최대1·공개 전 실행안별 핵심 기록 역량 지정. 내용은 실제 결과 후 작성. 다른 등급 추가0",
+      "policy_defeat": "상대안 채택·그 안에 우리 실패 등급 효과 적용. 상대안 성공효과/우리 미채택안 손실 중복 적용 금지. 부정 구성은 실행된 상대안 역량에 기록",
+      "publication": "발생근거/범위/유형/역량별값/기본값/상대값/비용기간/결과표/기록대상/특수조건 공개·보정 스냅샷 고정. 변경 원장 즉시 기록·이미 공개된 사건 소급금지",
+      "conditional_policy": "국가별 협력과 캠페인 준비는 활동역량과 분리. 자동효과는 기존 확정 조건만 사용. 새로운 일반 가산은 지급하지 않음",
+      "legacy_registry": "explicit_bonuses는 과거·이미 공개된 사건/기존 장기사업의 호환 스냅샷. 새 사건은 capacity_registry 사용",
+      "migration": {
+        "source_count": 24,
+        "transfers": [
+          {
+            "component": "민형사법체계",
+            "from": "행정·권리구제 역량",
+            "to": "사법·권리구제 역량"
+          },
+          {
+            "component": "행정절차·권리구제 법체계",
+            "from": "행정·권리구제 역량",
+            "to": "사법·권리구제 역량"
+          },
+          {
+            "component": "지방 순회 피해자 접수·구제 연결 체계",
+            "from": "행정·권리구제 역량",
+            "to": "사법·권리구제 역량"
+          },
+          {
+            "component": "통합 국적법·국적 사법심사",
+            "from": "행정·권리구제 역량",
+            "to": "사법·권리구제 역량"
+          },
+          {
+            "component": "의약품 표시책임·소비자보호법",
+            "from": "행정·권리구제 역량",
+            "to": "공정거래·소비자보호 역량"
+          },
+          {
+            "component": "민선원 분야별 공개자문 체계",
+            "from": "행정·권리구제 역량",
+            "to": "공공협의·의견수렴 역량"
+          },
+          {
+            "component": "황실 구휼 배분·공감 교육",
+            "from": "행정·권리구제 역량",
+            "to": "구휼·사회보장 역량"
+          },
+          {
+            "component": "중앙 감독·독립 심사 체계",
+            "from": "감사·공정감독 역량",
+            "to": "공공감사·청렴 역량"
+          },
+          {
+            "component": "국가계약 이해충돌 신고·회피제",
+            "from": "감사·공정감독 역량",
+            "to": "공공감사·청렴 역량"
+          },
+          {
+            "component": "공정거래법",
+            "from": "감사·공정감독 역량",
+            "to": "공정거래·소비자보호 역량"
+          },
+          {
+            "component": "군납 성능검사·계약감사 체계",
+            "from": "감사·공정감독 역량",
+            "to": "공공감사·청렴 역량"
+          },
+          {
+            "component": "국가사업 자료제출 의무령",
+            "from": "감사·공정감독 역량",
+            "to": "공공감사·청렴 역량"
+          },
+          {
+            "component": "국가 중요사업 강제집행법",
+            "from": "국가사업 집행·동원 역량",
+            "to": "국가사업 집행 역량"
+          },
+          {
+            "component": "병역·시설동원 법체계",
+            "from": "국가사업 집행·동원 역량",
+            "to": "군정·인력동원 역량"
+          },
+          {
+            "component": "군수집중 투자사업",
+            "from": "국가사업 집행·동원 역량",
+            "to": "국가사업 집행 역량"
+          },
+          {
+            "component": "산업단지 목적교부금 산식",
+            "from": "국가사업 집행·동원 역량",
+            "to": "국가사업 집행 역량"
+          },
+          {
+            "component": "민간 우선·전시 2년 연료비축 배분원칙",
+            "from": "국가사업 집행·동원 역량",
+            "to": "국가사업 집행 역량"
+          },
+          {
+            "component": "국가표준조정위원회",
+            "from": "기준조정·정책자료 관리 역량",
+            "to": "표준·품질관리 역량"
+          },
+          {
+            "component": "정부 통계 공개·비공개 기준",
+            "from": "기준조정·정책자료 관리 역량",
+            "to": "통계·정책평가 역량"
+          },
+          {
+            "component": "국가 수출입품질 인증",
+            "from": "기준조정·정책자료 관리 역량",
+            "to": "표준·품질관리 역량"
+          },
+          {
+            "component": "치안유지법",
+            "from": "치안·수사 역량",
+            "to": "치안·수사 역량"
+          },
+          {
+            "component": "허위조작정보 근절법",
+            "from": "치안·수사 역량",
+            "to": "치안·수사 역량"
+          },
+          {
+            "component": "경찰 민원·기록 책임체계",
+            "from": "치안·수사 역량",
+            "to": "치안·수사 역량"
+          },
+          {
+            "component": "중앙·지방 경무청 감독체계",
+            "from": "치안·수사 역량",
+            "to": "치안·수사 역량"
+          },
+          {
+            "component": "영국 부설 국제해저전신선",
+            "from": "공공정보·통신 역량",
+            "to": "통신운영 역량"
+          },
+          {
+            "component": "산간·도서 통신행정망",
+            "from": "공공정보·통신 역량",
+            "to": "통신운영 역량"
+          },
+          {
+            "component": "국영 라디오 공공방송 체계",
+            "from": "공공정보·통신 역량",
+            "to": "공공정보·언론 역량"
+          },
+          {
+            "component": "전시 검열",
+            "from": "공공정보·통신 역량",
+            "to": "공공정보·언론 역량"
+          },
+          {
+            "component": "인천 사진·영화·음반 제작기반",
+            "from": "공공정보·통신 역량",
+            "to": "문화·종교 역량"
+          },
+          {
+            "component": "다자 주권지지 연락망",
+            "from": "다자외교·국제분쟁 대응 역량",
+            "to": "외교·조약·재외보호 역량"
+          },
+          {
+            "component": "국제중재·헤이그 협약 체계",
+            "from": "다자외교·국제분쟁 대응 역량",
+            "to": "외교·조약·재외보호 역량"
+          },
+          {
+            "component": "국제연맹 가입",
+            "from": "다자외교·국제분쟁 대응 역량",
+            "to": "외교·조약·재외보호 역량"
+          },
+          {
+            "component": "주권·불간섭 외교체계",
+            "from": "다자외교·국제분쟁 대응 역량",
+            "to": "외교·조약·재외보호 역량"
+          },
+          {
+            "component": "중동 5자 협정",
+            "from": "다자외교·국제분쟁 대응 역량",
+            "to": "외교·조약·재외보호 역량"
+          },
+          {
+            "component": "일본 불간섭 문구 수용",
+            "from": "다자외교·국제분쟁 대응 역량",
+            "to": "외교·조약·재외보호 역량"
+          },
+          {
+            "component": "중립권 침해 대응·조건부 교류중단 경고",
+            "from": "다자외교·국제분쟁 대응 역량",
+            "to": "외교·조약·재외보호 역량"
+          },
+          {
+            "component": "감독기관 불승인·다자 직접외교 확인",
+            "from": "다자외교·국제분쟁 대응 역량",
+            "to": "외교·조약·재외보호 역량"
+          },
+          {
+            "component": "미국 태평양 양자 방위협정",
+            "from": "다자외교·국제분쟁 대응 역량",
+            "to": "외교·조약·재외보호 역량"
+          },
+          {
+            "component": "기본 통상조약 공통 원칙",
+            "from": "통상·해외민간 지원 역량",
+            "to": "통상·해외조달 역량"
+          },
+          {
+            "component": "공관 상무연락 민간지원 체계",
+            "from": "통상·해외민간 지원 역량",
+            "to": "통상·해외조달 역량"
+          },
+          {
+            "component": "외국 자원 장기조달 기본합의",
+            "from": "통상·해외민간 지원 역량",
+            "to": "통상·해외조달 역량"
+          },
+          {
+            "component": "전시 공급계약 통역 실무교육체계",
+            "from": "통상·해외민간 지원 역량",
+            "to": "통상·해외조달 역량"
+          },
+          {
+            "component": "오스만 석유 장기 공급 체계",
+            "from": "통상·해외민간 지원 역량",
+            "to": "통상·해외조달 역량"
+          },
+          {
+            "component": "대전 연구신도시",
+            "from": "연구·기술개발 역량",
+            "to": "연구·기술개발 역량"
+          },
+          {
+            "component": "국가 연구·특허·기술사업화 체계",
+            "from": "연구·기술개발 역량",
+            "to": "연구·기술개발 역량"
+          },
+          {
+            "component": "고등교육·공동연구 기반",
+            "from": "연구·기술개발 역량",
+            "to": "연구·기술개발 역량"
+          },
+          {
+            "component": "대전–군산 연구·수출 연계단지",
+            "from": "연구·기술개발 역량",
+            "to": "연구·기술개발 역량"
+          },
+          {
+            "component": "국가 공통교육과정",
+            "from": "공교육·인력양성 역량",
+            "to": "교육·인력양성 역량"
+          },
+          {
+            "component": "전국 초등·사범·의료교육",
+            "from": "공교육·인력양성 역량",
+            "to": "교육·인력양성 역량"
+          },
+          {
+            "component": "농업교육 3단계",
+            "from": "공교육·인력양성 역량",
+            "to": "교육·인력양성 역량"
+          },
+          {
+            "component": "표준 기술고용계약·도제제도",
+            "from": "공교육·인력양성 역량",
+            "to": "노동·고용 역량"
+          },
+          {
+            "component": "왕실 연령별 돌봄·기초교육",
+            "from": "공교육·인력양성 역량",
+            "to": "교육·인력양성 역량"
+          },
+          {
+            "component": "농촌 공동 순회의료",
+            "from": "의료·보건 역량",
+            "to": "의료·보건 역량"
+          },
+          {
+            "component": "육해군 통합 군진의료망",
+            "from": "의료·보건 역량",
+            "to": "의료·보건 역량"
+          },
+          {
+            "component": "황실 예방접종·돌봄위생체계",
+            "from": "의료·보건 역량",
+            "to": "의료·보건 역량"
+          },
+          {
+            "component": "산업안전 검사망",
+            "from": "산업안전·재난대응 역량",
+            "to": "산업안전·재난대응 역량"
+          },
+          {
+            "component": "산재보험·자격연동 안전체계",
+            "from": "산업안전·재난대응 역량",
+            "to": "산업안전·재난대응 역량"
+          },
+          {
+            "component": "도시·산업시설 통합 소방망",
+            "from": "산업안전·재난대응 역량",
+            "to": "산업안전·재난대응 역량"
+          },
+          {
+            "component": "공업피해 공동기금·구상권",
+            "from": "산업안전·재난대응 역량",
+            "to": "산업안전·재난대응 역량"
+          },
+          {
+            "component": "중앙은행",
+            "from": "금융·통화 운영 역량",
+            "to": "금융·통화 역량"
+          },
+          {
+            "component": "다국자본 합작은행",
+            "from": "금융·통화 운영 역량",
+            "to": "금융·통화 역량"
+          },
+          {
+            "component": "국영 조폐국·금본위제도",
+            "from": "금융·통화 운영 역량",
+            "to": "금융·통화 역량"
+          },
+          {
+            "component": "농수산 계절금융·소액담보완화 체계",
+            "from": "금융·통화 운영 역량",
+            "to": "금융·통화 역량"
+          },
+          {
+            "component": "창고증권 계절대출",
+            "from": "금융·통화 운영 역량",
+            "to": "금융·통화 역량"
+          },
+          {
+            "component": "증권거래법",
+            "from": "금융·통화 운영 역량",
+            "to": "금융·통화 역량"
+          },
+          {
+            "component": "전국 예비군 등록·동원훈련 체계",
+            "from": "군 인력양성·동원준비 역량",
+            "to": "군정·인력동원 역량"
+          },
+          {
+            "component": "예비군 정예화",
+            "from": "군 인력양성·동원준비 역량",
+            "to": "군정·인력동원 역량"
+          },
+          {
+            "component": "정예전력 합동평가·지휘관 선발체계",
+            "from": "군 인력양성·동원준비 역량",
+            "to": "군정·인력동원 역량"
+          },
+          {
+            "component": "육군사관학교 교육·실습체계",
+            "from": "군 인력양성·동원준비 역량",
+            "to": "군정·인력동원 역량"
+          },
+          {
+            "component": "평양·남포 육해공 합작 조병창",
+            "from": "군수생산·국산화 역량",
+            "to": "군수개발·지원 역량"
+          },
+          {
+            "component": "국산 지상무기 생산·운용 통합체계",
+            "from": "군수생산·국산화 역량",
+            "to": "군수개발·지원 역량"
+          },
+          {
+            "component": "항공기 생산 국산화",
+            "from": "군수생산·국산화 역량",
+            "to": "군수개발·지원 역량"
+          },
+          {
+            "component": "조선소 생산체계",
+            "from": "군수생산·국산화 역량",
+            "to": "군수개발·지원 역량"
+          },
+          {
+            "component": "전함 국내건조 기술 확보",
+            "from": "군수생산·국산화 역량",
+            "to": "군수개발·지원 역량"
+          },
+          {
+            "component": "탄약·군수 규격화 체계",
+            "from": "군수생산·국산화 역량",
+            "to": "군수개발·지원 역량"
+          },
+          {
+            "component": "장갑·기관·함정 국산화 발전계통",
+            "from": "군수생산·국산화 역량",
+            "to": "군수개발·지원 역량"
+          },
+          {
+            "component": "육군 정예사단 편제·지속운용 체계",
+            "from": "육군 지상작전 역량",
+            "to": "육군 지상작전 역량"
+          },
+          {
+            "component": "육군 참모운영체계",
+            "from": "육군 지상작전 역량",
+            "to": "육군 지상작전 역량"
+          },
+          {
+            "component": "육군통합교리",
+            "from": "육군 지상작전 역량",
+            "to": "육군 지상작전 역량"
+          },
+          {
+            "component": "공병·철도 협동체계",
+            "from": "육군 지상작전 역량",
+            "to": "육군 지상작전 역량"
+          },
+          {
+            "component": "전차 편제·교리",
+            "from": "육군 지상작전 역량",
+            "to": "육군 지상작전 역량"
+          },
+          {
+            "component": "함대 편제·지속운용 체계",
+            "from": "해군·상륙작전 역량",
+            "to": "해군·상륙작전 역량"
+          },
+          {
+            "component": "해군 참모운영체계",
+            "from": "해군·상륙작전 역량",
+            "to": "해군·상륙작전 역량"
+          },
+          {
+            "component": "해군 통합작전·합동훈련 체계",
+            "from": "해군·상륙작전 역량",
+            "to": "해군·상륙작전 역량"
+          },
+          {
+            "component": "경량 정예 해병사단",
+            "from": "해군·상륙작전 역량",
+            "to": "해군·상륙작전 역량"
+          },
+          {
+            "component": "해상관측·항행경보 체계",
+            "from": "해군·상륙작전 역량",
+            "to": "해군·상륙작전 역량"
+          },
+          {
+            "component": "항만 보급·정비 체계",
+            "from": "해군·상륙작전 역량",
+            "to": "군수개발·지원 역량"
+          },
+          {
+            "component": "연안 거점방어망",
+            "from": "해군·상륙작전 역량",
+            "to": "해군·상륙작전 역량"
+          },
+          {
+            "component": "승조원·장교 항해기관 교육체계",
+            "from": "해군·상륙작전 역량",
+            "to": "군정·인력동원 역량"
+          },
+          {
+            "component": "승조원 건강·당직 관리체계",
+            "from": "해군·상륙작전 역량",
+            "to": "군정·인력동원 역량"
+          },
+          {
+            "component": "전시 중립 항로정보망",
+            "from": "해군·상륙작전 역량",
+            "to": "해군·상륙작전 역량"
+          },
+          {
+            "component": "공군사관학교 교육·실습체계",
+            "from": "항공작전·운항 역량",
+            "to": "군정·인력동원 역량"
+          },
+          {
+            "component": "공군 참모운영체계",
+            "from": "항공작전·운항 역량",
+            "to": "항공작전·운항 역량"
+          },
+          {
+            "component": "공군통합교리",
+            "from": "항공작전·운항 역량",
+            "to": "항공작전·운항 역량"
+          },
+          {
+            "component": "수도권 공용 공항",
+            "from": "항공작전·운항 역량",
+            "to": "항공작전·운항 역량"
+          },
+          {
+            "component": "집산지 연계 농업 수리망",
+            "from": "농림수산 생산·유통 역량",
+            "to": "농림수산·식량 역량"
+          },
+          {
+            "component": "전국 곡물창고망",
+            "from": "농림수산 생산·유통 역량",
+            "to": "농림수산·식량 역량"
+          },
+          {
+            "component": "나주항 농공단지",
+            "from": "농림수산 생산·유통 역량",
+            "to": "농림수산·식량 역량"
+          },
+          {
+            "component": "국가 묘포·시범 조림 기반",
+            "from": "농림수산 생산·유통 역량",
+            "to": "농림수산·식량 역량"
+          },
+          {
+            "component": "농민조합 공동 작업반·지역별 계절고용망",
+            "from": "농림수산 생산·유통 역량",
+            "to": "농림수산·식량 역량"
+          },
+          {
+            "component": "문경 광업·금속·기계권",
+            "from": "산업·자원 생산 역량",
+            "to": "산업·자원·에너지 역량"
+          },
+          {
+            "component": "평양 제조·기계·전력권",
+            "from": "산업·자원 생산 역량",
+            "to": "산업·자원·에너지 역량"
+          },
+          {
+            "component": "한독 화학·제약 합작생산망",
+            "from": "산업·자원 생산 역량",
+            "to": "산업·자원·에너지 역량"
+          },
+          {
+            "component": "석탄 채굴·선별·운송 생산확대 체계",
+            "from": "산업·자원 생산 역량",
+            "to": "산업·자원·에너지 역량"
+          },
+          {
+            "component": "국가 전력망 접속규격·잉여전력 정산제",
+            "from": "산업·자원 생산 역량",
+            "to": "산업·자원·에너지 역량"
+          },
+          {
+            "component": "인천 산업지구·발전시설",
+            "from": "산업·자원 생산 역량",
+            "to": "산업·자원·에너지 역량"
+          },
+          {
+            "component": "국내·국제철도 및 시베리아 연계 수송망",
+            "from": "교통·물류 역량",
+            "to": "교통·물류 역량"
+          },
+          {
+            "component": "산업도로·도로등급제",
+            "from": "교통·물류 역량",
+            "to": "교통·물류 역량"
+          },
+          {
+            "component": "남포 국영 산업항",
+            "from": "교통·물류 역량",
+            "to": "교통·물류 역량"
+          },
+          {
+            "component": "북방 항만·무역·공동물류 체계",
+            "from": "교통·물류 역량",
+            "to": "교통·물류 역량"
+          },
+          {
+            "component": "철도 공작창·항만 수리소",
+            "from": "교통·물류 역량",
+            "to": "교통·물류 역량"
+          },
+          {
+            "component": "부산항 외국 상업항 체계",
+            "from": "교통·물류 역량",
+            "to": "교통·물류 역량"
+          },
+          {
+            "component": "용암포 개항장",
+            "from": "교통·물류 역량",
+            "to": "교통·물류 역량"
+          }
+        ],
+        "no_new_components": true,
+        "conditional_names": [
+          "영국 협력 역량",
+          "프랑스 협력 역량",
+          "중국전쟁"
+        ]
+      },
+      "excluded": "긍정·부정 확률 사건/미해결 분쟁 단계적 악화 미도입"
     }
   },
   "explicit_bonuses": [
@@ -44007,5 +44717,1229 @@
       "past_results_unchanged": true,
       "superseded_for_manpower_projects_from_turn": 258
     }
-  }
+  },
+  "capacity_registry": [
+    {
+      "keyword": "행정운영 역량",
+      "capacity_id": "activity-1",
+      "components": [],
+      "negative_components": [],
+      "component_sources": {},
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 0,
+      "negative_component_count": 0,
+      "positive_bonus": 0,
+      "negative_bonus": 0,
+      "bonus": 0
+    },
+    {
+      "keyword": "사법·권리구제 역량",
+      "capacity_id": "activity-2",
+      "components": [
+        "민형사법체계",
+        "행정절차·권리구제 법체계",
+        "지방 순회 피해자 접수·구제 연결 체계",
+        "통합 국적법·국적 사법심사"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "민형사법체계": {
+          "previous_capacity": "행정·권리구제 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "행정절차·권리구제 법체계": {
+          "previous_capacity": "행정·권리구제 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "지방 순회 피해자 접수·구제 연결 체계": {
+          "previous_capacity": "행정·권리구제 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "통합 국적법·국적 사법심사": {
+          "previous_capacity": "행정·권리구제 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 4,
+      "negative_component_count": 0,
+      "positive_bonus": 2,
+      "negative_bonus": 0,
+      "bonus": 2
+    },
+    {
+      "keyword": "공공감사·청렴 역량",
+      "capacity_id": "activity-3",
+      "components": [
+        "중앙 감독·독립 심사 체계",
+        "국가계약 이해충돌 신고·회피제",
+        "군납 성능검사·계약감사 체계",
+        "국가사업 자료제출 의무령"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "중앙 감독·독립 심사 체계": {
+          "previous_capacity": "감사·공정감독 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "국가계약 이해충돌 신고·회피제": {
+          "previous_capacity": "감사·공정감독 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "군납 성능검사·계약감사 체계": {
+          "previous_capacity": "감사·공정감독 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "국가사업 자료제출 의무령": {
+          "previous_capacity": "감사·공정감독 역량",
+          "previous_source": {
+            "turn": 255,
+            "judgment_id": "council-disclosure255",
+            "scope": "국가사업 공적 감독을 위한 계약자료 제출 의무·영업비밀을 이유로 제출 거부 불가·비공개 심사실 열람·작전정보 분리·유출 책임 유지",
+            "authority": "사용자 보정치 추가 지시·확정 중추원 결과"
+          },
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 4,
+      "negative_component_count": 0,
+      "positive_bonus": 2,
+      "negative_bonus": 0,
+      "bonus": 2
+    },
+    {
+      "keyword": "치안·수사 역량",
+      "capacity_id": "activity-4",
+      "components": [
+        "치안유지법",
+        "허위조작정보 근절법",
+        "경찰 민원·기록 책임체계",
+        "중앙·지방 경무청 감독체계"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "치안유지법": {
+          "previous_capacity": "치안·수사 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "허위조작정보 근절법": {
+          "previous_capacity": "치안·수사 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "경찰 민원·기록 책임체계": {
+          "previous_capacity": "치안·수사 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "중앙·지방 경무청 감독체계": {
+          "previous_capacity": "치안·수사 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 4,
+      "negative_component_count": 0,
+      "positive_bonus": 2,
+      "negative_bonus": 0,
+      "bonus": 2
+    },
+    {
+      "keyword": "노동·고용 역량",
+      "capacity_id": "activity-5",
+      "components": [
+        "표준 기술고용계약·도제제도"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "표준 기술고용계약·도제제도": {
+          "previous_capacity": "공교육·인력양성 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 1,
+      "negative_component_count": 0,
+      "positive_bonus": 1,
+      "negative_bonus": 0,
+      "bonus": 1
+    },
+    {
+      "keyword": "구휼·사회보장 역량",
+      "capacity_id": "activity-6",
+      "components": [
+        "황실 구휼 배분·공감 교육"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "황실 구휼 배분·공감 교육": {
+          "previous_capacity": "행정·권리구제 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 1,
+      "negative_component_count": 0,
+      "positive_bonus": 1,
+      "negative_bonus": 0,
+      "bonus": 1
+    },
+    {
+      "keyword": "교육·인력양성 역량",
+      "capacity_id": "activity-7",
+      "components": [
+        "국가 공통교육과정",
+        "전국 초등·사범·의료교육",
+        "농업교육 3단계",
+        "왕실 연령별 돌봄·기초교육"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "국가 공통교육과정": {
+          "previous_capacity": "공교육·인력양성 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "전국 초등·사범·의료교육": {
+          "previous_capacity": "공교육·인력양성 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "농업교육 3단계": {
+          "previous_capacity": "공교육·인력양성 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "왕실 연령별 돌봄·기초교육": {
+          "previous_capacity": "공교육·인력양성 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 4,
+      "negative_component_count": 0,
+      "positive_bonus": 2,
+      "negative_bonus": 0,
+      "bonus": 2
+    },
+    {
+      "keyword": "의료·보건 역량",
+      "capacity_id": "activity-8",
+      "components": [
+        "농촌 공동 순회의료",
+        "육해군 통합 군진의료망",
+        "황실 예방접종·돌봄위생체계"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "농촌 공동 순회의료": {
+          "previous_capacity": "의료·보건 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "육해군 통합 군진의료망": {
+          "previous_capacity": "의료·보건 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "황실 예방접종·돌봄위생체계": {
+          "previous_capacity": "의료·보건 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 3,
+      "negative_component_count": 0,
+      "positive_bonus": 1,
+      "negative_bonus": 0,
+      "bonus": 1
+    },
+    {
+      "keyword": "공공정보·언론 역량",
+      "capacity_id": "activity-9",
+      "components": [
+        "국영 라디오 공공방송 체계",
+        "전시 검열"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "국영 라디오 공공방송 체계": {
+          "previous_capacity": "공공정보·통신 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "전시 검열": {
+          "previous_capacity": "공공정보·통신 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 2,
+      "negative_component_count": 0,
+      "positive_bonus": 1,
+      "negative_bonus": 0,
+      "bonus": 1
+    },
+    {
+      "keyword": "통신운영 역량",
+      "capacity_id": "activity-10",
+      "components": [
+        "영국 부설 국제해저전신선",
+        "산간·도서 통신행정망"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "영국 부설 국제해저전신선": {
+          "previous_capacity": "공공정보·통신 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "산간·도서 통신행정망": {
+          "previous_capacity": "공공정보·통신 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 2,
+      "negative_component_count": 0,
+      "positive_bonus": 1,
+      "negative_bonus": 0,
+      "bonus": 1
+    },
+    {
+      "keyword": "문화·종교 역량",
+      "capacity_id": "activity-11",
+      "components": [
+        "인천 사진·영화·음반 제작기반"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "인천 사진·영화·음반 제작기반": {
+          "previous_capacity": "공공정보·통신 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 1,
+      "negative_component_count": 0,
+      "positive_bonus": 1,
+      "negative_bonus": 0,
+      "bonus": 1
+    },
+    {
+      "keyword": "토지·주거 역량",
+      "capacity_id": "activity-12",
+      "components": [],
+      "negative_components": [],
+      "component_sources": {},
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 0,
+      "negative_component_count": 0,
+      "positive_bonus": 0,
+      "negative_bonus": 0,
+      "bonus": 0
+    },
+    {
+      "keyword": "통계·정책평가 역량",
+      "capacity_id": "activity-13",
+      "components": [
+        "정부 통계 공개·비공개 기준"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "정부 통계 공개·비공개 기준": {
+          "previous_capacity": "기준조정·정책자료 관리 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 1,
+      "negative_component_count": 0,
+      "positive_bonus": 1,
+      "negative_bonus": 0,
+      "bonus": 1
+    },
+    {
+      "keyword": "공공협의·의견수렴 역량",
+      "capacity_id": "activity-14",
+      "components": [
+        "민선원 분야별 공개자문 체계"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "민선원 분야별 공개자문 체계": {
+          "previous_capacity": "행정·권리구제 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 1,
+      "negative_component_count": 0,
+      "positive_bonus": 1,
+      "negative_bonus": 0,
+      "bonus": 1
+    },
+    {
+      "keyword": "농림수산·식량 역량",
+      "capacity_id": "activity-15",
+      "components": [
+        "집산지 연계 농업 수리망",
+        "전국 곡물창고망",
+        "나주항 농공단지",
+        "국가 묘포·시범 조림 기반",
+        "농민조합 공동 작업반·지역별 계절고용망"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "집산지 연계 농업 수리망": {
+          "previous_capacity": "농림수산 생산·유통 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "전국 곡물창고망": {
+          "previous_capacity": "농림수산 생산·유통 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "나주항 농공단지": {
+          "previous_capacity": "농림수산 생산·유통 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "국가 묘포·시범 조림 기반": {
+          "previous_capacity": "농림수산 생산·유통 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "농민조합 공동 작업반·지역별 계절고용망": {
+          "previous_capacity": "농림수산 생산·유통 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 5,
+      "negative_component_count": 0,
+      "positive_bonus": 2,
+      "negative_bonus": 0,
+      "bonus": 2
+    },
+    {
+      "keyword": "산업·자원·에너지 역량",
+      "capacity_id": "activity-16",
+      "components": [
+        "문경 광업·금속·기계권",
+        "평양 제조·기계·전력권",
+        "한독 화학·제약 합작생산망",
+        "석탄 채굴·선별·운송 생산확대 체계",
+        "국가 전력망 접속규격·잉여전력 정산제",
+        "인천 산업지구·발전시설"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "문경 광업·금속·기계권": {
+          "previous_capacity": "산업·자원 생산 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "평양 제조·기계·전력권": {
+          "previous_capacity": "산업·자원 생산 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "한독 화학·제약 합작생산망": {
+          "previous_capacity": "산업·자원 생산 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "석탄 채굴·선별·운송 생산확대 체계": {
+          "previous_capacity": "산업·자원 생산 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "국가 전력망 접속규격·잉여전력 정산제": {
+          "previous_capacity": "산업·자원 생산 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "인천 산업지구·발전시설": {
+          "previous_capacity": "산업·자원 생산 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 6,
+      "negative_component_count": 0,
+      "positive_bonus": 2,
+      "negative_bonus": 0,
+      "bonus": 2
+    },
+    {
+      "keyword": "교통·물류 역량",
+      "capacity_id": "activity-17",
+      "components": [
+        "국내·국제철도 및 시베리아 연계 수송망",
+        "산업도로·도로등급제",
+        "남포 국영 산업항",
+        "북방 항만·무역·공동물류 체계",
+        "철도 공작창·항만 수리소",
+        "부산항 외국 상업항 체계",
+        "용암포 개항장"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "국내·국제철도 및 시베리아 연계 수송망": {
+          "previous_capacity": "교통·물류 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "산업도로·도로등급제": {
+          "previous_capacity": "교통·물류 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "남포 국영 산업항": {
+          "previous_capacity": "교통·물류 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "북방 항만·무역·공동물류 체계": {
+          "previous_capacity": "교통·물류 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "철도 공작창·항만 수리소": {
+          "previous_capacity": "교통·물류 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "부산항 외국 상업항 체계": {
+          "previous_capacity": "교통·물류 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "용암포 개항장": {
+          "previous_capacity": "교통·물류 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 7,
+      "negative_component_count": 0,
+      "positive_bonus": 3,
+      "negative_bonus": 0,
+      "bonus": 3
+    },
+    {
+      "keyword": "통상·해외조달 역량",
+      "capacity_id": "activity-18",
+      "components": [
+        "기본 통상조약 공통 원칙",
+        "공관 상무연락 민간지원 체계",
+        "외국 자원 장기조달 기본합의",
+        "전시 공급계약 통역 실무교육체계",
+        "오스만 석유 장기 공급 체계"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "기본 통상조약 공통 원칙": {
+          "previous_capacity": "통상·해외민간 지원 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "공관 상무연락 민간지원 체계": {
+          "previous_capacity": "통상·해외민간 지원 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "외국 자원 장기조달 기본합의": {
+          "previous_capacity": "통상·해외민간 지원 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "전시 공급계약 통역 실무교육체계": {
+          "previous_capacity": "통상·해외민간 지원 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "오스만 석유 장기 공급 체계": {
+          "previous_capacity": "통상·해외민간 지원 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 5,
+      "negative_component_count": 0,
+      "positive_bonus": 2,
+      "negative_bonus": 0,
+      "bonus": 2
+    },
+    {
+      "keyword": "금융·통화 역량",
+      "capacity_id": "activity-19",
+      "components": [
+        "중앙은행",
+        "다국자본 합작은행",
+        "국영 조폐국·금본위제도",
+        "농수산 계절금융·소액담보완화 체계",
+        "창고증권 계절대출",
+        "증권거래법"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "중앙은행": {
+          "previous_capacity": "금융·통화 운영 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "다국자본 합작은행": {
+          "previous_capacity": "금융·통화 운영 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "국영 조폐국·금본위제도": {
+          "previous_capacity": "금융·통화 운영 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "농수산 계절금융·소액담보완화 체계": {
+          "previous_capacity": "금융·통화 운영 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "창고증권 계절대출": {
+          "previous_capacity": "금융·통화 운영 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "증권거래법": {
+          "previous_capacity": "금융·통화 운영 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 6,
+      "negative_component_count": 0,
+      "positive_bonus": 2,
+      "negative_bonus": 0,
+      "bonus": 2
+    },
+    {
+      "keyword": "재정·조세 역량",
+      "capacity_id": "activity-20",
+      "components": [],
+      "negative_components": [],
+      "component_sources": {},
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 0,
+      "negative_component_count": 0,
+      "positive_bonus": 0,
+      "negative_bonus": 0,
+      "bonus": 0
+    },
+    {
+      "keyword": "국가사업 집행 역량",
+      "capacity_id": "activity-21",
+      "components": [
+        "국가 중요사업 강제집행법",
+        "군수집중 투자사업",
+        "산업단지 목적교부금 산식",
+        "민간 우선·전시 2년 연료비축 배분원칙"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "국가 중요사업 강제집행법": {
+          "previous_capacity": "국가사업 집행·동원 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "군수집중 투자사업": {
+          "previous_capacity": "국가사업 집행·동원 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "산업단지 목적교부금 산식": {
+          "previous_capacity": "국가사업 집행·동원 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "민간 우선·전시 2년 연료비축 배분원칙": {
+          "previous_capacity": "국가사업 집행·동원 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 4,
+      "negative_component_count": 0,
+      "positive_bonus": 2,
+      "negative_bonus": 0,
+      "bonus": 2
+    },
+    {
+      "keyword": "연구·기술개발 역량",
+      "capacity_id": "activity-22",
+      "components": [
+        "대전 연구신도시",
+        "국가 연구·특허·기술사업화 체계",
+        "고등교육·공동연구 기반",
+        "대전–군산 연구·수출 연계단지"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "대전 연구신도시": {
+          "previous_capacity": "연구·기술개발 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "국가 연구·특허·기술사업화 체계": {
+          "previous_capacity": "연구·기술개발 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "고등교육·공동연구 기반": {
+          "previous_capacity": "연구·기술개발 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "대전–군산 연구·수출 연계단지": {
+          "previous_capacity": "연구·기술개발 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 4,
+      "negative_component_count": 0,
+      "positive_bonus": 2,
+      "negative_bonus": 0,
+      "bonus": 2
+    },
+    {
+      "keyword": "표준·품질관리 역량",
+      "capacity_id": "activity-23",
+      "components": [
+        "국가표준조정위원회",
+        "국가 수출입품질 인증"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "국가표준조정위원회": {
+          "previous_capacity": "기준조정·정책자료 관리 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "국가 수출입품질 인증": {
+          "previous_capacity": "기준조정·정책자료 관리 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 2,
+      "negative_component_count": 0,
+      "positive_bonus": 1,
+      "negative_bonus": 0,
+      "bonus": 1
+    },
+    {
+      "keyword": "공정거래·소비자보호 역량",
+      "capacity_id": "activity-24",
+      "components": [
+        "의약품 표시책임·소비자보호법",
+        "공정거래법"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "의약품 표시책임·소비자보호법": {
+          "previous_capacity": "행정·권리구제 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "공정거래법": {
+          "previous_capacity": "감사·공정감독 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 2,
+      "negative_component_count": 0,
+      "positive_bonus": 1,
+      "negative_bonus": 0,
+      "bonus": 1
+    },
+    {
+      "keyword": "산업안전·재난대응 역량",
+      "capacity_id": "activity-25",
+      "components": [
+        "산업안전 검사망",
+        "산재보험·자격연동 안전체계",
+        "도시·산업시설 통합 소방망",
+        "공업피해 공동기금·구상권"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "산업안전 검사망": {
+          "previous_capacity": "산업안전·재난대응 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "산재보험·자격연동 안전체계": {
+          "previous_capacity": "산업안전·재난대응 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "도시·산업시설 통합 소방망": {
+          "previous_capacity": "산업안전·재난대응 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "공업피해 공동기금·구상권": {
+          "previous_capacity": "산업안전·재난대응 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 4,
+      "negative_component_count": 0,
+      "positive_bonus": 2,
+      "negative_bonus": 0,
+      "bonus": 2
+    },
+    {
+      "keyword": "외교·조약·재외보호 역량",
+      "capacity_id": "activity-26",
+      "components": [
+        "다자 주권지지 연락망",
+        "국제중재·헤이그 협약 체계",
+        "국제연맹 가입",
+        "주권·불간섭 외교체계",
+        "중동 5자 협정",
+        "일본 불간섭 문구 수용",
+        "중립권 침해 대응·조건부 교류중단 경고",
+        "감독기관 불승인·다자 직접외교 확인",
+        "미국 태평양 양자 방위협정"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "다자 주권지지 연락망": {
+          "previous_capacity": "다자외교·국제분쟁 대응 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "국제중재·헤이그 협약 체계": {
+          "previous_capacity": "다자외교·국제분쟁 대응 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "국제연맹 가입": {
+          "previous_capacity": "다자외교·국제분쟁 대응 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "주권·불간섭 외교체계": {
+          "previous_capacity": "다자외교·국제분쟁 대응 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "중동 5자 협정": {
+          "previous_capacity": "다자외교·국제분쟁 대응 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "일본 불간섭 문구 수용": {
+          "previous_capacity": "다자외교·국제분쟁 대응 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "중립권 침해 대응·조건부 교류중단 경고": {
+          "previous_capacity": "다자외교·국제분쟁 대응 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "감독기관 불승인·다자 직접외교 확인": {
+          "previous_capacity": "다자외교·국제분쟁 대응 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "미국 태평양 양자 방위협정": {
+          "previous_capacity": "다자외교·국제분쟁 대응 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 9,
+      "negative_component_count": 0,
+      "positive_bonus": 3,
+      "negative_bonus": 0,
+      "bonus": 3
+    },
+    {
+      "keyword": "군정·인력동원 역량",
+      "capacity_id": "activity-27",
+      "components": [
+        "병역·시설동원 법체계",
+        "전국 예비군 등록·동원훈련 체계",
+        "예비군 정예화",
+        "정예전력 합동평가·지휘관 선발체계",
+        "육군사관학교 교육·실습체계",
+        "승조원·장교 항해기관 교육체계",
+        "승조원 건강·당직 관리체계",
+        "공군사관학교 교육·실습체계"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "병역·시설동원 법체계": {
+          "previous_capacity": "국가사업 집행·동원 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "전국 예비군 등록·동원훈련 체계": {
+          "previous_capacity": "군 인력양성·동원준비 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "예비군 정예화": {
+          "previous_capacity": "군 인력양성·동원준비 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "정예전력 합동평가·지휘관 선발체계": {
+          "previous_capacity": "군 인력양성·동원준비 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "육군사관학교 교육·실습체계": {
+          "previous_capacity": "군 인력양성·동원준비 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "승조원·장교 항해기관 교육체계": {
+          "previous_capacity": "해군·상륙작전 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "승조원 건강·당직 관리체계": {
+          "previous_capacity": "해군·상륙작전 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "공군사관학교 교육·실습체계": {
+          "previous_capacity": "항공작전·운항 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 8,
+      "negative_component_count": 0,
+      "positive_bonus": 3,
+      "negative_bonus": 0,
+      "bonus": 3
+    },
+    {
+      "keyword": "군수개발·지원 역량",
+      "capacity_id": "activity-28",
+      "components": [
+        "평양·남포 육해공 합작 조병창",
+        "국산 지상무기 생산·운용 통합체계",
+        "항공기 생산 국산화",
+        "조선소 생산체계",
+        "전함 국내건조 기술 확보",
+        "탄약·군수 규격화 체계",
+        "장갑·기관·함정 국산화 발전계통",
+        "항만 보급·정비 체계"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "평양·남포 육해공 합작 조병창": {
+          "previous_capacity": "군수생산·국산화 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "국산 지상무기 생산·운용 통합체계": {
+          "previous_capacity": "군수생산·국산화 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "항공기 생산 국산화": {
+          "previous_capacity": "군수생산·국산화 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "조선소 생산체계": {
+          "previous_capacity": "군수생산·국산화 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "전함 국내건조 기술 확보": {
+          "previous_capacity": "군수생산·국산화 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "탄약·군수 규격화 체계": {
+          "previous_capacity": "군수생산·국산화 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "장갑·기관·함정 국산화 발전계통": {
+          "previous_capacity": "군수생산·국산화 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "항만 보급·정비 체계": {
+          "previous_capacity": "해군·상륙작전 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 8,
+      "negative_component_count": 0,
+      "positive_bonus": 3,
+      "negative_bonus": 0,
+      "bonus": 3
+    },
+    {
+      "keyword": "육군 지상작전 역량",
+      "capacity_id": "activity-29",
+      "components": [
+        "육군 정예사단 편제·지속운용 체계",
+        "육군 참모운영체계",
+        "육군통합교리",
+        "공병·철도 협동체계",
+        "전차 편제·교리"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "육군 정예사단 편제·지속운용 체계": {
+          "previous_capacity": "육군 지상작전 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "육군 참모운영체계": {
+          "previous_capacity": "육군 지상작전 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "육군통합교리": {
+          "previous_capacity": "육군 지상작전 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "공병·철도 협동체계": {
+          "previous_capacity": "육군 지상작전 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "전차 편제·교리": {
+          "previous_capacity": "육군 지상작전 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 5,
+      "negative_component_count": 0,
+      "positive_bonus": 2,
+      "negative_bonus": 0,
+      "bonus": 2
+    },
+    {
+      "keyword": "해군·상륙작전 역량",
+      "capacity_id": "activity-30",
+      "components": [
+        "함대 편제·지속운용 체계",
+        "해군 참모운영체계",
+        "해군 통합작전·합동훈련 체계",
+        "경량 정예 해병사단",
+        "해상관측·항행경보 체계",
+        "연안 거점방어망",
+        "전시 중립 항로정보망"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "함대 편제·지속운용 체계": {
+          "previous_capacity": "해군·상륙작전 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "해군 참모운영체계": {
+          "previous_capacity": "해군·상륙작전 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "해군 통합작전·합동훈련 체계": {
+          "previous_capacity": "해군·상륙작전 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "경량 정예 해병사단": {
+          "previous_capacity": "해군·상륙작전 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "해상관측·항행경보 체계": {
+          "previous_capacity": "해군·상륙작전 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "연안 거점방어망": {
+          "previous_capacity": "해군·상륙작전 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "전시 중립 항로정보망": {
+          "previous_capacity": "해군·상륙작전 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 7,
+      "negative_component_count": 0,
+      "positive_bonus": 3,
+      "negative_bonus": 0,
+      "bonus": 3
+    },
+    {
+      "keyword": "항공작전·운항 역량",
+      "capacity_id": "activity-31",
+      "components": [
+        "공군 참모운영체계",
+        "공군통합교리",
+        "수도권 공용 공항"
+      ],
+      "negative_components": [],
+      "component_sources": {
+        "공군 참모운영체계": {
+          "previous_capacity": "항공작전·운항 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "공군통합교리": {
+          "previous_capacity": "항공작전·운항 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        },
+        "수도권 공용 공항": {
+          "previous_capacity": "항공작전·운항 역량",
+          "previous_source": null,
+          "basis": "확정된 구성 명칭의 주된 활동에 따라 1회 이전"
+        }
+      },
+      "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
+      "component_count": 3,
+      "negative_component_count": 0,
+      "positive_bonus": 1,
+      "negative_bonus": 0,
+      "bonus": 1
+    }
+  ],
+  "capacity_component_history": [],
+  "capacity_conditionals": [
+    {
+      "capacity_id": "count-09",
+      "keyword": "영국 협력 역량",
+      "bonus": 1,
+      "scope": "영국 협력 활동을 실제 수행하는 명령에만 적용",
+      "components": [
+        "영국 제한 상호방위 약정",
+        "영국 협정·통상이익 비침해 확인"
+      ],
+      "component_count": 2,
+      "membership_basis": "사용자 승인 분류·현존 복구 목록 기준. 과거 원분류의 복원 아님",
+      "previous_recovered_effective_bonus": null
+    },
+    {
+      "capacity_id": "count-10",
+      "keyword": "프랑스 협력 역량",
+      "bonus": 1,
+      "scope": "프랑스 협력 활동을 실제 수행하는 명령에만 적용",
+      "components": [
+        "프랑스 전후 이익·통상·기술협력 공개선언"
+      ],
+      "component_count": 1,
+      "membership_basis": "사용자 승인 분류·현존 복구 목록 기준. 과거 원분류의 복원 아님",
+      "previous_recovered_effective_bonus": 1
+    },
+    {
+      "capacity_id": "china-war-preparation251",
+      "keyword": "중국전쟁",
+      "kind": "campaign_preparation",
+      "bonus": 1,
+      "active": true,
+      "component_count": 2,
+      "components": [
+        "251턴 군3: 연운항 교두보 항공지원 준비",
+        "251턴 특략2: 중국군 철도·수운 보급 병목 분석"
+      ],
+      "scope": "중국전쟁 전용 조건부 +1. 기존23개 상시역량과 별도 고정값이며 구성개수로 재산정하지 않음. 조건 충족 시 자동 적용·사용자 명시 불필요·다른 명시역량과 공유하는 합계+5 안에 포함. 적용처마다 최초 적격 판정1회 사용 후 소진·후퇴/재도전으로 재생성 없음. 전쟁 종료 시 미사용분 만료. 적 장비/보급/병력 자동감소 없음.",
+      "application_rows": [
+        [
+          "교두보 항공지원 준비 +1",
+          "전쟁2·2단계(쉬저우)",
+          "교두보 비행장 확보·운영 및 기종 행동반경 충족·공군 지원을 실제 활용하는 선택안·1회"
+        ],
+        [
+          "보급 병목 분석 +1",
+          "전쟁1·8단계(정저우)",
+          "252턴 작전계획 성공으로 준비조건 충족·해당 단계의 보급 차단 선택안에서 자동+1·각각1회"
+        ],
+        [
+          "보급 병목 분석 +1",
+          "전쟁2·7단계(우한)",
+          "252턴 작전계획 성공으로 준비조건 충족·해당 단계의 보급 차단 선택안에서 자동+1·각각1회"
+        ]
+      ],
+      "used": [
+        "air_front2_stage2",
+        "supply_front1_stage8"
+      ],
+      "verified_bottlenecks": {
+        "supply_front2_stage7": {
+          "verified": true,
+          "evidence": "252턴 우한 수운·정저우 철도 시간차 봉쇄의 작전계획 검토 성공·사용자 승인 기준에 따라 정저우/우한 적용조건 충족",
+          "source_event": "china-chokepoint-plan252",
+          "grade": "성공",
+          "verification_basis": "사용자 승인: 작전계획 논의 성공 이상으로 적용조건 충족"
+        },
+        "supply_front1_stage8": {
+          "verified": true,
+          "evidence": "252턴 우한 수운·정저우 철도 시간차 봉쇄의 작전계획 검토 성공·사용자 승인 기준에 따라 정저우/우한 적용조건 충족",
+          "source_event": "china-chokepoint-plan252",
+          "grade": "성공",
+          "verification_basis": "사용자 승인: 작전계획 논의 성공 이상으로 적용조건 충족"
+        }
+      },
+      "source_turn": 251,
+      "automatic": true
+    }
+  ]
 }

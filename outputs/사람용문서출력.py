@@ -35,6 +35,16 @@ def render_scoreboard(s):
     return '\n'.join(lines)+'\n'
 
 def render_modifiers(s):
+    if s.get('capacity_registry'):
+        lines=['# 보정치 — 자동 적용 역량','','긍정/부정 각각: 0개0 · 1~3개1 · 4~6개2 · 7~10개3 · 11~15개4 · 16개 이상5. 최종값=긍정−부정. 개별·사건 합계 −5~+5.','','새 사건은 유형 대응표로 자동 적용. 기존 explicit_bonuses는 공개된 사건·장기사업 호환 스냅샷이며 중복 가산하지 않습니다.','','| 역량 | 긍정 구성 | 부정 구성 | 최종 보정 |','|---|---:|---:|---:|']
+        for b in s['capacity_registry']:
+            lines.append(f"| {b['keyword']} | {b['component_count']} | {b['negative_component_count']} | {b['bonus']:+} |")
+        for b in s['capacity_registry']:
+            lines+=['','## '+b['keyword'],'']+['- 긍정: '+c for c in b['components']]+['- 부정: '+c for c in b['negative_components']]
+        lines+=['','## 별도 조건부 항목','']
+        for b in s.get('capacity_conditionals',[]):
+            lines+=['### '+b['keyword'],'',b['scope']]+['- '+c for c in b['components']]
+        return '\n'.join(lines)+'\n'
     compression=s['rules']['capacity_bonus_system']['compression']
     bands=' / '.join(f'{band}개 +{value}' for band,value in compression['component_bands'].items())+'.'
     lines=['# 보정치 — 역량별 구성·점수','','현존 복구 목록을 바탕으로 사용자 승인한 새 분류입니다. 과거 전체 목록의 완전 복원은 아닙니다. 확정된 과거 판정 결과는 소급 변경하지 않습니다.','',bands,'',f'개별 역량 상한 +{compression["individual_cap"]}, 판정당 명시 역량 합계 상한 +{compression["event_cap"]}. 국정·파벌·황권은 별도입니다. 한 보정치는 한 역량에만 편입하고 삭제·옛 명칭·통폐합 하위명·조약 조항은 중복 집계하지 않습니다. 구성 변경 시에만 점수를 갱신하며 평소에는 명시한 역량의 저장점수만 조회합니다.','','| 역량 | 보정치 수 | 보정 |','|---|---:|---:|']

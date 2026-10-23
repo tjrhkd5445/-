@@ -12,6 +12,9 @@ def inspect(root=None,stage='recovery',state=None,judgments=None):
     if type(s['national']['현금']) is not int:errors.append('현금은 정수')
     if not 0<=s['reserve']['score']<=5:errors.append('준비금 범위 오류')
     if s['last_completed_turn']>s['period']['turn']:errors.append('완료턴이 현재턴보다 큼')
+    from 사건역량 import validate_registry
+    try:validate_registry(s)
+    except (ValueError,KeyError) as exc:errors.append('자동 역량 원장: '+str(exc))
     rows=judgments or []
     # 복구본 전체 대조는 요청 시만. 게임 중에는 이번 변경 결과만 검사한다.
     if stage=='recovery':rows=[j for l in s['ledger'].values() for j in l['judgments']]
@@ -26,6 +29,7 @@ def inspect(root=None,stage='recovery',state=None,judgments=None):
             if other['final']!=other['die']+other['bonus_sum']:errors.append(j['id']+' 상대 최종값 오류')
         if j.get('adopted_choice'):
             expected={'실패':'성공','대실패':'대성공','초실패':'초성공'}.get(j['grade'],j['grade'])
+            if j.get('capacity_rule_version')==1:expected=j['grade']
             if j.get('applied_grade')!=expected:errors.append(j['id']+' 채택 효과등급 오류')
     if stage=='recovery':
         for p in s['portraits']:

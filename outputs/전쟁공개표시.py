@@ -4,6 +4,8 @@ from 출력틀 import fill
 GRADES=('대실패','실패','성공','대성공')
 
 def choice_details(state,event,choice):
+    if event.get('capacity_contract'):
+        return event['capacity_contract']['choices'][event['choices'].index(choice)]['war_display']
     if event.get('event_kind')!='war' or event.get('completion_check') or event.get('event_type')=='completion':return ''
     from 전쟁전술 import select
     tactic=select(state,event,choice)

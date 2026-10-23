@@ -143,6 +143,8 @@ class TurnProcessor:
                     for choice in event['choices']:
                         for derived in ('proposer','mode','difficulty','opposition','numeric_effect','basis'):
                             choice.pop(derived,None)
+                from 사건역량 import freeze
+                for event in events:freeze(s,event)
                 s['current_events']=events;rt['prepared_events_signature']=key;rt['type_rolls']=draws.values
                 s['period']['phase']='선택 대기';s['ledger'][f'turn{turn}']['status']='선택 대기'
                 self._validate_report_state(s,True)
@@ -159,9 +161,15 @@ class TurnProcessor:
                 validate_events(s,s['current_events'])
                 rt.pop('preview',None)
             if rt.get('preview'):raise ValueError('확정 계산 대기 중인 명령을 덮어쓸 수 없음')
+            from 사건역량 import freeze_action
+            actions=copy.deepcopy(actions)
+            for action in actions:
+                event=next((e for e in s['current_events'] if e['id']==action['event_id']),None)
+                if event:freeze_action(s,event,action)
+            key=digest(actions)
             validate_actions(s,actions)
             rt['pending']={'actions':copy.deepcopy(actions),'signature':key,'base_fingerprint':state_fingerprint(s,actions)};self.save(s)
-            return {'status':'판정 입력 확정','count':len(actions)}
+            return {'status':'판정 입력 확정','count':len(actions),'free_action_conditions':[{'event_id':a['event_id'],'choice':a['choice'],'fixed_conditions':a['capacity_override']} for a in actions if a.get('capacity_override')]}
     def compute(self):
         with self.locked():
             s=self.load();rt=s.get('runtime',{});pending=rt.get('pending')
@@ -218,7 +226,7 @@ class TurnProcessor:
                 if endurance_changes:ledger['war_endurance_decay']=endurance_changes
             self._check(result,rows)
             self._validate_report_state(result,False)
-            self.save(result);self._documents(result,'explicit_bonuses' in preview['updates'])
+            self.save(result);self._documents(result,'explicit_bonuses' in preview['updates'] or 'capacity_registry' in preview['updates'])
             self._certify_report(False)
             return {'status':'로컬 저장·보고 본문 검수 완료','ids':rr['last_judgment_ids'],'turn_complete':complete,
                     'backup_status':'원격 백업 미검수','next_step':'커밋·푸시 후 backup_verify·deliver_report. 판정 재실행 불필요.'}

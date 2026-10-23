@@ -85,6 +85,11 @@ def expected_effect(state,event,choice):
     return ' · '.join(parts)
 
 def choice_display(state,event,choice):
+    if event.get('capacity_contract'):
+        from 사건역량 import validate
+        validate(event)
+        index=event['choices'].index(choice)
+        return dict(event['capacity_contract']['choices'][index]['display'])
     person=next(p for p in state['portraits'] if p['name']==choice['proposer_name'])
     basis=choice['bonus_basis'];kind=event['interaction_type'];war=is_war(event)
     if kind=='nonopposed':
@@ -111,6 +116,12 @@ def actual_opponent_bonus(state,event):
     """실제 판정과 같은 기준으로 상대 보정만 조회. 주사위·우리 난이도는 제외."""
     from 판정지원 import mechanical_basis,named_bonuses
     actual=event['actual_opponent']
+    if event.get('capacity_contract'):
+        fixed=event['capacity_contract']['opponent'];parts={**fixed['basic'],**fixed['modifiers']}
+        operation=event['capacity_contract']['choices'][0].get('operation')
+        if operation and operation['applied_to']=='enemy':parts['작전 보정']=operation['total']
+        total=sum(parts.values())
+        return {'components':parts,'total':total,'labels':', '.join(parts) or '없음','values_text':' '.join(f'{v:+g}' for v in parts.values()) or '+0','total_text':f'{total:+g}점'}
     parts=mechanical_basis(state,actual['bonus_basis'],event)
     reviews=actual.get('bonus_review',[])
     if reviews:

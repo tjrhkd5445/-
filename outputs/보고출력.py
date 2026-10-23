@@ -117,6 +117,8 @@ def render_events(state,events=None):
             rendered=fill('choice',number=i,cost_period=cost_period_display(c),**{k:cell(v) for k,v in choice_display(state,e,c).items()})
             from 전쟁공개표시 import choice_details
             rendered+=choice_details(state,e,c)
+            from 사건역량 import display as capacity_display
+            rendered+=capacity_display(e,i)
             validate_choice_heading(state,c,i,rendered)
             choices.append(rendered)
         actual=e.get('actual_opponent')
@@ -124,6 +126,8 @@ def render_events(state,events=None):
         if actual:
             summary=actual_opponent_bonus(state,e)
             opponent=fill('actual_opponent',**{k:cell(actual[k]) for k in ['name','failure_effect']},bonuses=cell(summary['labels']),bonus_values=cell(summary['values_text']),bonus_total=cell(summary['total_text']))
+        if e.get('capacity_contract'):
+            opponent+='<br><br>발생 근거: '+cell(e['occurrence_basis'])+'<br>판정 범위: '+cell(e['resolution_scope'])
         content=fill('event',title=cell(e['title']),speech=cell(e['speech']),choices='<br><br>'.join(choices),actual_opponent=opponent)
         rows.append((person(state,e['reporter']),content))
     return table(rows,'보고 및 선택지')
