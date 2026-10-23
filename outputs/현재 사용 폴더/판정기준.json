@@ -11166,6 +11166,15 @@
       },
       "advance_limits": "신중 진군 최대1·후퇴 최대1, 균형/돌파 진군·후퇴 최대2단계. 진군은 남은 단계·후퇴는 이미 확보한 단계까지만.",
       "unchanged": "전술 보정+2/0/−2·전술별6등급 손실률·작은 교전병력 분모·지속력·회복·후속 적 합류 유지"
+    },
+    "remote_backup_verification": {
+      "required": true,
+      "scope": "턴 결과 및 규정 변경 완료 조건",
+      "local_check": "왕실.md 제외 미커밋·미추적 변경 없음",
+      "remote_check": "현재 브랜치·로컬 HEAD를 실제 origin refs/heads 브랜치와 ls-remote로 직접 대조·로컬 추적참조만으로 통과 금지",
+      "delivery_gate": "턴처리.deliver_report는 본문 검수 후 원격 백업 검수 통과 시에만 전달",
+      "failure": "로컬 저장과 원격 백업 미완료 구분·판정 재실행 금지·커밋/푸시/backup_verify만 재시도",
+      "receipt": "백업 검수는 읽기 전용·자기참조 방지를 위해 검수기록 파일을 추가 생성하지 않음"
     }
   },
   "explicit_bonuses": [

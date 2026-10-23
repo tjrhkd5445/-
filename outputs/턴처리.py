@@ -220,7 +220,8 @@ class TurnProcessor:
             self._validate_report_state(result,False)
             self.save(result);self._documents(result,'explicit_bonuses' in preview['updates'])
             self._certify_report(False)
-            return {'status':'저장·보고 본문 검수 완료','ids':rr['last_judgment_ids'],'turn_complete':complete}
+            return {'status':'로컬 저장·보고 본문 검수 완료','ids':rr['last_judgment_ids'],'turn_complete':complete,
+                    'backup_status':'원격 백업 미검수','next_step':'커밋·푸시 후 backup_verify·deliver_report. 판정 재실행 불필요.'}
     def _validate_report_state(self,state,start_report=False):
         from 보고전달검수 import validate_body
         validate_body(state,self.report(start_report,_state=state),start_report)
@@ -230,6 +231,16 @@ class TurnProcessor:
         try:certify(self,start_report)
         except Exception as exc:
             raise RuntimeError('원장 저장 완료·보고 본문 검수 미완료. report로 재생성·검수 필요: '+str(exc)) from exc
+
+    def verify_backup(self):
+        from 백업검수 import verify
+        return verify(self.root)
+
+    def deliver_report(self):
+        from 보고전달검수 import verify
+        body=verify(self)
+        self.verify_backup()
+        return body
 
     def report(self,start_report=False,turn=None,_state=None):
         from 보고출력 import render_start,render_results,automatic_reports
@@ -244,11 +255,11 @@ class TurnProcessor:
         return render_results(s,report_turn,judgment_ids=ids)+japan_report(s['ledger'].get(f'turn{report_turn}',{}).get('japan_fronts',[]))
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('mode',choices=['status','start','report','deliver_report','validate','prepare','compute','commit','sync','review_projects','declare_war','register_war_plan']);p.add_argument('--root');p.add_argument('--start-report',action='store_true');p.add_argument('--turn',type=int);p.add_argument('--input');p.add_argument('--detail',action='store_true');a=p.parse_args();t=TurnProcessor(a.root)
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['status','start','report','deliver_report','validate','backup_verify','prepare','compute','commit','sync','review_projects','declare_war','register_war_plan']);p.add_argument('--root');p.add_argument('--start-report',action='store_true');p.add_argument('--turn',type=int);p.add_argument('--input');p.add_argument('--detail',action='store_true');p.add_argument('--backup',action='store_true');a=p.parse_args();t=TurnProcessor(a.root)
     try:
         if a.mode in ('report','deliver_report'):
             from 보고전달검수 import certify,verify
-            body=certify(t,a.start_report,a.turn) if a.mode=='report' else verify(t)
+            body=certify(t,a.start_report,a.turn) if a.mode=='report' else t.deliver_report()
             print(body,end='');return
         if a.mode=='status':
             s=t.load();rt=s.get('runtime',{})
@@ -256,6 +267,8 @@ def main():
             value={'period':s['period'],'last_completed_turn':s['last_completed_turn'],'next_step':next_step,'remaining_events':[e['id'] for e in s['current_events']]}
         elif a.mode=='validate':
             t._check(t.load());value={'status':'현재 상태 검수 통과'}
+            if a.backup:value['backup']=t.verify_backup()
+        elif a.mode=='backup_verify':value=t.verify_backup()
         elif a.mode in ['prepare','commit','review_projects','declare_war','register_war_plan']:value=getattr(t,a.mode)(json.loads(Path(a.input).read_text()) if a.input else {})
         else:value=getattr(t,a.mode)()
         if a.mode=='compute' and not a.detail:value={'status':'계산 완료·저장 대기','results':[{'id':j['id'],'grade':j['grade']} for j in value['judgments']]}
