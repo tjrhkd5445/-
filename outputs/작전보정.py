@@ -133,13 +133,22 @@ def calculate(state,event,choice=None):
     if enemy is None:enemy=project.get('enemy_national_scores')
     if enemy is None:raise ValueError('적 군종 국정점수 추정 등록 필요')
     scores={'player':state['national'],'enemy':enemy};available={s:air_available(state,project,stage,s) for s in ('player','enemy')} if '공군' in stage['military_fields'] else {}
+    quality_rule=state['rules'].get('war_operational_quality_sum',{})
+    use_sum=bool(quality_rule) and state['period']['turn']>=quality_rule['effective_from_turn']
     fields=[f for f in stage['military_fields'] if f!='공군' or any(available.values())]
+    if use_sum:
+        fields=[f for f in fields if f!='해군' or any(
+            int(n*stage['forces'][s]['equipment_readiness']['ships'])>0
+            for s in ('player','enemy') for n in stage['forces'][s]['ships'].values())]
     gaps={}
     for f in fields:
         a=0 if f=='공군' and not available[side] else tier(scores[side][f])
         d=0 if f=='공군' and not available[defender] else tier(scores[defender][f])
         gaps[f]=a-d
     equipment=sum(gaps.values())/len(gaps) if gaps else 0
+    if use_sum:
+        cap=quality_rule['total_cap']
+        equipment=max(-cap,min(cap,sum(gaps.values())))
     from 방어병력 import current_personnel
     personnel=personnel_modifier(current_personnel(project,stage,side),current_personnel(project,stage,defender)) if '육군' in stage['military_fields'] else 0
     terrain=stage['terrain']['attacker_modifier']
