@@ -52,6 +52,9 @@ def render_sections(state,source):
             objectives=[st['objective'] for st in front.get('stages',[]) if st['number'] in completed]
             if objectives:endrows.append([front.get('label','전선')+' 최종 확보 목표',objectives])
     peacerows=[[turn,event.get('title',''),j['grade'],j.get('speech','')] for turn,event,j in peace]
+    agreement=state.get('armistice_agreements',{}).get(source.get('armistice_agreement_id'))
+    if agreement:
+        peacerows.append([agreement['signed']['turn'],agreement['name'],agreement['status'],' / '.join(agreement['clauses'])])
     parts=[]
     if endrows:parts.append(table('confirmed_war_end',endrows))
     if peacerows:parts.append(table('confirmed_peace_records',peacerows))

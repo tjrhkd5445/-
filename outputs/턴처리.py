@@ -227,6 +227,9 @@ class TurnProcessor:
                 from 전쟁지속력 import end_quarter as endurance_end_quarter
                 endurance_changes=endurance_end_quarter(result)
                 if endurance_changes:ledger['war_endurance_decay']=endurance_changes
+                from 휴전협정 import end_quarter as armistice_end_quarter
+                expiries=armistice_end_quarter(result)
+                if expiries:ledger['armistice_expiries']=expiries
             self._check(result,rows)
             self._validate_report_state(result,False)
             self.save(result);self._documents(result,'explicit_bonuses' in preview['updates'] or 'capacity_registry' in preview['updates'])

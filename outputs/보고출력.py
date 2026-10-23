@@ -103,7 +103,7 @@ def automatic_reports(records):
     labels={'tank':'전차','fighter':'전투기','bomber':'폭격기','destroyer':'구축함','cruiser':'순양함','battleship':'전함'}
     for record in records:
         r=dict(record);kind=r.get('kind')
-        if kind=='war_lessons':
+        if kind in ('war_lessons','armistice'):
             completions.append(r);continue
         if kind not in ['completion','production','foreign_growth','periodic']:continue
         if kind=='completion':
@@ -149,6 +149,8 @@ def render_events(state,events=None):
     return table(rows,'보고 및 선택지')
 
 def render_completion(state,record):
+    if record.get('kind')=='armistice':
+        return table([(person(state,record['reporter']),'“'+cell(record['speech'])+'”<br><br>'+'<br>'.join(str(i)+'. '+cell(c) for i,c in enumerate(record['clauses'],1)))],'협정 체결 — '+cell(record['title']))
     if record.get('kind')=='war_lessons':
         lines=[]
         for row in record['evaluation']:

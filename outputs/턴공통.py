@@ -33,7 +33,7 @@ def reporter(state,office):
 
 def state_fingerprint(state,actions=None):
     # 적용판단과 숫자 변경 감지를 분리한다. 사용한 역량만 확인하고 구성목록/사진은 제외.
-    keys=['period','national','reserve','factions','foreign','score_change_carry','projects','production','cash_system','annual_context','military_inventory_report','rules','current_events','peace_state','scheduled_events','aircraft_operations','capacity_registry','capacity_component_history']
+    keys=['period','national','reserve','factions','foreign','score_change_carry','projects','production','cash_system','annual_context','military_inventory_report','rules','current_events','peace_state','scheduled_events','aircraft_operations','capacity_registry','capacity_component_history','armistice_agreements']
     actions=actions if actions is not None else state.get('runtime',{}).get('pending',{}).get('actions',[])
     named=set();people=set()
     def collect(value):
