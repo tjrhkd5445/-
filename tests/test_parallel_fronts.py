@@ -19,6 +19,7 @@ class ParallelFronts(unittest.TestCase):
         # 이 검사는 전술 도입 전 기본 진군 규칙을 검증한다.
         self.s['rules'].pop('war_tactics',None)
         self.s['rules'].pop('war_endurance_clock',None)
+        self.s['rules'].pop('war_tactical_casualties',None)
         c=declare(self.s,{'enemy':'중화민국','final_goal':self.template['final_goal']})
         payload={**self.template,'campaign_id':c['id'],'user_instruction':'승인한 두 전선 계획'}
         self.p=register_plan(self.s,payload)

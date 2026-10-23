@@ -93,7 +93,8 @@ def remove(state,p,f,side,count,permanent_fraction,kind):
 
 def battle(state,p,f,grade,tactic,before,after):
     rule=state['rules']['war_manpower'];stage=f['stages'][before];view={**p,**f};turn=state['period']['turn']
-    rates=list(rule['battle_rates'][grade])
+    from 전쟁손실 import rates as casualty_rates
+    rates=casualty_rates(state,p,grade,tactic)
     attacker=p.get('attacker_side','player');defender='enemy' if attacker=='player' else 'player'
     losses={};engaged={side:current(view,stage,side) for side in ('player','enemy')}
     basis=min(engaged.values())
@@ -131,5 +132,6 @@ def report(state,p):
         n=len(f['completed_stages']);view={**p,**f};stage=f['stages'][min(n,len(f['stages'])-1)]
         engaged=[current(view,stage,side) if n<len(f['stages']) else 0 for side in ('player','enemy')]
         lines.append(f"| {f['label']} | {f['manpower']['player']:,} | {f['manpower']['enemy']:,} | {engaged[0]:,} | {engaged[1]:,} |")
-    lines+=['','모집 다음분기 훈련·무장 완료 후 배정 전선에 즉시 합류.','사단 내부 지원은 정원 포함. 사단 외부 지원은 별도 신병에서 편성하며 세부 편제 미확정.','양측 동일: 전선 현존 병력에서 다른 거점·명시 후방 배치만 제외해 투입. 과거 단계별 계획은 투입 상한이 아님.','전투손실은 양측 중 적은 교전 병력 기준. 공격/방어: 대실패12/1%, 실패7/3%, 성공3/7%, 대성공1/12%. 전술·험지 손실률 가감 없음.','전투이탈30% 복귀불가, 나머지2·4분기 후 절반씩 복귀.','생존 방어군은 다음 방어선으로 이동하며70% 자동 소멸 없음.','중국 일본전구 신규 배분은 별도 인력계정으로 누적하며 기존 일본 간이D6 전황을 인원으로 환산하지 않는다.']
+    from 전쟁손실 import description as casualty_description
+    lines+=['','모집 다음분기 훈련·무장 완료 후 배정 전선에 즉시 합류.','사단 내부 지원은 정원 포함. 사단 외부 지원은 별도 신병에서 편성하며 세부 편제 미확정.','양측 동일: 전선 현존 병력에서 다른 거점·명시 후방 배치만 제외해 투입. 과거 단계별 계획은 투입 상한이 아님.',casualty_description(state),'전투이탈30% 복귀불가, 나머지2·4분기 후 절반씩 복귀.','생존 방어군은 다음 방어선으로 이동하며70% 자동 소멸 없음.','중국 일본전구 신규 배분은 별도 인력계정으로 누적하며 기존 일본 간이D6 전황을 인원으로 환산하지 않는다.']
     return '\n'.join(lines)

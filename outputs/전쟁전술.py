@@ -8,6 +8,8 @@ def select(state,event,choice=None):
     return dict(rule['profiles'][key],key=key)
 
 def outcome(tactic,grade):
+    from 전쟁손실 import movement_grade
+    grade=movement_grade(grade)
     if tactic is None:
         return {'대실패':(-1,2),'실패':(0,1),'성공':(1,0),'대성공':(2,0)}[grade]
     return tuple(tactic['outcomes'][grade])

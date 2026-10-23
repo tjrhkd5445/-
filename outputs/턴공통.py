@@ -251,7 +251,7 @@ def evaluate_case(state,event,action,draws):
     if is_war(e):
         from 판정지원 import war_grade
         from 전쟁계획 import settle_battle
-        g=war_grade(final-selected_opponent['final'])
+        g=war_grade(final-selected_opponent['final'],state)
         plan=c['effect_plan'];cost=plan.get('cash_cost',0)
         if cost:state,_=pay(state,cost,action.get('reserve_authorized',False),action.get('debt_authorized',False))
         ident=plan.get('war_project_id') or e.get('war_project_id')
@@ -309,7 +309,9 @@ def evaluate_case(state,event,action,draws):
        'opponents':opponents,'excluded_bonuses':excluded,'changes':changes,'sovereign_explicit':bool(action.get('sovereign')),
        'input_signature':digest(action),'office_display_at_turn':people[c['proposer_name']]['office_display'],'speech':f"폐하, {c['title']} 안의 처리 경과를 보고드립니다.",
        'cash_change':{'before':initial_cash,'after':state['national']['현금']},'reserve_change':{'before':initial_reserve,'after':state['reserve']['score']}}
-    if is_war(e):j.update(event_kind='war',result_rule='war_stage_v2',operation_modifier=operation)
+    if is_war(e):
+        from 전쟁손실 import active as tactical_losses_active
+        j.update(event_kind='war',result_rule='war_stage_v3' if tactical_losses_active(state) else 'war_stage_v2',operation_modifier=operation)
     if die_sides==20:j['dc']=c['dc']
     if selected_opponent:j.update(opponent_die=selected_opponent['die'],opponent_basic_bonuses=selected_opponent['basic_bonuses'],opponent_bonus_sum=selected_opponent['bonus_sum'],opponent_final=selected_opponent['final'],comparison_opponent_number=selected_opponent['option_number'])
     if e['interaction_type']=='policy_competition' and g not in SUCCESS:j.update(adopted_choice=adopted,applied_grade=applied,player_loss_applied=True)

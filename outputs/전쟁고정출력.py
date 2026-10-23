@@ -119,7 +119,8 @@ def render_overview(state,source,unified=False):
             total=stock.get(category) if kind is None else stock[category][kind]
             used=sum(f.get(category,0) if kind is None else f.get(category,{}).get(kind,0) for f in assigned.values())
             reserves.append([side,kind or category,total,used,total-used if total is not None else None])
-    rules=[['진군','전술별 결과대로 신중 최대1·균형 최대2·돌파 최대3단계, 남은 단계까지만. 사전 승인 제한 없음.'],['병력','양측 현존에서 다른 거점·명시 후방 배치만 제외.'],['손실','양측 중 적은 교전 병력 기준. 공격/방어 대실패12/1·실패7/3·성공3/7·대성공1/12%.'],['동원','공통 국정 산식과 훈련·군수 가동률 적용. 상세는 전쟁규칙.md 참조.']]
+    from 전쟁손실 import description as casualty_description
+    rules=[['진군','전술별 결과대로 신중 최대1·균형 최대2·돌파 최대3단계, 남은 단계까지만. 사전 승인 제한 없음.'],['병력','양측 현존에서 다른 거점·명시 후방 배치만 제외.'],['손실',casualty_description(state)],['동원','공통 국정 산식과 훈련·군수 가동률 적용. 상세는 전쟁규칙.md 참조.']]
     agreement=state.get('korea_japan_china_agreement250',{}) if plan else {}
     rules.extend([['협정명',agreement.get('name')],['통치·영향권',agreement.get('spheres')],['중립지대',agreement.get('neutral_zones')],['협정 조건',agreement.get('reciprocal_terms')],['후속 군사협의',agreement.get('working_level_settlement')]])
     budget=[['현재 현금',state['national']['현금']],['비상준비금',state['reserve']['score']],['저장된 비용 검토',plan.get('budget_review')],['집결기한(원계획)',plan.get('ready_by')]]

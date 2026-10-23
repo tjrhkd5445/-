@@ -12,13 +12,17 @@ def choice_details(state,event,choice):
     front=next((f for f in project.get('fronts',[]) if f['id']==event.get('front_id')),project)
     remaining=len(front['stages'])-event['stage_number']+1
     outcomes=[]
-    for grade in GRADES:
-        advance,loss=tactic['outcomes'][grade]
+    from 전쟁손실 import active,GRADES as SIX_GRADES
+    from 전쟁전술 import outcome
+    grades=SIX_GRADES if active(state) else GRADES
+    for grade in grades:
+        advance,loss=outcome(tactic,grade)
         advance=min(advance,remaining) if advance>0 else advance
         movement=f'{advance}단계 진군' if advance>0 else f'{-advance}단계 후퇴' if advance<0 else '유지'
         outcomes.append(f'{grade}: {movement}·지속력 −{loss}')
     rule=state['rules']['war_manpower']
-    rates=' · '.join(f'{g} {rule["battle_rates"][g][0]}/{rule["battle_rates"][g][1]}%' for g in GRADES)
+    table=state['rules']['war_tactical_casualties']['profiles'][tactic['key']] if active(state) else rule['battle_rates']
+    rates=' · '.join(f'{g} {table[g][0]}/{table[g][1]}%' for g in grades)
     return fill('war_choice_details',tactic=tactic['name'],modifier=f'{tactic["modifier"]:+}',outcomes='<br>'.join(outcomes),loss_rates=rates)
 
 def operation_details(op):

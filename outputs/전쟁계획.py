@@ -82,6 +82,8 @@ def finish_war(state,project,winner_side,reason):
         state['scheduled_events'].append({'id':ident,'turn':turn+1,'field':'외','event_kind':'special','title':project['enemy']+' 전쟁 강화협상','topics':['점령지','포로','배상금'],'war_project_id':project['id'],'interaction_type':'actual_opposition','peace_winner':winner,'demanding_side':winner,'war_result_locked':True})
 
 def advance(state,project_id,grade):
+    from 전쟁손실 import movement_grade
+    grade=movement_grade(grade)
     delta={'대실패':-1,'실패':0,'성공':1,'대성공':2}[grade]
     p=next((p for p in state['projects'] if p['id']==project_id and p['project_type']=='war_campaign'),None)
     if not p or p['status']!='진행 중':raise ValueError('진행 중인 전쟁프로젝트 필요')
@@ -97,14 +99,15 @@ def settle_battle(state,project_id,player_grade,front_id=None,tactic=None):
     if not project or project['status']!='진행 중':raise ValueError('진행 중인 전쟁프로젝트 필요')
     if project.get('fronts'):return settle_front_battle(state,project,front_id,player_grade,tactic)
     defender=project.get('attacker_side','player')=='enemy'
-    attacker_grade={'대성공':'대실패','성공':'실패','실패':'성공','대실패':'대성공'}[player_grade] if defender else player_grade
+    from 전쟁손실 import REVERSE,movement_grade
+    attacker_grade=REVERSE[player_grade] if defender else player_grade
     before=project.get('attacker_endurance',6)
     previous=len(project['completed_stages'])
     change=advance(state,project_id,attacker_grade)
     from 방어병력 import redistribute
     movement=redistribute(project,previous,len(project['completed_stages']))
     if defender:change['target']='적 공격 진척 단계'
-    after=max(0,before-{'대실패':2,'실패':1,'성공':0,'대성공':0}[attacker_grade])
+    after=max(0,before-{'대실패':2,'실패':1,'성공':0,'대성공':0}[movement_grade(attacker_grade)])
     project['attacker_endurance']=after
     if after==0:finish_war(state,project,'defender','공격자 전쟁지속력 소진')
     result=[change,{'target':('적 ' if defender else '우리 ')+'공격자 전쟁지속력','before':before,'after':after}]
@@ -169,7 +172,8 @@ def settle_front_battle(state,project,front_id,player_grade,tactic=None):
     before=len(f['completed_stages'])
     if before==len(f['stages']):raise ValueError('완료 전선은 전투사건 없음')
     defender=project.get('attacker_side','player')=='enemy'
-    grade={'대성공':'대실패','성공':'실패','실패':'성공','대실패':'대성공'}[player_grade] if defender else player_grade
+    from 전쟁손실 import REVERSE
+    grade=REVERSE[player_grade] if defender else player_grade
     from 전쟁전술 import outcome
     delta,loss=outcome(tactic,grade)
     from 전시인력 import active,battle

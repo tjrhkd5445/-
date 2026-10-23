@@ -7,6 +7,7 @@ from 전시인력 import battle,remove
 class RetreatRecovery(unittest.TestCase):
     def setUp(self):
         self.s=load()
+        self.s['rules'].pop('war_tactical_casualties',None)
         self.p=copy.deepcopy(next(p for p in self.s['projects'] if p.get('manpower')))
         self.f=self.p['fronts'][0]
         self.f['completed_stages']=[]

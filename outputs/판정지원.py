@@ -24,7 +24,10 @@ def grade(m,opposed=False,state=None,turn=None):
     great,superior=(4,8) if opposed else (5,10)
     return '초성공' if m>=superior else '대성공' if m>=great else '성공' if m>=0 else '실패' if m>-great else '대실패' if m>-superior else '초실패'
 
-def war_grade(margin):
+def war_grade(margin,state=None):
+    if state is not None:
+        from 전쟁손실 import active
+        if active(state):return grade(margin,opposed=True)
     return '대성공' if margin>=4 else '성공' if margin>=0 else '실패' if margin>-4 else '대실패'
 
 def difficulty_table(state):return dict(state['rules']['difficulty'])
@@ -116,7 +119,7 @@ def compare_war(state,event,player_basis,enemy_basis,player_reviews,enemy_review
     enemy_op=op['total'] if op['applied_to']=='enemy' else 0
     result=compare(player_die,sum(ours.values())+sum(own_named.values())+additional_budget_bonus+own_op+(tactic['modifier'] if tactic else 0),enemy_die,sum(enemy.values())+sum(enemy_named.values())+enemy_op,difficulty_adjustment)
     result['operation_modifier']=op
-    result['grade']=war_grade(result['margin'])
+    result['grade']=war_grade(result['margin'],state)
     result.update(player_basic_bonuses=ours,opponent_basic_bonuses=enemy,
                   player_named_bonuses=own_named,opponent_named_bonuses=enemy_named,
                   excluded_bonuses=own_excluded,opponent_excluded_bonuses=enemy_excluded)
