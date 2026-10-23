@@ -73,7 +73,7 @@ def render_current_rules(state):
     import copy
     from 전쟁고정출력 import table
     from 출력틀 import fill
-    keys=('war_parallel_fronts','war_tactics','war_manpower','mobilization_capacity','war_operation_modifier','war_equipment_difference','war_equipment_ratio','war_equipment_regrouping')
+    keys=('war_parallel_fronts','war_tactics','war_manpower','mobilization_capacity','war_operation_modifier','war_equipment_difference','war_equipment_ratio','war_equipment_regrouping','war_endurance_clock')
     rows=[]
     for k in keys:
         if k not in state['rules']:continue

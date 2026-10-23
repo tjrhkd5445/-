@@ -14,6 +14,9 @@ def declare(state,payload):
     filename=f"{state['period']['year']}년 {payload['enemy']}전쟁.md"
     if re.search(r'[\\/:*?"<>|]',filename):raise ValueError('전쟁 문서 파일명에 경로 문자 사용 금지')
     turn=state['period']['turn'];c={'id':f'war-{turn}','enemy':payload['enemy'],'final_goal':payload['final_goal'],'declaration_turn':turn,'plan_status':'단계표 등록 대기','player_role':role,'document_file':filename,'enemy_force_estimate':copy.deepcopy(payload.get('enemy_force_estimate',{}))}
+    from 전쟁지속력 import declaration_policy
+    policy=declaration_policy(state)
+    if policy:c['endurance_clock']=policy
     state['peace_state'].update(status='전쟁 중',campaign=c)
     for f in state.get('foreign',[]):
         if f['country']==payload['enemy']:f['attitude']=0
@@ -46,6 +49,8 @@ def register_plan(state,payload):
     validate_project(project);normalize_reviews(state,project['fixed_enemy_bonus_review'])
     from 방어병력 import deployment
     project['defender_deployment']=deployment(project)
+    from 전쟁지속력 import initialize as initialize_endurance
+    initialize_endurance(project,c)
     state['projects'].append(project)
     state['peace_state']['campaign']={'id':c['id'],'project_id':ident}
     return project
@@ -148,6 +153,8 @@ def register_front_plan(state,payload):
     from 방어병력 import deployment
     validate_project(project);normalize_reviews(state,project['fixed_enemy_bonus_review'])
     for f in fronts:f['defender_deployment']=deployment(front_view(project,f['id']))
+    from 전쟁지속력 import initialize as initialize_endurance
+    initialize_endurance(project,c)
     state['projects'].append(project);state['peace_state']['campaign']={'id':c['id'],'project_id':ident}
     return project
 

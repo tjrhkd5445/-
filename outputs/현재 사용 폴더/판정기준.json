@@ -10966,6 +10966,17 @@
       "aggregation": "군종별 운용능력 보정 차이 합산 후 -3~+3 제한",
       "participation": "육군은 육상전·해군은 실제 가동 함선지원·공군은 실제 출격 가능 항공지원이 있을 때만 반영",
       "history": "264턴 미판정 전투부터·과거 확정 결과 소급변경 금지"
+    },
+    "war_endurance_clock": {
+      "effective_from_turn": 264,
+      "activation": "규칙 승인 후 새로 선전포고한 전쟁부터 적용·현재 중국전쟁과 추가 전선 제외",
+      "initial_endurance": 100,
+      "quarterly_decay": 5,
+      "frequency": "분기 종료 시 전쟁 전체에 1회·전선 수 무관·미전투 분기도 적용",
+      "battle_losses": "기존 전술별 패배 감소량 유지·자동 감소와 별도 누적",
+      "victory_exemption": "최종 목표 완료 분기는 자동 감소 면제·전투 손실로 지속력0이면 기존 패전 우선",
+      "recovery": "승리 시 자동 회복 없음",
+      "snapshot": "선전포고 시 규칙 고정·진행 중 전쟁 소급 적용 금지"
     }
   },
   "explicit_bonuses": [
