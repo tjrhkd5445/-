@@ -192,7 +192,7 @@ def display(event,number):
     from 판정유형 import is_war
     if is_war(event):
         parts=[p for p in parts if not p.startswith('구성 기록 대상:')]
-        parts.append('전쟁 사건: 초성공·초실패에도 역량 구성 추가 없음')
+        parts.append('전투별 역량 구성 추가 없음. 초성공 +1·초실패 −1을 '+row['record_capacity']+' 전훈점수에 누적하며 종전 후 군종별 평가')
     else:parts.append('초성공 긍정 구성 1개 / 초실패 부정 구성 1개·구체 기록은 판정 후')
     return '<br><br>**사전 확정 조건**<br>'+'<br>'.join(parts)
 

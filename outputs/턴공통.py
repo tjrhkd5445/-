@@ -330,6 +330,9 @@ def evaluate_case(state,event,action,draws):
        'input_signature':digest(action),'office_display_at_turn':people[c['proposer_name']]['office_display'],'speech':f"폐하, {c['title']} 안의 처리 경과를 보고드립니다.",
        'cash_change':{'before':initial_cash,'after':state['national']['현금']},'reserve_change':{'before':initial_reserve,'after':state['reserve']['score']}}
     if is_war(e):
+        from 전훈평가 import from_judgment
+        lessons=from_judgment(state,e,j)
+        if lessons:j['war_lessons_entry']=lessons
         from 전쟁손실 import active as tactical_losses_active
         j.update(event_kind='war',result_rule='war_stage_v3' if tactical_losses_active(state) else 'war_stage_v2',operation_modifier=operation)
     if die_sides==20:j['dc']=c['dc']
@@ -380,7 +383,8 @@ def automatic_settlements(state,draws):
     from 상시생산 import evaluate_annual_production,unified_annual_output,production_reward_sides,settle_production_scores
     from 전시인력 import quarter
     quarter(state)
-    rows=[];period=state['period'];label=period_label(period);turn=period['turn'];q=period['quarter']
+    from 전훈평가 import process_due
+    rows=process_due(state);period=state['period'];label=period_label(period);turn=period['turn'];q=period['quarter']
     if q==1:
         state,changes=apply_foreign_annual_growth(state)
         rows.append({'id':f'foreign-growth-{period["year"]}','kind':'foreign_growth','reporter':reporter(state,'외무대신'),'speech':'폐하, 각국의 지난 한 해 국력 변화를 정리하여 보고드립니다.','changes':changes})

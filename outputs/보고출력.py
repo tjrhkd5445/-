@@ -89,6 +89,8 @@ def automatic_reports(records):
     labels={'tank':'전차','fighter':'전투기','bomber':'폭격기','destroyer':'구축함','cruiser':'순양함','battleship':'전함'}
     for record in records:
         r=dict(record);kind=r.get('kind')
+        if kind=='war_lessons':
+            completions.append(r);continue
         if kind not in ['completion','production','foreign_growth','periodic']:continue
         if kind=='completion':
             j=r['judgment'];base=' · '.join(f'{k} {v:+}' for k,v in j['player_basic_bonuses'].items())
@@ -133,6 +135,14 @@ def render_events(state,events=None):
     return table(rows,'보고 및 선택지')
 
 def render_completion(state,record):
+    if record.get('kind')=='war_lessons':
+        lines=[]
+        for row in record['evaluation']:
+            result=('긍정 구성 1개' if row['polarity']>0 else '부정 구성 1개' if row['polarity']<0 else '추가 없음')
+            text=cell(row['capacity'])+f": 초성공 {row['positive_battles']}회 · 초실패 {row['negative_battles']}회 → {row['score']:+} · {result}"
+            if row['component']:text+='<br>'+cell(row['component'])+f" · 보정 {row['bonus_before']:+}→{row['bonus_after']:+}"
+            lines.append(text)
+        return table([(person(state,record['reporter']),'“'+cell(record['speech'])+'”<br><br>'+'<br><br>'.join(lines))],'특별 사건 — '+cell(record['title']))
     """완료 여부·등급·수치·판정세부는 확정 입력만 사용한다."""
     content=fill('completion',**{k:cell(record[k]) for k in ['project','grade','speech','judgment','status','changes']})
     return table([(person(state,record['reporter']),content)],'완료 결과 보고')

@@ -76,6 +76,8 @@ def finish_war(state,project,winner_side,reason):
     if project.get('preparation_scope')=='china-war-planning250':
         for bonus in state['explicit_bonuses']:
             if bonus.get('keyword')=='중국전쟁':bonus['active']=False
+    from 전훈평가 import schedule as schedule_lessons
+    schedule_lessons(state,project)
     state['peace_state']['status']='전투 종료·강화협상 대기'
     ident=project['id']+'-peace'
     if not any(x.get('id')==ident for x in state['scheduled_events']):

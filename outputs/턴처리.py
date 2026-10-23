@@ -93,7 +93,7 @@ class TurnProcessor:
             result['recovery']['current_game_turn_advanced']=True
             result['runtime']={'revision':rt.get('revision',0)+1,'seed':pending['seed'],'work_items':work,'start_rolls':draws.values,'last_judgment_ids':[]}
             self._check(result,[x['judgment'] for x in automatic if 'judgment' in x]);self.save(result)
-            if automatic:self._documents(result)
+            if automatic:self._documents(result,any(r.get('kind')=='war_lessons' for r in automatic))
             return {'status':'시작 정산 완료·사건 입력 대기','work_items':work,'automatic_count':len(automatic)}
     def prepare(self,payload):
         with self.locked():
