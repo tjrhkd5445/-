@@ -76,6 +76,7 @@ def equipment_modifier(state,project,stage,attacker,defender):
 
 def validate_equipment_project(project):
     """배치 풀과 동시에 사용 가능한 양 전선 장비를 대조한다."""
+    if project.get('status')=='진행 중' and any(f.get('redeployed_to') for f in project.get('fronts',[])):raise ValueError('이관 완료 전선을 새 배속 검증 없이 재활성화할 수 없음')
     views=project.get('fronts') or [project]
     if project.get('fronts') and not project.get('equipment_pools'):raise ValueError('두 전선 장비 배분 풀 필요')
     pools=project.get('equipment_pools',{})
@@ -98,7 +99,7 @@ def validate_equipment_project(project):
                 models=f.get('aircraft_models',{})
                 for mission,label in [('fighter','전투기'),('bomber','폭격기')]:
                     if mission in models and (any(type(v) is not int or v<0 for v in models[mission].values()) or sum(models[mission].values())!=f['aircraft'].get(label,0)):raise ValueError('기종별 단계 배치 합계 불일치')
-                if pools and stage['number']>len(front.get('completed_stages',[])):
+                if pools and not front.get('redeployed_to') and stage['number']>len(front.get('completed_stages',[])):
                     pool=pools[side]['fronts'][front['id']]
                     if f['tanks']>pool['tanks']:raise ValueError('전선 전차 배분 초과')
                     for mission,counts in models.items():

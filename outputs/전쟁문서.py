@@ -24,6 +24,11 @@ def render_documents(state,source):
         extra+='\n\n## 전쟁4 후방 협공\n\n난창 이후 광둥 해안 잔여거점 → 광저우 → 사오관 순으로 전쟁3 후방을 확보한다. 담당 이전은 점령이 아니며 기존 진군 한도는 유지한다. 전쟁3이 먼저 확보한 거점은 제외한다.\n\n'
         extra+=table('rules',[[f"전쟁3 원{r['source_stage']} → 전쟁4 {r['attacking_stage']}",r['objective']+' · 담당 이전·미점령(실제 점령은 아래 확정 이력 참조)'] for r in rear.get('transfers',[])])
         if rear.get('captures'):extra+='\n\n'+table('rules',[[str(r['turn'])+'턴',r['objective']+' 확보'] for r in rear['captures']])
+    preparations=[p for p in state['projects'] if p.get('project_type')=='war_preparation' and p.get('source_project_id')==source['id']]
+    for preparation in preparations:
+        force=preparation['force']
+        extra+='\n\n## '+preparation['name']+'\n\n'+preparation['status']+'. 공격·점령은 미실행.\n\n'
+        extra+=table('rules',[['병력',force['personnel']],['전차',force['tanks']],['함선',force['ships']],['항공기',force['aircraft']],['목표',[st['objective'] for st in preparation['stages']]],['기존 전선','전선3·4 현 전력은 전선5로 이관. 원 전선의 기존 단계별 배치는 과거 기록.']])
     links=[[f['label'],f['basis_stage_links']] for f in source.get('fronts',[]) if f.get('basis_stage_links')]
     if links:
         from 전쟁고정출력 import table
