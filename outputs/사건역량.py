@@ -181,20 +181,8 @@ def display(event,number):
     validate(event);row=contract(event)['choices'][number-1]
     parts=['유형: '+' + '.join(row['types']), '자동 역량: '+' · '.join(f'{n} {v:+g}' for n,v in row['modifiers'].items()),
            '기본 보정: '+' · '.join(f'{n} {v:+g}' for n,v in row['basic'].items()),f"확정 합계 {row['total']:+g}",f"구성 기록 대상: {row['record_capacity']}"]
-    if contract(event)['sovereign_bonus']:parts.append(f"황권 선언 시 +{contract(event)['sovereign_bonus']}")
-    for g,outcome in row['outcomes'].items():
-        targets='·'.join(t['target'] for t in outcome['targets'])
-        effects=[]
-        for target,die in zip(outcome['targets'],outcome['dice']):
-            sign=target.get('success_sign',1) if g in SUCCESS else target.get('failure_sign',-1)
-            effects.append(target['target']+(f' {sign:+}×D{die}' if sign else ' 변동0'))
-        if effects:parts.append(g+': '+' · '.join(effects))
-    from 판정유형 import is_war
-    if is_war(event):
-        parts=[p for p in parts if not p.startswith('구성 기록 대상:')]
-        parts.append('전투별 역량 구성 추가 없음. 초성공 +1·초실패 −1을 '+row['record_capacity']+' 전훈점수에 누적하며 종전 후 군종별 평가')
-    else:parts.append('초성공 긍정 구성 1개 / 초실패 부정 구성 1개·구체 기록은 판정 후')
-    return '<br><br>**사전 확정 조건**<br>'+'<br>'.join(parts)
+    from 출력틀 import fill
+    return fill('capacity_conditions',types=parts[0],capacities=parts[1],basic=parts[2],total=parts[3],record=parts[4])
 
 
 def validate_registry(state):
