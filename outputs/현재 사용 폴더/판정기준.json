@@ -10,7 +10,7 @@
   "active_ledger_turn": 264,
   "score_ceiling": 500,
   "national": {
-    "황권": 408,
+    "황권": 409,
     "외교": 457,
     "민심": 484,
     "농림수산": 192,
@@ -19,7 +19,7 @@
     "육군": 316,
     "기술": 411,
     "해군": 283,
-    "교육": 371,
+    "교육": 373,
     "공군": 214
   },
   "reserve": {
@@ -30,7 +30,7 @@
   "factions": [
     {
       "name": "보수당",
-      "score": 26,
+      "score": 27,
       "kind": "political"
     },
     {
@@ -40,7 +40,7 @@
     },
     {
       "name": "친미파",
-      "score": 44,
+      "score": 43,
       "kind": "political"
     },
     {
@@ -333,11 +333,11 @@
   ],
   "score_change_carry": {
     "national": {
-      "황권": 0.5,
+      "황권": 0.25,
       "외교": 0.5,
       "민심": 0.75,
       "농림수산": 0,
-      "산업·상업": 0.0,
+      "산업·상업": 0.25,
       "육군": 0.0,
       "기술": 0.5,
       "해군": 0.5,
@@ -38771,6 +38771,293 @@
           "opponent_bonus_sum": 0,
           "opponent_final": 8,
           "comparison_opponent_number": 0
+        },
+        {
+          "id": "italy-sanctions264",
+          "field": "외",
+          "choice": 2,
+          "reporter": "서윤경",
+          "grade": "성공",
+          "interaction_type": "policy_competition",
+          "player_die": 3,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "산업·상업": 5,
+            "외교": 5,
+            "친미파": 3
+          },
+          "player_bonus_sum": 18,
+          "difficulty_adjustment": 0,
+          "player_final": 21,
+          "opponents": [
+            {
+              "option_number": 1,
+              "name": "윤태희",
+              "die": 2,
+              "basic_bonuses": {
+                "외교": 5,
+                "교육": 4,
+                "친소파": 3
+              },
+              "bonus_sum": 15,
+              "final": 17,
+              "political_faction": "친소파"
+            },
+            {
+              "option_number": 3,
+              "name": "이진아",
+              "die": 4,
+              "basic_bonuses": {
+                "민심": 5,
+                "외교": 5,
+                "보수당": 2
+              },
+              "bonus_sum": 17,
+              "final": 21,
+              "political_faction": "보수당"
+            }
+          ],
+          "excluded_bonuses": [],
+          "changes": [
+            {
+              "target": "산업·상업",
+              "before": 499,
+              "after": 499,
+              "change": 0
+            },
+            {
+              "target": "친미파",
+              "before": 44,
+              "after": 45
+            },
+            {
+              "target": "보수당",
+              "before": 26,
+              "after": 25
+            },
+            {
+              "target": "황권",
+              "before": 408,
+              "after": 408,
+              "change": 0
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "610b8951ff005e83172abc158ac0e6c480b491d389e82e8c91d1f78772a1db7a",
+          "office_display_at_turn": "재정대신·친미파",
+          "speech": "폐하, 제재와 관련된 국고계약의 대상·지급조건 확인안을 채택해 점검을 마쳤습니다.",
+          "cash_change": {
+            "before": 14,
+            "after": 14
+          },
+          "reserve_change": {
+            "before": 0,
+            "after": 0
+          },
+          "opponent_die": 4,
+          "opponent_basic_bonuses": {
+            "민심": 5,
+            "외교": 5,
+            "보수당": 2
+          },
+          "opponent_bonus_sum": 17,
+          "opponent_final": 21,
+          "comparison_opponent_number": 3,
+          "capacity_rule_version": 1,
+          "player_named_bonuses": {
+            "외교·조약·재외보호 역량": 3,
+            "통상·해외조달 역량": 2,
+            "재정·조세 역량": 0
+          }
+        },
+        {
+          "id": "relief-roster264",
+          "field": "정",
+          "choice": 2,
+          "reporter": "이진아",
+          "grade": "초성공",
+          "interaction_type": "actual_opposition",
+          "player_die": 7,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "민심": 5,
+            "외교": 5,
+            "보수당": 2
+          },
+          "player_bonus_sum": 15,
+          "difficulty_adjustment": 0,
+          "player_final": 22,
+          "opponents": [
+            {
+              "option_number": 0,
+              "name": "구휼 수탁기관 협의회",
+              "die": 1,
+              "basic_bonuses": {
+                "산업·상업": 5,
+                "교육": 4,
+                "친미파": 3
+              },
+              "bonus_sum": 12,
+              "final": 13,
+              "political_faction": "친미파"
+            }
+          ],
+          "excluded_bonuses": [
+            "통계·정책평가 역량",
+            "공공정보·언론 역량"
+          ],
+          "changes": [
+            {
+              "target": "교육",
+              "before": 371,
+              "after": 372,
+              "change": 1
+            },
+            {
+              "target": "보수당",
+              "before": 25,
+              "after": 26
+            },
+            {
+              "target": "친미파",
+              "before": 45,
+              "after": 44
+            },
+            {
+              "target": "황권",
+              "before": 408,
+              "after": 409,
+              "change": 1
+            },
+            {
+              "target": "사법·권리구제 역량 긍정 구성",
+              "before": 4,
+              "after": 5
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "fbd14db32edc3db768edb03c1d4da40071bcc4285dd4465567828db4e8bb7a5f",
+          "office_display_at_turn": "법무대신·보수당",
+          "speech": "폐하, 구휼 신청인의 본인기록 열람과 누락 이의절차를 확립했습니다. 수탁기관의 확인 생략 요구에 대응했습니다.",
+          "cash_change": {
+            "before": 14,
+            "after": 14
+          },
+          "reserve_change": {
+            "before": 0,
+            "after": 0
+          },
+          "opponent_die": 1,
+          "opponent_basic_bonuses": {
+            "산업·상업": 5,
+            "교육": 4,
+            "친미파": 3
+          },
+          "opponent_bonus_sum": 12,
+          "opponent_final": 13,
+          "comparison_opponent_number": 0,
+          "capacity_rule_version": 1,
+          "player_named_bonuses": {
+            "구휼·사회보장 역량": 1,
+            "사법·권리구제 역량": 2
+          },
+          "capacity_component_record": {
+            "event_id": "relief-roster264",
+            "executed_choice": 2,
+            "capacity": "사법·권리구제 역량",
+            "grade": "초성공",
+            "component": "relief-roster264: 신청인 열람·이의절차 확인 — 집행 성과",
+            "polarity": 1,
+            "before": 2,
+            "after": 2
+          }
+        },
+        {
+          "id": "food-origin264",
+          "field": "경",
+          "choice": 2,
+          "reporter": "이진아",
+          "grade": "성공",
+          "interaction_type": "actual_opposition",
+          "player_die": 6,
+          "die_sides": 10,
+          "player_basic_bonuses": {
+            "민심": 5,
+            "교육": 4,
+            "보수당": 2
+          },
+          "player_bonus_sum": 15,
+          "difficulty_adjustment": 0,
+          "player_final": 21,
+          "opponents": [
+            {
+              "option_number": 0,
+              "name": "수입식료품 협의회",
+              "die": 8,
+              "basic_bonuses": {
+                "산업·상업": 5,
+                "기술": 5,
+                "친미파": 3
+              },
+              "bonus_sum": 13,
+              "final": 21,
+              "political_faction": "친미파"
+            }
+          ],
+          "excluded_bonuses": [
+            "교육·인력양성 역량"
+          ],
+          "changes": [
+            {
+              "target": "교육",
+              "before": 372,
+              "after": 373,
+              "change": 1
+            },
+            {
+              "target": "보수당",
+              "before": 26,
+              "after": 27
+            },
+            {
+              "target": "친미파",
+              "before": 44,
+              "after": 43
+            },
+            {
+              "target": "황권",
+              "before": 409,
+              "after": 409,
+              "change": 0
+            }
+          ],
+          "sovereign_explicit": false,
+          "input_signature": "44ae6080a3a8ef64bdb763d1c31a02cac49b59a73d973b715d039fe2d5ceeb8c",
+          "office_display_at_turn": "법무대신·보수당",
+          "speech": "폐하, 식료품 표시책임과 구매자 신고·구제절차를 확인하고 안내했습니다.",
+          "cash_change": {
+            "before": 14,
+            "after": 14
+          },
+          "reserve_change": {
+            "before": 0,
+            "after": 0
+          },
+          "opponent_die": 8,
+          "opponent_basic_bonuses": {
+            "산업·상업": 5,
+            "기술": 5,
+            "친미파": 3
+          },
+          "opponent_bonus_sum": 13,
+          "opponent_final": 21,
+          "comparison_opponent_number": 0,
+          "capacity_rule_version": 1,
+          "player_named_bonuses": {
+            "공정거래·소비자보호 역량": 1,
+            "사법·권리구제 역량": 2,
+            "공공정보·언론 역량": 1
+          }
         }
       ],
       "automatic": [],
@@ -39149,6 +39436,1840 @@
               "enemy": false
             }
           }
+        },
+        {
+          "id": "italy-sanctions264",
+          "field": "외",
+          "title": "역사·외교 — 국제연맹 대이탈리아 제재와 기존 거래 확인",
+          "topic_key": "italy-sanctions264",
+          "reporter": "윤태희",
+          "speech": "폐하, 에티오피아 침공과 관련한 국제연맹의 대이탈리아 제재가 발효됐습니다. 실제 적용범위와 우리 기존 거래·권리를 확인해야 합니다. 미확인 제재항목이나 국고 손실은 미리 확정하지 않겠습니다.",
+          "event_kind": "history",
+          "interaction_type": "policy_competition",
+          "choices": [
+            {
+              "proposer_name": "윤태희",
+              "title": "국제연맹 통보·기존 약정 적용범위 확인",
+              "speech": "폐하, 외교창구에서 제재 통보와 기존 약정의 적용범위를 확인하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "외교",
+                  "교육"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "외무대신",
+                "domain": "외교협상",
+                "basis": "외무부의 국제기구 통보·기존 약정 적용범위 확인"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "외교"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.italy_sanctions264",
+                    "value": "국제연맹 통보·기존 약정 적용범위 확인",
+                    "achievement": "국제연맹 통보·기존 약정 적용범위 확인"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              },
+              "activity_types": [
+                "외/조약·협정"
+              ],
+              "record_capacity": "외교·조약·재외보호 역량"
+            },
+            {
+              "proposer_name": "서윤경",
+              "title": "국고계약 대상·지급조건 확인",
+              "speech": "폐하, 국고계약 가운데 확인이 필요한 대상과 지급조건을 점검하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "산업·상업",
+                  "외교"
+                ],
+                "political_faction": "친미파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "재정대신",
+                "domain": "국고재정",
+                "basis": "재정부의 기존 국고계약·지급조건 점검"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "산업·상업"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.italy_sanctions264",
+                    "value": "국고계약 대상·지급조건 확인",
+                    "achievement": "국고계약 대상·지급조건 확인"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              },
+              "activity_types": [
+                "외/통상·제재",
+                "경/조세·국고"
+              ],
+              "record_capacity": "통상·해외조달 역량"
+            },
+            {
+              "proposer_name": "이진아",
+              "title": "민간 계약상 권리·이의절차 안내",
+              "speech": "폐하, 민간 계약상 권리와 적용 다툼 때의 이의절차를 확인해 안내하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "민심",
+                  "외교"
+                ],
+                "political_faction": "보수당",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "법무대신",
+                "domain": "계약법",
+                "basis": "법무부의 국제기구 조치 관련 민간 계약권리·이의절차 검토"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "민심"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.italy_sanctions264",
+                    "value": "민간 계약상 권리·이의절차 안내",
+                    "achievement": "민간 계약상 권리·이의절차 안내"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              },
+              "activity_types": [
+                "외/해외 국민·민간재산 보호",
+                "정/법률·권리구제"
+              ],
+              "record_capacity": "사법·권리구제 역량"
+            }
+          ],
+          "history_candidate_id": "history-19351118",
+          "activity_types": [
+            "외/국제기구·회의"
+          ],
+          "occurrence_basis": "폐하, 에티오피아 침공과 관련한 국제연맹의 대이탈리아 제재가 발효됐습니다. 실제 적용범위와 우리 기존 거래·권리를 확인해야 합니다. 미확인 제재항목이나 국고 손실은 미리 확정하지 않겠습니다.",
+          "resolution_scope": "기존 공개 선택지·상대·비용·보상 유지. 사용자 승인으로 외·정·경 세 사건만 새 활동역량 체계로 전환.",
+          "capacity_contract": {
+            "version": 1,
+            "published_turn": 264,
+            "choices": [
+              {
+                "display": {
+                  "proposer": "윤태희 외무대신·친소파",
+                  "title": "국제연맹 통보·기존 약정 적용범위 확인",
+                  "mode": "즉시",
+                  "difficulty": "보통·DC 없음",
+                  "opposition": "개별대항",
+                  "speech": "폐하, 외교창구에서 제재 통보와 기존 약정의 적용범위를 확인하겠습니다.",
+                  "basis": "외교·교육 / 친소파",
+                  "expected_effect": "외교 증가 작음 · 현금 0 · 친소파↔친미파·친소파↔보수당(최종 비교 상대와 이동) · 국제연맹 통보·기존 약정 적용범위 확인 달성"
+                },
+                "war_display": "",
+                "types": [
+                  "외/국제기구·회의",
+                  "외/조약·협정"
+                ],
+                "capacities": [
+                  "외교·조약·재외보호 역량"
+                ],
+                "modifiers": {
+                  "외교·조약·재외보호 역량": 3
+                },
+                "basic": {
+                  "외교": 5,
+                  "교육": 4,
+                  "친소파": 3
+                },
+                "difficulty": 0,
+                "record_capacity": "외교·조약·재외보호 역량",
+                "operation": null,
+                "tactic": null,
+                "cash_cost": 0,
+                "outcomes": {
+                  "초실패": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "외교"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  },
+                  "대실패": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "외교"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "실패": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "외교"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "성공": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "외교"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "대성공": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "외교"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "초성공": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "외교"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  }
+                },
+                "total": 15
+              },
+              {
+                "display": {
+                  "proposer": "서윤경 재정대신·친미파",
+                  "title": "국고계약 대상·지급조건 확인",
+                  "mode": "즉시",
+                  "difficulty": "보통·DC 없음",
+                  "opposition": "개별대항",
+                  "speech": "폐하, 국고계약 가운데 확인이 필요한 대상과 지급조건을 점검하겠습니다.",
+                  "basis": "산업·상업·외교 / 친미파",
+                  "expected_effect": "산업·상업 증가 작음 · 현금 0 · 친미파↔친소파·친미파↔보수당(최종 비교 상대와 이동) · 국고계약 대상·지급조건 확인 달성"
+                },
+                "war_display": "",
+                "types": [
+                  "외/국제기구·회의",
+                  "외/통상·제재",
+                  "경/조세·국고"
+                ],
+                "capacities": [
+                  "외교·조약·재외보호 역량",
+                  "통상·해외조달 역량",
+                  "재정·조세 역량"
+                ],
+                "modifiers": {
+                  "외교·조약·재외보호 역량": 3,
+                  "통상·해외조달 역량": 2,
+                  "재정·조세 역량": 0
+                },
+                "basic": {
+                  "산업·상업": 5,
+                  "외교": 5,
+                  "친미파": 3
+                },
+                "difficulty": 0,
+                "record_capacity": "통상·해외조달 역량",
+                "operation": null,
+                "tactic": null,
+                "cash_cost": 0,
+                "outcomes": {
+                  "초실패": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "산업·상업"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  },
+                  "대실패": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "산업·상업"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "실패": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "산업·상업"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "성공": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "산업·상업"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "대성공": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "산업·상업"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "초성공": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "산업·상업"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  }
+                },
+                "total": 18
+              },
+              {
+                "display": {
+                  "proposer": "이진아 법무대신·보수당",
+                  "title": "민간 계약상 권리·이의절차 안내",
+                  "mode": "즉시",
+                  "difficulty": "보통·DC 없음",
+                  "opposition": "개별대항",
+                  "speech": "폐하, 민간 계약상 권리와 적용 다툼 때의 이의절차를 확인해 안내하겠습니다.",
+                  "basis": "민심·외교 / 보수당",
+                  "expected_effect": "민심 증가 작음 · 현금 0 · 보수당↔친소파·보수당↔친미파(최종 비교 상대와 이동) · 민간 계약상 권리·이의절차 안내 달성"
+                },
+                "war_display": "",
+                "types": [
+                  "외/국제기구·회의",
+                  "외/해외 국민·민간재산 보호",
+                  "정/법률·권리구제"
+                ],
+                "capacities": [
+                  "외교·조약·재외보호 역량",
+                  "사법·권리구제 역량"
+                ],
+                "modifiers": {
+                  "외교·조약·재외보호 역량": 3,
+                  "사법·권리구제 역량": 2
+                },
+                "basic": {
+                  "민심": 5,
+                  "외교": 5,
+                  "보수당": 2
+                },
+                "difficulty": 0,
+                "record_capacity": "사법·권리구제 역량",
+                "operation": null,
+                "tactic": null,
+                "cash_cost": 0,
+                "outcomes": {
+                  "초실패": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  },
+                  "대실패": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "실패": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "성공": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "대성공": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "초성공": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  }
+                },
+                "total": 17
+              }
+            ],
+            "sovereign_bonus": 5,
+            "effect_rules": {
+              "improvement13": {
+                "national_dice": {
+                  "초실패": 6,
+                  "대실패": 4,
+                  "실패": 2,
+                  "성공": 2,
+                  "대성공": 4,
+                  "초성공": 6
+                },
+                "relation_dice": {
+                  "초실패": 3,
+                  "대실패": 2,
+                  "실패": 1,
+                  "성공": 1,
+                  "대성공": 2,
+                  "초성공": 3
+                },
+                "project_start_symmetric": {
+                  "version": 15,
+                  "order": [
+                    "schedule",
+                    "cash"
+                  ],
+                  "fixed_adjustments": {
+                    "초실패": 2,
+                    "대실패": 1,
+                    "실패": 0,
+                    "성공": 0,
+                    "대성공": 1,
+                    "초성공": 2
+                  }
+                },
+                "burden_reward_table": {
+                  "immediate_free": {
+                    "성공": 2,
+                    "대성공": 4,
+                    "초성공": 6
+                  },
+                  "immediate_paid": {
+                    "성공": 4,
+                    "대성공": 6,
+                    "초성공": 8
+                  },
+                  "loss": {
+                    "실패": 2,
+                    "대실패": 4,
+                    "초실패": 6
+                  }
+                },
+                "long_completion_reward_table": [
+                  {
+                    "min_quarters": 1,
+                    "max_quarters": 3,
+                    "성공": 4,
+                    "대성공": 6,
+                    "초성공": 8
+                  },
+                  {
+                    "min_quarters": 4,
+                    "max_quarters": 6,
+                    "성공": 6,
+                    "대성공": 8,
+                    "초성공": 10
+                  },
+                  {
+                    "min_quarters": 7,
+                    "max_quarters": null,
+                    "성공": 8,
+                    "대성공": 10,
+                    "초성공": 12
+                  }
+                ],
+                "recovery_note": "2026-10-18 사용자 승인 새 기준. 과거 결과 소급변경 없음. 장기 보상기간은 착수 확정기간, 실패손실 D2/D4/D6, 자동연장 없음."
+              },
+              "cash_reward_policy": {
+                "income_by_grade": {
+                  "초실패": 0,
+                  "대실패": 0,
+                  "실패": 0,
+                  "성공": 1,
+                  "대성공": 2,
+                  "초성공": 3
+                },
+                "application": "선택지 effect_plan.cash_reward:true·현금 주사위/감쇠 없음",
+                "costs": "공개 기본비용·추가예산은 기존대로 차감·현금 지출과 수입 별도 정산",
+                "burden_multiplier": false,
+                "expected_effect": "현금 +1~3·현금 소모와 구분",
+                "generation": "사건/선택지 생성 때 현금 보상도 고려·세금/관세/국영사업이익/사용료/임대료/배상금 등 관련 정책·분쟁에서 편성·매턴 무조건 편성 아님",
+                "generation_validation": "한 묶음에 현금 보상안이 있거나 cash_reward_considered:true 확인·별도 긴 검토문 작성 없음",
+                "recurring_income": "일회성 +1~3과 별개·금액과 지급 주기를 선택 전에 명시·자동 신설 없음",
+                "war": "전투에는 현금 보상 없음·강화협상 등 별도 사건에서만 가능",
+                "historical_results_unchanged": true,
+                "current_choices": "이미 공개한247턴 선택지는 임의 대체하지 않음"
+              }
+            },
+            "event_signature": "94a8ab844cab6feb5a85cc355ae0308be5ab2138a18f65a7d9a6d4f88024f0b4",
+            "seal": "c497a007fc08ffe0c50b843146a2d27228cf347f1d3ceb2b7cc41e364ae61110"
+          }
+        },
+        {
+          "id": "relief-roster264",
+          "field": "정",
+          "title": "정치 — 기존 구휼사업의 중복접수 확인",
+          "topic_key": "relief-roster264",
+          "reporter": "민서하",
+          "speech": "폐하, 구휼 수탁기관 협의회가 업무 부담을 이유로 기존 구휼사업의 중복접수 확인을 생략하게 해 달라고 요구합니다. 개인 자료를 무분별하게 공개하지 않고 접수와 배분기록을 확인해야 합니다.",
+          "event_kind": "general",
+          "interaction_type": "actual_opposition",
+          "choices": [
+            {
+              "proposer_name": "민서하",
+              "title": "지방관청 접수·배분기록 대조",
+              "speech": "폐하, 지방관청의 접수와 배분기록을 대조해 누락·중복을 확인하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "민심",
+                  "교육"
+                ],
+                "political_faction": "보수당",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "내무대신",
+                "domain": "지방행정",
+                "basis": "내무부의 기존 구휼 접수·배분 행정기록 대조"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "민심"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.relief_roster264",
+                    "value": "지방관청 접수·배분기록 대조",
+                    "achievement": "지방관청 접수·배분기록 대조"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              },
+              "activity_types": [
+                "정/행정"
+              ],
+              "record_capacity": "구휼·사회보장 역량"
+            },
+            {
+              "proposer_name": "이진아",
+              "title": "신청인 열람·이의절차 확인",
+              "speech": "폐하, 신청인의 본인기록 열람과 부당한 누락에 대한 이의절차를 확인하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "민심",
+                  "외교"
+                ],
+                "political_faction": "보수당",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "법무대신",
+                "domain": "권리구제절차",
+                "basis": "법무부의 신청인 기록열람·누락 이의절차 검토"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "교육"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.relief_roster264",
+                    "value": "신청인 열람·이의절차 확인",
+                    "achievement": "신청인 열람·이의절차 확인"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              },
+              "activity_types": [
+                "정/법률·권리구제"
+              ],
+              "record_capacity": "사법·권리구제 역량"
+            },
+            {
+              "proposer_name": "한도연",
+              "title": "부처·수탁기관 요청창구 조정",
+              "speech": "폐하, 담당 부처와 수탁기관의 기록 요청창구를 맞춰 확인 지연을 줄이겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "교육",
+                  "민심"
+                ],
+                "political_faction": "친소파",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "총리대신",
+                "domain": "부처조정",
+                "basis": "총리의 기존 구휼 담당부처·수탁기관 업무 연결"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "교육"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.relief_roster264",
+                    "value": "부처·수탁기관 요청창구 조정",
+                    "achievement": "부처·수탁기관 요청창구 조정"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              },
+              "activity_types": [
+                "정/행정"
+              ],
+              "record_capacity": "행정운영 역량"
+            }
+          ],
+          "actual_opponent": {
+            "name": "구휼 수탁기관 협의회",
+            "action": "업무 부담을 이유로 기존 사업의 중복접수 확인 생략 요구",
+            "failure_effect": "접수 누락·중복 확인과 배분기록 관리 후퇴",
+            "bonus_basis": {
+              "national_fields": [
+                "산업·상업",
+                "교육"
+              ],
+              "political_faction": "친미파"
+            }
+          },
+          "activity_types": [
+            "정/구휼·사회보장"
+          ],
+          "occurrence_basis": "폐하, 구휼 수탁기관 협의회가 업무 부담을 이유로 기존 구휼사업의 중복접수 확인을 생략하게 해 달라고 요구합니다. 개인 자료를 무분별하게 공개하지 않고 접수와 배분기록을 확인해야 합니다.",
+          "resolution_scope": "기존 공개 선택지·상대·비용·보상 유지. 사용자 승인으로 외·정·경 세 사건만 새 활동역량 체계로 전환.",
+          "capacity_contract": {
+            "version": 1,
+            "published_turn": 264,
+            "choices": [
+              {
+                "display": {
+                  "proposer": "민서하 내무대신·보수당",
+                  "title": "지방관청 접수·배분기록 대조",
+                  "mode": "즉시",
+                  "difficulty": "보통·DC 없음",
+                  "opposition": "실제대항",
+                  "speech": "폐하, 지방관청의 접수와 배분기록을 대조해 누락·중복을 확인하겠습니다.",
+                  "basis": "민심·교육 / 보수당",
+                  "expected_effect": "민심 증가 작음 · 현금 0 · 보수당↔친미파 · 지방관청 접수·배분기록 대조 달성"
+                },
+                "war_display": "",
+                "types": [
+                  "정/구휼·사회보장",
+                  "정/행정"
+                ],
+                "capacities": [
+                  "구휼·사회보장 역량",
+                  "행정운영 역량"
+                ],
+                "modifiers": {
+                  "구휼·사회보장 역량": 1,
+                  "행정운영 역량": 0
+                },
+                "basic": {
+                  "민심": 5,
+                  "교육": 4,
+                  "보수당": 2
+                },
+                "difficulty": 0,
+                "record_capacity": "구휼·사회보장 역량",
+                "operation": null,
+                "tactic": null,
+                "cash_cost": 0,
+                "outcomes": {
+                  "초실패": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  },
+                  "대실패": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "실패": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "성공": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "대성공": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "초성공": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  }
+                },
+                "total": 12
+              },
+              {
+                "display": {
+                  "proposer": "이진아 법무대신·보수당",
+                  "title": "신청인 열람·이의절차 확인",
+                  "mode": "즉시",
+                  "difficulty": "보통·DC 없음",
+                  "opposition": "실제대항",
+                  "speech": "폐하, 신청인의 본인기록 열람과 부당한 누락에 대한 이의절차를 확인하겠습니다.",
+                  "basis": "민심·외교 / 보수당",
+                  "expected_effect": "교육 증가 작음 · 현금 0 · 보수당↔친미파 · 신청인 열람·이의절차 확인 달성"
+                },
+                "war_display": "",
+                "types": [
+                  "정/구휼·사회보장",
+                  "정/법률·권리구제"
+                ],
+                "capacities": [
+                  "구휼·사회보장 역량",
+                  "사법·권리구제 역량"
+                ],
+                "modifiers": {
+                  "구휼·사회보장 역량": 1,
+                  "사법·권리구제 역량": 2
+                },
+                "basic": {
+                  "민심": 5,
+                  "외교": 5,
+                  "보수당": 2
+                },
+                "difficulty": 0,
+                "record_capacity": "사법·권리구제 역량",
+                "operation": null,
+                "tactic": null,
+                "cash_cost": 0,
+                "outcomes": {
+                  "초실패": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "교육"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  },
+                  "대실패": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "교육"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "실패": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "교육"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "성공": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "교육"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "대성공": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "교육"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "초성공": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "교육"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  }
+                },
+                "total": 15
+              },
+              {
+                "display": {
+                  "proposer": "한도연 총리대신·친소파",
+                  "title": "부처·수탁기관 요청창구 조정",
+                  "mode": "즉시",
+                  "difficulty": "보통·DC 없음",
+                  "opposition": "실제대항",
+                  "speech": "폐하, 담당 부처와 수탁기관의 기록 요청창구를 맞춰 확인 지연을 줄이겠습니다.",
+                  "basis": "교육·민심 / 친소파",
+                  "expected_effect": "교육 증가 작음 · 현금 0 · 친소파↔친미파 · 부처·수탁기관 요청창구 조정 달성"
+                },
+                "war_display": "",
+                "types": [
+                  "정/구휼·사회보장",
+                  "정/행정"
+                ],
+                "capacities": [
+                  "구휼·사회보장 역량",
+                  "행정운영 역량"
+                ],
+                "modifiers": {
+                  "구휼·사회보장 역량": 1,
+                  "행정운영 역량": 0
+                },
+                "basic": {
+                  "교육": 4,
+                  "민심": 5,
+                  "친소파": 3
+                },
+                "difficulty": 0,
+                "record_capacity": "행정운영 역량",
+                "operation": null,
+                "tactic": null,
+                "cash_cost": 0,
+                "outcomes": {
+                  "초실패": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "교육"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  },
+                  "대실패": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "교육"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "실패": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "교육"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "성공": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "교육"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "대성공": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "교육"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "초성공": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "교육"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  }
+                },
+                "total": 13
+              }
+            ],
+            "sovereign_bonus": 5,
+            "effect_rules": {
+              "improvement13": {
+                "national_dice": {
+                  "초실패": 6,
+                  "대실패": 4,
+                  "실패": 2,
+                  "성공": 2,
+                  "대성공": 4,
+                  "초성공": 6
+                },
+                "relation_dice": {
+                  "초실패": 3,
+                  "대실패": 2,
+                  "실패": 1,
+                  "성공": 1,
+                  "대성공": 2,
+                  "초성공": 3
+                },
+                "project_start_symmetric": {
+                  "version": 15,
+                  "order": [
+                    "schedule",
+                    "cash"
+                  ],
+                  "fixed_adjustments": {
+                    "초실패": 2,
+                    "대실패": 1,
+                    "실패": 0,
+                    "성공": 0,
+                    "대성공": 1,
+                    "초성공": 2
+                  }
+                },
+                "burden_reward_table": {
+                  "immediate_free": {
+                    "성공": 2,
+                    "대성공": 4,
+                    "초성공": 6
+                  },
+                  "immediate_paid": {
+                    "성공": 4,
+                    "대성공": 6,
+                    "초성공": 8
+                  },
+                  "loss": {
+                    "실패": 2,
+                    "대실패": 4,
+                    "초실패": 6
+                  }
+                },
+                "long_completion_reward_table": [
+                  {
+                    "min_quarters": 1,
+                    "max_quarters": 3,
+                    "성공": 4,
+                    "대성공": 6,
+                    "초성공": 8
+                  },
+                  {
+                    "min_quarters": 4,
+                    "max_quarters": 6,
+                    "성공": 6,
+                    "대성공": 8,
+                    "초성공": 10
+                  },
+                  {
+                    "min_quarters": 7,
+                    "max_quarters": null,
+                    "성공": 8,
+                    "대성공": 10,
+                    "초성공": 12
+                  }
+                ],
+                "recovery_note": "2026-10-18 사용자 승인 새 기준. 과거 결과 소급변경 없음. 장기 보상기간은 착수 확정기간, 실패손실 D2/D4/D6, 자동연장 없음."
+              },
+              "cash_reward_policy": {
+                "income_by_grade": {
+                  "초실패": 0,
+                  "대실패": 0,
+                  "실패": 0,
+                  "성공": 1,
+                  "대성공": 2,
+                  "초성공": 3
+                },
+                "application": "선택지 effect_plan.cash_reward:true·현금 주사위/감쇠 없음",
+                "costs": "공개 기본비용·추가예산은 기존대로 차감·현금 지출과 수입 별도 정산",
+                "burden_multiplier": false,
+                "expected_effect": "현금 +1~3·현금 소모와 구분",
+                "generation": "사건/선택지 생성 때 현금 보상도 고려·세금/관세/국영사업이익/사용료/임대료/배상금 등 관련 정책·분쟁에서 편성·매턴 무조건 편성 아님",
+                "generation_validation": "한 묶음에 현금 보상안이 있거나 cash_reward_considered:true 확인·별도 긴 검토문 작성 없음",
+                "recurring_income": "일회성 +1~3과 별개·금액과 지급 주기를 선택 전에 명시·자동 신설 없음",
+                "war": "전투에는 현금 보상 없음·강화협상 등 별도 사건에서만 가능",
+                "historical_results_unchanged": true,
+                "current_choices": "이미 공개한247턴 선택지는 임의 대체하지 않음"
+              }
+            },
+            "opponent": {
+              "basic": {
+                "산업·상업": 5,
+                "교육": 4,
+                "친미파": 3
+              },
+              "modifiers": {},
+              "total": 12
+            },
+            "event_signature": "74c268a4a9f1a608c4fe661ea7ab4cabffaf806dd9ab4a17faaa483051886a79",
+            "seal": "63d3529cc55b39c7357577a4483665d9786f712e28343ea1683a4e7fa3dc7a14"
+          }
+        },
+        {
+          "id": "food-origin264",
+          "field": "경",
+          "title": "경제 — 수입 식료품의 원산지·보관표시",
+          "topic_key": "food-origin264",
+          "reporter": "신유정",
+          "speech": "폐하, 수입식료품 협의회가 기존 재고 판매를 이유로 원산지와 보관 주의사항 표시를 생략하도록 요구합니다. 거래정보와 표시책임을 확인할 필요가 있습니다.",
+          "event_kind": "general",
+          "interaction_type": "actual_opposition",
+          "choices": [
+            {
+              "proposer_name": "신유정",
+              "title": "표시누락·오인광고 감독",
+              "speech": "폐하, 원산지·보관표시 누락과 오인광고를 감독하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "산업·상업",
+                  "민심"
+                ],
+                "political_faction": "보수당",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "공정거래감독관",
+                "domain": "시장감독",
+                "basis": "공정거래감독관의 식료품 거래표시·오인광고 감독"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "민심"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.food_origin264",
+                    "value": "표시누락·오인광고 감독",
+                    "achievement": "표시누락·오인광고 감독"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              },
+              "activity_types": [],
+              "record_capacity": "공정거래·소비자보호 역량"
+            },
+            {
+              "proposer_name": "이진아",
+              "title": "표시책임·구매자 구제절차 안내",
+              "speech": "폐하, 표시책임과 구매자 신고·구제절차를 안내하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "민심",
+                  "교육"
+                ],
+                "political_faction": "보수당",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "법무대신",
+                "domain": "권리구제절차",
+                "basis": "법무부의 거래표시 책임·구매자 권리구제 검토"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "교육"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.food_origin264",
+                    "value": "표시책임·구매자 구제절차 안내",
+                    "achievement": "표시책임·구매자 구제절차 안내"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              },
+              "activity_types": [
+                "정/법률·권리구제",
+                "정/공공정보·언론"
+              ],
+              "record_capacity": "공정거래·소비자보호 역량"
+            },
+            {
+              "proposer_name": "김서령",
+              "title": "유통기록·납품표시 기준 확인",
+              "speech": "폐하, 유통기록과 납품표시 기준을 확인하겠습니다.",
+              "bonus_basis": {
+                "national_fields": [
+                  "산업·상업",
+                  "기술"
+                ],
+                "political_faction": "보수당",
+                "cooperating_countries": [],
+                "cooperating_country_count": 0
+              },
+              "jurisdiction_review": {
+                "office": "농상공부대신",
+                "domain": "산업통상",
+                "basis": "농상공부의 수입품 유통기록·납품표시 관리"
+              },
+              "reward_kind": "immediate_free",
+              "difficulty_adjustment": 0,
+              "effect_plan": {
+                "stage": "immediate",
+                "targets": [
+                  {
+                    "domain": "national",
+                    "target": "산업·상업"
+                  }
+                ],
+                "cash_cost": 0,
+                "state_updates": [
+                  {
+                    "path": "recent_policy_results.food_origin264",
+                    "value": "유통기록·납품표시 기준 확인",
+                    "achievement": "유통기록·납품표시 기준 확인"
+                  }
+                ]
+              },
+              "burden_profile": {
+                "version": 1,
+                "types": [],
+                "points": 0,
+                "primary_reward_index": 0
+              },
+              "activity_types": [
+                "경/표준·품질"
+              ],
+              "record_capacity": "표준·품질관리 역량"
+            }
+          ],
+          "actual_opponent": {
+            "name": "수입식료품 협의회",
+            "action": "재고 판매를 이유로 원산지·보관 주의사항 표시 생략 요구",
+            "failure_effect": "거래정보·소비자 표시책임 확인 후퇴",
+            "bonus_basis": {
+              "national_fields": [
+                "산업·상업",
+                "기술"
+              ],
+              "political_faction": "친미파"
+            }
+          },
+          "activity_types": [
+            "경/거래·소비자보호"
+          ],
+          "occurrence_basis": "폐하, 수입식료품 협의회가 기존 재고 판매를 이유로 원산지와 보관 주의사항 표시를 생략하도록 요구합니다. 거래정보와 표시책임을 확인할 필요가 있습니다.",
+          "resolution_scope": "기존 공개 선택지·상대·비용·보상 유지. 사용자 승인으로 외·정·경 세 사건만 새 활동역량 체계로 전환.",
+          "capacity_contract": {
+            "version": 1,
+            "published_turn": 264,
+            "choices": [
+              {
+                "display": {
+                  "proposer": "신유정 공정거래감독관·보수당",
+                  "title": "표시누락·오인광고 감독",
+                  "mode": "즉시",
+                  "difficulty": "보통·DC 없음",
+                  "opposition": "실제대항",
+                  "speech": "폐하, 원산지·보관표시 누락과 오인광고를 감독하겠습니다.",
+                  "basis": "산업·상업·민심 / 보수당",
+                  "expected_effect": "민심 증가 작음 · 현금 0 · 보수당↔친미파 · 표시누락·오인광고 감독 달성"
+                },
+                "war_display": "",
+                "types": [
+                  "경/거래·소비자보호"
+                ],
+                "capacities": [
+                  "공정거래·소비자보호 역량"
+                ],
+                "modifiers": {
+                  "공정거래·소비자보호 역량": 1
+                },
+                "basic": {
+                  "산업·상업": 5,
+                  "민심": 5,
+                  "보수당": 2
+                },
+                "difficulty": 0,
+                "record_capacity": "공정거래·소비자보호 역량",
+                "operation": null,
+                "tactic": null,
+                "cash_cost": 0,
+                "outcomes": {
+                  "초실패": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  },
+                  "대실패": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "실패": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "성공": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "대성공": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "초성공": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "민심"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  }
+                },
+                "total": 13
+              },
+              {
+                "display": {
+                  "proposer": "이진아 법무대신·보수당",
+                  "title": "표시책임·구매자 구제절차 안내",
+                  "mode": "즉시",
+                  "difficulty": "보통·DC 없음",
+                  "opposition": "실제대항",
+                  "speech": "폐하, 표시책임과 구매자 신고·구제절차를 안내하겠습니다.",
+                  "basis": "민심·교육 / 보수당",
+                  "expected_effect": "교육 증가 작음 · 현금 0 · 보수당↔친미파 · 표시책임·구매자 구제절차 안내 달성"
+                },
+                "war_display": "",
+                "types": [
+                  "경/거래·소비자보호",
+                  "정/법률·권리구제",
+                  "정/공공정보·언론"
+                ],
+                "capacities": [
+                  "공정거래·소비자보호 역량",
+                  "사법·권리구제 역량",
+                  "공공정보·언론 역량"
+                ],
+                "modifiers": {
+                  "공정거래·소비자보호 역량": 1,
+                  "사법·권리구제 역량": 2,
+                  "공공정보·언론 역량": 1
+                },
+                "basic": {
+                  "민심": 5,
+                  "교육": 4,
+                  "보수당": 2
+                },
+                "difficulty": 0,
+                "record_capacity": "공정거래·소비자보호 역량",
+                "operation": null,
+                "tactic": null,
+                "cash_cost": 0,
+                "outcomes": {
+                  "초실패": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "교육"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  },
+                  "대실패": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "교육"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "실패": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "교육"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "성공": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "교육"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "대성공": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "교육"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "초성공": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "교육"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  }
+                },
+                "total": 15
+              },
+              {
+                "display": {
+                  "proposer": "김서령 농상공부대신·보수당",
+                  "title": "유통기록·납품표시 기준 확인",
+                  "mode": "즉시",
+                  "difficulty": "보통·DC 없음",
+                  "opposition": "실제대항",
+                  "speech": "폐하, 유통기록과 납품표시 기준을 확인하겠습니다.",
+                  "basis": "산업·상업·기술 / 보수당",
+                  "expected_effect": "산업·상업 증가 작음 · 현금 0 · 보수당↔친미파 · 유통기록·납품표시 기준 확인 달성"
+                },
+                "war_display": "",
+                "types": [
+                  "경/거래·소비자보호",
+                  "경/표준·품질"
+                ],
+                "capacities": [
+                  "공정거래·소비자보호 역량",
+                  "표준·품질관리 역량"
+                ],
+                "modifiers": {
+                  "공정거래·소비자보호 역량": 1,
+                  "표준·품질관리 역량": 1
+                },
+                "basic": {
+                  "산업·상업": 5,
+                  "기술": 5,
+                  "보수당": 2
+                },
+                "difficulty": 0,
+                "record_capacity": "표준·품질관리 역량",
+                "operation": null,
+                "tactic": null,
+                "cash_cost": 0,
+                "outcomes": {
+                  "초실패": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "산업·상업"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  },
+                  "대실패": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "산업·상업"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "실패": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "산업·상업"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "성공": {
+                    "national_loss_or_reward_die": 2,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "산업·상업"
+                      }
+                    ],
+                    "dice": [
+                      2
+                    ]
+                  },
+                  "대성공": {
+                    "national_loss_or_reward_die": 4,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "산업·상업"
+                      }
+                    ],
+                    "dice": [
+                      4
+                    ]
+                  },
+                  "초성공": {
+                    "national_loss_or_reward_die": 6,
+                    "targets": [
+                      {
+                        "domain": "national",
+                        "target": "산업·상업"
+                      }
+                    ],
+                    "dice": [
+                      6
+                    ]
+                  }
+                },
+                "total": 14
+              }
+            ],
+            "sovereign_bonus": 5,
+            "effect_rules": {
+              "improvement13": {
+                "national_dice": {
+                  "초실패": 6,
+                  "대실패": 4,
+                  "실패": 2,
+                  "성공": 2,
+                  "대성공": 4,
+                  "초성공": 6
+                },
+                "relation_dice": {
+                  "초실패": 3,
+                  "대실패": 2,
+                  "실패": 1,
+                  "성공": 1,
+                  "대성공": 2,
+                  "초성공": 3
+                },
+                "project_start_symmetric": {
+                  "version": 15,
+                  "order": [
+                    "schedule",
+                    "cash"
+                  ],
+                  "fixed_adjustments": {
+                    "초실패": 2,
+                    "대실패": 1,
+                    "실패": 0,
+                    "성공": 0,
+                    "대성공": 1,
+                    "초성공": 2
+                  }
+                },
+                "burden_reward_table": {
+                  "immediate_free": {
+                    "성공": 2,
+                    "대성공": 4,
+                    "초성공": 6
+                  },
+                  "immediate_paid": {
+                    "성공": 4,
+                    "대성공": 6,
+                    "초성공": 8
+                  },
+                  "loss": {
+                    "실패": 2,
+                    "대실패": 4,
+                    "초실패": 6
+                  }
+                },
+                "long_completion_reward_table": [
+                  {
+                    "min_quarters": 1,
+                    "max_quarters": 3,
+                    "성공": 4,
+                    "대성공": 6,
+                    "초성공": 8
+                  },
+                  {
+                    "min_quarters": 4,
+                    "max_quarters": 6,
+                    "성공": 6,
+                    "대성공": 8,
+                    "초성공": 10
+                  },
+                  {
+                    "min_quarters": 7,
+                    "max_quarters": null,
+                    "성공": 8,
+                    "대성공": 10,
+                    "초성공": 12
+                  }
+                ],
+                "recovery_note": "2026-10-18 사용자 승인 새 기준. 과거 결과 소급변경 없음. 장기 보상기간은 착수 확정기간, 실패손실 D2/D4/D6, 자동연장 없음."
+              },
+              "cash_reward_policy": {
+                "income_by_grade": {
+                  "초실패": 0,
+                  "대실패": 0,
+                  "실패": 0,
+                  "성공": 1,
+                  "대성공": 2,
+                  "초성공": 3
+                },
+                "application": "선택지 effect_plan.cash_reward:true·현금 주사위/감쇠 없음",
+                "costs": "공개 기본비용·추가예산은 기존대로 차감·현금 지출과 수입 별도 정산",
+                "burden_multiplier": false,
+                "expected_effect": "현금 +1~3·현금 소모와 구분",
+                "generation": "사건/선택지 생성 때 현금 보상도 고려·세금/관세/국영사업이익/사용료/임대료/배상금 등 관련 정책·분쟁에서 편성·매턴 무조건 편성 아님",
+                "generation_validation": "한 묶음에 현금 보상안이 있거나 cash_reward_considered:true 확인·별도 긴 검토문 작성 없음",
+                "recurring_income": "일회성 +1~3과 별개·금액과 지급 주기를 선택 전에 명시·자동 신설 없음",
+                "war": "전투에는 현금 보상 없음·강화협상 등 별도 사건에서만 가능",
+                "historical_results_unchanged": true,
+                "current_choices": "이미 공개한247턴 선택지는 임의 대체하지 않음"
+              }
+            },
+            "opponent": {
+              "basic": {
+                "산업·상업": 5,
+                "기술": 5,
+                "친미파": 3
+              },
+              "modifiers": {},
+              "total": 13
+            },
+            "event_signature": "ee22b04a872e82c0e116bb3c390cd7fbf9158d2fd7411fde36e6de270605c8b6",
+            "seal": "cc5500e94b5e7cfc612ec0359f084449d8ea2654eea6d755b85942e0eba402c1"
+          }
         }
       ],
       "rolls": {
@@ -39161,468 +41282,24 @@
         "front3-battle264:player:D10": 6,
         "front3-battle264:opponent:0:D10": 1,
         "front4-battle264:player:D10": 10,
-        "front4-battle264:opponent:0:D10": 8
+        "front4-battle264:opponent:0:D10": 8,
+        "italy-sanctions264:player:D10": 3,
+        "italy-sanctions264:opponent:1:D10": 2,
+        "italy-sanctions264:opponent:3:D10": 4,
+        "italy-sanctions264:effect:target:0:D2": 1,
+        "italy-sanctions264:faction:D1": 1,
+        "relief-roster264:player:D10": 7,
+        "relief-roster264:opponent:0:D10": 1,
+        "relief-roster264:effect:target:0:D6": 2,
+        "relief-roster264:faction:D3": 1,
+        "food-origin264:player:D10": 6,
+        "food-origin264:opponent:0:D10": 8,
+        "food-origin264:effect:target:0:D2": 2,
+        "food-origin264:faction:D1": 1
       }
     }
   },
   "current_events": [
-    {
-      "id": "italy-sanctions264",
-      "field": "외",
-      "title": "역사·외교 — 국제연맹 대이탈리아 제재와 기존 거래 확인",
-      "topic_key": "italy-sanctions264",
-      "reporter": "윤태희",
-      "speech": "폐하, 에티오피아 침공과 관련한 국제연맹의 대이탈리아 제재가 발효됐습니다. 실제 적용범위와 우리 기존 거래·권리를 확인해야 합니다. 미확인 제재항목이나 국고 손실은 미리 확정하지 않겠습니다.",
-      "event_kind": "history",
-      "interaction_type": "policy_competition",
-      "choices": [
-        {
-          "proposer_name": "윤태희",
-          "title": "국제연맹 통보·기존 약정 적용범위 확인",
-          "speech": "폐하, 외교창구에서 제재 통보와 기존 약정의 적용범위를 확인하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "외교",
-              "교육"
-            ],
-            "political_faction": "친소파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "외무대신",
-            "domain": "외교협상",
-            "basis": "외무부의 국제기구 통보·기존 약정 적용범위 확인"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "외교"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.italy_sanctions264",
-                "value": "국제연맹 통보·기존 약정 적용범위 확인",
-                "achievement": "국제연맹 통보·기존 약정 적용범위 확인"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "서윤경",
-          "title": "국고계약 대상·지급조건 확인",
-          "speech": "폐하, 국고계약 가운데 확인이 필요한 대상과 지급조건을 점검하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "산업·상업",
-              "외교"
-            ],
-            "political_faction": "친미파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "재정대신",
-            "domain": "국고재정",
-            "basis": "재정부의 기존 국고계약·지급조건 점검"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "산업·상업"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.italy_sanctions264",
-                "value": "국고계약 대상·지급조건 확인",
-                "achievement": "국고계약 대상·지급조건 확인"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "이진아",
-          "title": "민간 계약상 권리·이의절차 안내",
-          "speech": "폐하, 민간 계약상 권리와 적용 다툼 때의 이의절차를 확인해 안내하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "민심",
-              "외교"
-            ],
-            "political_faction": "보수당",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "법무대신",
-            "domain": "계약법",
-            "basis": "법무부의 국제기구 조치 관련 민간 계약권리·이의절차 검토"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "민심"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.italy_sanctions264",
-                "value": "민간 계약상 권리·이의절차 안내",
-                "achievement": "민간 계약상 권리·이의절차 안내"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        }
-      ],
-      "history_candidate_id": "history-19351118"
-    },
-    {
-      "id": "relief-roster264",
-      "field": "정",
-      "title": "정치 — 기존 구휼사업의 중복접수 확인",
-      "topic_key": "relief-roster264",
-      "reporter": "민서하",
-      "speech": "폐하, 구휼 수탁기관 협의회가 업무 부담을 이유로 기존 구휼사업의 중복접수 확인을 생략하게 해 달라고 요구합니다. 개인 자료를 무분별하게 공개하지 않고 접수와 배분기록을 확인해야 합니다.",
-      "event_kind": "general",
-      "interaction_type": "actual_opposition",
-      "choices": [
-        {
-          "proposer_name": "민서하",
-          "title": "지방관청 접수·배분기록 대조",
-          "speech": "폐하, 지방관청의 접수와 배분기록을 대조해 누락·중복을 확인하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "민심",
-              "교육"
-            ],
-            "political_faction": "보수당",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "내무대신",
-            "domain": "지방행정",
-            "basis": "내무부의 기존 구휼 접수·배분 행정기록 대조"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "민심"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.relief_roster264",
-                "value": "지방관청 접수·배분기록 대조",
-                "achievement": "지방관청 접수·배분기록 대조"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "이진아",
-          "title": "신청인 열람·이의절차 확인",
-          "speech": "폐하, 신청인의 본인기록 열람과 부당한 누락에 대한 이의절차를 확인하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "민심",
-              "외교"
-            ],
-            "political_faction": "보수당",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "법무대신",
-            "domain": "권리구제절차",
-            "basis": "법무부의 신청인 기록열람·누락 이의절차 검토"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "교육"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.relief_roster264",
-                "value": "신청인 열람·이의절차 확인",
-                "achievement": "신청인 열람·이의절차 확인"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "한도연",
-          "title": "부처·수탁기관 요청창구 조정",
-          "speech": "폐하, 담당 부처와 수탁기관의 기록 요청창구를 맞춰 확인 지연을 줄이겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "교육",
-              "민심"
-            ],
-            "political_faction": "친소파",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "총리대신",
-            "domain": "부처조정",
-            "basis": "총리의 기존 구휼 담당부처·수탁기관 업무 연결"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "교육"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.relief_roster264",
-                "value": "부처·수탁기관 요청창구 조정",
-                "achievement": "부처·수탁기관 요청창구 조정"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        }
-      ],
-      "actual_opponent": {
-        "name": "구휼 수탁기관 협의회",
-        "action": "업무 부담을 이유로 기존 사업의 중복접수 확인 생략 요구",
-        "failure_effect": "접수 누락·중복 확인과 배분기록 관리 후퇴",
-        "bonus_basis": {
-          "national_fields": [
-            "산업·상업",
-            "교육"
-          ],
-          "political_faction": "친미파"
-        }
-      }
-    },
-    {
-      "id": "food-origin264",
-      "field": "경",
-      "title": "경제 — 수입 식료품의 원산지·보관표시",
-      "topic_key": "food-origin264",
-      "reporter": "신유정",
-      "speech": "폐하, 수입식료품 협의회가 기존 재고 판매를 이유로 원산지와 보관 주의사항 표시를 생략하도록 요구합니다. 거래정보와 표시책임을 확인할 필요가 있습니다.",
-      "event_kind": "general",
-      "interaction_type": "actual_opposition",
-      "choices": [
-        {
-          "proposer_name": "신유정",
-          "title": "표시누락·오인광고 감독",
-          "speech": "폐하, 원산지·보관표시 누락과 오인광고를 감독하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "산업·상업",
-              "민심"
-            ],
-            "political_faction": "보수당",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "공정거래감독관",
-            "domain": "시장감독",
-            "basis": "공정거래감독관의 식료품 거래표시·오인광고 감독"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "민심"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.food_origin264",
-                "value": "표시누락·오인광고 감독",
-                "achievement": "표시누락·오인광고 감독"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "이진아",
-          "title": "표시책임·구매자 구제절차 안내",
-          "speech": "폐하, 표시책임과 구매자 신고·구제절차를 안내하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "민심",
-              "교육"
-            ],
-            "political_faction": "보수당",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "법무대신",
-            "domain": "권리구제절차",
-            "basis": "법무부의 거래표시 책임·구매자 권리구제 검토"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "교육"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.food_origin264",
-                "value": "표시책임·구매자 구제절차 안내",
-                "achievement": "표시책임·구매자 구제절차 안내"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        },
-        {
-          "proposer_name": "김서령",
-          "title": "유통기록·납품표시 기준 확인",
-          "speech": "폐하, 유통기록과 납품표시 기준을 확인하겠습니다.",
-          "bonus_basis": {
-            "national_fields": [
-              "산업·상업",
-              "기술"
-            ],
-            "political_faction": "보수당",
-            "cooperating_countries": [],
-            "cooperating_country_count": 0
-          },
-          "jurisdiction_review": {
-            "office": "농상공부대신",
-            "domain": "산업통상",
-            "basis": "농상공부의 수입품 유통기록·납품표시 관리"
-          },
-          "reward_kind": "immediate_free",
-          "difficulty_adjustment": 0,
-          "effect_plan": {
-            "stage": "immediate",
-            "targets": [
-              {
-                "domain": "national",
-                "target": "산업·상업"
-              }
-            ],
-            "cash_cost": 0,
-            "state_updates": [
-              {
-                "path": "recent_policy_results.food_origin264",
-                "value": "유통기록·납품표시 기준 확인",
-                "achievement": "유통기록·납품표시 기준 확인"
-              }
-            ]
-          },
-          "burden_profile": {
-            "version": 1,
-            "types": [],
-            "points": 0,
-            "primary_reward_index": 0
-          }
-        }
-      ],
-      "actual_opponent": {
-        "name": "수입식료품 협의회",
-        "action": "재고 판매를 이유로 원산지·보관 주의사항 표시 생략 요구",
-        "failure_effect": "거래정보·소비자 표시책임 확인 후퇴",
-        "bonus_basis": {
-          "national_fields": [
-            "산업·상업",
-            "기술"
-          ],
-          "political_faction": "친미파"
-        }
-      }
-    },
     {
       "id": "manchu-incident264",
       "field": "해",
@@ -40296,7 +41973,10 @@
     "social_security263": "통계 정의·집계기준 설명",
     "nuremberg263": "강경 — 차등기준 적용 요구 거부",
     "council_public263": "의회 공개결과·비공개 부속자료 분리",
-    "packing_reuse263": "직종별 포장·수선 실습 정비"
+    "packing_reuse263": "직종별 포장·수선 실습 정비",
+    "italy_sanctions264": "국고계약 대상·지급조건 확인",
+    "relief_roster264": "신청인 열람·이의절차 확인",
+    "food_origin264": "표시책임·구매자 구제절차 안내"
   },
   "royal": {
     "detail_file": "현재 사용 폴더/왕실자료.json",
@@ -40437,7 +42117,10 @@
     "social-security263",
     "nuremberg263",
     "council-public263",
-    "packing-reuse263"
+    "packing-reuse263",
+    "italy-sanctions264",
+    "relief-roster264",
+    "food-origin264"
   ],
   "completed_project_records": [
     {
@@ -40621,7 +42304,7 @@
     }
   },
   "runtime": {
-    "revision": 40,
+    "revision": 41,
     "seed": "d16f58f6e7f40fcc8f895638d7a7396173bf494e0761065d",
     "work_items": {
       "war_events": [
@@ -40700,12 +42383,13 @@
       "field-type:전쟁4:D2": 2
     },
     "last_judgment_ids": [
-      "front3-battle264",
-      "front4-battle264"
+      "italy-sanctions264",
+      "relief-roster264",
+      "food-origin264"
     ],
     "prepared_events_signature": "8ad4e08452cfdcb78596daca9a6d8a5a8b426790b0fa3bfdebbb019230a771df",
     "type_rolls": {},
-    "last_committed_signature": "68daa7bcfe8df76000b8284268d026b4f42a6efadac03da58312380f36cbc767"
+    "last_committed_signature": "6313a7af28003cd085f642d2057e7e145fc09bedfe209b6584272469b222aa3a"
   },
   "korea_japan_china_agreement250": {
     "id": "korea-japan-china-agreement250",
@@ -44739,7 +46423,8 @@
         "민형사법체계",
         "행정절차·권리구제 법체계",
         "지방 순회 피해자 접수·구제 연결 체계",
-        "통합 국적법·국적 사법심사"
+        "통합 국적법·국적 사법심사",
+        "relief-roster264: 신청인 열람·이의절차 확인 — 집행 성과"
       ],
       "negative_components": [],
       "component_sources": {
@@ -44765,7 +46450,7 @@
         }
       },
       "scope": "등록된 사건 유형 또는 검토된 자유행동의 실제 활동에 적용",
-      "component_count": 4,
+      "component_count": 5,
       "negative_component_count": 0,
       "positive_bonus": 2,
       "negative_bonus": 0,
@@ -45862,7 +47547,18 @@
       "bonus": 1
     }
   ],
-  "capacity_component_history": [],
+  "capacity_component_history": [
+    {
+      "event_id": "relief-roster264",
+      "executed_choice": 2,
+      "capacity": "사법·권리구제 역량",
+      "grade": "초성공",
+      "component": "relief-roster264: 신청인 열람·이의절차 확인 — 집행 성과",
+      "polarity": 1,
+      "before": 2,
+      "after": 2
+    }
+  ],
   "capacity_conditionals": [
     {
       "capacity_id": "count-09",
@@ -45940,6 +47636,18 @@
       },
       "source_turn": 251,
       "automatic": true
+    }
+  ],
+  "capacity_transition_history": [
+    {
+      "turn": 264,
+      "events": [
+        "italy-sanctions264",
+        "relief-roster264",
+        "food-origin264"
+      ],
+      "authority": "사용자 새 역량 기준 전환 확인: 그래",
+      "preserved": "기존 선택지·상대·보상·전쟁 확정 결과"
     }
   ]
 }
