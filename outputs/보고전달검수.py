@@ -20,7 +20,25 @@ def validate_body(state,body,start_report=False):
             if f"**{j['field']}{j['choice']} —" in body and j.get('reporter'):
                 expected=person(state,j['reporter']).split('<br>',1)[0]
                 if expected not in body:raise ValueError('결과 보고자 초상화 누락: '+j['reporter'])
+                from 보고출력 import registration_display
+                heading=f"**{j['field']}{j['choice']} — {j['grade']}**"
+                segment=body.split(heading,1)[1].split('\n| ',1)[0]
+                required=registration_display(j)
+                if required and required not in segment:raise ValueError('등록 보정치 이름·긍정부정·귀속 역량·전후 보정 또는 전훈 기록 누락/불일치: '+j['id'])
+                record=j.get('capacity_component_record')
+                if record:
+                    polarity=1 if j['grade']=='초성공' else -1 if j['grade']=='초실패' else 0
+                    if j.get('event_kind')=='war' or record['polarity']!=polarity:raise ValueError('결과 등급과 보정치 등록 불일치')
+                    item=next((b for b in state.get('capacity_registry',[]) if b['keyword']==record['capacity']),None)
+                    if item is None or record['component'] not in item['components' if polarity>0 else 'negative_components']:raise ValueError('보고 등록 보정치와 실제 원장 불일치')
     if start_report:
+        from 보고출력 import component_registration
+        for report in state['ledger'].get('turn'+str(state['period']['turn']),{}).get('automatic',[]):
+            if report.get('kind')=='war_lessons':
+                for row in report['evaluation']:
+                    if row.get('component'):
+                        expected=component_registration({'component':row['component'],'capacity':row['capacity'],'polarity':row['polarity'],'before':row['bonus_before'],'after':row['bonus_after']})
+                        if expected not in body:raise ValueError('종전 전훈평가의 등록 보정치 공개 누락')
         from 선택지표시 import expected_effect
         from 보고출력 import cell
         for event in state['current_events']:

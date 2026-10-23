@@ -27,7 +27,7 @@
     "event": "**$title**<br><br>“$speech”$actual_opponent<br><br>$choices",
     "choice": "**$number. $proposer — $title**<br>“$speech”<br>[$mode / $difficulty / $opposition]<br>$cost_period**보정 기준** $basis<br>**예상효과:** $expected_effect",
     "actual_opponent": "<br><br>**실제 상대:** $name<br>**실패 피해:** $failure_effect<br>**상대 보정 기준:** $bonuses → $bonus_values = $bonus_total",
-    "result": "**$heading**<br><br>$speech$comparison$adoption$bonuses<br><br>**빠진 명시 보정**<br>$excluded$operation<br><br>**수치·상태 결과**<br>$changes",
+    "result": "**$heading**<br><br>$speech$comparison$adoption$bonuses<br><br>**빠진 명시 보정**<br>$excluded$operation$registration<br><br>**수치·상태 결과**<br>$changes",
     "completion": "**$project — 완료판정 $grade**<br><br>“$speech”<br><br>$judgment<br><br>**완료 상태** $status<br>**수치·상태 결과**<br>$changes",
     "project_table": "| 사업 | 상태 | 다음 검증·정산 |\n|---|---|---|\n$rows",
     "periodic_table": "| 보고자 | 정기정산 |\n|---|---|\n$rows",
@@ -59,7 +59,10 @@
     "war_japan_status": "## 일본 전황\n\n상태: $status · 공유 지속력: $endurance\n\n| 전역 | 완료 단계 | 현재 거점 | 다음 목표 |\n|---|---|---|---|\n$rows\n",
     "war_unified": "# $name — 현재 전황·전력배치\n\n$period · 상태: $status · 공유 전쟁지속력: $endurance\n\n## 현재 진행·다음 목표\n\n$progress\n\n## 확보·진출 경로\n\n$routes\n\n## 함대별 배정\n\n$fleets\n\n## 장비 배정·미배정 재고\n\n$reserves\n\n$fronts\n\n## 현재 적용 규칙·유효 협정\n\n$rules\n\n$battle_report\n\n$peace_report\n",
     "war_unified_front": "## $label\n\n최종 목표: $goal\n\n### 현재·남은 단계 전력\n\n$stages\n\n### 전력조건·항공지원\n\n$support\n\n### 공개 비행장\n\n$airfields\n\n### 현재 방어 병력 배치\n\n$personnel\n\n### 장비 잔존·재합류\n\n$equipment",
-    "war_campaign_basis": "# 중국전쟁 고유 기반 비중\n\n$rows\n"
+    "war_campaign_basis": "# 중국전쟁 고유 기반 비중\n\n$rows\n",
+    "component_registration": "<br><br>**등록 보정치**<br>$polarity — **$component**<br>귀속 역량: $capacity · 구성 1개 추가<br>역량 보정: **$before → $after**",
+    "war_experience_registration": "<br><br>**보정치·전훈 기록**<br>보정치 즉시 등록 없음<br>$experience",
+    "no_component_registration": "<br><br>**등록 보정치**<br>추가 등록 없음(저장된 구성 기록 없음)"
   },
   "war_document_columns": {
     "assembly": [

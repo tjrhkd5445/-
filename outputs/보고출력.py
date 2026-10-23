@@ -45,6 +45,20 @@ def validate_result_layout(content,has_roll=True):
     positions=[content.find(m) for m in markers]
     if any(p<0 for p in positions) or positions!=sorted(positions):raise ValueError('기본 판정 보고 항목 누락/순서 오류')
 
+def component_registration(record):
+    return fill('component_registration',polarity='긍정' if record['polarity']>0 else '부정',
+                component=cell(record['component']),capacity=cell(record['capacity']),
+                before=f"{record['before']:+}",after=f"{record['after']:+}")
+
+def registration_display(j):
+    if j.get('event_kind')=='war':
+        if j.get('grade') not in ('초성공','초실패'):return ''
+        entry=j.get('war_lessons_entry')
+        experience=(cell(entry['capacity'])+f" 전훈 점수 {entry['delta']:+} · 종전 후 군종별 평가" if entry else '당시 전훈 기록 없음')
+        return fill('war_experience_registration',experience=experience)
+    if j.get('capacity_component_record'):return component_registration(j['capacity_component_record'])
+    return fill('no_component_registration') if j.get('grade') in ('초성공','초실패') else ''
+
 def render_results(state,turn=None,judgment_ids=None):
     turn=turn or state['last_completed_turn'];ledger=state['ledger'].get(f'turn{turn}')
     if ledger is None:raise ValueError('해당 턴 원장 없음')
@@ -78,7 +92,7 @@ def render_results(state,turn=None,judgment_ids=None):
             if j.get(key) and (key=='cash_change' or j[key]['before']!=j[key]['after']):
                 c=j[key];changes.append(f"{label} **{c['before']}→{c['after']}**")
         content=fill('result',heading=cell(f"{j['field']}{j['choice']} — {j['grade']}"),speech=speech,adoption=adoption,comparison='<br><br>'+cell(comparison_line(j)),
-                     bonuses=''.join('<br><br>'+v for v in bonuses),excluded=missing,operation=operation_text,changes='<br>'.join(changes))
+                     bonuses=''.join('<br><br>'+v for v in bonuses),excluded=missing,operation=operation_text,registration=registration_display(j),changes='<br>'.join(changes))
         validate_result_layout(content,j.get('player_die') is not None)
         rows.append((person(state,j['reporter'],j.get('office_display_at_turn')) if j.get('reporter') else '당시 보고자 미복구',content))
     return f'**{turn}턴 결과**\n\n'+(table(rows,'결과 보고') if rows else '새 판정 결과 없음.')+'\n'
@@ -140,7 +154,7 @@ def render_completion(state,record):
         for row in record['evaluation']:
             result=('긍정 구성 1개' if row['polarity']>0 else '부정 구성 1개' if row['polarity']<0 else '추가 없음')
             text=cell(row['capacity'])+f": 초성공 {row['positive_battles']}회 · 초실패 {row['negative_battles']}회 → {row['score']:+} · {result}"
-            if row['component']:text+='<br>'+cell(row['component'])+f" · 보정 {row['bonus_before']:+}→{row['bonus_after']:+}"
+            if row['component']:text+=component_registration({'component':row['component'],'capacity':row['capacity'],'polarity':row['polarity'],'before':row['bonus_before'],'after':row['bonus_after']})
             lines.append(text)
         return table([(person(state,record['reporter']),'“'+cell(record['speech'])+'”<br><br>'+'<br><br>'.join(lines))],'특별 사건 — '+cell(record['title']))
     """완료 여부·등급·수치·판정세부는 확정 입력만 사용한다."""
