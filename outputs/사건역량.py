@@ -162,7 +162,13 @@ def record(state,event,choice_number,grade,action=None):
     target=row['record_capacity'];item=next(x for x in state['capacity_registry'] if x['keyword']==target)
     before=item['bonus'];negative=grade=='초실패';field='negative_components' if negative else 'components'
     title=event['choices'][choice_number-1]['title']
-    name=f"{event['id']}: {title} — {'집행 실패' if negative else '집행 성과'}"
+    # 실제 극단등급 발생 후에만 이름을 만든다. 출처 ID는 result에 별도 보존한다.
+    import re
+    subject=re.sub(r'\s+(확인|정비|정리|검토|점검)$','',title).strip()
+    name=subject+(' 대응 미비' if negative else '' if subject.endswith(('체계','제도','법','협정')) else ' 체계')
+    if name in item[field]:
+        name=event['title']+' — '+name
+        if name in item[field]:return None
     item[field].append(name);refresh(item)
     result={'event_id':event['id'],'executed_choice':choice_number,'capacity':target,'grade':grade,'component':name,'polarity':-1 if negative else 1,'before':before,'after':item['bonus']}
     records.append(result);return result
