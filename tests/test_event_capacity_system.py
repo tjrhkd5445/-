@@ -121,6 +121,13 @@ class EventCapacitySystem(unittest.TestCase):
         s,j=evaluate_case(s,e,{'choice':1},FixedDraws())
         self.assertEqual(s['national']['교육'],94)
 
+    def test_war_extreme_grades_never_record_components(self):
+        s=state();e=event(s);freeze(s,e);e['event_kind']='war'
+        before=digest(s)
+        for grade in ('초성공','초실패'):
+            self.assertIsNone(record(s,e,1,grade))
+        self.assertEqual(digest(s),before)
+
     def test_war_own_support_only(self):
         stage={'military_fields':['육군','해군','공군'],'forces':{'player':{'personnel':100,'ships':{'구축함':2},'equipment_readiness':{'ships':1}}}}
         with patch('작전보정.stage_context',return_value=({},stage)),patch('작전보정.air_available',return_value=True):

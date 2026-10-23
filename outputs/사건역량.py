@@ -155,6 +155,8 @@ def row_for(event,action):
 
 
 def record(state,event,choice_number,grade,action=None):
+    from 판정유형 import is_war
+    if is_war(event):return None
     if grade not in ('초성공','초실패') or not contract(event):return None
     records=state.setdefault('capacity_component_history',[])
     if any(r['event_id']==event['id'] for r in records):return None
@@ -187,7 +189,11 @@ def display(event,number):
             sign=target.get('success_sign',1) if g in SUCCESS else target.get('failure_sign',-1)
             effects.append(target['target']+(f' {sign:+}×D{die}' if sign else ' 변동0'))
         if effects:parts.append(g+': '+' · '.join(effects))
-    parts.append('초성공 긍정 구성 1개 / 초실패 부정 구성 1개·구체 기록은 판정 후')
+    from 판정유형 import is_war
+    if is_war(event):
+        parts=[p for p in parts if not p.startswith('구성 기록 대상:')]
+        parts.append('전쟁 사건: 초성공·초실패에도 역량 구성 추가 없음')
+    else:parts.append('초성공 긍정 구성 1개 / 초실패 부정 구성 1개·구체 기록은 판정 후')
     return '<br><br>**사전 확정 조건**<br>'+'<br>'.join(parts)
 
 
