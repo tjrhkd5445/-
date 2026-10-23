@@ -18,7 +18,12 @@ def render_documents(state,source):
     extra=report(state,source)+'\n\n'+mobilization_report(state)
     if source.get('convergence'):
         from 전쟁고정출력 import table
-        extra+='\n\n## 협공·합류 종전 조건\n\n'+table('rules',[[k,v] for k,v in source['convergence'].items()])
+        extra+='\n\n## 협공·합류 종전 조건\n\n'+table('rules',[[k,v] for k,v in source['convergence'].items() if k!='rear_assault'])
+    rear=source.get('convergence',{}).get('rear_assault',{})
+    if rear.get('enabled'):
+        extra+='\n\n## 전쟁4 후방 협공\n\n난창 이후 광둥 해안 잔여거점 → 광저우 → 사오관 순으로 전쟁3 후방을 확보한다. 담당 이전은 점령이 아니며 기존 진군 한도는 유지한다. 전쟁3이 먼저 확보한 거점은 제외한다.\n\n'
+        extra+=table('rules',[[f"전쟁3 원{r['source_stage']} → 전쟁4 {r['attacking_stage']}",r['objective']+' · 담당 이전·미점령(실제 점령은 아래 확정 이력 참조)'] for r in rear.get('transfers',[])])
+        if rear.get('captures'):extra+='\n\n'+table('rules',[[str(r['turn'])+'턴',r['objective']+' 확보'] for r in rear['captures']])
     links=[[f['label'],f['basis_stage_links']] for f in source.get('fronts',[]) if f.get('basis_stage_links')]
     if links:
         from 전쟁고정출력 import table

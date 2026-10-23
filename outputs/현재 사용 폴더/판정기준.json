@@ -5800,8 +5800,7 @@
             "창사",
             "헝양",
             "사오관",
-            "광저우",
-            "광둥 해안 잔여거점"
+            "광저우"
           ],
           "completed_stages": [
             1,
@@ -6362,111 +6361,6 @@
                 "bomber_condition": "검증 기지별 거리·반경 별도 적용",
                 "enemy_support": "기존 확인 배치 유지·미확인 장비 신규 생성 없음"
               }
-            },
-            {
-              "number": 7,
-              "objective": "광둥 해안 잔여거점",
-              "critical_objectives": [
-                "광둥 해안 잔여거점 확보"
-              ],
-              "completion_condition": "광둥 해안 잔여거점 및 난창 방면 전쟁4 연결축 확보",
-              "military_fields": [
-                "육군",
-                "해군",
-                "공군"
-              ],
-              "terrain": {
-                "description": "구릉·해안 도시",
-                "kind": "도시",
-                "attacker_modifier": -2,
-                "tank_factor": 0.5
-              },
-              "forces": {
-                "player": {
-                  "divisions": 0,
-                  "personnel": 218941,
-                  "ships": {
-                    "전함": 3,
-                    "장갑순양함": 3,
-                    "순양함": 10,
-                    "구축함": 34,
-                    "경비정": 16
-                  },
-                  "aircraft": {
-                    "전투기": 108,
-                    "폭격기": 36
-                  },
-                  "tanks": 72,
-                  "standing_divisions": 0,
-                  "marine_divisions": 0,
-                  "reserve_divisions": 0,
-                  "equipment_readiness": {
-                    "tanks": 0.85,
-                    "ships": 0.85,
-                    "aircraft": 0.75
-                  },
-                  "tank_model_coefficient": 1,
-                  "aircraft_model_coefficient": 1,
-                  "rear_personnel": 0,
-                  "aircraft_models": {
-                    "fighter": {
-                      "new": 108
-                    },
-                    "bomber": {
-                      "new": 36
-                    }
-                  }
-                },
-                "enemy": {
-                  "divisions": 0,
-                  "personnel": 3000,
-                  "ships": {},
-                  "aircraft": {
-                    "전투기": 0,
-                    "폭격기": 0
-                  },
-                  "tanks": 0,
-                  "equipment_readiness": {
-                    "tanks": 0.7,
-                    "ships": 0.75,
-                    "aircraft": 0.7
-                  },
-                  "tank_model_coefficient": 1,
-                  "aircraft_model_coefficient": 1,
-                  "rear_personnel": 0,
-                  "standing_divisions": 0,
-                  "reserve_divisions": 0,
-                  "marine_divisions": 0
-                }
-              },
-              "air_operations": {
-                "player": {
-                  "mission": "fighter",
-                  "base_ids": [
-                    "front3-support-fighter-7",
-                    "front3-support-bomber-7-선양",
-                    "front3-support-bomber-7-창춘",
-                    "front3-support-bomber-7-하얼빈"
-                  ]
-                },
-                "enemy": {
-                  "mission": "fighter",
-                  "base_ids": []
-                }
-              },
-              "logistics": {
-                "supply_hub": "광저우",
-                "condition": "기존 공통 규칙·추가 진군 사전 승인 제한 없음",
-                "assembly_origin": "쓰촨",
-                "separate_difficulty": 0
-              },
-              "support_review": {
-                "naval_support": true,
-                "fighter_origin": "광저우",
-                "fighter_distance_km": 53,
-                "bomber_condition": "검증 기지별 거리·반경 별도 적용",
-                "enemy_support": "기존 확인 배치 유지·미확인 장비 신규 생성 없음"
-              }
             }
           ],
           "airfields": [
@@ -6713,67 +6607,6 @@
               "distance_km_by_stage": {
                 "6": 3348
               }
-            },
-            {
-              "id": "front3-support-fighter-7",
-              "name": "광저우 확보지역 전방 전투기장",
-              "side": "player",
-              "available_from_stage": 7,
-              "available_through_stage": 7,
-              "supported_types": [
-                "fighter"
-              ],
-              "operational": true,
-              "distance_km_by_stage": {
-                "7": 53
-              },
-              "coordinates_approx": [
-                23.13,
-                113.26
-              ],
-              "planning_condition": "사용자 지원배치 명령·앞 단계 확보 후 전투기 이전 및 운영. 목표 확보를 자동 처리하지 않음"
-            },
-            {
-              "id": "front3-support-bomber-7-선양",
-              "name": "선양 검증 폭격기장",
-              "side": "player",
-              "available_from_stage": 7,
-              "available_through_stage": 7,
-              "supported_types": [
-                "bomber"
-              ],
-              "operational": true,
-              "distance_km_by_stage": {
-                "7": 2767
-              }
-            },
-            {
-              "id": "front3-support-bomber-7-창춘",
-              "name": "창춘 검증 폭격기장",
-              "side": "player",
-              "available_from_stage": 7,
-              "available_through_stage": 7,
-              "supported_types": [
-                "bomber"
-              ],
-              "operational": true,
-              "distance_km_by_stage": {
-                "7": 3091
-              }
-            },
-            {
-              "id": "front3-support-bomber-7-하얼빈",
-              "name": "하얼빈 검증 폭격기장",
-              "side": "player",
-              "available_from_stage": 7,
-              "available_through_stage": 7,
-              "supported_types": [
-                "bomber"
-              ],
-              "operational": true,
-              "distance_km_by_stage": {
-                "7": 3378
-              }
             }
           ],
           "allocation": {
@@ -6803,7 +6636,7 @@
           },
           "manpower": {
             "player": 281205,
-            "enemy": 49298,
+            "enemy": 46298,
             "enemy_reserve": 11463,
             "player_reserve": 63456,
             "history": [
@@ -6939,8 +6772,7 @@
               "3": 0,
               "4": 0,
               "5": 27835,
-              "6": 7000,
-              "7": 3000
+              "6": 7000
             },
             "reinforcements_by_stage": {
               "1": 0,
@@ -6948,10 +6780,9 @@
               "3": 0,
               "4": 0,
               "5": 0,
-              "6": 0,
-              "7": 0
+              "6": 0
             },
-            "initial_total": 45000,
+            "initial_total": 42000,
             "unavailable_personnel": 0,
             "peace_remaining_personnel": 0
           },
@@ -7078,12 +6909,6 @@
                 "front_id": "southcentral",
                 "stage": 2
               }
-            ],
-            "7": [
-              {
-                "front_id": "southcentral",
-                "stage": 1
-              }
             ]
           },
           "expansion_note": "261턴 사용자 명령:기존 일본전역 중 중국 측 미점령 거점만3단계부터 연결. 전쟁1 잔여·일본 실효점령·중립도시 제외. 기존 적6만 재분배, 추가생성 없음. 미등록 티베트 등 새 지역은 이 확대에 포함하지 않음.",
@@ -7120,7 +6945,8 @@
             "샤먼",
             "푸저우",
             "원저우",
-            "난창"
+            "난창",
+            "광둥 해안 잔여거점"
           ],
           "completed_stages": [
             1,
@@ -7540,6 +7366,78 @@
                 "bomber_condition": "검증 기지별 거리·반경 별도 적용",
                 "enemy_support": "기존 확인 배치 유지·미확인 장비 신규 생성 없음"
               }
+            },
+            {
+              "number": 5,
+              "objective": "광둥 해안 잔여거점",
+              "critical_objectives": [
+                "광둥 해안 잔여거점 확보"
+              ],
+              "completion_condition": "광둥 해안 잔여거점 및 난창 방면 전쟁4 연결축 확보",
+              "military_fields": [
+                "육군"
+              ],
+              "terrain": {
+                "description": "구릉·해안 도시",
+                "kind": "도시",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 0,
+                  "personnel": 281602,
+                  "ships": {},
+                  "aircraft": {},
+                  "tanks": 180,
+                  "standing_divisions": 0,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0
+                },
+                "enemy": {
+                  "divisions": 0,
+                  "personnel": 3000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "tanks": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "standing_divisions": 0,
+                  "reserve_divisions": 0,
+                  "marine_divisions": 0
+                }
+              },
+              "air_operations": {},
+              "logistics": {
+                "supply_hub": "광저우",
+                "condition": "기존 공통 규칙·추가 진군 사전 승인 제한 없음",
+                "assembly_origin": "쓰촨",
+                "separate_difficulty": 0
+              },
+              "support_review": {
+                "basis": "후방 협공 구간은 전쟁4 지상배속 유지·해공군 지원은 목표별 승인 전 미적용"
+              },
+              "shared_origin": {
+                "front_id": "front3",
+                "stage": 7
+              }
             }
           ],
           "airfields": [
@@ -7814,7 +7712,7 @@
           },
           "manpower": {
             "player": 328014,
-            "enemy": 18264,
+            "enemy": 21264,
             "player_reserve": 135473,
             "enemy_reserve": 4050,
             "history": [
@@ -7866,15 +7764,17 @@
               "1": 0,
               "2": 0,
               "3": 0,
-              "4": 14214
+              "4": 14214,
+              "5": 3000
             },
             "reinforcements_by_stage": {
               "1": 0,
               "2": 0,
               "3": 0,
-              "4": 0
+              "4": 0,
+              "5": 0
             },
-            "initial_total": 15000,
+            "initial_total": 18000,
             "unavailable_personnel": 0,
             "peace_remaining_personnel": 0
           },
@@ -7903,6 +7803,12 @@
               {
                 "front_id": "southeast",
                 "stage": 6
+              }
+            ],
+            "5": [
+              {
+                "front_id": "southcentral",
+                "stage": 1
               }
             ]
           },
@@ -8627,7 +8533,1115 @@
         "victory": "전쟁1/2 완료 유지·전쟁3/4 담당 거점 및 중간 연결축 모두 확보하면 같은 중국전쟁 승리. 지속력0 패전 우선.",
         "enemy_deployment": "기존 전쟁3의8~11단계 병력을 전쟁4로 이전·동일 적군 중복 없음",
         "redeployment": "사용자 명령으로 전쟁1 병력을 샤먼 공격 위치로 이동·도시 점령과 상륙 전투 성공은 자동 처리하지 않음",
-        "recovery_assignment": "전쟁1 부대의 향후 우리 회복 복귀도 전쟁4로 연결. 적 회복 병력·완료전선 항복잔여군은 임의 재투입하지 않음."
+        "recovery_assignment": "전쟁1 부대의 향후 우리 회복 복귀도 전쟁4로 연결. 적 회복 병력·완료전선 항복잔여군은 임의 재투입하지 않음.",
+        "rear_assault": {
+          "enabled": true,
+          "source_front": "front3",
+          "attacking_front": "front4",
+          "base_stages": 4,
+          "order": [
+            {
+              "source_stage": 7,
+              "objective": "광둥 해안 잔여거점"
+            },
+            {
+              "source_stage": 6,
+              "objective": "광저우"
+            },
+            {
+              "source_stage": 5,
+              "objective": "사오관"
+            }
+          ],
+          "original_source_stages": [
+            {
+              "number": 1,
+              "objective": "구이양",
+              "critical_objectives": [
+                "구이양 확보"
+              ],
+              "completion_condition": "핵심 거점과 연결 교통로 군사적 확보",
+              "military_fields": [
+                "육군"
+              ],
+              "terrain": {
+                "description": "산악·고원 도시",
+                "kind": "산악",
+                "attacker_modifier": -3,
+                "tank_factor": 0.25
+              },
+              "forces": {
+                "player": {
+                  "divisions": 0,
+                  "personnel": 218941,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "tanks": 72,
+                  "standing_divisions": 0,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0
+                },
+                "enemy": {
+                  "divisions": 0,
+                  "personnel": 10000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "tanks": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "standing_divisions": 0,
+                  "reserve_divisions": 0,
+                  "marine_divisions": 0
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "base_ids": []
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": []
+                }
+              },
+              "logistics": {
+                "supply_hub": "쓰촨 확보지역",
+                "condition": "기존 공통 규칙·추가 진군 사전 승인 제한 없음",
+                "assembly_origin": "쓰촨",
+                "separate_difficulty": 0
+              }
+            },
+            {
+              "number": 2,
+              "objective": "쿤밍·윈난 잔여 지휘부 항복 조건 확보",
+              "critical_objectives": [
+                "구이양·쿤밍 확보 및 구이저우·윈난 잔여 지휘부 항복 조건 확보"
+              ],
+              "completion_condition": "핵심 거점과 연결 교통로 군사적 확보 및 잔여 지휘부 항복·통치 인계 조건 확보",
+              "military_fields": [
+                "육군"
+              ],
+              "terrain": {
+                "description": "산악·고원 도시",
+                "kind": "산악",
+                "attacker_modifier": -3,
+                "tank_factor": 0.25
+              },
+              "forces": {
+                "player": {
+                  "divisions": 0,
+                  "personnel": 218941,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "tanks": 72,
+                  "standing_divisions": 0,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0
+                },
+                "enemy": {
+                  "divisions": 0,
+                  "personnel": 10000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "tanks": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "standing_divisions": 0,
+                  "reserve_divisions": 0,
+                  "marine_divisions": 0
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "base_ids": []
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": []
+                }
+              },
+              "logistics": {
+                "supply_hub": "구이양",
+                "condition": "기존 공통 규칙·추가 진군 사전 승인 제한 없음",
+                "assembly_origin": "쓰촨",
+                "separate_difficulty": 0
+              }
+            },
+            {
+              "number": 3,
+              "objective": "창사",
+              "critical_objectives": [
+                "창사 확보"
+              ],
+              "completion_condition": "핵심 거점·연결 교통로 확보",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "도시·하천",
+                "kind": "도시",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 0,
+                  "personnel": 218941,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 108,
+                    "폭격기": 36
+                  },
+                  "tanks": 72,
+                  "standing_divisions": 0,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 108
+                    },
+                    "bomber": {
+                      "new": 36
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 0,
+                  "personnel": 6000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "tanks": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "standing_divisions": 0,
+                  "reserve_divisions": 0,
+                  "marine_divisions": 0
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front3-support-fighter-3",
+                    "front3-support-bomber-3-선양",
+                    "front3-support-bomber-3-창춘",
+                    "front3-support-bomber-3-하얼빈"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": []
+                }
+              },
+              "logistics": {
+                "supply_hub": "쿤밍·윈난 잔여 지휘부 항복 조건 확보",
+                "condition": "기존 공통 규칙·추가 진군 사전 승인 제한 없음",
+                "assembly_origin": "쓰촨",
+                "separate_difficulty": 0
+              },
+              "support_review": {
+                "naval_support": false,
+                "fighter_origin": "우한",
+                "fighter_distance_km": 352,
+                "bomber_condition": "검증 기지별 거리·반경 별도 적용",
+                "enemy_support": "기존 확인 배치 유지·미확인 장비 신규 생성 없음"
+              }
+            },
+            {
+              "number": 4,
+              "objective": "헝양",
+              "critical_objectives": [
+                "헝양 확보"
+              ],
+              "completion_condition": "핵심 거점·연결 교통로 확보",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "도시·하천",
+                "kind": "도시",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 0,
+                  "personnel": 218941,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 108,
+                    "폭격기": 36
+                  },
+                  "tanks": 72,
+                  "standing_divisions": 0,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 108
+                    },
+                    "bomber": {
+                      "new": 36
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 0,
+                  "personnel": 5000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "tanks": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "standing_divisions": 0,
+                  "reserve_divisions": 0,
+                  "marine_divisions": 0
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front3-support-fighter-4",
+                    "front3-support-bomber-4-선양",
+                    "front3-support-bomber-4-창춘",
+                    "front3-support-bomber-4-하얼빈"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": []
+                }
+              },
+              "logistics": {
+                "supply_hub": "창사",
+                "condition": "기존 공통 규칙·추가 진군 사전 승인 제한 없음",
+                "assembly_origin": "쓰촨",
+                "separate_difficulty": 0
+              },
+              "support_review": {
+                "naval_support": false,
+                "fighter_origin": "창사",
+                "fighter_distance_km": 183,
+                "bomber_condition": "검증 기지별 거리·반경 별도 적용",
+                "enemy_support": "기존 확인 배치 유지·미확인 장비 신규 생성 없음"
+              }
+            },
+            {
+              "number": 5,
+              "objective": "사오관",
+              "critical_objectives": [
+                "사오관 확보"
+              ],
+              "completion_condition": "핵심 거점·연결 교통로 확보",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "구릉·해안 도시",
+                "kind": "도시",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 0,
+                  "personnel": 218941,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 108,
+                    "폭격기": 36
+                  },
+                  "tanks": 72,
+                  "standing_divisions": 0,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 108
+                    },
+                    "bomber": {
+                      "new": 36
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 0,
+                  "personnel": 4000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "tanks": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "standing_divisions": 0,
+                  "reserve_divisions": 0,
+                  "marine_divisions": 0
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front3-support-fighter-5",
+                    "front3-support-bomber-5-선양",
+                    "front3-support-bomber-5-창춘",
+                    "front3-support-bomber-5-하얼빈"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": []
+                }
+              },
+              "logistics": {
+                "supply_hub": "헝양",
+                "condition": "기존 공통 규칙·추가 진군 사전 승인 제한 없음",
+                "assembly_origin": "쓰촨",
+                "separate_difficulty": 0
+              },
+              "support_review": {
+                "naval_support": false,
+                "fighter_origin": "헝양",
+                "fighter_distance_km": 305,
+                "bomber_condition": "검증 기지별 거리·반경 별도 적용",
+                "enemy_support": "기존 확인 배치 유지·미확인 장비 신규 생성 없음"
+              }
+            },
+            {
+              "number": 6,
+              "objective": "광저우",
+              "critical_objectives": [
+                "광저우 확보"
+              ],
+              "completion_condition": "핵심 거점·연결 교통로 확보",
+              "military_fields": [
+                "육군",
+                "해군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "도시·하천",
+                "kind": "도시",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 0,
+                  "personnel": 218941,
+                  "ships": {
+                    "전함": 3,
+                    "장갑순양함": 3,
+                    "순양함": 10,
+                    "구축함": 34,
+                    "경비정": 16
+                  },
+                  "aircraft": {
+                    "전투기": 108,
+                    "폭격기": 36
+                  },
+                  "tanks": 72,
+                  "standing_divisions": 0,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 108
+                    },
+                    "bomber": {
+                      "new": 36
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 0,
+                  "personnel": 7000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "tanks": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "standing_divisions": 0,
+                  "reserve_divisions": 0,
+                  "marine_divisions": 0
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front3-support-fighter-6",
+                    "front3-support-bomber-6-선양",
+                    "front3-support-bomber-6-창춘",
+                    "front3-support-bomber-6-하얼빈"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": []
+                }
+              },
+              "logistics": {
+                "supply_hub": "사오관",
+                "condition": "기존 공통 규칙·추가 진군 사전 승인 제한 없음",
+                "assembly_origin": "쓰촨",
+                "separate_difficulty": 0
+              },
+              "support_review": {
+                "naval_support": true,
+                "fighter_origin": "사오관",
+                "fighter_distance_km": 228,
+                "bomber_condition": "검증 기지별 거리·반경 별도 적용",
+                "enemy_support": "기존 확인 배치 유지·미확인 장비 신규 생성 없음"
+              }
+            },
+            {
+              "number": 7,
+              "objective": "광둥 해안 잔여거점",
+              "critical_objectives": [
+                "광둥 해안 잔여거점 확보"
+              ],
+              "completion_condition": "광둥 해안 잔여거점 및 난창 방면 전쟁4 연결축 확보",
+              "military_fields": [
+                "육군",
+                "해군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "구릉·해안 도시",
+                "kind": "도시",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 0,
+                  "personnel": 218941,
+                  "ships": {
+                    "전함": 3,
+                    "장갑순양함": 3,
+                    "순양함": 10,
+                    "구축함": 34,
+                    "경비정": 16
+                  },
+                  "aircraft": {
+                    "전투기": 108,
+                    "폭격기": 36
+                  },
+                  "tanks": 72,
+                  "standing_divisions": 0,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 108
+                    },
+                    "bomber": {
+                      "new": 36
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 0,
+                  "personnel": 3000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "tanks": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "standing_divisions": 0,
+                  "reserve_divisions": 0,
+                  "marine_divisions": 0
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front3-support-fighter-7",
+                    "front3-support-bomber-7-선양",
+                    "front3-support-bomber-7-창춘",
+                    "front3-support-bomber-7-하얼빈"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": []
+                }
+              },
+              "logistics": {
+                "supply_hub": "광저우",
+                "condition": "기존 공통 규칙·추가 진군 사전 승인 제한 없음",
+                "assembly_origin": "쓰촨",
+                "separate_difficulty": 0
+              },
+              "support_review": {
+                "naval_support": true,
+                "fighter_origin": "광저우",
+                "fighter_distance_km": 53,
+                "bomber_condition": "검증 기지별 거리·반경 별도 적용",
+                "enemy_support": "기존 확인 배치 유지·미확인 장비 신규 생성 없음"
+              }
+            }
+          ],
+          "original_attacker_stages": [
+            {
+              "number": 1,
+              "objective": "샤먼",
+              "critical_objectives": [
+                "샤먼 확보"
+              ],
+              "completion_condition": "핵심 거점과 연결 교통로 확보",
+              "military_fields": [
+                "육군",
+                "해군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "구릉·해안 도시",
+                "kind": "도시",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 0,
+                  "personnel": 281602,
+                  "ships": {
+                    "전함": 1,
+                    "장갑순양함": 1,
+                    "순양함": 5,
+                    "구축함": 17,
+                    "경비정": 8
+                  },
+                  "aircraft": {
+                    "전투기": 108,
+                    "폭격기": 36
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 0,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 108
+                    },
+                    "bomber": {
+                      "new": 36
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 0,
+                  "personnel": 4000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "tanks": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "standing_divisions": 0,
+                  "reserve_divisions": 0,
+                  "marine_divisions": 0
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front4-support-fighter-1",
+                    "front4-support-bomber-1-선양",
+                    "front4-support-bomber-1-창춘",
+                    "front4-support-bomber-1-하얼빈"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": []
+                }
+              },
+              "logistics": {
+                "supply_hub": "샤먼 공격 집결지",
+                "condition": "기존 공통 규칙·추가 진군 사전 승인 제한 없음",
+                "assembly_origin": "전쟁1 완료부대·샤먼 공격 위치로 사용자 명령 재배치",
+                "separate_difficulty": 0
+              },
+              "support_review": {
+                "naval_support": true,
+                "fighter_origin": "난징",
+                "fighter_distance_km": 1015,
+                "bomber_condition": "검증 기지별 거리·반경 별도 적용",
+                "enemy_support": "기존 확인 배치 유지·미확인 장비 신규 생성 없음"
+              }
+            },
+            {
+              "number": 2,
+              "objective": "푸저우",
+              "critical_objectives": [
+                "푸저우 확보"
+              ],
+              "completion_condition": "핵심 거점과 연결 교통로 확보",
+              "military_fields": [
+                "육군",
+                "해군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "구릉·해안 도시",
+                "kind": "도시",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 0,
+                  "personnel": 281602,
+                  "ships": {
+                    "전함": 1,
+                    "장갑순양함": 1,
+                    "순양함": 5,
+                    "구축함": 17,
+                    "경비정": 8
+                  },
+                  "aircraft": {
+                    "전투기": 108,
+                    "폭격기": 36
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 0,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 108
+                    },
+                    "bomber": {
+                      "new": 36
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 0,
+                  "personnel": 4000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "tanks": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "standing_divisions": 0,
+                  "reserve_divisions": 0,
+                  "marine_divisions": 0
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front4-support-fighter-2",
+                    "front4-support-bomber-2-선양",
+                    "front4-support-bomber-2-창춘",
+                    "front4-support-bomber-2-하얼빈"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": []
+                }
+              },
+              "logistics": {
+                "supply_hub": "샤먼",
+                "condition": "기존 공통 규칙·추가 진군 사전 승인 제한 없음",
+                "assembly_origin": "전쟁1 완료부대·샤먼 공격 위치로 사용자 명령 재배치",
+                "separate_difficulty": 0
+              },
+              "support_review": {
+                "naval_support": true,
+                "fighter_origin": "샤먼",
+                "fighter_distance_km": 259,
+                "bomber_condition": "검증 기지별 거리·반경 별도 적용",
+                "enemy_support": "기존 확인 배치 유지·미확인 장비 신규 생성 없음"
+              }
+            },
+            {
+              "number": 3,
+              "objective": "원저우",
+              "critical_objectives": [
+                "원저우 확보"
+              ],
+              "completion_condition": "핵심 거점과 연결 교통로 확보",
+              "military_fields": [
+                "육군",
+                "해군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "구릉·해안 도시",
+                "kind": "도시",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 0,
+                  "personnel": 281602,
+                  "ships": {
+                    "전함": 1,
+                    "장갑순양함": 1,
+                    "순양함": 5,
+                    "구축함": 17,
+                    "경비정": 8
+                  },
+                  "aircraft": {
+                    "전투기": 108,
+                    "폭격기": 36
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 0,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 108
+                    },
+                    "bomber": {
+                      "new": 36
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 0,
+                  "personnel": 3000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "tanks": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "standing_divisions": 0,
+                  "reserve_divisions": 0,
+                  "marine_divisions": 0
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front4-support-fighter-3",
+                    "front4-support-bomber-3-선양",
+                    "front4-support-bomber-3-창춘",
+                    "front4-support-bomber-3-하얼빈"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": []
+                }
+              },
+              "logistics": {
+                "supply_hub": "푸저우",
+                "condition": "기존 공통 규칙·추가 진군 사전 승인 제한 없음",
+                "assembly_origin": "전쟁1 완료부대·샤먼 공격 위치로 사용자 명령 재배치",
+                "separate_difficulty": 0
+              },
+              "support_review": {
+                "naval_support": true,
+                "fighter_origin": "푸저우",
+                "fighter_distance_km": 305,
+                "bomber_condition": "검증 기지별 거리·반경 별도 적용",
+                "enemy_support": "기존 확인 배치 유지·미확인 장비 신규 생성 없음"
+              }
+            },
+            {
+              "number": 4,
+              "objective": "난창",
+              "critical_objectives": [
+                "난창 확보"
+              ],
+              "completion_condition": "핵심 거점과 연결 교통로 확보 및 전쟁3 전진축과의 연결 확보",
+              "military_fields": [
+                "육군",
+                "공군"
+              ],
+              "terrain": {
+                "description": "도시·하천",
+                "kind": "도시",
+                "attacker_modifier": -2,
+                "tank_factor": 0.5
+              },
+              "forces": {
+                "player": {
+                  "divisions": 0,
+                  "personnel": 281602,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 108,
+                    "폭격기": 36
+                  },
+                  "tanks": 180,
+                  "standing_divisions": 0,
+                  "marine_divisions": 0,
+                  "reserve_divisions": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.85,
+                    "ships": 0.85,
+                    "aircraft": 0.75
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "aircraft_models": {
+                    "fighter": {
+                      "new": 108
+                    },
+                    "bomber": {
+                      "new": 36
+                    }
+                  }
+                },
+                "enemy": {
+                  "divisions": 0,
+                  "personnel": 4000,
+                  "ships": {},
+                  "aircraft": {
+                    "전투기": 0,
+                    "폭격기": 0
+                  },
+                  "tanks": 0,
+                  "equipment_readiness": {
+                    "tanks": 0.7,
+                    "ships": 0.75,
+                    "aircraft": 0.7
+                  },
+                  "tank_model_coefficient": 1,
+                  "aircraft_model_coefficient": 1,
+                  "rear_personnel": 0,
+                  "standing_divisions": 0,
+                  "reserve_divisions": 0,
+                  "marine_divisions": 0
+                }
+              },
+              "air_operations": {
+                "player": {
+                  "mission": "fighter",
+                  "base_ids": [
+                    "front4-support-fighter-4",
+                    "front4-support-bomber-4-선양",
+                    "front4-support-bomber-4-창춘",
+                    "front4-support-bomber-4-하얼빈"
+                  ]
+                },
+                "enemy": {
+                  "mission": "fighter",
+                  "base_ids": []
+                }
+              },
+              "logistics": {
+                "supply_hub": "원저우",
+                "condition": "기존 공통 규칙·추가 진군 사전 승인 제한 없음",
+                "assembly_origin": "전쟁1 완료부대·샤먼 공격 위치로 사용자 명령 재배치",
+                "separate_difficulty": 0
+              },
+              "support_review": {
+                "naval_support": false,
+                "fighter_origin": "원저우",
+                "fighter_distance_km": 576,
+                "bomber_condition": "검증 기지별 거리·반경 별도 적용",
+                "enemy_support": "기존 확인 배치 유지·미확인 장비 신규 생성 없음"
+              }
+            }
+          ],
+          "rule": "전쟁4 난창 이후 남는 진군은 전쟁3 후방7→6→5 역순. 다음 최대2단계 진군에 필요한 목표만 중복 없는 담당 이전. 이전은 점령 아님. 전쟁3이 먼저 확보한 거점 제외·실제 전투 결과만 점령",
+          "support": "후속 구간 전쟁4 지상배속 유지. 목표별 지원 승인 전 해공군 자동 사용 없음",
+          "transfers": [
+            {
+              "turn": 265,
+              "source_stage": 7,
+              "attacking_stage": 5,
+              "objective": "광둥 해안 잔여거점",
+              "defender_personnel": 3000,
+              "status": "담당 이전·미점령"
+            }
+          ],
+          "captures": []
+        }
       },
       "war_lessons": {
         "battles": [
@@ -45431,7 +46445,7 @@
               "basis": "작전 보정: 육군 / 병력·운용능력·장비 전력비·대표 지형",
               "expected_effect": "전술 +0 / 초실패: 2단계 후퇴·지속력 −2 / 대실패: 1단계 후퇴·지속력 −2 / 실패: 유지·지속력 −1 / 성공: 1단계 진군 / 대성공: 1단계 진군 / 초성공: 2단계 진군"
             },
-            "war_display": "<br>**전술:** 균형 공세 · 보정 +0<br>**결과별 효과**<br>초실패: 2단계 후퇴·지속력 −2<br>대실패: 1단계 후퇴·지속력 −2<br>실패: 유지·지속력 −1<br>성공: 1단계 진군·지속력 −0<br>대성공: 1단계 진군·지속력 −0<br>초성공: 1단계 진군·지속력 −0<br>**전투이탈률(공격/방어):** 초실패 60/3% · 대실패 20/5% · 실패 8/4% · 성공 4/10% · 대성공 4/25% · 초성공 3/60%<br>양측 중 적은 교전 병력 기준·소수 버림·전술/험지 손실률 가감 없음. 진군은 남은 단계 수까지만 적용.",
+            "war_display": "<br>**전술:** 균형 공세 · 보정 +0<br>**결과별 효과**<br>초실패: 2단계 후퇴·지속력 −2<br>대실패: 1단계 후퇴·지속력 −2<br>실패: 유지·지속력 −1<br>성공: 1단계 진군·지속력 −0<br>대성공: 1단계 진군·지속력 −0<br>초성공: 2단계 진군·지속력 −0<br>**전투이탈률(공격/방어):** 초실패 60/3% · 대실패 20/5% · 실패 8/4% · 성공 4/10% · 대성공 4/25% · 초성공 3/60%<br>양측 중 적은 교전 병력 기준·소수 버림·전술/험지 손실률 가감 없음. 진군은 남은 단계 수까지만 적용.",
             "types": [
               "전/육군"
             ],
@@ -45569,7 +46583,7 @@
               "basis": "작전 보정: 육군 / 병력·운용능력·장비 전력비·대표 지형",
               "expected_effect": "전술 -2 / 초실패: 2단계 후퇴·지속력 −3 / 대실패: 1단계 후퇴·지속력 −3 / 실패: 유지·지속력 −2 / 성공: 1단계 진군 / 대성공: 2단계 진군 / 초성공: 2단계 진군"
             },
-            "war_display": "<br>**전술:** 과감한 돌파 · 보정 -2<br>**결과별 효과**<br>초실패: 2단계 후퇴·지속력 −3<br>대실패: 1단계 후퇴·지속력 −3<br>실패: 유지·지속력 −2<br>성공: 1단계 진군·지속력 −0<br>대성공: 1단계 진군·지속력 −0<br>초성공: 1단계 진군·지속력 −0<br>**전투이탈률(공격/방어):** 초실패 70/5% · 대실패 30/7% · 실패 12/6% · 성공 6/15% · 대성공 6/35% · 초성공 5/70%<br>양측 중 적은 교전 병력 기준·소수 버림·전술/험지 손실률 가감 없음. 진군은 남은 단계 수까지만 적용.",
+            "war_display": "<br>**전술:** 과감한 돌파 · 보정 -2<br>**결과별 효과**<br>초실패: 2단계 후퇴·지속력 −3<br>대실패: 1단계 후퇴·지속력 −3<br>실패: 유지·지속력 −2<br>성공: 1단계 진군·지속력 −0<br>대성공: 2단계 진군·지속력 −0<br>초성공: 2단계 진군·지속력 −0<br>**전투이탈률(공격/방어):** 초실패 70/5% · 대실패 30/7% · 실패 12/6% · 성공 6/15% · 대성공 6/35% · 초성공 5/70%<br>양측 중 적은 교전 병력 기준·소수 버림·전술/험지 손실률 가감 없음. 진군은 남은 단계 수까지만 적용.",
             "types": [
               "전/육군"
             ],
@@ -45800,7 +46814,7 @@
           "total": 0
         },
         "event_signature": "87bd9f37ce1633eb2ba530378745911426f3b44e06ad790c42d9fcccde228883",
-        "seal": "dfe95f9c55bf29284cd7cffc63424aaae00ebea41ed6ad0fdb9ee19059bcbc39"
+        "seal": "ab42d9989e6ad90e81a8ce581edb751937892d8f8fc6c86ca5497427a0d97b9d"
       }
     }
   ],

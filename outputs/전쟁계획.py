@@ -183,6 +183,8 @@ def settle_front_battle(state,project,front_id,player_grade,tactic=None):
     after=max(0,min(len(f['stages']),before+delta))
     manpower_changes=battle(state,project,f,grade,tactic,before,after) if manpower_active else []
     f['completed_stages']=list(range(1,after+1));f['last_battle_turn']=turn
+    from 후방협공 import record_capture
+    record_capture(project,f,before,after,turn)
     from 방어병력 import redistribute
     view=front_view(project,front_id);movement=None if manpower_active else redistribute(view,before,after)
     f['defender_deployment']=view['defender_deployment']

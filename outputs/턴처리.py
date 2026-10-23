@@ -83,6 +83,9 @@ class TurnProcessor:
                 pending={'period':next_period(s['period']),'seed':secrets.token_hex(24)}
                 s.setdefault('runtime',{})['pending_start']=pending;self.save(s)
             result=copy.deepcopy(s);result['period']=pending['period'];result['active_ledger_turn']=result['period']['turn']
+            from 후방협공 import reserve_targets
+            for project in result['projects']:
+                if project.get('project_type')=='war_campaign':reserve_targets(result,project)
             draws=Draws(pending['seed']);cleanup_retention(result)
             result,automatic=automatic_settlements(result,draws)
             work=current_work_items(result)

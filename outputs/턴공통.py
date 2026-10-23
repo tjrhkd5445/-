@@ -450,6 +450,10 @@ def cleanup_retention(state):
     policy['next_cleanup']={'turn':state['period']['turn']+40,'period':f'{year+10}Q1'}
 
 def current_work_items(state):
+    from 후방협공 import reserve_targets
+    if state['period'].get('phase')=='사건 구성 중':
+        for project in state['projects']:
+            if project.get('project_type')=='war_campaign':reserve_targets(state,project)
     from 역사후보조회 import candidates
     p=state['period'];has_overseas=bool(state.get('manchurian_client_government239') or state.get('overseas_interests'))
     required=(['중'] if p['quarter']==3 else [])+['정','경','외','군']+(['해'] if p['quarter']==4 and has_overseas else [])
