@@ -6,7 +6,25 @@ from 게임자료 import digest
 def body_digest(body):return hashlib.sha256(body.encode()).hexdigest()
 
 def validate_body(state,body,start_report=False):
-    from 보고출력 import person
+    from 보고출력 import person,cell
+    # 전달 모드를 누락해도 선택지가 있는 본문은 반드시 검사한다.
+    headings=list(re.finditer(r'\*\*([1-3])\.\s+([^*\n]+)\*\*',body))
+    if headings:
+        expected={}
+        for event in state.get('current_events',[]):
+            for number,choice in enumerate(event['choices'],1):
+                proposer=next(p for p in state['portraits'] if p['name']==choice['proposer_name'])
+                title=f"**{number}. {cell(proposer['name']+' '+proposer['office_display'])} — {cell(choice['title'])}**"
+                expected.setdefault(title,set()).add(choice.get('speech',''))
+        for heading in headings:
+            title=heading.group(0);speeches=expected.get(title,set())
+            if not any(speech and body[heading.end():].startswith('<br>“'+cell(speech)+'”<br>') for speech in speeches):
+                raise ValueError('선택지 이름·직책·파벌·직접 대사 누락/변경: '+title)
+    names='|'.join(re.escape(p['name']) for p in state.get('portraits',[]))
+    if names and re.search(r'(?m)^\s*[1-3][.)]\s+(?:'+names+r')\b',body):
+        raise ValueError('선택지 고정 제목 형식 누락·직책과 대사를 포함한 원문 사용 필요')
+    options_present=bool(headings)
+
     for alt,path in re.findall(r'!\[([^\]]*)\]\(([^)]+)\)',body):
         target=Path(path)
         if not target.is_absolute() or not target.is_file():raise ValueError('보고 초상화 파일 없음: '+path)
@@ -31,7 +49,7 @@ def validate_body(state,body,start_report=False):
                     if j.get('event_kind')=='war' or record['polarity']!=polarity:raise ValueError('결과 등급과 보정치 등록 불일치')
                     item=next((b for b in state.get('capacity_registry',[]) if b['keyword']==record['capacity']),None)
                     if item is None or record['component'] not in item['components' if polarity>0 else 'negative_components']:raise ValueError('보고 등록 보정치와 실제 원장 불일치')
-    if start_report:
+    if start_report or options_present:
         from 보고출력 import component_registration
         for report in state['ledger'].get('turn'+str(state['period']['turn']),{}).get('automatic',[]):
             if report.get('kind')=='war_lessons':
@@ -80,3 +98,14 @@ def verify(processor):
     if fresh!=body:raise ValueError('현재 공통 출력과 검수 본문 불일치·다시 생성 필요')
     validate_body(processor.load(),body,receipt['start_report'])
     return body
+
+
+def verify_delivery(processor,candidate_body=None):
+    """검수 원문만 반환한다. 전달 예정 본문이 주어지면 문자 단위 동일성을 확인한다.
+
+    최종 채팅을 가로막는 기능은 아니며 호출자가 이후 반환문을 다시 쓰면 감지할 수 없다.
+    """
+    original=verify(processor)
+    if candidate_body is not None and candidate_body!=original:
+        raise ValueError('전달 예정 본문이 검수 원문과 다름·요약/재작성/누락 전달 금지')
+    return original

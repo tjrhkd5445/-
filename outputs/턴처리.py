@@ -250,9 +250,9 @@ class TurnProcessor:
         from 백업검수 import verify
         return verify(self.root)
 
-    def deliver_report(self):
-        from 보고전달검수 import verify
-        body=verify(self)
+    def deliver_report(self,candidate_body=None):
+        from 보고전달검수 import verify_delivery
+        body=verify_delivery(self,candidate_body)
         self.verify_backup()
         return body
 
