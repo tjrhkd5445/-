@@ -24,8 +24,13 @@ def validate_body(state,body,start_report=False):
         from 선택지표시 import expected_effect
         from 보고출력 import cell
         for event in state['current_events']:
-            for choice in event['choices']:
+            for number,choice in enumerate(event['choices'],1):
                 if cell(expected_effect(state,event,choice)) not in body:raise ValueError('선택지 예상효과와 실제 구조값 불일치: '+event['id'])
+                person_record=next(p for p in state['portraits'] if p['name']==choice['proposer_name'])
+                heading=f"**{number}. {cell(person_record['name']+' '+person_record['office_display'])} — {cell(choice['title'])}**<br>"
+                speech=choice.get('speech','')
+                if not speech or heading+'“'+cell(speech)+'”<br>' not in body:
+                    raise ValueError('선택지 이름·직책·파벌·직접 대사 누락/배치 오류: '+event['id']+':'+str(number))
         for event in state['current_events']:
             expected=person(state,event['reporter']).split('<br>',1)[0]
             if expected not in body:raise ValueError('보고자 초상화 누락: '+event['reporter'])
