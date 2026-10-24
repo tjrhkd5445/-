@@ -19,7 +19,7 @@ def reviews(s):
 
 def basis(s,fields,event_fields):
     return {'country':'조선','fields':fields,'attitude_countries':[],
-            'modifier_reviews':[{'id':m['id'],'applies':False,'reason':'검증 상황에서 공개 조건 불성립'} for m in s['modifiers'] if m['field_id'] in event_fields]}
+            'modifier_reviews':[]}
 
 
 def event_payload(s,slot,project=False,cost=0):
@@ -233,22 +233,16 @@ class StandardRuntimeTests(unittest.TestCase):
             s=e.begin_quarter(s)
             with self.assertRaises(ValueError):r.verify_views(s,folder)
 
-    def test_related_modifier_review_required_and_counts_not_compressed(self):
+    def test_related_modifiers_are_automatic_and_cannot_be_excluded(self):
         s=open_planned(e.fresh_state('modifiers'));p=event_payload(s,s['schedule'][0])
-        field=p['field_ids'][0]
-        # Registered current-world components: seven positive items still yield +7.
+        field=p['field_ids'][0];b=p['choices'][0]['basis']
+        baseline=e.basis(s,b,p['field_ids'],person_id=p['choices'][0]['proposer_id'])
         for i in range(7):
-            s['modifiers'].append({'id':'extra-'+str(i),'field_id':field,'name':'검증보정'+str(i),'modifier':1})
-        p=event_payload(s,s['schedule'][0])
-        b=p['choices'][0]['basis']
-        for review in b['modifier_reviews']:
-            if review['id'].startswith('extra-'):review['applies']=True
+            s['modifiers'].append({'id':'extra-'+str(i),'field_id':field,'name':'검증보정','modifier':1})
         yes=e.basis(s,b,p['field_ids'],person_id=p['choices'][0]['proposer_id'])
-        no=copy.deepcopy(b)
-        for review in no['modifier_reviews']:review['applies']=False
-        baseline=e.basis(s,no,p['field_ids'],person_id=p['choices'][0]['proposer_id'])
         self.assertEqual(yes['total']-baseline['total'],7)
-        p['choices'][0]['basis']['modifier_reviews']=[]
+        self.assertTrue(set('extra-'+str(i) for i in range(7))<=set(yes['applied_modifier_ids']))
+        p['choices'][0]['basis']['modifier_reviews']=[{'id':'extra-0','applies':False,'reason':'임의로 적용 조건을 만들어 제외'}]
         with self.assertRaises(ValueError):e.publish_event(s,p)
 
     def test_full_year_round_trips_through_one_persisted_ledger(self):
@@ -282,3 +276,22 @@ class StandardRuntimeTests(unittest.TestCase):
         self.assertIn('성패와 무관 -1',r.render_report(state))
         state=e.resolve_event(state,payload['id'],1)
         self.assertEqual(state['attitudes']['일본'],54)
+
+    def test_modifier_views_and_growth_lifecycle(self):
+        s=e.fresh_state()
+        m=copy.deepcopy(s['modifiers'][0]);m.update(id='view-test',name='신규 경험 보정',source='test-result')
+        s['modifiers'].append(m)
+        node_id=next(iter(s['countries']['조선']['nodes']))
+        s['effects']=[{'country':'조선','node_id':node_id,'field':'산업','source_id':'검증정책','annual_pp':'2','start':1,'end':41}]
+        with tempfile.TemporaryDirectory() as folder:
+            r.write_views(s,folder)
+            self.assertIn('신규 경험 보정',(Path(folder)/'보정치.md').read_text())
+            self.assertTrue(r.verify_views(s,folder))
+            (Path(folder)/'보정치.md').write_text('오래된 출력')
+            with self.assertRaises(ValueError):r.verify_views(s,folder)
+        self.assertIn('적용 예정',r.render_scoreboard(s))
+        s['quarter_index']=1
+        self.assertIn('유효',r.render_scoreboard(s))
+        self.assertIn('3.00%',r.render_scoreboard(s))
+        s['quarter_index']=41
+        self.assertIn('만료',r.render_scoreboard(s))

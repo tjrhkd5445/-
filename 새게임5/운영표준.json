@@ -102,5 +102,28 @@
   "central_growth": "보류·현재점수판정보정은가능·성장효과는보류사유기록",
   "source_policy": "점수/현금/사업은단일원장·md는출력뷰",
   "war": "기존전비계산기유지·신규전쟁/배치/미정전투규칙은자동생성금지",
-  "runtime_note": "실행원장생성만으로첫턴을진행하지않음"
+  "runtime_note": "실행원장생성만으로첫턴을진행하지않음",
+  "report_delivery": {
+    "enabled": true,
+    "command": "표준운영.py deliver [--candidate-body UTF-8파일]",
+    "validation": "원장revision·출력해시·현재출력틀재생성본문·저장보고서·후보본문문자단위일치",
+    "verbatim": "deliver 반환본문전체를최종채팅에그대로복사;요약/축약/재배치/별도판정표/대사수정금지",
+    "images": "생성단계에서절대경로사용·전달단계수정금지",
+    "correction": "입력/출력코드수정→refresh→deliver재검수·답변에서만수정금지",
+    "limit": "반환뒤최종채팅자체를차단하는기능아님·에이전트원문전달의무",
+    "backup_gate": "deliver 필수:왕실.md제외미커밋없음·현재브랜치실제원격HEAD=로컬HEAD·조회전후로컬불변;실패시전달차단·재판정금지"
+  },
+  "automatic_modifier_policy": {
+    "scope": "선택지 출처분야1개·다른대안분야합산금지",
+    "automatic": "출처분야에등록된긍정/부정/경험항목을코드가전부선정·조건추론/임의제외금지",
+    "outside": "request-modifier로플레이어원문/정책ID/보정ID/국가를먼저저장한요청만관련성검토",
+    "audit": "source_field_id/automatic_modifier_ids/applied_modifier_ids와합계저장·중복가산차단",
+    "publication": "공개후조건변경금지·변경필요시재검수"
+  },
+  "backup": {
+    "implementation": "백업검수.py",
+    "command": "표준운영.py backup-verify",
+    "workflow": "변경파일명시커밋→현재브랜치push→실제ls-remote검수→deliver",
+    "failure": "로컬저장과원격백업구분·원격검수실패는완료로보고금지·선택/판정재실행없이백업만재시도"
+  }
 }

@@ -35,6 +35,7 @@ GROWTH=dependency('성장률계산')
 FINANCE=dependency('정산계산')
 LINKS=dependency('사건성장연결')
 POLICY=load('운영표준.json')
+COST_POLICY=load('비용난이도기준.json')
 LOCAL=tuple(GROWTH.RULE['fields'])
 
 
@@ -176,12 +177,64 @@ def active_rate(s,country,node,field,q):
     return rate
 
 
+def economy_stage(net):
+    """초기 순수입5에서10 증가마다 최초 비용/성공보상에25%p 가산."""
+    return max(0, int((num(net)-5)//10))
+
+
+def economy_multiplier(choice):
+    return num(choice.get('economy_multiplier', '1'), True)
+
+
+def update_economy(s, net):
+    current=s.setdefault('economy', {'stage':0,'pending_stage':0,'effective_quarter':0})
+    stage=max(current['stage'], current['pending_stage'], economy_stage(net))
+    current.update(pending_stage=stage, effective_quarter=s['quarter_index']+1)
+
+
+def apply_cost_profile(c):
+    profile=c.get('cost_profile')
+    if profile:
+        if c['mode']=='immediate':
+            require(profile in COST_POLICY['immediate'], '즉시 비용유형 오류')
+            row=COST_POLICY['immediate'][profile]
+            c['cash_cost']=row['cash'];c['extra_burden']=row['burden']
+            c['reward_kind']='무료즉시' if num(row['cash'])==0 else '유료즉시'
+        else:
+            require(profile in COST_POLICY['project'], '장기 사업규모 오류')
+            row=COST_POLICY['project'][profile]
+            c['project_spec']['cash']=copy.deepcopy(row['cash'])
+            c['project_spec']['duration']=copy.deepcopy(row['duration'])
+            c['cash_cost']=row['cash']['base'];c['reward_kind']='유료즉시'
+    if c['mode']=='project':
+        spec=c['project_spec']
+        if 'completion_difficulty' in spec:
+            require(spec['completion_difficulty'] in COST_POLICY['completion_dc'], '완료 난이도 오류')
+            spec['completion_dc']=COST_POLICY['completion_dc'][spec['completion_difficulty']]
+
+
+def price_choice(s, c):
+    """入力 비용은1836기준. 공개 때 한 번 환산하고 이후 고정."""
+    require('economy_multiplier' not in c, '이미 경제배율이 적용된 선택지·중복 환산 금지')
+    stage=s.get('economy', {}).get('stage', 0)
+    factor=Decimal(1)+Decimal('0.25')*stage
+    c['economy_multiplier']=str(factor)
+    c['base_cash_cost']=c['cash_cost']
+    c['cash_cost']=num(c['cash_cost'])*factor
+    if c['mode']=='project':
+        for key in ('min','base','max'):
+            c['project_spec']['cash'][key]=num(c['project_spec']['cash'][key])*factor
+
+
 def begin_quarter(state):
     """Q1은 직전 연도 노출분만 반영. Q2는 조선 세입/평시비. 실제 사건은 아직 없음."""
     def action(s):
         require(s['phase']=='ready','이미 개시한 분기')
         require(not s['active_wars'],'활성 전쟁은 별도 전비/전투 표준 연결 필요·평시 완료 처리 금지')
         year,quarter=period(s);q=s['quarter_index']
+        economy=s.get('economy')
+        if economy and q>=economy['effective_quarter']:
+            economy['stage']=max(economy['stage'], economy['pending_stage'])
         if quarter==1 and year>1836:
             key=f'growth:{year-1}'
             require(key not in s['settled'],'성장 중복 정산')
@@ -211,6 +264,7 @@ def begin_quarter(state):
             before=num(s['cash']);after=before+gross-cost
             require(after>=0,'평시비 현금 부족·정책결정 필요·자동차입 없음')
             s['cash']=after;s['settled'].append(key)
+            update_economy(s, gross-cost)
             s['finance_reference']={'gross':gross,'upkeep':cost,'net':gross-cost,'reference':str(year)+'Q2'}
             s['settlements'].append({'id':key,'quarter':q,'kind':'finance','gross':gross,'upkeep':cost,'before':before,'after':after})
         s['phase']='open';s['started']=True;s['royal_used']=False
@@ -275,7 +329,7 @@ def person(s,ident):
 def text(value):return isinstance(value,str) and bool(value.strip())
 
 
-def basis(s,b,event_fields,*,person_id=None):
+def basis(s,b,event_fields,*,person_id=None,experience_field_ids=None):
     require(b['country'] in s['countries'],'판정 국가 미등록')
     fields=b['fields'];require(len(fields)==2 and len(set(fields))==2,'판정 국정은 서로 다른2분야')
     require(all(f in LOCAL+CENTRAL for f in fields),'판정 국정 분야 오류')
@@ -286,18 +340,48 @@ def basis(s,b,event_fields,*,person_id=None):
     attitudes=b.get('attitude_countries',[])
     require(len(attitudes)==len(set(attitudes)) and all(c in s['attitudes'] for c in attitudes),'태도 보정 미등록/중복')
     for c in attitudes:parts[c+' 태도']=band(s['attitudes'][c],POLICY['judgment']['attitude_bands'])
+    source_fields=set(experience_field_ids if experience_field_ids is not None else [event_fields[0]])
+    require(len(source_fields)==1 and source_fields<=set(event_fields),'판정 출처분야는 추출분야 중 하나')
+    items={m['id']:m for m in s['modifiers']}
+    automatic={m['id'] for m in s['modifiers'] if m.get('country','조선')==country and m['field_id'] in source_fields}
     reviews=b.get('modifier_reviews',[]);ids=[r['id'] for r in reviews]
     require(len(ids)==len(set(ids)),'명시 보정치 중복')
-    items={r['id']:r for r in s['modifiers']}
-    needed={r['id'] for r in s['modifiers'] if r['field_id'] in event_fields}
-    require(needed<=set(ids),'관련 명시보정 조건 검토 누락')
-    excluded=[]
-    for r in reviews:
-        require(r['id'] in items and type(r['applies']) is bool and text(r.get('reason')),'보정치 조건 검토 오류')
-        item=items[r['id']]
-        if r['applies']:parts[item['name']]=item['modifier']
-        else:excluded.append(item['name']+': '+r['reason'])
-    return {'parts':parts,'excluded':excluded,'total':sum(parts.values())}
+    applied=[];excluded=[]
+    for ident in sorted(automatic):
+        item=items[ident]
+        parts[item['name']+' ['+ident+']']=item['modifier'];applied.append(ident)
+    requests={r['id']:r for r in s.get('modifier_requests',[])}
+    for review in reviews:
+        ident=review['id'];require(ident in items,'보정치 미등록')
+        require(type(review.get('applies')) is bool,'보정치 적용 여부 필요')
+        if ident in automatic:
+            require(review['applies'],'자동 연결 보정치 임의 제외 금지')
+            continue  # 자동 연결 항목은 한 번만 합산하고 서술 조건은 평가하지 않음
+        request=requests.get(review.get('request_id'))
+        require(request is not None and request['modifier_id']==ident and request['policy_id']==b.get('policy_id') and request['country']==country,'분야 밖 보정치는 저장된 플레이어 명시 요청 필요')
+        require(text(review.get('reason')),'분야 밖 보정치 관련성 판단 근거 필요')
+        item=items[ident];require(item.get('country','조선')==country,'다른 국가의 보정치 적용 불가')
+        if review['applies']:
+            parts[item['name']+' ['+ident+']']=item['modifier'];applied.append(ident)
+        else:excluded.append(item['name']+': '+review['reason'])
+    require(len(applied)==len(set(applied)),'보정치 중복 가산')
+    return {'parts':parts,'excluded':excluded,'total':sum(parts.values()),
+            'source_field_id':next(iter(source_fields)),
+            'automatic_modifier_ids':sorted(automatic),'applied_modifier_ids':sorted(applied)}
+
+
+def request_modifier(state, request):
+    """사용자가 명시한 분야 밖 항목을 기록하는 별도 단계. 사건 작성자가 임의 등록하지 않는다."""
+    def action(s):
+        require(s['phase']=='open','열린 분기에서만 추가 보정 요청')
+        require(all(text(request.get(k)) for k in ('id','policy_id','modifier_id','country','player_text')),'플레이어 요청ID/선택지정책ID/보정ID/국가/원문 필요')
+        require(request['country'] in s['countries'],'요청 국가 미등록')
+        require(any(m['id']==request['modifier_id'] and m.get('country','조선')==request['country'] for m in s['modifiers']),'요청 보정치 미등록')
+        requests=s.setdefault('modifier_requests',[])
+        require(not any(r['id']==request['id'] for r in requests),'플레이어 요청ID 중복')
+        require(not any(c['policy_id']==request['policy_id'] for event in s['events'].values() for c in event['choices']),'이미 공개된 선택지 변경은 재검수 필요')
+        requests.append(dict(copy.deepcopy(request),quarter=s['quarter_index']))
+    return atomic(state,'player-modifier-request:'+request['id'],action)
 
 
 def target(s,t):
@@ -323,7 +407,13 @@ def validate_choice(s,c,event):
     p=person(s,c['proposer_id'])
     require(text(c.get('policy_id')),'정책/시설 고유ID 누락')
     comp=c['component_spec']
-    require(comp['field_id'] in event['field_ids'] and all(text(comp.get(k)) for k in ('success_name','failure_name','condition')),'초등급 보정치 귀속/내용/조건 누락')
+    require(c['basis'].get('policy_id',c['policy_id'])==c['policy_id'],'판정 선택지정책ID 불일치')
+    c['basis']['policy_id']=c['policy_id']
+    if c['mode']=='project':
+        require(c['project_spec']['completion_basis'].get('policy_id',c['policy_id'])==c['policy_id'],'완료 선택지정책ID 불일치')
+        c['project_spec']['completion_basis']['policy_id']=c['policy_id']
+    if 'action_field_id' in c:require(c['action_field_id']==comp['field_id'],'선택지 출처분야와 경험 귀속 불일치')
+    require(comp['field_id'] in event['field_ids'] and all(text(comp.get(k)) for k in ('success_name','failure_name')),'초등급 보정치 귀속/내용 누락')
     require(all(text(c.get(k)) for k in ('title','speech','expected_effect')),'선택지 제목/대사/예상효과 누락')
     require(c['mode'] in ('immediate','project'),'즉시/장기 구분 필요')
     require(c['reward_kind'] in ('무료즉시','유료즉시'),'기본 무료/유료 구분 필요')
@@ -357,7 +447,7 @@ def validate_choice(s,c,event):
         require(set(spec['completion_effects_by_grade'])==set(GRADES) and set(spec['result_speech'])==set(GRADES),'완료 등급별 효과/대사 누락')
         for effects in spec['completion_effects_by_grade'].values():
             for e in effects:validate_direct(s,e)
-        basis(s,spec['completion_basis'],spec['completion_field_ids'],person_id=c['proposer_id'])
+        basis(s,spec['completion_basis'],spec['completion_field_ids'],person_id=c['proposer_id'],experience_field_ids=[c['component_spec']['field_id']])
     return p
 
 
@@ -390,7 +480,7 @@ def disclose_choice(s,c):
             high=num(reward['base'])+num(reward['step'])*reward['die']
             bounds.append((low,high))
         if outcome in SUCCESS:
-            lo=min(x for x,y in bounds)*num(c['extra_burden']);hi=max(y for x,y in bounds)*num(c['extra_burden'])
+            lo=min(x for x,y in bounds)*num(c['extra_burden'])*economy_multiplier(c);hi=max(y for x,y in bounds)*num(c['extra_burden'])*economy_multiplier(c)
         else:lo=hi=Decimal(1)
         growth=[]
         for t in c['growth_targets']:
@@ -407,7 +497,7 @@ def disclose_choice(s,c):
         rows.append({'grade':outcome,'growth':growth,'direct':[direct_description(s,e) for e in direct],
                      'start_direct':[direct_description(s,e) for e in c['effects_by_grade'][outcome]] if c['mode']=='project' else [],
                      'execution':c['execution_by_grade'][outcome], 'cash':cost,'duration':duration})
-    return {'participant_count':n,'rows':rows,'burden_reason':c['burden_reason'],
+    return {'participant_count':n,'rows':rows,'burden_reason':c['burden_reason']+' · 경제단계 비용/성공보상 ×'+str(economy_multiplier(c))+' · 판정추가예산 +1당 현금 '+str(economy_multiplier(c)),
             'targets':[t['country']+' '+(s['countries'][t['country']]['nodes'][t['node_id']]['name'] if t['scope']=='node' else '중앙')+' '+t['score']+' ('+t['reason']+')' for t in c['growth_targets']]}
 
 def publish_event(state,event):
@@ -428,13 +518,15 @@ def publish_event(state,event):
         record['rules_hash']=rules_hash()
         record['bonuses']={};record['completion_bonuses']={}
         for c in record['choices']:
+            apply_cost_profile(c)
             validate_choice(s,c,record)
+            price_choice(s,c)
             c['disclosure']=disclose_choice(s,c)
             if record['type']=='actual_opposition' and record['opponent'].get('country'):
                 country=record['opponent']['country'];kind=c['foreign_action']
                 c['disclosure']['attitude']=country+' 태도: '+('미수교·미등록 유지' if country not in s['attitudes'] else '성패와 무관 -1' if kind=='강경' else '성공 이상 +1 / 실패 이하 0' if kind=='협상' else '변화 없음')
-            record['bonuses'][str(c['number'])]=basis(s,c['basis'],record['field_ids'],person_id=c['proposer_id'])
-            if c['mode']=='project':record['completion_bonuses'][str(c['number'])]=basis(s,c['project_spec']['completion_basis'],c['project_spec']['completion_field_ids'],person_id=c['proposer_id'])
+            record['bonuses'][str(c['number'])]=basis(s,c['basis'],record['field_ids'],person_id=c['proposer_id'],experience_field_ids=[c['component_spec']['field_id']])
+            if c['mode']=='project':record['completion_bonuses'][str(c['number'])]=basis(s,c['project_spec']['completion_basis'],c['project_spec']['completion_field_ids'],person_id=c['proposer_id'],experience_field_ids=[c['component_spec']['field_id']])
             for t in c['growth_targets']:
                 s['offered_opportunities'].append({'event_id':record['id'],'choice':c['number'],'quarter':s['quarter_index'],**copy.deepcopy(t)})
         if record['type']=='policy_competition':
@@ -454,7 +546,7 @@ def publish_event(state,event):
 
 
 def rules_hash():
-    return digest([POLICY,GROWTH.RULE,LINKS.CATALOG])
+    return digest([POLICY,GROWTH.RULE,LINKS.CATALOG,COST_POLICY])
 
 
 def participants(choice):
@@ -468,11 +560,11 @@ def project_terms(choice,result_grade):
     if discount>0:
         reduction=min(discount,duration-int(num(spec['duration']['min'])))
         duration-=reduction;discount-=reduction
-        cash-=min(num(discount),cash-num(spec['cash']['min']))
+        cash-=min(num(discount)*economy_multiplier(choice),cash-num(spec['cash']['min']))
     elif discount<0:
         increase=min(-discount,int(num(spec['duration']['max']))-duration)
         duration+=increase;discount+=increase
-        cash+=min(num(-discount),num(spec['cash']['max'])-cash)
+        cash+=min(num(-discount)*economy_multiplier(choice),num(spec['cash']['max'])-cash)
     return cash*n,duration*n
 
 
@@ -511,6 +603,8 @@ def apply_growth(s,choice,result_grade,key,changes,deferred):
         target(s,t)
         effect=GROWTH.make_effect(choice['policy_id'],t['node_id'],t['score'],result_grade,s['quarter_index'],
                                   reward_kind=kind,die_result=die,extra_burden=choice['extra_burden'])
+        if result_grade in SUCCESS:
+            effect['annual_pp']=str(num(effect['annual_pp'])*economy_multiplier(choice))
         effect['country']=t['country']
         if num(effect['annual_pp'])!=0:
             existing=[e for e in s['effects'] if (e['country'],e['node_id'],e['field'],e['source_id'])==(t['country'],t['node_id'],t['score'],choice['policy_id']) and e['end']>effect['start']]
@@ -526,12 +620,14 @@ def apply_growth(s,choice,result_grade,key,changes,deferred):
 def register_component(s,choice,result_grade,key,changes):
     if result_grade not in ('초성공','초실패'):return None
     spec=choice['component_spec'];positive=result_grade=='초성공'
-    before_summary=sum(m['modifier'] for m in s['modifiers'] if m['field_id']==spec['field_id'])
+    before_summary=sum(m['modifier'] for m in s['modifiers'] if m['field_id']==spec['field_id'] and m.get('kind')=='field_experience' and m.get('country','조선')=='조선')
     ident=key+':component'
     require(not any(m['id']==ident for m in s['modifiers']),'보정치 중복등록')
     item={'id':ident,'field_id':spec['field_id'],'field_name':LINKS.FIELDS[spec['field_id']]['name'],
           'sign':'positive' if positive else 'negative','name':spec['success_name'] if positive else spec['failure_name'],
-          'scope':spec['condition'],'condition':spec['condition'],'no_double_counting':'같은 원인 중복가산 금지',
+          'kind':'field_experience','country':'조선',
+          'scope':LINKS.FIELDS[spec['field_id']]['name']+' 분야 전체','condition':None,
+          'no_double_counting':'동일 결과ID 중복등록/자동적용과명시적용 중복가산 금지',
           'modifier':1 if positive else -1,'status':'실제 초등급 결과 등록','source':key}
     s['modifiers'].append(item)
     changes.append({'label':'등록 보정치','name':item['name'],'modifier':item['modifier'],'field_id':item['field_id'],'field_name':item['field_name'],'before_summary':before_summary,'after_summary':before_summary+item['modifier']})
@@ -557,8 +653,9 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             else:base=num(c['cash_cost'])*participants(c)
             loss=max([sum((-num(e['delta']) for e in effects if e['kind']=='cash' and num(e['delta'])<0),Decimal(0)) for effects in c['effects_by_grade'].values()])
             worst=max(worst,base+loss)
-        require(num(s['cash'])>=worst+extra_budget,'공개된 최대 집행비/실패 손실을 감당할 현금 부족')
-        before_cash=num(s['cash']);s['cash']=before_cash-extra_budget
+        budget_cost=num(extra_budget)*economy_multiplier(original)
+        require(num(s['cash'])>=worst+budget_cost,'공개된 최대 집행비/실패 손실을 감당할 현금 부족')
+        before_cash=num(s['cash']);s['cash']=before_cash-budget_cost
         our_bonus=event['bonuses'][str(choice_number)]['total']+extra_budget
         if royal:our_bonus+=tier(s['countries']['조선']['central']['왕권']);s['royal_used']=True
         pd=roll(s,event_id+':choice:'+str(choice_number),10)
@@ -607,8 +704,9 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
                 amount=roll(s,event_id+':faction',sides)
                 donor,receiver=(other,ours) if outcome in SUCCESS else (ours,other)
                 amount=min(num(s['factions'][donor]),num(amount))
-                s['factions'][donor]=num(s['factions'][donor])-amount;s['factions'][receiver]=num(s['factions'][receiver])+amount
-                changes.append({'label':'파벌 이전','from':donor,'to':receiver,'amount':amount})
+                faction_before={donor:num(s['factions'][donor]),receiver:num(s['factions'][receiver])}
+                s['factions'][donor]=faction_before[donor]-amount;s['factions'][receiver]=faction_before[receiver]+amount
+                changes.append({'label':'파벌 이전','from':donor,'to':receiver,'amount':amount,'faction_before':faction_before,'faction_after':{donor:s['factions'][donor],receiver:s['factions'][receiver]}})
         if event['type']=='actual_opposition' and event['opponent'].get('country'):
             c=event['opponent']['country'];action_kind=original['foreign_action']
             delta=-1 if action_kind=='강경' else 1 if action_kind=='협상' and outcome in SUCCESS else 0
@@ -621,7 +719,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
                 'grade':outcome,'player_die':pd,'player_bonus':our_bonus,'player_final':player_final,
                 'adjustment':POLICY['judgment']['difficulty'][event['difficulty']], 'opponent':opponent,'opponents':opponents,'opponent_name':opponent_name,'margin':margin,
                 'bonuses':event['bonuses'][str(choice_number)],'opponent_bonuses':event['bonuses'][str(opponent['choice'])] if opponent['choice'] else event['opponent_bonus'],
-                'cash_before':before_cash,'cash_after':s['cash'],'extra_budget':extra_budget,'changes':changes,'deferred':deferred}
+                'cash_before':before_cash,'cash_after':s['cash'],'extra_budget':extra_budget,'extra_budget_cost':budget_cost,'changes':changes,'deferred':deferred}
         event['status']='resolved';s['results'].append(record)
     return atomic(state,'resolve:'+event_id,action)
 
@@ -709,8 +807,8 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify'])
-    parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify'])
+    parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     args=parser.parse_args();p=safe_path(args.state)
     import fcntl
     lock=p.with_suffix(p.suffix+'.lock')
@@ -721,12 +819,19 @@ def main():
         else:
             state=read_state(p);before=state['revision']
             payload=json.loads(safe_path(args.input).read_text()) if args.input else None
-            if args.command=='begin':state=begin_quarter(state)
+            if args.command=='request-modifier':state=request_modifier(state,payload)
+            elif args.command=='begin':state=begin_quarter(state)
             elif args.command=='plan':state=plan_quarter(state,payload)
             elif args.command=='publish':state=publish_event(state,payload)
             elif args.command=='resolve':state=resolve_event(state,args.event,args.choice,extra_budget=args.extra_budget,royal=args.royal)
             elif args.command=='complete':state=complete_project(state,args.project,**payload)
             elif args.command=='close':state=close_quarter(state)
+            elif args.command=='backup-verify':
+                print(json.dumps(dependency('백업검수').verify(ROOT.parent),ensure_ascii=False));return
+            elif args.command=='deliver':
+                import sys
+                candidate=safe_path(args.candidate_body).read_bytes().decode('utf-8') if args.candidate_body else None
+                sys.stdout.write(dependency('표준출력').deliver_report(state,p.parent,candidate));return
             elif args.command=='verify':
                 dependency('표준출력').verify_views(state,p.parent)
                 print('원장·국가합계·보고/점수표 버전 검수 통과');return
