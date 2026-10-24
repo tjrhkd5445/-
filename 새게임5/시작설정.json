@@ -29,7 +29,13 @@
   "initial_political_structure": {
     "royal_authority": null,
     "regency": null,
-    "court_factions": null
+    "court_factions": null,
+    "royal_authority_estimate": {
+      "file": "1836왕권외교추정.json",
+      "score": 120,
+      "bonus": 1,
+      "status": "검토용 추정·게임 미적용"
+    }
   },
   "history_registry": "../outputs/역사사건-1836Q1-1945Q4.json",
   "history_adaptation": "가상 군주와 실제 게임 상태에 맞지 않는 헌종·철종·고종의 사망·즉위·수렴청정 등은 강제하지 않는다. 역사 후보별 선행조건을 확인한다.",
@@ -84,6 +90,22 @@
     "aggregation": "같은 분야 합산·분야 간 합산 금지",
     "cooperation_definition": "주민이 통치·정책·구휼·공동사업에 자발적으로 협조할 사회적 기반의 규모",
     "foreign_estimate_file": "1836열강거점추정.json",
+    "estimates_runtime_applied": false
+  },
+  "diplomacy": {
+    "file": "1836왕권외교추정.json",
+    "attitude_min": 0,
+    "attitude_max": 100,
+    "initial_registered_countries": [
+      "일본",
+      "청나라"
+    ],
+    "unestablished_attitude": null,
+    "create_relation_on": "수교 성립 시점",
+    "initial_attitude_estimates": {
+      "일본": 55,
+      "청나라": 65
+    },
     "estimates_runtime_applied": false
   }
 }
