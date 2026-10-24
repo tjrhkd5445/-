@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "source": "규정집/이전게임참고/문서/현재 사용 폴더/출력틀.json:version15",
+  "reuse": "공통보고형식만재사용·과거상태/군사/역량압축규칙승계금지",
+  "rules": [
+    "정산/추첨/저장은출력전에완료",
+    "저장된보고데이터만치환·출력중상태변경금지",
+    "미해당항목은내부결과에이유를기록하고보고블록은생략",
+    "실행불가/미정값은0이나가상값으로대체하지않음"
+  ],
+  "templates": {
+    "table": "| 보고자 | $title |\n|---|---|\n$rows",
+    "row": "| $reporter | $content |",
+    "event": "**$title**<br><br>“$speech”$actual_opponent<br><br>$choices",
+    "choice": "**$number. $proposer — $title**<br>“$speech”<br>[$mode / $difficulty / $opposition]<br>$cost_period**보정 기준** $basis<br>**예상효과:** $expected_effect",
+    "actual_opponent": "<br><br>**실제 상대:** $name<br>**실패 피해:** $failure_effect<br>**상대 보정 기준:** $bonuses → $bonus_values = $bonus_total",
+    "result": "**$heading**<br><br>$speech$comparison$adoption$bonuses<br><br>**빠진 명시 보정**<br>$excluded$operation$registration<br><br>**수치·상태 결과**<br>$changes",
+    "completion": "**$project — 완료판정 $grade**<br><br>“$speech”<br><br>$judgment<br><br>**완료 상태** $status<br>**수치·상태 결과**<br>$changes",
+    "project_table": "| 사업 | 상태 | 다음 검증·정산 |\n|---|---|---|\n$rows",
+    "periodic_table": "| 보고자 | 정기정산 |\n|---|---|\n$rows",
+    "periodic": "“$speech”<br>$changes",
+    "start": "**$turn턴 · $year년 $quarter분기**\n\n현금 **$cash** · 비상준비금 **$reserve**$projects$completions$periodic$events",
+    "notice": "**$title**\n\n$message",
+    "comparison_opposed": "우리 D$die_sides $player_die+보정$player_bonus$adjustment=$player_final / $opponent_name D10 $opponent_die+보정$opponent_bonus=$opponent_final · 차이$margin → $grade",
+    "comparison_nonopposed": "우리 D$die_sides $player_die+보정$player_bonus$adjustment=$player_final / DC $dc · 차이$margin → $grade",
+    "component_registration": "<br><br>**등록 보정치**<br>$polarity — **$component**<br>귀속 역량: $capacity · 구성 1개 추가<br>역량 보정: **$before → $after**",
+    "no_component_registration": "<br><br>**등록 보정치**<br>추가 등록 없음(저장된 구성 기록 없음)",
+    "foreign_growth": "“$speech”<br>$changes",
+    "score_table": "| 항목 | 현재 |\n|---|---:|\n$rows"
+  }
+}
