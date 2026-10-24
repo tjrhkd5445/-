@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 0,
+  "revision": 6,
   "quarter_index": 0,
-  "phase": "ready",
+  "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
   "countries": {
     "조선": {
@@ -2257,22 +2257,3176 @@
   "royal_used": false,
   "effects": [],
   "projects": {},
-  "events": {},
-  "schedule": [],
-  "history_review": [],
-  "rotation": 0,
+  "events": {
+    "1836q1-hanseong-workshops": {
+      "id": "1836q1-hanseong-workshops",
+      "slot_id": "q0-slot-2",
+      "field_ids": [
+        14,
+        28,
+        16
+      ],
+      "type": "policy_competition",
+      "difficulty": "보통",
+      "reporter_id": "person-26-royal-consort-hong-yejin-30",
+      "title": "한성 · 군영 주문과 민간 공방의 일감 배분",
+      "speech": "전하, 군영의 수리 물자와 민간의 생업 물자가 같은 공방을 거치옵니다. 기존 장인과 관청이 일감을 배분하는 방식을 정해, 어느 한쪽의 사정만 따르지 않도록 하려 하옵니다.",
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-26-royal-consort-hong-yejin-30",
+          "title": "장인·상인과 납기·역할 협의",
+          "speech": "장인과 상인의 사정을 먼저 듣고 군영과 납기를 맞추겠습니다. 협의한 내용을 남겨 맡은 일을 예측할 수 있도록 하겠사옵니다.",
+          "expected_effect": "한성 민심 기반을 개선한다. 한성의 공방·상인과 관청 사이 협의 절차를 마련해 공동 업무에 대한 협조를 넓힌다.",
+          "expected_effect_short": "한성 민심 기반 강화.",
+          "policy_id": "1836q1-한성-14-1",
+          "action_field_id": 14,
+          "mode": "immediate",
+          "cost_profile": "무료운영",
+          "cash_cost": "0.00",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "민심",
+              "상업"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "policy_id": "1836q1-한성-14-1"
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-01",
+              "score": "민심",
+              "reason": "한성의 공방·상인과 관청 사이 협의 절차를 마련해 공동 업무에 대한 협조를 넓힌다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 14,
+            "success_name": "공방 협의의 실무 경험",
+            "failure_name": "공방 의견조정의 실패"
+          },
+          "economy_multiplier": "1.00",
+          "base_cash_cost": "0",
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [
+                  "조선 한성 민심 −1.45%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [
+                  "조선 한성 민심 −0.36%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [
+                  "조선 한성 민심 0.00%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [
+                  "조선 한성 민심 +0.27%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "대성공",
+                "growth": [
+                  "조선 한성 민심 +1.09%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "초성공",
+                "growth": [
+                  "조선 한성 민심 +1.90%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              }
+            ],
+            "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": [
+              "조선 한성 민심 (한성의 공방·상인과 관청 사이 협의 절차를 마련해 공동 업무에 대한 협조를 넓힌다.)"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "proposer_id": "person-07-war-minister-8",
+          "title": "군영 수리품의 치수·검사법 정리",
+          "speech": "새 무기를 만들기에 앞서 기존 물자의 수리 기준을 맞추겠습니다. 숙련자의 작업법을 기록하고 견본을 대조하면 재작업을 줄일 수 있사옵니다.",
+          "expected_effect": "한성 기술 기반을 개선한다. 기존 군영 물자의 수리 치수와 검사법을 기록·전수한다. 신규 무기나 병력·함선 수는 생성하지 않는다.",
+          "expected_effect_short": "한성 기술 기반 강화.",
+          "policy_id": "1836q1-한성-28-2",
+          "action_field_id": 28,
+          "mode": "immediate",
+          "cost_profile": "표준유료",
+          "cash_cost": "1.00",
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "기술",
+              "교육"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "policy_id": "1836q1-한성-28-2"
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-01",
+              "score": "기술",
+              "reason": "기존 군영 물자의 수리 치수와 검사법을 기록·전수한다. 신규 무기나 병력·함선 수는 생성하지 않는다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 28,
+            "success_name": "군수 수리기준 정리 경험",
+            "failure_name": "군수 검사기준의 혼선"
+          },
+          "economy_multiplier": "1.00",
+          "base_cash_cost": "1",
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [
+                  "조선 한성 기술 −2.19%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [
+                  "조선 한성 기술 −0.55%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [
+                  "조선 한성 기술 0.00%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [
+                  "조선 한성 기술 +0.55%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "대성공",
+                "growth": [
+                  "조선 한성 기술 +2.19%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "초성공",
+                "growth": [
+                  "조선 한성 기술 +3.84%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "1.00",
+                "duration": 0
+              }
+            ],
+            "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": [
+              "조선 한성 기술 (기존 군영 물자의 수리 치수와 검사법을 기록·전수한다. 신규 무기나 병력·함선 수는 생성하지 않는다.)"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "proposer_id": "person-04-agriculture-commerce-minister-5",
+          "title": "공방의 도구·자재 공급 정비",
+          "speech": "당장 필요한 것은 손에 익은 도구와 일정한 자재이옵니다. 기존 공방의 작업도구를 보수하고 자재 공급을 정리해 생산 기반을 다지겠사옵니다.",
+          "expected_effect": "한성 산업 기반을 개선한다. 한성의 기존 수공업 도구 보수와 자재 배분을 지원해 생산 기반을 개선한다.",
+          "expected_effect_short": "한성 산업 기반 강화.",
+          "policy_id": "1836q1-한성-16-3",
+          "action_field_id": 16,
+          "mode": "immediate",
+          "cost_profile": "표준유료",
+          "cash_cost": "1.00",
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "산업",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "policy_id": "1836q1-한성-16-3"
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-01",
+              "score": "산업",
+              "reason": "한성의 기존 수공업 도구 보수와 자재 배분을 지원해 생산 기반을 개선한다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 16,
+            "success_name": "공방 자재운영 경험",
+            "failure_name": "공방 자재배분 차질"
+          },
+          "economy_multiplier": "1.00",
+          "base_cash_cost": "1",
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [
+                  "조선 한성 산업 −2.96%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [
+                  "조선 한성 산업 −0.74%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [
+                  "조선 한성 산업 0.00%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [
+                  "조선 한성 산업 +0.74%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "대성공",
+                "growth": [
+                  "조선 한성 산업 +2.96%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "초성공",
+                "growth": [
+                  "조선 한성 산업 +5.18%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "1.00",
+                "duration": 0
+              }
+            ],
+            "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": [
+              "조선 한성 산업 (한성의 기존 수공업 도구 보수와 자재 배분을 지원해 생산 기반을 개선한다.)"
+            ]
+          }
+        }
+      ],
+      "result_speech": {
+        "초실패": "한성 · 군영 주문과 민간 공방의 일감 배분의 집행에 큰 혼선이 생겼습니다. 공개한 피해와 보완 과제를 보고드립니다.",
+        "대실패": "한성 · 군영 주문과 민간 공방의 일감 배분의 추진이 크게 어긋났습니다. 해당 업무의 위축을 보고드립니다.",
+        "실패": "한성 · 군영 주문과 민간 공방의 일감 배분에서 충분한 성과를 얻지 못했습니다. 공개한 집행 조건에 따라 처리했습니다.",
+        "성공": "한성 · 군영 주문과 민간 공방의 일감 배분의 집행 절차를 마련했습니다. 정해진 범위에서 일을 진행하겠습니다.",
+        "대성공": "한성 · 군영 주문과 민간 공방의 일감 배분의 집행 준비와 협조가 원활히 이루어졌습니다. 정해진 성과를 보고드립니다.",
+        "초성공": "한성 · 군영 주문과 민간 공방의 일감 배분에서 우수한 집행 성과를 거뒀습니다. 이번 경험을 후속 업무에 남기겠습니다."
+      },
+      "quarter": 0,
+      "status": "published",
+      "rules_hash": "99d6b18baedc3dc3c730f4514989cf3008f0041659f257032670f3e1df28e05e",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "조선 민심": 4,
+            "조선 상업": 4,
+            "왕권파": 2,
+            "계·향촌 공동체의 협력망 [joseon1836-modifier-06]": 1
+          },
+          "excluded": [],
+          "total": 11,
+          "source_field_id": 14,
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-06"
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-06"
+          ]
+        },
+        "2": {
+          "parts": {
+            "조선 기술": 2,
+            "조선 교육": 2,
+            "풍양조씨파": 3
+          },
+          "excluded": [],
+          "total": 7,
+          "source_field_id": 28,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": []
+        },
+        "3": {
+          "parts": {
+            "조선 산업": 3,
+            "조선 행정": 4,
+            "안동김씨파": 3
+          },
+          "excluded": [],
+          "total": 10,
+          "source_field_id": 16,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": []
+        }
+      },
+      "completion_bonuses": {},
+      "disclosure_hash": "b22dbce423fbcf3b136fded48ae10365b52bc8f27361b86a02fc8db3e51c46fd"
+    },
+    "1836q1-gyeonggi-relief": {
+      "id": "1836q1-gyeonggi-relief",
+      "slot_id": "q0-slot-3",
+      "field_ids": [
+        6,
+        8,
+        30
+      ],
+      "type": "policy_competition",
+      "difficulty": "보통",
+      "reporter_id": "person-40-princess-lee-myeonghui-41",
+      "title": "경기도 · 봄철 구휼과 나루 운영의 연계",
+      "speech": "전하, 구휼 대상자를 살피는 일과 양곡을 나르는 일이 서로 맞아야 하옵니다. 경기도의 기존 창고와 나루를 어떤 순서로 정비할지 세 안을 올리옵니다.",
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-40-princess-lee-myeonghui-41",
+          "title": "구휼 신청과 배분 창구 정리",
+          "speech": "새 부담을 늘리기보다 기존 창구의 기준을 알리겠습니다. 누가 도움을 청할 수 있는지와 이의를 어디에 말할지를 분명히 하겠사옵니다.",
+          "expected_effect": "경기도 민심 기반을 개선한다. 경기도의 구휼 신청·이의 접수와 배분 절차를 명확히 해 주민의 협조 기반을 넓힌다. 실제 재해 발생이나 별도 곡물 재고를 가정하지 않는다.",
+          "expected_effect_short": "경기도 민심 기반 강화.",
+          "policy_id": "1836q1-경기도-6-1",
+          "action_field_id": 6,
+          "mode": "immediate",
+          "cost_profile": "무료운영",
+          "cash_cost": "0.00",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "민심",
+              "농림수산"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "policy_id": "1836q1-경기도-6-1"
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-02",
+              "score": "민심",
+              "reason": "경기도의 구휼 신청·이의 접수와 배분 절차를 명확히 해 주민의 협조 기반을 넓힌다. 실제 재해 발생이나 별도 곡물 재고를 가정하지 않는다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 6,
+            "success_name": "구휼 창구조정 경험",
+            "failure_name": "구휼 의견접수의 혼선"
+          },
+          "economy_multiplier": "1.00",
+          "base_cash_cost": "0",
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [
+                  "조선 경기도 민심 −1.45%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [
+                  "조선 경기도 민심 −0.36%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [
+                  "조선 경기도 민심 0.00%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [
+                  "조선 경기도 민심 +0.27%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "대성공",
+                "growth": [
+                  "조선 경기도 민심 +1.09%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "초성공",
+                "growth": [
+                  "조선 경기도 민심 +1.90%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              }
+            ],
+            "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": [
+              "조선 경기도 민심 (경기도의 구휼 신청·이의 접수와 배분 절차를 명확히 해 주민의 협조 기반을 넓힌다. 실제 재해 발생이나 별도 곡물 재고를 가정하지 않는다.)"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "proposer_id": "person-31-hygiene-director-yu-harin-32",
+          "title": "창고·나루 주변의 물과 오물 관리",
+          "speech": "사람과 물자가 모이는 곳부터 청결을 살피겠습니다. 우물과 취수처를 오물과 떨어뜨리고 청소의 담당과 순서를 정하겠사옵니다.",
+          "expected_effect": "경기도 보건 기반을 개선한다. 기존 나루·창고 주변의 취수·오물 처리와 청소 체계를 정비해 위생 기반을 개선한다. 현대 의학이나 신규 감염병 발생을 가정하지 않는다.",
+          "expected_effect_short": "경기도 보건 기반 강화.",
+          "policy_id": "1836q1-경기도-8-2",
+          "action_field_id": 8,
+          "mode": "immediate",
+          "cost_profile": "표준유료",
+          "cash_cost": "1.00",
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "보건",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "policy_id": "1836q1-경기도-8-2"
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-02",
+              "score": "보건",
+              "reason": "기존 나루·창고 주변의 취수·오물 처리와 청소 체계를 정비해 위생 기반을 개선한다. 현대 의학이나 신규 감염병 발생을 가정하지 않는다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 8,
+            "success_name": "나루 위생관리 경험",
+            "failure_name": "나루 청결업무의 차질"
+          },
+          "economy_multiplier": "1.00",
+          "base_cash_cost": "1",
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [
+                  "조선 경기도 보건 −2.13%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [
+                  "조선 경기도 보건 −0.53%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [
+                  "조선 경기도 보건 0.00%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [
+                  "조선 경기도 보건 +0.53%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "대성공",
+                "growth": [
+                  "조선 경기도 보건 +2.13%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "초성공",
+                "growth": [
+                  "조선 경기도 보건 +3.73%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "1.00",
+                "duration": 0
+              }
+            ],
+            "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": [
+              "조선 경기도 보건 (기존 나루·창고 주변의 취수·오물 처리와 청소 체계를 정비해 위생 기반을 개선한다. 현대 의학이나 신규 감염병 발생을 가정하지 않는다.)"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "proposer_id": "person-08-naval-chief-21",
+          "title": "기존 수군의 나루·연안 운항 절차 정비",
+          "speech": "새 배를 늘리기보다 기존 인력의 운항과 연락을 맞추겠습니다. 나루와 연안 구간의 인계 절차를 정해 구휼 물자의 이동을 돕겠사옵니다.",
+          "expected_effect": "경기도 교통·통신 기반을 개선한다. 경기도의 기존 수군·나루 인력 사이 운항·연락·물자 인계 절차를 정비한다. 새 함선·전쟁·함대 배속은 생성하지 않는다.",
+          "expected_effect_short": "경기도 교통·통신 기반 강화.",
+          "policy_id": "1836q1-경기도-30-3",
+          "action_field_id": 30,
+          "mode": "immediate",
+          "cost_profile": "표준유료",
+          "cash_cost": "1.00",
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "해군",
+              "교통·통신"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "policy_id": "1836q1-경기도-30-3"
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-02",
+              "score": "교통·통신",
+              "reason": "경기도의 기존 수군·나루 인력 사이 운항·연락·물자 인계 절차를 정비한다. 새 함선·전쟁·함대 배속은 생성하지 않는다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 30,
+            "success_name": "연안 운항협조 경험",
+            "failure_name": "나루 운항연계의 혼선"
+          },
+          "economy_multiplier": "1.00",
+          "base_cash_cost": "1",
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [
+                  "조선 경기도 교통·통신 −1.96%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [
+                  "조선 경기도 교통·통신 −0.49%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [
+                  "조선 경기도 교통·통신 0.00%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [
+                  "조선 경기도 교통·통신 +0.49%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "대성공",
+                "growth": [
+                  "조선 경기도 교통·통신 +1.96%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "초성공",
+                "growth": [
+                  "조선 경기도 교통·통신 +3.43%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "1.00",
+                "duration": 0
+              }
+            ],
+            "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": [
+              "조선 경기도 교통·통신 (경기도의 기존 수군·나루 인력 사이 운항·연락·물자 인계 절차를 정비한다. 새 함선·전쟁·함대 배속은 생성하지 않는다.)"
+            ]
+          }
+        }
+      ],
+      "result_speech": {
+        "초실패": "경기도 · 봄철 구휼과 나루 운영의 연계의 집행에 큰 혼선이 생겼습니다. 공개한 피해와 보완 과제를 보고드립니다.",
+        "대실패": "경기도 · 봄철 구휼과 나루 운영의 연계의 추진이 크게 어긋났습니다. 해당 업무의 위축을 보고드립니다.",
+        "실패": "경기도 · 봄철 구휼과 나루 운영의 연계에서 충분한 성과를 얻지 못했습니다. 공개한 집행 조건에 따라 처리했습니다.",
+        "성공": "경기도 · 봄철 구휼과 나루 운영의 연계의 집행 절차를 마련했습니다. 정해진 범위에서 일을 진행하겠습니다.",
+        "대성공": "경기도 · 봄철 구휼과 나루 운영의 연계의 집행 준비와 협조가 원활히 이루어졌습니다. 정해진 성과를 보고드립니다.",
+        "초성공": "경기도 · 봄철 구휼과 나루 운영의 연계에서 우수한 집행 성과를 거뒀습니다. 이번 경험을 후속 업무에 남기겠습니다."
+      },
+      "quarter": 0,
+      "status": "published",
+      "rules_hash": "99d6b18baedc3dc3c730f4514989cf3008f0041659f257032670f3e1df28e05e",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "조선 민심": 4,
+            "조선 농림수산": 5,
+            "왕권파": 2
+          },
+          "excluded": [],
+          "total": 11,
+          "source_field_id": 6,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": []
+        },
+        "2": {
+          "parts": {
+            "조선 보건": 1,
+            "조선 행정": 4,
+            "왕권파": 2
+          },
+          "excluded": [],
+          "total": 7,
+          "source_field_id": 8,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": []
+        },
+        "3": {
+          "parts": {
+            "조선 해군": 1,
+            "조선 교통·통신": 4,
+            "안동김씨파": 3
+          },
+          "excluded": [],
+          "total": 8,
+          "source_field_id": 30,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": []
+        }
+      },
+      "completion_bonuses": {},
+      "disclosure_hash": "c39aca3c9a422e3c6b8dbbee879c03f765edc7c6caccb12eef52ac20391060c2"
+    },
+    "1836q1-chungcheong-records": {
+      "id": "1836q1-chungcheong-records",
+      "slot_id": "q0-slot-4",
+      "field_ids": [
+        13,
+        16,
+        28
+      ],
+      "type": "policy_competition",
+      "difficulty": "보통",
+      "reporter_id": "person-10-statistics-director-11",
+      "title": "충청도 · 물자 장부와 군수 납품 기준 정리",
+      "speech": "전하, 같은 물자라도 관청과 공급처가 쓰는 장부와 기준이 맞아야 하옵니다. 충청도의 기존 자료와 수공업 기반을 어떻게 정리할지 건의드리옵니다.",
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-10-statistics-director-11",
+          "title": "기존 장부의 항목·대조 절차 통일",
+          "speech": "새 세목을 만들지 않고 기존 장부부터 맞추겠습니다. 서로 다른 항목과 수량 표기를 대조하여 재원을 파악하는 기반을 정리하겠사옵니다.",
+          "expected_effect": "충청도 재정 기반을 개선한다. 충청도의 관서 장부 항목과 수량 대조 절차를 정리해 재원 파악·회계 기반을 개선한다. 현금을 즉시 징수하거나 지급하지 않는다.",
+          "expected_effect_short": "충청도 재정 기반 강화.",
+          "policy_id": "1836q1-충청도-13-1",
+          "action_field_id": 13,
+          "mode": "immediate",
+          "cost_profile": "무료운영",
+          "cash_cost": "0.00",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "재정",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "policy_id": "1836q1-충청도-13-1"
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-03",
+              "score": "재정",
+              "reason": "충청도의 관서 장부 항목과 수량 대조 절차를 정리해 재원 파악·회계 기반을 개선한다. 현금을 즉시 징수하거나 지급하지 않는다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 13,
+            "success_name": "지방 장부대조 경험",
+            "failure_name": "장부 분류정리의 혼선"
+          },
+          "economy_multiplier": "1.00",
+          "base_cash_cost": "0",
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [
+                  "조선 충청도 재정 −1.85%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [
+                  "조선 충청도 재정 −0.46%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [
+                  "조선 충청도 재정 0.00%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [
+                  "조선 충청도 재정 +0.35%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "대성공",
+                "growth": [
+                  "조선 충청도 재정 +1.39%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "초성공",
+                "growth": [
+                  "조선 충청도 재정 +2.42%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              }
+            ],
+            "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": [
+              "조선 충청도 재정 (충청도의 관서 장부 항목과 수량 대조 절차를 정리해 재원 파악·회계 기반을 개선한다. 현금을 즉시 징수하거나 지급하지 않는다.)"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "proposer_id": "person-04-agriculture-commerce-minister-5",
+          "title": "기존 농기구·철물 공방의 작업 개선",
+          "speech": "장부 정리와 함께 실제 물건을 만드는 기반도 살펴야 하옵니다. 기존 철물과 농기구 공방의 도구를 보수하고 작업 순서를 정리하겠사옵니다.",
+          "expected_effect": "충청도 산업 기반을 개선한다. 충청도의 기존 농기구·철물 공방을 지원해 수공업 생산 기반을 개선한다. 근대 제철 기술을 자동 도입하지 않는다.",
+          "expected_effect_short": "충청도 산업 기반 강화.",
+          "policy_id": "1836q1-충청도-16-2",
+          "action_field_id": 16,
+          "mode": "immediate",
+          "cost_profile": "표준유료",
+          "cash_cost": "1.00",
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "산업",
+              "상업"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "policy_id": "1836q1-충청도-16-2"
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-03",
+              "score": "산업",
+              "reason": "충청도의 기존 농기구·철물 공방을 지원해 수공업 생산 기반을 개선한다. 근대 제철 기술을 자동 도입하지 않는다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 16,
+            "success_name": "지방 철물작업 정리 경험",
+            "failure_name": "공방 작업지원의 차질"
+          },
+          "economy_multiplier": "1.00",
+          "base_cash_cost": "1",
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [
+                  "조선 충청도 산업 −2.96%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [
+                  "조선 충청도 산업 −0.74%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [
+                  "조선 충청도 산업 0.00%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [
+                  "조선 충청도 산업 +0.74%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "대성공",
+                "growth": [
+                  "조선 충청도 산업 +2.96%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "초성공",
+                "growth": [
+                  "조선 충청도 산업 +5.18%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "1.00",
+                "duration": 0
+              }
+            ],
+            "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": [
+              "조선 충청도 산업 (충청도의 기존 농기구·철물 공방을 지원해 수공업 생산 기반을 개선한다. 근대 제철 기술을 자동 도입하지 않는다.)"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "proposer_id": "person-18-engineer-chief-22",
+          "title": "수리품 견본·측정 기준의 시범 정리",
+          "speech": "관청이 요구하는 치수와 장인이 만드는 치수를 맞추겠습니다. 기존 수리품의 견본과 측정법을 정리해 담당자에게 전수하는 사업을 맡겨 주시옵소서.",
+          "expected_effect": "충청도 기술 기반을 개선한다. 충청도의 기존 군수 수리품 견본·측정법과 실무 교육을 마련한다. 새로운 무기 체계를 발명하거나 보급 수량을 자동 증가시키지 않는다.",
+          "expected_effect_short": "충청도 기술 기반 강화.",
+          "policy_id": "1836q1-충청도-28-3",
+          "action_field_id": 28,
+          "mode": "project",
+          "cost_profile": "소규모",
+          "cash_cost": "3.00",
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "기술",
+              "교육"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "policy_id": "1836q1-충청도-28-3"
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-03",
+              "score": "기술",
+              "reason": "충청도의 기존 군수 수리품 견본·측정법과 실무 교육을 마련한다. 새로운 무기 체계를 발명하거나 보급 수량을 자동 증가시키지 않는다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 28,
+            "success_name": "군수 견본정리 경험",
+            "failure_name": "수리품 측정체계의 혼선"
+          },
+          "project_spec": {
+            "cash": {
+              "min": "2.00",
+              "base": "3.00",
+              "max": "4.00"
+            },
+            "duration": {
+              "min": 2,
+              "base": 3,
+              "max": 5
+            },
+            "completion_difficulty": "보통",
+            "completion_dc": 11,
+            "completion_condition": "기존 수리품 견본과 측정 지침을 마련하고 담당 관청·공방의 교육 기록을 확인",
+            "completion_field_ids": [
+              28
+            ],
+            "completion_basis": {
+              "country": "조선",
+              "fields": [
+                "기술",
+                "교육"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": [],
+              "policy_id": "1836q1-충청도-28-3"
+            },
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "result_speech": {
+              "초실패": "수리품 견본·측정 기준의 시범 정리의 집행에 큰 혼선이 생겼습니다. 공개한 피해와 보완 과제를 보고드립니다.",
+              "대실패": "수리품 견본·측정 기준의 시범 정리의 추진이 크게 어긋났습니다. 해당 업무의 위축을 보고드립니다.",
+              "실패": "수리품 견본·측정 기준의 시범 정리에서 충분한 성과를 얻지 못했습니다. 공개한 집행 조건에 따라 처리했습니다.",
+              "성공": "수리품 견본·측정 기준의 시범 정리의 집행 절차를 마련했습니다. 정해진 범위에서 일을 진행하겠습니다.",
+              "대성공": "수리품 견본·측정 기준의 시범 정리의 집행 준비와 협조가 원활히 이루어졌습니다. 정해진 성과를 보고드립니다.",
+              "초성공": "수리품 견본·측정 기준의 시범 정리에서 우수한 집행 성과를 거뒀습니다. 이번 경험을 후속 업무에 남기겠습니다."
+            }
+          },
+          "economy_multiplier": "1.00",
+          "base_cash_cost": 3,
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [
+                  "조선 충청도 기술 −2.19%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "3.00",
+                "duration": 5
+              },
+              {
+                "grade": "대실패",
+                "growth": [
+                  "조선 충청도 기술 −0.55%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "3.00",
+                "duration": 4
+              },
+              {
+                "grade": "실패",
+                "growth": [
+                  "조선 충청도 기술 0.00%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "3.00",
+                "duration": 3
+              },
+              {
+                "grade": "성공",
+                "growth": [
+                  "조선 충청도 기술 +0.58~+0.83%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "3.00",
+                "duration": 3
+              },
+              {
+                "grade": "대성공",
+                "growth": [
+                  "조선 충청도 기술 +2.30~+3.29%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "3.00",
+                "duration": 2
+              },
+              {
+                "grade": "초성공",
+                "growth": [
+                  "조선 충청도 기술 +4.03~+5.76%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "2.00",
+                "duration": 2
+              }
+            ],
+            "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": [
+              "조선 충청도 기술 (충청도의 기존 군수 수리품 견본·측정법과 실무 교육을 마련한다. 새로운 무기 체계를 발명하거나 보급 수량을 자동 증가시키지 않는다.)"
+            ]
+          }
+        }
+      ],
+      "result_speech": {
+        "초실패": "충청도 · 물자 장부와 군수 납품 기준 정리의 집행에 큰 혼선이 생겼습니다. 공개한 피해와 보완 과제를 보고드립니다.",
+        "대실패": "충청도 · 물자 장부와 군수 납품 기준 정리의 추진이 크게 어긋났습니다. 해당 업무의 위축을 보고드립니다.",
+        "실패": "충청도 · 물자 장부와 군수 납품 기준 정리에서 충분한 성과를 얻지 못했습니다. 공개한 집행 조건에 따라 처리했습니다.",
+        "성공": "충청도 · 물자 장부와 군수 납품 기준 정리의 집행 절차를 마련했습니다. 정해진 범위에서 일을 진행하겠습니다.",
+        "대성공": "충청도 · 물자 장부와 군수 납품 기준 정리의 집행 준비와 협조가 원활히 이루어졌습니다. 정해진 성과를 보고드립니다.",
+        "초성공": "충청도 · 물자 장부와 군수 납품 기준 정리에서 우수한 집행 성과를 거뒀습니다. 이번 경험을 후속 업무에 남기겠습니다."
+      },
+      "quarter": 0,
+      "status": "published",
+      "rules_hash": "99d6b18baedc3dc3c730f4514989cf3008f0041659f257032670f3e1df28e05e",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "조선 재정": 3,
+            "조선 행정": 4,
+            "왕권파": 2,
+            "양안·호적 등 기존 장부 [joseon1836-modifier-02]": 1,
+            "장부의 누락·현실 불일치 [joseon1836-modifier-11]": -1
+          },
+          "excluded": [],
+          "total": 9,
+          "source_field_id": 13,
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-02",
+            "joseon1836-modifier-11"
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-02",
+            "joseon1836-modifier-11"
+          ]
+        },
+        "2": {
+          "parts": {
+            "조선 산업": 3,
+            "조선 상업": 4,
+            "안동김씨파": 3
+          },
+          "excluded": [],
+          "total": 10,
+          "source_field_id": 16,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": []
+        },
+        "3": {
+          "parts": {
+            "조선 기술": 2,
+            "조선 교육": 2,
+            "왕권파": 2
+          },
+          "excluded": [],
+          "total": 6,
+          "source_field_id": 28,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": []
+        }
+      },
+      "completion_bonuses": {
+        "3": {
+          "parts": {
+            "조선 기술": 2,
+            "조선 교육": 2,
+            "왕권파": 2
+          },
+          "excluded": [],
+          "total": 6,
+          "source_field_id": 28,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": []
+        }
+      },
+      "disclosure_hash": "91c6deb82c753521408631c07bf198abcf8931320ac908109b15e6b73dc325b4"
+    },
+    "1836q1-central-seohak": {
+      "id": "1836q1-central-seohak",
+      "slot_id": "q0-slot-1",
+      "field_ids": [
+        4,
+        11,
+        26
+      ],
+      "type": "policy_competition",
+      "difficulty": "보통",
+      "reporter_id": "person-01-interior-minister-2",
+      "title": "중앙 · 서학과 비공식 외국인 왕래에 대한 대응",
+      "speech": "전하, 서학을 둘러싼 논의와 외국인 왕래에 대한 대비가 필요하옵니다. 개별 인물의 신원과 행적이 확인되지 않은 상태에서, 조정이 먼저 어떤 원칙으로 대응할지 정해 주시옵소서.",
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-01-interior-minister-2",
+          "title": "한성의 숙박·왕래 확인 절차 정비",
+          "speech": "포도청과 지방 관청이 쓰는 확인 절차부터 통일하겠습니다. 신고와 조사 기록을 남겨 확인되지 않은 소문에 따라 처벌하는 일을 줄이겠사옵니다.",
+          "expected_effect": "한성 행정 기반을 개선한다. 한성의 인적 왕래 확인·보고 양식을 정비해 행정 업무의 일관성을 높인다.",
+          "expected_effect_short": "한성 행정 기반 강화.",
+          "policy_id": "1836q1-한성-4-1",
+          "action_field_id": 4,
+          "mode": "immediate",
+          "cost_profile": "표준유료",
+          "cash_cost": "1.00",
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "policy_id": "1836q1-한성-4-1"
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-01",
+              "score": "행정",
+              "reason": "한성의 인적 왕래 확인·보고 양식을 정비해 행정 업무의 일관성을 높인다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 4,
+            "success_name": "왕래 확인업무 정비 경험",
+            "failure_name": "왕래 조사 혼선"
+          },
+          "economy_multiplier": "1.00",
+          "base_cash_cost": "1",
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [
+                  "조선 한성 행정 −1.58%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [
+                  "조선 한성 행정 −0.39%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [
+                  "조선 한성 행정 0.00%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [
+                  "조선 한성 행정 +0.39%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "대성공",
+                "growth": [
+                  "조선 한성 행정 +1.58%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "1.00",
+                "duration": 0
+              },
+              {
+                "grade": "초성공",
+                "growth": [
+                  "조선 한성 행정 +2.76%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "1.00",
+                "duration": 0
+              }
+            ],
+            "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": [
+              "조선 한성 행정 (한성의 인적 왕래 확인·보고 양식을 정비해 행정 업무의 일관성을 높인다.)"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "proposer_id": "person-41-princess-lee-myeongseo-42",
+          "title": "향교와 지역 유력자를 통한 설명·설득",
+          "speech": "서학 문제를 다스리는 데에는 백성의 협조가 먼저이옵니다. 향교와 지역 인사를 통해 의문을 듣고 기존 질서를 설명하여 불필요한 대립을 줄이겠사옵니다.",
+          "expected_effect": "한성 민심 기반을 개선한다. 한성에서 종교·의례에 관한 설명과 의견 청취를 시행해 자발적 협조 기반을 넓힌다.",
+          "expected_effect_short": "한성 민심 기반 강화.",
+          "policy_id": "1836q1-한성-11-2",
+          "action_field_id": 11,
+          "mode": "immediate",
+          "cost_profile": "무료운영",
+          "cash_cost": "0.00",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "교육",
+              "민심"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "policy_id": "1836q1-한성-11-2"
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-01",
+              "score": "민심",
+              "reason": "한성에서 종교·의례에 관한 설명과 의견 청취를 시행해 자발적 협조 기반을 넓힌다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 11,
+            "success_name": "종교 갈등 조정 경험",
+            "failure_name": "종교 의견수렴의 마찰"
+          },
+          "economy_multiplier": "1.00",
+          "base_cash_cost": "0",
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [
+                  "조선 한성 민심 −1.45%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [
+                  "조선 한성 민심 −0.36%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [
+                  "조선 한성 민심 0.00%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [
+                  "조선 한성 민심 +0.27%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "대성공",
+                "growth": [
+                  "조선 한성 민심 +1.09%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "초성공",
+                "growth": [
+                  "조선 한성 민심 +1.90%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              }
+            ],
+            "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": [
+              "조선 한성 민심 (한성에서 종교·의례에 관한 설명과 의견 청취를 시행해 자발적 협조 기반을 넓힌다.)"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "proposer_id": "person-03-foreign-minister-4",
+          "title": "역관의 대외 문서 해독·교섭 교육",
+          "speech": "청과 일본을 통해 얻는 문서를 더 정확히 읽을 인력이 필요하옵니다. 기존 역관에게 문서 대조와 교섭 실무를 가르쳐 낯선 주장에 대비하겠사옵니다.",
+          "expected_effect": "한성 교육 기반을 개선한다. 기존 역관과 문서 실무자를 대상으로 대외 문서 독해·대조 교육을 마련한다. 미수교국과의 수교나 미래 기술 취득을 자동 처리하지 않는다.",
+          "expected_effect_short": "한성 교육 기반 강화.",
+          "policy_id": "1836q1-한성-26-3",
+          "action_field_id": 26,
+          "mode": "project",
+          "cost_profile": "소규모",
+          "cash_cost": "3.00",
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "외교",
+              "기술"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "policy_id": "1836q1-한성-26-3"
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-01",
+              "score": "교육",
+              "reason": "기존 역관과 문서 실무자를 대상으로 대외 문서 독해·대조 교육을 마련한다. 미수교국과의 수교나 미래 기술 취득을 자동 처리하지 않는다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 26,
+            "success_name": "대외 문서교육 축적",
+            "failure_name": "역관 교육운영의 혼선"
+          },
+          "project_spec": {
+            "cash": {
+              "min": "2.00",
+              "base": "3.00",
+              "max": "4.00"
+            },
+            "duration": {
+              "min": 2,
+              "base": 3,
+              "max": 5
+            },
+            "completion_difficulty": "보통",
+            "completion_dc": 11,
+            "completion_condition": "기존 역관의 문서 대조 교재와 교육 기록을 마련하고 담당 관청이 인수했는지 확인",
+            "completion_field_ids": [
+              26
+            ],
+            "completion_basis": {
+              "country": "조선",
+              "fields": [
+                "외교",
+                "기술"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": [],
+              "policy_id": "1836q1-한성-26-3"
+            },
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "result_speech": {
+              "초실패": "역관의 대외 문서 해독·교섭 교육의 집행에 큰 혼선이 생겼습니다. 공개한 피해와 보완 과제를 보고드립니다.",
+              "대실패": "역관의 대외 문서 해독·교섭 교육의 추진이 크게 어긋났습니다. 해당 업무의 위축을 보고드립니다.",
+              "실패": "역관의 대외 문서 해독·교섭 교육에서 충분한 성과를 얻지 못했습니다. 공개한 집행 조건에 따라 처리했습니다.",
+              "성공": "역관의 대외 문서 해독·교섭 교육의 집행 절차를 마련했습니다. 정해진 범위에서 일을 진행하겠습니다.",
+              "대성공": "역관의 대외 문서 해독·교섭 교육의 집행 준비와 협조가 원활히 이루어졌습니다. 정해진 성과를 보고드립니다.",
+              "초성공": "역관의 대외 문서 해독·교섭 교육에서 우수한 집행 성과를 거뒀습니다. 이번 경험을 후속 업무에 남기겠습니다."
+            }
+          },
+          "economy_multiplier": "1.00",
+          "base_cash_cost": 3,
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [
+                  "조선 한성 교육 −1.99%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "3.00",
+                "duration": 5
+              },
+              {
+                "grade": "대실패",
+                "growth": [
+                  "조선 한성 교육 −0.50%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "3.00",
+                "duration": 4
+              },
+              {
+                "grade": "실패",
+                "growth": [
+                  "조선 한성 교육 0.00%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "winner",
+                "cash": "3.00",
+                "duration": 3
+              },
+              {
+                "grade": "성공",
+                "growth": [
+                  "조선 한성 교육 +0.53~+0.75%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "3.00",
+                "duration": 3
+              },
+              {
+                "grade": "대성공",
+                "growth": [
+                  "조선 한성 교육 +2.09~+2.99%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "3.00",
+                "duration": 2
+              },
+              {
+                "grade": "초성공",
+                "growth": [
+                  "조선 한성 교육 +3.65~+5.22%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "2.00",
+                "duration": 2
+              }
+            ],
+            "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": [
+              "조선 한성 교육 (기존 역관과 문서 실무자를 대상으로 대외 문서 독해·대조 교육을 마련한다. 미수교국과의 수교나 미래 기술 취득을 자동 처리하지 않는다.)"
+            ]
+          }
+        }
+      ],
+      "result_speech": {
+        "초실패": "중앙 · 서학과 비공식 외국인 왕래에 대한 대응의 집행에 큰 혼선이 생겼습니다. 공개한 피해와 보완 과제를 보고드립니다.",
+        "대실패": "중앙 · 서학과 비공식 외국인 왕래에 대한 대응의 추진이 크게 어긋났습니다. 해당 업무의 위축을 보고드립니다.",
+        "실패": "중앙 · 서학과 비공식 외국인 왕래에 대한 대응에서 충분한 성과를 얻지 못했습니다. 공개한 집행 조건에 따라 처리했습니다.",
+        "성공": "중앙 · 서학과 비공식 외국인 왕래에 대한 대응의 집행 절차를 마련했습니다. 정해진 범위에서 일을 진행하겠습니다.",
+        "대성공": "중앙 · 서학과 비공식 외국인 왕래에 대한 대응의 집행 준비와 협조가 원활히 이루어졌습니다. 정해진 성과를 보고드립니다.",
+        "초성공": "중앙 · 서학과 비공식 외국인 왕래에 대한 대응에서 우수한 집행 성과를 거뒀습니다. 이번 경험을 후속 업무에 남기겠습니다."
+      },
+      "quarter": 0,
+      "status": "published",
+      "rules_hash": "99d6b18baedc3dc3c730f4514989cf3008f0041659f257032670f3e1df28e05e",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "조선 행정": 4,
+            "조선 민심": 4,
+            "안동김씨파": 3
+          },
+          "excluded": [],
+          "total": 11,
+          "source_field_id": 4,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": []
+        },
+        "2": {
+          "parts": {
+            "조선 교육": 2,
+            "조선 민심": 4,
+            "왕권파": 2
+          },
+          "excluded": [],
+          "total": 8,
+          "source_field_id": 11,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": []
+        },
+        "3": {
+          "parts": {
+            "조선 외교": 2,
+            "조선 기술": 2,
+            "풍양조씨파": 3,
+            "청과의 사행·역관 통로 [joseon1836-modifier-07]": 1,
+            "쓰시마·왜관의 교섭 통로 [joseon1836-modifier-08]": 1
+          },
+          "excluded": [],
+          "total": 9,
+          "source_field_id": 26,
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-07",
+            "joseon1836-modifier-08"
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-07",
+            "joseon1836-modifier-08"
+          ]
+        }
+      },
+      "completion_bonuses": {
+        "3": {
+          "parts": {
+            "조선 외교": 2,
+            "조선 기술": 2,
+            "풍양조씨파": 3,
+            "청과의 사행·역관 통로 [joseon1836-modifier-07]": 1,
+            "쓰시마·왜관의 교섭 통로 [joseon1836-modifier-08]": 1
+          },
+          "excluded": [],
+          "total": 9,
+          "source_field_id": 26,
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-07",
+            "joseon1836-modifier-08"
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-07",
+            "joseon1836-modifier-08"
+          ]
+        }
+      },
+      "disclosure_hash": "a0a550ea4c8a6cf618aef2a633312d6fc8d325126da916e1abf3e23d9ca88a57"
+    }
+  },
+  "schedule": [
+    {
+      "id": "q0-slot-1",
+      "kind": "central",
+      "node_id": null,
+      "field_ids": [
+        4,
+        11,
+        26
+      ],
+      "history_id": "history-183601-585d4c",
+      "history_title": "모방 신부 조선 입국"
+    },
+    {
+      "id": "q0-slot-2",
+      "kind": "regional",
+      "node_id": "joseon-node-01",
+      "field_ids": [
+        14,
+        28,
+        16
+      ],
+      "history_id": null
+    },
+    {
+      "id": "q0-slot-3",
+      "kind": "regional",
+      "node_id": "joseon-node-02",
+      "field_ids": [
+        6,
+        8,
+        30
+      ],
+      "history_id": null
+    },
+    {
+      "id": "q0-slot-4",
+      "kind": "regional",
+      "node_id": "joseon-node-03",
+      "field_ids": [
+        13,
+        16,
+        28
+      ],
+      "history_id": null
+    }
+  ],
+  "history_review": [
+    {
+      "history_id": "history-183601-585d4c",
+      "eligible": true,
+      "slot": "central",
+      "field_ids": [
+        4,
+        11,
+        26
+      ],
+      "reason": "1836년 모방 신부 입국 후보의 시대 배경을 반영해 서학과 비공식 외국인 왕래에 대한 조정의 대응을 논의한다. 가상 국왕에게 헌종의 미성년이나 섭정을 적용하지 않는다. 밀입국자의 신원·행적을 관청이 이미 확인했다고 단정하거나 체포·박해·수교·국가 태도 변화를 자동 확정하지 않는다.",
+      "decision": "우선 편성"
+    }
+  ],
+  "rotation": 3,
   "settled": [],
   "growth_accrual": {},
   "growth_audit": [],
   "opportunities": [],
-  "offered_opportunities": [],
+  "offered_opportunities": [
+    {
+      "event_id": "1836q1-hanseong-workshops",
+      "choice": 1,
+      "quarter": 0,
+      "country": "조선",
+      "scope": "node",
+      "node_id": "joseon-node-01",
+      "score": "민심",
+      "reason": "한성의 공방·상인과 관청 사이 협의 절차를 마련해 공동 업무에 대한 협조를 넓힌다."
+    },
+    {
+      "event_id": "1836q1-hanseong-workshops",
+      "choice": 2,
+      "quarter": 0,
+      "country": "조선",
+      "scope": "node",
+      "node_id": "joseon-node-01",
+      "score": "기술",
+      "reason": "기존 군영 물자의 수리 치수와 검사법을 기록·전수한다. 신규 무기나 병력·함선 수는 생성하지 않는다."
+    },
+    {
+      "event_id": "1836q1-hanseong-workshops",
+      "choice": 3,
+      "quarter": 0,
+      "country": "조선",
+      "scope": "node",
+      "node_id": "joseon-node-01",
+      "score": "산업",
+      "reason": "한성의 기존 수공업 도구 보수와 자재 배분을 지원해 생산 기반을 개선한다."
+    },
+    {
+      "event_id": "1836q1-gyeonggi-relief",
+      "choice": 1,
+      "quarter": 0,
+      "country": "조선",
+      "scope": "node",
+      "node_id": "joseon-node-02",
+      "score": "민심",
+      "reason": "경기도의 구휼 신청·이의 접수와 배분 절차를 명확히 해 주민의 협조 기반을 넓힌다. 실제 재해 발생이나 별도 곡물 재고를 가정하지 않는다."
+    },
+    {
+      "event_id": "1836q1-gyeonggi-relief",
+      "choice": 2,
+      "quarter": 0,
+      "country": "조선",
+      "scope": "node",
+      "node_id": "joseon-node-02",
+      "score": "보건",
+      "reason": "기존 나루·창고 주변의 취수·오물 처리와 청소 체계를 정비해 위생 기반을 개선한다. 현대 의학이나 신규 감염병 발생을 가정하지 않는다."
+    },
+    {
+      "event_id": "1836q1-gyeonggi-relief",
+      "choice": 3,
+      "quarter": 0,
+      "country": "조선",
+      "scope": "node",
+      "node_id": "joseon-node-02",
+      "score": "교통·통신",
+      "reason": "경기도의 기존 수군·나루 인력 사이 운항·연락·물자 인계 절차를 정비한다. 새 함선·전쟁·함대 배속은 생성하지 않는다."
+    },
+    {
+      "event_id": "1836q1-chungcheong-records",
+      "choice": 1,
+      "quarter": 0,
+      "country": "조선",
+      "scope": "node",
+      "node_id": "joseon-node-03",
+      "score": "재정",
+      "reason": "충청도의 관서 장부 항목과 수량 대조 절차를 정리해 재원 파악·회계 기반을 개선한다. 현금을 즉시 징수하거나 지급하지 않는다."
+    },
+    {
+      "event_id": "1836q1-chungcheong-records",
+      "choice": 2,
+      "quarter": 0,
+      "country": "조선",
+      "scope": "node",
+      "node_id": "joseon-node-03",
+      "score": "산업",
+      "reason": "충청도의 기존 농기구·철물 공방을 지원해 수공업 생산 기반을 개선한다. 근대 제철 기술을 자동 도입하지 않는다."
+    },
+    {
+      "event_id": "1836q1-chungcheong-records",
+      "choice": 3,
+      "quarter": 0,
+      "country": "조선",
+      "scope": "node",
+      "node_id": "joseon-node-03",
+      "score": "기술",
+      "reason": "충청도의 기존 군수 수리품 견본·측정법과 실무 교육을 마련한다. 새로운 무기 체계를 발명하거나 보급 수량을 자동 증가시키지 않는다."
+    },
+    {
+      "event_id": "1836q1-central-seohak",
+      "choice": 1,
+      "quarter": 0,
+      "country": "조선",
+      "scope": "node",
+      "node_id": "joseon-node-01",
+      "score": "행정",
+      "reason": "한성의 인적 왕래 확인·보고 양식을 정비해 행정 업무의 일관성을 높인다."
+    },
+    {
+      "event_id": "1836q1-central-seohak",
+      "choice": 2,
+      "quarter": 0,
+      "country": "조선",
+      "scope": "node",
+      "node_id": "joseon-node-01",
+      "score": "민심",
+      "reason": "한성에서 종교·의례에 관한 설명과 의견 청취를 시행해 자발적 협조 기반을 넓힌다."
+    },
+    {
+      "event_id": "1836q1-central-seohak",
+      "choice": 3,
+      "quarter": 0,
+      "country": "조선",
+      "scope": "node",
+      "node_id": "joseon-node-01",
+      "score": "교육",
+      "reason": "기존 역관과 문서 실무자를 대상으로 대외 문서 독해·대조 교육을 마련한다. 미수교국과의 수교나 미래 기술 취득을 자동 처리하지 않는다."
+    }
+  ],
   "selected_opportunities": [],
   "draws": {},
-  "transactions": [],
+  "transactions": [
+    {
+      "id": "begin",
+      "quarter": 0,
+      "revision": 1
+    },
+    {
+      "id": "plan",
+      "quarter": 0,
+      "revision": 2
+    },
+    {
+      "id": "publish:1836q1-hanseong-workshops",
+      "quarter": 0,
+      "revision": 3
+    },
+    {
+      "id": "publish:1836q1-gyeonggi-relief",
+      "quarter": 0,
+      "revision": 4
+    },
+    {
+      "id": "publish:1836q1-chungcheong-records",
+      "quarter": 0,
+      "revision": 5
+    },
+    {
+      "id": "publish:1836q1-central-seohak",
+      "quarter": 0,
+      "revision": 6
+    }
+  ],
   "settlements": [],
   "results": [],
-  "quarter_opening": null,
-  "started": false,
+  "quarter_opening": {
+    "조선": {
+      "joseon-node-01": {
+        "행정": 60,
+        "재정": 45,
+        "민심": 40,
+        "농림수산": 25,
+        "산업": 40,
+        "상업": 65,
+        "교통·통신": 55,
+        "교육": 35,
+        "기술": 30,
+        "보건": 20
+      },
+      "joseon-node-02": {
+        "행정": 45,
+        "재정": 35,
+        "민심": 40,
+        "농림수산": 50,
+        "산업": 25,
+        "상업": 40,
+        "교통·통신": 35,
+        "교육": 20,
+        "기술": 20,
+        "보건": 10
+      },
+      "joseon-node-03": {
+        "행정": 45,
+        "재정": 30,
+        "민심": 40,
+        "농림수산": 55,
+        "산업": 20,
+        "상업": 40,
+        "교통·통신": 35,
+        "교육": 20,
+        "기술": 15,
+        "보건": 10
+      },
+      "joseon-node-04": {
+        "행정": 45,
+        "재정": 30,
+        "민심": 40,
+        "농림수산": 60,
+        "산업": 25,
+        "상업": 35,
+        "교통·통신": 35,
+        "교육": 20,
+        "기술": 15,
+        "보건": 10
+      },
+      "joseon-node-05": {
+        "행정": 45,
+        "재정": 30,
+        "민심": 40,
+        "농림수산": 55,
+        "산업": 25,
+        "상업": 40,
+        "교통·통신": 35,
+        "교육": 20,
+        "기술": 20,
+        "보건": 10
+      },
+      "joseon-node-06": {
+        "행정": 35,
+        "재정": 25,
+        "민심": 40,
+        "농림수산": 35,
+        "산업": 15,
+        "상업": 25,
+        "교통·통신": 20,
+        "교육": 15,
+        "기술": 15,
+        "보건": 10
+      },
+      "joseon-node-07": {
+        "행정": 40,
+        "재정": 30,
+        "민심": 40,
+        "농림수산": 55,
+        "산업": 20,
+        "상업": 35,
+        "교통·통신": 35,
+        "교육": 20,
+        "기술": 15,
+        "보건": 10
+      },
+      "joseon-node-08": {
+        "행정": 40,
+        "재정": 30,
+        "민심": 40,
+        "농림수산": 45,
+        "산업": 25,
+        "상업": 40,
+        "교통·통신": 30,
+        "교육": 20,
+        "기술": 20,
+        "보건": 10
+      },
+      "joseon-node-09": {
+        "행정": 35,
+        "재정": 25,
+        "민심": 40,
+        "농림수산": 35,
+        "산업": 15,
+        "상업": 30,
+        "교통·통신": 20,
+        "교육": 15,
+        "기술": 15,
+        "보건": 10
+      }
+    },
+    "일본": {
+      "일본-01": {
+        "행정": 180,
+        "재정": 150,
+        "민심": 110,
+        "농림수산": 140,
+        "산업": 110,
+        "상업": 180,
+        "교통·통신": 130,
+        "교육": 90,
+        "기술": 65,
+        "보건": 40
+      },
+      "일본-02": {
+        "행정": 150,
+        "재정": 150,
+        "민심": 130,
+        "농림수산": 100,
+        "산업": 160,
+        "상업": 220,
+        "교통·통신": 150,
+        "교육": 120,
+        "기술": 100,
+        "보건": 50
+      },
+      "일본-03": {
+        "행정": 100,
+        "재정": 95,
+        "민심": 95,
+        "농림수산": 130,
+        "산업": 100,
+        "상업": 120,
+        "교통·통신": 110,
+        "교육": 70,
+        "기술": 65,
+        "보건": 30
+      },
+      "일본-04": {
+        "행정": 75,
+        "재정": 65,
+        "민심": 70,
+        "농림수산": 110,
+        "산업": 65,
+        "상업": 75,
+        "교통·통신": 65,
+        "교육": 45,
+        "기술": 35,
+        "보건": 20
+      },
+      "일본-05": {
+        "행정": 60,
+        "재정": 45,
+        "민심": 55,
+        "농림수산": 80,
+        "산업": 60,
+        "상업": 55,
+        "교통·통신": 40,
+        "교육": 40,
+        "기술": 35,
+        "보건": 20
+      },
+      "일본-06": {
+        "행정": 75,
+        "재정": 55,
+        "민심": 50,
+        "농림수산": 110,
+        "산업": 45,
+        "상업": 55,
+        "교통·통신": 45,
+        "교육": 35,
+        "기술": 25,
+        "보건": 15
+      },
+      "일본-07": {
+        "행정": 50,
+        "재정": 35,
+        "민심": 30,
+        "농림수산": 70,
+        "산업": 25,
+        "상업": 35,
+        "교통·통신": 30,
+        "교육": 20,
+        "기술": 15,
+        "보건": 10
+      },
+      "일본-08": {
+        "행정": 55,
+        "재정": 40,
+        "민심": 55,
+        "농림수산": 75,
+        "산업": 45,
+        "상업": 45,
+        "교통·통신": 35,
+        "교육": 30,
+        "기술": 30,
+        "보건": 15
+      },
+      "일본-09": {
+        "행정": 85,
+        "재정": 75,
+        "민심": 85,
+        "농림수산": 110,
+        "산업": 80,
+        "상업": 100,
+        "교통·통신": 85,
+        "교육": 55,
+        "기술": 45,
+        "보건": 25
+      },
+      "일본-10": {
+        "행정": 55,
+        "재정": 45,
+        "민심": 55,
+        "농림수산": 85,
+        "산업": 45,
+        "상업": 55,
+        "교통·통신": 45,
+        "교육": 30,
+        "기술": 25,
+        "보건": 15
+      },
+      "일본-11": {
+        "행정": 110,
+        "재정": 90,
+        "민심": 100,
+        "농림수산": 150,
+        "산업": 100,
+        "상업": 130,
+        "교통·통신": 90,
+        "교육": 70,
+        "기술": 75,
+        "보건": 30
+      },
+      "일본-12": {
+        "행정": 15,
+        "재정": 10,
+        "민심": 10,
+        "농림수산": 25,
+        "산업": 10,
+        "상업": 20,
+        "교통·통신": 15,
+        "교육": 5,
+        "기술": 5,
+        "보건": 5
+      },
+      "1836-일본-overseas": {
+        "행정": 20,
+        "재정": 15,
+        "민심": 20,
+        "농림수산": 35,
+        "산업": 10,
+        "상업": 25,
+        "교통·통신": 20,
+        "교육": 10,
+        "기술": 10,
+        "보건": 5
+      }
+    },
+    "프랑스": {
+      "프랑스-01": {
+        "행정": 350,
+        "재정": 330,
+        "민심": 150,
+        "농림수산": 100,
+        "산업": 250,
+        "상업": 400,
+        "교통·통신": 230,
+        "교육": 220,
+        "기술": 250,
+        "보건": 120
+      },
+      "프랑스-02": {
+        "행정": 170,
+        "재정": 180,
+        "민심": 120,
+        "농림수산": 190,
+        "산업": 260,
+        "상업": 210,
+        "교통·통신": 160,
+        "교육": 100,
+        "기술": 130,
+        "보건": 55
+      },
+      "프랑스-03": {
+        "행정": 150,
+        "재정": 170,
+        "민심": 120,
+        "농림수산": 210,
+        "산업": 180,
+        "상업": 220,
+        "교통·통신": 160,
+        "교육": 90,
+        "기술": 100,
+        "보건": 50
+      },
+      "프랑스-04": {
+        "행정": 110,
+        "재정": 95,
+        "민심": 95,
+        "농림수산": 180,
+        "산업": 70,
+        "상업": 100,
+        "교통·통신": 85,
+        "교육": 55,
+        "기술": 45,
+        "보건": 30
+      },
+      "프랑스-05": {
+        "행정": 150,
+        "재정": 140,
+        "민심": 120,
+        "농림수산": 230,
+        "산업": 100,
+        "상업": 150,
+        "교통·통신": 120,
+        "교육": 80,
+        "기술": 70,
+        "보건": 40
+      },
+      "프랑스-06": {
+        "행정": 150,
+        "재정": 150,
+        "민심": 135,
+        "농림수산": 230,
+        "산업": 100,
+        "상업": 190,
+        "교통·통신": 140,
+        "교육": 80,
+        "기술": 75,
+        "보건": 40
+      },
+      "프랑스-07": {
+        "행정": 100,
+        "재정": 70,
+        "민심": 100,
+        "농림수산": 170,
+        "산업": 80,
+        "상업": 70,
+        "교통·통신": 55,
+        "교육": 55,
+        "기술": 45,
+        "보건": 25
+      },
+      "프랑스-08": {
+        "행정": 130,
+        "재정": 120,
+        "민심": 110,
+        "농림수산": 180,
+        "산업": 100,
+        "상업": 120,
+        "교통·통신": 100,
+        "교육": 75,
+        "기술": 75,
+        "보건": 35
+      },
+      "프랑스-09": {
+        "행정": 160,
+        "재정": 155,
+        "민심": 120,
+        "농림수산": 190,
+        "산업": 210,
+        "상업": 170,
+        "교통·통신": 135,
+        "교육": 100,
+        "기술": 125,
+        "보건": 45
+      },
+      "프랑스-10": {
+        "행정": 180,
+        "재정": 180,
+        "민심": 130,
+        "농림수산": 170,
+        "산업": 230,
+        "상업": 230,
+        "교통·통신": 150,
+        "교육": 110,
+        "기술": 170,
+        "보건": 55
+      },
+      "프랑스-11": {
+        "행정": 130,
+        "재정": 115,
+        "민심": 115,
+        "농림수산": 190,
+        "산업": 110,
+        "상업": 140,
+        "교통·통신": 105,
+        "교육": 70,
+        "기술": 70,
+        "보건": 35
+      },
+      "프랑스-12": {
+        "행정": 150,
+        "재정": 150,
+        "민심": 110,
+        "농림수산": 130,
+        "산업": 120,
+        "상업": 210,
+        "교통·통신": 130,
+        "교육": 75,
+        "기술": 90,
+        "보건": 45
+      },
+      "1836-프랑스-overseas": {
+        "행정": 180,
+        "재정": 180,
+        "민심": 130,
+        "농림수산": 250,
+        "산업": 140,
+        "상업": 250,
+        "교통·통신": 130,
+        "교육": 70,
+        "기술": 50,
+        "보건": 35
+      }
+    },
+    "영국": {
+      "영국-01": {
+        "행정": 450,
+        "재정": 550,
+        "민심": 160,
+        "농림수산": 160,
+        "산업": 300,
+        "상업": 800,
+        "교통·통신": 400,
+        "교육": 230,
+        "기술": 350,
+        "보건": 120
+      },
+      "영국-02": {
+        "행정": 100,
+        "재정": 120,
+        "민심": 85,
+        "농림수산": 200,
+        "산업": 100,
+        "상업": 140,
+        "교통·통신": 110,
+        "교육": 65,
+        "기술": 65,
+        "보건": 35
+      },
+      "영국-03": {
+        "행정": 140,
+        "재정": 160,
+        "민심": 100,
+        "농림수산": 170,
+        "산업": 220,
+        "상업": 270,
+        "교통·통신": 180,
+        "교육": 85,
+        "기술": 130,
+        "보건": 45
+      },
+      "영국-04": {
+        "행정": 170,
+        "재정": 230,
+        "민심": 140,
+        "농림수산": 180,
+        "산업": 650,
+        "상업": 350,
+        "교통·통신": 310,
+        "교육": 120,
+        "기술": 350,
+        "보건": 55
+      },
+      "영국-05": {
+        "행정": 190,
+        "재정": 300,
+        "민심": 150,
+        "농림수산": 130,
+        "산업": 900,
+        "상업": 650,
+        "교통·통신": 420,
+        "교육": 130,
+        "기술": 450,
+        "보건": 60
+      },
+      "영국-06": {
+        "행정": 180,
+        "재정": 240,
+        "민심": 150,
+        "농림수산": 190,
+        "산업": 650,
+        "상업": 400,
+        "교통·통신": 310,
+        "교육": 115,
+        "기술": 330,
+        "보건": 55
+      },
+      "영국-07": {
+        "행정": 90,
+        "재정": 120,
+        "민심": 80,
+        "농림수산": 110,
+        "산업": 350,
+        "상업": 150,
+        "교통·통신": 150,
+        "교육": 55,
+        "기술": 160,
+        "보건": 25
+      },
+      "영국-08": {
+        "행정": 190,
+        "재정": 220,
+        "민심": 150,
+        "농림수산": 160,
+        "산업": 450,
+        "상업": 330,
+        "교통·통신": 240,
+        "교육": 160,
+        "기술": 260,
+        "보건": 65
+      },
+      "영국-09": {
+        "행정": 65,
+        "재정": 50,
+        "민심": 45,
+        "농림수산": 90,
+        "산업": 40,
+        "상업": 60,
+        "교통·통신": 45,
+        "교육": 40,
+        "기술": 30,
+        "보건": 15
+      },
+      "영국-10": {
+        "행정": 100,
+        "재정": 100,
+        "민심": 85,
+        "농림수산": 140,
+        "산업": 160,
+        "상업": 140,
+        "교통·통신": 100,
+        "교육": 55,
+        "기술": 65,
+        "보건": 25
+      },
+      "영국-11": {
+        "행정": 130,
+        "재정": 130,
+        "민심": 85,
+        "농림수산": 180,
+        "산업": 80,
+        "상업": 180,
+        "교통·통신": 120,
+        "교육": 70,
+        "기술": 65,
+        "보건": 35
+      },
+      "영국-12": {
+        "행정": 85,
+        "재정": 80,
+        "민심": 75,
+        "농림수산": 190,
+        "산업": 60,
+        "상업": 100,
+        "교통·통신": 70,
+        "교육": 35,
+        "기술": 30,
+        "보건": 20
+      },
+      "영국-13": {
+        "행정": 50,
+        "재정": 35,
+        "민심": 40,
+        "농림수산": 120,
+        "산업": 20,
+        "상업": 35,
+        "교통·통신": 25,
+        "교육": 20,
+        "기술": 10,
+        "보건": 10
+      },
+      "1836-영국-overseas": {
+        "행정": 1600,
+        "재정": 1500,
+        "민심": 1800,
+        "농림수산": 6500,
+        "산업": 2600,
+        "상업": 3500,
+        "교통·통신": 1800,
+        "교육": 800,
+        "기술": 500,
+        "보건": 300
+      }
+    },
+    "청나라": {
+      "청나라-01": {
+        "행정": 650,
+        "재정": 450,
+        "민심": 180,
+        "농림수산": 50,
+        "산업": 180,
+        "상업": 300,
+        "교통·통신": 220,
+        "교육": 250,
+        "기술": 180,
+        "보건": 110
+      },
+      "청나라-02": {
+        "행정": 320,
+        "재정": 260,
+        "민심": 330,
+        "농림수산": 400,
+        "산업": 220,
+        "상업": 300,
+        "교통·통신": 260,
+        "교육": 120,
+        "기술": 100,
+        "보건": 55
+      },
+      "청나라-03": {
+        "행정": 340,
+        "재정": 300,
+        "민심": 450,
+        "농림수산": 600,
+        "산업": 300,
+        "상업": 350,
+        "교통·통신": 290,
+        "교육": 170,
+        "기술": 125,
+        "보건": 70
+      },
+      "청나라-04": {
+        "행정": 250,
+        "재정": 240,
+        "민심": 250,
+        "농림수산": 300,
+        "산업": 220,
+        "상업": 350,
+        "교통·통신": 180,
+        "교육": 120,
+        "기술": 95,
+        "보건": 50
+      },
+      "청나라-05": {
+        "행정": 300,
+        "재정": 250,
+        "민심": 400,
+        "농림수산": 550,
+        "산업": 180,
+        "상업": 260,
+        "교통·통신": 230,
+        "교육": 140,
+        "기술": 100,
+        "보건": 55
+      },
+      "청나라-06": {
+        "행정": 550,
+        "재정": 650,
+        "민심": 650,
+        "농림수산": 700,
+        "산업": 850,
+        "상업": 1000,
+        "교통·통신": 650,
+        "교육": 400,
+        "기술": 350,
+        "보건": 160
+      },
+      "청나라-07": {
+        "행정": 280,
+        "재정": 250,
+        "민심": 350,
+        "농림수산": 500,
+        "산업": 250,
+        "상업": 300,
+        "교통·통신": 250,
+        "교육": 150,
+        "기술": 105,
+        "보건": 60
+      },
+      "청나라-08": {
+        "행정": 270,
+        "재정": 250,
+        "민심": 330,
+        "농림수산": 450,
+        "산업": 350,
+        "상업": 300,
+        "교통·통신": 230,
+        "교육": 170,
+        "기술": 140,
+        "보건": 70
+      },
+      "청나라-09": {
+        "행정": 350,
+        "재정": 380,
+        "민심": 450,
+        "농림수산": 500,
+        "산업": 600,
+        "상업": 650,
+        "교통·통신": 400,
+        "교육": 280,
+        "기술": 240,
+        "보건": 110
+      },
+      "청나라-10": {
+        "행정": 250,
+        "재정": 240,
+        "민심": 300,
+        "농림수산": 350,
+        "산업": 300,
+        "상업": 400,
+        "교통·통신": 260,
+        "교육": 170,
+        "기술": 160,
+        "보건": 65
+      },
+      "청나라-11": {
+        "행정": 280,
+        "재정": 280,
+        "민심": 370,
+        "농림수산": 500,
+        "산업": 300,
+        "상업": 400,
+        "교통·통신": 340,
+        "교육": 150,
+        "기술": 130,
+        "보건": 65
+      },
+      "청나라-12": {
+        "행정": 270,
+        "재정": 240,
+        "민심": 370,
+        "농림수산": 600,
+        "산업": 240,
+        "상업": 290,
+        "교통·통신": 230,
+        "교육": 150,
+        "기술": 110,
+        "보건": 55
+      },
+      "청나라-13": {
+        "행정": 220,
+        "재정": 170,
+        "민심": 230,
+        "농림수산": 300,
+        "산업": 150,
+        "상업": 190,
+        "교통·통신": 150,
+        "교육": 100,
+        "기술": 75,
+        "보건": 40
+      },
+      "청나라-14": {
+        "행정": 170,
+        "재정": 120,
+        "민심": 150,
+        "농림수산": 230,
+        "산업": 100,
+        "상업": 150,
+        "교통·통신": 110,
+        "교육": 60,
+        "기술": 50,
+        "보건": 25
+      },
+      "청나라-15": {
+        "행정": 350,
+        "재정": 300,
+        "민심": 500,
+        "농림수산": 850,
+        "산업": 350,
+        "상업": 400,
+        "교통·통신": 250,
+        "교육": 180,
+        "기술": 150,
+        "보건": 70
+      },
+      "청나라-16": {
+        "행정": 350,
+        "재정": 400,
+        "민심": 400,
+        "농림수산": 500,
+        "산업": 500,
+        "상업": 750,
+        "교통·통신": 400,
+        "교육": 220,
+        "기술": 220,
+        "보건": 90
+      },
+      "청나라-17": {
+        "행정": 160,
+        "재정": 110,
+        "민심": 180,
+        "농림수산": 280,
+        "산업": 120,
+        "상업": 150,
+        "교통·통신": 110,
+        "교육": 65,
+        "기술": 55,
+        "보건": 30
+      },
+      "청나라-18": {
+        "행정": 180,
+        "재정": 160,
+        "민심": 200,
+        "농림수산": 270,
+        "산업": 220,
+        "상업": 180,
+        "교통·통신": 110,
+        "교육": 80,
+        "기술": 100,
+        "보건": 35
+      },
+      "청나라-19": {
+        "행정": 130,
+        "재정": 90,
+        "민심": 130,
+        "농림수산": 180,
+        "산업": 100,
+        "상업": 100,
+        "교통·통신": 70,
+        "교육": 50,
+        "기술": 40,
+        "보건": 20
+      },
+      "청나라-20": {
+        "행정": 150,
+        "재정": 120,
+        "민심": 150,
+        "농림수산": 200,
+        "산업": 100,
+        "상업": 150,
+        "교통·통신": 110,
+        "교육": 60,
+        "기술": 50,
+        "보건": 30
+      },
+      "청나라-21": {
+        "행정": 75,
+        "재정": 45,
+        "민심": 65,
+        "농림수산": 100,
+        "산업": 35,
+        "상업": 60,
+        "교통·통신": 45,
+        "교육": 20,
+        "기술": 20,
+        "보건": 15
+      },
+      "청나라-22": {
+        "행정": 55,
+        "재정": 30,
+        "민심": 40,
+        "농림수산": 70,
+        "산업": 20,
+        "상업": 35,
+        "교통·통신": 25,
+        "교육": 15,
+        "기술": 15,
+        "보건": 10
+      },
+      "청나라-23": {
+        "행정": 100,
+        "재정": 65,
+        "민심": 100,
+        "농림수산": 170,
+        "산업": 35,
+        "상업": 85,
+        "교통·통신": 60,
+        "교육": 30,
+        "기술": 25,
+        "보건": 15
+      },
+      "청나라-24": {
+        "행정": 55,
+        "재정": 35,
+        "민심": 65,
+        "농림수산": 120,
+        "산업": 15,
+        "상업": 45,
+        "교통·통신": 30,
+        "교육": 25,
+        "기술": 15,
+        "보건": 10
+      },
+      "청나라-25": {
+        "행정": 90,
+        "재정": 65,
+        "민심": 75,
+        "농림수산": 160,
+        "산업": 45,
+        "상업": 90,
+        "교통·통신": 50,
+        "교육": 30,
+        "기술": 25,
+        "보건": 15
+      },
+      "청나라-26": {
+        "행정": 35,
+        "재정": 20,
+        "민심": 35,
+        "농림수산": 70,
+        "산업": 10,
+        "상업": 25,
+        "교통·통신": 20,
+        "교육": 15,
+        "기술": 10,
+        "보건": 5
+      },
+      "청나라-27": {
+        "행정": 60,
+        "재정": 35,
+        "민심": 65,
+        "농림수산": 110,
+        "산업": 30,
+        "상업": 50,
+        "교통·통신": 30,
+        "교육": 50,
+        "기술": 20,
+        "보건": 20
+      },
+      "1836-청나라-overseas": {
+        "행정": 0,
+        "재정": 0,
+        "민심": 0,
+        "농림수산": 0,
+        "산업": 0,
+        "상업": 0,
+        "교통·통신": 0,
+        "교육": 0,
+        "기술": 0,
+        "보건": 0
+      }
+    }
+  },
+  "started": true,
   "active_wars": [],
   "national_totals": {
     "조선": {

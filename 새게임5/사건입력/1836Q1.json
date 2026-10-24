@@ -1,0 +1,862 @@
+{
+  "period": "1836Q1",
+  "status": "선택전공개입력·미판정",
+  "history_reviews": [
+    {
+      "history_id": "history-183601-585d4c",
+      "eligible": true,
+      "slot": "central",
+      "field_ids": [
+        4,
+        11,
+        26
+      ],
+      "reason": "1836년 모방 신부 입국 후보의 시대 배경을 반영해 서학과 비공식 외국인 왕래에 대한 조정의 대응을 논의한다. 가상 국왕에게 헌종의 미성년이나 섭정을 적용하지 않는다. 밀입국자의 신원·행적을 관청이 이미 확인했다고 단정하거나 체포·박해·수교·국가 태도 변화를 자동 확정하지 않는다.",
+      "decision": "우선 편성"
+    }
+  ],
+  "events": [
+    {
+      "id": "1836q1-hanseong-workshops",
+      "slot_id": "q0-slot-2",
+      "field_ids": [
+        14,
+        28,
+        16
+      ],
+      "type": "policy_competition",
+      "difficulty": "보통",
+      "reporter_id": "person-26-royal-consort-hong-yejin-30",
+      "title": "한성 · 군영 주문과 민간 공방의 일감 배분",
+      "speech": "전하, 군영의 수리 물자와 민간의 생업 물자가 같은 공방을 거치옵니다. 기존 장인과 관청이 일감을 배분하는 방식을 정해, 어느 한쪽의 사정만 따르지 않도록 하려 하옵니다.",
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-26-royal-consort-hong-yejin-30",
+          "title": "장인·상인과 납기·역할 협의",
+          "speech": "장인과 상인의 사정을 먼저 듣고 군영과 납기를 맞추겠습니다. 협의한 내용을 남겨 맡은 일을 예측할 수 있도록 하겠사옵니다.",
+          "expected_effect": "한성 민심 기반을 개선한다. 한성의 공방·상인과 관청 사이 협의 절차를 마련해 공동 업무에 대한 협조를 넓힌다.",
+          "expected_effect_short": "한성 민심 기반 강화.",
+          "policy_id": "1836q1-한성-14-1",
+          "action_field_id": 14,
+          "mode": "immediate",
+          "cost_profile": "무료운영",
+          "cash_cost": 0,
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "민심",
+              "상업"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-01",
+              "score": "민심",
+              "reason": "한성의 공방·상인과 관청 사이 협의 절차를 마련해 공동 업무에 대한 협조를 넓힌다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 14,
+            "success_name": "공방 협의의 실무 경험",
+            "failure_name": "공방 의견조정의 실패"
+          }
+        },
+        {
+          "number": 2,
+          "proposer_id": "person-07-war-minister-8",
+          "title": "군영 수리품의 치수·검사법 정리",
+          "speech": "새 무기를 만들기에 앞서 기존 물자의 수리 기준을 맞추겠습니다. 숙련자의 작업법을 기록하고 견본을 대조하면 재작업을 줄일 수 있사옵니다.",
+          "expected_effect": "한성 기술 기반을 개선한다. 기존 군영 물자의 수리 치수와 검사법을 기록·전수한다. 신규 무기나 병력·함선 수는 생성하지 않는다.",
+          "expected_effect_short": "한성 기술 기반 강화.",
+          "policy_id": "1836q1-한성-28-2",
+          "action_field_id": 28,
+          "mode": "immediate",
+          "cost_profile": "표준유료",
+          "cash_cost": 1,
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "기술",
+              "교육"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-01",
+              "score": "기술",
+              "reason": "기존 군영 물자의 수리 치수와 검사법을 기록·전수한다. 신규 무기나 병력·함선 수는 생성하지 않는다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 28,
+            "success_name": "군수 수리기준 정리 경험",
+            "failure_name": "군수 검사기준의 혼선"
+          }
+        },
+        {
+          "number": 3,
+          "proposer_id": "person-04-agriculture-commerce-minister-5",
+          "title": "공방의 도구·자재 공급 정비",
+          "speech": "당장 필요한 것은 손에 익은 도구와 일정한 자재이옵니다. 기존 공방의 작업도구를 보수하고 자재 공급을 정리해 생산 기반을 다지겠사옵니다.",
+          "expected_effect": "한성 산업 기반을 개선한다. 한성의 기존 수공업 도구 보수와 자재 배분을 지원해 생산 기반을 개선한다.",
+          "expected_effect_short": "한성 산업 기반 강화.",
+          "policy_id": "1836q1-한성-16-3",
+          "action_field_id": 16,
+          "mode": "immediate",
+          "cost_profile": "표준유료",
+          "cash_cost": 1,
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "산업",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-01",
+              "score": "산업",
+              "reason": "한성의 기존 수공업 도구 보수와 자재 배분을 지원해 생산 기반을 개선한다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 16,
+            "success_name": "공방 자재운영 경험",
+            "failure_name": "공방 자재배분 차질"
+          }
+        }
+      ],
+      "result_speech": {
+        "초실패": "한성 · 군영 주문과 민간 공방의 일감 배분의 집행에 큰 혼선이 생겼습니다. 공개한 피해와 보완 과제를 보고드립니다.",
+        "대실패": "한성 · 군영 주문과 민간 공방의 일감 배분의 추진이 크게 어긋났습니다. 해당 업무의 위축을 보고드립니다.",
+        "실패": "한성 · 군영 주문과 민간 공방의 일감 배분에서 충분한 성과를 얻지 못했습니다. 공개한 집행 조건에 따라 처리했습니다.",
+        "성공": "한성 · 군영 주문과 민간 공방의 일감 배분의 집행 절차를 마련했습니다. 정해진 범위에서 일을 진행하겠습니다.",
+        "대성공": "한성 · 군영 주문과 민간 공방의 일감 배분의 집행 준비와 협조가 원활히 이루어졌습니다. 정해진 성과를 보고드립니다.",
+        "초성공": "한성 · 군영 주문과 민간 공방의 일감 배분에서 우수한 집행 성과를 거뒀습니다. 이번 경험을 후속 업무에 남기겠습니다."
+      }
+    },
+    {
+      "id": "1836q1-gyeonggi-relief",
+      "slot_id": "q0-slot-3",
+      "field_ids": [
+        6,
+        8,
+        30
+      ],
+      "type": "policy_competition",
+      "difficulty": "보통",
+      "reporter_id": "person-40-princess-lee-myeonghui-41",
+      "title": "경기도 · 봄철 구휼과 나루 운영의 연계",
+      "speech": "전하, 구휼 대상자를 살피는 일과 양곡을 나르는 일이 서로 맞아야 하옵니다. 경기도의 기존 창고와 나루를 어떤 순서로 정비할지 세 안을 올리옵니다.",
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-40-princess-lee-myeonghui-41",
+          "title": "구휼 신청과 배분 창구 정리",
+          "speech": "새 부담을 늘리기보다 기존 창구의 기준을 알리겠습니다. 누가 도움을 청할 수 있는지와 이의를 어디에 말할지를 분명히 하겠사옵니다.",
+          "expected_effect": "경기도 민심 기반을 개선한다. 경기도의 구휼 신청·이의 접수와 배분 절차를 명확히 해 주민의 협조 기반을 넓힌다. 실제 재해 발생이나 별도 곡물 재고를 가정하지 않는다.",
+          "expected_effect_short": "경기도 민심 기반 강화.",
+          "policy_id": "1836q1-경기도-6-1",
+          "action_field_id": 6,
+          "mode": "immediate",
+          "cost_profile": "무료운영",
+          "cash_cost": 0,
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "민심",
+              "농림수산"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-02",
+              "score": "민심",
+              "reason": "경기도의 구휼 신청·이의 접수와 배분 절차를 명확히 해 주민의 협조 기반을 넓힌다. 실제 재해 발생이나 별도 곡물 재고를 가정하지 않는다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 6,
+            "success_name": "구휼 창구조정 경험",
+            "failure_name": "구휼 의견접수의 혼선"
+          }
+        },
+        {
+          "number": 2,
+          "proposer_id": "person-31-hygiene-director-yu-harin-32",
+          "title": "창고·나루 주변의 물과 오물 관리",
+          "speech": "사람과 물자가 모이는 곳부터 청결을 살피겠습니다. 우물과 취수처를 오물과 떨어뜨리고 청소의 담당과 순서를 정하겠사옵니다.",
+          "expected_effect": "경기도 보건 기반을 개선한다. 기존 나루·창고 주변의 취수·오물 처리와 청소 체계를 정비해 위생 기반을 개선한다. 현대 의학이나 신규 감염병 발생을 가정하지 않는다.",
+          "expected_effect_short": "경기도 보건 기반 강화.",
+          "policy_id": "1836q1-경기도-8-2",
+          "action_field_id": 8,
+          "mode": "immediate",
+          "cost_profile": "표준유료",
+          "cash_cost": 1,
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "보건",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-02",
+              "score": "보건",
+              "reason": "기존 나루·창고 주변의 취수·오물 처리와 청소 체계를 정비해 위생 기반을 개선한다. 현대 의학이나 신규 감염병 발생을 가정하지 않는다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 8,
+            "success_name": "나루 위생관리 경험",
+            "failure_name": "나루 청결업무의 차질"
+          }
+        },
+        {
+          "number": 3,
+          "proposer_id": "person-08-naval-chief-21",
+          "title": "기존 수군의 나루·연안 운항 절차 정비",
+          "speech": "새 배를 늘리기보다 기존 인력의 운항과 연락을 맞추겠습니다. 나루와 연안 구간의 인계 절차를 정해 구휼 물자의 이동을 돕겠사옵니다.",
+          "expected_effect": "경기도 교통·통신 기반을 개선한다. 경기도의 기존 수군·나루 인력 사이 운항·연락·물자 인계 절차를 정비한다. 새 함선·전쟁·함대 배속은 생성하지 않는다.",
+          "expected_effect_short": "경기도 교통·통신 기반 강화.",
+          "policy_id": "1836q1-경기도-30-3",
+          "action_field_id": 30,
+          "mode": "immediate",
+          "cost_profile": "표준유료",
+          "cash_cost": 1,
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "해군",
+              "교통·통신"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-02",
+              "score": "교통·통신",
+              "reason": "경기도의 기존 수군·나루 인력 사이 운항·연락·물자 인계 절차를 정비한다. 새 함선·전쟁·함대 배속은 생성하지 않는다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 30,
+            "success_name": "연안 운항협조 경험",
+            "failure_name": "나루 운항연계의 혼선"
+          }
+        }
+      ],
+      "result_speech": {
+        "초실패": "경기도 · 봄철 구휼과 나루 운영의 연계의 집행에 큰 혼선이 생겼습니다. 공개한 피해와 보완 과제를 보고드립니다.",
+        "대실패": "경기도 · 봄철 구휼과 나루 운영의 연계의 추진이 크게 어긋났습니다. 해당 업무의 위축을 보고드립니다.",
+        "실패": "경기도 · 봄철 구휼과 나루 운영의 연계에서 충분한 성과를 얻지 못했습니다. 공개한 집행 조건에 따라 처리했습니다.",
+        "성공": "경기도 · 봄철 구휼과 나루 운영의 연계의 집행 절차를 마련했습니다. 정해진 범위에서 일을 진행하겠습니다.",
+        "대성공": "경기도 · 봄철 구휼과 나루 운영의 연계의 집행 준비와 협조가 원활히 이루어졌습니다. 정해진 성과를 보고드립니다.",
+        "초성공": "경기도 · 봄철 구휼과 나루 운영의 연계에서 우수한 집행 성과를 거뒀습니다. 이번 경험을 후속 업무에 남기겠습니다."
+      }
+    },
+    {
+      "id": "1836q1-chungcheong-records",
+      "slot_id": "q0-slot-4",
+      "field_ids": [
+        13,
+        16,
+        28
+      ],
+      "type": "policy_competition",
+      "difficulty": "보통",
+      "reporter_id": "person-10-statistics-director-11",
+      "title": "충청도 · 물자 장부와 군수 납품 기준 정리",
+      "speech": "전하, 같은 물자라도 관청과 공급처가 쓰는 장부와 기준이 맞아야 하옵니다. 충청도의 기존 자료와 수공업 기반을 어떻게 정리할지 건의드리옵니다.",
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-10-statistics-director-11",
+          "title": "기존 장부의 항목·대조 절차 통일",
+          "speech": "새 세목을 만들지 않고 기존 장부부터 맞추겠습니다. 서로 다른 항목과 수량 표기를 대조하여 재원을 파악하는 기반을 정리하겠사옵니다.",
+          "expected_effect": "충청도 재정 기반을 개선한다. 충청도의 관서 장부 항목과 수량 대조 절차를 정리해 재원 파악·회계 기반을 개선한다. 현금을 즉시 징수하거나 지급하지 않는다.",
+          "expected_effect_short": "충청도 재정 기반 강화.",
+          "policy_id": "1836q1-충청도-13-1",
+          "action_field_id": 13,
+          "mode": "immediate",
+          "cost_profile": "무료운영",
+          "cash_cost": 0,
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "재정",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-03",
+              "score": "재정",
+              "reason": "충청도의 관서 장부 항목과 수량 대조 절차를 정리해 재원 파악·회계 기반을 개선한다. 현금을 즉시 징수하거나 지급하지 않는다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 13,
+            "success_name": "지방 장부대조 경험",
+            "failure_name": "장부 분류정리의 혼선"
+          }
+        },
+        {
+          "number": 2,
+          "proposer_id": "person-04-agriculture-commerce-minister-5",
+          "title": "기존 농기구·철물 공방의 작업 개선",
+          "speech": "장부 정리와 함께 실제 물건을 만드는 기반도 살펴야 하옵니다. 기존 철물과 농기구 공방의 도구를 보수하고 작업 순서를 정리하겠사옵니다.",
+          "expected_effect": "충청도 산업 기반을 개선한다. 충청도의 기존 농기구·철물 공방을 지원해 수공업 생산 기반을 개선한다. 근대 제철 기술을 자동 도입하지 않는다.",
+          "expected_effect_short": "충청도 산업 기반 강화.",
+          "policy_id": "1836q1-충청도-16-2",
+          "action_field_id": 16,
+          "mode": "immediate",
+          "cost_profile": "표준유료",
+          "cash_cost": 1,
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "산업",
+              "상업"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-03",
+              "score": "산업",
+              "reason": "충청도의 기존 농기구·철물 공방을 지원해 수공업 생산 기반을 개선한다. 근대 제철 기술을 자동 도입하지 않는다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 16,
+            "success_name": "지방 철물작업 정리 경험",
+            "failure_name": "공방 작업지원의 차질"
+          }
+        },
+        {
+          "number": 3,
+          "proposer_id": "person-18-engineer-chief-22",
+          "title": "수리품 견본·측정 기준의 시범 정리",
+          "speech": "관청이 요구하는 치수와 장인이 만드는 치수를 맞추겠습니다. 기존 수리품의 견본과 측정법을 정리해 담당자에게 전수하는 사업을 맡겨 주시옵소서.",
+          "expected_effect": "충청도 기술 기반을 개선한다. 충청도의 기존 군수 수리품 견본·측정법과 실무 교육을 마련한다. 새로운 무기 체계를 발명하거나 보급 수량을 자동 증가시키지 않는다.",
+          "expected_effect_short": "충청도 기술 기반 강화.",
+          "policy_id": "1836q1-충청도-28-3",
+          "action_field_id": 28,
+          "mode": "project",
+          "cost_profile": "소규모",
+          "cash_cost": 3,
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "기술",
+              "교육"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-03",
+              "score": "기술",
+              "reason": "충청도의 기존 군수 수리품 견본·측정법과 실무 교육을 마련한다. 새로운 무기 체계를 발명하거나 보급 수량을 자동 증가시키지 않는다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 28,
+            "success_name": "군수 견본정리 경험",
+            "failure_name": "수리품 측정체계의 혼선"
+          },
+          "project_spec": {
+            "cash": {
+              "min": 2,
+              "base": 3,
+              "max": 4
+            },
+            "duration": {
+              "min": 2,
+              "base": 3,
+              "max": 5
+            },
+            "completion_difficulty": "보통",
+            "completion_dc": 11,
+            "completion_condition": "기존 수리품 견본과 측정 지침을 마련하고 담당 관청·공방의 교육 기록을 확인",
+            "completion_field_ids": [
+              28
+            ],
+            "completion_basis": {
+              "country": "조선",
+              "fields": [
+                "기술",
+                "교육"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": []
+            },
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "result_speech": {
+              "초실패": "수리품 견본·측정 기준의 시범 정리의 집행에 큰 혼선이 생겼습니다. 공개한 피해와 보완 과제를 보고드립니다.",
+              "대실패": "수리품 견본·측정 기준의 시범 정리의 추진이 크게 어긋났습니다. 해당 업무의 위축을 보고드립니다.",
+              "실패": "수리품 견본·측정 기준의 시범 정리에서 충분한 성과를 얻지 못했습니다. 공개한 집행 조건에 따라 처리했습니다.",
+              "성공": "수리품 견본·측정 기준의 시범 정리의 집행 절차를 마련했습니다. 정해진 범위에서 일을 진행하겠습니다.",
+              "대성공": "수리품 견본·측정 기준의 시범 정리의 집행 준비와 협조가 원활히 이루어졌습니다. 정해진 성과를 보고드립니다.",
+              "초성공": "수리품 견본·측정 기준의 시범 정리에서 우수한 집행 성과를 거뒀습니다. 이번 경험을 후속 업무에 남기겠습니다."
+            }
+          }
+        }
+      ],
+      "result_speech": {
+        "초실패": "충청도 · 물자 장부와 군수 납품 기준 정리의 집행에 큰 혼선이 생겼습니다. 공개한 피해와 보완 과제를 보고드립니다.",
+        "대실패": "충청도 · 물자 장부와 군수 납품 기준 정리의 추진이 크게 어긋났습니다. 해당 업무의 위축을 보고드립니다.",
+        "실패": "충청도 · 물자 장부와 군수 납품 기준 정리에서 충분한 성과를 얻지 못했습니다. 공개한 집행 조건에 따라 처리했습니다.",
+        "성공": "충청도 · 물자 장부와 군수 납품 기준 정리의 집행 절차를 마련했습니다. 정해진 범위에서 일을 진행하겠습니다.",
+        "대성공": "충청도 · 물자 장부와 군수 납품 기준 정리의 집행 준비와 협조가 원활히 이루어졌습니다. 정해진 성과를 보고드립니다.",
+        "초성공": "충청도 · 물자 장부와 군수 납품 기준 정리에서 우수한 집행 성과를 거뒀습니다. 이번 경험을 후속 업무에 남기겠습니다."
+      }
+    },
+    {
+      "id": "1836q1-central-seohak",
+      "slot_id": "q0-slot-1",
+      "field_ids": [
+        4,
+        11,
+        26
+      ],
+      "type": "policy_competition",
+      "difficulty": "보통",
+      "reporter_id": "person-01-interior-minister-2",
+      "title": "중앙 · 서학과 비공식 외국인 왕래에 대한 대응",
+      "speech": "전하, 서학을 둘러싼 논의와 외국인 왕래에 대한 대비가 필요하옵니다. 개별 인물의 신원과 행적이 확인되지 않은 상태에서, 조정이 먼저 어떤 원칙으로 대응할지 정해 주시옵소서.",
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-01-interior-minister-2",
+          "title": "한성의 숙박·왕래 확인 절차 정비",
+          "speech": "포도청과 지방 관청이 쓰는 확인 절차부터 통일하겠습니다. 신고와 조사 기록을 남겨 확인되지 않은 소문에 따라 처벌하는 일을 줄이겠사옵니다.",
+          "expected_effect": "한성 행정 기반을 개선한다. 한성의 인적 왕래 확인·보고 양식을 정비해 행정 업무의 일관성을 높인다.",
+          "expected_effect_short": "한성 행정 기반 강화.",
+          "policy_id": "1836q1-한성-4-1",
+          "action_field_id": 4,
+          "mode": "immediate",
+          "cost_profile": "표준유료",
+          "cash_cost": 1,
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-01",
+              "score": "행정",
+              "reason": "한성의 인적 왕래 확인·보고 양식을 정비해 행정 업무의 일관성을 높인다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 4,
+            "success_name": "왕래 확인업무 정비 경험",
+            "failure_name": "왕래 조사 혼선"
+          }
+        },
+        {
+          "number": 2,
+          "proposer_id": "person-41-princess-lee-myeongseo-42",
+          "title": "향교와 지역 유력자를 통한 설명·설득",
+          "speech": "서학 문제를 다스리는 데에는 백성의 협조가 먼저이옵니다. 향교와 지역 인사를 통해 의문을 듣고 기존 질서를 설명하여 불필요한 대립을 줄이겠사옵니다.",
+          "expected_effect": "한성 민심 기반을 개선한다. 한성에서 종교·의례에 관한 설명과 의견 청취를 시행해 자발적 협조 기반을 넓힌다.",
+          "expected_effect_short": "한성 민심 기반 강화.",
+          "policy_id": "1836q1-한성-11-2",
+          "action_field_id": 11,
+          "mode": "immediate",
+          "cost_profile": "무료운영",
+          "cash_cost": 0,
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "교육",
+              "민심"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-01",
+              "score": "민심",
+              "reason": "한성에서 종교·의례에 관한 설명과 의견 청취를 시행해 자발적 협조 기반을 넓힌다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 11,
+            "success_name": "종교 갈등 조정 경험",
+            "failure_name": "종교 의견수렴의 마찰"
+          }
+        },
+        {
+          "number": 3,
+          "proposer_id": "person-03-foreign-minister-4",
+          "title": "역관의 대외 문서 해독·교섭 교육",
+          "speech": "청과 일본을 통해 얻는 문서를 더 정확히 읽을 인력이 필요하옵니다. 기존 역관에게 문서 대조와 교섭 실무를 가르쳐 낯선 주장에 대비하겠사옵니다.",
+          "expected_effect": "한성 교육 기반을 개선한다. 기존 역관과 문서 실무자를 대상으로 대외 문서 독해·대조 교육을 마련한다. 미수교국과의 수교나 미래 기술 취득을 자동 처리하지 않는다.",
+          "expected_effect_short": "한성 교육 기반 강화.",
+          "policy_id": "1836q1-한성-26-3",
+          "action_field_id": 26,
+          "mode": "project",
+          "cost_profile": "소규모",
+          "cash_cost": 3,
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기본 사업비 외 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "외교",
+              "기술"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-01",
+              "score": "교육",
+              "reason": "기존 역관과 문서 실무자를 대상으로 대외 문서 독해·대조 교육을 마련한다. 미수교국과의 수교나 미래 기술 취득을 자동 처리하지 않는다."
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 26,
+            "success_name": "대외 문서교육 축적",
+            "failure_name": "역관 교육운영의 혼선"
+          },
+          "project_spec": {
+            "cash": {
+              "min": 2,
+              "base": 3,
+              "max": 4
+            },
+            "duration": {
+              "min": 2,
+              "base": 3,
+              "max": 5
+            },
+            "completion_difficulty": "보통",
+            "completion_dc": 11,
+            "completion_condition": "기존 역관의 문서 대조 교재와 교육 기록을 마련하고 담당 관청이 인수했는지 확인",
+            "completion_field_ids": [
+              26
+            ],
+            "completion_basis": {
+              "country": "조선",
+              "fields": [
+                "외교",
+                "기술"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": []
+            },
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "result_speech": {
+              "초실패": "역관의 대외 문서 해독·교섭 교육의 집행에 큰 혼선이 생겼습니다. 공개한 피해와 보완 과제를 보고드립니다.",
+              "대실패": "역관의 대외 문서 해독·교섭 교육의 추진이 크게 어긋났습니다. 해당 업무의 위축을 보고드립니다.",
+              "실패": "역관의 대외 문서 해독·교섭 교육에서 충분한 성과를 얻지 못했습니다. 공개한 집행 조건에 따라 처리했습니다.",
+              "성공": "역관의 대외 문서 해독·교섭 교육의 집행 절차를 마련했습니다. 정해진 범위에서 일을 진행하겠습니다.",
+              "대성공": "역관의 대외 문서 해독·교섭 교육의 집행 준비와 협조가 원활히 이루어졌습니다. 정해진 성과를 보고드립니다.",
+              "초성공": "역관의 대외 문서 해독·교섭 교육에서 우수한 집행 성과를 거뒀습니다. 이번 경험을 후속 업무에 남기겠습니다."
+            }
+          }
+        }
+      ],
+      "result_speech": {
+        "초실패": "중앙 · 서학과 비공식 외국인 왕래에 대한 대응의 집행에 큰 혼선이 생겼습니다. 공개한 피해와 보완 과제를 보고드립니다.",
+        "대실패": "중앙 · 서학과 비공식 외국인 왕래에 대한 대응의 추진이 크게 어긋났습니다. 해당 업무의 위축을 보고드립니다.",
+        "실패": "중앙 · 서학과 비공식 외국인 왕래에 대한 대응에서 충분한 성과를 얻지 못했습니다. 공개한 집행 조건에 따라 처리했습니다.",
+        "성공": "중앙 · 서학과 비공식 외국인 왕래에 대한 대응의 집행 절차를 마련했습니다. 정해진 범위에서 일을 진행하겠습니다.",
+        "대성공": "중앙 · 서학과 비공식 외국인 왕래에 대한 대응의 집행 준비와 협조가 원활히 이루어졌습니다. 정해진 성과를 보고드립니다.",
+        "초성공": "중앙 · 서학과 비공식 외국인 왕래에 대한 대응에서 우수한 집행 성과를 거뒀습니다. 이번 경험을 후속 업무에 남기겠습니다."
+      }
+    }
+  ]
+}
