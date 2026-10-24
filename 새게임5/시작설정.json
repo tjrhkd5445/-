@@ -27,14 +27,14 @@
     "future_knowledge": null
   },
   "initial_political_structure": {
-    "royal_authority": null,
+    "royal_authority": 120,
     "regency": null,
     "court_factions": null,
     "royal_authority_estimate": {
       "file": "1836왕권외교추정.json",
       "score": 120,
       "bonus": 1,
-      "status": "검토용 추정·게임 미적용"
+      "status": "사용자 승인 초기값"
     }
   },
   "history_registry": "../outputs/역사사건-1836Q1-1945Q4.json",
@@ -46,11 +46,12 @@
     "active_state_file": null,
     "legacy_state_is_initial_state": false,
     "pending": [
-      "1836년 조선의 거점·인구·국정·재정·군사 초기값",
-      "가상 군주의 이름·즉위 경위와 왕권·조정 권력구조",
-      "시작 인물·파벌·대외관계",
-      "거점 집계·판정 공식과 턴당 사건 수",
-      "생산·시설·군사·역량의 초기 규칙 및 새 실행 원장"
+      "가상 국왕의 이름·즉위 경위·섭정/조정 권력구조 및 파벌·역량",
+      "턴당 사건 수·분야 선정·일반 사건 판정/성장 공식",
+      "함종별 전투력 계수와 조선/외국 함선 성능 반영",
+      "시설/모집/건조/복구의 비용·기간·생산 배분",
+      "초기 거점별 부대 배치와 지방 방어 최소 병력",
+      "새 실행 원장 및 턴 처리 연결(현재 계산기는 미리보기 전용)"
     ]
   },
   "territory_model": {
@@ -74,11 +75,11 @@
   },
   "initial_estimate": {
     "file": "1836거점추정.json",
-    "status": "국정점수 추정안·미확정·게임 미적용"
+    "status": "사용자 승인 초기 거점점수"
   },
   "foreign_country_plan": {
     "file": "외국거점계획.json",
-    "initial_node_counts": "제안·미확정",
+    "initial_node_counts": "일본12·프랑스12·영국13·청27 사용자 승인",
     "deferred_estimation": {
       "미국": "남북전쟁 이후 등장 시점에 거점·국정점수 추정",
       "독일제국": "독일제국 형성 이후 등장 시점에 거점·국정점수 추정"
@@ -90,7 +91,8 @@
     "aggregation": "같은 분야 합산·분야 간 합산 금지",
     "cooperation_definition": "주민이 통치·정책·구휼·공동사업에 자발적으로 협조할 사회적 기반의 규모",
     "foreign_estimate_file": "1836열강거점추정.json",
-    "estimates_runtime_applied": false
+    "estimates_runtime_applied": false,
+    "approved_for_initialization": true
   },
   "diplomacy": {
     "file": "1836왕권외교추정.json",
@@ -106,7 +108,11 @@
       "일본": 55,
       "청나라": 65
     },
-    "estimates_runtime_applied": false
+    "estimates_runtime_applied": false,
+    "initial_attitudes": {
+      "일본": 55,
+      "청나라": 65
+    }
   },
   "naval_classification": {
     "status": "사용자 확정",
@@ -128,8 +134,12 @@
       "automatic_by_technology": false,
       "existing_ship_conversion": null
     },
-    "initial_ship_counts": null,
-    "historical_ship_mapping": null,
+    "initial_ship_counts": {
+      "슬루프": 100,
+      "프리깃": 0,
+      "전열함": 0
+    },
+    "historical_ship_mapping": "조선 전통 무장 군선을 슬루프 범주로 통합. 서양슬루프와 성능 동일로 확정하지 않음.",
     "notes": [
       "현재 함종은 세 분류만 사용한다. 기존 다수 함종 제안은 채택하지 않는다.",
       "현대 함종으로의 전환 시점과 기존 함선의 재분류·개장·대체 방식은 사용자 지시 때 정한다. 기존 함선을 자동으로 신형 함선으로 바꾸지 않는다.",
@@ -138,9 +148,9 @@
     "initial_ship_count_estimate_file": "1836조선군사추정.json"
   },
   "military_initialization": {
-    "status": "공군0은 사용자 확정·육군180/해군120 및 병력·함선은 검토용 추정",
-    "army_score": null,
-    "navy_score": null,
+    "status": "사용자 승인 초기 군사값·실제 턴 미실행",
+    "army_score": 180,
+    "navy_score": 120,
     "air_force_score": 0,
     "aircraft_count": 0,
     "air_unlock": {
@@ -154,14 +164,28 @@
     "estimate_file": "1836조선군사추정.json",
     "army_score_estimate": 180,
     "navy_score_estimate": 120,
-    "runtime_applied": false
+    "runtime_applied": false,
+    "personnel": 60000,
+    "division_equivalents": 6,
+    "personnel_per_division_equivalent": 10000,
+    "deployable_ships": {
+      "슬루프": 70,
+      "프리깃": 0,
+      "전열함": 0
+    },
+    "tanks": 0
   },
   "treasury": {
     "initial_cash_estimate": 20,
     "unit": "현금점",
     "cash_max": null,
     "estimate_file": "1836조선재정추정.json",
-    "tax_formula_status": "거점별 세원/징수 병목식 검토안·미확정",
-    "runtime_applied": false
-  }
+    "tax_formula_status": "사용자 승인·규모식 운영비·전비/지속력 연계 포함",
+    "runtime_applied": false,
+    "initial_cash": 20,
+    "annual_gross_tax_reference": 13.95,
+    "annual_peace_upkeep_reference": 8.95,
+    "annual_net_income_reference": 5
+  },
+  "settlement_calculator": "정산계산.py"
 }
