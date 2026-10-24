@@ -1,7 +1,7 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "reference_period": "1836Q1",
-  "status": "사용자 승인 초기 설정·역사적 수치는 설계 추정·실제 턴 미실행",
+  "status": "1836년 본토/변경+해외영토 통합점수 갱신·수치는 설계 추정·턴 미실행",
   "runtime_applied": false,
   "scale": {
     "kind": "분야별 역량·협조 기반의 가산형 게임 점수",
@@ -37,15 +37,15 @@
     "기술": 165,
     "보건": 100
   },
-  "method": "조선의 기존 거점별 점수를 고정 기준으로 삼아 각 권역의 인구·생산 활동·행정·교역·지식·협조 기반의 상대 규모를 분야별로 직접 추정했다. 국가 총점 예산을 먼저 고정하거나 거점 수에 비례해 배분하지 않았다. 5점 단위는 입력 편의이며 정밀도를 의미하지 않는다.",
-  "evidence_limit": "출처는 역사적 규모·통치구조·지역 기능의 배경만 뒷받침한다.640개 숫자 및 국가 간 비율은 설계자의 주관적 초기 추정이며 사료에서 계산한 관측치가 아니다. 민심과 보건의 불확실성은 특히 크다.",
+  "method": "조선의 기존 거점별 점수를 고정 기준으로 삼아 각 권역의 인구·생산 활동·행정·교역·지식·협조 기반의 상대 규모를 분야별로 직접 추정했다. 국가 총점 예산을 먼저 고정하거나 거점 수에 비례해 배분하지 않았다. 5점 단위는 입력 편의이며 정밀도를 의미하지 않는다. 해외영토는 각국당1개 가상 거점으로 추가하고 해당 영토 전체의 합산 기반을 직접 추정했다.개별 식민지별 점수는 생성하지 않았다.",
+  "evidence_limit": "출처는 역사적 규모·통치구조·지역 기능의 배경만 뒷받침한다.680개 숫자 및 국가 간 비율은 설계자의 주관적 초기 추정이며 사료에서 계산한 관측치가 아니다. 민심과 보건의 불확실성은 특히 크다.",
   "sensitivity_policy": "민심±50%, 나머지±30%를5점 단위로 반올림한 재검토용 폭. 통계적 신뢰구간·점수 상한·효율 지표가 아니다. 변경 폭의 확률이나 끝점의 타당성은 검증되지 않았다.",
   "aggregation": "같은 분야만 합산. 전체10분야 총점·평균·종합 국력 순위는 만들지 않는다. 큰 청의 전통 제조업 총량과 영국의 기계·기술 집중은 양립할 수 있다.",
-  "territory_limit": "지역 상세 경계·배분표는 미완료. 수도와 배후지 중복은 제외하는 원칙이며 실제 인구·생산·세입 합산에 이 표를 사용하지 않는다. 일본은 막번·청 변경은 현지 통치 기반을 포함한 영역 지수이며 중앙정부가 전부 직접 동원 가능하다는 뜻은 아니다.",
+  "territory_limit": "기존 본토·변경 거점 수치는 유지하고 해외영토 통합 거점만 추가.세부 군현/GIS 검증 미완료.단순 조공국을 영토로 가산하지 않음.",
   "countries": [
     {
       "country": "일본",
-      "scope": "일본 열도와 에조치 남부의 막부·마쓰마에 실효관리 기반. 류큐의 독립 자산과 에조치 미통치 지역 자산은 제외.",
+      "scope": "기존 본토/변경 거점과 해외영토 통합 거점을 함께 집계.범위는 domestic_scope와 해외영토.components/제외목록 참조.",
       "reason": "약3천만 인구와 상업·수공업·사찰·서당 기반을 반영. 막번체제의 분산과 덴포 기근기의 협조 기반 손실을 고려. 메이지 개혁·근대 공업은 제외.",
       "nodes": [
         {
@@ -107,7 +107,8 @@
               "low": 30,
               "high": 50
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "긴키(교토·오사카)",
@@ -168,7 +169,8 @@
               "low": 35,
               "high": 65
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "도카이",
@@ -229,7 +231,8 @@
               "low": 20,
               "high": 40
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "호쿠리쿠",
@@ -290,7 +293,8 @@
               "low": 15,
               "high": 25
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "고신·주부 내륙",
@@ -351,7 +355,8 @@
               "low": 15,
               "high": 25
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "도호쿠 남부",
@@ -412,7 +417,8 @@
               "low": 10,
               "high": 20
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "도호쿠 북부",
@@ -473,7 +479,8 @@
               "low": 5,
               "high": 15
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "산인",
@@ -534,7 +541,8 @@
               "low": 10,
               "high": 20
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "산요",
@@ -595,7 +603,8 @@
               "low": 20,
               "high": 30
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "시코쿠",
@@ -656,7 +665,8 @@
               "low": 10,
               "high": 20
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "규슈",
@@ -717,7 +727,8 @@
               "low": 20,
               "high": 40
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "에조치 남부",
@@ -778,13 +789,104 @@
               "low": 5,
               "high": 5
             }
+          },
+          "node_type": "domestic_or_existing_frontier"
+        },
+        {
+          "id": "1836-일본-overseas",
+          "name": "해외영토",
+          "node_type": "overseas_aggregate",
+          "scores": {
+            "행정": 20,
+            "재정": 15,
+            "민심": 20,
+            "농림수산": 35,
+            "산업": 10,
+            "상업": 25,
+            "교통·통신": 20,
+            "교육": 10,
+            "기술": 10,
+            "보건": 5
+          },
+          "rationale": "사쓰마의 실제 조공·교역·감독 관계를 해외 통합 범주에 반영한 작은 지수.류큐의 청 조공을 청의 직접 영토로 다시 계산하지 않음.기존 에조치 남부·규슈와 중복 금지.",
+          "components": [
+            {
+              "territory_id": "ryukyu_satsuma_dependency",
+              "name": "사쓰마에 종속된 류큐 왕국의 가용 기반",
+              "scope_note": "청과의 조공 관계를 가진 현지 왕국을 보존한 이중적 지위.1879년 일본의 정식 병합을1836년에 소급한 것이 아님. 아마미는 기존 규슈와 중복 제외.",
+              "aggregation_share": 1
+            }
+          ],
+          "excluded_components": [
+            "조선·대만·관동주·남양군도 등 후대 획득지",
+            "미통치 북부 에조치·사할린·쿠릴의 전체 면적/인구를 일본 자산으로 일괄 가산하지 않음"
+          ],
+          "component_level_scores_created": false,
+          "source_ids": [
+            "os-ryukyu"
+          ],
+          "confidence": "낮음:통합 범위와 직접 추정한 합산 규모·동원 가능량 아님",
+          "sensitivity": {
+            "행정": {
+              "low": 10,
+              "high": 30
+            },
+            "재정": {
+              "low": 10,
+              "high": 20
+            },
+            "민심": {
+              "low": 10,
+              "high": 30
+            },
+            "농림수산": {
+              "low": 20,
+              "high": 50
+            },
+            "산업": {
+              "low": 5,
+              "high": 15
+            },
+            "상업": {
+              "low": 15,
+              "high": 35
+            },
+            "교통·통신": {
+              "low": 10,
+              "high": 30
+            },
+            "교육": {
+              "low": 5,
+              "high": 15
+            },
+            "기술": {
+              "low": 5,
+              "high": 15
+            },
+            "보건": {
+              "low": 5,
+              "high": 5
+            }
           }
         }
       ],
-      "node_count": 12,
+      "node_count": 13,
       "count_approved": true,
       "scores_approved": true,
       "totals": {
+        "행정": 1030,
+        "재정": 870,
+        "민심": 865,
+        "농림수산": 1220,
+        "산업": 855,
+        "상업": 1115,
+        "교통·통신": 860,
+        "교육": 620,
+        "기술": 530,
+        "보건": 280
+      },
+      "domestic_scope": "일본 열도와 에조치 남부의 막부·마쓰마에 실효관리 기반. 류큐의 독립 자산과 에조치 미통치 지역 자산은 제외.",
+      "domestic_totals": {
         "행정": 1010,
         "재정": 855,
         "민심": 845,
@@ -795,11 +897,27 @@
         "교육": 610,
         "기술": 520,
         "보건": 275
-      }
+      },
+      "domestic_node_count": 12,
+      "overseas_node_id": "1836-일본-overseas",
+      "overseas_totals": {
+        "행정": 20,
+        "재정": 15,
+        "민심": 20,
+        "농림수산": 35,
+        "산업": 10,
+        "상업": 25,
+        "교통·통신": 20,
+        "교육": 10,
+        "기술": 10,
+        "보건": 5
+      },
+      "overseas_score_status": "이번 사용자 요청으로 추정 갱신",
+      "individual_overseas_nodes_created": false
     },
     {
       "country": "프랑스",
-      "scope": "유럽 본토와 코르시카만 포함하는 이번 추정의 가정. 해외 식민지·알제리 제외.1836년 국경 기준으로 사보이·니스 제외.",
+      "scope": "기존 본토/변경 거점과 해외영토 통합 거점을 함께 집계.범위는 domestic_scope와 해외영토.components/제외목록 참조.",
       "reason": "본토 인구 약3354만, 중앙 관료제·농업·수공업과 성장 중인 기계·섬유업을 반영.1833년 교육법은 초기 시행 단계. 보편교육·후대 철도망·세균학은 제외.",
       "nodes": [
         {
@@ -861,7 +979,8 @@
               "low": 85,
               "high": 155
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "노르·피카르디",
@@ -922,7 +1041,8 @@
               "low": 40,
               "high": 70
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "노르망디",
@@ -983,7 +1103,8 @@
               "low": 35,
               "high": 65
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "브르타뉴",
@@ -1044,7 +1165,8 @@
               "low": 20,
               "high": 40
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "루아르·푸아투",
@@ -1105,7 +1227,8 @@
               "low": 30,
               "high": 50
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "아키텐·보르도",
@@ -1166,7 +1289,8 @@
               "low": 30,
               "high": 50
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "중앙산지",
@@ -1227,7 +1351,8 @@
               "low": 20,
               "high": 30
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "부르고뉴·프랑슈콩테",
@@ -1288,7 +1413,8 @@
               "low": 25,
               "high": 45
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "알자스·로렌·샹파뉴",
@@ -1349,7 +1475,8 @@
               "low": 30,
               "high": 60
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "리옹·알프스",
@@ -1410,7 +1537,8 @@
               "low": 40,
               "high": 70
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "랑그도크·루시용",
@@ -1471,7 +1599,8 @@
               "low": 25,
               "high": 45
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "프로방스·코르시카",
@@ -1532,13 +1661,136 @@
               "low": 30,
               "high": 60
             }
+          },
+          "node_type": "domestic_or_existing_frontier"
+        },
+        {
+          "id": "1836-프랑스-overseas",
+          "name": "해외영토",
+          "node_type": "overseas_aggregate",
+          "scores": {
+            "행정": 180,
+            "재정": 180,
+            "민심": 130,
+            "농림수산": 250,
+            "산업": 140,
+            "상업": 250,
+            "교통·통신": 130,
+            "교육": 70,
+            "기술": 50,
+            "보건": 35
+          },
+          "rationale": "기존 해양 식민지의 농업·상업과 제한적 알제리 점유를 하나의 작은 통합 기반으로 추정.당시 식민 강제노동·갈등을 주민의 자발적 협조로 대체하지 않음.",
+          "components": [
+            {
+              "territory_id": "algeria_french_held_coast_1836",
+              "name": "알제리의 당시 실제 점유 연안 거점",
+              "scope_note": "알제·오랑·본 등 점유권.알제리 전역이나1837년 정복 콘스탕틴·후대 사하라를 포함하지 않음.",
+              "aggregation_share": 1
+            },
+            {
+              "territory_id": "french_antilles_guiana",
+              "name": "마르티니크·과들루프 및 부속도서·프랑스령 기아나",
+              "scope_note": "",
+              "aggregation_share": 1
+            },
+            {
+              "territory_id": "reunion",
+              "name": "레위니옹",
+              "scope_note": "",
+              "aggregation_share": 1
+            },
+            {
+              "territory_id": "french_indian_settlements",
+              "name": "프랑스령 인도 거점",
+              "scope_note": "퐁디셰리·카라이칼·마에·야남·샹데르나고르의 당시 관할.영국령 인도에서 제외한 소영역.",
+              "aggregation_share": 1
+            },
+            {
+              "territory_id": "senegal_french_posts_1836",
+              "name": "생루이·고레 등 세네갈 연안 거점",
+              "scope_note": "후대 프랑스령 서아프리카 전역 아님.",
+              "aggregation_share": 1
+            },
+            {
+              "territory_id": "saint_pierre_miquelon",
+              "name": "생피에르·미클롱",
+              "scope_note": "",
+              "aggregation_share": 1
+            }
+          ],
+          "excluded_components": [
+            "독립한 아이티",
+            "당시 영국령 모리셔스",
+            "후대 인도차이나·마다가스카르·폴리네시아·뉴칼레도니아·튀니지·모로코"
+          ],
+          "component_level_scores_created": false,
+          "source_ids": [
+            "os-fr-1836",
+            "os-fr-1931"
+          ],
+          "confidence": "낮음:통합 범위와 직접 추정한 합산 규모·동원 가능량 아님",
+          "sensitivity": {
+            "행정": {
+              "low": 110,
+              "high": 250
+            },
+            "재정": {
+              "low": 110,
+              "high": 250
+            },
+            "민심": {
+              "low": 50,
+              "high": 210
+            },
+            "농림수산": {
+              "low": 150,
+              "high": 350
+            },
+            "산업": {
+              "low": 85,
+              "high": 195
+            },
+            "상업": {
+              "low": 150,
+              "high": 350
+            },
+            "교통·통신": {
+              "low": 80,
+              "high": 180
+            },
+            "교육": {
+              "low": 40,
+              "high": 100
+            },
+            "기술": {
+              "low": 30,
+              "high": 70
+            },
+            "보건": {
+              "low": 20,
+              "high": 50
+            }
           }
         }
       ],
-      "node_count": 12,
+      "node_count": 13,
       "count_approved": true,
       "scores_approved": true,
       "totals": {
+        "행정": 2110,
+        "재정": 2035,
+        "민심": 1555,
+        "농림수산": 2420,
+        "산업": 1950,
+        "상업": 2460,
+        "교통·통신": 1700,
+        "교육": 1180,
+        "기술": 1295,
+        "보건": 610
+      },
+      "domestic_scope": "유럽 본토와 코르시카만 포함하는 이번 추정의 가정. 해외 식민지·알제리 제외.1836년 국경 기준으로 사보이·니스 제외.",
+      "domestic_totals": {
         "행정": 1930,
         "재정": 1855,
         "민심": 1425,
@@ -1549,11 +1801,27 @@
         "교육": 1110,
         "기술": 1245,
         "보건": 575
-      }
+      },
+      "domestic_node_count": 12,
+      "overseas_node_id": "1836-프랑스-overseas",
+      "overseas_totals": {
+        "행정": 180,
+        "재정": 180,
+        "민심": 130,
+        "농림수산": 250,
+        "산업": 140,
+        "상업": 250,
+        "교통·통신": 130,
+        "교육": 70,
+        "기술": 50,
+        "보건": 35
+      },
+      "overseas_score_status": "이번 사용자 요청으로 추정 갱신",
+      "individual_overseas_nodes_created": false
     },
     {
       "country": "영국",
-      "scope": "그레이트브리튼 본토와 아일랜드 전역. 인도·캐나다 등 모든 해외 영토·식민지 자산 제외. 본토 항만·상사의 기존 교역 기반은 포함.",
+      "scope": "기존 본토/변경 거점과 해외영토 통합 거점을 함께 집계.범위는 domestic_scope와 해외영토.components/제외목록 참조.",
       "reason": "기계제 면직·석탄·철·증기기관·금융과 운하·연안 해운의 선도적 기반. 지역별 산업 집중을 크게 반영. 공업도시 위생 문제와 아일랜드의 통치 갈등을 고려. 후대 전국 철도·전신망과1845년 대기근은 제외.",
       "nodes": [
         {
@@ -1615,7 +1883,8 @@
               "low": 85,
               "high": 155
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "이스트앵글리아",
@@ -1676,7 +1945,8 @@
               "low": 25,
               "high": 45
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "잉글랜드 남서부",
@@ -1737,7 +2007,8 @@
               "low": 30,
               "high": 60
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "미들랜즈",
@@ -1798,7 +2069,8 @@
               "low": 40,
               "high": 70
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "잉글랜드 북서부",
@@ -1859,7 +2131,8 @@
               "low": 40,
               "high": 80
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "요크셔·잉글랜드 북동부",
@@ -1920,7 +2193,8 @@
               "low": 40,
               "high": 70
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "웨일스",
@@ -1981,7 +2255,8 @@
               "low": 20,
               "high": 30
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "스코틀랜드 중남부",
@@ -2042,7 +2317,8 @@
               "low": 45,
               "high": 85
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "스코틀랜드 북부",
@@ -2103,7 +2379,8 @@
               "low": 10,
               "high": 20
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "얼스터",
@@ -2164,7 +2441,8 @@
               "low": 20,
               "high": 30
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "렌스터",
@@ -2225,7 +2503,8 @@
               "low": 25,
               "high": 45
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "먼스터",
@@ -2286,7 +2565,8 @@
               "low": 15,
               "high": 25
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "코노트",
@@ -2347,13 +2627,174 @@
               "low": 5,
               "high": 15
             }
+          },
+          "node_type": "domestic_or_existing_frontier"
+        },
+        {
+          "id": "1836-영국-overseas",
+          "name": "해외영토",
+          "node_type": "overseas_aggregate",
+          "scores": {
+            "행정": 1600,
+            "재정": 1500,
+            "민심": 1800,
+            "농림수산": 6500,
+            "산업": 2600,
+            "상업": 3500,
+            "교통·통신": 1800,
+            "교육": 800,
+            "기술": 500,
+            "보건": 300
+          },
+          "rationale": "인도 농업·수공업·상업과 북미·호주·해양 식민지를 함께 본 총규모 추정.개별 식민지 점수는 만들지 않음.주민 협조·행정/징수 기반은 인구·강압 동원력과 별개로 평가.",
+          "components": [
+            {
+              "territory_id": "british_india_1836",
+              "name": "동인도회사 지배지역·당시 종속 번왕국의 가용 기반",
+              "scope_note": "벵골·마드라스·봄베이 등1836년 통치/간접지배 범위.후대 펀자브·신드 등 미획득 지역 제외.프랑스/포르투갈 거점 제외.",
+              "aggregation_share": 1
+            },
+            {
+              "territory_id": "burma_arakan_tenasserim_1836",
+              "name": "아라칸·테나세림 등1826년 획득지",
+              "scope_note": "당시 인도 관할인 지역을 인도 본체와 중복 없이 따로 범위 표기.버마 전역 아님.",
+              "aggregation_share": 1
+            },
+            {
+              "territory_id": "ceylon",
+              "name": "실론",
+              "scope_note": "",
+              "aggregation_share": 1
+            },
+            {
+              "territory_id": "straits_1836",
+              "name": "해협식민지",
+              "scope_note": "싱가포르·페낭·말라카.말라야 전역/브루나이 등 후대 보호령 아님.",
+              "aggregation_share": 1
+            },
+            {
+              "territory_id": "british_north_america_1836",
+              "name": "영국령 북미·뉴펀들랜드·당시 허드슨만회사 관할 교역 기반",
+              "scope_note": "캐나다·노바스코샤·뉴브런즈윅·PEI 등.현대 캐나다 전역의 균등 실효통치로 보지 않음.",
+              "aggregation_share": 1
+            },
+            {
+              "territory_id": "australian_colonies_1836",
+              "name": "뉴사우스웨일스·반디먼스랜드·웨스턴오스트레일리아의 당시 식민 기반",
+              "scope_note": "1836년 초 기준.연말 사우스오스트레일리아 정착 기반을 선반영하지 않음.원주민 지역 전체를 자동 동원 자산으로 계산하지 않음.",
+              "aggregation_share": 1
+            },
+            {
+              "territory_id": "cape_1836",
+              "name": "케이프 식민지",
+              "scope_note": "후대 남아프리카 전역·나탈 제외.",
+              "aggregation_share": 1
+            },
+            {
+              "territory_id": "british_caribbean_guiana_1836",
+              "name": "영국령 카리브해·기아나·버뮤다·당시 벨리즈 정착 기반",
+              "scope_note": "",
+              "aggregation_share": 1
+            },
+            {
+              "territory_id": "british_west_african_posts_1836",
+              "name": "시에라리온·감비아·골드코스트 등 실제 연안 거점",
+              "scope_note": "후대 나이지리아·케냐·우간다 전역 등 제외.",
+              "aggregation_share": 1
+            },
+            {
+              "territory_id": "mauritius_seychelles",
+              "name": "모리셔스·세이셸 등 당시 종속 도서",
+              "scope_note": "",
+              "aggregation_share": 1
+            },
+            {
+              "territory_id": "gibraltar_malta_ionian_1836",
+              "name": "지브롤터·몰타·이오니아 제도 보호관계",
+              "scope_note": "",
+              "aggregation_share": 1
+            },
+            {
+              "territory_id": "british_south_atlantic_1836",
+              "name": "세인트헬레나·어센션·포클랜드 등 당시 실제 거점",
+              "scope_note": "",
+              "aggregation_share": 1
+            }
+          ],
+          "excluded_components": [
+            "홍콩·아덴·뉴질랜드·말라야 전역·후대 아프리카 대제국",
+            "독립국에 대한 단순 상업·외교 영향력",
+            "아일랜드는 기존 본토13거점에 이미 포함"
+          ],
+          "component_level_scores_created": false,
+          "source_ids": [
+            "os-uk-archives",
+            "os-uk-1840",
+            "os-burma",
+            "os-australia"
+          ],
+          "confidence": "낮음:통합 범위와 직접 추정한 합산 규모·동원 가능량 아님",
+          "sensitivity": {
+            "행정": {
+              "low": 960,
+              "high": 2240
+            },
+            "재정": {
+              "low": 900,
+              "high": 2100
+            },
+            "민심": {
+              "low": 720,
+              "high": 2880
+            },
+            "농림수산": {
+              "low": 3900,
+              "high": 9100
+            },
+            "산업": {
+              "low": 1560,
+              "high": 3640
+            },
+            "상업": {
+              "low": 2100,
+              "high": 4900
+            },
+            "교통·통신": {
+              "low": 1080,
+              "high": 2520
+            },
+            "교육": {
+              "low": 480,
+              "high": 1120
+            },
+            "기술": {
+              "low": 300,
+              "high": 700
+            },
+            "보건": {
+              "low": 180,
+              "high": 420
+            }
           }
         }
       ],
-      "node_count": 13,
+      "node_count": 14,
       "count_approved": true,
       "scores_approved": true,
       "totals": {
+        "행정": 3540,
+        "재정": 3835,
+        "민심": 3145,
+        "농림수산": 8520,
+        "산업": 6580,
+        "상업": 7105,
+        "교통·통신": 4280,
+        "교육": 1980,
+        "기술": 2795,
+        "보건": 865
+      },
+      "domestic_scope": "그레이트브리튼 본토와 아일랜드 전역. 인도·캐나다 등 모든 해외 영토·식민지 자산 제외. 본토 항만·상사의 기존 교역 기반은 포함.",
+      "domestic_totals": {
         "행정": 1940,
         "재정": 2335,
         "민심": 1345,
@@ -2364,11 +2805,27 @@
         "교육": 1180,
         "기술": 2295,
         "보건": 565
-      }
+      },
+      "domestic_node_count": 13,
+      "overseas_node_id": "1836-영국-overseas",
+      "overseas_totals": {
+        "행정": 1600,
+        "재정": 1500,
+        "민심": 1800,
+        "농림수산": 6500,
+        "산업": 2600,
+        "상업": 3500,
+        "교통·통신": 1800,
+        "교육": 800,
+        "기술": 500,
+        "보건": 300
+      },
+      "overseas_score_status": "이번 사용자 요청으로 추정 갱신",
+      "individual_overseas_nodes_created": false
     },
     {
       "country": "청나라",
-      "scope": "기존 베이징+18성+동북3+몽골2+신장·청해·티베트의27개 관리권역. 내지와 변경의 실제 행정·동원 구조는 구분.",
+      "scope": "기존 본토/변경 거점과 해외영토 통합 거점을 함께 집계.범위는 domestic_scope와 해외영토.components/제외목록 참조.",
       "reason": "대규모 인구·농업·전통 제조업·시장망으로 총량이 크다. 변경 면적만으로 높은 점수를 주지 않고 실제 통치·활용 기반을 반영. 기계 공업·근대 학교·철도·후대 조약항은 제외.",
       "nodes": [
         {
@@ -2430,7 +2887,8 @@
               "low": 75,
               "high": 145
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "직례",
@@ -2491,7 +2949,8 @@
               "low": 40,
               "high": 70
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "산둥",
@@ -2552,7 +3011,8 @@
               "low": 50,
               "high": 90
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "산시(산서)",
@@ -2613,7 +3073,8 @@
               "low": 35,
               "high": 65
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "허난",
@@ -2674,7 +3135,8 @@
               "low": 40,
               "high": 70
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "장쑤",
@@ -2735,7 +3197,8 @@
               "low": 110,
               "high": 210
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "안후이",
@@ -2796,7 +3259,8 @@
               "low": 40,
               "high": 80
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "장시",
@@ -2857,7 +3321,8 @@
               "low": 50,
               "high": 90
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "저장",
@@ -2918,7 +3383,8 @@
               "low": 75,
               "high": 145
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "푸젠",
@@ -2979,7 +3445,8 @@
               "low": 45,
               "high": 85
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "후베이",
@@ -3040,7 +3507,8 @@
               "low": 45,
               "high": 85
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "후난",
@@ -3101,7 +3569,8 @@
               "low": 40,
               "high": 70
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "산시(섬서)",
@@ -3162,7 +3631,8 @@
               "low": 30,
               "high": 50
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "간쑤",
@@ -3223,7 +3693,8 @@
               "low": 20,
               "high": 30
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "쓰촨",
@@ -3284,7 +3755,8 @@
               "low": 50,
               "high": 90
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "광둥",
@@ -3345,7 +3817,8 @@
               "low": 65,
               "high": 115
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "광시",
@@ -3406,7 +3879,8 @@
               "low": 20,
               "high": 40
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "윈난",
@@ -3467,7 +3941,8 @@
               "low": 25,
               "high": 45
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "구이저우",
@@ -3528,7 +4003,8 @@
               "low": 15,
               "high": 25
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "성경",
@@ -3589,7 +4065,8 @@
               "low": 20,
               "high": 40
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "지린",
@@ -3650,7 +4127,8 @@
               "low": 10,
               "high": 20
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "헤이룽장",
@@ -3711,7 +4189,8 @@
               "low": 5,
               "high": 15
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "내몽골",
@@ -3772,7 +4251,8 @@
               "low": 10,
               "high": 20
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "외몽골",
@@ -3833,7 +4313,8 @@
               "low": 5,
               "high": 15
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "신장",
@@ -3894,7 +4375,8 @@
               "low": 10,
               "high": 20
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "청해",
@@ -3955,7 +4437,8 @@
               "low": 5,
               "high": 5
             }
-          }
+          },
+          "node_type": "domestic_or_existing_frontier"
         },
         {
           "name": "티베트",
@@ -4016,10 +4499,80 @@
               "low": 15,
               "high": 25
             }
+          },
+          "node_type": "domestic_or_existing_frontier"
+        },
+        {
+          "id": "1836-청나라-overseas",
+          "name": "해외영토",
+          "node_type": "overseas_aggregate",
+          "scores": {
+            "행정": 0,
+            "재정": 0,
+            "민심": 0,
+            "농림수산": 0,
+            "산업": 0,
+            "상업": 0,
+            "교통·통신": 0,
+            "교육": 0,
+            "기술": 0,
+            "보건": 0
+          },
+          "rationale": "대만·하이난·동북·몽골·신장·청해·티베트 등 이미27개 거점에 포함된 영토를 재가산하지 않는다.추가 해외영토가 없어0점 자리만 둠.",
+          "components": [],
+          "excluded_components": [
+            "조선·베트남·버마·류큐 등의 단순 조공관계는 청의 영토로 가산하지 않음"
+          ],
+          "component_level_scores_created": false,
+          "source_ids": [
+            "os-ryukyu"
+          ],
+          "confidence": "낮음:통합 범위와 직접 추정한 합산 규모·동원 가능량 아님",
+          "sensitivity": {
+            "행정": {
+              "low": 0,
+              "high": 0
+            },
+            "재정": {
+              "low": 0,
+              "high": 0
+            },
+            "민심": {
+              "low": 0,
+              "high": 0
+            },
+            "농림수산": {
+              "low": 0,
+              "high": 0
+            },
+            "산업": {
+              "low": 0,
+              "high": 0
+            },
+            "상업": {
+              "low": 0,
+              "high": 0
+            },
+            "교통·통신": {
+              "low": 0,
+              "high": 0
+            },
+            "교육": {
+              "low": 0,
+              "high": 0
+            },
+            "기술": {
+              "low": 0,
+              "high": 0
+            },
+            "보건": {
+              "low": 0,
+              "high": 0
+            }
           }
         }
       ],
-      "node_count": 27,
+      "node_count": 28,
       "count_approved": true,
       "scores_approved": true,
       "totals": {
@@ -4033,7 +4586,36 @@
         "교육": 3270,
         "기술": 2705,
         "보건": 1355
-      }
+      },
+      "domestic_scope": "기존 베이징+18성+동북3+몽골2+신장·청해·티베트의27개 관리권역. 내지와 변경의 실제 행정·동원 구조는 구분.",
+      "domestic_totals": {
+        "행정": 6290,
+        "재정": 5555,
+        "민심": 6815,
+        "농림수산": 9110,
+        "산업": 5820,
+        "상업": 7360,
+        "교통·통신": 5110,
+        "교육": 3270,
+        "기술": 2705,
+        "보건": 1355
+      },
+      "domestic_node_count": 27,
+      "overseas_node_id": "1836-청나라-overseas",
+      "overseas_totals": {
+        "행정": 0,
+        "재정": 0,
+        "민심": 0,
+        "농림수산": 0,
+        "산업": 0,
+        "상업": 0,
+        "교통·통신": 0,
+        "교육": 0,
+        "기술": 0,
+        "보건": 0
+      },
+      "overseas_score_status": "이번 사용자 요청으로 추정 갱신",
+      "individual_overseas_nodes_created": false
     }
   ],
   "deferred_countries": [
@@ -4164,7 +4746,104 @@
       "title": "영국 국립기록원:19세기 생활",
       "url": "https://www.nationalarchives.gov.uk/currency-converter/living-in-the-19th-century/",
       "supports": "산업화·1830년 리버풀-맨체스터 철도. 후대 완공 노선 제외"
+    },
+    {
+      "id": "os-uk-archives",
+      "title": "영국 국립기록원: 식민지·속령 자료 안내",
+      "url": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/colonies-dependencies-further-research/",
+      "supports": "인도·식민지·자치령 관리체계와 관할의 차이.점수 환산 근거는 아님"
+    },
+    {
+      "id": "os-uk-1840",
+      "title": "Te Ara:1840년 영국제국 지도 설명",
+      "url": "https://teara.govt.nz/en/zoomify/35471/the-british-empire-1840",
+      "supports": "북미·카리브·케이프·해협·호주 등의 근접 시기 범위.1840년 뉴질랜드 등을1836년에 소급하지 않음"
+    },
+    {
+      "id": "os-burma",
+      "title": "영국 육군박물관:제1차 버마전쟁",
+      "url": "https://www.nam.ac.uk/explore/first-burma-war",
+      "supports": "1826년 아라칸·테나세림 등의 획득과 후대 버마 전역 병합의 차이"
+    },
+    {
+      "id": "os-australia",
+      "title": "남호주 History Trust: The Proclamation",
+      "url": "https://sahistoryhub.history.sa.gov.au/subjects/the-proclamation",
+      "supports": "1836년12월 남호주 정부 선포를1836년 초의 실효 기반으로 소급하지 않음"
+    },
+    {
+      "id": "os-fr-1836",
+      "title": "프랑스 군사박물관: 알제리의 제한적 점유",
+      "url": "https://www.musee-armee.fr/ExpositionAlgerie/the-end-of-the-ottoman-regency-and-the-limited-occupation-of-algeria.html",
+      "supports": "1830년대 제한 점유를 후대 알제리 전역 지배와 구별"
+    },
+    {
+      "id": "os-fr-1931",
+      "title": "Palais de la Porte Dorée:1931년 프랑스 식민제국",
+      "url": "https://monument.palais-portedoree.fr/en/the-colonial-context/the-french-colonial-empire-in-1931",
+      "supports": "전간기 식민지·위임통치령의 구조와 분포"
+    },
+    {
+      "id": "os-fr-economy",
+      "title": "Cambridge: Economic conditions and limits to mobilization in the French Empire 1936–1939",
+      "url": "https://www.cambridge.org/core/journals/historical-journal/article/abs/economic-conditions-and-the-limits-to-mobilization-in-the-french-empire-19361939/D7BECAFD512A8E1A969F392F93F6A6F0",
+      "supports": "식민지 경제 총량과 본국의 실제 동원 가능성 차이.집계점수는 전액 직접 동원량이 아님"
+    },
+    {
+      "id": "os-commonwealth",
+      "title": "Commonwealth: 역사와1926년 자치령 지위",
+      "url": "https://thecommonwealth.org/history?hl=en-US",
+      "supports": "자치령은 본국의 단순 직할 식민지와 다름.본 표의 통합은 사용자 지정 게임 집계"
+    },
+    {
+      "id": "os-ryukyu",
+      "title": "Cambridge: Ryukyu tribute-tax to Satsuma",
+      "url": "https://www.cambridge.org/core/journals/modern-asian-studies/article/abs/rykukyus-tributetax-to-satsuma-during-the-tokugawa-period/357C0D606320B595F7516547ED6BC8BD",
+      "supports": "1609년 이후 사쓰마 종속·조세 관계.청과의 이중 관계를 단순 영토 이중계상으로 바꾸지 않음"
+    },
+    {
+      "id": "os-jp-colonies",
+      "title": "일본 국립공문서관 JACAR: 식민지·점령지 용어 안내",
+      "url": "https://www.jacar.go.jp/english/glossary_en/term2/0050.html",
+      "supports": "조선·대만·관동주/만주·남사할린·남양군도 실제 범주.중국 귀속 변경은 사용자 가정"
+    },
+    {
+      "id": "os-us-census",
+      "title": "미 인구조사국:1930년 해외 영토·속령 조사",
+      "url": "https://www.census.gov/library/publications/1932/dec/1930i-territories.html",
+      "supports": "알래스카·하와이·푸에르토리코·버진·괌·사모아·운하 지대의 당시 분류"
+    },
+    {
+      "id": "os-philippines",
+      "title": "필리핀 최고법원:1935년 헌법과 미국 관계",
+      "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/3/352",
+      "supports": "1935년 자치정부 출범과 완전 독립 전 미국의 권한"
+    },
+    {
+      "id": "os-decolonization",
+      "title": "German History in Documents and Images:1차대전 이후 독일 식민지 상실",
+      "url": "https://germanhistorydocs.org/en/weimar-germany-1918-1933/german-colonial-losses-after-the-first-world-war",
+      "supports": "독일 식민지의 위임통치 분배.1936년 독일에 재가산하지 않음"
+    },
+    {
+      "id": "os-cn-manchuria",
+      "title": "Ma: Economic growth in Lower Yangzi 1911–1937 및 만주 비교",
+      "url": "https://www.cambridge.org/core/journals/journal-of-economic-history/article/abs/economic-growth-in-the-lower-yangzi-region-of-china-in-19111937-a-quantitative-and-historical-analysis/3598B488491441B13592F0C59FFC7F61",
+      "supports": "1930년대 중국 지역 경제 차이의 배경.미점령 만주의 대체역사 수치를 직접 제공하지 않음"
     }
   ],
-  "approved_for_initialization": true
+  "approved_for_initialization": true,
+  "overseas_policy": {
+    "status": "사용자 요청에 따라 두 표 갱신",
+    "virtual_node_name": "해외영토",
+    "one_node_per_country": true,
+    "component_level_scores_created": false,
+    "aggregation": "기존 본토/변경 거점 합계+해외영토 통합점수=국가별 같은 분야 합계.각 식민지별10분야 점수는 만들지 않고 통합 범위 전체의 합산 규모를 직접 추정.평균/100상한/효율율로 바꾸지 않는다.",
+    "control_limit": "자치령·보호령·위임통치·식민지의 법적 지위가 같다는 주장이나 본국이 전부 즉시 동원할 수 있다는 뜻이 아님.민심은 주민의 자발적 협조 기반으로 강제 동원과 구분.",
+    "overlap": "기존 거점에 이미 들어간 영토는 해외영토에 재가산하지 않는다.뉴헤브리디스는 영불 각1/2 지분으로1회만 계상.도시 조계/치외법권·금융 영향권은 도시 전체 국력의 별도 영토 가산 근거로 쓰지 않는다.",
+    "zero_node": "추가할 영토가 없는 국가는 해외영토0점 자리만 유지.기존 변경/연방 내부 지역을 다시 떼거나 복제하지 않는다.",
+    "estimate_limit": "범위 목록은 겹침 방지를 위한 관리 목록이며 개별영토 점수는 없다.합산점수와국가간비율은 사료에서 산출한 정량 통계가 아닌 낮은 확신도의 설계 추정.해외영토 민심±60%,다른분야±40% 검토폭은 통계적 신뢰구간 아님.",
+    "1936_china_assumption": "만주(관동주 제외본체)·러허·지둥·관동주·대만·펑후를 중국이 보유.일본에서는 제외.다른 국가의 영토 변화는1936년 초 기준.",
+    "1936_ireland": "아일랜드 자유국은 사용자 확인에 따라 영국 통합권역에서 제외."
+  }
 }

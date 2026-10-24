@@ -90,11 +90,12 @@
   },
   "foreign_country_plan": {
     "file": "외국거점계획.json",
-    "initial_node_counts": "일본12·프랑스12·영국13·청27 사용자 승인",
+    "initial_node_counts": "일본13·프랑스13·영국14·청28(각 해외영토1개 포함)",
     "deferred_estimation": {
       "미국": "남북전쟁 이후 등장 시점에 거점·국정점수 추정",
       "독일제국": "독일제국 형성 이후 등장 시점에 거점·국정점수 추정"
-    }
+    },
+    "overseas_policy": "1836열강거점추정.json:overseas_policy"
   },
   "national_score_policy": {
     "max": null,
@@ -336,9 +337,12 @@
       "file": "1936열강거점추정.json",
       "document": "1936열강거점추정.md",
       "csv": "1936열강거점점수표.csv",
-      "worldline": "실제 역사 별도 비교",
+      "worldline": "1936년 실제 지역경제 참고+중국 미점령·대만/펑후/관동주/만주 중국 귀속 가정",
       "apply_to_initial_state": false,
-      "override_deferred_country_conditions": false
+      "override_deferred_country_conditions": false,
+      "territory_scope": "기존 본토/변경+국가별 해외영토1개.영국 자치령 포함·아일랜드 자유국 제외.",
+      "country_count": 7,
+      "node_count": 104
     }
   ]
 }

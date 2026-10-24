@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "status": "사용자 승인 초기 설정·역사적 수치는 설계 추정·실제 턴 미실행",
+  "status": "기존 영국/청 거점 구조 참고·최신 해외영토 추가 반영",
   "reference_period": "1836Q1",
   "prepared_on": "2026-10-24",
   "method": "조선의 광역관리 원칙과 같이 기존 성·전통 권역·별도 통치 구조를 출발점으로 한다. 숫자를 국력·인구·면적 비례로 만들지 않고 분할 목록에서 합계를 계산한다. 정확한 역사 행정구역 개수와 게임 거점 수를 구분한다.",
   "qing": {
-    "proposed_node_count": 27,
-    "count_approved": false,
+    "proposed_node_count": 28,
+    "count_approved": true,
     "calculation": {
       "수도": 1,
       "내지18성": 18,
@@ -207,6 +207,10 @@
         "group": "기타변경3권역",
         "basis": "주장대신·라싸 정부·현지 통치관계를 구분하는 관리 단위",
         "boundary_note": "현대 티베트자치구나 티베트 문화권 전체의 동일 지배를 가정하지 않음."
+      },
+      {
+        "name": "해외영토",
+        "basis": "중복 없이 추가할 영토의 통합 점수.정본1836열강거점추정.json 참고"
       }
     ],
     "source_ids": [
@@ -218,20 +222,28 @@
       "taiwan"
     ],
     "county_and_banner_mapping_complete": false,
-    "aggregation_enabled": false,
-    "national_scores": null
+    "aggregation_enabled": true,
+    "national_scores": {
+      "행정": 6290,
+      "재정": 5555,
+      "민심": 6815,
+      "농림수산": 9110,
+      "산업": 5820,
+      "상업": 7360,
+      "교통·통신": 5110,
+      "교육": 3270,
+      "기술": 2705,
+      "보건": 1355
+    },
+    "domestic_node_count": 27,
+    "calculation_note": "기존 본토/변경 구분을 유지하고 해외영토 가상 거점1개 추가."
   },
   "united_kingdom": {
-    "proposed_node_count": 13,
-    "count_approved": false,
-    "territorial_scope_approved": "그레이트브리튼 본토(잉글랜드·스코틀랜드·웨일스)+아일랜드 전역",
+    "proposed_node_count": 14,
+    "count_approved": true,
+    "territorial_scope_approved": "본토+아일랜드 전역의13거점+해외 식민/관할 통합1거점",
     "excluded": [
-      "인도",
-      "캐나다",
-      "호주",
-      "케이프 등 아프리카 식민지",
-      "카리브해 식민지",
-      "기타 해외 영토·식민지"
+      "후대 획득지·명목 영향권·미통치 지역의 전체 자산"
     ],
     "calculation": {
       "잉글랜드": 6,
@@ -318,6 +330,10 @@
         "group": "아일랜드",
         "basis": "골웨이 등을 포함한 전통 서부 권역.",
         "boundary_note": "게임 관리권역 제안.1836년 카운티·읍·해안 귀속표는 아직 미확정."
+      },
+      {
+        "name": "해외영토",
+        "basis": "중복 없이 추가할 영토의 통합 점수.정본1836열강거점추정.json 참고"
       }
     ],
     "source_ids": [
@@ -327,8 +343,21 @@
       "manchester"
     ],
     "county_mapping_complete": false,
-    "aggregation_enabled": false,
-    "national_scores": null
+    "aggregation_enabled": true,
+    "national_scores": {
+      "행정": 3540,
+      "재정": 3835,
+      "민심": 3145,
+      "농림수산": 8520,
+      "산업": 6580,
+      "상업": 7105,
+      "교통·통신": 4280,
+      "교육": 1980,
+      "기술": 2795,
+      "보건": 865
+    },
+    "domestic_node_count": 13,
+    "calculation_note": "기존 본토/변경 구분을 유지하고 해외영토 가상 거점1개 추가."
   },
   "partition_cautions": [
     "베이징과 직례 중복 금지.",
