@@ -93,7 +93,8 @@ def fresh_state(seed=None):
             'rotation':0,'settled':[],'growth_accrual':{},'growth_audit':[],
             'opportunities':[],'offered_opportunities':[],'selected_opportunities':[],
             'draws':{},'transactions':[],'settlements':[],'results':[],
-            'quarter_opening':None,'started':False,'active_wars':[]}
+            'quarter_opening':None,'started':False,'active_wars':[],
+            'central_growth_version':1,'central_growth_start':0,'central_opening':None,'central_growth_accrual':{},'central_growth_audit':[]}
     refresh_views(state)
     return state
 
@@ -120,6 +121,13 @@ def valid_state(s):
         require(all(num(s['national_totals'][name][f])==value for f,value in totals(country).items()),'거점/국가합계 불일치')
     if not s['aviation_introduced']:
         require(num(s['countries']['조선']['central']['공군'])==0,'도입 전 공군점수')
+    if 'central_growth_version' in s:
+        require(s['central_growth_version']==1,'중앙 성장 원장 버전 오류')
+        require(type(s['central_growth_start']) is int and 0<=s['central_growth_start']<=s['quarter_index'],'중앙 성장 활성화 시점 오류')
+        require(s['phase']!='open' or s.get('central_opening') is not None,'중앙 분기 시작점수 누락')
+        for entry in s['central_growth_accrual'].values():
+            num(entry['delta'])
+            require(len(entry['quarters'])==len(set(entry['quarters'])),'중앙 성장 노출 중복')
 
 
 def atomic(state, label, action):
@@ -178,6 +186,76 @@ def active_rate(s,country,node,field,q):
     return rate
 
 
+def central_opening(s):
+    return {c:copy.deepcopy(v['central']) for c,v in s['countries'].items()}
+
+
+def central_active_rate(s,country,field,q):
+    if field=='공군':
+        introduced=s['aviation_introduced'] if country=='조선' else s['countries'][country].get('aviation_introduced',False)
+        if not introduced:return Decimal(0)
+        require(country=='조선','외국 공군 최초 조직점수/도입 후 기준률 별도 확정 필요')
+    rate=num(GROWTH.CENTRAL_RULE['domestic_base_annual_rate']) if country=='조선' else GROWTH.foreign_central_base_rate(country,field)
+    seen=set()
+    for effect in s['effects']:
+        if effect.get('scope')=='central' and (effect['country'],effect['field'])==(country,field) and effect['start']<=q<effect['end']:
+            require(effect['source_id'] not in seen,'동일 중앙 정책 중복 효과')
+            seen.add(effect['source_id']);rate+=num(effect['annual_pp'])/100
+    require(rate>-1,'중앙 연간-100% 이하 처리 미정')
+    return rate
+
+
+def accrue_central(s,q,year):
+    require(s.get('central_growth_version')==1 and s.get('central_opening') is not None,'중앙 성장 활성화/분기 시작점수 누락')
+    for country,scores in s['central_opening'].items():
+        require(set(scores)==set(s['countries'][country]['central']),'분기 중 중앙점수 신설은 초기값/시점 전용 처리 필요')
+        for field,value in scores.items():
+            rate=central_active_rate(s,country,field,q)
+            token=canonical([year,country,field])
+            entry=s['central_growth_accrual'].setdefault(token,{'quarters':[],'delta':Decimal(0)})
+            require(q not in entry['quarters'],'중앙 성장 노출 중복')
+            delta=num(value)*rate/4
+            entry['delta']=num(entry['delta'])+delta;entry['quarters'].append(q)
+            s['central_growth_audit'].append({'year':year,'quarter':q,'country':country,'field':field,'opening_score':value,'annual_rate':rate,'accrued':delta})
+
+
+def settle_central(s,year,changes):
+    require(s.get('central_growth_version')==1,'중앙 성장 활성화 필요')
+    start=max((year-1836)*4,s['central_growth_start'])
+    expected=list(range(start,(year-1836+1)*4))
+    if not expected:return
+    for country,c in s['countries'].items():
+        for field,value in c['central'].items():
+            entry=s['central_growth_accrual'].get(canonical([year,country,field]))
+            require(entry is not None and entry['quarters']==expected,'연간 중앙 성장 노출분 누락')
+            before=num(value);delta=num(entry['delta']);after=max(Decimal(0),before+delta)
+            c['central'][field]=after
+            changes.append({'scope':'central','country':country,'field':field,'before':before,'after':after,'delta':after-before,'raw_delta':delta})
+
+
+def activate_central_growth(state):
+    """기존 원장의 현재분기부터 활성화. 공개된 선택지·주사위·점수는 보존한다."""
+    def action(s):
+        require('central_growth_version' not in s,'이미 중앙 성장 활성화됨')
+        s.update(central_growth_version=1,central_growth_start=s['quarter_index'],central_growth_accrual={},central_growth_audit=[],central_opening=central_opening(s) if s['phase']=='open' else None)
+        for event in s['events'].values():
+            if event['status']!='published':continue
+            require(digest({k:v for k,v in event.items() if k not in ('status','disclosure_hash')})==event['disclosure_hash'],'기공개 사건 변조·활성화 중단')
+            for c in event['choices']:
+                require(all(t['scope']=='node' for t in c['growth_targets']),'기공개 중앙보상의 변경은 별도 승인/재공개 필요')
+                validate_choice(s,c,event)
+                require(canonical(disclose_choice(s,c))==canonical(c['disclosure']),'기공개 비용/효과 변경 금지')
+                b=basis(s,c['basis'],event['field_ids'],person_id=c['proposer_id'],experience_field_ids=[c['component_spec']['field_id']])
+                require(canonical(b)==canonical(event['bonuses'][str(c['number'])]),'기공개 보정 변경 금지')
+            event['rules_hash']=rules_hash()
+            event['disclosure_hash']=digest({k:v for k,v in event.items() if k not in ('status','disclosure_hash')})
+        for project in s['projects'].values():
+            if project['status']=='active':
+                require(all(t['scope']=='node' for t in project['choice']['growth_targets']),'진행 중앙사업 별도 재검수 필요')
+                project['rules_hash']=rules_hash()
+    return atomic(state,'activate-central-growth',action)
+
+
 def economy_stage(net):
     """초기 순수입5에서10 증가마다 최초 비용/성공보상에25%p 가산."""
     return max(0, int((num(net)-5)//10))
@@ -228,7 +306,7 @@ def price_choice(s, c):
 
 
 def begin_quarter(state):
-    """Q1은 직전 연도 노출분만 반영. Q2는 조선 세입/평시비. 실제 사건은 아직 없음."""
+    """Q1은 직전 연도 거점·중앙 성장, Q2는 조선 세입/평시비. 사건은 별도 명령으로 처리."""
     def action(s):
         require(s['phase']=='ready','이미 개시한 분기')
         require(not s['active_wars'],'활성 전쟁은 별도 전비/전투 표준 연결 필요·평시 완료 처리 금지')
@@ -250,6 +328,7 @@ def begin_quarter(state):
                         after=max(Decimal(0),before+delta)
                         node['scores'][field]=after
                         changes.append({'country':country,'node_id':ident,'field':field,'before':before,'after':after,'delta':after-before,'raw_delta':delta})
+            settle_central(s,year-1,changes)
             s['settled'].append(key)
             summary={}
             for change in changes:
@@ -269,7 +348,7 @@ def begin_quarter(state):
             s['finance_reference']={'gross':gross,'upkeep':cost,'net':gross-cost,'reference':str(year)+'Q2'}
             s['settlements'].append({'id':key,'quarter':q,'kind':'finance','gross':gross,'upkeep':cost,'before':before,'after':after})
         s['phase']='open';s['started']=True;s['royal_used']=False
-        s['schedule']=[];s['history_review']=[];s['quarter_opening']=opening(s)
+        s['schedule']=[];s['history_review']=[];s['quarter_opening']=opening(s);s['central_opening']=central_opening(s)
     return atomic(state,'begin',action)
 
 
@@ -388,7 +467,11 @@ def request_modifier(state, request):
 def target(s,t):
     country=t['country'];require(country in s['countries'],'성과 국가 미등록')
     if t['scope']=='node':require(t['node_id'] in s['countries'][country]['nodes'],'성과 거점 미등록')
-    else:require(t['score'] in s['countries'][country]['central'],'중앙점수 미등록')
+    else:
+        require(t['score'] in s['countries'][country]['central'],'중앙점수 미등록')
+        if t['score']=='공군':
+            require(s['aviation_introduced'] if country=='조선' else s['countries'][country].get('aviation_introduced',False),'도입 전 공군 성장/변경 금지')
+            require(num(s['countries'][country]['central']['공군'])>0,'공군 최초 조직점수 별도 확정 필요')
 
 
 def validate_direct(s,e):
@@ -398,8 +481,8 @@ def validate_direct(s,e):
     if e['kind']=='attitude':require(e['country'] in s['attitudes'],'미수교국 태도는 관계 생성 절차 필요')
     if e['kind']=='score':
         target(s,e)
-        require(e['scope']!='central','중앙 직접증감 보류·해당 비용/성과를 집행 가능하다고 공개하지 말 것')
         require(e['score'] in LOCAL+CENTRAL,'직접 점수 분야 오류')
+        if e['scope']=='central':require(e.get('physical_change') is True,'중앙 직접증감은 실제 조직기반 변화만 허용')
         require(num(e['delta'])<=0 or e.get('physical_change') is True,'일반 개발은 성장률로 지급·직접 증가에는 기반변화 명시 필요')
         if e['score']=='공군':require(s['aviation_introduced'],'도입 전 공군 직접 증가 금지')
 
@@ -485,10 +568,9 @@ def disclose_choice(s,c):
         else:lo=hi=Decimal(1)
         growth=[]
         for t in c['growth_targets']:
-            if t['scope']=='central':growth.append(t['score']+' 성장 보류');continue
-            value=num(GROWTH.RULE['fields'][t['score']][outcome])
+            value=num(GROWTH.CENTRAL_RULE['grade_annual_pp'][outcome] if t['scope']=='central' else GROWTH.RULE['fields'][t['score']][outcome])
             low,high=value*lo,value*hi
-            node=s['countries'][t['country']]['nodes'][t['node_id']]['name']
+            node='중앙' if t['scope']=='central' else s['countries'][t['country']]['nodes'][t['node_id']]['name']
             growth.append(t['country']+' '+node+' '+t['score']+' '+GROWTH.format_score(low,change=True)+(('~'+GROWTH.format_score(high,change=True)) if low!=high else '')+'%p')
         if c['mode']=='project':
             # 착수등급과 완료등급은 별도 판정. 완료성과 행은 완료등급 기준으로 공개한다.
@@ -547,7 +629,7 @@ def publish_event(state,event):
 
 
 def rules_hash():
-    return digest([POLICY,GROWTH.RULE,LINKS.CATALOG,COST_POLICY])
+    return digest([POLICY,GROWTH.RULE,LINKS.CATALOG,COST_POLICY,GROWTH.CENTRAL_RULE,load('외국중앙성장률.json')])
 
 
 def participants(choice):
@@ -579,7 +661,9 @@ def change_direct(s,e,changes,deferred):
         country=e['country'];before=num(s['attitudes'][country]);after=max(Decimal(0),min(Decimal(100),before+delta))
         s['attitudes'][country]=after;changes.append({'label':country+' 태도','before':before,'after':after})
     elif e['scope']=='central':
-        deferred.append({'kind':'중앙점수 직접증감','score':e['score'],'reason':'중앙 성장 보류','disclosed':copy.deepcopy(e)})
+        scores=s['countries'][e['country']]['central'];before=num(scores[e['score']]);after=max(Decimal(0),before+delta)
+        scores[e['score']]=after
+        changes.append({'label':e['country']+' '+e['score'],'before':before,'after':after})
     else:
         node=s['countries'][e['country']]['nodes'][e['node_id']]
         before=num(node['scores'][e['score']]);after=max(Decimal(0),before+delta)
@@ -589,31 +673,29 @@ def change_direct(s,e,changes,deferred):
 
 def apply_growth(s,choice,result_grade,key,changes,deferred):
     targets=choice['growth_targets']
-    local=[t for t in targets if t['scope']=='node']
-    for t in targets:
-        if t['scope']=='central':deferred.append({'kind':'중앙성장','score':t['score'],'reason':'중앙 성장 보류'})
+    applicable=targets
     if choice['mode']=='project':
         duration=int(choice.get('reward_duration',num(choice['project_spec']['duration']['base'])))
         kind='장기1~3' if duration<=3 else '장기4~6' if duration<=6 else '장기7이상'
     else:kind=choice['reward_kind']
     die=None
-    if local and result_grade in SUCCESS:
+    if applicable and result_grade in SUCCESS:
         sides=GROWTH.RULE['reward_multipliers'][kind]['die']
         if sides:die=roll(s,key+':reward',sides)
-    for t in local:
+    for t in applicable:
         target(s,t)
-        effect=GROWTH.make_effect(choice['policy_id'],t['node_id'],t['score'],result_grade,s['quarter_index'],
+        effect=GROWTH.make_effect(choice['policy_id'],t.get('node_id'),t['score'],result_grade,s['quarter_index'],
                                   reward_kind=kind,die_result=die,extra_burden=choice['extra_burden'])
         if result_grade in SUCCESS:
             effect['annual_pp']=str(num(effect['annual_pp'])*economy_multiplier(choice))
         effect['country']=t['country']
         if num(effect['annual_pp'])!=0:
-            existing=[e for e in s['effects'] if (e['country'],e['node_id'],e['field'],e['source_id'])==(t['country'],t['node_id'],t['score'],choice['policy_id']) and e['end']>effect['start']]
+            existing=[e for e in s['effects'] if (e['country'],e['node_id'],e['field'],e['source_id'])==(t['country'],t.get('node_id'),t['score'],choice['policy_id']) and e['end']>effect['start']]
             require(not existing or choice.get('renewal') is True,'같은 정책의 중복 효과·갱신 선언 필요')
             for e in existing:e['end']=effect['start']
             s['effects'].append(effect)
-            node=s['countries'][t['country']]['nodes'][t['node_id']]
-            changes.append({'label':t['country']+' '+node['name']+' '+t['score']+' 연성장 보정','annual_pp':effect['annual_pp'],'start':effect['start'],'end':effect['end'],'reward_die':die})
+            location='중앙' if t['scope']=='central' else s['countries'][t['country']]['nodes'][t['node_id']]['name']
+            changes.append({'label':t['country']+' '+location+' '+t['score']+' 연성장 보정','annual_pp':effect['annual_pp'],'start':effect['start'],'end':effect['end'],'reward_die':die})
     if targets:
         s['opportunities'].append({'opportunity_id':key,'quarter':s['quarter_index'],'grade':result_grade,'stage':'completion' if choice['mode']=='project' else 'immediate','targets':copy.deepcopy(targets)})
 
@@ -714,7 +796,6 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             if c in s['attitudes']:change_direct(s,{'kind':'attitude','country':c,'delta':delta,'reason':'공개한 외교 행동 효과'},changes,deferred)
             else:deferred.append({'kind':'외교태도','reason':'미수교·관계값 미등록 유지','country':c})
         register_component(s,actual,outcome,event_id,changes)
-        deferred.append({'kind':'중앙점수 성장','reason':'사용자 지시로 보류·왕권 성공보상 포함'})
         record={'id':event_id,'kind':'event','quarter':s['quarter_index'],'reporter_id':event['reporter_id'],'title':event['title'],
                 'speech':event['result_speech'][outcome],'choice':choice_number,'adopted':actual['number'] if execution!='none' else None,
                 'grade':outcome,'player_die':pd,'player_bonus':our_bonus,'player_final':player_final,
@@ -766,8 +847,9 @@ def close_quarter(state):
                         ctx.prec=40;delta=num(value)*rate/4
                     entry['delta']=num(entry['delta'])+delta;entry['quarters'].append(q)
                     s['growth_audit'].append({'year':year,'quarter':q,'country':country,'node_id':ident,'field':field,'opening_score':value,'annual_rate':rate,'accrued':delta})
+        accrue_central(s,q,year)
         SPECIAL.finish_quarter(s)
-        s['quarter_index']+=1;s['phase']='ready';s['quarter_opening']=None
+        s['quarter_index']+=1;s['phase']='ready';s['quarter_opening']=None;s['central_opening']=None
     return atomic(state,'close',action)
 
 
@@ -810,7 +892,7 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-central'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     args=parser.parse_args();p=safe_path(args.state)
     import fcntl
@@ -822,7 +904,8 @@ def main():
         else:
             state=read_state(p);before=state['revision']
             payload=json.loads(safe_path(args.input).read_text()) if args.input else None
-            if args.command=='request-modifier':state=request_modifier(state,payload)
+            if args.command=='activate-central':state=activate_central_growth(state)
+            elif args.command=='request-modifier':state=request_modifier(state,payload)
             elif args.command=='begin':state=begin_quarter(state)
             elif args.command=='plan':state=plan_quarter(state,payload)
             elif args.command=='publish':state=publish_event(state,payload)

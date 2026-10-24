@@ -210,7 +210,7 @@ def render_scoreboard(s):
     lines.append('## 장기프로젝트\n'+markdown_table(['사업','상태','다음 검증·정산'],[[p['title'],p['status'],f'{1836+p["due"]//4}년 {p["due"]%4+1}분기'] for p in s['projects'].values()] or [['등록 사업 없음','미착수','—']]))
     reps=[p for p in s['people'].values() if p['name'] in ['정기은','권세린','오해린']]
     lines.append('## 민간대표 중앙 지지파벌\n'+markdown_table(['인물','직책','파벌'],[[p['name'],p['office'],str(p['faction'])+'·기반에 따른 추정'] for p in reps]))
-    lines.append('## 운영·미정 항목\n\n국정 성장은 매년1분기 직전연도분 정산, 징세/평시비는2분기. 중앙 성장 지급은 보류. 미수교 태도는 미등록이며0/50으로 바꾸지 않는다.\n\n미정: 준비금·상비/예비/해병 및 거점 배치·외국 병력/함선·함선 성능/전투 보정·국왕 신상. 미지원: 신규 전쟁 판정·영토 이관·새 기술 해금/군사 생산의 실행 표준. 이 경우 임의 값으로 진행하지 않는다.\n\n32분야 성장 연결은 추천이며 추천 밖 보상도 인과근거/사전공개로 허용. 모든 점수변경은 실행원장 기준. [규정](새게임규정.md) · [초기 추정근거](1836외교군종추정.json).\n\n표시는 소수 둘째 자리 반올림. 합계는 반올림 전 값 기준.\n')
+    lines.append('## 운영·미정 항목\n\n국정 성장은 매년1분기 직전연도분 정산, 징세/평시비는2분기. 중앙점수도 매년1분기에 성장 정산한다. 미수교 태도는 미등록이며0/50으로 바꾸지 않는다.\n\n미정: 준비금·상비/예비/해병 및 거점 배치·외국 병력/함선·함선 성능/전투 보정·국왕 신상. 미지원: 신규 전쟁 판정·영토 이관·새 기술 해금/군사 생산의 실행 표준. 이 경우 임의 값으로 진행하지 않는다.\n\n32분야 성장 연결은 추천이며 추천 밖 보상도 인과근거/사전공개로 허용. 모든 점수변경은 실행원장 기준. [규정](새게임규정.md) · [초기 추정근거](1836외교군종추정.json).\n\n표시는 소수 둘째 자리 반올림. 합계는 반올림 전 값 기준.\n')
     lines.append(render_growth_status(s))
     return '\n'.join(lines)
 
@@ -229,14 +229,22 @@ def render_growth_status(s):
     effects=[]
     for e in s['effects']:
         status='적용 예정' if q<e['start'] else '유효' if q<e['end'] else '만료'
-        node=s['countries'][e['country']]['nodes'][e['node_id']]['name']
+        node='중앙' if e.get('scope')=='central' else s['countries'][e['country']]['nodes'][e['node_id']]['name']
         effects.append([e['country'],node,e['field'],e['source_id'],g.format_score(e['annual_pp'],change=True)+'%p',quarter_label(e['start']),quarter_label(e['end'])+' 시작',status])
-    return '## 현재 연간 성장률\n\n현재 분기 기준 연율이며 점수 반영은 매년 1분기에 직전 연도 유효기간을 정산한다. 중앙 점수 성장은 보류.\n\n'+markdown_table(['국가','거점']+list(g.RULE['fields']),rows)+'\n### 성장률 보정 내역\n\n'+markdown_table(['국가','거점','분야','정책','보정','발효','만료','상태'],effects or [['—']*7+['등록 없음']])
+    central_rows=[]
+    for country,c in s['countries'].items():
+        for field in c['central']:
+            introduced=s['aviation_introduced'] if country=='조선' else c.get('aviation_introduced',False)
+            base=D(0) if field=='공군' and not introduced else D(g.CENTRAL_RULE['domestic_base_annual_rate']) if country=='조선' else g.foreign_central_base_rate(country,field)
+            bonus=sum((D(str(e['annual_pp']))/100 for e in s['effects'] if e.get('scope')=='central' and (e['country'],e['field'])==(country,field) and e['start']<=q<e['end']),D(0))
+            central_rows.append([country,field,g.format_score(base*100)+'%',g.format_score(bonus*100,change=True)+'%p',g.format_score((base+bonus)*100)+'%'])
+    central_table='\n### 중앙 점수 연간 성장률\n\n'+markdown_table(['국가','점수','기본','성과 보정','현재 연간 성장률'],central_rows)
+    return '## 현재 연간 성장률\n\n현재 분기 기준 연율이며 점수 반영은 매년 1분기에 직전 연도 유효기간을 정산한다. 중앙 점수도 같은 정산 시점을 사용한다.\n\n'+markdown_table(['국가','거점']+list(g.RULE['fields']),rows)+central_table+'\n### 성장률 보정 내역\n\n'+markdown_table(['국가','거점','분야','정책','보정','발효','만료','상태'],effects or [['—']*7+['등록 없음']])
 
 
 def render_modifiers(s):
     fields=json.loads((ROOT/'사건분야.json').read_text())['fields']
-    lines=['# 보정치 — 현재 등록 현황\n','긍정 1개당 +1, 부정 1개당 −1. 분야 경험은 해당 분야에 조건 없이 자동 적용하고, 기존 상황 보정은 조건을 검토한다. 요약과 개별 항목을 중복 합산하지 않는다.\n']
+    lines=['# 보정치 — 현재 등록 현황\n','긍정 1개당 +1, 부정 1개당 −1. 분야 경험은 해당 분야에 조건 없이 자동 적용하고, 출처 분야 등록 보정은 자동 합산하며 분야 밖 항목만 플레이어 명시 요청에 따라 관련성을 검토한다. 요약과 개별 항목을 중복 합산하지 않는다.\n']
     rows=[]
     for field in fields:
         items=[m for m in s['modifiers'] if m['field_id']==field['id']]

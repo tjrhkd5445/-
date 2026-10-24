@@ -96,7 +96,10 @@ class StandardRuntimeTests(unittest.TestCase):
         self.assertEqual(e.totals(s['countries']['조선'])['산업'],D('212.10'))
         expected=before_foreign*(1+e.GROWTH.foreign_base_rate('일본','산업'))
         self.assertAlmostEqual(e.totals(s['countries']['일본'])['산업'],expected,places=20)
-        self.assertEqual(central,{k:v['central'] for k,v in s['countries'].items()})
+        for country,values in central.items():
+            for field,before in values.items():
+                rate=e.central_active_rate(s,country,field,3)
+                self.assertAlmostEqual(e.num(s['countries'][country]['central'][field]),e.num(before)*(1+rate),places=20)
         self.assertEqual(s['settled'].count('finance:1836'),1)
         self.assertEqual(s['settled'].count('growth:1836'),1)
         with self.assertRaises(ValueError):e.begin_quarter(s)
@@ -214,14 +217,15 @@ class StandardRuntimeTests(unittest.TestCase):
         # Rendering cannot reroll or alter faction transfers.
         before=copy.deepcopy(s);r.render_report(s);self.assertEqual(before,s)
 
-    def test_central_growth_hold_does_not_invent_rates(self):
+    def test_central_growth_effect_registered_without_immediate_points(self):
         s=open_planned(e.fresh_state('central'));p=event_payload(s,s['schedule'][0]);c=p['choices'][0]
         c['growth_targets']=[{'country':'조선','scope':'central','score':'외교','reason':'대외 교섭 인력 확충'}]
         initial=copy.deepcopy(s['countries']['조선']['central'])
         s=e.publish_event(s,p);s=e.resolve_event(s,p['id'],1)
         self.assertEqual(s['countries']['조선']['central'],initial)
-        self.assertFalse(s['effects'])
-        self.assertTrue(any(x.get('score')=='외교' for x in s['results'][-1]['deferred']))
+        self.assertEqual(s['effects'][0]['scope'],'central')
+        self.assertEqual(s['effects'][0]['field'],'외교')
+        self.assertFalse(any(x.get('score')=='외교' for x in s['results'][-1]['deferred']))
 
     def test_rendered_views_match_committed_revision_and_detect_manual_edit(self):
         s=e.fresh_state('views')

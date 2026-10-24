@@ -4,6 +4,7 @@ from decimal import Decimal, InvalidOperation, localcontext
 from pathlib import Path
 
 RULE = json.loads(Path(__file__).with_name('성장규칙.json').read_text())
+CENTRAL_RULE = json.loads(Path(__file__).with_name('중앙성장규칙.json').read_text())
 
 
 def number(value):
@@ -21,14 +22,15 @@ def number(value):
 def make_effect(source_id, node_id, field, grade, completion_quarter, *,
                 reward_kind="유료즉시", die_result=None, extra_burden="1"):
     """분기번호는 연속정수. 같은 사업 갱신은 호출자가 기존 효과를 교체해야 한다."""
-    if not source_id or not node_id or type(completion_quarter) is not int:
+    central=field in CENTRAL_RULE['scores']
+    if not source_id or (not central and not node_id) or (central and node_id is not None) or type(completion_quarter) is not int:
         raise ValueError('사업/거점ID 및 정수 분기 필요')
-    pp = number(RULE['fields'][field][grade])
+    pp = number(CENTRAL_RULE['grade_annual_pp'][grade] if central else RULE['fields'][field][grade])
     multiplier = reward_multiplier(grade, reward_kind, die_result, extra_burden)
     pp = str(pp*multiplier)
     return dict(source_id=source_id, node_id=node_id, field=field,
-                annual_pp=pp, start=completion_quarter+1,
-                end=completion_quarter+1+RULE['effect_duration_quarters'])
+                scope='central' if central else 'node', annual_pp=pp, start=completion_quarter+1,
+                end=completion_quarter+1+(CENTRAL_RULE['effect_duration_quarters'] if central else RULE['effect_duration_quarters']))
 
 
 
@@ -77,3 +79,11 @@ def foreign_base_rate(country, field):
         if item['country'] == country:
             return number(item['fields'][field]['annual_rate'])
     raise ValueError('등장 시 별도 추정할 국가·기준률 없음')
+
+
+def foreign_central_base_rate(country, field):
+    data=json.loads(Path(__file__).with_name('외국중앙성장률.json').read_text())
+    for c in data['countries']:
+        if c['country']==country and field in c['fields']:
+            return number(c['fields'][field]['annual_rate'])
+    raise ValueError('해당 외국 중앙점수 기준률 미정·자동 생성 금지')
