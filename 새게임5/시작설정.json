@@ -58,7 +58,7 @@
     "legacy_state_is_initial_state": false,
     "pending": [
       "가상 국왕의 이름·즉위 경위·섭정 여부. 파벌 점수20/45/35는 확정",
-      "분야 선정 세부·원성과표 및 잔여/복수거점의 턴 처리 연결(감쇠 기준은 거점별로 확정)",
+      "확정성장2안/사업배율/기회기록/외국기준률의실제원장·턴처리연결및100년전체경제모의검증",
       "승인 함종 계수를 사용할 해군 전력차 보정 단위와 조선/외국 함선 성능 반영",
       "시설/모집/건조/복구의 비용·기간·생산 배분",
       "초기 거점별 부대 배치와 지방 방어 최소 병력",
@@ -324,13 +324,16 @@
     "cap": null
   },
   "project_growth_discussion": {
-    "status": "2안 사용자 승인·연1%+40분기 성장률 보정",
+    "status": "2안+사업별최종배율+성장기회배분+외국기준률확정",
     "growth_rule_file": "성장규칙.json",
     "calculator": "성장률계산.py",
     "failure": "실패0·대실패는종전실패감소·초실패는종전대실패감소",
     "supersedes": "10국정분야 고정 성과주사위·점수구간감쇠 대체",
     "unchanged_approvals": "복수거점 비용/기간N배·판정국가합계·명시보정±1 유지",
-    "runtime_applied": false
+    "runtime_applied": false,
+    "reward_multipliers_file": "성장규칙.json",
+    "opportunity_file": "성장기회규칙.json",
+    "foreign_rate_file": "외국성장률.json"
   },
   "historical_reference_files": [
     {
