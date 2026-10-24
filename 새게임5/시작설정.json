@@ -48,7 +48,7 @@
     "pending": [
       "가상 국왕의 이름·즉위 경위·섭정/조정 권력구조 및 파벌·역량",
       "턴당 사건 수·분야 선정·일반 사건 판정/성장 공식",
-      "함종별 전투력 계수와 조선/외국 함선 성능 반영",
+      "승인 함종 계수를 사용할 해군 전력차 보정 단위와 조선/외국 함선 성능 반영",
       "시설/모집/건조/복구의 비용·기간·생산 배분",
       "초기 거점별 부대 배치와 지방 방어 최소 병력",
       "새 실행 원장 및 턴 처리 연결(현재 계산기는 미리보기 전용)"
@@ -146,8 +146,13 @@
       "함종 분류 확정만으로 국가별 보유 수나 전투력을 생성하지 않는다."
     ],
     "initial_ship_count_estimate_file": "1836조선군사추정.json",
-    "combat_weight_proposal_file": "함선전투력추정.json",
-    "combat_weights_approved": false
+    "combat_weights_approved": true,
+    "combat_weights_file": "함선전투력추정.json",
+    "combat_weights": {
+      "슬루프": 0.05,
+      "프리깃": 0.15,
+      "전열함": 0.5
+    }
   },
   "military_initialization": {
     "status": "사용자 승인 초기 군사값·실제 턴 미실행",
