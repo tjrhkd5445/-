@@ -260,7 +260,7 @@
       "status": "사용자 확정:참여 거점별 효과·비용/기간 각각 참여수 배수",
       "coverage": "선택지 결과에 지정된 모든 참여 거점에 실제 성과/피해를 반영하고 국가값을 다시 합산한다.",
       "effect_fields": "선택지 결과에서 분야·대상 거점별 증감을 공개한다. 모든 거점의10개 분야를 무조건 일괄 등락시키는 의미로 확정하지 않는다.",
-      "amount_policy": "동일 사업의1개 거점 기준 비용·기간·분야별 성장효과를 먼저 공개한다. N개 거점 참여 시 비용=기본비용*N, 기간=기본기간*N. 각 참여 거점에 그 거점의 승인된 기본 효과를 반영하며 국가 합계만 재계산한다. 성장량 주사위/감쇠 등의 기존 미확정 세부까지 새로 정하지 않는다.",
+      "amount_policy": "동일 사업의1개 거점 기준 비용·기간·분야별 성장효과를 먼저 공개한다. N개 거점 참여 시 비용=기본비용*N, 기간=기본기간*N. 각 참여 거점에 그 거점의 승인된 기본 효과를 반영하며 국가 합계만 재계산한다. 성과는성장2안의성장률보정으로처리·구성과주사위/감쇠중복금지.",
       "no_double_award": "각 거점 반영 후 국가 합계를 갱신하며 국가에 별도 성장 보상을 또 주지 않는다.",
       "cost_multiplier": "distinct_participating_node_count",
       "duration_multiplier": "distinct_participating_node_count",
@@ -324,11 +324,13 @@
     "cap": null
   },
   "project_growth_discussion": {
-    "preference": "즉시/장기사업 비용·기간·성과주사위·증감 감쇠는 기존 규칙 유지 희망",
-    "status": "거점 기준 증감 감쇠 사용자 확정·기존 사업/성과표 연결 세부 정리 중",
-    "attenuation_basis": "효과 대상 거점의 해당 분야 점수",
-    "unchanged_approvals": "복수거점 비용/기간 각각N배와 명시보정 항목당±1 규칙은 유지",
-    "growth_rule_file": "성장규칙.json"
+    "status": "2안 사용자 승인·연1%+40분기 성장률 보정",
+    "growth_rule_file": "성장규칙.json",
+    "calculator": "성장률계산.py",
+    "failure": "실패0·대실패는종전실패감소·초실패는종전대실패감소",
+    "supersedes": "10국정분야 고정 성과주사위·점수구간감쇠 대체",
+    "unchanged_approvals": "복수거점 비용/기간N배·판정국가합계·명시보정±1 유지",
+    "runtime_applied": false
   },
   "historical_reference_files": [
     {

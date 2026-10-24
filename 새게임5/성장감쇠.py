@@ -1,4 +1,4 @@
-"""확정 원증감을 대상 거점에 감쇠 적용하는 순수 계산기. 원장 변경 없음."""
+"""폐기된 구 감쇠 규칙의 참고 계산기. 활성2안/턴 처리에 사용 금지."""
 import json
 from decimal import Decimal, InvalidOperation, ROUND_DOWN
 from pathlib import Path
@@ -21,7 +21,7 @@ def apply_node_change(score, raw_change, carry=0):
     if before < 0 or not -1 < remainder < 1:
         raise ValueError('점수는0이상·잔여의 절댓값은1미만')
     rule = json.loads(Path(__file__).with_name('성장규칙.json').read_text())
-    factor = next(Decimal(b['factor']) for b in reversed(rule['bands']) if before >= b['min'])
+    factor = next(Decimal(b['factor']) for b in reversed(rule['legacy_bands']) if before >= b['min'])
     total = raw * factor + remainder
     delta = total.to_integral_value(rounding=ROUND_DOWN)
     after = max(Decimal(0), before + delta)
