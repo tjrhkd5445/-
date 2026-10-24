@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "reference_period": "1836Q1",
+  "country": "조선",
+  "status": "초기 현금 추정값 저장·새 징세식은 검토안·게임 미적용",
+  "runtime_applied": false,
+  "cash": {
+    "initial_estimate": 20,
+    "unit": "현금점(새 게임 공통 추상 예산 단위)",
+    "max": null,
+    "definition": "일상 경비와 용도가 정해진 재원을 제외하고 신규 사업·추가 지출에 사용할 수 있다고 가정한 국고의 가용 현금 잔액. 전국 재산·연간 세입·왕실 사재·비축 곡물 총액이 아님.",
+    "historical_currency_conversion": null,
+    "rationale": "현물 납부와 관서별 분산 재정을 고려해 국고를 전국 자산으로 합산하지 않고, 가용 자금이 제한되지만 신규 정책 몇 건을 시작할 여유는 있는 초기 예산20을 제안.1836년 금고 실사나 은·동전 보유액을 확인한 값이 아니다. 비용표가 아직 미정이므로20의 구매력도 추후 비용표와 함께 보정해야 한다.",
+    "review_range": [
+      10,
+      30
+    ],
+    "review_range_kind": "설계 검토 폭·통계적 신뢰구간 아님",
+    "opening_balance_timing": "1836Q1 시작 직전 보유 잔액.1836Q2 예정 수입을 선지급한 금액이 아님."
+  },
+  "tax_proposal": {
+    "status": "검토안·미확정·엔진 미구현",
+    "period": "매년2분기 연1회 정산하는 제안. 분기마다 연간액을 지급하지 않음. 실제 전세·공물 수납 시기를 재현하는 달력이 아님.",
+    "first_proposed_settlement": "1836Q2",
+    "score_snapshot": "해당 연도2분기 정산 직전 확정 거점 점수. 같은 국가·연도·세입 항목은1회만 지급.",
+    "unit": "연간 현금점",
+    "formula_per_node": {
+      "tax_base": "농림수산/50 + 산업/100 + 상업/50",
+      "collection_capacity": "재정/20",
+      "annual_gross_tax": "min(세원 기준액, 징수 기반 기준액)"
+    },
+    "formula_national": "연간 총징세=sum(거점별 연간 총징세); 연간 순수입=총징세-기본 운영비+별도 확인된 경상 수입-별도 확인된 경상 지출; 현금종료=현금시작+순수입+일회성 수입-일회성 지출",
+    "scale_policy": "모든 금액·점수에100상한 없음. min은 조세 기반과 징수 기반의 병목을 반영하며 고정 상한·효율 백분율이 아님. 재정점수/20을 징수율로 해석하지 않는다.",
+    "coefficient_policy": "50·100·50·20은 조선 초기 점수에 맞춘 게임 예산 보정계수. 실측 세율·GDP 환산값·사료의 공식이 아니다. 농업 중심과 상업 유통 과세를 단순 표현하며 농업/산업/상업 점수는 서로 배타적인 과세 표준도 아니므로 항목별 관측 세목처럼 합산했다고 주장하지 않는다. 국가 간 적용 전 실제 예산·비용 단위와 함께 검토 필요.",
+    "method_choice": "거점별 min 후 합산. 국가 합계끼리 먼저 min하지 않으므로 다른 도의 징수 여유가 자동으로 해당 도 징수 부족을 상쇄하지 않는다. 거점 분할·통합 시 입력 점수와 구역을 재검토한다.",
+    "cash_conversion_assumption": "현물 세입 전부를 현금으로 자동 환전하지 않는다. 식량·포목 등 통상 현물 수입과 현물 지출을 별도로 더하지 않고, 그 부담을 포함한 경상 수지의 가용 예산 효과를 현금점으로 단순 표현한다. 이후 현물 원장 도입 시 같은 재원을 현금과 곡물 양쪽에 지급하지 않도록 재보정한다.",
+    "initial_annual_operating_cost_estimate": 10,
+    "operating_cost_scope": "평시 관료·기존 군대·수군·통상 행정의 경상 유지비를 통합한 연간 추정. 건조·증군·전시 추가비·신규 사업비는 포함하지 않음. 실제 비용 원장 도입 시 이 통합액과 중복 차감하지 않고 대체한다. 군대 운영비가 전혀 없는 것으로 처리하지 않는다.",
+    "initial_annual_other_recurring_income": 0,
+    "initial_annual_other_recurring_expense": 0,
+    "rounding": "개별 거점·중간 계산은 버리지 않고 소수 유지. 지급 단위가 정수로 확정되면 연간 합계의 소수 잔여를 이월하는 방식을 별도 구현. 현재는 소수 금액을 그대로 보존하는 제안.",
+    "deficit_policy": "순수입 음수도0으로 지우지 않고 적자로 표시한다. 현금 부족 시 부족액을 별도 표시하고 정책 결정을 요구한다. 자동 차입·부채 생성·현금 음수 확정은 하지 않는다.",
+    "double_counting": [
+      "기존 고정수입·구형 징세식·생산배당·개별 세목을 이번 총액과 중복 지급하지 않는다.",
+      "평시 유지비10과 같은 원인의 부대 유지비를 다시 차감하지 않는다.",
+      "재정점수에 이미 반영된 통상 징수 제약을 추가 누수율로 다시 차감하지 않는다.",
+      "일회성 보상·배상·매각·사업비는 해당 거래로1회만 반영한다."
+    ],
+    "no_automatic_changes": "왕권·민심·군사점수를 세입 보너스로 자동 가산하지 않고 징세 결과만으로 점수 증감·주사위를 생성하지 않는다. 강제 증세·감세·재난·교역장애 등 새 효과는 해당 정책에서 금액·기간·중복 여부를 명시해야 한다.",
+    "legacy_comparison": "이전 보관 규정의 매Q2 순수입=2+min(6,floor(산업/100))+min(3,floor(농업/100))+min(2,floor(민심/200))+무역조정은 새 게임에 적용하지 않는다. 과거 원장·판정 결과는 수정하지 않는다."
+  },
+  "initial_calculation": {
+    "nodes": [
+      {
+        "node": "한성",
+        "tax_base_reference": 2.2,
+        "collection_capacity_reference": 2.25,
+        "annual_gross_tax_estimate": 2.2
+      },
+      {
+        "node": "경기도",
+        "tax_base_reference": 2.05,
+        "collection_capacity_reference": 1.75,
+        "annual_gross_tax_estimate": 1.75
+      },
+      {
+        "node": "충청도",
+        "tax_base_reference": 2.1,
+        "collection_capacity_reference": 1.5,
+        "annual_gross_tax_estimate": 1.5
+      },
+      {
+        "node": "전라도",
+        "tax_base_reference": 2.15,
+        "collection_capacity_reference": 1.5,
+        "annual_gross_tax_estimate": 1.5
+      },
+      {
+        "node": "경상도",
+        "tax_base_reference": 2.15,
+        "collection_capacity_reference": 1.5,
+        "annual_gross_tax_estimate": 1.5
+      },
+      {
+        "node": "강원도",
+        "tax_base_reference": 1.35,
+        "collection_capacity_reference": 1.25,
+        "annual_gross_tax_estimate": 1.25
+      },
+      {
+        "node": "황해도",
+        "tax_base_reference": 2.0,
+        "collection_capacity_reference": 1.5,
+        "annual_gross_tax_estimate": 1.5
+      },
+      {
+        "node": "평안도",
+        "tax_base_reference": 1.95,
+        "collection_capacity_reference": 1.5,
+        "annual_gross_tax_estimate": 1.5
+      },
+      {
+        "node": "함경도",
+        "tax_base_reference": 1.45,
+        "collection_capacity_reference": 1.25,
+        "annual_gross_tax_estimate": 1.25
+      }
+    ],
+    "annual_gross_tax_estimate": 13.95,
+    "annual_operating_cost_estimate": 10,
+    "annual_net_income_estimate": 3.95,
+    "illustrative_balance_after_first_settlement_with_no_other_transactions": 23.95,
+    "example_is_not_actual_payment": true
+  },
+  "sources": [
+    {
+      "title": "우리역사넷: 조선 후기 부세제도",
+      "url": "https://contents.history.go.kr/data/pdf/nh/nh_032_0050.pdf",
+      "supports": "현물 납부·각 기관의 독자 징세/지출·상납과 지방 유치의 구분. 현금20 및 계수의 직접 근거는 아님"
+    },
+    {
+      "title": "한국민족문화대백과사전: 호조공물",
+      "url": "https://encykorea.aks.ac.kr/Article/E0076381",
+      "supports": "중앙 관서의 물자 조달·재정 부담과 호조·선혜청의 관계. 현대 통합 현금예산을 그대로 소급하지 않음"
+    }
+  ],
+  "evidence_limit": "초기 현금20·징세 계수·연간 운영비10은 낮은 확신도의 게임 설계 추정이다. 거점 점수가 실측 세원/세입이 아니므로 이 식은1836년 역사적 실제 세입·국고를 복원한 공식이 아니다. 시뮬레이션 초기화와 실제 지급은 수행하지 않았다."
+}
