@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "scenario_id": "new-game-5-joseon-1836",
+  "prepared_on": "2026-10-24",
+  "status": "거점 수는 제안·미국과 독일의 시점별 추정 유보는 사용자 지시",
+  "design_policy": {
+    "unit": "도시와 배후지역 또는 광역 관리 권역",
+    "node_count_is_power": false,
+    "comparison": "조선 한성+8도9개를 기준으로 인구·영토·경제권·행정 및 관리 부담을 고려한다. 국력은 거점 수가 아니라 실제 기반과 국정 수준으로 결정한다.",
+    "overseas": "영국·프랑스의 수는1836년 본토와 실제 통치·점유 중인 해외 권역을 함께 다루는 제안이다. 해외의 세부 배분은 미정이며 본국과 같은 통치·활용률로 자동 합산하지 않는다.",
+    "historical_boundaries": "현대 국경·행정구역·식민지 지도를1836년에 소급하지 않는다. 일본의 에조치·류큐, 청의 변경, 영불의 해외지역은 당시 통치권과 실효통제를 확인한다.",
+    "previous_china_map": "이전 게임의 중국40개 전쟁 단계·기반 배치를 새 청나라 거점으로 자동 복원하지 않는다.1836년 기준으로 새로 조사한다."
+  },
+  "initial_countries": [
+    {"country": "일본", "reference_period": "1836Q1", "proposed_node_count": 12, "count_approved": false, "reason": "지역별 경제권과 막부·유력 번의 차이를 조선보다 약간 세분하되 모든 번을 독립 거점으로 만들지 않는다.", "nodes": null, "national_scores": null},
+    {"country": "프랑스", "reference_period": "1836Q1", "proposed_node_count": 12, "count_approved": false, "reason": "수도·공업권·농업권·항만 및 당시 실효 점유 해외지역을 묶어 관리한다.", "nodes": null, "national_scores": null},
+    {"country": "영국", "reference_period": "1836Q1", "proposed_node_count": 16, "count_approved": false, "reason": "아일랜드를 포함한 본토의 산업·항만 권역과 인도 등 해외 통치·교역 권역을 고려해 프랑스보다 많은 관리 단위를 제안한다.", "nodes": null, "national_scores": null},
+    {"country": "청나라", "reference_period": "1836Q1", "proposed_node_count": 40, "count_approved": false, "reason": "넓은 영토·인구·지역경제권을 고려해 여러 중심지를 분리하되 내지와 변경의 통치구조를 구분한다.", "nodes": null, "national_scores": null}
+  ],
+  "deferred_countries": [
+    {
+      "country": "미국",
+      "user_condition": "남북전쟁 이후에 등장하고 그 시점의 거점과 국정점수를 추정",
+      "registration_requires": "게임에서 남북전쟁의 종결과 실제 영토·정권·전후 상태 확인",
+      "proposed_activation_timing": "종결을 확인한 분기의 다음 분기",
+      "historical_reference": {"event_period": "1865Q2", "proposed_activation_period": "1865Q3", "basis": "1865년 봄~초여름 주요 지상군 항복을 실질적 종전 기준으로 삼는 제안. 모든 항복이나1866년 법적 종전 선언과 동일하지 않음."},
+      "timing_detail_approved": false,
+      "nodes": null,
+      "national_scores": null,
+      "estimate_now": false
+    },
+    {
+      "country": "독일제국",
+      "user_condition": "독일제국 형성 이후에 등장하고 그 시점의 거점과 국정점수를 추정",
+      "registration_requires": "게임에서 독일제국 성립과 실제 통일 범위·정권·영토 확인",
+      "proposed_activation_timing": "성립을 확인한 분기의 다음 분기",
+      "historical_reference": {"event_date": "1871-01-18", "event_period": "1871Q1", "proposed_activation_period": "1871Q2", "basis": "베르사유에서의 독일제국 선포를 대표 사건으로 삼는 제안."},
+      "timing_detail_approved": false,
+      "nodes": null,
+      "national_scores": null,
+      "estimate_now": false
+    }
+  ],
+  "registration_policy": "역사 기준 연도가 와도 자동 등록하지 않는다. 게임에서 종전·통일이 지연되거나 결과가 달라지면 실제 상태를 기준으로 그때 조사·추정한다. 등록 전의 미국·독일권은 역사 배경의 존재와 완전한 거점·수치 관리 대상으로서의 등장을 구분하며 국가 수치를 미리 만들지 않는다.",
+  "sources": [
+    {"title": "미 국립공원관리청: 애퍼매턱스 이후 항복", "url": "https://www.nps.gov/apco/learn/historyculture/surrender-events-after-appomattox.htm", "supports": "미국 종전의 실질적 전투 종결과 후속 항복·법적 선언 구분"},
+    {"title": "베르사유궁: 독일제국 선포", "url": "https://en.chateauversailles.fr/discover/history/key-dates/proclamation-german-empire-1871", "supports": "1871년1월18일 제국 선포"},
+    {"title": "맨체스터대학: 도쿠가와 일본의 지역 통치", "url": "https://www.digitalexhibitions.manchester.ac.uk/s/travels-in-japan/page/an-interconnected-country", "supports": "다수 번의 통치구조를 게임 관리거점과 구분"},
+    {"title": "프랑스 군사박물관: 알제리의 제한 점령", "url": "https://www.musee-armee.fr/ExpositionAlgerie/the-end-of-the-ottoman-regency-and-the-limited-occupation-of-algeria.html", "supports": "1830년대 프랑스의 알제리 점유를 후대 전역 지배와 구분"}
+  ],
+  "runtime_applied": false
+}
