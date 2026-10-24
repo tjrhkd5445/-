@@ -913,7 +913,13 @@
         "보건": 5
       },
       "overseas_score_status": "이번 사용자 요청으로 추정 갱신",
-      "individual_overseas_nodes_created": false
+      "individual_overseas_nodes_created": false,
+      "central_scores": {
+        "육군": 300,
+        "해군": 150,
+        "외교": 240
+      },
+      "central_score_source": "1836외교군종추정.json"
     },
     {
       "country": "프랑스",
@@ -1817,7 +1823,13 @@
         "보건": 35
       },
       "overseas_score_status": "이번 사용자 요청으로 추정 갱신",
-      "individual_overseas_nodes_created": false
+      "individual_overseas_nodes_created": false,
+      "central_scores": {
+        "육군": 1100,
+        "해군": 900,
+        "외교": 1000
+      },
+      "central_score_source": "1836외교군종추정.json"
     },
     {
       "country": "영국",
@@ -2821,7 +2833,13 @@
         "보건": 300
       },
       "overseas_score_status": "이번 사용자 요청으로 추정 갱신",
-      "individual_overseas_nodes_created": false
+      "individual_overseas_nodes_created": false,
+      "central_scores": {
+        "육군": 1000,
+        "해군": 1400,
+        "외교": 1400
+      },
+      "central_score_source": "1836외교군종추정.json"
     },
     {
       "country": "청나라",
@@ -4615,7 +4633,13 @@
         "보건": 0
       },
       "overseas_score_status": "이번 사용자 요청으로 추정 갱신",
-      "individual_overseas_nodes_created": false
+      "individual_overseas_nodes_created": false,
+      "central_scores": {
+        "육군": 650,
+        "해군": 240,
+        "외교": 650
+      },
+      "central_score_source": "1836외교군종추정.json"
     }
   ],
   "deferred_countries": [
@@ -4845,5 +4869,6 @@
     "estimate_limit": "범위 목록은 겹침 방지를 위한 관리 목록이며 개별영토 점수는 없다.합산점수와국가간비율은 사료에서 산출한 정량 통계가 아닌 낮은 확신도의 설계 추정.해외영토 민심±60%,다른분야±40% 검토폭은 통계적 신뢰구간 아님.",
     "1936_china_assumption": "만주(관동주 제외본체)·러허·지둥·관동주·대만·펑후를 중국이 보유.일본에서는 제외.다른 국가의 영토 변화는1936년 초 기준.",
     "1936_ireland": "아일랜드 자유국은 사용자 확인에 따라 영국 통합권역에서 제외."
-  }
+  },
+  "central_score_policy": "중앙외교/육군/해군은1836외교군종추정.json참조·거점10분야totals와분리"
 }
