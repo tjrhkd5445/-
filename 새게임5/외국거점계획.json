@@ -7,15 +7,327 @@
     "unit": "도시와 배후지역 또는 광역 관리 권역",
     "node_count_is_power": false,
     "comparison": "조선 한성+8도9개를 기준으로 인구·영토·경제권·행정 및 관리 부담을 고려한다. 국력은 거점 수가 아니라 실제 기반과 국정 수준으로 결정한다.",
-    "overseas": "영국·프랑스의 수는1836년 본토와 실제 통치·점유 중인 해외 권역을 함께 다루는 제안이다. 해외의 세부 배분은 미정이며 본국과 같은 통치·활용률로 자동 합산하지 않는다.",
+    "overseas": "영국은 사용자 지시에 따라그레이트브리튼 본토와아일랜드 전역만 포함하고 모든 해외 영토·식민지는 제외한다.프랑스의 이전 범위·12개안은 미확정 제안이며 이번 재산정에서 검증하지 않았다.",
     "historical_boundaries": "현대 국경·행정구역·식민지 지도를1836년에 소급하지 않는다. 일본의 에조치·류큐, 청의 변경, 영불의 해외지역은 당시 통치권과 실효통제를 확인한다.",
-    "previous_china_map": "이전 게임의 중국40개 전쟁 단계·기반 배치를 새 청나라 거점으로 자동 복원하지 않는다.1836년 기준으로 새로 조사한다."
+    "previous_china_map": "이전 중국40개라는 사용자 언급에 기대었던 청40개안을 철회.18성·수도·변경 구조에서27개 관리거점안을 새로 도출했으며 공식 행정구역 개수로 주장하지 않음."
   },
   "initial_countries": [
-    {"country": "일본", "reference_period": "1836Q1", "proposed_node_count": 12, "count_approved": false, "reason": "지역별 경제권과 막부·유력 번의 차이를 조선보다 약간 세분하되 모든 번을 독립 거점으로 만들지 않는다.", "nodes": null, "national_scores": null},
-    {"country": "프랑스", "reference_period": "1836Q1", "proposed_node_count": 12, "count_approved": false, "reason": "수도·공업권·농업권·항만 및 당시 실효 점유 해외지역을 묶어 관리한다.", "nodes": null, "national_scores": null},
-    {"country": "영국", "reference_period": "1836Q1", "proposed_node_count": 16, "count_approved": false, "reason": "아일랜드를 포함한 본토의 산업·항만 권역과 인도 등 해외 통치·교역 권역을 고려해 프랑스보다 많은 관리 단위를 제안한다.", "nodes": null, "national_scores": null},
-    {"country": "청나라", "reference_period": "1836Q1", "proposed_node_count": 40, "count_approved": false, "reason": "넓은 영토·인구·지역경제권을 고려해 여러 중심지를 분리하되 내지와 변경의 통치구조를 구분한다.", "nodes": null, "national_scores": null}
+    {
+      "country": "일본",
+      "reference_period": "1836Q1",
+      "proposed_node_count": 12,
+      "count_approved": false,
+      "reason": "지역별 경제권과 막부·유력 번의 차이를 조선보다 약간 세분하되 모든 번을 독립 거점으로 만들지 않는다.",
+      "nodes": null,
+      "national_scores": null
+    },
+    {
+      "country": "프랑스",
+      "reference_period": "1836Q1",
+      "proposed_node_count": 12,
+      "count_approved": false,
+      "reason": "수도·공업권·농업권·항만 및 당시 실효 점유 해외지역을 묶어 관리한다.",
+      "nodes": null,
+      "national_scores": null
+    },
+    {
+      "country": "영국",
+      "reference_period": "1836Q1",
+      "proposed_node_count": 13,
+      "count_approved": false,
+      "reason": "사용자 범위인 그레이트브리튼 본토와 아일랜드 전역만 포함.잉글랜드6+웨일스1+스코틀랜드2+아일랜드4.",
+      "nodes": [
+        {
+          "name": "런던·잉글랜드 남동부",
+          "group": "잉글랜드",
+          "basis": "런던의 중앙·금융 기능과 남동부 배후권. 중심도시만이 아닌 관리 권역.",
+          "boundary_note": "게임 관리권역 제안.1836년 카운티·읍·해안 귀속표는 아직 미확정."
+        },
+        {
+          "name": "이스트앵글리아",
+          "group": "잉글랜드",
+          "basis": "잉글랜드 동부의 농업·해안 권역.",
+          "boundary_note": "게임 관리권역 제안.1836년 카운티·읍·해안 귀속표는 아직 미확정."
+        },
+        {
+          "name": "잉글랜드 남서부",
+          "group": "잉글랜드",
+          "basis": "서부 항만과 남서부 배후지역.",
+          "boundary_note": "게임 관리권역 제안.1836년 카운티·읍·해안 귀속표는 아직 미확정."
+        },
+        {
+          "name": "미들랜즈",
+          "group": "잉글랜드",
+          "basis": "버밍엄 등 중부 공업·내륙 유통권.",
+          "boundary_note": "게임 관리권역 제안.1836년 카운티·읍·해안 귀속표는 아직 미확정."
+        },
+        {
+          "name": "잉글랜드 북서부",
+          "group": "잉글랜드",
+          "basis": "맨체스터·리버풀 등 공업·항만과 북서부 배후권.",
+          "boundary_note": "게임 관리권역 제안.1836년 카운티·읍·해안 귀속표는 아직 미확정."
+        },
+        {
+          "name": "요크셔·잉글랜드 북동부",
+          "group": "잉글랜드",
+          "basis": "요크셔와 북동부 탄전·항만·내륙 권역.",
+          "boundary_note": "게임 관리권역 제안.1836년 카운티·읍·해안 귀속표는 아직 미확정."
+        },
+        {
+          "name": "웨일스",
+          "group": "웨일스",
+          "basis": "웨일스의 공업·농촌을 함께 관리.",
+          "boundary_note": "게임 관리권역 제안.1836년 카운티·읍·해안 귀속표는 아직 미확정."
+        },
+        {
+          "name": "스코틀랜드 중남부",
+          "group": "스코틀랜드",
+          "basis": "에든버러·글래스고 등과 중남부 배후권.",
+          "boundary_note": "게임 관리권역 제안.1836년 카운티·읍·해안 귀속표는 아직 미확정."
+        },
+        {
+          "name": "스코틀랜드 북부",
+          "group": "스코틀랜드",
+          "basis": "고지대와 북부의 낮은 인구밀도·접근 여건을 구분.",
+          "boundary_note": "게임 관리권역 제안.1836년 카운티·읍·해안 귀속표는 아직 미확정."
+        },
+        {
+          "name": "얼스터",
+          "group": "아일랜드",
+          "basis": "전통 얼스터9개 카운티 권역. 후대 북아일랜드6개 카운티로 한정하지 않음.",
+          "boundary_note": "게임 관리권역 제안.1836년 카운티·읍·해안 귀속표는 아직 미확정."
+        },
+        {
+          "name": "렌스터",
+          "group": "아일랜드",
+          "basis": "더블린을 포함한 전통 동부 권역.",
+          "boundary_note": "게임 관리권역 제안.1836년 카운티·읍·해안 귀속표는 아직 미확정."
+        },
+        {
+          "name": "먼스터",
+          "group": "아일랜드",
+          "basis": "코크 등을 포함한 전통 남서부 권역.",
+          "boundary_note": "게임 관리권역 제안.1836년 카운티·읍·해안 귀속표는 아직 미확정."
+        },
+        {
+          "name": "코노트",
+          "group": "아일랜드",
+          "basis": "골웨이 등을 포함한 전통 서부 권역.",
+          "boundary_note": "게임 관리권역 제안.1836년 카운티·읍·해안 귀속표는 아직 미확정."
+        }
+      ],
+      "national_scores": null,
+      "detail_file": "1836영국청거점안.json",
+      "territorial_scope": "그레이트브리튼 본토(잉글랜드·스코틀랜드·웨일스)+아일랜드 전역",
+      "excluded_territories": [
+        "인도",
+        "캐나다",
+        "호주",
+        "케이프 등 아프리카 식민지",
+        "카리브해 식민지",
+        "기타 해외 영토·식민지"
+      ]
+    },
+    {
+      "country": "청나라",
+      "reference_period": "1836Q1",
+      "proposed_node_count": 27,
+      "count_approved": false,
+      "reason": "수도1+내지18성+동북3+몽골2+신장1+청해1+티베트1을 관리 단위로 제안.40개안은 근거 부족으로 철회.",
+      "nodes": [
+        {
+          "name": "베이징",
+          "historical_name": "北京",
+          "group": "수도",
+          "basis": "수도와 중앙기관 집중을 관리하기 위한 별도 게임 단위",
+          "boundary_note": "도성과 직접관리권을 직례 집계에서 분리. 세부 범위는 미확정."
+        },
+        {
+          "name": "직례",
+          "historical_name": "直隸",
+          "group": "내지18성",
+          "basis": "청의 내지 성제에 따른 관리 단위",
+          "boundary_note": "1836년 해당 성의 군현 귀속 기준. 현대 동명 성의 경계를 그대로 사용하지 않음. 베이징 별도 관리권은 중복 제외. 열하·찰하르 등 중첩 관할은 변경 지도와 대조 필요."
+        },
+        {
+          "name": "산둥",
+          "historical_name": "山東",
+          "group": "내지18성",
+          "basis": "청의 내지 성제에 따른 관리 단위",
+          "boundary_note": "1836년 해당 성의 군현 귀속 기준. 현대 동명 성의 경계를 그대로 사용하지 않음."
+        },
+        {
+          "name": "산시(산서)",
+          "historical_name": "山西",
+          "group": "내지18성",
+          "basis": "청의 내지 성제에 따른 관리 단위",
+          "boundary_note": "1836년 해당 성의 군현 귀속 기준. 현대 동명 성의 경계를 그대로 사용하지 않음."
+        },
+        {
+          "name": "허난",
+          "historical_name": "河南",
+          "group": "내지18성",
+          "basis": "청의 내지 성제에 따른 관리 단위",
+          "boundary_note": "1836년 해당 성의 군현 귀속 기준. 현대 동명 성의 경계를 그대로 사용하지 않음."
+        },
+        {
+          "name": "장쑤",
+          "historical_name": "江蘇",
+          "group": "내지18성",
+          "basis": "청의 내지 성제에 따른 관리 단위",
+          "boundary_note": "1836년 해당 성의 군현 귀속 기준. 현대 동명 성의 경계를 그대로 사용하지 않음."
+        },
+        {
+          "name": "안후이",
+          "historical_name": "安徽",
+          "group": "내지18성",
+          "basis": "청의 내지 성제에 따른 관리 단위",
+          "boundary_note": "1836년 해당 성의 군현 귀속 기준. 현대 동명 성의 경계를 그대로 사용하지 않음."
+        },
+        {
+          "name": "장시",
+          "historical_name": "江西",
+          "group": "내지18성",
+          "basis": "청의 내지 성제에 따른 관리 단위",
+          "boundary_note": "1836년 해당 성의 군현 귀속 기준. 현대 동명 성의 경계를 그대로 사용하지 않음."
+        },
+        {
+          "name": "저장",
+          "historical_name": "浙江",
+          "group": "내지18성",
+          "basis": "청의 내지 성제에 따른 관리 단위",
+          "boundary_note": "1836년 해당 성의 군현 귀속 기준. 현대 동명 성의 경계를 그대로 사용하지 않음."
+        },
+        {
+          "name": "푸젠",
+          "historical_name": "福建",
+          "group": "내지18성",
+          "basis": "청의 내지 성제에 따른 관리 단위",
+          "boundary_note": "1836년 해당 성의 군현 귀속 기준. 현대 동명 성의 경계를 그대로 사용하지 않음. 당시 푸젠 관할 대만부를 포함하되 청의 실효통치 범위와 미통치 산간을 구분. 대만 독립 성을 소급하지 않음."
+        },
+        {
+          "name": "후베이",
+          "historical_name": "湖北",
+          "group": "내지18성",
+          "basis": "청의 내지 성제에 따른 관리 단위",
+          "boundary_note": "1836년 해당 성의 군현 귀속 기준. 현대 동명 성의 경계를 그대로 사용하지 않음."
+        },
+        {
+          "name": "후난",
+          "historical_name": "湖南",
+          "group": "내지18성",
+          "basis": "청의 내지 성제에 따른 관리 단위",
+          "boundary_note": "1836년 해당 성의 군현 귀속 기준. 현대 동명 성의 경계를 그대로 사용하지 않음."
+        },
+        {
+          "name": "산시(섬서)",
+          "historical_name": "陝西",
+          "group": "내지18성",
+          "basis": "청의 내지 성제에 따른 관리 단위",
+          "boundary_note": "1836년 해당 성의 군현 귀속 기준. 현대 동명 성의 경계를 그대로 사용하지 않음."
+        },
+        {
+          "name": "간쑤",
+          "historical_name": "甘肅",
+          "group": "내지18성",
+          "basis": "청의 내지 성제에 따른 관리 단위",
+          "boundary_note": "1836년 해당 성의 군현 귀속 기준. 현대 동명 성의 경계를 그대로 사용하지 않음. 서녕부 등 성 관할 지역과 서녕대신의 청해 관할을 중복 집계하지 않음."
+        },
+        {
+          "name": "쓰촨",
+          "historical_name": "四川",
+          "group": "내지18성",
+          "basis": "청의 내지 성제에 따른 관리 단위",
+          "boundary_note": "1836년 해당 성의 군현 귀속 기준. 현대 동명 성의 경계를 그대로 사용하지 않음. 변경의 토사·기미 및 티베트와의 중첩은 실제 군현·지역 통치로 구분."
+        },
+        {
+          "name": "광둥",
+          "historical_name": "廣東",
+          "group": "내지18성",
+          "basis": "청의 내지 성제에 따른 관리 단위",
+          "boundary_note": "1836년 해당 성의 군현 귀속 기준. 현대 동명 성의 경계를 그대로 사용하지 않음. 하이난을 포함. 마카오의 특수한 포르투갈 거류·운영 관계를 별도 취급."
+        },
+        {
+          "name": "광시",
+          "historical_name": "廣西",
+          "group": "내지18성",
+          "basis": "청의 내지 성제에 따른 관리 단위",
+          "boundary_note": "1836년 해당 성의 군현 귀속 기준. 현대 동명 성의 경계를 그대로 사용하지 않음."
+        },
+        {
+          "name": "윈난",
+          "historical_name": "雲南",
+          "group": "내지18성",
+          "basis": "청의 내지 성제에 따른 관리 단위",
+          "boundary_note": "1836년 해당 성의 군현 귀속 기준. 현대 동명 성의 경계를 그대로 사용하지 않음. 변경의 토사·기미 및 티베트와의 중첩은 실제 군현·지역 통치로 구분."
+        },
+        {
+          "name": "구이저우",
+          "historical_name": "貴州",
+          "group": "내지18성",
+          "basis": "청의 내지 성제에 따른 관리 단위",
+          "boundary_note": "1836년 해당 성의 군현 귀속 기준. 현대 동명 성의 경계를 그대로 사용하지 않음."
+        },
+        {
+          "name": "성경",
+          "historical_name": "盛京",
+          "group": "동북3권역",
+          "basis": "성경장군 및 해당 지역 군정·민정의 특수 구조",
+          "boundary_note": "후대 랴오닝성 경계나 현대 선양시로 한정하지 않음. 몽골 기의 군정과 토지 통치 중첩은 별도 대조."
+        },
+        {
+          "name": "지린",
+          "historical_name": "吉林",
+          "group": "동북3권역",
+          "basis": "지린장군의 군정 관할",
+          "boundary_note": "1907년 성제 이전.1858·1860년 대러 조약 이후 경계를1836년에 소급하지 않음."
+        },
+        {
+          "name": "헤이룽장",
+          "historical_name": "黑龍江",
+          "group": "동북3권역",
+          "basis": "헤이룽장장군의 군정 관할",
+          "boundary_note": "1907년 성제 이전. 당시 아무르강 유역 등 관할은 현대 성경계와 구분."
+        },
+        {
+          "name": "내몽골",
+          "historical_name": "內蒙古",
+          "group": "몽골2권역",
+          "basis": "맹·기와 주둔 군정의 여러 관할을 합친 게임용 광역 단위",
+          "boundary_note": "역사상의 단일 성이 아님. 직례·산시·동북과의 토지·기 관할 중첩을 검토."
+        },
+        {
+          "name": "외몽골",
+          "historical_name": "外蒙古",
+          "group": "몽골2권역",
+          "basis": "울리아스타이·쿠룬·코브도 등의 통치 구조를 묶은 광역 단위",
+          "boundary_note": "역사상의 단일 성이 아니며 현대 몽골 국경의 단순 복제가 아님."
+        },
+        {
+          "name": "신장",
+          "historical_name": "新疆",
+          "group": "기타변경3권역",
+          "basis": "이리장군 등 관할과 남북부 지역을 묶은 게임용 단위",
+          "boundary_note": "1884년 신장 성 설치를 소급하지 않음. 남북부·현지 통치 차이는 하위 지역으로 보존."
+        },
+        {
+          "name": "청해",
+          "historical_name": "青海",
+          "group": "기타변경3권역",
+          "basis": "서녕대신의 청해 몽골·현지 집단 관할을 관리하는 단위",
+          "boundary_note": "1928년 설치된 현대 칭하이성 경계가 아님. 감숙 서녕부 등과의 중복 제거 필요."
+        },
+        {
+          "name": "티베트",
+          "historical_name": "西藏",
+          "group": "기타변경3권역",
+          "basis": "주장대신·라싸 정부·현지 통치관계를 구분하는 관리 단위",
+          "boundary_note": "현대 티베트자치구나 티베트 문화권 전체의 동일 지배를 가정하지 않음."
+        }
+      ],
+      "national_scores": null,
+      "detail_file": "1836영국청거점안.json"
+    }
   ],
   "deferred_countries": [
     {
@@ -23,7 +335,11 @@
       "user_condition": "남북전쟁 이후에 등장하고 그 시점의 거점과 국정점수를 추정",
       "registration_requires": "게임에서 남북전쟁의 종결과 실제 영토·정권·전후 상태 확인",
       "proposed_activation_timing": "종결을 확인한 분기의 다음 분기",
-      "historical_reference": {"event_period": "1865Q2", "proposed_activation_period": "1865Q3", "basis": "1865년 봄~초여름 주요 지상군 항복을 실질적 종전 기준으로 삼는 제안. 모든 항복이나1866년 법적 종전 선언과 동일하지 않음."},
+      "historical_reference": {
+        "event_period": "1865Q2",
+        "proposed_activation_period": "1865Q3",
+        "basis": "1865년 봄~초여름 주요 지상군 항복을 실질적 종전 기준으로 삼는 제안. 모든 항복이나1866년 법적 종전 선언과 동일하지 않음."
+      },
       "timing_detail_approved": false,
       "nodes": null,
       "national_scores": null,
@@ -34,7 +350,12 @@
       "user_condition": "독일제국 형성 이후에 등장하고 그 시점의 거점과 국정점수를 추정",
       "registration_requires": "게임에서 독일제국 성립과 실제 통일 범위·정권·영토 확인",
       "proposed_activation_timing": "성립을 확인한 분기의 다음 분기",
-      "historical_reference": {"event_date": "1871-01-18", "event_period": "1871Q1", "proposed_activation_period": "1871Q2", "basis": "베르사유에서의 독일제국 선포를 대표 사건으로 삼는 제안."},
+      "historical_reference": {
+        "event_date": "1871-01-18",
+        "event_period": "1871Q1",
+        "proposed_activation_period": "1871Q2",
+        "basis": "베르사유에서의 독일제국 선포를 대표 사건으로 삼는 제안."
+      },
       "timing_detail_approved": false,
       "nodes": null,
       "national_scores": null,
@@ -43,10 +364,78 @@
   ],
   "registration_policy": "역사 기준 연도가 와도 자동 등록하지 않는다. 게임에서 종전·통일이 지연되거나 결과가 달라지면 실제 상태를 기준으로 그때 조사·추정한다. 등록 전의 미국·독일권은 역사 배경의 존재와 완전한 거점·수치 관리 대상으로서의 등장을 구분하며 국가 수치를 미리 만들지 않는다.",
   "sources": [
-    {"title": "미 국립공원관리청: 애퍼매턱스 이후 항복", "url": "https://www.nps.gov/apco/learn/historyculture/surrender-events-after-appomattox.htm", "supports": "미국 종전의 실질적 전투 종결과 후속 항복·법적 선언 구분"},
-    {"title": "베르사유궁: 독일제국 선포", "url": "https://en.chateauversailles.fr/discover/history/key-dates/proclamation-german-empire-1871", "supports": "1871년1월18일 제국 선포"},
-    {"title": "맨체스터대학: 도쿠가와 일본의 지역 통치", "url": "https://www.digitalexhibitions.manchester.ac.uk/s/travels-in-japan/page/an-interconnected-country", "supports": "다수 번의 통치구조를 게임 관리거점과 구분"},
-    {"title": "프랑스 군사박물관: 알제리의 제한 점령", "url": "https://www.musee-armee.fr/ExpositionAlgerie/the-end-of-the-ottoman-regency-and-the-limited-occupation-of-algeria.html", "supports": "1830년대 프랑스의 알제리 점유를 후대 전역 지배와 구분"}
+    {
+      "title": "미 국립공원관리청: 애퍼매턱스 이후 항복",
+      "url": "https://www.nps.gov/apco/learn/historyculture/surrender-events-after-appomattox.htm",
+      "supports": "미국 종전의 실질적 전투 종결과 후속 항복·법적 선언 구분"
+    },
+    {
+      "title": "베르사유궁: 독일제국 선포",
+      "url": "https://en.chateauversailles.fr/discover/history/key-dates/proclamation-german-empire-1871",
+      "supports": "1871년1월18일 제국 선포"
+    },
+    {
+      "title": "맨체스터대학: 도쿠가와 일본의 지역 통치",
+      "url": "https://www.digitalexhibitions.manchester.ac.uk/s/travels-in-japan/page/an-interconnected-country",
+      "supports": "다수 번의 통치구조를 게임 관리거점과 구분"
+    },
+    {
+      "title": "프랑스 군사박물관: 알제리의 제한 점령",
+      "url": "https://www.musee-armee.fr/ExpositionAlgerie/the-end-of-the-ottoman-regency-and-the-limited-occupation-of-algeria.html",
+      "supports": "1830년대 프랑스의 알제리 점유를 후대 전역 지배와 구분"
+    },
+    {
+      "title": "중화문사망: 청의18성 구도",
+      "url": "https://www.qinghistory.cn/c/435/435206.shtml",
+      "supports": "7개 원성·11개 근성의18성 목록.27개는 사료 숫자가 아닌 별도 게임 설계 산식."
+    },
+    {
+      "title": "Cambridge History of Inner Asia: The Qing and Inner Asia",
+      "url": "https://www.cambridge.org/core/books/abs/cambridge-history-of-inner-asia/qing-and-inner-asia-16361800/F843687E97193ED212B2CF1BDEBA3357",
+      "supports": "몽골·신장·티베트 등 내지와 다른 변경 통치 구조"
+    },
+    {
+      "title": "중국사회과학망: 동북3장군 설치와 직능",
+      "url": "https://www.cssn.cn/skgz/bwyc/202407/t20240708_5763179.shtml",
+      "supports": "성경·지린·헤이룽장3장군 체계"
+    },
+    {
+      "title": "중국인민대학 청사연구소: 청해와 서녕대신",
+      "url": "https://iqh.ruc.edu.cn/old/qdzwgxyj/zwgx_yjqy/js/fe634367cc1b4060815133a40ce25706.htm",
+      "supports": "감숙 서녕부와 서녕대신의 청해 관할이 동일한 공간 단위가 아님"
+    },
+    {
+      "title": "청사연구: 청대 티베트 행정체계",
+      "url": "https://qsyj.ruc.edu.cn/EN/abstract/abstract1530.shtml",
+      "supports": "1751~1911년 현지 정부와 주장대신의 관계"
+    },
+    {
+      "title": "타이중시정부 역사 연혁",
+      "url": "https://www.taichung.gov.tw/8868/9945/10011/676408/post",
+      "supports": "1684년 푸젠 관할 대만부와 후대 대만 성 설치를 구분"
+    },
+    {
+      "title": "영국 하원도서관: 연합과 독립",
+      "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-10649/",
+      "supports": "1800년 연합법과1920년대 아일랜드 분할의 시차"
+    },
+    {
+      "title": "Tourism Ireland: 아일랜드 카운티와4개 지방",
+      "url": "https://www.ireland.com/help-and-advice/practical-information/irelands-counties-and-provinces/",
+      "supports": "얼스터·렌스터·먼스터·코노트4개 전통 지방. 현대 국가 경계를1836년에 소급하지 않음."
+    },
+    {
+      "title": "영국 국립기록원:19세기 산업도시",
+      "url": "https://www.nationalarchives.gov.uk/education/resources/victorian-industrial-towns/?show=all",
+      "supports": "공업도시와 항만의 지역적 차이.1842년 자료의 수치를1836년 값으로 사용하지 않음."
+    },
+    {
+      "title": "People’s History Museum: 초기 산업도시 맨체스터",
+      "url": "https://phm.org.uk/collection/labour-history-archive-study-centre/early-industrial-manchester/",
+      "supports": "산업혁명기 섬유·석탄·철 및1836년 공장 관련 자료"
+    }
   ],
-  "runtime_applied": false
+  "runtime_applied": false,
+  "revised_on": "2026-10-24",
+  "revised_detail_file": "1836영국청거점안.json"
 }
