@@ -93,32 +93,6 @@ def effect_text(value, targets):
     return re.sub(pattern,lambda m:'**'+m.group(0)+'**',text)
 
 
-def choice_effects(choice, state=None):
-    targets=[]
-    for t in choice['growth_targets']:
-        location=state['countries'][t['country']]['nodes'][t['node_id']]['name'] if state is not None and t['scope']=='node' else '중앙' if t['scope']=='central' else t.get('node_id','')
-        targets.append((location,t['score']))
-    disclosure=choice['disclosure']
-    lines=[effect_text(choice['expected_effect'],targets)]
-    if targets:
-        lines.append('성장 대상: '+'; '.join(fill('growth_target',location=esc(location),score=esc(score)) for location,score in targets))
-    lines.append('성장 대상·근거: '+effect_text('; '.join(disclosure['targets']) or '없음',targets))
-    if choice['mode']=='project':lines.append('착수 비용·기간과 완료 성장보상은 별도 판정. 완료 보상구간은 할인/증가 후 실제 착수확정기간(거점수 배수 전)에 따름')
-    execution={'choice':'선택안 집행','none':'미집행','winner':'최종 상대안 집행'}
-    for row in disclosure['rows']:
-        direct='; '.join(row['direct']) or '직접효과 없음'
-        growth='; '.join(row['growth']) or '성장효과 없음'
-        detail=row['grade']+': '+growth+' · '+direct
-        if choice['mode']=='project':
-            detail+=' · 착수 시 현금 '+g.format_score(row['cash'])+' / '+str(row['duration'])+'분기'
-            if row['start_direct']:detail+=' · 착수효과 '+ '; '.join(row['start_direct'])
-        else:detail+=' · 기본 집행비 '+g.format_score(row['cash'])
-        detail+=' · '+execution[row['execution']]
-        lines.append(effect_text(detail,targets))
-    if disclosure.get('attitude'):lines.append(esc(disclosure['attitude']))
-    return '<br>'.join(lines)
-
-
 def compact_effects(s,c):
     targets=[]
     for t in c['growth_targets']:

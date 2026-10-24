@@ -20,7 +20,7 @@ def apply_node_change(score, raw_change, carry=0):
     before, raw, remainder = map(signed_number, (score, raw_change, carry))
     if before < 0 or not -1 < remainder < 1:
         raise ValueError('점수는0이상·잔여의 절댓값은1미만')
-    rule = json.loads(Path(__file__).with_name('성장규칙.json').read_text())
+    rule = json.loads(Path(__file__).with_name('구성장규칙.json').read_text())
     factor = next(Decimal(b['factor']) for b in reversed(rule['legacy_bands']) if before >= b['min'])
     total = raw * factor + remainder
     delta = total.to_integral_value(rounding=ROUND_DOWN)

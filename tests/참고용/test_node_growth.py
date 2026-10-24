@@ -3,7 +3,7 @@ from decimal import Decimal as D
 from pathlib import Path
 import unittest
 
-spec=importlib.util.spec_from_file_location('growth', Path(__file__).resolve().parents[1]/'새게임5/성장감쇠.py')
+spec=importlib.util.spec_from_file_location('growth', Path(__file__).resolve().parents[2]/'새게임5/참고자료/구규칙/성장감쇠.py')
 g=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(g)
 
