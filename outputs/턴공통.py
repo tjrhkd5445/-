@@ -139,7 +139,8 @@ def validate_events(state,events,required_fields=None):
                 if e['interaction_type']=='actual_opposition' and not c.get('failure_execution'):raise ValueError('장기 실패집행 공개 필요')
         if e.get('event_kind')=='history':
             from 역사후보조회 import candidates
-            valid={x['id'] for x in candidates(state['period']['year'],state['period']['quarter'])}
+            # 연간 검토 후보는 발생분기를 확정하기 전에는 실제 사건으로 편성하지 않는다.
+            valid={x['id'] for x in candidates(state['period']['year'],state['period']['quarter'],include_annual_review=False)}
             if e.get('history_candidate_id') not in valid:raise ValueError('해당분기 등록 역사후보만 사용 가능')
         topic=e.get('topic_key',e['title'])
         resolved=state.get('resolved_topics',[])
