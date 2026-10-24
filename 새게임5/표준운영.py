@@ -796,11 +796,15 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             if c in s['attitudes']:change_direct(s,{'kind':'attitude','country':c,'delta':delta,'reason':'공개한 외교 행동 효과'},changes,deferred)
             else:deferred.append({'kind':'외교태도','reason':'미수교·관계값 미등록 유지','country':c})
         register_component(s,actual,outcome,event_id,changes)
+        reported_bonus=copy.deepcopy(event['bonuses'][str(choice_number)])
+        if extra_budget:reported_bonus['parts']['추가예산']=extra_budget
+        if royal:reported_bonus['parts']['왕권보정']=tier(s['countries']['조선']['central']['왕권'])
+        reported_bonus['total']=our_bonus
         record={'id':event_id,'kind':'event','quarter':s['quarter_index'],'reporter_id':event['reporter_id'],'title':event['title'],
                 'speech':event['result_speech'][outcome],'choice':choice_number,'adopted':actual['number'] if execution!='none' else None,
                 'grade':outcome,'player_die':pd,'player_bonus':our_bonus,'player_final':player_final,
                 'adjustment':POLICY['judgment']['difficulty'][event['difficulty']], 'opponent':opponent,'opponents':opponents,'opponent_name':opponent_name,'margin':margin,
-                'bonuses':event['bonuses'][str(choice_number)],'opponent_bonuses':event['bonuses'][str(opponent['choice'])] if opponent['choice'] else event['opponent_bonus'],
+                'bonuses':reported_bonus,'opponent_bonuses':event['bonuses'][str(opponent['choice'])] if opponent['choice'] else event['opponent_bonus'],
                 'cash_before':before_cash,'cash_after':s['cash'],'extra_budget':extra_budget,'extra_budget_cost':budget_cost,'changes':changes,'deferred':deferred}
         event['status']='resolved';s['results'].append(record)
     return atomic(state,'resolve:'+event_id,action)
