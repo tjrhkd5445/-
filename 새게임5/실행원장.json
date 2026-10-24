@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 14,
+  "revision": 15,
   "quarter_index": 0,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -2364,16 +2364,6 @@
           "completion_field_ids": [
             28
           ],
-          "completion_basis": {
-            "country": "조선",
-            "fields": [
-              "기술",
-              "교육"
-            ],
-            "attitude_countries": [],
-            "modifier_reviews": [],
-            "policy_id": "1836q1-충청도-28-3"
-          },
           "completion_effects_by_grade": {
             "초실패": [],
             "대실패": [],
@@ -2479,18 +2469,38 @@
       "completion_dc": 11,
       "completion_bonus": {
         "parts": {
-          "조선 기술": 2,
-          "조선 교육": 2,
-          "왕권파": 2
+          "군수개발·지원 역량": 0
         },
         "excluded": [],
-        "total": 6,
+        "total": 0,
         "source_field_id": 28,
         "automatic_modifier_ids": [],
-        "applied_modifier_ids": []
+        "applied_modifier_ids": [],
+        "rule": "field-only"
       },
       "start_grade": "실패",
-      "rules_hash": "88f0cbd2b3217a0d7270fa95601a3eaf9d4aecc7fed738ca79cd1e0d9d077567"
+      "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc",
+      "rule_migrations": [
+        {
+          "kind": "field-only-completion",
+          "previous": {
+            "bonus": {
+              "parts": {
+                "조선 기술": 2,
+                "조선 교육": 2,
+                "왕권파": 2
+              },
+              "excluded": [],
+              "total": 6,
+              "source_field_id": 28,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": []
+            },
+            "rules_hash": "88f0cbd2b3217a0d7270fa95601a3eaf9d4aecc7fed738ca79cd1e0d9d077567"
+          },
+          "quarter": 0
+        }
+      ]
     }
   },
   "events": {
@@ -4922,6 +4932,11 @@
       "id": "record-declared-royal-bonus-without-reroll",
       "quarter": 0,
       "revision": 14
+    },
+    {
+      "id": "activate-field-only-completion",
+      "quarter": 0,
+      "revision": 15
     }
   ],
   "settlements": [],
@@ -6368,5 +6383,6 @@
       "requested_at": 0,
       "source": "player_request"
     }
-  ]
+  ],
+  "completion_rule_version": 1
 }

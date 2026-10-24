@@ -94,7 +94,7 @@ def fresh_state(seed=None):
             'opportunities':[],'offered_opportunities':[],'selected_opportunities':[],
             'draws':{},'transactions':[],'settlements':[],'results':[],
             'quarter_opening':None,'started':False,'active_wars':[],
-            'central_growth_version':1,'central_growth_start':0,'central_opening':None,'central_growth_accrual':{},'central_growth_audit':[]}
+            'completion_rule_version':1,'central_growth_version':1,'central_growth_start':0,'central_opening':None,'central_growth_accrual':{},'central_growth_audit':[]}
     refresh_views(state)
     return state
 
@@ -493,9 +493,7 @@ def validate_choice(s,c,event):
     comp=c['component_spec']
     require(c['basis'].get('policy_id',c['policy_id'])==c['policy_id'],'판정 선택지정책ID 불일치')
     c['basis']['policy_id']=c['policy_id']
-    if c['mode']=='project':
-        require(c['project_spec']['completion_basis'].get('policy_id',c['policy_id'])==c['policy_id'],'완료 선택지정책ID 불일치')
-        c['project_spec']['completion_basis']['policy_id']=c['policy_id']
+    if c['mode']=='project':require('completion_basis' not in c['project_spec'],'완료판정 국정/파벌/태도/기타 보정 입력 금지·출처 분야 역량만 자동 합산')
     if 'action_field_id' in c:require(c['action_field_id']==comp['field_id'],'선택지 출처분야와 경험 귀속 불일치')
     require(comp['field_id'] in event['field_ids'] and all(text(comp.get(k)) for k in ('success_name','failure_name')),'초등급 보정치 귀속/내용 누락')
     require(all(text(c.get(k)) for k in ('title','speech','expected_effect')),'선택지 제목/대사/예상효과 누락')
@@ -531,7 +529,7 @@ def validate_choice(s,c,event):
         require(set(spec['completion_effects_by_grade'])==set(GRADES) and set(spec['result_speech'])==set(GRADES),'완료 등급별 효과/대사 누락')
         for effects in spec['completion_effects_by_grade'].values():
             for e in effects:validate_direct(s,e)
-        basis(s,spec['completion_basis'],spec['completion_field_ids'],person_id=c['proposer_id'],experience_field_ids=[c['component_spec']['field_id']])
+        completion_basis(s,c)
     return p
 
 
@@ -609,7 +607,7 @@ def publish_event(state,event):
                 country=record['opponent']['country'];kind=c['foreign_action']
                 c['disclosure']['attitude']=country+' 태도: '+('미수교·미등록 유지' if country not in s['attitudes'] else '성패와 무관 -1' if kind=='강경' else '성공 이상 +1 / 실패 이하 0' if kind=='협상' else '변화 없음')
             record['bonuses'][str(c['number'])]=basis(s,c['basis'],record['field_ids'],person_id=c['proposer_id'],experience_field_ids=[c['component_spec']['field_id']])
-            if c['mode']=='project':record['completion_bonuses'][str(c['number'])]=basis(s,c['project_spec']['completion_basis'],c['project_spec']['completion_field_ids'],person_id=c['proposer_id'],experience_field_ids=[c['component_spec']['field_id']])
+            if c['mode']=='project':record['completion_bonuses'][str(c['number'])]=completion_basis(s,c)
             for t in c['growth_targets']:
                 s['offered_opportunities'].append({'event_id':record['id'],'choice':c['number'],'quarter':s['quarter_index'],**copy.deepcopy(t)})
         if record['type']=='policy_competition':
@@ -810,13 +808,52 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
     return atomic(state,'resolve:'+event_id,action)
 
 
+def completion_basis(s,choice):
+    """완료 시점의 출처 분야 등록역량만 자동 합산. 국정/파벌/태도/기타 없음."""
+    country=choice['basis']['country'];field=choice['component_spec']['field_id']
+    require(country in s['countries'] and field in LINKS.FIELDS,'완료 출처 국가/분야 오류')
+    require(field!=31 or s['aviation_introduced'],'도입 전 항공 완료판정 금지')
+    items=[m for m in s['modifiers'] if m.get('country','조선')==country and m['field_id']==field]
+    ids=[m['id'] for m in items];require(len(ids)==len(set(ids)),'분야 역량ID 중복')
+    parts={m['name']+' ['+m['id']+']':m['modifier'] for m in items}
+    if not parts:parts={LINKS.FIELDS[field]['name']+' 역량':0}
+    return {'parts':parts,'excluded':[],'total':sum(parts.values()),'source_field_id':field,
+            'automatic_modifier_ids':ids,'applied_modifier_ids':ids,'rule':'field-only'}
+
+
+def activate_completion_rule(state):
+    """승인된 완료식 변경만 적용. 완료 결과·착수 비용/기간·선택·주사위는 보존."""
+    def action(s):
+        require(s.get('completion_rule_version')!=1,'이미 새 완료식 활성화됨')
+        for project in s['projects'].values():
+            if project['status']!='active':continue
+            old={'bonus':copy.deepcopy(project['completion_bonus']),'rules_hash':project['rules_hash']}
+            project.setdefault('rule_migrations',[]).append({'kind':'field-only-completion','previous':old,'quarter':s['quarter_index']})
+            project['choice']['project_spec'].pop('completion_basis',None)
+            project['completion_bonus']=completion_basis(s,project['choice'])
+            project['rules_hash']=rules_hash()
+        for event in s['events'].values():
+            if event['status']!='published':continue
+            require(digest({k:v for k,v in event.items() if k not in ('status','disclosure_hash')})==event['disclosure_hash'],'기공개 사건 변조·완료식 갱신 중단')
+            for c in event['choices']:
+                if c['mode']=='project':
+                    c['project_spec'].pop('completion_basis',None)
+                    event['completion_bonuses'][str(c['number'])]=completion_basis(s,c)
+            event['rules_hash']=rules_hash()
+            event['disclosure_hash']=digest({k:v for k,v in event.items() if k not in ('status','disclosure_hash')})
+        s['completion_rule_version']=1
+    return atomic(state,'activate-field-only-completion',action)
+
+
 def complete_project(state,project_id,*,condition_met,reason):
     def action(s):
         require(s['phase']=='open' and type(condition_met) is bool and text(reason),'완료조건 판정과 근거 필요')
         p=s['projects'][project_id]
         require(p['status']=='active' and p['due']<=s['quarter_index'],'미완료시점/이미정산 사업')
         require(p['rules_hash']==rules_hash(),'착수 이후 완료 규정 변경·저장조건 재검수 필요')
-        d=roll(s,project_id+':completion',20);final=d+p['completion_bonus']['total'];margin=final-p['completion_dc']
+        bonus=completion_basis(s,p['choice'])
+        d=roll(s,project_id+':completion',20);final=d+bonus['total'];margin=final-p['completion_dc']
+        p['completion_bonus']=copy.deepcopy(bonus)
         outcome=grade(margin,False) if condition_met else '실패'
         changes=[];deferred=[];c=p['choice']
         # 완료 직접효과와 착수 직접효과를 구분하여 같은 현금/피해를 두 번 지급하지 않는다.
@@ -825,7 +862,7 @@ def complete_project(state,project_id,*,condition_met,reason):
         register_component(s,c,outcome,project_id+':completion',changes)
         p['status']='completed' if outcome in SUCCESS else 'failed';p['completion_grade']=outcome
         s['results'].append({'id':project_id,'kind':'completion','quarter':s['quarter_index'],'reporter_id':p['reporter_id'],'title':p['title'],
-                             'speech':c['project_spec']['result_speech'][outcome],'grade':outcome,'die':d,'bonus':p['completion_bonus'],'dc':p['completion_dc'],
+                             'speech':c['project_spec']['result_speech'][outcome],'grade':outcome,'die':d,'bonus':bonus,'dc':p['completion_dc'],
                              'margin':margin,'final':final,'condition_met':condition_met,'condition_reason':reason,'status':p['status'],'changes':changes,'deferred':deferred})
     return atomic(state,'complete:'+project_id,action)
 
@@ -896,7 +933,7 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-central'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-central','activate-completion'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     args=parser.parse_args();p=safe_path(args.state)
     import fcntl
@@ -908,7 +945,8 @@ def main():
         else:
             state=read_state(p);before=state['revision']
             payload=json.loads(safe_path(args.input).read_text()) if args.input else None
-            if args.command=='activate-central':state=activate_central_growth(state)
+            if args.command=='activate-completion':state=activate_completion_rule(state)
+            elif args.command=='activate-central':state=activate_central_growth(state)
             elif args.command=='request-modifier':state=request_modifier(state,payload)
             elif args.command=='begin':state=begin_quarter(state)
             elif args.command=='plan':state=plan_quarter(state,payload)

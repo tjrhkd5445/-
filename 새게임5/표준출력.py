@@ -119,6 +119,7 @@ def event_block(s,event):
         cost='현금 **'+g.format_score(c['cash_cost'])+'** × 참여거점 **'+str(c['disclosure']['participant_count'])+'개**'
         if c['mode']=='project':
             spec=c['project_spec'];cost+=' · 기간 **'+str(spec['duration']['base'])+'분기** × 참여거점수'
+            cost+=' · 완료: D20+분야 역량 / DC **'+str(spec['completion_dc'])+'**'
         effect=compact_effects(s,c)
         if c['disclosure'].get('attitude'):effect+=' · '+esc(c['disclosure']['attitude'])
         effect+='<br>'+fill('critical_experience',success=esc(c['component_spec']['success_name']),failure=esc(c['component_spec']['failure_name']))
@@ -135,6 +136,7 @@ def event_block(s,event):
 def result_block(record):
     if record['kind']=='completion':
         judgment=fill('comparison_nonopposed',die_sides=20,player_die=record['die'],player_bonus=record['bonus']['total'],adjustment='',player_final=record['final'],dc=record['dc'],margin=record['margin'],grade=record['grade'])
+        judgment+='<br>완료 보정: '+bonus_text(record['bonus'])
         judgment+='<br>완료조건: '+esc(record['condition_reason'])
         if not record['condition_met']:judgment+='<br>완료조건 불성립으로 실패 확정·위 주사위는 참고값'
         return fill('completion',project=esc(record['title']),grade=record['grade'],speech=esc(record['speech']),judgment=judgment,status=record['status'],changes=changes_text(record))
