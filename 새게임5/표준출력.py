@@ -33,9 +33,17 @@ def person_heading(s,ident):
 
 
 def bonus_text(b, *, bold=False):
-    if bold:
-        return ' + '.join(esc(k)+' **'+f'{int(v):+d}'+'**' for k,v in b['parts'].items())+' = **'+f'{b["total"]:+d}'+'**'
-    return ' + '.join(esc(k)+' '+f'{int(v):+d}' for k,v in b['parts'].items())+' = '+str(b['total'])
+    """이름만 표시하고 중복방지용 parts 키/적용ID는 내부에 보존한다."""
+    ids=set(b.get('applied_modifier_ids',[]))|set(b.get('automatic_modifier_ids',[]))
+    def label(key):
+        for ident in ids:
+            suffix=' ['+ident+']'
+            if key.endswith(suffix):return key[:-len(suffix)]
+        # 이전 원장 중 적용ID 목록이 없는 보정 키도 호환한다.
+        return re.sub(r' \[(?:joseon[0-9]+-modifier-[0-9]+|[^\[\]\r\n]*:component)\]$','',key)
+    def value(v):return '**'+f'{int(v):+d}'+'**' if bold else f'{int(v):+d}'
+    total='**'+f'{b["total"]:+d}'+'**' if bold else str(b['total'])
+    return ' + '.join(esc(label(k))+' '+value(v) for k,v in b['parts'].items())+' = '+total
 
 
 def quarter_label(index):return str(1836+index//4)+'년 '+str(index%4+1)+'분기'
