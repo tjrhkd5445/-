@@ -1,4 +1,8 @@
-"""성장2안 읽기 전용 계산. 턴 진행/원장/중복정산 관리는 하지 않는다."""
+"""성장2안 참고 계산. 실제 성장 정산은 매년1분기(아직 미연결).
+
+grow_quarter는 종전 분기환산의 읽기 전용 도구이며 실제 분기점수 갱신에 사용 금지.
+턴 진행/원장/중복정산 관리는 하지 않는다.
+"""
 import json
 from decimal import Decimal, InvalidOperation, localcontext
 from pathlib import Path

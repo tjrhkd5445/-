@@ -87,7 +87,7 @@
   },
   "effect_duration_quarters": 40,
   "effect_start": "판정/사업 완료 다음 분기",
-  "quarter_formula": "분기후 점수=분기전 점수*(1+연간 성장률)^(1/4)",
+  "quarter_formula": "종전분기환산참고식:(1+연간성장률)^(1/4);실제점수성장기록은매년1분기만·연중기간반영세부는제안단계",
   "precision": "십진 소수 유지·국가 합계는 거점 실제 점수 합산·정수 절삭 없음",
   "attenuation": false,
   "judgment_basis": "판정보정은 국가 합계 유지",
@@ -228,5 +228,28 @@
     "recommendations_only": true,
     "disclosure": "선택전실제대상/범위/성과표공개·판정국정조합과보상분야를자동동일시하지않음",
     "scope": "거점10분야는기존2안·중앙별도점수는별도규칙"
+  },
+  "settlement_schedule": {
+    "status": "사용자확정",
+    "countries": "조선·등장한외국",
+    "fields": "거점10국정분야",
+    "frequency": "매년1분기1회",
+    "quarterly_score_posting": false,
+    "rate_policy": "기본연성장률·분야별성과보정수치유지",
+    "partial_year_method": "연중효과시작/만료·영토취득의기간반영세부는제안단계",
+    "initial_year_method": "첫정산대상기간/초기연도처리는제안단계",
+    "runtime_applied": false
+  },
+  "central_growth_status": {
+    "status": "사용자지시로잠시보류",
+    "scores": [
+      "왕권",
+      "외교",
+      "육군",
+      "해군",
+      "공군"
+    ],
+    "scope": "성장설계/정산연결은보류·현재초기점수/성장추천경로유지·신규성과수치자동생성없음",
+    "existing_rules": "기존왕권/군종규칙을폐기하거나새수치로대체한것아님"
   }
 }
