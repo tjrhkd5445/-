@@ -58,7 +58,7 @@
     "legacy_state_is_initial_state": false,
     "pending": [
       "가상 국왕의 이름·즉위 경위·섭정 여부. 파벌 점수20/45/35는 확정",
-      "기존 사업/성장 규칙을 거점 원장에 적용할 때의 감쇠 기준·잔여/복수거점 처리 확정",
+      "분야 선정 세부·원성과표 및 잔여/복수거점의 턴 처리 연결(감쇠 기준은 거점별로 확정)",
       "승인 함종 계수를 사용할 해군 전력차 보정 단위와 조선/외국 함선 성능 반영",
       "시설/모집/건조/복구의 비용·기간·생산 배분",
       "초기 거점별 부대 배치와 지방 방어 최소 병력",
@@ -324,8 +324,21 @@
   },
   "project_growth_discussion": {
     "preference": "즉시/장기사업 비용·기간·성과주사위·증감 감쇠는 기존 규칙 유지 희망",
-    "status": "원본 확인 완료·거점 적용 세부 검토 중",
-    "attenuation_basis": "국가 합계/거점 중 사용자 미확정",
-    "unchanged_approvals": "복수거점 비용/기간 각각N배와 명시보정 항목당±1 규칙은 유지"
-  }
+    "status": "거점 기준 증감 감쇠 사용자 확정·기존 사업/성과표 연결 세부 정리 중",
+    "attenuation_basis": "효과 대상 거점의 해당 분야 점수",
+    "unchanged_approvals": "복수거점 비용/기간 각각N배와 명시보정 항목당±1 규칙은 유지",
+    "growth_rule_file": "성장규칙.json"
+  },
+  "historical_reference_files": [
+    {
+      "period": "1936Q1",
+      "reference_date": "1936-01-01",
+      "file": "1936열강거점추정.json",
+      "document": "1936열강거점추정.md",
+      "csv": "1936열강거점점수표.csv",
+      "worldline": "실제 역사 별도 비교",
+      "apply_to_initial_state": false,
+      "override_deferred_country_conditions": false
+    }
+  ]
 }
