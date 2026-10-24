@@ -3,11 +3,11 @@
 import argparse,copy,json,os,secrets,tempfile
 from contextlib import contextmanager
 from pathlib import Path
-from 게임자료 import load,save,digest,RecoveryRequired
+from 게임자료 import ROOT,load,save,digest,RecoveryRequired
 from 턴공통 import Draws,next_period,period_label,state_fingerprint,current_work_items,automatic_settlements,cleanup_retention,validate_events,validate_actions,evaluate_case
 
 class TurnProcessor:
-    def __init__(self,root=None):self.root=Path(root) if root else Path(__file__).resolve().parent
+    def __init__(self,root=None):self.root=Path(root) if root else ROOT
     def load(self):return load(self.root/'현재 사용 폴더'/'판정기준.json')
     def save(self,state):save(state,self.root/'현재 사용 폴더'/'판정기준.json')
     @contextmanager

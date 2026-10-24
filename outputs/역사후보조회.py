@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """등록된 해당 분기 역사 후보만 조회. 네트워크·임의 보충·원장 수정 없음."""
-import argparse,json
+import argparse,json,sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'규정집'/'이전게임참고'/'실행코드'))
 from 게임자료 import RecoveryRequired
 
 REGISTRY=Path(__file__).resolve().parent/'역사사건-1836Q1-1945Q4.json'

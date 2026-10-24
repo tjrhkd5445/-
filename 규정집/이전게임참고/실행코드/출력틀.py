@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from string import Template
 
-TEMPLATE_FILE=Path(__file__).resolve().parent/'현재 사용 폴더'/'출력틀.json'
+TEMPLATE_FILE=Path(__file__).resolve().parents[1]/'문서'/'현재 사용 폴더'/'출력틀.json'
 TEMPLATES=json.loads(TEMPLATE_FILE.read_text(encoding='utf-8'))['templates']
 
 def fill(template_name,**values):

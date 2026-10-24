@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[3]/'이전게임보관자료'/'outputs'
 STATE=ROOT/'현재 사용 폴더'/'판정기준.json'
 
 class RecoveryRequired(ValueError):

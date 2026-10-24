@@ -3,6 +3,7 @@ from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'규정집'/'이전게임참고'/'실행코드'))
 sys.path.insert(0,str(ROOT/'outputs'))
 from 게임자료 import RecoveryRequired
 from 역사후보조회 import candidates,REGISTRY
@@ -50,7 +51,7 @@ class HistoryRegistry(unittest.TestCase):
 
     def test_engine_rejects_annual_review_as_quarterly_event(self):
         from 턴공통 import validate_events
-        state=json.loads((ROOT/'outputs/판정기준.json').read_text())
+        state=json.loads((ROOT/'이전게임보관자료/outputs/판정기준.json').read_text())
         event=copy.deepcopy(next(e for e in state['current_events'] if e.get('event_kind')=='history'))
         event.pop('capacity_contract',None)
         state['period'].update(year=1836,quarter=1)
@@ -95,12 +96,12 @@ class HistoryRegistry(unittest.TestCase):
             with self.assertRaises(RecoveryRequired):candidates(1836,1,path=p)
 
     def test_legacy_path_special_registry_and_current_policy(self):
-        legacy=ROOT/'outputs/역사사건-1912Q2-1945Q4.json'
+        legacy=ROOT/'이전게임보관자료/outputs/역사사건-1912Q2-1945Q4.json'
         self.assertEqual(legacy.resolve(),REGISTRY.resolve())
         special=json.loads((ROOT/'outputs/1차세계대전-특별역사사전자료.json').read_text())
         self.assertEqual(special['registry_file'],REGISTRY.name);self.assertTrue(special['event_ids'])
         self.assertTrue(all(eid in self.events and 1914<=self.events[eid]['year']<=1918 for eid in special['event_ids']))
-        state=json.loads((ROOT/'outputs/판정기준.json').read_text());policy=state['rules']['history_candidate_registry']
+        state=json.loads((ROOT/'이전게임보관자료/outputs/판정기준.json').read_text());policy=state['rules']['history_candidate_registry']
         self.assertEqual(policy['start'],'1836Q1');self.assertEqual(policy['candidate_count'],len(self.events))
         self.assertFalse(policy['runtime_network']);self.assertTrue(policy['registered_candidates_only']);self.assertFalse(policy['next_turn_advanced'])
 
