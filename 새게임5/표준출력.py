@@ -172,6 +172,10 @@ def render_report(s):
     project_text='\n\n'+fill('project_table',rows='\n'.join('| '+esc(p['title'])+' | 진행 중 | '+str(1836+p['due']//4)+'년 '+str(p['due']%4+1)+'분기 |' for p in projects)) if projects else ''
     report=fill('start',turn=q+1,year=year,quarter=quarter,cash=g.format_score(s['cash']),reserve='미정' if s['reserve'] is None else g.format_score(s['reserve']),projects=project_text,completions=completion_text,periodic=periodic_text,events=events)
     if not s['started']:report+='\n\n준비 원장입니다. 첫 분기를 개시하거나 사건을 편성하지 않았습니다.'
+    pending=[r for r in s.get('special_events',[]) if r['status']=='queued' and r['quarter']==q+1]
+    if pending:
+        message='<br>'.join('**'+esc(quarter_label(r['quarter']))+' · '+esc(r['title'])+'** — 건설 방안과 비용·기간을 선택할 특별사건으로 편성합니다.' for r in pending)
+        report+='\n\n'+fill('notice',title='다음 분기 특별사건',message=message)
     return report
 
 

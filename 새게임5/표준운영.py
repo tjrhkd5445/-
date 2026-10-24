@@ -35,6 +35,7 @@ GROWTH=dependency('성장률계산')
 FINANCE=dependency('정산계산')
 LINKS=dependency('사건성장연결')
 POLICY=load('운영표준.json')
+SPECIAL=dependency('특별사건')
 COST_POLICY=load('비용난이도기준.json')
 LOCAL=tuple(GROWTH.RULE['fields'])
 
@@ -315,7 +316,7 @@ def plan_quarter(state,reviews):
             used.add(node);slots.append({'id':f'q{s["quarter_index"]}-slot-{len(slots)+1}','kind':'regional','node_id':node,'field_ids':rng.sample(eligible,3),'history_id':None})
         if not central:slots.append({'id':f'q{s["quarter_index"]}-slot-{len(slots)+1}','kind':'central','node_id':None,'field_ids':rng.sample(eligible,3),'history_id':None})
         require(len(slots)==4,'3거점+1중앙 편성 불일치')
-        s['schedule']=slots
+        s['schedule']=SPECIAL.attach_slots(s,slots)
     return atomic(state,'plan',action)
 
 
@@ -746,9 +747,10 @@ def complete_project(state,project_id,*,condition_met,reason):
 
 def close_quarter(state):
     def action(s):
-        require(s['phase']=='open' and len(s['schedule'])==4,'편성/분기 단계 오류')
+        require(s['phase']=='open','편성/분기 단계 오류')
+        expected=SPECIAL.expected_slots(s)
         events=[e for e in s['events'].values() if e['quarter']==s['quarter_index']]
-        require(len(events)==4 and all(e['status']=='resolved' for e in events),'공개/판정 누락 사건')
+        require(len(events)==expected and all(e['status']=='resolved' for e in events),'공개/판정 누락 사건')
         require(not any(p['status']=='active' and p['due']<=s['quarter_index'] for p in s['projects'].values()),'장기 완료검증 누락')
         require(not s['active_wars'],'전비/전쟁 처리 미연결 상태로 분기 종료 불가')
         q=s['quarter_index'];year,_=period(s)
@@ -764,6 +766,7 @@ def close_quarter(state):
                         ctx.prec=40;delta=num(value)*rate/4
                     entry['delta']=num(entry['delta'])+delta;entry['quarters'].append(q)
                     s['growth_audit'].append({'year':year,'quarter':q,'country':country,'node_id':ident,'field':field,'opening_score':value,'annual_rate':rate,'accrued':delta})
+        SPECIAL.finish_quarter(s)
         s['quarter_index']+=1;s['phase']='ready';s['quarter_opening']=None
     return atomic(state,'close',action)
 
