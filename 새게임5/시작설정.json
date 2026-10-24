@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scenario_id": "new-game-5-joseon-1836",
   "confirmed_on": "2026-10-24",
-  "status": "시작 조건 확정·초기 자료 설정 중",
+  "status": "1836Q1 시작 전·최신 확정 규칙 반영",
   "country": "조선",
   "start_period": {
     "turn": 1,
@@ -58,10 +58,10 @@
     "legacy_state_is_initial_state": false,
     "pending": [
       "가상국왕신상·준비금·상비/예비/해병/거점별배치의미정설정",
-      "중앙성장사용자보류",
       "해군전력차/전통군선성능및방어자전쟁지속력규칙",
       "신규군사생산/모집/시설·복구비용과기술해금/영토이관전용처리",
-      "100년최종사업배율·실패·비용포함게임균형검증"
+      "100년최종사업배율·실패·비용포함게임균형검증",
+      "공군최초조직점수·외국공군도입후기준률"
     ],
     "standard_pipeline_ready": true,
     "engine_scope": "일반사건/장기/연간성장/재정표준경로구현·전쟁등전체게임엔진은미완료"
@@ -90,7 +90,7 @@
     "status": "사용자 승인 초기 거점점수"
   },
   "foreign_country_plan": {
-    "file": "외국거점계획.json",
+    "file": "참고자료/설계근거/외국거점계획.json",
     "initial_node_counts": "일본13·프랑스13·영국14·청28(각 해외영토1개 포함)",
     "deferred_estimation": {
       "미국": "남북전쟁 이후 등장 시점에 거점·국정점수 추정",
@@ -251,7 +251,7 @@
       "actual_opposition": "공개한 실제 국내·외 상대의 요구·행동·저항과 대항한다.",
       "execution_is_separate_nonopposed_type": false,
       "scope": "일반 사건의 두 유형을 확정한다. 장기사업 완료·전쟁 등 특수 처리의 기존 예외를 이번 지시로 변경하지 않는다.",
-      "remaining": "정책경쟁패배는최종상대안집행+실패등급효과만으로표준화·현재중앙성장보류·전쟁/생산별도"
+      "remaining": "정책경쟁패배는최종상대안집행+실패등급효과만으로표준화·중앙성장연결·전쟁/생산별도"
     },
     "national_score_application": {
       "status": "사용자 확정",
@@ -349,15 +349,17 @@
     "opportunity_file": "성장기회규칙.json",
     "foreign_rate_file": "외국성장률.json",
     "settlement": "조선·외국거점10분야는직전연도분을매년1분기정산·첫정산1837Q1·분기노출기록만수행",
-    "central_growth_status": "사용자지시로잠시보류"
+    "central_growth_status": "중앙성장규칙.json에따라운영연결",
+    "central_growth_rule_file": "중앙성장규칙.json",
+    "foreign_central_rate_file": "외국중앙성장률.json"
   },
   "historical_reference_files": [
     {
       "period": "1936Q1",
       "reference_date": "1936-01-01",
-      "file": "1936열강거점추정.json",
-      "document": "1936열강거점추정.md",
-      "csv": "1936열강거점점수표.csv",
+      "file": "참고자료/1936비교/1936열강거점추정.json",
+      "document": "참고자료/1936비교/1936열강거점추정.md",
+      "csv": "참고자료/1936비교/1936열강거점점수표.csv",
       "worldline": "1936년 실제 지역경제 참고+중국 미점령·대만/펑후/관동주/만주 중국 귀속 가정",
       "apply_to_initial_state": false,
       "override_deferred_country_conditions": false,
@@ -391,7 +393,8 @@
         "외교": 1400
       }
     },
-    "runtime_applied": false
+    "runtime_applied": false,
+    "growth_file": "외국중앙성장률.json"
   },
   "standard_operations": {
     "module": "표준운영.py",
@@ -403,6 +406,6 @@
     "scoreboard": "점수표.md",
     "report": "보고서.md",
     "manifest": "출력검수.json",
-    "scope": "초기원장준비·아직분기개시/선택/추첨없음"
+    "scope": "초기원장준비·분기개시/선택/추첨/특별사건예약없음"
   }
 }

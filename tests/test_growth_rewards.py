@@ -22,20 +22,9 @@ class RewardTests(unittest.TestCase):
             self.assertEqual(D(effect['annual_pp']),D(g.RULE['fields']['산업'][grade]))
         effect=g.make_effect('x','a','산업','대성공',0,reward_kind='장기7이상',die_result=1)
         self.assertEqual(D(effect['annual_pp']),D('4.588'))
-        self.assertEqual(g.grow_quarter(100,'a','산업',1,[effect])['annual_rate'],D('.05588'))
         with self.assertRaises(ValueError):g.reward_multiplier('성공','장기1~3',0)
         with self.assertRaises(ValueError):g.reward_multiplier('성공','장기1~3')
         with self.assertRaises(ValueError):g.reward_multiplier('성공','무료즉시',extra_burden=2)
-
-    def test_opportunity_failure_and_duplicate_targets(self):
-        target={'node_id':'a','field':'산업'}
-        record={'opportunity_id':'p-complete','grade':'실패','targets':[target,target]}
-        self.assertEqual(g.opportunity_counts([record])[('a','산업')],{'opportunities':1,'successes':0})
-        with self.assertRaises(ValueError):g.opportunity_counts([record,record])
-        priorities=g.opportunity_priorities(['a','b'],[record])
-        self.assertEqual(len(priorities),20)
-        self.assertEqual(priorities[0]['opportunities'],0)
-        self.assertEqual(priorities[-1]['opportunities'],1)
 
     def test_foreign_rate_reconstructs_common_sample_not_territory_acquisition(self):
         foreign=json.loads((ROOT/'새게임5/외국성장률.json').read_text())

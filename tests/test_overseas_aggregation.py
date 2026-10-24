@@ -8,7 +8,7 @@ import unittest
 ROOT=Path(__file__).resolve().parents[1]/'새게임5'
 
 def load(year):
-    return json.loads((ROOT/f'{year}열강거점추정.json').read_text())
+    return json.loads(((ROOT/'참고자료/1936비교' if year==1936 else ROOT)/f'{year}열강거점추정.json').read_text())
 
 
 class OverseasTests(unittest.TestCase):
@@ -27,7 +27,7 @@ class OverseasTests(unittest.TestCase):
     def test_totals_and_csv_include_aggregate_exactly_once(self):
         for year in [1836,1936]:
             d=load(year)
-            with (ROOT/f'{year}열강거점점수표.csv').open() as fp:rows=list(csv.DictReader(fp))
+            with ((ROOT/'참고자료/1936비교' if year==1936 else ROOT)/f'{year}열강거점점수표.csv').open() as fp:rows=list(csv.DictReader(fp))
             for c in d['countries']:
                 group=[r for r in rows if r['국가']==c['country']]
                 self.assertEqual(len(group),c['node_count'])

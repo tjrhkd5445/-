@@ -1,13 +1,10 @@
-"""성장2안 참고 계산. 실제 성장 정산은 매년1분기(아직 미연결).
-
-grow_quarter는 종전 분기환산의 읽기 전용 도구이며 실제 분기점수 갱신에 사용 금지.
-턴 진행/원장/중복정산 관리는 하지 않는다.
-"""
+"""운영용 성장 보정·보상배율·표시 계산. 실제 연간 정산은 표준운영.py에서 처리한다."""
 import json
 from decimal import Decimal, InvalidOperation, localcontext
 from pathlib import Path
 
 RULE = json.loads(Path(__file__).with_name('성장규칙.json').read_text())
+CENTRAL_RULE = json.loads(Path(__file__).with_name('중앙성장규칙.json').read_text())
 
 
 def number(value):
@@ -25,41 +22,16 @@ def number(value):
 def make_effect(source_id, node_id, field, grade, completion_quarter, *,
                 reward_kind="유료즉시", die_result=None, extra_burden="1"):
     """분기번호는 연속정수. 같은 사업 갱신은 호출자가 기존 효과를 교체해야 한다."""
-    if not source_id or not node_id or type(completion_quarter) is not int:
+    central=field in CENTRAL_RULE['scores']
+    if not source_id or (not central and not node_id) or (central and node_id is not None) or type(completion_quarter) is not int:
         raise ValueError('사업/거점ID 및 정수 분기 필요')
-    pp = number(RULE['fields'][field][grade])
+    pp = number(CENTRAL_RULE['grade_annual_pp'][grade] if central else RULE['fields'][field][grade])
     multiplier = reward_multiplier(grade, reward_kind, die_result, extra_burden)
     pp = str(pp*multiplier)
     return dict(source_id=source_id, node_id=node_id, field=field,
-                annual_pp=pp, start=completion_quarter+1,
-                end=completion_quarter+1+RULE['effect_duration_quarters'])
+                scope='central' if central else 'node', annual_pp=pp, start=completion_quarter+1,
+                end=completion_quarter+1+(CENTRAL_RULE['effect_duration_quarters'] if central else RULE['effect_duration_quarters']))
 
-
-def grow_quarter(score, node_id, field, quarter, effects=(), base_rate=None):
-    """end 분기는 제외. 같은 사업의 겹친 효과는 오류로 처리(이중 지급 방지)."""
-    before = number(score)
-    if before < 0 or type(quarter) is not int or field not in RULE['fields']:
-        raise ValueError('유효한 점수/분야/분기 필요')
-    annual = number(RULE['base_annual_rate'] if base_rate is None else base_rate)
-    seen = set()
-    for effect in effects:
-        if effect['node_id'] != node_id or effect['field'] != field:
-            continue
-        if type(effect['start']) is not int or type(effect['end']) is not int or effect['start'] >= effect['end']:
-            raise ValueError('효과 기간 오류')
-        if effect['start'] <= quarter < effect['end']:
-            if effect['source_id'] in seen:
-                raise ValueError('동일 사업 효과 중복·기존 효과 교체 필요')
-            seen.add(effect['source_id'])
-            annual += number(effect['annual_pp'])/100
-    if annual <= -1:
-        raise ValueError('연간 성장률 -100% 이하 처리 미정')
-    with localcontext() as ctx:
-        ctx.prec = 40
-        factor = (1+annual) ** Decimal('0.25')
-        after = before*factor
-        return dict(before=before, annual_rate=annual, quarterly_rate=factor-1,
-                    after=after, actual_change=after-before)
 
 
 def format_score(value, *, change=False):
@@ -109,34 +81,9 @@ def foreign_base_rate(country, field):
     raise ValueError('등장 시 별도 추정할 국가·기준률 없음')
 
 
-def opportunity_counts(records):
-    """실제 성과판정 기록만 입력. 원장 저장/사건 편성은 호출자 담당."""
-    seen, result = set(), {}
-    for record in records:
-        ident = record['opportunity_id']
-        if not ident or ident in seen:
-            raise ValueError('성장 기회ID 중복/누락')
-        seen.add(ident)
-        grade = record['grade']
-        if grade not in next(iter(RULE['fields'].values())):
-            raise ValueError('결과 등급 오류')
-        targets = set()
-        for target in record['targets']:
-            key = (target['node_id'], target['field'])
-            if not key[0] or key[1] not in RULE['fields']:
-                raise ValueError('거점/분야 오류')
-            targets.add(key)
-        for key in targets:
-            counts = result.setdefault(key, {'opportunities':0,'successes':0})
-            counts['opportunities'] += 1
-            counts['successes'] += int(grade in ('성공','대성공','초성공'))
-    return result
-
-
-def opportunity_priorities(node_ids, records):
-    """0회인 분야도 포함한 검토 목록. 사건 추첨/역사 슬롯은 변경하지 않는다."""
-    counts = opportunity_counts(records)
-    return sorted((dict(node_id=node, field=field,
-                        **counts.get((node,field), {'opportunities':0,'successes':0}))
-                   for node in node_ids for field in RULE['fields']),
-                  key=lambda row:(row['opportunities'],row['successes'],row['node_id'],row['field']))
+def foreign_central_base_rate(country, field):
+    data=json.loads(Path(__file__).with_name('외국중앙성장률.json').read_text())
+    for c in data['countries']:
+        if c['country']==country and field in c['fields']:
+            return number(c['fields'][field]['annual_rate'])
+    raise ValueError('해당 외국 중앙점수 기준률 미정·자동 생성 금지')
