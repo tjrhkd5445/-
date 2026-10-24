@@ -53,3 +53,20 @@ def grow_quarter(score, node_id, field, quarter, effects=(), base_rate=None):
         after = before*factor
         return dict(before=before, annual_rate=annual, quarterly_rate=factor-1,
                     after=after, actual_change=after-before)
+
+
+def format_score(value, *, change=False):
+    """표시 전용: 내부값은 변경하지 않고 소수 둘째 자리 사사오입."""
+    from decimal import ROUND_HALF_UP
+    value = number(value)
+    if change and 0 < abs(value) < Decimal('0.005'):
+        return ('+' if value > 0 else '−') + '0.01 미만'
+    with localcontext() as ctx:
+        ctx.prec = max(40, value.adjusted()+4)
+        rounded = value.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+    if rounded == 0:
+        rounded = abs(rounded)
+    text = f'{abs(rounded):,.2f}'
+    if rounded < 0:
+        return '−'+text
+    return ('+' if change and rounded > 0 else '')+text
