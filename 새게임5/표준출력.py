@@ -188,6 +188,16 @@ def render_report(s):
     result_rows=[fill('row',reporter=report_person(s,r['reporter_id']),content=result_block(r,s)) for r in report_results(s) if r['quarter']==q and r['kind']!='completion' and (not s.get('report_result_ids') or r['id'] in s['report_result_ids'])]
     completion_text='\n\n'+fill('table',title='판정·성과',rows='\n'.join(result_rows)) if result_rows else ''
     rows=[fill('row',reporter=report_person(s,e['reporter_id']),content=event_block(s,e)) for e in s['events'].values() if e['quarter']==q and e['status']=='published']
+    for draft in s.get('event_drafts',[]):
+        if draft['quarter']!=q or draft['status']!='awaiting_player_free_action':continue
+        if draft.get('choices'):
+            content=event_block(s,draft)
+            proposer=s['people'][draft['third_choice_proposer_id']]
+            content+='<br><br>**3. '+esc(proposer['name']+' '+proposer['office'])+'**<br>（내용 공란 — 사용자 담판·자유행동 대기）'
+        else:
+            content='**'+esc(draft['title'])+'**<br><br>“'+esc(draft['speech'])+'”<br><br>**실제 상대:** '+esc(draft['opponent_name'])+'<br>**사용자 자유행동 대기 — 선택지는 제시하지 않습니다.**'
+        content+='<br><br>**논의 중 · 자유행동을 채운 뒤 전체안을 확정하며 아직 판정하지 않습니다.**'
+        rows.append(fill('row',reporter=report_person(s,draft['reporter_id']),content=content))
     events='\n\n'+fill('table',title='사건·선택지',rows='\n'.join(rows)) if rows else ''
     projects=[p for p in s['projects'].values() if p['status']=='active']
     project_text='\n\n'+fill('project_table',rows='\n'.join('| '+esc(p['title'])+' | 진행 중 | '+str(1836+p['due']//4)+'년 '+str(p['due']%4+1)+'분기 |' for p in projects)) if projects else ''
