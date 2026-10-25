@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 23,
+  "revision": 28,
   "quarter_index": 1,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -1289,7 +1289,7 @@
       }
     }
   },
-  "cash": "21.00",
+  "cash": "13.00",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -1310,9 +1310,9 @@
     "청나라": 65
   },
   "factions": {
-    "왕권파": "21",
+    "왕권파": "22",
     "안동김씨파": "45",
-    "풍양조씨파": "34"
+    "풍양조씨파": "33"
   },
   "people": {
     "person-00-prime-minister-1": {
@@ -2255,7 +2255,7 @@
     }
   ],
   "aviation_introduced": false,
-  "royal_used": false,
+  "royal_used": true,
   "effects": [
     {
       "source_id": "1836q1-한성-14-1",
@@ -2285,6 +2285,36 @@
       "annual_pp": "0.3900",
       "start": 1,
       "end": 41,
+      "country": "조선"
+    },
+    {
+      "source_id": "1836q2-joseon-node-04-17-3",
+      "node_id": "joseon-node-04",
+      "field": "교통·통신",
+      "scope": "node",
+      "annual_pp": "1.9600",
+      "start": 2,
+      "end": 42,
+      "country": "조선"
+    },
+    {
+      "source_id": "1836q2-joseon-node-05-17-3",
+      "node_id": "joseon-node-05",
+      "field": "교통·통신",
+      "scope": "node",
+      "annual_pp": "0.4900",
+      "start": 2,
+      "end": 42,
+      "country": "조선"
+    },
+    {
+      "source_id": "1836q2-joseon-node-06-27-2",
+      "node_id": "joseon-node-06",
+      "field": "행정",
+      "scope": "node",
+      "annual_pp": "-0.39",
+      "start": 2,
+      "end": 42,
       "country": "조선"
     }
   ],
@@ -2502,6 +2532,199 @@
           "quarter": 0
         }
       ]
+    },
+    "1836q2-event-5:project": {
+      "id": "1836q2-event-5:project",
+      "source_event": "1836q2-event-5",
+      "title": "공동 작업동과 기존 생산도구 중심 건설",
+      "choice": {
+        "number": 1,
+        "proposer_id": "person-04-agriculture-commerce-minister-5",
+        "title": "공동 작업동과 기존 생산도구 중심 건설",
+        "speech": "공동 작업동과 기존 수공업 도구·자재 보관소를 마련하여 한성의 산업 기반을 다지겠사옵니다. 증기기관이나 근대 제철 기술은 포함하지 않겠사옵니다.",
+        "expected_effect": "공동 작업동과 기존 수공업 도구·자재 보관소를 마련하여 한성의 산업 기반을 다지겠사옵니다. 증기기관이나 근대 제철 기술은 포함하지 않겠사옵니다.",
+        "expected_effect_short": "한성 산업 기반 강화.",
+        "policy_id": "1836q2-joseon-node-01-16-1",
+        "action_field_id": 16,
+        "mode": "project",
+        "cost_profile": "통합사업",
+        "cash_cost": "4.00",
+        "reward_kind": "유료즉시",
+        "extra_burden": "1",
+        "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다.",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "산업",
+            "상업"
+          ],
+          "attitude_countries": [],
+          "modifier_reviews": [],
+          "policy_id": "1836q2-joseon-node-01-16-1"
+        },
+        "growth_targets": [
+          {
+            "country": "조선",
+            "scope": "node",
+            "score": "산업",
+            "reason": "공동 작업동과 기존 수공업 도구·자재 보관소를 마련하여 한성의 산업 기반을 다지겠사옵니다. 증기기관이나 근대 제철 기술은 포함하지 않겠사옵니다.",
+            "node_id": "joseon-node-01"
+          }
+        ],
+        "execution_by_grade": {
+          "초실패": "winner",
+          "대실패": "winner",
+          "실패": "winner",
+          "성공": "choice",
+          "대성공": "choice",
+          "초성공": "choice"
+        },
+        "effects_by_grade": {
+          "초실패": [],
+          "대실패": [],
+          "실패": [],
+          "성공": [],
+          "대성공": [],
+          "초성공": []
+        },
+        "component_spec": {
+          "field_id": 16,
+          "success_name": "공동 작업동과 기존 생산도구 중심 건설 경험",
+          "failure_name": "공동 작업동과 기존 생산도구 중심 건설의 혼선"
+        },
+        "project_spec": {
+          "completion_difficulty": "보통",
+          "completion_dc": 11,
+          "completion_condition": "공동 작업동·자재 보관소·기존 생산도구를 갖추고 담당 관청이 인수했는지 확인",
+          "completion_field_ids": [
+            16
+          ],
+          "completion_effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "result_speech": {
+            "초실패": "공동 작업동과 기존 생산도구 중심 건설의 초실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "대실패": "공동 작업동과 기존 생산도구 중심 건설의 대실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "실패": "공동 작업동과 기존 생산도구 중심 건설의 실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "성공": "공동 작업동과 기존 생산도구 중심 건설의 성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "대성공": "공동 작업동과 기존 생산도구 중심 건설의 대성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "초성공": "공동 작업동과 기존 생산도구 중심 건설의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
+          },
+          "cash": {
+            "min": "3.00",
+            "base": "4.00",
+            "max": "6.00"
+          },
+          "duration": {
+            "min": 3,
+            "base": 4,
+            "max": 6
+          }
+        },
+        "economy_multiplier": "1.00",
+        "base_cash_cost": 4,
+        "disclosure": {
+          "participant_count": 1,
+          "rows": [
+            {
+              "grade": "초실패",
+              "growth": [
+                "조선 한성 산업 −2.96%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "winner",
+              "cash": "4.00",
+              "duration": 6
+            },
+            {
+              "grade": "대실패",
+              "growth": [
+                "조선 한성 산업 −0.74%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "winner",
+              "cash": "4.00",
+              "duration": 5
+            },
+            {
+              "grade": "실패",
+              "growth": [
+                "조선 한성 산업 0.00%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "winner",
+              "cash": "4.00",
+              "duration": 4
+            },
+            {
+              "grade": "성공",
+              "growth": [
+                "조선 한성 산업 +0.78~+1.11%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "4.00",
+              "duration": 4
+            },
+            {
+              "grade": "대성공",
+              "growth": [
+                "조선 한성 산업 +3.11~+4.44%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "4.00",
+              "duration": 3
+            },
+            {
+              "grade": "초성공",
+              "growth": [
+                "조선 한성 산업 +5.44~+7.77%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "3.00",
+              "duration": 3
+            }
+          ],
+          "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+          "targets": [
+            "조선 한성 산업 (공동 작업동과 기존 수공업 도구·자재 보관소를 마련하여 한성의 산업 기반을 다지겠사옵니다. 증기기관이나 근대 제철 기술은 포함하지 않겠사옵니다.)"
+          ]
+        },
+        "reward_duration": 5
+      },
+      "reporter_id": "person-04-agriculture-commerce-minister-5",
+      "started": 1,
+      "due": 6,
+      "status": "active",
+      "paid": "4.00",
+      "duration": 5,
+      "completion_dc": 11,
+      "completion_bonus": {
+        "parts": {
+          "산업·자원·에너지 역량": 0
+        },
+        "excluded": [],
+        "total": 0,
+        "source_field_id": 16,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "rule": "field-only"
+      },
+      "start_grade": "대실패",
+      "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc"
     }
   },
   "events": {
@@ -4934,7 +5157,7 @@
         "초성공": "전라도 · 포구와 배후 마을의 물자 이동의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
       },
       "quarter": 1,
-      "status": "published",
+      "status": "resolved",
       "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc",
       "bonuses": {
         "1": {
@@ -5409,7 +5632,7 @@
         "초성공": "경상도 · 대외 왕래와 지방 동원·수송의 정비의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
       },
       "quarter": 1,
-      "status": "published",
+      "status": "resolved",
       "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc",
       "bonuses": {
         "1": {
@@ -5892,7 +6115,7 @@
         "초성공": "강원도 · 산간 관청의 자금·군역·수비 업무의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
       },
       "quarter": 1,
-      "status": "published",
+      "status": "resolved",
       "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc",
       "bonuses": {
         "1": {
@@ -6363,7 +6586,7 @@
         "초성공": "중앙 · 관청 공지와 작업장 안전·집행 점검의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
       },
       "quarter": 1,
-      "status": "published",
+      "status": "resolved",
       "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc",
       "bonuses": {
         "1": {
@@ -6936,7 +7159,7 @@
         "초성공": "특별 · 한성 대공방 건설의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
       },
       "quarter": 1,
-      "status": "published",
+      "status": "resolved",
       "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc",
       "bonuses": {
         "1": {
@@ -19456,6 +19679,66 @@
           "reason": "한성의 인적 왕래 확인·보고 양식을 정비해 행정 업무의 일관성을 높인다."
         }
       ]
+    },
+    {
+      "opportunity_id": "1836q2-event-1:immediate",
+      "quarter": 1,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "교통·통신",
+          "reason": "기존 포구의 진입로와 짐 인계 지점을 보수해 육로와 수로의 연결을 개선하겠사옵니다.",
+          "node_id": "joseon-node-04"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "1836q2-event-2:immediate",
+      "quarter": 1,
+      "grade": "성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "교통·통신",
+          "reason": "기존 장시와 나루 사이의 길과 운송 인계 절차를 정비하여 물자 이동을 개선하겠사옵니다.",
+          "node_id": "joseon-node-05"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "1836q2-event-3:immediate",
+      "quarter": 1,
+      "grade": "대실패",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "행정",
+          "reason": "기존 군역 담당자에게 명부 작성과 보급 인계 절차를 교육하여 지방 행정 업무를 다지겠사옵니다.",
+          "node_id": "joseon-node-06"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "1836q2-event-4:immediate",
+      "quarter": 1,
+      "grade": "실패",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "산업",
+          "reason": "진행 중인 관청 수선 업무의 공구와 자재 인계 기준을 정리하여 한성의 작업 기반을 개선하겠사옵니다.",
+          "node_id": "joseon-node-01"
+        }
+      ]
     }
   ],
   "offered_opportunities": [
@@ -19783,6 +20066,75 @@
           "reason": "한성의 인적 왕래 확인·보고 양식을 정비해 행정 업무의 일관성을 높인다."
         }
       ]
+    },
+    {
+      "event_id": "1836q2-event-1",
+      "quarter": 1,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "교통·통신",
+          "reason": "기존 포구의 진입로와 짐 인계 지점을 보수해 육로와 수로의 연결을 개선하겠사옵니다.",
+          "node_id": "joseon-node-04"
+        }
+      ]
+    },
+    {
+      "event_id": "1836q2-event-2",
+      "quarter": 1,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "교통·통신",
+          "reason": "기존 장시와 나루 사이의 길과 운송 인계 절차를 정비하여 물자 이동을 개선하겠사옵니다.",
+          "node_id": "joseon-node-05"
+        }
+      ]
+    },
+    {
+      "event_id": "1836q2-event-3",
+      "quarter": 1,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "score": "육군",
+          "reason": "기존 주둔군으로 산길 경계와 연락 훈련을 시행하여 육군의 운용 역량을 높이겠사옵니다. 병력과 무기는 늘리지 않겠사옵니다."
+        }
+      ]
+    },
+    {
+      "event_id": "1836q2-event-4",
+      "quarter": 1,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "행정",
+          "reason": "관청의 공지와 정정 사항을 같은 양식으로 게시하고 전달 기록을 남겨 한성 행정의 일관성을 높이겠사옵니다.",
+          "node_id": "joseon-node-01"
+        }
+      ]
+    },
+    {
+      "event_id": "1836q2-event-5",
+      "quarter": 1,
+      "stage": "start",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "기술",
+          "reason": "견본 작업동과 실습 공간을 지어 기존 도구의 치수·수리법을 기록하고 장인을 교육하여 한성의 기술 기반을 다지겠사옵니다. 새 무기나 외국 기술을 자동 획득하지 않겠사옵니다.",
+          "node_id": "joseon-node-01"
+        }
+      ]
     }
   ],
   "draws": {
@@ -19841,6 +20193,78 @@
     "1836q1-central-seohak:faction": {
       "sides": 1,
       "value": 1
+    },
+    "1836q2-event-1:choice:3": {
+      "sides": 10,
+      "value": 6
+    },
+    "1836q2-event-1:choice:1": {
+      "sides": 10,
+      "value": 3
+    },
+    "1836q2-event-1:choice:2": {
+      "sides": 10,
+      "value": 6
+    },
+    "1836q2-event-1:faction": {
+      "sides": 2,
+      "value": 2
+    },
+    "1836q2-event-2:choice:3": {
+      "sides": 10,
+      "value": 9
+    },
+    "1836q2-event-2:choice:1": {
+      "sides": 10,
+      "value": 7
+    },
+    "1836q2-event-2:choice:2": {
+      "sides": 10,
+      "value": 7
+    },
+    "1836q2-event-2:faction": {
+      "sides": 1,
+      "value": 1
+    },
+    "1836q2-event-3:choice:3": {
+      "sides": 10,
+      "value": 5
+    },
+    "1836q2-event-3:choice:1": {
+      "sides": 10,
+      "value": 1
+    },
+    "1836q2-event-3:choice:2": {
+      "sides": 10,
+      "value": 10
+    },
+    "1836q2-event-4:choice:1": {
+      "sides": 10,
+      "value": 4
+    },
+    "1836q2-event-4:choice:2": {
+      "sides": 10,
+      "value": 8
+    },
+    "1836q2-event-4:choice:3": {
+      "sides": 10,
+      "value": 8
+    },
+    "1836q2-event-5:choice:3": {
+      "sides": 10,
+      "value": 10
+    },
+    "1836q2-event-5:choice:1": {
+      "sides": 10,
+      "value": 10
+    },
+    "1836q2-event-5:choice:2": {
+      "sides": 10,
+      "value": 10
+    },
+    "1836q2-event-5:faction": {
+      "sides": 2,
+      "value": 2
     }
   },
   "transactions": [
@@ -19958,6 +20382,31 @@
       "id": "publish:1836q2-event-5",
       "quarter": 1,
       "revision": 23
+    },
+    {
+      "id": "resolve:1836q2-event-1",
+      "quarter": 1,
+      "revision": 24
+    },
+    {
+      "id": "resolve:1836q2-event-2",
+      "quarter": 1,
+      "revision": 25
+    },
+    {
+      "id": "resolve:1836q2-event-3",
+      "quarter": 1,
+      "revision": 26
+    },
+    {
+      "id": "resolve:1836q2-event-4",
+      "quarter": 1,
+      "revision": 27
+    },
+    {
+      "id": "resolve:1836q2-event-5",
+      "quarter": 1,
+      "revision": 28
     }
   ],
   "settlements": [
@@ -20317,6 +20766,449 @@
           },
           "faction_after": {
             "풍양조씨파": "34",
+            "안동김씨파": "45"
+          }
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1836q2-event-1",
+      "kind": "event",
+      "quarter": 1,
+      "reporter_id": "person-15-local-advisory-chair-18",
+      "title": "전라도 · 포구와 배후 마을의 물자 이동",
+      "speech": "전라도 · 포구와 배후 마을의 물자 이동의 대성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+      "choice": 3,
+      "adopted": 3,
+      "grade": "대성공",
+      "player_die": 6,
+      "player_bonus": 12,
+      "player_final": 18,
+      "adjustment": 0,
+      "opponent": {
+        "choice": 1,
+        "die": 3,
+        "bonus": 11,
+        "final": 14
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": 3,
+          "bonus": 11,
+          "final": 14
+        },
+        {
+          "choice": 2,
+          "die": 6,
+          "bonus": 8,
+          "final": 14
+        }
+      ],
+      "opponent_name": "배상희",
+      "margin": 4,
+      "bonuses": {
+        "parts": {
+          "조선 교통·통신": 4,
+          "조선 상업": 4,
+          "왕권파": 2,
+          "조운·수운의 기존 운송망 [joseon1836-modifier-05]": 1,
+          "왕권보정": 1
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": 17,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-05"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-05"
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 농림수산": 5,
+          "안동김씨파": 3,
+          "문중·향촌 유력층의 기득권 [joseon1836-modifier-15]": -1
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": 12,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-15"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-15"
+        ]
+      },
+      "cash_before": "21.00",
+      "cash_after": "20.00",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 전라도 교통·통신 연성장 보정",
+          "annual_pp": "1.9600",
+          "start": 2,
+          "end": 42,
+          "reward_die": null
+        },
+        {
+          "label": "파벌 이전",
+          "from": "안동김씨파",
+          "to": "왕권파",
+          "amount": "2",
+          "faction_before": {
+            "안동김씨파": "45",
+            "왕권파": "21"
+          },
+          "faction_after": {
+            "안동김씨파": "43",
+            "왕권파": "23"
+          }
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1836q2-event-2",
+      "kind": "event",
+      "quarter": 1,
+      "reporter_id": "person-03-foreign-minister-4",
+      "title": "경상도 · 대외 왕래와 지방 동원·수송의 정비",
+      "speech": "경상도 · 대외 왕래와 지방 동원·수송의 정비의 성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+      "choice": 3,
+      "adopted": 3,
+      "grade": "성공",
+      "player_die": 9,
+      "player_bonus": 10,
+      "player_final": 19,
+      "adjustment": 0,
+      "opponent": {
+        "choice": 1,
+        "die": 7,
+        "bonus": 9,
+        "final": 16
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": 7,
+          "bonus": 9,
+          "final": 16
+        },
+        {
+          "choice": 2,
+          "die": 7,
+          "bonus": 8,
+          "final": 15
+        }
+      ],
+      "opponent_name": "윤태희",
+      "margin": 3,
+      "bonuses": {
+        "parts": {
+          "조선 교통·통신": 4,
+          "조선 산업": 3,
+          "왕권파": 2,
+          "조운·수운의 기존 운송망 [joseon1836-modifier-05]": 1
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": 17,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-05"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-05"
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 외교": 2,
+          "조선 교육": 2,
+          "풍양조씨파": 3,
+          "청과의 사행·역관 통로 [joseon1836-modifier-07]": 1,
+          "쓰시마·왜관의 교섭 통로 [joseon1836-modifier-08]": 1
+        },
+        "excluded": [],
+        "total": 9,
+        "source_field_id": 26,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-07",
+          "joseon1836-modifier-08"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-07",
+          "joseon1836-modifier-08"
+        ]
+      },
+      "cash_before": "20.00",
+      "cash_after": "19.00",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 경상도 교통·통신 연성장 보정",
+          "annual_pp": "0.4900",
+          "start": 2,
+          "end": 42,
+          "reward_die": null
+        },
+        {
+          "label": "파벌 이전",
+          "from": "풍양조씨파",
+          "to": "왕권파",
+          "amount": "1",
+          "faction_before": {
+            "풍양조씨파": "34",
+            "왕권파": "23"
+          },
+          "faction_after": {
+            "풍양조씨파": "33",
+            "왕권파": "24"
+          }
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1836q2-event-3",
+      "kind": "event",
+      "quarter": 1,
+      "reporter_id": "person-13-industrial-bank-governor-14",
+      "title": "강원도 · 산간 관청의 자금·군역·수비 업무",
+      "speech": "강원도 · 산간 관청의 자금·군역·수비 업무의 대실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+      "choice": 3,
+      "adopted": 2,
+      "grade": "대실패",
+      "player_die": 5,
+      "player_bonus": 9,
+      "player_final": 14,
+      "adjustment": 0,
+      "opponent": {
+        "choice": 2,
+        "die": 10,
+        "bonus": 8,
+        "final": 18
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": 1,
+          "bonus": 10,
+          "final": 11
+        },
+        {
+          "choice": 2,
+          "die": 10,
+          "bonus": 8,
+          "final": 18
+        }
+      ],
+      "opponent_name": "정유진",
+      "margin": -4,
+      "bonuses": {
+        "parts": {
+          "조선 육군": 2,
+          "조선 교통·통신": 4,
+          "풍양조씨파": 3
+        },
+        "excluded": [],
+        "total": 9,
+        "source_field_id": 29,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": []
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 교육": 2,
+          "풍양조씨파": 3,
+          "군역 부담의 불균등 [joseon1836-modifier-12]": -1
+        },
+        "excluded": [],
+        "total": 8,
+        "source_field_id": 27,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-12"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-12"
+        ]
+      },
+      "cash_before": "19.00",
+      "cash_after": "18.00",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 강원도 행정 연성장 보정",
+          "annual_pp": "-0.39",
+          "start": 2,
+          "end": 42,
+          "reward_die": null
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1836q2-event-4",
+      "kind": "event",
+      "quarter": 1,
+      "reporter_id": "person-33-journalists-association-kim-hyojin-34",
+      "title": "중앙 · 관청 공지와 작업장 안전·집행 점검",
+      "speech": "중앙 · 관청 공지와 작업장 안전·집행 점검의 실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+      "choice": 1,
+      "adopted": 3,
+      "grade": "실패",
+      "player_die": 4,
+      "player_bonus": 10,
+      "player_final": 14,
+      "adjustment": 0,
+      "opponent": {
+        "choice": 3,
+        "die": 8,
+        "bonus": 7,
+        "final": 15
+      },
+      "opponents": [
+        {
+          "choice": 2,
+          "die": 8,
+          "bonus": 6,
+          "final": 14
+        },
+        {
+          "choice": 3,
+          "die": 8,
+          "bonus": 7,
+          "final": 15
+        }
+      ],
+      "opponent_name": "김우린",
+      "margin": -1,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 민심": 4,
+          "왕권파": 2
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": 9,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": []
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 산업": 3,
+          "조선 재정": 3,
+          "왕권파": 2,
+          "실무 전문인력의 부족 [joseon1836-modifier-16]": -1
+        },
+        "excluded": [],
+        "total": 7,
+        "source_field_id": 21,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-16"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-16"
+        ]
+      },
+      "cash_before": "18.00",
+      "cash_after": "17.00",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [],
+      "deferred": []
+    },
+    {
+      "id": "1836q2-event-5",
+      "kind": "event",
+      "quarter": 1,
+      "reporter_id": "person-04-agriculture-commerce-minister-5",
+      "title": "특별 · 한성 대공방 건설",
+      "speech": "특별 · 한성 대공방 건설의 대실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+      "choice": 3,
+      "adopted": 1,
+      "grade": "대실패",
+      "player_die": 10,
+      "player_bonus": 6,
+      "player_final": 16,
+      "adjustment": 0,
+      "opponent": {
+        "choice": 1,
+        "die": 10,
+        "bonus": 10,
+        "final": 20
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": 10,
+          "bonus": 10,
+          "final": 20
+        },
+        {
+          "choice": 2,
+          "die": 10,
+          "bonus": 9,
+          "final": 19
+        }
+      ],
+      "opponent_name": "김서령",
+      "margin": -4,
+      "bonuses": {
+        "parts": {
+          "조선 기술": 2,
+          "조선 교육": 2,
+          "왕권파": 2
+        },
+        "excluded": [],
+        "total": 6,
+        "source_field_id": 22,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": []
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 산업": 3,
+          "조선 상업": 4,
+          "안동김씨파": 3
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": 16,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": []
+      },
+      "cash_before": "17.00",
+      "cash_after": "13.00",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "장기 착수",
+          "project_id": "1836q2-event-5:project",
+          "paid": "4.00",
+          "duration": 5,
+          "due": 6
+        },
+        {
+          "label": "파벌 이전",
+          "from": "왕권파",
+          "to": "안동김씨파",
+          "amount": "2",
+          "faction_before": {
+            "왕권파": "24",
+            "안동김씨파": "43"
+          },
+          "faction_after": {
+            "왕권파": "22",
             "안동김씨파": "45"
           }
         }
