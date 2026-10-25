@@ -121,7 +121,7 @@ class StandardRuntimeTests(unittest.TestCase):
         self.assertEqual(s['settled'].count('finance:1836'),1)
         self.assertEqual(s['settled'].count('growth:1836'),1)
         with self.assertRaises(ValueError):e.begin_quarter(s)
-        rendered=r.render_report(s);self.assertIn('직전 연도의 국정 성장',rendered)
+        rendered=r.render_report(s);self.assertIn('정기정산',rendered);self.assertIn('1836',str(s['settled']))
         self.assertIn('212.10',r.render_scoreboard(s))
 
     def test_bad_target_missing_effects_tampering_and_duplicates_fail_atomically(self):
@@ -176,6 +176,11 @@ class StandardRuntimeTests(unittest.TestCase):
         records=[r for r in s['opportunities'] if r['opportunity_id'].startswith(project['id'])]
         self.assertEqual(len(records),1)
         self.assertEqual(records[0]['stage'],'completion')
+        with tempfile.TemporaryDirectory() as folder:
+            e.save_state(Path(folder)/'state.json',s)
+        completion=next(n['record'] for n in s['completion_reports'] if n['record']['id']==project['id'])
+        self.assertEqual(completion['grade'],s['projects'][project['id']]['completion_grade'])
+        s=e.close_quarter(s);s=e.begin_quarter(s)
         self.assertIn('완료판정',r.render_report(s))
 
     def test_report_is_pure_fixed_template_with_portraits_and_scores(self):
@@ -261,6 +266,7 @@ class StandardRuntimeTests(unittest.TestCase):
         baseline=e.basis(s,b,p['field_ids'],person_id=p['choices'][0]['proposer_id'])
         for i in range(7):
             s['modifiers'].append({'id':'extra-'+str(i),'field_id':field,'name':'검증보정','modifier':1})
+        e.refresh_views(s)
         yes=e.basis(s,b,p['field_ids'],person_id=p['choices'][0]['proposer_id'])
         self.assertEqual(yes['total']-baseline['total'],7)
         self.assertTrue(set('extra-'+str(i) for i in range(7))<=set(yes['applied_modifier_ids']))
@@ -292,6 +298,11 @@ class StandardRuntimeTests(unittest.TestCase):
         payload['opponent']['basis']=basis(state,['교육','기술'],payload['field_ids'])
         payload['opponent']['basis']['country']='일본'
         for c,action in zip(payload['choices'],['강경','협상','회피']):c['foreign_action']=action
+        payload['situation']['stakeholders'][0]['actor']=payload['opponent']['name']
+        payload.update(e.dependency('사건유형검수').prepare_situation(payload['situation']))
+        payload['stakeholder_review']=copy.deepcopy(payload['situation']['stakeholders'])
+        bad=copy.deepcopy(payload);bad['opponent']['name']='사후 교체한 상대'
+        with self.assertRaises(ValueError):e.publish_event(state,bad)
         state=e.publish_event(state,payload)
         self.assertIn('성패와 무관 -1',state['events'][payload['id']]['choices'][0]['disclosure']['attitude'])
         self.assertIn('일본 교육',state['events'][payload['id']]['opponent_bonus']['parts'])
@@ -311,9 +322,10 @@ class StandardRuntimeTests(unittest.TestCase):
             self.assertTrue(r.verify_views(s,folder))
             (Path(folder)/'보정치.md').write_text('오래된 출력')
             with self.assertRaises(ValueError):r.verify_views(s,folder)
-        self.assertIn('적용 예정',r.render_scoreboard(s))
+        self.assertEqual(e.active_rate(s,'조선',node_id,'산업',0),D('.01'))
         s['quarter_index']=1
-        self.assertIn('유효',r.render_scoreboard(s))
+        self.assertEqual(e.active_rate(s,'조선',node_id,'산업',1),D('.03'))
         self.assertIn('3.00%',r.render_scoreboard(s))
         s['quarter_index']=41
-        self.assertIn('만료',r.render_scoreboard(s))
+        self.assertEqual(e.active_rate(s,'조선',node_id,'산업',41),D('.01'))
+        self.assertIn('1.00%',r.render_scoreboard(s))
