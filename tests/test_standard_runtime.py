@@ -30,7 +30,7 @@ def event_payload(s,slot,project=False,cost=0):
     event={'id':f'test-{s["quarter_index"]}-{slot["id"]}','slot_id':slot['id'],'field_ids':slot['field_ids'],
            'type':'actual_opposition','reporter_id':ids[0],'title':'검증용 집행 사건','speech':'공개된 방해에 대응할 방안을 보고합니다.',
            'difficulty':'매우쉬움','result_speech':{g:'확인된 집행 결과를 보고합니다.' for g in e.GRADES},
-           'opponent':{'name':'검증용 지역 조직','action':'공개된 집행을 방해한다','failure_effect':'공개된 등급별 손실','basis':basis(s,['교육','보건'],slot['field_ids'])},'choices':[]}
+           'opponent':{'faction':'안동김씨파','faction_basis_reason':'검증용 지방 인사·집행망 연결','name':'검증용 지역 조직','action':'공개된 집행을 방해한다','failure_effect':'공개된 등급별 손실','basis':basis(s,['교육','보건'],slot['field_ids'])},'choices':[]}
     event['type_reason']='지역 조직의 실제 집행 방해를 해소하는 것이 핵심이다.'
     event['stakeholder_review']=[{'actor':event['opponent']['name'],'interest':'기존 집행권 유지','demand':'집행안 재검토','action':event['opponent']['action']}]
     for i,(person_id,field,pair) in enumerate(zip(ids,['교육','민심','재정'],[['행정','민심'],['재정','상업'],['교육','기술']]),1):
@@ -272,6 +272,7 @@ class StandardRuntimeTests(unittest.TestCase):
     def test_actual_opponent_uses_foreign_national_scores_and_disclosed_attitude(self):
         state=open_planned(e.fresh_state('foreign-opponent'));payload=event_payload(state,state['schedule'][0])
         payload['opponent'].update({'country':'일본','name':'일본 연락 담당자'})
+        payload['opponent'].pop('faction',None)
         payload['opponent']['basis']=basis(state,['교육','기술'],payload['field_ids'])
         payload['opponent']['basis']['country']='일본'
         for c,action in zip(payload['choices'],['강경','협상','회피']):c['foreign_action']=action

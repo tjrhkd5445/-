@@ -14,7 +14,7 @@ def module(name):
 class HistoryStorageTests(unittest.TestCase):
     def setUp(self):
         self.engine=module('표준운영');self.storage=module('기록보관')
-        self.state=self.engine.read_state(ROOT/'실행원장.json')
+        self.state=json.loads(self.engine.canonical(self.engine.fresh_state('history-storage-test')))
 
     def test_roundtrip_no_mechanical_changes_and_no_archive_reads(self):
         with tempfile.TemporaryDirectory() as td:
@@ -141,6 +141,18 @@ class HistoryStorageTests(unittest.TestCase):
             def rejected(repo):raise ValueError('원격 불일치')
             renderer.BACKUP.verify=rejected
             with self.assertRaises(ValueError):renderer.deliver_report(self.state,td)
+
+    def test_next_regions_are_read_only_and_precede_push_footer(self):
+        renderer=module('표준출력');state=copy.deepcopy(self.state)
+        state['rotation']=8;before=copy.deepcopy(state)
+        self.assertEqual(renderer.next_region_names(state),['함경도','한성','경기도'])
+        with tempfile.TemporaryDirectory() as td:
+            renderer.write_views(state,td)
+            renderer.BACKUP.verify=lambda repo:{'branch':'검증','commit':'abc1234'}
+            text=renderer.deliver_report(state,td)
+            self.assertIn('다음 턴 일반 지역 사건 예정: **함경도 · 한성 · 경기도**',text)
+            self.assertLess(text.index('다음 턴 일반 지역 사건 예정:'),text.index('원격 push 확인:'))
+        self.assertEqual(state,before)
 
     def test_report_does_not_reconstruct_past_factions(self):
         renderer=module('표준출력');s=copy.deepcopy(self.state)

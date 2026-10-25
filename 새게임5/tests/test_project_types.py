@@ -57,7 +57,7 @@ class ProjectTypesTests(unittest.TestCase):
         self.assertEqual(a['facility_modifier_reservations'][0]['status'],'activated')
         self.assertEqual(a['results'][-1]['grade'],'실패');self.assertTrue(a['results'][-1]['automatic'])
         count=len(a['results']);self.m.finish_delayed_projects(a);self.assertEqual(len(a['results']),count)
-        output=module('표준출력').result_block(a['results'][-1])
+        output=module('표준출력').result_block(a['results'][-1],a)
         self.assertIn('자동 완공',output);self.assertIn('성장률 보상 없음',output)
 
     def test_delay_is_not_archived_and_does_not_finish_early(self):

@@ -1,7 +1,6 @@
 import copy
 import hashlib
 import json
-import subprocess
 import sys
 import io
 from contextlib import redirect_stdout
@@ -18,8 +17,8 @@ class ReportDeliveryTests(unittest.TestCase):
         self.backup_mock=self.backup.start();self.addCleanup(self.backup.stop)
 
     def invoke_cli(self,path,candidate):
-        output=io.StringIO();dependency=e.dependency
-        with patch.object(sys,'argv',['표준운영','--state',str(path),'deliver','--candidate-body',str(candidate)]), patch.object(e,'dependency',side_effect=lambda name:r if name=='표준출력' else dependency(name)),redirect_stdout(output):
+        output=io.StringIO();original=e.dependency
+        with patch.object(sys,'argv',['표준운영','--state',str(path),'deliver','--candidate-body',str(candidate)]), patch.object(e,'dependency',side_effect=lambda name:r if name=='표준출력' else original(name)),redirect_stdout(output):
             e.main()
         return output.getvalue().encode()
 
@@ -33,35 +32,33 @@ class ReportDeliveryTests(unittest.TestCase):
     def test_verbatim_cli_and_no_mutation(self):
         s=open_planned(e.fresh_state('delivery'))
         s=e.publish_event(s,event_payload(s,s['schedule'][0]))
-        before=copy.deepcopy(s)
         with tempfile.TemporaryDirectory() as directory:
-            folder=Path(directory);e.save_state(folder/'실행원장.json',s)
-            r.write_views(s,folder)
-            before=copy.deepcopy(s)
+            folder=Path(directory);path=folder/'실행원장.json';e.save_state(path,s)
+            r.write_views(s,folder);before=copy.deepcopy(s);saved=path.read_bytes()
             original=r.deliver_report(s,folder)
-            self.assertTrue((folder/'보고서.md').exists())
             self.assertEqual(r.deliver_report(s,folder,original),original)
             self.assertIn('/outputs/portraits/',original)
+            self.assertIn('test-branch',original);self.assertIn('test-commit',original)
+            self.assertFalse((folder/'보고서.md').exists())
             candidate=folder/'candidate.txt';candidate.write_bytes(original.encode())
-            self.assertEqual(self.invoke_cli(folder/'실행원장.json',candidate),original.encode())
-            candidate.write_bytes((original+' ').encode())
-            with self.assertRaises(ValueError):self.invoke_cli(folder/'실행원장.json',candidate)
-            self.assertEqual(s,before)
+            self.assertEqual(self.invoke_cli(path,candidate),original.encode())
             for altered in (original.strip(),original.replace('예상효과','효과'),original+'\n'):
-                with self.assertRaises(ValueError):r.deliver_report(s,folder,altered)
+                self.assertNotEqual(altered,original)
+                candidate.write_bytes(altered.encode())
+                with self.assertRaises(ValueError):self.invoke_cli(path,candidate)
+            self.assertEqual(s,before);self.assertEqual(path.read_bytes(),saved)
 
-    def test_hash_manifest_cannot_hide_rewritten_report(self):
+    def test_legacy_report_is_ignored_and_views_still_detect_tampering(self):
         s=e.fresh_state('tamper')
         with tempfile.TemporaryDirectory() as directory:
             folder=Path(directory);r.write_views(s,folder)
-            path=folder/'보고서.md';path.write_text('수동으로 재편집한 보고서')
+            original=r.deliver_report(s,folder)
+            legacy=folder/'보고서.md';legacy.write_text('과거 보고서·현재 전달에 사용하지 않음')
+            self.assertEqual(r.deliver_report(s,folder),original)
+            with self.assertRaises(ValueError):r.deliver_report(s,folder,legacy.read_text())
+            path=folder/'점수표.md';path.write_text('수동 변경')
             with self.assertRaises(ValueError):r.deliver_report(s,folder)
-            manifest=json.loads((folder/'출력검수.json').read_text())
-            manifest['files']['보고서.md']=hashlib.sha256(path.read_bytes()).hexdigest()
-            (folder/'출력검수.json').write_text(json.dumps(manifest))
-            with self.assertRaises(ValueError):r.deliver_report(s,folder)
-            r.write_views(s,folder)
-            self.assertTrue(r.deliver_report(s,folder))
+            r.write_views(s,folder);self.assertEqual(r.deliver_report(s,folder),original)
             s['revision']+=1
             with self.assertRaises(ValueError):r.deliver_report(s,folder)
 
