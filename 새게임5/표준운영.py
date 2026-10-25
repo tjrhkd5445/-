@@ -348,7 +348,7 @@ def begin_quarter(state):
             for change in changes:
                 label=change['country']+' '+change['field']
                 summary[label]=summary.get(label,Decimal(0))+num(change['delta'])
-            s['settlements'].append({'id':key,'quarter':q,'kind':'growth','changes':changes,'summary':summary,'opportunity_review':opportunity_review(s)[:10]})
+            s['settlements'].append({'id':key,'quarter':q,'kind':'growth','changes':changes,'summary':summary})
         if quarter==2:
             key=f'finance:{year}'
             require(key not in s['settled'],'재정 중복 정산')
@@ -362,6 +362,7 @@ def begin_quarter(state):
             s['finance_reference']={'gross':gross,'upkeep':cost,'net':gross-cost,'reference':str(year)+'Q2'}
             s['settlements'].append({'id':key,'quarter':q,'kind':'finance','gross':gross,'upkeep':cost,'before':before,'after':after})
         s['phase']='open';s['started']=True;s['royal_used']=False
+        s['followup_review']=[copy.deepcopy(r) for r in s.get('followups',[]) if r.get('status')=='pending' and r.get('due',s['quarter_index'])<=s['quarter_index']]
         s['schedule']=[];s['history_review']=[];s['quarter_opening']=opening(s);s['central_opening']=central_opening(s)
     return atomic(state,'begin',action)
 
@@ -959,7 +960,8 @@ def opportunity_review(s):
             offered={r['event_id'] for r in s['offered_opportunities'] if r['country']=='조선' and r.get('node_id')==ident and r['score']==field}
             actual=[r for r in s['opportunities'] if any(t['country']=='조선' and t.get('node_id')==ident and t['score']==field for t in r['targets'])]
             selected=[r for r in s['selected_opportunities'] if r['stage']=='immediate' and any(t['country']=='조선' and t.get('node_id')==ident and t['score']==field for t in r['targets'])]
-            output.append({'node_id':ident,'field':field,'offered':len(offered),'selected':len(selected),'executed':len(actual),'successes':sum(r['grade'] in SUCCESS for r in actual)})
+            prior=s.get('opportunity_counts',{}).get(ident+'|'+field,{})
+            output.append({'node_id':ident,'field':field,'offered':prior.get('offered',0)+len(offered),'selected':prior.get('selected',0)+len(selected),'executed':prior.get('executed',0)+len(actual),'successes':prior.get('successes',0)+sum(r['grade'] in SUCCESS for r in actual)})
     return sorted(output,key=lambda r:(r['offered'],r['executed'],r['node_id'],r['field']))
 
 
@@ -976,12 +978,16 @@ def save_state(path,state,expected_revision=None):
         current=json.loads(p.read_text())
         require(expected_revision is not None and current['revision']==expected_revision,'원장 동시변경/초기화 덮어쓰기 금지')
     else:require(expected_revision is None,'기존 원장 누락')
+    compacted=dependency('기록보관').compact(state,p.parent)
+    valid_state(compacted)
     with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',dir=p.parent,delete=False) as f:
         temp=Path(f.name)
         try:
-            json.dump(state,f,ensure_ascii=False,indent=2,default=str);f.write('\n');f.flush();os.fsync(f.fileno())
+            json.dump(compacted,f,ensure_ascii=False,indent=2,default=str);f.write('\n');f.flush();os.fsync(f.fileno())
         except BaseException:temp.unlink(missing_ok=True);raise
-    os.replace(temp,p)
+    try:os.replace(temp,p)
+    except BaseException:temp.unlink(missing_ok=True);raise
+    state.clear();state.update(compacted)
 
 
 def read_state(path):
@@ -991,8 +997,9 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-central','activate-completion'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-central','activate-completion','compact-history','history-query'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
+    parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int)
     args=parser.parse_args();p=safe_path(args.state)
     import fcntl
     lock=p.with_suffix(p.suffix+'.lock')
@@ -1003,7 +1010,10 @@ def main():
         else:
             state=read_state(p);before=state['revision']
             payload=json.loads(safe_path(args.input).read_text()) if args.input else None
-            if args.command=='activate-completion':state=activate_completion_rule(state)
+            if args.command=='history-query':
+                print(json.dumps(dependency('기록보관').read_quarter(p.parent,args.year,args.quarter),ensure_ascii=False,indent=2));return
+            elif args.command=='compact-history':state=atomic(state,'compact-history',lambda s:None)
+            elif args.command=='activate-completion':state=activate_completion_rule(state)
             elif args.command=='activate-central':state=activate_central_growth(state)
             elif args.command=='request-modifier':state=request_modifier(state,payload)
             elif args.command=='begin':state=begin_quarter(state)
