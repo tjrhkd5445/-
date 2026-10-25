@@ -45,6 +45,7 @@ class CompletionSnapshotTests(unittest.TestCase):
   active=next((p for p in state['projects'].values() if p['status']=='active'),None)
   if active is None:self.skipTest('초기 상태에 진행 사업 없음')
   state=copy.deepcopy(state);p=state['projects'][active['id']];p['due']=state['quarter_index'];p['rules_hash']=m.rules_hash()
+  p['scope_confirmed']=True  # 이 테스트의 복사본에서만 완료 자격 충족; 실제 사업의 검증 게이트는 유지.
   p['completion_bonus']={'parts':{'교육·인력양성 역량':1},'total':1,'source_field_id':7,'rule':'start-capacities'}
   for fields in state['field_capacities'].values():
    for row in fields.values():row['total']=999
