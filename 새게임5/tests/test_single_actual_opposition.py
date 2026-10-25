@@ -11,6 +11,8 @@ class SingleActualOppositionTests(unittest.TestCase):
   event=next((e for e in current['events'].values() if e['type']=='actual_opposition' and len(e['choices'])==1),None)
   if event is None:self.skipTest('단일 실제대항 사건 fixture 없음')
   self.event=copy.deepcopy(event)
+  self.event['type_reason']='조직 설치에 대한 특정 상대의 방해를 해소하는 것이 핵심이다.'
+  self.event['stakeholder_review']=[{'actor':event['opponent']['name'],'interest':'기존 권한 유지','demand':'조사기구 설치 철회','action':event['opponent']['action']}]
   for key in ('status','quarter','rules_hash','disclosure_hash','bonuses','opponent_bonus','completion_bonuses'):self.event.pop(key,None)
   for c in self.event['choices']:
    for key in ('economy_multiplier','base_cash_cost','disclosure'):c.pop(key,None)
