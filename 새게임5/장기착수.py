@@ -35,7 +35,7 @@ def publish(state,event,e):
     def action(s):
         e.require(s['phase']=='open','열린 분기에서 착수안 공개')
         e.require(event.get('type')=='project_start' and event.get('agreed_project') is True,'합의된 단일 장기사업만 D20 착수 가능')
-        e.dependency('대사검수').validate_event(event);e.dependency('사건유형검수').validate_event(event)
+        e.dependency('대사검수').validate_event(event);e.dependency('사건유형검수').validate_event(event, require_situation=True)
         slot=next((x for x in s['schedule'] if x['id']==event['slot_id']),None)
         e.require(slot is not None and slot['field_ids']==event['field_ids'],'착수 슬롯/분야 불일치')
         e.require(event['id'] not in s['events'] and not any(x['slot_id']==slot['id'] for x in s['events'].values() if x['quarter']==s['quarter_index']),'중복 공개 슬롯')
