@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 28,
+  "revision": 29,
   "quarter_index": 1,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -20407,6 +20407,11 @@
       "id": "resolve:1836q2-event-5",
       "quarter": 1,
       "revision": 28
+    },
+    {
+      "id": "request:hanseong-college-and-junior-officials",
+      "quarter": 1,
+      "revision": 29
     }
   ],
   "settlements": [
@@ -22629,5 +22634,86 @@
     "stage": 0,
     "pending_stage": 0,
     "effective_quarter": 2
-  }
+  },
+  "player_event_requests": [
+    {
+      "id": "hanseong-college-and-junior-officials",
+      "status": "requested_choices_drafted",
+      "requested_at": 1,
+      "player_text": "1특별 사건으로 한성대공방의 기술 교육을 위한 한성대학당을 설립하는 논의를 실시한다. 2중앙 사건으로 한성대학당 출신들을 하급 실무관료로 채용하는 건을 논의한다. 실제대항으로 하고 승리 시 왕권파가 올라가는 선택지들을 내줘",
+      "event_type": "actual_opposition",
+      "timing": "다음 편성 시 특별1건과 중앙1건으로 반영. 현재 분기는 진행하지 않음",
+      "constraints": [
+        "설립 전 졸업생 생성 금지",
+        "채용은 교육수료·실무평가 후 시행하는 조건부 제도 논의",
+        "승리 시 왕권파 증가·상대 파벌에서 동일량 이전",
+        "실제대항 국내파벌 이전은 현재 실행기에 미연결이므로 공개 전 구현·검증 필요"
+      ],
+      "events": [
+        {
+          "kind": "special",
+          "title": "한성대공방 기술교육을 위한 한성대학당 설립",
+          "opponent": "기존 장인교육과 공방 인사권을 유지하려는 안동김씨파 유력층",
+          "opponent_action": "교관 파견·실습공간 제공과 관청 승인을 보류",
+          "choices": [
+            {
+              "number": 1,
+              "title": "대공방 부설 실습 중심 대학당",
+              "proposer": "김우린",
+              "focus": "교육·기술",
+              "description": "기존 도구의 제작·수리·측정법을 가르치는 실습교육기관 설립"
+            },
+            {
+              "number": 2,
+              "title": "장인 교관 초빙과 교본 편찬 대학당",
+              "proposer": "박은채",
+              "focus": "교육",
+              "description": "장인을 유급 교관으로 초빙하고 기초 산술·도면·기술 교본과 교육과정 마련"
+            },
+            {
+              "number": 3,
+              "title": "왕실 감독의 공비 장학생 대학당",
+              "proposer": "홍예진",
+              "focus": "교육·민심",
+              "description": "왕실 감독 아래 공개 선발·공비 지원·실습평가를 도입"
+            }
+          ]
+        },
+        {
+          "kind": "central",
+          "title": "한성대학당 수료자의 하급 실무관료 채용 원칙",
+          "opponent": "기존 추천권과 하급 실무직 임용권을 지키려는 안동김씨파 관청 인사망",
+          "opponent_action": "채용 규정 승인과 관청 배치를 저지",
+          "choices": [
+            {
+              "number": 1,
+              "title": "실무시험 합격자 시범 채용",
+              "proposer": "남기연",
+              "focus": "행정",
+              "description": "수료 후 산술·장부·문서 시험 합격자를 제한된 하급 실무직에 채용"
+            },
+            {
+              "number": 2,
+              "title": "관청 견습 후 평가 채용",
+              "proposer": "류정민",
+              "focus": "행정·교육",
+              "description": "수료자를 견습으로 배치하고 실제 업무평가를 통과한 인원만 채용"
+            },
+            {
+              "number": 3,
+              "title": "왕실 감독 공개경쟁 채용",
+              "proposer": "최은재",
+              "focus": "행정·민심",
+              "description": "수료자를 포함한 지원자에게 같은 실무시험을 실시하고 결과 공개·청탁 감사를 도입"
+            }
+          ]
+        }
+      ],
+      "draft_terms": {
+        "faction_transfer": "성공1·대성공D2·초성공D3을 안동김씨파에서 왕권파로 이전; 패배 시 역방향. 공개 전 고정·실행 연결 필요",
+        "costs": "초안 단계로 미확정; 공개 전 표준 비용·기간·DC·보정·성장효과 검수",
+        "not_executed": true
+      }
+    }
+  ]
 }
