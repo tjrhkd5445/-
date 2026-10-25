@@ -252,7 +252,7 @@ def render_growth_status(s):
 
 def render_modifiers(s):
     fields=json.loads((ROOT/'사건분야.json').read_text())['fields']
-    lines=['# 역량 — 32개 분야 현재 집계\n','긍정 1개당 +1, 부정 1개당 −1. 분야 경험은 해당 분야에 조건 없이 자동 적용하고, 출처 분야 등록 보정은 자동 합산하며 분야 밖 항목만 플레이어 명시 요청에 따라 관련성을 검토한다. 요약과 개별 항목을 중복 합산하지 않는다.\n']
+    lines=['# 역량 — 32개 분야 현재 집계\n','판정은 아래 32개 분야 역량 합계만 조회한다. 추가 요청도 역량 단위로 처리하며 기본 출처 역량과 중복 가산하지 않는다. 개별 구성 목록은 맨 아래 사용자 확인용으로만 제공한다.\n']
     rows=[]
     for row in s['field_capacities']['조선'].values():
         rows.append([row['name'],row['positive'],row['negative'],f"{row['total']:+d}"])
@@ -264,6 +264,15 @@ def render_modifiers(s):
             status={'pending':'완공 대기 · 미적용','activated':'활성화 완료','failed':'완공 실패 · 미적용'}[reservation['status']]
             lines.append('- '+esc(item['name'])+' · '+esc(item['field_name'])+f" +{item['modifier']} · "+status+'\n')
     lines.insert(2,'## 분야별 요약\n\n'+markdown_table(['분야','긍정 구성','부정 구성','최종 보정'],rows))
+    lines.append('## 개별 보정 목록 — 사용자 확인용\n\n아래 목록은 역량 합계의 구성 이력이다. 진행자는 사건 생성·판정 시 이 목록을 읽거나 항목별로 선별하지 않고 위의 32개 역량 합계만 사용한다. 시설 예약은 활성화된 뒤 이 목록에 포함된다.\n')
+    grouped={field['id']:[] for field in fields}
+    for item in s['modifiers']:
+        kind={'field_experience':'경험','facility':'시설'}.get(item.get('kind'),'기초 보정')
+        grouped[item['field_id']].append([item.get('country','조선'),item['name'],f"{item['modifier']:+d}",kind])
+    for field in fields:
+        items=grouped[field['id']]
+        if items:lines.append('### '+esc(field['name'])+'\n\n'+markdown_table(['국가','개별 보정','값','구분'],items))
+    if not any(grouped.values()):lines.append('등록된 개별 보정 없음.\n')
     return '\n'.join(lines)
 
 
