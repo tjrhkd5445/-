@@ -536,6 +536,14 @@ def target(s,t):
 
 def validate_direct(s,e):
     require(text(e.get('reason')),'직접 효과 근거 누락')
+    if e['kind']=='retire_negative_modifier':
+        ident=e.get('modifier_id')
+        item=next((m for m in s['modifiers'] if m['id']==ident),None)
+        retired=next((r['item'] for r in s.get('retired_modifiers',[]) if r['item']['id']==ident),None)
+        require(item is not None or retired is not None,'해소할 부정 역량 구성 미등록')
+        require(num((item or retired)['modifier'])<0,'긍정 역량 구성 해소 금지')
+        require(num(e.get('delta',0))==0,'부정 역량 해소로 임의 현금/국정 추가 금지')
+        return
     if e['kind']=='dismissal':
         target_person=person(s,e.get('person_id'))
         require(target_person.get('office')==e.get('office') and text(e.get('office')),'파직 대상 현직 불일치')
@@ -618,6 +626,7 @@ def validate_choice(s,c,event):
 
 
 def direct_description(s,e):
+    if e['kind']=='retire_negative_modifier':return '부정 역량 구성 해소: '+e['modifier_id']+' (성공 이상에만 제거·과거 판정 유지; '+e['reason']+')'
     if e['kind']=='dismissal':return s['people'][e['person_id']]['name']+' '+e['office']+' 파직·관인 회수·업무 인계'
     if e['kind']=='investigation_unit':return e['name']+' 설치 · '+e['mandate']
     if e['kind']=='finance_rule':return e['parameter']+' = '+str(e['value'])+' (매년Q2부터 정산·동일계수 중복누적없음; '+e['reason']+')'
@@ -765,6 +774,17 @@ def project_terms(choice,result_grade):
 
 
 def change_direct(s,e,changes,deferred):
+    if e['kind']=='retire_negative_modifier':
+        item=next((m for m in s['modifiers'] if m['id']==e['modifier_id']),None)
+        if item is None:
+            deferred.append({'kind':'부정 역량 해소','reason':'이미 해소한 구성·중복 반영 없음'})
+            return
+        country=item.get('country','조선');field=item['field_id']
+        before=sum(m['modifier'] for m in s['modifiers'] if m.get('country','조선')==country and m['field_id']==field)
+        s['modifiers']=[m for m in s['modifiers'] if m['id']!=item['id']]
+        s.setdefault('retired_modifiers',[]).append({'item':copy.deepcopy(item),'quarter':s['quarter_index'],'reason':e['reason'],'status':'해소·현재 역량 합산 제외·과거 판정 보존'})
+        changes.append({'label':item['name']+' 해소 · '+LINKS.FIELDS[field]['name']+' 역량','before':before,'after':before-item['modifier']})
+        return
     if e['kind']=='dismissal':
         validate_direct(s,e);p=s['people'][e['person_id']];office=p['office']
         p.update(office='전 '+office,active_at_start=False,status='파직',dismissed_quarter=s['quarter_index'])
