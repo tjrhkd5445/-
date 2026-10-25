@@ -1,0 +1,268 @@
+{
+  "capacity_revalidations": [
+    {
+      "event_id": "1837q3-event-5",
+      "new_hash": "56bb4be92d05b7b5c4b62bca5f5cf7324a26d5623cd64119e09b542b2ce2779e",
+      "player_text": "판정도 해줘. 왕권보정과 아까 말한 역량으로 보정한다. 공공협의·의견수렴 역량으로 보정.",
+      "preserved": "설치 비용·효과·상대 보정 유지·명시 역량만 추가",
+      "previous_event": {
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              3
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-10"
+            ],
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-10"
+            ],
+            "excluded": [],
+            "parts": {
+              "공공감사·청렴 역량": -1,
+              "왕권파": 3,
+              "조선 재정": 3,
+              "조선 행정": 4
+            },
+            "source_field_id": 3,
+            "total": 9
+          }
+        },
+        "case_context": {
+          "allegations": [
+            "윤채령·김서원의 공동 반출 지시와 김서령 사주 주장",
+            "김서령 집에서 견본이 발견됐다는 주장"
+          ],
+          "evidence_bonus": "별도 고정 증거 보정 없음. 명시 요청 추가 역량은 별도 재검수.",
+          "scenario_truth": "사용자 역할극 설정상 일부 증언은 매수됐고 김서령 집의 견본은 심어진 물건이다. 조사단 설치 성공을 유죄 입증이나 조작 증거의 진실성 확정으로 취급하지 않는다.",
+          "temporary_subjects": [
+            {
+              "faction": "풍양조씨파",
+              "name": "윤채령",
+              "office": "충청 수리품 견본·측정 정비사업 실무책임관",
+              "responsibility": "개정 지침 배포 후 구형 견본 미회수 및 담당자 교육·인수인계 확인 누락"
+            },
+            {
+              "faction": "안동김씨파",
+              "name": "김서원",
+              "office": "충청감영 공방사업 감독관",
+              "responsibility": "시험 측정 불일치 보고를 받고도 시정 여부를 확인하지 않은 감독상 과실"
+            }
+          ],
+          "verified_basis": "김서원의 무단 반출 지시와 수량 불일치라는 역할극 조사 설정."
+        },
+        "choices": [
+          {
+            "action_field_id": 3,
+            "base_cash_cost": "1",
+            "basis": {
+              "attitude_countries": [],
+              "capacity_reviews": [],
+              "country": "조선",
+              "fields": [
+                "행정",
+                "재정"
+              ],
+              "policy_id": "1837q3-special-investigation-unit-1"
+            },
+            "burden_reason": "기존 감사 인력의 사건 한정 조사단 구성과 기록 확보·행정 준비 비용. 국정 성장 중복 지급 없음.",
+            "cash_cost": "1.00",
+            "component_spec": {
+              "failure_name": "왕명 특별조사단 창설의 혼선",
+              "field_id": 3,
+              "success_name": "왕명 특별조사단 창설 경험"
+            },
+            "cost_profile": "표준유료",
+            "disclosure": {
+              "burden_reason": "기존 감사 인력의 사건 한정 조사단 구성과 기록 확보·행정 준비 비용. 국정 성장 중복 지급 없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "초실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "대실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "1.00",
+                  "direct": [
+                    "왕명 견본 반출 특별조사단 설치 · 충청 견본 반출과 중앙 관료 연루 의혹의 조사. 감사원장은 중앙 기록·관료, 지방감찰관은 현지 인계·운반 경위를 담당. 소명·기록 대조 후 평리원 심리에 제출하며 유죄·형벌은 별도 판단."
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "1.00",
+                  "direct": [
+                    "왕명 견본 반출 특별조사단 설치 · 충청 견본 반출과 중앙 관료 연루 의혹의 조사. 감사원장은 중앙 기록·관료, 지방감찰관은 현지 인계·운반 경위를 담당. 소명·기록 대조 후 평리원 심리에 제출하며 유죄·형벌은 별도 판단."
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "1.00",
+                  "direct": [
+                    "왕명 견본 반출 특별조사단 설치 · 충청 견본 반출과 중앙 관료 연루 의혹의 조사. 감사원장은 중앙 기록·관료, 지방감찰관은 현지 인계·운반 경위를 담당. 소명·기록 대조 후 평리원 심리에 제출하며 유죄·형벌은 별도 판단."
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [],
+                  "start_direct": []
+                }
+              ],
+              "targets": []
+            },
+            "economy_multiplier": "1.00",
+            "effects_by_grade": {
+              "대성공": [
+                {
+                  "delta": 0,
+                  "head_id": "person-27-audit-chief-choi-eunjae-12",
+                  "kind": "investigation_unit",
+                  "local_investigator_id": "person-36-local-administration-inspector-ryu-jeongmin-37",
+                  "mandate": "충청 견본 반출과 중앙 관료 연루 의혹의 조사. 감사원장은 중앙 기록·관료, 지방감찰관은 현지 인계·운반 경위를 담당. 소명·기록 대조 후 평리원 심리에 제출하며 유죄·형벌은 별도 판단.",
+                  "name": "왕명 견본 반출 특별조사단",
+                  "reason": "사용자가 특별조사단 설치를 단일 집행안으로 요청",
+                  "unit_id": "royal-repair-standards-special-investigation"
+                }
+              ],
+              "대실패": [],
+              "성공": [
+                {
+                  "delta": 0,
+                  "head_id": "person-27-audit-chief-choi-eunjae-12",
+                  "kind": "investigation_unit",
+                  "local_investigator_id": "person-36-local-administration-inspector-ryu-jeongmin-37",
+                  "mandate": "충청 견본 반출과 중앙 관료 연루 의혹의 조사. 감사원장은 중앙 기록·관료, 지방감찰관은 현지 인계·운반 경위를 담당. 소명·기록 대조 후 평리원 심리에 제출하며 유죄·형벌은 별도 판단.",
+                  "name": "왕명 견본 반출 특별조사단",
+                  "reason": "사용자가 특별조사단 설치를 단일 집행안으로 요청",
+                  "unit_id": "royal-repair-standards-special-investigation"
+                }
+              ],
+              "실패": [],
+              "초성공": [
+                {
+                  "delta": 0,
+                  "head_id": "person-27-audit-chief-choi-eunjae-12",
+                  "kind": "investigation_unit",
+                  "local_investigator_id": "person-36-local-administration-inspector-ryu-jeongmin-37",
+                  "mandate": "충청 견본 반출과 중앙 관료 연루 의혹의 조사. 감사원장은 중앙 기록·관료, 지방감찰관은 현지 인계·운반 경위를 담당. 소명·기록 대조 후 평리원 심리에 제출하며 유죄·형벌은 별도 판단.",
+                  "name": "왕명 견본 반출 특별조사단",
+                  "reason": "사용자가 특별조사단 설치를 단일 집행안으로 요청",
+                  "unit_id": "royal-repair-standards-special-investigation"
+                }
+              ],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "none",
+              "성공": "choice",
+              "실패": "none",
+              "초성공": "choice",
+              "초실패": "none"
+            },
+            "expected_effect": "성공 시 왕명 견본 반출 특별조사단 설치. 김서령의 유죄나 대상자의 처벌은 확정하지 않음.",
+            "expected_effect_short": "성공 시 특별조사단 설치·중앙/지방 조사 분담. 실패 시 설치안 부결·미집행. 유죄·징계 수위는 별도.",
+            "extra_burden": "1",
+            "growth_targets": [],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "1837q3-special-investigation-unit-1",
+            "proposer_id": "person-27-audit-chief-choi-eunjae-12",
+            "reward_kind": "유료즉시",
+            "speech": "신이 중앙 관청의 기록과 관료 연루 의혹을 조사하고, 류정민 감찰관이 지방의 견본 반출·운반 경위를 조사하도록 특별조사단을 설치하겠사옵니다. 경무청에는 호송·경비 등 필요한 업무만 왕명으로 요청하고, 조사 결과는 평리원 심리에 제출하겠사옵니다.",
+            "title": "왕명 특별조사단 창설"
+          }
+        ],
+        "completion_bonuses": {},
+        "difficulty": "보통",
+        "disclosure_hash": "a4b6e4c92d19aad1816dc773e84e7705108b4146680a704d1877fd387943bc3f",
+        "field_ids": [
+          3,
+          2,
+          1
+        ],
+        "id": "1837q3-event-5",
+        "opponent": {
+          "action": "설치 승인과 인력 배치 저지·기존 관청 관할권 유지 요구",
+          "basis": {
+            "attitude_countries": [],
+            "country": "조선",
+            "fields": [
+              "행정",
+              "민심"
+            ]
+          },
+          "faction": "안동김씨파",
+          "failure_effect": "특별조사단 미설치·설치비 지출 없음. 기존 의혹은 미해결 상태로 유지.",
+          "name": "특별조사단 설치에 반대하는 안동김씨파 관료진"
+        },
+        "opponent_bonus": {
+          "applied_capacity_field_ids": [
+            3
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-10"
+          ],
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-10"
+          ],
+          "excluded": [],
+          "parts": {
+            "공공감사·청렴 역량": -1,
+            "안동김씨파": 3,
+            "조선 민심": 4,
+            "조선 행정": 4
+          },
+          "source_field_id": 3,
+          "total": 10
+        },
+        "quarter": 6,
+        "reporter_id": "person-27-audit-chief-choi-eunjae-12",
+        "result_speech": {
+          "대성공": "안동김씨파의 반대 속 특별조사단 설치 판정 결과는 대성공이옵니다.",
+          "대실패": "안동김씨파의 반대 속 특별조사단 설치 판정 결과는 대실패이옵니다.",
+          "성공": "안동김씨파의 반대 속 특별조사단 설치 판정 결과는 성공이옵니다.",
+          "실패": "안동김씨파의 반대 속 특별조사단 설치 판정 결과는 실패이옵니다.",
+          "초성공": "안동김씨파의 반대 속 특별조사단 설치 판정 결과는 초성공이옵니다.",
+          "초실패": "안동김씨파의 반대 속 특별조사단 설치 판정 결과는 초실패이옵니다."
+        },
+        "rules_hash": "0648969765b10449274363ddde1a96a3e16011b4a7e89fecfedafe1957ddafb1",
+        "slot_id": "q6-special-chungcheong-repair-standards-discipline",
+        "speech": "충청 견본의 수량 불일치와 반출 진술, 중앙 관료 연루 의혹을 별도 기구에서 조사할 필요가 제기되었사옵니다. 안동김씨파는 관청의 기존 권한 침해와 편파 조사 우려를 내세워 설치 승인을 저지하고 있사옵니다.",
+        "status": "published",
+        "title": "특별 · 안동김씨파의 반대와 왕명 특별조사단 설치",
+        "type": "actual_opposition"
+      }
+    }
+  ]
+}

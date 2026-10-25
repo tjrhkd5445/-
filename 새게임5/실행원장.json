@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 119,
+  "revision": 121,
   "quarter_index": 6,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -1289,7 +1289,7 @@
       }
     }
   },
-  "cash": "2.11773875",
+  "cash": "1.11773875",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -2315,7 +2315,7 @@
     }
   ],
   "aviation_introduced": false,
-  "royal_used": false,
+  "royal_used": true,
   "effects": [
     {
       "source_id": "1836q1-한성-14-1",
@@ -5051,7 +5051,20 @@
             ],
             "attitude_countries": [],
             "policy_id": "1837q3-special-investigation-unit-1",
-            "capacity_reviews": []
+            "capacity_reviews": [
+              {
+                "field_id": 13,
+                "request_id": "1837q3-event-5:player-capacity:13",
+                "applies": true,
+                "reason": "앞서 요청한 증거·증언 검토: 견본 수량 대조 기록과 진술을 검토하여 별도 조사 필요성을 제시. 조작 자료의 진실성을 확정하는 보정은 아님."
+              },
+              {
+                "field_id": 14,
+                "request_id": "1837q3-event-5:player-capacity:14",
+                "applies": true,
+                "reason": "특별조사단 설치 필요성을 설명하고 관료·정치세력의 협조와 지지를 조정함."
+              }
+            ]
           },
           "growth_targets": [],
           "execution_by_grade": {
@@ -5225,7 +5238,7 @@
         "evidence_bonus": "별도 고정 증거 보정 없음. 명시 요청 추가 역량은 별도 재검수."
       },
       "quarter": 6,
-      "status": "published",
+      "status": "resolved",
       "rules_hash": "0648969765b10449274363ddde1a96a3e16011b4a7e89fecfedafe1957ddafb1",
       "bonuses": {
         "1": {
@@ -5233,10 +5246,12 @@
             "조선 행정": 4,
             "조선 재정": 3,
             "왕권파": 3,
-            "공공감사·청렴 역량": -1
+            "공공감사·청렴 역량": -1,
+            "통계·정책평가 역량": 0,
+            "공공협의·의견수렴 역량": 1
           },
           "excluded": [],
-          "total": 9,
+          "total": 10,
           "source_field_id": 3,
           "automatic_modifier_ids": [
             "joseon1836-modifier-10"
@@ -5245,7 +5260,9 @@
             "joseon1836-modifier-10"
           ],
           "applied_capacity_field_ids": [
-            3
+            3,
+            13,
+            14
           ]
         }
       },
@@ -5270,7 +5287,7 @@
           3
         ]
       },
-      "disclosure_hash": "a4b6e4c92d19aad1816dc773e84e7705108b4146680a704d1877fd387943bc3f"
+      "disclosure_hash": "56bb4be92d05b7b5c4b62bca5f5cf7324a26d5623cd64119e09b542b2ce2779e"
     }
   },
   "schedule": [
@@ -10855,7 +10872,14 @@
       "node_id": "joseon-node-01"
     }
   ],
-  "selected_opportunities": [],
+  "selected_opportunities": [
+    {
+      "event_id": "1837q3-event-5",
+      "quarter": 6,
+      "stage": "immediate",
+      "targets": []
+    }
+  ],
   "draws": {
     "1836q1-chungcheong-records:project:completion": {
       "sides": 20,
@@ -10868,6 +10892,14 @@
     "1836q3-event-5:project:completion:reward": {
       "sides": 4,
       "value": 4
+    },
+    "1837q3-event-5:choice:1": {
+      "sides": 10,
+      "value": 6
+    },
+    "1837q3-event-5:actual_opponent": {
+      "sides": 10,
+      "value": 3
     }
   },
   "transactions": [
@@ -10925,10 +10957,108 @@
       "id": "publish:1837q3-event-5",
       "quarter": 6,
       "revision": 119
+    },
+    {
+      "id": "review-special-investigation-capacities",
+      "quarter": 6,
+      "revision": 120
+    },
+    {
+      "id": "resolve:1837q3-event-5",
+      "quarter": 6,
+      "revision": 121
     }
   ],
   "settlements": [],
-  "results": [],
+  "results": [
+    {
+      "id": "1837q3-event-5",
+      "kind": "event",
+      "quarter": 6,
+      "reporter_id": "person-27-audit-chief-choi-eunjae-12",
+      "title": "특별 · 안동김씨파의 반대와 왕명 특별조사단 설치",
+      "speech": "안동김씨파의 반대 속 특별조사단 설치 판정 결과는 대성공이옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "대성공",
+      "player_die": 6,
+      "player_bonus": 11,
+      "player_final": 17,
+      "adjustment": 0,
+      "opponent": {
+        "choice": null,
+        "die": 3,
+        "bonus": 10,
+        "final": 13
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": 3,
+          "bonus": 10,
+          "final": 13
+        }
+      ],
+      "opponent_name": "특별조사단 설치에 반대하는 안동김씨파 관료진",
+      "margin": 4,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 재정": 3,
+          "왕권파": 3,
+          "공공감사·청렴 역량": -1,
+          "통계·정책평가 역량": 0,
+          "공공협의·의견수렴 역량": 1,
+          "왕권보정": 1
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": 3,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-10"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-10"
+        ],
+        "applied_capacity_field_ids": [
+          3,
+          13,
+          14
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 민심": 4,
+          "안동김씨파": 3,
+          "공공감사·청렴 역량": -1
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": 3,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-10"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-10"
+        ],
+        "applied_capacity_field_ids": [
+          3
+        ]
+      },
+      "cash_before": "2.11773875",
+      "cash_after": "1.11773875",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "특별조사단 설치",
+          "name": "왕명 견본 반출 특별조사단"
+        }
+      ],
+      "deferred": []
+    }
+  ],
   "quarter_opening": {
     "조선": {
       "joseon-node-01": {
@@ -13426,7 +13556,24 @@
     }
   },
   "held_events": [],
-  "capacity_requests": [],
+  "capacity_requests": [
+    {
+      "id": "1837q3-event-5:player-capacity:13",
+      "policy_id": "1837q3-special-investigation-unit-1",
+      "country": "조선",
+      "field_id": 13,
+      "player_text": "판정도 해줘. 왕권보정과 아까 말한 역량으로 보정한다. 공공협의·의견수렴 역량으로 보정.",
+      "quarter": 6
+    },
+    {
+      "id": "1837q3-event-5:player-capacity:14",
+      "policy_id": "1837q3-special-investigation-unit-1",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "판정도 해줘. 왕권보정과 아까 말한 역량으로 보정한다. 공공협의·의견수렴 역량으로 보정.",
+      "quarter": 6
+    }
+  ],
   "opportunity_counts": {
     "joseon-node-01|민심": {
       "offered": 6,
@@ -13847,7 +13994,7 @@
       "report_through_quarter": 6
     }
   ],
-  "report_phase": "turn_start",
+  "report_phase": "judgment",
   "completion_capacity_snapshot_version": 1,
   "preparatory_actions": [
     {
@@ -13877,5 +14024,16 @@
       "choice": 1,
       "instruction": "이 선택지와 통합. 선택/판정 전 조사 완료로 간주하지 않고 별도 중복 집행/지출하지 않는다."
     }
-  ]
+  ],
+  "investigation_units": {
+    "royal-repair-standards-special-investigation": {
+      "unit_id": "royal-repair-standards-special-investigation",
+      "name": "왕명 견본 반출 특별조사단",
+      "head_id": "person-27-audit-chief-choi-eunjae-12",
+      "local_investigator_id": "person-36-local-administration-inspector-ryu-jeongmin-37",
+      "mandate": "충청 견본 반출과 중앙 관료 연루 의혹의 조사. 감사원장은 중앙 기록·관료, 지방감찰관은 현지 인계·운반 경위를 담당. 소명·기록 대조 후 평리원 심리에 제출하며 유죄·형벌은 별도 판단.",
+      "status": "active",
+      "created_quarter": 6
+    }
+  }
 }
