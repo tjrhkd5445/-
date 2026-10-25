@@ -94,7 +94,7 @@ class HistoryStorageTests(unittest.TestCase):
         record={'id':'test-completed-project','title':'검증 완료 사업','kind':'completion','quarter':q,'reporter_id':person_id,'speech':'완료 결과',
                 'grade':'성공','die':12,'bonus':{'parts':{'검증 역량':0},'total':0},'final':12,'dc':11,'margin':1,
                 'condition_met':True,'condition_reason':'검증 조건','status':'completed','changes':[],'deferred':[]}
-        state['results']=[record];state['completion_reports']=[];state['settlements']=[]
+        state['results']=[record];state['completion_reports']=[];state['settlements']=[];state['report_phase']='turn_start'
         with tempfile.TemporaryDirectory() as td:
             self.storage.read_quarter=lambda *args:self.fail('보고 중 과거 조회 금지')
             state=self.storage.compact(state,td)
@@ -111,6 +111,22 @@ class HistoryStorageTests(unittest.TestCase):
             state=self.storage.compact(state,td)
             self.assertFalse(state['completion_reports'])
             self.assertNotIn('검증 완료 사업 — 완료판정',renderer.render_report(state))
+
+    def test_turn_start_sections_are_hidden_during_judgment(self):
+        renderer=module('표준출력');state=copy.deepcopy(self.state)
+        state['report_phase']='turn_start'
+        # 정기정산은 턴 개시 모드에서만 보여야 한다.
+        state['settlements']=[{'kind':'growth','quarter':state['quarter_index']}]
+        self.assertIn('정기정산',renderer.render_report(state))
+        state['report_phase']='judgment'
+        text=renderer.render_report(state)
+        self.assertNotIn('| 정기정산 |',text)
+        self.assertNotIn('사업 완료 보고',text)
+        # 표시 모드는 실제 판정 경로에서도 자동으로 전환된다.
+        updated=self.engine.atomic(state,'resolve:test',lambda s:None)
+        self.assertEqual(updated['report_phase'],'judgment')
+        updated=self.engine.atomic(state,'begin',lambda s:None)
+        self.assertEqual(updated['report_phase'],'turn_start')
 
     def test_report_does_not_reconstruct_past_factions(self):
         renderer=module('표준출력');s=copy.deepcopy(self.state)

@@ -150,6 +150,8 @@ def atomic(state, label, action):
     with localcontext() as ctx:
         ctx.prec=40
         action(result)
+        if label=='begin':result['report_phase']='turn_start'
+        elif label.startswith(('resolve:','complete:')) or label=='close':result['report_phase']='judgment'
         refresh_views(result)
         valid_state(result)
     result['revision']+=1
