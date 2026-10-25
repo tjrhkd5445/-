@@ -81,14 +81,29 @@ class ProjectStartTests(unittest.TestCase):
         p['choice']['project_spec']['scope_confirmation_required']=True
         with self.assertRaisesRegex(ValueError,'별도 확정'):self.m.complete_project(s,p['id'],condition_met=True,reason='미확정 범위 통과 금지')
 
-    def test_only_explicit_capacity_requests_and_no_royal_or_extra_budget(self):
+    def test_only_explicit_capacity_requests_and_no_extra_budget(self):
         event=copy.deepcopy(self.event);c=event['choices'][0]
         c['basis']['capacity_reviews']=[{'field_id':16,'request_id':'extra','applies':True,'reason':'시설 발주와 자재 조달'}]
         with self.assertRaisesRegex(ValueError,'사용자 명시'):self.m.publish_event(self.s,event)
         self.s['capacity_requests']=[{'id':'extra','field_id':16,'country':'조선','policy_id':c['policy_id'],'player_text':'산업 역량 추가를 요청한다.'}]
         s=self.m.publish_event(self.s,event);b=s['events'][event['id']]['bonuses']['1']
         self.assertEqual(b['applied_capacity_field_ids'],[16,22]);self.assertEqual(len(b['parts']),2)
-        for args in ({'royal':True},{'extra_budget':1}):
+        for args in ({'royal':1},{'extra_budget':1}):
             with self.assertRaises(ValueError):self.m.resolve_event(s,event['id'],1,**args)
+
+    def test_requested_royal_applies_once_and_is_excluded_from_completion_snapshot(self):
+        s=self.m.publish_event(self.s,self.event);self.m.roll=lambda *args:10
+        expected=self.m.tier(s['countries']['조선']['central']['왕권'])
+        result=self.m.resolve_event(s,self.event['id'],1,royal=True)
+        record=result['results'][-1];project=next(iter(result['projects'].values()))
+        self.assertEqual(record['bonus']['parts']['왕권보정'],expected)
+        self.assertEqual(record['final'],10+expected)
+        self.assertTrue(result['royal_used']);self.assertFalse(s['royal_used'])
+        self.assertNotIn('왕권보정',project['completion_bonus']['parts'])
+        self.assertEqual(project['completion_bonus']['total'],0)
+        denied=copy.deepcopy(s);denied['royal_used']=True
+        self.m.roll=lambda *args:self.fail('왕권 중복 사용은 추첨 전 차단')
+        with self.assertRaisesRegex(ValueError,'왕권 턴당1회'):
+            self.m.resolve_event(denied,self.event['id'],1,royal=True)
 
 if __name__=='__main__':unittest.main()

@@ -161,7 +161,7 @@ def result_block(record, state):
         if record.get('automatic'):
             return '**'+esc(record['title'])+' — 지연 후 자동 착수**<br>“'+esc(record['speech'])+'”<br>'+changes_text(record)
         comparison=fill('comparison_nonopposed',die_sides=20,player_die=record['die'],player_bonus=record['bonus']['total'],adjustment='',player_final=record['final'],dc=record['dc'],margin=record['margin'],grade=record['grade'])
-        return '**'+esc(record['title'])+' — '+esc(record['grade'])+'**<br>“'+esc(record['speech'])+'”<br>'+comparison+'<br>착수 역량: '+bonus_text(record['bonus'])+'<br>'+changes_text(record)
+        return '**'+esc(record['title'])+' — '+esc(record['grade'])+'**<br>“'+esc(record['speech'])+'”<br>'+comparison+'<br>착수 보정: '+bonus_text(record['bonus'])+'<br>'+changes_text(record)
     if record['kind']=='completion':
         if record.get('automatic'):
             return '**'+esc(record['title'])+' — 지연 후 자동 완공**<br>“'+esc(record['speech'])+'”<br>최초 완료 판정: '+esc(record['grade'])+' 유지 · 성장률 보상 없음 · 재판정·추가 비용 없음<br>'+changes_text(record)
