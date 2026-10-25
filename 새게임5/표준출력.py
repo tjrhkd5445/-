@@ -55,6 +55,10 @@ def bonus_text(b, *, bold=False):
     return ' + '.join(esc(label(k))+' '+value(v) for k,v in parts.items())+' = '+total
 
 
+def project_due(p):
+    return p['auto_start_quarter']+p['duration'] if p['status']=='awaiting_start' else p.get('auto_complete_quarter',p['due'])
+
+
 def quarter_label(index):return str(1836+index//4)+'년 '+str(index%4+1)+'분기'
 
 
@@ -80,6 +84,7 @@ def changes_text(record):
         elif c['label']=='파벌 이전':
             line=' '.join(fill('faction_change',faction=esc(name),before=faction_score(c['faction_before'][name]),after=faction_score(c['faction_after'][name])) for name in (c['from'],c['to']))
         elif c['label']=='장기 착수':line='장기 착수 · 현금 '+g.format_score(c['paid'])+' · '+str(c['duration'])+'분기'
+        elif c['label']=='착수 지연·재판정 없음':line=quarter_label(c['due'])+' 자동 착수 예정 · 성장률 보상 없음'
         elif c['label']=='준공 지연·성장률 없음':line='성장률 보상 없음 · '+quarter_label(c['due'])+' 자동 완공 예정'
         elif c['label']=='시설 보정치 등록':line='시설 보정치 '+c['name']+' · '+c['field_name']+' '+f'{c["modifier"]:+d}'
         elif c['label']=='등록 보정치':line='등록 보정치 '+c['name']+' '+f'{c["modifier"]:+d}'
@@ -130,11 +135,14 @@ def event_block(s,event):
             if 'base_construction_cost' in income:cost+=' · 민간분 포함 시설 기본 건설비 '+g.format_score(income['base_construction_cost'])
             cost+=' · 시설 순수익 연 '+g.format_score(g.number(income.get('net_yield_rate','0.05'))*100)+'% × 국가 몫 '+g.format_score(g.number(income['state_share'])*100)+'%'
             if 'concession_quarters' in income:cost+=' · '+str(income['concession_quarters'])+'분기 후 국가 몫 '+g.format_score(g.number(income['state_share_after'])*100)+'%'
+        if event['type']=='project_start':
+            funding=c['project_spec'].get('funding',{'state_cash_share':1})
+            cost+=' · 착수 D20+역량 대 DC **'+str(event['start_dc'])+'** · 국가 현금 부담 '+g.format_score(g.number(c['project_spec']['cash']['base'])*g.number(funding['state_cash_share']))
         effect=compact_effects(s,c)
         if c['disclosure'].get('attitude'):effect+=' · '+esc(c['disclosure']['attitude'])
         effect+='<br>'+fill('critical_experience',success=esc(c['component_spec']['success_name']),failure=esc(c['component_spec']['failure_name']))
         choices.append(fill('choice',number=c['number'],proposer=person_heading(s,c['proposer_id']),title=esc(c['title']),speech=esc(c['speech']),
-            field=esc(fields[c['component_spec']['field_id']]),mode=({'construction':'장기 구축형','objective':'장기 목표형'}.get(c['project_spec'].get('project_type'),'장기·유형 지정 필요') if c['mode']=='project' else '즉시형'),difficulty=esc(event['difficulty']),opposition='정책경쟁' if event['type']=='policy_competition' else '실제대항',
+            field=esc(fields[c['component_spec']['field_id']]),mode=({'construction':'장기 구축형','objective':'장기 목표형'}.get(c['project_spec'].get('project_type'),'장기·유형 지정 필요') if c['mode']=='project' else '즉시형'),difficulty=esc(event['difficulty']),opposition={'policy_competition':'정책경쟁','actual_opposition':'실제대항','project_start':'합의 장기착수 D20'}[event['type']],
             cost_period=cost+'<br>',basis=bonus_text(event['bonuses'][str(c['number'])],bold=True),expected_effect=effect))
     opponent=''
     if event['type']=='actual_opposition':
@@ -144,6 +152,11 @@ def event_block(s,event):
 
 
 def result_block(record):
+    if record['kind']=='project_start':
+        if record.get('automatic'):
+            return '**'+esc(record['title'])+' — 지연 후 자동 착수**<br>“'+esc(record['speech'])+'”<br>'+changes_text(record)
+        comparison=fill('comparison_nonopposed',die_sides=20,player_die=record['die'],player_bonus=record['bonus']['total'],adjustment='',player_final=record['final'],dc=record['dc'],margin=record['margin'],grade=record['grade'])
+        return '**'+esc(record['title'])+' — '+esc(record['grade'])+'**<br>“'+esc(record['speech'])+'”<br>'+comparison+'<br>착수 역량: '+bonus_text(record['bonus'])+'<br>'+changes_text(record)
     if record['kind']=='completion':
         if record.get('automatic'):
             return '**'+esc(record['title'])+' — 지연 후 자동 완공**<br>“'+esc(record['speech'])+'”<br>최초 완료 판정: '+esc(record['grade'])+' 유지 · 성장률 보상 없음 · 재판정·추가 비용 없음<br>'+changes_text(record)
@@ -184,9 +197,12 @@ def render_report(s):
     result_rows=[fill('row',reporter=report_person(s,r['reporter_id']),content=result_block(r)) for r in report_results(s) if r['quarter']==q and r['kind']!='completion']
     completion_text='\n\n'+fill('table',title='판정·성과',rows='\n'.join(result_rows)) if result_rows else ''
     rows=[fill('row',reporter=report_person(s,e['reporter_id']),content=event_block(s,e)) for e in s['events'].values() if e['quarter']==q and e['status']=='published']
+    for draft in s.get('event_drafts',[]):
+        if draft['quarter']==q and draft['status']=='awaiting_start_modifiers':
+            rows.append(fill('row',reporter=report_person(s,draft['reporter_id']),content=event_block(s,draft)+'<br>착수 사전공개 · 추가 역량 제안 대기 · 미판정'))
     events='\n\n'+fill('table',title='사건·선택지',rows='\n'.join(rows)) if rows else ''
-    projects=[p for p in s['projects'].values() if p['status'] in ('active','delayed')]
-    project_text='\n\n'+fill('project_table',rows='\n'.join('| '+esc(p['title'])+' | '+('준공 지연' if p['status']=='delayed' else '진행 중')+' | '+str(1836+p.get('auto_complete_quarter',p['due'])//4)+'년 '+str(p.get('auto_complete_quarter',p['due'])%4+1)+'분기 |' for p in projects)) if projects else ''
+    projects=[p for p in s['projects'].values() if p['status'] in ('active','delayed','awaiting_start')]
+    project_text='\n\n'+fill('project_table',rows='\n'.join('| '+esc(p['title'])+' | '+('착수 대기 ('+quarter_label(p['auto_start_quarter'])+')' if p['status']=='awaiting_start' else '준공 지연' if p['status']=='delayed' else '진행 중')+' | '+str(1836+project_due(p)//4)+'년 '+str(project_due(p)%4+1)+'분기 |' for p in projects)) if projects else ''
     completed={r['id']:r for r in report_results(s) if show_turn_start and r['kind']=='completion'}
     for notice in (s.get('completion_reports',[]) if show_turn_start else []):
         record=notice['record']

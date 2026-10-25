@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import random
 import tempfile
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parent
 GRADES = ('초실패','대실패','실패','성공','대성공','초성공')
@@ -126,6 +127,8 @@ def valid_state(s):
     FINANCE.FACILITY.validate_registry(s.get('public_facilities',{}))
     require(s['phase'] in ('ready','open'),'단계 오류')
     num(s['cash'],True)
+    reserved=dependency('장기착수').reserved(s,SimpleNamespace(**globals()))
+    if reserved>0:require(num(s['cash'])>=reserved,'착수 예약 재원 침해 금지')
     for country in s['countries'].values():
         for ident,node in country['nodes'].items():
             require(ident==node['id'] and set(node['scores'])==set(LOCAL),'거점/분야 오류')
@@ -371,6 +374,7 @@ def begin_quarter(state):
             s['settlements'].append({'id':key,'quarter':q,'kind':'finance','gross':gross,'public_facility_income':facility_income,'facility_settlement':facility,'upkeep':cost,'before':before,'after':after})
         s['phase']='open';s['started']=True;s['royal_used']=False
         finish_delayed_projects(s)
+        dependency('장기착수').start_waiting(s,SimpleNamespace(**globals()))
         s['followup_review']=[copy.deepcopy(r) for r in s.get('followups',[]) if r.get('status')=='pending' and r.get('due',s['quarter_index'])<=s['quarter_index']]
         s['schedule']=[];s['history_review']=[];s['quarter_opening']=opening(s);s['central_opening']=central_opening(s)
     return atomic(state,'begin',action)
@@ -619,6 +623,7 @@ def disclose_choice(s,c):
             'targets':[t['country']+' '+(s['countries'][t['country']]['nodes'][t['node_id']]['name'] if t['scope']=='node' else '중앙')+' '+t['score']+' ('+t['reason']+')' for t in c['growth_targets']]}
 
 def publish_event(state,event):
+    if event.get('type')=='project_start':return dependency('장기착수').publish(state,event,SimpleNamespace(**globals()))
     def action(s):
         require(s['phase']=='open' and s['schedule'],'편성 후 사건 공개 가능')
         require(event['id'] not in s['events'],'사건ID 중복')
@@ -756,6 +761,7 @@ def register_component(s,choice,result_grade,key,changes):
 
 
 def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
+    if state['events'].get(event_id,{}).get('type')=='project_start':return dependency('장기착수').resolve(state,event_id,choice_number,extra_budget,royal,SimpleNamespace(**globals()))
     def action(s):
         require(s['phase']=='open','열린 분기에서만 판정')
         event=s['events'][event_id]
@@ -991,6 +997,7 @@ def complete_project(state,project_id,*,condition_met,reason):
         require(s['phase']=='open' and type(condition_met) is bool and text(reason),'완료조건 판정과 근거 필요')
         p=s['projects'][project_id]
         require(p['status']=='active' and p['due']<=s['quarter_index'],'미완료시점/이미정산 사업')
+        require(not p['choice']['project_spec'].get('scope_confirmation_required') or p.get('scope_confirmed') is True,'조사 후 범위·토지 비용 별도 확정 필요·완료 판정 보류')
         require(p['rules_hash']==rules_hash(),'착수 이후 완료 규정 변경·저장조건 재검수 필요')
         bonus=copy.deepcopy(p['completion_bonus'])
         require(bonus.get('rule')=='start-capacities','착수 역량 스냅샷 이관 필요')
@@ -1092,7 +1099,7 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-central','activate-completion','compact-history','history-query','activate-project-types'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-central','activate-completion','compact-history','history-query','activate-project-types','prepare-start'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int)
     args=parser.parse_args();p=safe_path(args.state)
@@ -1115,6 +1122,7 @@ def main():
             elif args.command=='begin':state=begin_quarter(state)
             elif args.command=='plan':state=plan_quarter(state,payload)
             elif args.command=='publish':state=publish_event(state,payload)
+            elif args.command=='prepare-start':state=dependency('장기착수').prepare(state,payload,SimpleNamespace(**globals()))
             elif args.command=='resolve':state=resolve_event(state,args.event,args.choice,extra_budget=args.extra_budget,royal=args.royal)
             elif args.command=='complete':state=complete_project(state,args.project,**payload)
             elif args.command=='close':state=close_quarter(state)
