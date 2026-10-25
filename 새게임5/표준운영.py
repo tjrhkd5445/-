@@ -1066,21 +1066,32 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-central','activate-completion','compact-history','history-query'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-central','activate-completion','compact-history','history-query','inspect-plan','inspect-event','inspect-result','inspect-capacities'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
-    parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int)
+    parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int);parser.add_argument('--country',default='조선')
     args=parser.parse_args();p=safe_path(args.state)
     import fcntl
     lock=p.with_suffix(p.suffix+'.lock')
     with lock.open('a') as handle:
         fcntl.flock(handle,fcntl.LOCK_EX)
+        if args.command=='backup-verify':
+            print(json.dumps(dependency('백업검수').verify(ROOT.parent),ensure_ascii=False));return
+        if args.command=='history-query':
+            require(args.event is not None,'history-query에는 --event 필요·분기 전체 출력 금지')
+            segments=dependency('기록보관').read_quarter(p.parent,args.year,args.quarter)
+            print(json.dumps(dependency('운영조회').history_view(segments,args.event),ensure_ascii=False,indent=2));return
         if args.command=='init':
             require(not p.exists(),'기존 원장 초기화 금지');state=fresh_state();save_state(p,state)
         else:
             state=read_state(p);before=state['revision']
             payload=json.loads(safe_path(args.input).read_text()) if args.input else None
-            if args.command=='history-query':
-                print(json.dumps(dependency('기록보관').read_quarter(p.parent,args.year,args.quarter),ensure_ascii=False,indent=2));return
+            if args.command.startswith('inspect-'):
+                query=dependency('운영조회')
+                if args.command=='inspect-plan':view=query.plan_view(state)
+                elif args.command=='inspect-event':view=query.event_view(state,args.event,args.choice)
+                elif args.command=='inspect-result':view=query.result_view(state,args.event)
+                else:view=query.capacities_view(state,args.country)
+                print(json.dumps(view,ensure_ascii=False,indent=2,default=str));return
             elif args.command=='compact-history':state=atomic(state,'compact-history',lambda s:None)
             elif args.command=='activate-completion':state=activate_completion_rule(state)
             elif args.command=='activate-central':state=activate_central_growth(state)
@@ -1091,8 +1102,6 @@ def main():
             elif args.command=='resolve':state=resolve_event(state,args.event,args.choice,extra_budget=args.extra_budget,royal=args.royal)
             elif args.command=='complete':state=complete_project(state,args.project,**payload)
             elif args.command=='close':state=close_quarter(state)
-            elif args.command=='backup-verify':
-                print(json.dumps(dependency('백업검수').verify(ROOT.parent),ensure_ascii=False));return
             elif args.command=='deliver':
                 import sys
                 candidate=safe_path(args.candidate_body).read_bytes().decode('utf-8') if args.candidate_body else None
