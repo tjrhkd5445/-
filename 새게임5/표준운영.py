@@ -99,7 +99,22 @@ def fresh_state(seed=None):
     return state
 
 
+def rebuild_field_capacities(s):
+    capacities={country:{str(fid):{'name':field['name'],'positive':0,'negative':0,'total':0,'modifier_ids':[]} for fid,field in LINKS.FIELDS.items()} for country in s['countries']}
+    seen=set()
+    for item in s['modifiers']:
+        require(item['id'] not in seen,'역량 구성 보정ID 중복')
+        seen.add(item['id'])
+        row=capacities[item.get('country','조선')][str(item['field_id'])]
+        value=item['modifier'];row['total']+=value
+        row['positive']+=max(0,value);row['negative']+=min(0,value)
+        row['modifier_ids'].append(item['id'])
+    s['field_capacities']=capacities
+
+
+
 def refresh_views(s):
+    rebuild_field_capacities(s)
     s['national_totals']={name:totals(country) for name,country in s['countries'].items()}
     s.setdefault('finance_reference',{'gross':'13.95','upkeep':'8.95','net':'5','reference':'1836Q1 초기 참고'})
 
@@ -427,14 +442,16 @@ def basis(s,b,event_fields,*,person_id=None,faction_id=None,experience_field_ids
     for c in attitudes:parts[c+' 태도']=band(s['attitudes'][c],POLICY['judgment']['attitude_bands'])
     source_fields=set(experience_field_ids if experience_field_ids is not None else [event_fields[0]])
     require(len(source_fields)==1 and source_fields<=set(event_fields),'판정 출처분야는 추출분야 중 하나')
-    items={m['id']:m for m in s['modifiers']}
-    automatic={m['id'] for m in s['modifiers'] if m.get('country','조선')==country and m['field_id'] in source_fields}
+    field=next(iter(source_fields))
+    capacity=s['field_capacities'][country][str(field)]
+    parts[capacity['name']+' 역량']=capacity['total']
+    automatic=set(capacity['modifier_ids'])
     reviews=b.get('modifier_reviews',[]);ids=[r['id'] for r in reviews]
     require(len(ids)==len(set(ids)),'명시 보정치 중복')
     applied=[];excluded=[]
-    for ident in sorted(automatic):
-        item=items[ident]
-        parts[item['name']+' ['+ident+']']=item['modifier'];applied.append(ident)
+    applied.extend(sorted(automatic))
+    # 개별 항목 조회는 사용자가 명시한 예외 요청이 있을 때만 수행한다.
+    items={m['id']:m for m in s['modifiers']} if reviews else {}
     requests={r['id']:r for r in s.get('modifier_requests',[])}
     for review in reviews:
         ident=review['id'];require(ident in items,'보정치 미등록')
@@ -819,10 +836,9 @@ def completion_basis(s,choice):
     country=choice['basis']['country'];field=choice['component_spec']['field_id']
     require(country in s['countries'] and field in LINKS.FIELDS,'완료 출처 국가/분야 오류')
     require(field!=31 or s['aviation_introduced'],'도입 전 항공 완료판정 금지')
-    items=[m for m in s['modifiers'] if m.get('country','조선')==country and m['field_id']==field]
-    ids=[m['id'] for m in items];require(len(ids)==len(set(ids)),'분야 역량ID 중복')
-    parts={m['name']+' ['+m['id']+']':m['modifier'] for m in items}
-    if not parts:parts={LINKS.FIELDS[field]['name']+' 역량':0}
+    capacity=s['field_capacities'][country][str(field)]
+    ids=capacity['modifier_ids']
+    parts={capacity['name']+' 역량':capacity['total']}
     return {'parts':parts,'excluded':[],'total':sum(parts.values()),'source_field_id':field,
             'automatic_modifier_ids':ids,'applied_modifier_ids':ids,'rule':'field-only'}
 
@@ -933,7 +949,9 @@ def save_state(path,state,expected_revision=None):
 
 
 def read_state(path):
-    s=json.loads(safe_path(path).read_text());valid_state(s);return s
+    s=json.loads(safe_path(path).read_text());valid_state(s)
+    rebuild_field_capacities(s)
+    return s
 
 
 def main():
