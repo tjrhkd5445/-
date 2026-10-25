@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 149,
+  "revision": 150,
   "quarter_index": 7,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -11345,6 +11345,11 @@
       "id": "reclassify-pyeongan-facility",
       "quarter": 7,
       "revision": 149
+    },
+    {
+      "id": "register-workshop-public-income",
+      "quarter": 7,
+      "revision": 150
     }
   ],
   "settlements": [],
@@ -14785,13 +14790,15 @@
     "1836q2-event-5:project": {
       "title": "공동 작업동과 기존 생산도구 중심 건설",
       "status": "completed",
-      "source_event": "1836q2-event-5"
+      "source_event": "1836q2-event-5",
+      "public_facility_id": "facility:한성대공방"
     },
     "1836q4-event-5:project": {
       "title": "평안도 생산·품질 중심 대공방 건설",
       "status": "completed",
       "source_event": "1836q4-event-5",
-      "facility_modifier_id": "facility:평안도대공방"
+      "facility_modifier_id": "facility:평안도대공방",
+      "public_facility_id": "facility:평안도대공방"
     }
   },
   "completion_reports": [
@@ -15449,5 +15456,47 @@
       "opponent_name": "처벌 집행에 대항하는 안동김씨파"
     }
   ],
-  "project_types_version": 1
+  "project_types_version": 1,
+  "public_facilities": {
+    "facility:한성대공방": {
+      "facility_id": "facility:한성대공방",
+      "facility_modifier_id": "facility:한성대공방",
+      "name": "한성대공방",
+      "source_project_id": "1836q2-event-5:project",
+      "base_construction_cost": "4.00",
+      "net_yield_rate": "0.05",
+      "completed_quarter": 6,
+      "operating_from": 7,
+      "state_share_schedule": [
+        {
+          "start": 7,
+          "end": null,
+          "state_share": "1"
+        }
+      ],
+      "operation": "국가 직영 수익 운영",
+      "registered_quarter": 7,
+      "scale_source": "완공 보관 사업의 착수 기본 건설비·할인/할증 지출과 구분"
+    },
+    "facility:평안도대공방": {
+      "facility_id": "facility:평안도대공방",
+      "facility_modifier_id": "facility:평안도대공방",
+      "name": "평안도대공방",
+      "source_project_id": "1836q4-event-5:project",
+      "base_construction_cost": "3.00",
+      "net_yield_rate": "0.05",
+      "completed_quarter": 7,
+      "operating_from": 7,
+      "state_share_schedule": [
+        {
+          "start": 7,
+          "end": null,
+          "state_share": "1"
+        }
+      ],
+      "operation": "국가 직영 수익 운영",
+      "registered_quarter": 7,
+      "scale_source": "완공 보관 사업의 착수 기본 건설비·할인/할증 지출과 구분"
+    }
+  }
 }

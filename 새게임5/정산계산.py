@@ -1,9 +1,16 @@
 """승인된 새 게임 재정 규칙의 읽기 전용 계산기. 원장·턴·파일을 갱신하지 않는다."""
 import json
+import importlib.util
 from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+_spec=importlib.util.spec_from_file_location('facility_finance',ROOT/'공공시설수익.py')
+FACILITY=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(FACILITY)
+
+
+def public_facility_settlement(facilities,quarter_index):
+    return FACILITY.settle(facilities,quarter_index)
 
 
 def rules():

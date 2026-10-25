@@ -130,6 +130,11 @@ def event_block(s,event):
         if c['mode']=='project':
             spec=c['project_spec'];cost+=' · 기간 **'+str(spec['duration']['base'])+'분기** × 참여거점수'
             cost+=' · 완료: D20+착수 때 적용한 역량 합계 / DC **'+str(spec['completion_dc'])+'**'
+        income=c.get('project_spec',{}).get('public_facility')
+        if income:
+            if 'base_construction_cost' in income:cost+=' · 민간분 포함 시설 기본 건설비 '+g.format_score(income['base_construction_cost'])
+            cost+=' · 시설 순수익 연 '+g.format_score(g.number(income.get('net_yield_rate','0.05'))*100)+'% × 국가 몫 '+g.format_score(g.number(income['state_share'])*100)+'%'
+            if 'concession_quarters' in income:cost+=' · '+str(income['concession_quarters'])+'분기 후 국가 몫 '+g.format_score(g.number(income['state_share_after'])*100)+'%'
         effect=compact_effects(s,c)
         if c['disclosure'].get('attitude'):effect+=' · '+esc(c['disclosure']['attitude'])
         effect+='<br>'+fill('critical_experience',success=esc(c['component_spec']['success_name']),failure=esc(c['component_spec']['failure_name']))
@@ -193,7 +198,7 @@ def render_report(s):
     periodic=[]
     for r in (s['settlements'] if show_turn_start else []):
         if r['quarter']!=q:continue
-        if r['kind']=='finance':content=fill('periodic',speech='올해 세입과 평시 운영비를 정산했습니다.',changes='총징세 '+g.format_score(r['gross'])+' · 운영비 '+g.format_score(r['upkeep'])+' · 현금 '+g.format_score(r['before'])+' → '+g.format_score(r['after']))
+        if r['kind']=='finance':content=fill('periodic',speech='올해 세입과 평시 운영비를 정산했습니다.',changes='총징세 '+g.format_score(r['gross'])+' · 공공시설 순수익 '+g.format_score(r.get('public_facility_income',0))+' · 운영비 '+g.format_score(r['upkeep'])+' · 현금 '+g.format_score(r['before'])+' → '+g.format_score(r['after']))
         else:
             content='“직전 연도의 조선과 외국 국정 점수 정기정산을 마쳤사옵니다.”'
         periodic.append(fill('row',reporter='정기정산',content=content))
@@ -248,7 +253,7 @@ def render_scoreboard(s):
     nation=s['countries']['조선'];local=s['national_totals']['조선'];central=nation['central']
     pairs=[['현금',g.format_score(s['cash'])],['왕권',g.format_score(central['왕권'])]]+[[f,g.format_score(local[f])] for f in g.RULE['fields']]+[[f,g.format_score(central[f])] for f in ['외교','육군','해군','공군']]
     lines.append(markdown_table(['항목','현재'],pairs));lines.append('비상준비금: '+('미정' if s['reserve'] is None else g.format_score(s['reserve']))+'\n')
-    ref=s['finance_reference'];lines.append(markdown_table(['재정 참고 ('+str(ref['reference'])+')','금액'],[['총징세',g.format_score(ref['gross'])],['평시비',g.format_score(ref['upkeep'])],['순수입',g.format_score(ref['net'])]]))
+    ref=s['finance_reference'];lines.append(markdown_table(['재정 참고 ('+str(ref['reference'])+')','금액'],[['총징세',g.format_score(ref['gross'])],*([['공공시설 순수익',g.format_score(ref['public_facility_income'])]] if 'public_facility_income' in ref else []),['평시비',g.format_score(ref['upkeep'])],['순수입',g.format_score(ref['net'])]]))
     lines.append('### 거점별 국정점수\n');lines.append(markdown_table(['거점']+list(g.RULE['fields']),[[n['name']]+[g.format_score(n['scores'][f]) for f in g.RULE['fields']] for n in nation['nodes'].values()]))
     lines.append('한성은 경기와 분리, 제주는 전라도에 포함. 국가 합계는 반올림 전 값 기준.\n')
     leaders=json.loads((ROOT/'정치파벌.json').read_text())['leaders']

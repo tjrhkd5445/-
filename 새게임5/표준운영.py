@@ -122,6 +122,7 @@ def refresh_views(s):
 
 def valid_state(s):
     require(type(s['quarter_index']) is int and s['quarter_index']>=0,'분기 오류')
+    FINANCE.FACILITY.validate_registry(s.get('public_facilities',{}))
     require(s['phase'] in ('ready','open'),'단계 오류')
     floor=num(s.get('authorized_cash_floor',0))
     require(floor<=0 and num(s['cash'])>=floor,'승인된 음수현금 한도 초과')
@@ -362,12 +363,14 @@ def begin_quarter(state):
             fiscal=s.get('fiscal_policy',{})
             gross=FINANCE.annual_tax(nodes,capacity_multiplier=fiscal.get('capacity_multiplier',1),base_multiplier=fiscal.get('base_multiplier',1))
             cost=FINANCE.annual_upkeep(s['army']['personnel'],s['ships'],totals(s['countries']['조선'])['행정'],civil_multiplier=fiscal.get('civil_multiplier',1))
-            before=num(s['cash']);after=before+gross-cost
+            facility=FINANCE.public_facility_settlement(s.get('public_facilities',{}),q)
+            facility_income=facility['total'];net=gross+facility_income-cost
+            before=num(s['cash']);after=before+net
             require(after>=0,'평시비 현금 부족·정책결정 필요·자동차입 없음')
             s['cash']=after;s['settled'].append(key)
-            update_economy(s, gross-cost)
-            s['finance_reference']={'gross':gross,'upkeep':cost,'net':gross-cost,'reference':str(year)+'Q2'}
-            s['settlements'].append({'id':key,'quarter':q,'kind':'finance','gross':gross,'upkeep':cost,'before':before,'after':after})
+            update_economy(s, net)
+            s['finance_reference']={'gross':gross,'public_facility_income':facility_income,'upkeep':cost,'net':net,'reference':str(year)+'Q2'}
+            s['settlements'].append({'id':key,'quarter':q,'kind':'finance','gross':gross,'public_facility_income':facility_income,'facility_settlement':facility,'upkeep':cost,'before':before,'after':after})
         s.pop('report_result_ids',None)
         s['phase']='open';s['started']=True;s['royal_used']=False
         finish_delayed_projects(s)
@@ -571,6 +574,10 @@ def validate_choice(s,c,event):
     for t in checked:target(s,t)
     if c['mode']=='project':
         spec=c['project_spec']
+        if 'public_facility' in spec:
+            require(spec.get('project_type')=='construction','목표형은 시설 수익 등록 불가')
+            FINANCE.FACILITY.validate_spec(spec['public_facility'])
+            spec['public_facility'].setdefault('net_yield_rate',FINANCE.FACILITY.RULE['default_net_yield_rate'])
         require(spec.get('project_type') in PROJECT_TYPES,'장기는 construction(구축형)/objective(목표형)를 공개 전에 지정해야 함')
         if spec['project_type']=='construction':
             require(all(e['kind'] not in ('cash','attitude') for e in spec['completion_effects_by_grade']['성공']),'구축형 준공 효과에 현금/태도 보상·추가비용 금지')
@@ -966,6 +973,18 @@ def activate_completion_rule(state):
     return atomic(state,'activate-field-only-completion',action)
 
 
+def register_public_facility(s,project):
+    if project['status']!='completed':return
+    entry=FINANCE.FACILITY.from_project(project,s['quarter_index'],participants(project['choice']))
+    if entry is None:return
+    registry=s.setdefault('public_facilities',{})
+    existing=registry.get(entry['facility_id'])
+    require(existing is None or existing['source_project_id']==project['id'],'공공시설ID 중복 등록')
+    require(not any(f['source_project_id']==project['id'] and ident!=entry['facility_id'] for ident,f in registry.items()),'동일 사업 수입 중복 등록')
+    if existing is None:registry[entry['facility_id']]=entry
+    FINANCE.FACILITY.validate_registry(registry)
+
+
 def activate_facility_modifiers(s, project_id, changes):
     project=s['projects'][project_id]
     for reservation in s.get('facility_modifier_reservations',[]):
@@ -980,6 +999,7 @@ def activate_facility_modifiers(s, project_id, changes):
         reservation['status']='activated'
         reservation['activated_quarter']=s['quarter_index']
         changes.append({'label':'시설 보정치 등록','name':item['name'],'field_name':item['field_name'],'modifier':item['modifier']})
+    register_public_facility(s,project)
 
 
 def finish_delayed_projects(s):
