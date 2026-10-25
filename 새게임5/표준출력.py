@@ -327,8 +327,8 @@ def verify_views(state,folder):
 def deliver_report(state, folder, candidate_body=None):
     """원장에서 전달 본문을 생성한다. 보고서.md는 읽거나 쓰지 않는다."""
     verify_views(state, folder)
-    original='<!-- 원장 revision: '+str(state['revision'])+' -->\n'+render_report(state)+'\n'
+    backup=BACKUP.verify(ROOT.parent)
+    original='<!-- 원장 revision: '+str(state['revision'])+' -->\n'+render_report(state)+'\n\n'+fill('push_confirmation',branch=esc(backup['branch']),commit=esc(backup['commit']))+'\n'
     if candidate_body is not None and candidate_body!=original:
         raise ValueError('전달 예정 본문이 검수 원문과 다름·요약/재작성/누락 전달 금지')
-    BACKUP.verify(ROOT.parent)
     return original
