@@ -88,17 +88,18 @@
     },
     "named_modifier": "조건검토된긍정개수-부정개수·압축/고정상한없음",
     "policy_defeat": "최종상대안집행·실패등급효과만·중복성공보상없음",
-    "completion": "D20+완료시점출처분야역량만 대 공개고정DC·국정/파벌/태도/왕권사용/추가예산/기타보정없음",
+    "completion": "D20+착수시 실제 적용한 역량 합계 스냅샷 대 공개고정DC·국정/파벌/태도/왕권/추가예산 제외",
     "completion_rule": {
       "version": 1,
       "country_scores": false,
       "faction": false,
       "attitude": false,
       "other_bonus": false,
-      "field": "선택지출처분야1개",
-      "field_snapshot": "완료판정시점의등록역량",
+      "field": "착수에 적용한 출처 및 명시 추가 역량 전체",
+      "field_snapshot": "착수시고정·완료시현재역량추가없음",
       "dc": "공개때고정",
-      "start": "착수대항판정은국정등기존방식유지"
+      "start": "착수대항판정은국정등기존방식유지",
+      "capacity_snapshot_version": 1
     }
   },
   "pipeline": [
