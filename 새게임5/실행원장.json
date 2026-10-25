@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 101,
+  "revision": 102,
   "quarter_index": 5,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -2683,12 +2683,31 @@
         "excluded": [],
         "total": 0,
         "source_field_id": 16,
+        "applied_capacity_field_ids": [
+          16
+        ],
         "automatic_modifier_ids": [],
         "applied_modifier_ids": [],
-        "rule": "field-only"
+        "rule": "start-capacities"
       },
       "start_grade": "대실패",
-      "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc"
+      "rules_hash": "0648969765b10449274363ddde1a96a3e16011b4a7e89fecfedafe1957ddafb1",
+      "completion_rule_history": [
+        {
+          "previous": {
+            "parts": {
+              "산업·자원·에너지 역량": 0
+            },
+            "excluded": [],
+            "total": 0,
+            "source_field_id": 16,
+            "automatic_modifier_ids": [],
+            "applied_modifier_ids": [],
+            "rule": "field-only"
+          },
+          "reason": "사용자 확정: 착수 시 적용 역량만 재사용"
+        }
+      ]
     },
     "1836q3-event-5:project": {
       "id": "1836q3-event-5:project",
@@ -2871,21 +2890,40 @@
       "completion_dc": 11,
       "completion_bonus": {
         "parts": {
-          "계·향촌 공동체의 협력망 [joseon1836-modifier-06]": 1
+          "공공협의·의견수렴 역량": 1
         },
         "excluded": [],
         "total": 1,
         "source_field_id": 14,
-        "automatic_modifier_ids": [
-          "joseon1836-modifier-06"
+        "applied_capacity_field_ids": [
+          14
         ],
-        "applied_modifier_ids": [
-          "joseon1836-modifier-06"
-        ],
-        "rule": "field-only"
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "rule": "start-capacities"
       },
       "start_grade": "대성공",
-      "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc"
+      "rules_hash": "0648969765b10449274363ddde1a96a3e16011b4a7e89fecfedafe1957ddafb1",
+      "completion_rule_history": [
+        {
+          "previous": {
+            "parts": {
+              "계·향촌 공동체의 협력망 [joseon1836-modifier-06]": 1
+            },
+            "excluded": [],
+            "total": 1,
+            "source_field_id": 14,
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-06"
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-06"
+            ],
+            "rule": "field-only"
+          },
+          "reason": "사용자 확정: 착수 시 적용 역량만 재사용"
+        }
+      ]
     },
     "1836q4-event-5:project": {
       "id": "1836q4-event-5:project",
@@ -3082,17 +3120,40 @@
       "completion_dc": 11,
       "completion_bonus": {
         "parts": {
-          "산업·자원·에너지 역량": 0
+          "교통·물류 역량": 1,
+          "산업·자원·에너지 역량": 0,
+          "행정운영 역량": 0
         },
         "excluded": [],
-        "total": 0,
+        "total": 1,
         "source_field_id": 16,
+        "applied_capacity_field_ids": [
+          1,
+          16,
+          17
+        ],
         "automatic_modifier_ids": [],
         "applied_modifier_ids": [],
-        "rule": "field-only"
+        "rule": "start-capacities"
       },
       "start_grade": "초성공",
-      "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc"
+      "rules_hash": "0648969765b10449274363ddde1a96a3e16011b4a7e89fecfedafe1957ddafb1",
+      "completion_rule_history": [
+        {
+          "previous": {
+            "parts": {
+              "산업·자원·에너지 역량": 0
+            },
+            "excluded": [],
+            "total": 0,
+            "source_field_id": 16,
+            "automatic_modifier_ids": [],
+            "applied_modifier_ids": [],
+            "rule": "field-only"
+          },
+          "reason": "사용자 확정: 착수 시 적용 역량만 재사용"
+        }
+      ]
     }
   },
   "events": {
@@ -10734,6 +10795,11 @@
       "id": "resolve:1837q2-event-5",
       "quarter": 5,
       "revision": 101
+    },
+    {
+      "id": "migrate-start-capacity-snapshots",
+      "quarter": 5,
+      "revision": 102
     }
   ],
   "settlements": [
@@ -14003,5 +14069,6 @@
     }
   },
   "completion_reports": [],
-  "report_phase": "judgment"
+  "report_phase": "judgment",
+  "completion_capacity_snapshot_version": 1
 }

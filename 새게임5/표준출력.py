@@ -119,7 +119,7 @@ def event_block(s,event):
         cost='현금 **'+g.format_score(c['cash_cost'])+'** × 참여거점 **'+str(c['disclosure']['participant_count'])+'개**'
         if c['mode']=='project':
             spec=c['project_spec'];cost+=' · 기간 **'+str(spec['duration']['base'])+'분기** × 참여거점수'
-            cost+=' · 완료: D20+분야 역량 / DC **'+str(spec['completion_dc'])+'**'
+            cost+=' · 완료: D20+착수 때 적용한 역량 합계 / DC **'+str(spec['completion_dc'])+'**'
         effect=compact_effects(s,c)
         if c['disclosure'].get('attitude'):effect+=' · '+esc(c['disclosure']['attitude'])
         effect+='<br>'+fill('critical_experience',success=esc(c['component_spec']['success_name']),failure=esc(c['component_spec']['failure_name']))

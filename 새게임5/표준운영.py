@@ -816,7 +816,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             s['cash']=num(s['cash'])-cost
             require(num(s['cash'])>=0,'장기 착수비 부족')
             for e in actual['effects_by_grade'][outcome]:change_direct(s,e,changes,deferred)
-            spec=actual['project_spec'];completion_bonus=event['completion_bonuses'][str(actual['number'])]
+            spec=actual['project_spec'];completion_bonus=freeze_start_capacities(event['bonuses'][str(actual['number'])])
             ident=event_id+':project'
             stored_choice=copy.deepcopy(actual);stored_choice['reward_duration']=duration//participants(actual)
             s['projects'][ident]={'id':ident,'source_event':event_id,'title':actual['title'],'choice':stored_choice,'reporter_id':actual['proposer_id'],
@@ -867,16 +867,30 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
     return atomic(state,'resolve:'+event_id,action)
 
 
+def freeze_start_capacities(bonus):
+    """착수 보정에서 역량만 추출한다. 국정·파벌·왕권·예산·태도는 제외한다."""
+    source=bonus['source_field_id']
+    labels={field['name']+' 역량':fid for fid,field in LINKS.FIELDS.items()}
+    parts={name:value for name,value in bonus['parts'].items() if name in labels}
+    # 구형 착수 기록의 출처 역량 표시는 구성ID를 이용해 한 번만 합산한다.
+    automatic=set(bonus.get('automatic_modifier_ids',[]))
+    legacy=[value for name,value in bonus['parts'].items() if any(name.endswith(' ['+ident+']') for ident in automatic)]
+    source_name=LINKS.FIELDS[source]['name']+' 역량'
+    require(not legacy or source_name not in parts,'출처 역량 중복 기록')
+    if source_name not in parts:parts[source_name]=sum(legacy)
+    fields=sorted(labels[name] for name in parts)
+    expected=set(bonus.get('applied_capacity_field_ids',[source]))
+    require(expected<=set(fields),'착수 적용 역량값 누락·현재값으로 대체 금지')
+    return {'parts':parts,'excluded':[],'total':sum(parts.values()),'source_field_id':source,
+            'applied_capacity_field_ids':fields,'automatic_modifier_ids':[],
+            'applied_modifier_ids':[],'rule':'start-capacities'}
+
+
 def completion_basis(s,choice):
-    """완료 시점의 출처 분야 등록역량만 자동 합산. 국정/파벌/태도/기타 없음."""
-    country=choice['basis']['country'];field=choice['component_spec']['field_id']
-    require(country in s['countries'] and field in LINKS.FIELDS,'완료 출처 국가/분야 오류')
-    require(field!=31 or s['aviation_introduced'],'도입 전 항공 완료판정 금지')
-    capacity=s['field_capacities'][country][str(field)]
-    ids=capacity['modifier_ids']
-    parts={capacity['name']+' 역량':capacity['total']}
-    return {'parts':parts,'excluded':[],'total':sum(parts.values()),'source_field_id':field,
-            'automatic_modifier_ids':ids,'applied_modifier_ids':ids,'rule':'field-only'}
+    """공개 참고값. 실제 착수 때 적용한 역량 합계를 다시 고정 저장한다."""
+    field=choice['component_spec']['field_id']
+    bonus=basis(s,choice['basis'],[field],person_id=choice['proposer_id'],experience_field_ids=[field])
+    return freeze_start_capacities(bonus)
 
 
 def activate_completion_rule(state):
@@ -925,7 +939,9 @@ def complete_project(state,project_id,*,condition_met,reason):
         p=s['projects'][project_id]
         require(p['status']=='active' and p['due']<=s['quarter_index'],'미완료시점/이미정산 사업')
         require(p['rules_hash']==rules_hash(),'착수 이후 완료 규정 변경·저장조건 재검수 필요')
-        bonus=completion_basis(s,p['choice'])
+        bonus=copy.deepcopy(p['completion_bonus'])
+        require(bonus.get('rule')=='start-capacities','착수 역량 스냅샷 이관 필요')
+        require(bonus['total']==sum(bonus['parts'].values()),'착수 역량 합계 오류')
         d=roll(s,project_id+':completion',20);final=d+bonus['total'];margin=final-p['completion_dc']
         p['completion_bonus']=copy.deepcopy(bonus)
         outcome=grade(margin,False) if condition_met else '실패'
