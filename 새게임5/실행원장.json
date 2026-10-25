@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 78,
+  "revision": 83,
   "quarter_index": 4,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -1289,7 +1289,7 @@
       }
     }
   },
-  "cash": "1.00",
+  "cash": "0.00",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -1310,9 +1310,9 @@
     "청나라": 65
   },
   "factions": {
-    "왕권파": "24",
-    "안동김씨파": "44",
-    "풍양조씨파": "32"
+    "왕권파": "28",
+    "안동김씨파": "42",
+    "풍양조씨파": "30"
   },
   "people": {
     "person-00-prime-minister-1": {
@@ -2300,7 +2300,7 @@
     }
   ],
   "aviation_introduced": false,
-  "royal_used": false,
+  "royal_used": true,
   "effects": [
     {
       "source_id": "1836q1-한성-14-1",
@@ -2430,6 +2430,26 @@
       "annual_pp": "-2.19",
       "start": 4,
       "end": 44,
+      "country": "조선"
+    },
+    {
+      "source_id": "1837q1-q4-slot-2-1",
+      "node_id": "joseon-node-04",
+      "field": "보건",
+      "scope": "node",
+      "annual_pp": "1.597500",
+      "start": 5,
+      "end": 45,
+      "country": "조선"
+    },
+    {
+      "source_id": "1837q1-q4-slot-4-2",
+      "node_id": "joseon-node-06",
+      "field": "교통·통신",
+      "scope": "node",
+      "annual_pp": "0.4900",
+      "start": 5,
+      "end": 45,
       "country": "조선"
     }
   ],
@@ -3070,7 +3090,15 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "1837q1-q4-requested-central-1"
+            "policy_id": "1837q1-q4-requested-central-1",
+            "capacity_reviews": [
+              {
+                "field_id": 14,
+                "request_id": "1837q1-choice1-capacity14",
+                "applies": true,
+                "reason": "민간 제보를 받아 징수 누락을 점검하는 의견수렴·협의 경로"
+              }
+            ]
           },
           "growth_targets": [],
           "execution_by_grade": {
@@ -3186,7 +3214,8 @@
             ],
             "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
             "targets": []
-          }
+          },
+          "player_execution_instructions": "중: 1 공공협의·의견수렴역량으로 민간 제보를 받아 누락된 부분들을 점검한다."
         },
         {
           "number": 2,
@@ -3480,7 +3509,7 @@
         "초성공": "중앙 · 각 지역의 징세식·평시지출식 개선의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
       },
       "quarter": 4,
-      "status": "published",
+      "status": "resolved",
       "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc",
       "bonuses": {
         "1": {
@@ -3488,10 +3517,11 @@
             "조선 재정": 3,
             "조선 행정": 4,
             "안동김씨파": 3,
-            "재정·조세 역량": -1
+            "재정·조세 역량": -1,
+            "공공협의·의견수렴 역량": 1
           },
           "excluded": [],
-          "total": 9,
+          "total": 10,
           "source_field_id": 20,
           "automatic_modifier_ids": [
             "joseon1836-modifier-14"
@@ -3500,6 +3530,7 @@
             "joseon1836-modifier-14"
           ],
           "applied_capacity_field_ids": [
+            14,
             20
           ]
         },
@@ -3549,7 +3580,7 @@
         }
       },
       "completion_bonuses": {},
-      "disclosure_hash": "83dd5194653fb68c2e51864f87cf56fd7471d37f984dda5676f9ca62d827f506"
+      "disclosure_hash": "6d37e662c3b7fd4d9c3924c0555ebe5152aaf0c55176a09284878ef7da4034a2"
     },
     "1837q1-event-2": {
       "id": "1837q1-event-2",
@@ -3588,7 +3619,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "1837q1-q4-slot-2-1"
+            "policy_id": "1837q1-q4-slot-2-1",
+            "capacity_reviews": [
+              {
+                "field_id": 14,
+                "request_id": "1837q1-choice2-capacity14",
+                "applies": true,
+                "reason": "청소 담당·점검 순서를 실제 협의로 정함"
+              },
+              {
+                "field_id": 7,
+                "request_id": "1837q1-choice2-capacity7",
+                "applies": true,
+                "reason": "담당자 교육을 실시한 뒤 청소·점검 업무 정리를 집행함"
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -3696,7 +3741,8 @@
             "targets": [
               "조선 전라도 보건 (기존 우물과 장시의 청소 담당·점검 순서를 정리하여 보건을 다지겠사옵니다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "전: 1 공공협의·의견수렴 역량으로 순서를 정한다. 교육·인력양성역량으로 교육 실시 후 정리시킨다."
         },
         {
           "number": 2,
@@ -3973,7 +4019,7 @@
         "초성공": "전라도 · 보건·주둔군·수공업 기술 정비의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
       },
       "quarter": 4,
-      "status": "published",
+      "status": "resolved",
       "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc",
       "bonuses": {
         "1": {
@@ -3981,15 +4027,19 @@
             "조선 보건": 1,
             "조선 행정": 4,
             "왕권파": 2,
-            "의료·보건 역량": 0
+            "의료·보건 역량": 0,
+            "공공협의·의견수렴 역량": 1,
+            "교육·인력양성 역량": 1
           },
           "excluded": [],
-          "total": 7,
+          "total": 9,
           "source_field_id": 8,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
-            8
+            7,
+            8,
+            14
           ]
         },
         "2": {
@@ -4026,7 +4076,7 @@
         }
       },
       "completion_bonuses": {},
-      "disclosure_hash": "174ee7df2cbbf4be04ae763dd4858c39917c7475b6fe864bbf39a52f0ec95389"
+      "disclosure_hash": "69e66d1ddf3a107fc7471797838986e57b77357c79b22821877be9ceaef4f342"
     },
     "1837q1-event-3": {
       "id": "1837q1-event-3",
@@ -4065,7 +4115,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "1837q1-q4-slot-3-1"
+            "policy_id": "1837q1-q4-slot-3-1",
+            "capacity_reviews": [
+              {
+                "field_id": 14,
+                "request_id": "1837q1-choice3-capacity14",
+                "applies": true,
+                "reason": "민간 위험 신고를 받아 현장 의견과 위험정보를 수렴함"
+              },
+              {
+                "field_id": 6,
+                "request_id": "1837q1-choice3-capacity6",
+                "applies": true,
+                "reason": "기존 구휼·피해자 지원 경로를 안내하여 피해자의 자발적 신고를 독려함"
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -4173,7 +4237,8 @@
             "targets": [
               "조선 경상도 민심 (기존 작업장의 위험 신고와 담당 인계를 정리하여 자발적 협조를 높이겠사옵니다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "경: 1 공공협의·의견수렴 역량으로 민간에서 위험 신고를 받고 구휼·사회보장역량으로 피해를 받은 사람을 지원해주겠다며 신고를 독려한다."
         },
         {
           "number": 2,
@@ -4451,7 +4516,7 @@
         "초성공": "경상도 · 작업 안전과 품질·농업 관리의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
       },
       "quarter": 4,
-      "status": "published",
+      "status": "resolved",
       "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc",
       "bonuses": {
         "1": {
@@ -4459,14 +4524,18 @@
             "조선 민심": 4,
             "조선 행정": 4,
             "왕권파": 2,
-            "산업안전·재난대응 역량": 0
+            "산업안전·재난대응 역량": 0,
+            "공공협의·의견수렴 역량": 1,
+            "구휼·사회보장 역량": 1
           },
           "excluded": [],
-          "total": 10,
+          "total": 12,
           "source_field_id": 25,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
+            6,
+            14,
             25
           ]
         },
@@ -4508,7 +4577,7 @@
         }
       },
       "completion_bonuses": {},
-      "disclosure_hash": "3472431d7df5df6ed69e4d39b31f510cf595dae71712629c30b6985287e20687"
+      "disclosure_hash": "d095d02abed3b6b17f2c911e8c75dd6983c0bd4eb0961a7b805981169932e7be"
     },
     "1837q1-event-4": {
       "id": "1837q1-event-4",
@@ -4680,7 +4749,15 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "1837q1-q4-slot-4-2"
+            "policy_id": "1837q1-q4-slot-4-2",
+            "capacity_reviews": [
+              {
+                "field_id": 14,
+                "request_id": "1837q1-choice4-capacity14",
+                "applies": true,
+                "reason": "나루·산길 물자 인계 순서를 관계자 협의로 맞춤"
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -4788,7 +4865,8 @@
             "targets": [
               "조선 강원도 교통·통신 (기존 나루와 산길의 물자 인계와 연락 순서를 맞추어 교통 기반을 다지겠사옵니다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "강: 2 왕권보정. 공공협의·의견수렴역량으로 순서를 맞춘다."
         },
         {
           "number": 3,
@@ -4932,7 +5010,7 @@
         "초성공": "강원도 · 식량 보관과 수송·대외 문서 업무의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
       },
       "quarter": 4,
-      "status": "published",
+      "status": "resolved",
       "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc",
       "bonuses": {
         "1": {
@@ -4960,10 +5038,11 @@
             "조선 교통·통신": 4,
             "조선 상업": 4,
             "왕권파": 2,
-            "교통·물류 역량": 1
+            "교통·물류 역량": 1,
+            "공공협의·의견수렴 역량": 1
           },
           "excluded": [],
-          "total": 11,
+          "total": 12,
           "source_field_id": 17,
           "automatic_modifier_ids": [
             "joseon1836-modifier-05"
@@ -4972,6 +5051,7 @@
             "joseon1836-modifier-05"
           ],
           "applied_capacity_field_ids": [
+            14,
             17
           ]
         },
@@ -4999,7 +5079,7 @@
         }
       },
       "completion_bonuses": {},
-      "disclosure_hash": "b407f7d52912e5db21cc0c602041a9afe8c8b8501fa36de5487fcfeeeb9e43e9"
+      "disclosure_hash": "04e8c3942a8897de034febfe653fb56757559bb7ed1d62af87e772930ffdbac9"
     },
     "1837q1-event-5": {
       "id": "1837q1-event-5",
@@ -5605,7 +5685,53 @@
   ],
   "growth_accrual": {},
   "growth_audit": [],
-  "opportunities": [],
+  "opportunities": [
+    {
+      "opportunity_id": "1837q1-event-2:immediate",
+      "quarter": 4,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "보건",
+          "reason": "기존 우물과 장시의 청소 담당·점검 순서를 정리하여 보건을 다지겠사옵니다.",
+          "node_id": "joseon-node-04"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "1837q1-event-3:immediate",
+      "quarter": 4,
+      "grade": "실패",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "농림수산",
+          "reason": "기존 농기구와 종자의 보관·인계 절차를 정리하여 농업 기반을 다지겠사옵니다.",
+          "node_id": "joseon-node-05"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "1837q1-event-4:immediate",
+      "quarter": 4,
+      "grade": "성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "교통·통신",
+          "reason": "기존 나루와 산길의 물자 인계와 연락 순서를 맞추어 교통 기반을 다지겠사옵니다.",
+          "node_id": "joseon-node-06"
+        }
+      ]
+    }
+  ],
   "offered_opportunities": [
     {
       "event_id": "1837q1-event-2",
@@ -5726,10 +5852,123 @@
       "node_id": "joseon-node-01"
     }
   ],
-  "selected_opportunities": [],
+  "selected_opportunities": [
+    {
+      "event_id": "1837q1-event-1",
+      "quarter": 4,
+      "stage": "immediate",
+      "targets": []
+    },
+    {
+      "event_id": "1837q1-event-2",
+      "quarter": 4,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "보건",
+          "reason": "기존 우물과 장시의 청소 담당·점검 순서를 정리하여 보건을 다지겠사옵니다.",
+          "node_id": "joseon-node-04"
+        }
+      ]
+    },
+    {
+      "event_id": "1837q1-event-3",
+      "quarter": 4,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "민심",
+          "reason": "기존 작업장의 위험 신고와 담당 인계를 정리하여 자발적 협조를 높이겠사옵니다.",
+          "node_id": "joseon-node-05"
+        }
+      ]
+    },
+    {
+      "event_id": "1837q1-event-4",
+      "quarter": 4,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "교통·통신",
+          "reason": "기존 나루와 산길의 물자 인계와 연락 순서를 맞추어 교통 기반을 다지겠사옵니다.",
+          "node_id": "joseon-node-06"
+        }
+      ]
+    }
+  ],
   "draws": {
     "1836q1-chungcheong-records:project:completion": {
       "sides": 20,
+      "value": 1
+    },
+    "1837q1-event-1:choice:1": {
+      "sides": 10,
+      "value": 1
+    },
+    "1837q1-event-1:choice:2": {
+      "sides": 10,
+      "value": 5
+    },
+    "1837q1-event-1:choice:3": {
+      "sides": 10,
+      "value": 8
+    },
+    "1837q1-event-1:faction": {
+      "sides": 2,
+      "value": 2
+    },
+    "1837q1-event-2:choice:1": {
+      "sides": 10,
+      "value": 5
+    },
+    "1837q1-event-2:choice:2": {
+      "sides": 10,
+      "value": 1
+    },
+    "1837q1-event-2:choice:3": {
+      "sides": 10,
+      "value": 3
+    },
+    "1837q1-event-2:faction": {
+      "sides": 2,
+      "value": 2
+    },
+    "1837q1-event-3:choice:1": {
+      "sides": 10,
+      "value": 4
+    },
+    "1837q1-event-3:choice:2": {
+      "sides": 10,
+      "value": 10
+    },
+    "1837q1-event-3:choice:3": {
+      "sides": 10,
+      "value": 7
+    },
+    "1837q1-event-3:faction": {
+      "sides": 1,
+      "value": 1
+    },
+    "1837q1-event-4:choice:2": {
+      "sides": 10,
+      "value": 4
+    },
+    "1837q1-event-4:choice:1": {
+      "sides": 10,
+      "value": 3
+    },
+    "1837q1-event-4:choice:3": {
+      "sides": 10,
+      "value": 2
+    },
+    "1837q1-event-4:faction": {
+      "sides": 1,
       "value": 1
     }
   },
@@ -5773,6 +6012,31 @@
       "id": "restore-unreported-completion-notice",
       "quarter": 4,
       "revision": 78
+    },
+    {
+      "id": "review-explicit-1837q1-capacities",
+      "quarter": 4,
+      "revision": 79
+    },
+    {
+      "id": "resolve:1837q1-event-1",
+      "quarter": 4,
+      "revision": 80
+    },
+    {
+      "id": "resolve:1837q1-event-2",
+      "quarter": 4,
+      "revision": 81
+    },
+    {
+      "id": "resolve:1837q1-event-3",
+      "quarter": 4,
+      "revision": 82
+    },
+    {
+      "id": "resolve:1837q1-event-4",
+      "quarter": 4,
+      "revision": 83
     }
   ],
   "settlements": [
@@ -12976,7 +13240,417 @@
       }
     }
   ],
-  "results": [],
+  "results": [
+    {
+      "id": "1837q1-event-1",
+      "kind": "event",
+      "quarter": 4,
+      "reporter_id": "person-02-finance-minister-3",
+      "title": "중앙 · 각 지역의 징세식·평시지출식 개선",
+      "speech": "중앙 · 각 지역의 징세식·평시지출식 개선의 대실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+      "choice": 1,
+      "adopted": 3,
+      "grade": "대실패",
+      "player_die": 1,
+      "player_bonus": 10,
+      "player_final": 11,
+      "adjustment": 0,
+      "opponent": {
+        "choice": 3,
+        "die": 8,
+        "bonus": 10,
+        "final": 18
+      },
+      "opponents": [
+        {
+          "choice": 2,
+          "die": 5,
+          "bonus": 7,
+          "final": 12
+        },
+        {
+          "choice": 3,
+          "die": 8,
+          "bonus": 10,
+          "final": 18
+        }
+      ],
+      "opponent_name": "류정민",
+      "margin": -7,
+      "bonuses": {
+        "parts": {
+          "조선 재정": 3,
+          "조선 행정": 4,
+          "안동김씨파": 3,
+          "재정·조세 역량": -1,
+          "공공협의·의견수렴 역량": 1
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": 20,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-14"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-14"
+        ],
+        "applied_capacity_field_ids": [
+          14,
+          20
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 민심": 4,
+          "왕권파": 2,
+          "행정운영 역량": 0
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": 1,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-01",
+          "joseon1836-modifier-09"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-01",
+          "joseon1836-modifier-09"
+        ],
+        "applied_capacity_field_ids": [
+          1
+        ]
+      },
+      "cash_before": "1.00",
+      "cash_after": "1.00",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "파벌 이전",
+          "from": "안동김씨파",
+          "to": "왕권파",
+          "amount": "2",
+          "faction_before": {
+            "안동김씨파": "44",
+            "왕권파": "24"
+          },
+          "faction_after": {
+            "안동김씨파": "42",
+            "왕권파": "26"
+          }
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1837q1-event-2",
+      "kind": "event",
+      "quarter": 4,
+      "reporter_id": "person-31-hygiene-director-yu-harin-32",
+      "title": "전라도 · 보건·주둔군·수공업 기술 정비",
+      "speech": "전라도 · 보건·주둔군·수공업 기술 정비의 대성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "대성공",
+      "player_die": 5,
+      "player_bonus": 9,
+      "player_final": 14,
+      "adjustment": 0,
+      "opponent": {
+        "choice": 2,
+        "die": 1,
+        "bonus": 9,
+        "final": 10
+      },
+      "opponents": [
+        {
+          "choice": 2,
+          "die": 1,
+          "bonus": 9,
+          "final": 10
+        },
+        {
+          "choice": 3,
+          "die": 3,
+          "bonus": 6,
+          "final": 9
+        }
+      ],
+      "opponent_name": "이태연",
+      "margin": 4,
+      "bonuses": {
+        "parts": {
+          "조선 보건": 1,
+          "조선 행정": 4,
+          "왕권파": 2,
+          "의료·보건 역량": 0,
+          "공공협의·의견수렴 역량": 1,
+          "교육·인력양성 역량": 1
+        },
+        "excluded": [],
+        "total": 9,
+        "source_field_id": 8,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          7,
+          8,
+          14
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 육군": 2,
+          "조선 교통·통신": 4,
+          "풍양조씨파": 3,
+          "육군 지상작전 역량": 0
+        },
+        "excluded": [],
+        "total": 9,
+        "source_field_id": 29,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          29
+        ]
+      },
+      "cash_before": "1.00",
+      "cash_after": "1.00",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 전라도 보건 연성장 보정",
+          "annual_pp": "1.597500",
+          "start": 5,
+          "end": 45,
+          "reward_die": null
+        },
+        {
+          "label": "파벌 이전",
+          "from": "풍양조씨파",
+          "to": "왕권파",
+          "amount": "2",
+          "faction_before": {
+            "풍양조씨파": "32",
+            "왕권파": "26"
+          },
+          "faction_after": {
+            "풍양조씨파": "30",
+            "왕권파": "28"
+          }
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1837q1-event-3",
+      "kind": "event",
+      "quarter": 4,
+      "reporter_id": "person-26-royal-consort-hong-yejin-30",
+      "title": "경상도 · 작업 안전과 품질·농업 관리",
+      "speech": "경상도 · 작업 안전과 품질·농업 관리의 실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+      "choice": 1,
+      "adopted": 3,
+      "grade": "실패",
+      "player_die": 4,
+      "player_bonus": 12,
+      "player_final": 16,
+      "adjustment": 0,
+      "opponent": {
+        "choice": 3,
+        "die": 7,
+        "bonus": 11,
+        "final": 18
+      },
+      "opponents": [
+        {
+          "choice": 2,
+          "die": 10,
+          "bonus": 7,
+          "final": 17
+        },
+        {
+          "choice": 3,
+          "die": 7,
+          "bonus": 11,
+          "final": 18
+        }
+      ],
+      "opponent_name": "서복희",
+      "margin": -2,
+      "bonuses": {
+        "parts": {
+          "조선 민심": 4,
+          "조선 행정": 4,
+          "왕권파": 2,
+          "산업안전·재난대응 역량": 0,
+          "공공협의·의견수렴 역량": 1,
+          "구휼·사회보장 역량": 1
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": 25,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          6,
+          14,
+          25
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 농림수산": 5,
+          "조선 상업": 4,
+          "안동김씨파": 3,
+          "농림수산·식량 역량": -1
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": 15,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-13"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-13"
+        ],
+        "applied_capacity_field_ids": [
+          15
+        ]
+      },
+      "cash_before": "1.00",
+      "cash_after": "1.00",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "파벌 이전",
+          "from": "왕권파",
+          "to": "안동김씨파",
+          "amount": "1",
+          "faction_before": {
+            "왕권파": "28",
+            "안동김씨파": "42"
+          },
+          "faction_after": {
+            "왕권파": "27",
+            "안동김씨파": "43"
+          }
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1837q1-event-4",
+      "kind": "event",
+      "quarter": 4,
+      "reporter_id": "person-32-farmers-coop-chair-seo-bokhee-33",
+      "title": "강원도 · 식량 보관과 수송·대외 문서 업무",
+      "speech": "강원도 · 식량 보관과 수송·대외 문서 업무의 성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+      "choice": 2,
+      "adopted": 2,
+      "grade": "성공",
+      "player_die": 4,
+      "player_bonus": 13,
+      "player_final": 17,
+      "adjustment": 0,
+      "opponent": {
+        "choice": 1,
+        "die": 3,
+        "bonus": 11,
+        "final": 14
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": 3,
+          "bonus": 11,
+          "final": 14
+        },
+        {
+          "choice": 3,
+          "die": 2,
+          "bonus": 9,
+          "final": 11
+        }
+      ],
+      "opponent_name": "서복희",
+      "margin": 3,
+      "bonuses": {
+        "parts": {
+          "조선 교통·통신": 4,
+          "조선 상업": 4,
+          "왕권파": 2,
+          "교통·물류 역량": 1,
+          "공공협의·의견수렴 역량": 1,
+          "왕권보정": 1
+        },
+        "excluded": [],
+        "total": 13,
+        "source_field_id": 17,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-05"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-05"
+        ],
+        "applied_capacity_field_ids": [
+          14,
+          17
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 농림수산": 5,
+          "조선 행정": 4,
+          "안동김씨파": 3,
+          "농림수산·식량 역량": -1
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": 15,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-13"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-13"
+        ],
+        "applied_capacity_field_ids": [
+          15
+        ]
+      },
+      "cash_before": "1.00",
+      "cash_after": "0.00",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 강원도 교통·통신 연성장 보정",
+          "annual_pp": "0.4900",
+          "start": 5,
+          "end": 45,
+          "reward_die": null
+        },
+        {
+          "label": "파벌 이전",
+          "from": "안동김씨파",
+          "to": "왕권파",
+          "amount": "1",
+          "faction_before": {
+            "안동김씨파": "43",
+            "왕권파": "27"
+          },
+          "faction_after": {
+            "안동김씨파": "42",
+            "왕권파": "28"
+          }
+        }
+      ],
+      "deferred": []
+    }
+  ],
   "quarter_opening": {
     "조선": {
       "joseon-node-01": {
@@ -15270,8 +15944,64 @@
       }
     }
   },
-  "held_events": [],
-  "capacity_requests": [],
+  "held_events": [
+    {
+      "event_id": "1837q1-event-5",
+      "player_text": "특별사건은 보류",
+      "quarter": 4,
+      "status": "held_until_player_selection"
+    }
+  ],
+  "capacity_requests": [
+    {
+      "id": "1837q1-choice1-capacity14",
+      "policy_id": "1837q1-q4-requested-central-1",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "중: 1 공공협의·의견수렴역량으로 민간 제보를 받아 누락된 부분들을 점검한다.",
+      "quarter": 4
+    },
+    {
+      "id": "1837q1-choice2-capacity14",
+      "policy_id": "1837q1-q4-slot-2-1",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "전: 1 공공협의·의견수렴 역량으로 순서를 정한다. 교육·인력양성역량으로 교육 실시 후 정리시킨다.",
+      "quarter": 4
+    },
+    {
+      "id": "1837q1-choice2-capacity7",
+      "policy_id": "1837q1-q4-slot-2-1",
+      "country": "조선",
+      "field_id": 7,
+      "player_text": "전: 1 공공협의·의견수렴 역량으로 순서를 정한다. 교육·인력양성역량으로 교육 실시 후 정리시킨다.",
+      "quarter": 4
+    },
+    {
+      "id": "1837q1-choice3-capacity14",
+      "policy_id": "1837q1-q4-slot-3-1",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "경: 1 공공협의·의견수렴 역량으로 민간에서 위험 신고를 받고 구휼·사회보장역량으로 피해를 받은 사람을 지원해주겠다며 신고를 독려한다.",
+      "quarter": 4
+    },
+    {
+      "id": "1837q1-choice3-capacity6",
+      "policy_id": "1837q1-q4-slot-3-1",
+      "country": "조선",
+      "field_id": 6,
+      "player_text": "경: 1 공공협의·의견수렴 역량으로 민간에서 위험 신고를 받고 구휼·사회보장역량으로 피해를 받은 사람을 지원해주겠다며 신고를 독려한다.",
+      "quarter": 4
+    },
+    {
+      "id": "1837q1-choice4-capacity14",
+      "policy_id": "1837q1-q4-slot-4-2",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "강: 2 왕권보정. 공공협의·의견수렴역량으로 순서를 맞춘다.",
+      "quarter": 4
+    }
+  ],
   "opportunity_counts": {
     "joseon-node-01|민심": {
       "offered": 4,
