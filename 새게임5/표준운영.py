@@ -386,6 +386,13 @@ def plan_quarter(state,reviews):
                     slots.append({'id':f'q{s["quarter_index"]}-slot-{len(slots)+1}','kind':kind,'node_id':node,'field_ids':fields,'history_id':event['id'],'history_title':event['title']})
                     record['decision']='우선 편성'
             s['history_review'].append(record)
+        for request in s.get('player_event_requests',[]):
+            if request.get('target_quarter')==s['quarter_index'] and request.get('central_field_ids'):
+                require(not central,'역사 중앙사건 우선·플레이어 중앙요청 충돌')
+                fields=request['central_field_ids']
+                require(len(fields)==3 and len(set(fields))==3 and all(i in LINKS.FIELDS and (i!=31 or s['aviation_introduced']) for i in fields),'요청 중앙분야 오류')
+                slots.append({'id':f'q{s["quarter_index"]}-requested-central','kind':'central','node_id':None,'field_ids':fields,'history_id':None,'player_request_id':request['id']})
+                central=True
         eligible=[i for i in LINKS.FIELDS if i!=31 or s['aviation_introduced']]
         rng=random.Random(digest([s['seed'],'fields',s['quarter_index']]))
         order=list(domestic)
@@ -617,6 +624,12 @@ def publish_event(state,event):
         else:
             opponent=record['opponent'];require(text(opponent['name']) and text(opponent['action']) and text(opponent['failure_effect']),'실제 상대 행동/피해 공개 필요')
             require(opponent['basis']['country']==(opponent.get('country') or '조선'),'실제 상대는 상대 국가의 국정 사용')
+            transfer=record.get('faction_transfer')
+            if transfer:
+                require(not opponent.get('country'),'외국상대 국내파벌 이전 금지')
+                require(set(transfer)=={'ours','other'} and all(v in s['factions'] for v in transfer.values()) and transfer['ours']!=transfer['other'],'파벌 이전 대상 오류')
+                require(all(person(s,c['proposer_id'])['faction']==transfer['ours'] for c in choices),'선택지 제안자와 수혜파벌 불일치')
+                require(opponent.get('faction')==transfer['other'],'상대 파벌 불일치')
             record['opponent_bonus']=basis(s,opponent['basis'],record['field_ids'])
             if opponent.get('country'):
                 require({c['foreign_action'] for c in choices}=={'강경','협상','회피'},'외교대항은 강경/협상/회피 각1개')
@@ -788,6 +801,15 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
                 faction_before={donor:num(s['factions'][donor]),receiver:num(s['factions'][receiver])}
                 s['factions'][donor]=faction_before[donor]-amount;s['factions'][receiver]=faction_before[receiver]+amount
                 changes.append({'label':'파벌 이전','from':donor,'to':receiver,'amount':amount,'faction_before':faction_before,'faction_after':{donor:s['factions'][donor],receiver:s['factions'][receiver]}})
+        if event['type']=='actual_opposition' and event.get('faction_transfer'):
+            transfer=event['faction_transfer'];ours=transfer['ours'];other=transfer['other']
+            sides=3 if outcome in ('초성공','초실패') else 2 if outcome in ('대성공','대실패') else 1
+            amount=roll(s,event_id+':faction',sides)
+            donor,receiver=(other,ours) if outcome in SUCCESS else (ours,other)
+            amount=min(num(s['factions'][donor]),num(amount))
+            before={donor:num(s['factions'][donor]),receiver:num(s['factions'][receiver])}
+            s['factions'][donor]-=amount;s['factions'][receiver]+=amount
+            changes.append({'label':'파벌 이전','from':donor,'to':receiver,'amount':amount,'faction_before':before,'faction_after':{donor:s['factions'][donor],receiver:s['factions'][receiver]}})
         if event['type']=='actual_opposition' and event['opponent'].get('country'):
             c=event['opponent']['country'];action_kind=original['foreign_action']
             delta=-1 if action_kind=='강경' else 1 if action_kind=='협상' and outcome in SUCCESS else 0

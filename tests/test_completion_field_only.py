@@ -35,7 +35,7 @@ class CompletionFieldOnlyTests(unittest.TestCase):
         result=e.complete_project(s,ident,condition_met=True,reason='검증용 완료')['results'][-1]
         self.assertEqual(result['bonus']['total'],1);self.assertEqual(result['final'],result['die']+1)
         self.assertEqual(set(result['bonus']['applied_modifier_ids']),{'plus1','plus2','minus'})
-        self.assertIn('완료 보정:',r.result_block(result))
+        self.assertIn('완료 보정:',r.result_block(result,s))
 
     def test_migration_preserves_paid_duration_dc_and_draws(self):
         s,ident,field=self.project();s.pop('completion_rule_version')
