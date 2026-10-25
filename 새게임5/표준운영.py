@@ -416,14 +416,19 @@ def person(s,ident):
 def text(value):return isinstance(value,str) and bool(value.strip())
 
 
-def basis(s,b,event_fields,*,person_id=None,experience_field_ids=None):
+def basis(s,b,event_fields,*,person_id=None,faction_id=None,experience_field_ids=None):
     require(b['country'] in s['countries'],'판정 국가 미등록')
     fields=b['fields'];require(len(fields)==2 and len(set(fields))==2,'판정 국정은 서로 다른2분야')
     require(all(f in LOCAL+CENTRAL for f in fields),'판정 국정 분야 오류')
     require('공군' not in fields or s['aviation_introduced'],'도입 전 공군 판정 우회 금지')
     country=b['country'];parts={f'{country} {f}':tier(score(s,country,f)) for f in fields}
     if person_id:
-        p=person(s,person_id);party=p['faction'];parts[party]=band(s['factions'][party],POLICY['judgment']['faction_bands'])
+        party=person(s,person_id)['faction']
+        require(faction_id is None or faction_id==party,'인물과 지정 파벌 불일치')
+        faction_id=party
+    if faction_id is not None:
+        require(country=='조선' and faction_id in s['factions'],'국내 파벌 보정 대상 오류')
+        parts[faction_id]=band(s['factions'][faction_id],POLICY['judgment']['faction_bands'])
     attitudes=b.get('attitude_countries',[])
     require(len(attitudes)==len(set(attitudes)) and all(c in s['attitudes'] for c in attitudes),'태도 보정 미등록/중복')
     for c in attitudes:parts[c+' 태도']=band(s['attitudes'][c],POLICY['judgment']['attitude_bands'])
@@ -630,7 +635,8 @@ def publish_event(state,event):
                 require(set(transfer)=={'ours','other'} and all(v in s['factions'] for v in transfer.values()) and transfer['ours']!=transfer['other'],'파벌 이전 대상 오류')
                 require(all(person(s,c['proposer_id'])['faction']==transfer['ours'] for c in choices),'선택지 제안자와 수혜파벌 불일치')
                 require(opponent.get('faction')==transfer['other'],'상대 파벌 불일치')
-            record['opponent_bonus']=basis(s,opponent['basis'],record['field_ids'])
+            require(not opponent.get('country') or not opponent.get('faction'),'외국상대 국내 파벌 보정 금지')
+            record['opponent_bonus']=basis(s,opponent['basis'],record['field_ids'],faction_id=opponent.get('faction'))
             if opponent.get('country'):
                 require({c['foreign_action'] for c in choices}=={'강경','협상','회피'},'외교대항은 강경/협상/회피 각1개')
         require(record['difficulty'] in POLICY['judgment']['difficulty'],'난이도 누락')

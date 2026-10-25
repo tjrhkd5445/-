@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 38,
+  "revision": 39,
   "quarter_index": 2,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -7753,11 +7753,12 @@
         "parts": {
           "조선 행정": 4,
           "조선 교육": 2,
+          "안동김씨파": 3,
           "양안·호적 등 기존 장부 [joseon1836-modifier-02]": 1,
           "장부의 누락·현실 불일치 [joseon1836-modifier-11]": -1
         },
         "excluded": [],
-        "total": 6,
+        "total": 9,
         "source_field_id": 13,
         "automatic_modifier_ids": [
           "joseon1836-modifier-02",
@@ -7768,7 +7769,7 @@
           "joseon1836-modifier-11"
         ]
       },
-      "disclosure_hash": "c5c3267d9255191070d9e45a3aab7bd7a5a840cf8552cae7957cb070ce961af7"
+      "disclosure_hash": "263c455ffa92e6032115f8996190081471c648a5b2e5e6d364e83ceee95a0d3f"
     },
     "1836q3-event-2": {
       "id": "1836q3-event-2",
@@ -9850,10 +9851,11 @@
         "parts": {
           "조선 행정": 4,
           "조선 교육": 2,
+          "안동김씨파": 3,
           "향교·서당의 지역 인재망 [joseon1836-modifier-03]": 1
         },
         "excluded": [],
-        "total": 7,
+        "total": 10,
         "source_field_id": 7,
         "automatic_modifier_ids": [
           "joseon1836-modifier-03"
@@ -9862,7 +9864,7 @@
           "joseon1836-modifier-03"
         ]
       },
-      "disclosure_hash": "977fd8dfe65c39960283c4e91a589a15139510f2b925ad6d02be7c3337bb5645"
+      "disclosure_hash": "6a13aac5a5fb5204300feab85d4100a9318bfed0d8c74caeb874f8c7bcd3efe0"
     }
   },
   "schedule": [
@@ -31696,6 +31698,11 @@
       "id": "publish:1836q3-event-5",
       "quarter": 2,
       "revision": 38
+    },
+    {
+      "id": "correct-actual-opponent-faction",
+      "quarter": 2,
+      "revision": 39
     }
   ],
   "settlements": [
@@ -34228,6 +34235,88 @@
         3
       ],
       "implementation": "국내 실제대항 파벌이전 연결·검증 완료"
+    }
+  ],
+  "opponent_faction_corrections": [
+    {
+      "event_id": "1836q3-event-1",
+      "before": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 교육": 2,
+          "양안·호적 등 기존 장부 [joseon1836-modifier-02]": 1,
+          "장부의 누락·현실 불일치 [joseon1836-modifier-11]": -1
+        },
+        "excluded": [],
+        "total": 6,
+        "source_field_id": 13,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-02",
+          "joseon1836-modifier-11"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-02",
+          "joseon1836-modifier-11"
+        ]
+      },
+      "after": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 교육": 2,
+          "안동김씨파": 3,
+          "양안·호적 등 기존 장부 [joseon1836-modifier-02]": 1,
+          "장부의 누락·현실 불일치 [joseon1836-modifier-11]": -1
+        },
+        "excluded": [],
+        "total": 9,
+        "source_field_id": 13,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-02",
+          "joseon1836-modifier-11"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-02",
+          "joseon1836-modifier-11"
+        ]
+      },
+      "reason": "사용자 요청: 상대 파벌 누락 수정·판정만 반영·보고서 재생성 생략"
+    },
+    {
+      "event_id": "1836q3-event-5",
+      "before": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 교육": 2,
+          "향교·서당의 지역 인재망 [joseon1836-modifier-03]": 1
+        },
+        "excluded": [],
+        "total": 7,
+        "source_field_id": 7,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-03"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-03"
+        ]
+      },
+      "after": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 교육": 2,
+          "안동김씨파": 3,
+          "향교·서당의 지역 인재망 [joseon1836-modifier-03]": 1
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": 7,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-03"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-03"
+        ]
+      },
+      "reason": "사용자 요청: 상대 파벌 누락 수정·판정만 반영·보고서 재생성 생략"
     }
   ]
 }
