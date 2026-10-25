@@ -873,6 +873,22 @@ def activate_completion_rule(state):
     return atomic(state,'activate-field-only-completion',action)
 
 
+def activate_facility_modifiers(s, project_id, changes):
+    project=s['projects'][project_id]
+    for reservation in s.get('facility_modifier_reservations',[]):
+        if reservation['project_id']!=project_id or reservation['status']!='pending':continue
+        if project['status']=='failed':
+            reservation['status']='failed'
+            continue
+        if project['status']!='completed':continue
+        item=copy.deepcopy(reservation['modifier'])
+        require(not any(m['id']==item['id'] for m in s['modifiers']),'시설 보정치 중복등록')
+        s['modifiers'].append(item)
+        reservation['status']='activated'
+        reservation['activated_quarter']=s['quarter_index']
+        changes.append({'label':'시설 보정치 등록','name':item['name'],'field_name':item['field_name'],'modifier':item['modifier']})
+
+
 def complete_project(state,project_id,*,condition_met,reason):
     def action(s):
         require(s['phase']=='open' and type(condition_met) is bool and text(reason),'완료조건 판정과 근거 필요')
@@ -889,6 +905,7 @@ def complete_project(state,project_id,*,condition_met,reason):
         apply_growth(s,c,outcome,project_id+':completion',changes,deferred)
         register_component(s,c,outcome,project_id+':completion',changes)
         p['status']='completed' if outcome in SUCCESS else 'failed';p['completion_grade']=outcome
+        activate_facility_modifiers(s,project_id,changes)
         s['results'].append({'id':project_id,'kind':'completion','quarter':s['quarter_index'],'reporter_id':p['reporter_id'],'title':p['title'],
                              'speech':c['project_spec']['result_speech'][outcome],'grade':outcome,'die':d,'bonus':bonus,'dc':p['completion_dc'],
                              'margin':margin,'final':final,'condition_met':condition_met,'condition_reason':reason,'status':p['status'],'changes':changes,'deferred':deferred})

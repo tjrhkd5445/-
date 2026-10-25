@@ -81,6 +81,7 @@ def changes_text(record):
         elif c['label']=='파벌 이전':
             line=' '.join(fill('faction_change',faction=esc(name),before=faction_score(c['faction_before'][name]),after=faction_score(c['faction_after'][name])) for name in (c['from'],c['to']))
         elif c['label']=='장기 착수':line='장기 착수 · 현금 '+g.format_score(c['paid'])+' · '+str(c['duration'])+'분기'
+        elif c['label']=='시설 보정치 등록':line='시설 보정치 '+c['name']+' · '+c['field_name']+' '+f'{c["modifier"]:+d}'
         elif c['label']=='등록 보정치':line='등록 보정치 '+c['name']+' '+f'{c["modifier"]:+d}'
         else:raise ValueError('미지원 결과 표시·누락 금지')
         lines.append(esc(line))
@@ -272,6 +273,13 @@ def render_modifiers(s):
         for m in items:
             lines.append('### '+esc(m['name'])+f' ({m["modifier"]:+d})\n\n'+ '\n'.join('- '+label+': '+esc('조건 없음·해당 분야 전체 자동 적용' if key=='condition' and m.get('kind')=='field_experience' else m.get(key,'—')) for label,key in [('적용 업무','scope'),('적용 조건','condition'),('중복 방지','no_double_counting'),('등록 상태','status'),('출처','source')])+'\n')
         if not items:lines.append('등록 보정치 없음.\n')
+    reservations=s.get('facility_modifier_reservations',[])
+    if reservations:
+        lines.append('## 시설 보정 예약\n\n완공 성공 후 해당 분야 판정에 자동 적용한다. 건설 중에는 합산하지 않는다.\n')
+        for reservation in reservations:
+            item=reservation['modifier']
+            status={'pending':'완공 대기 · 미적용','activated':'활성화 완료','failed':'완공 실패 · 미적용'}[reservation['status']]
+            lines.append('- '+esc(item['name'])+' · '+esc(item['field_name'])+f" +{item['modifier']} · "+status+'\n')
     lines.insert(2,'## 분야별 요약\n\n'+markdown_table(['분야','긍정 구성','부정 구성','최종 보정'],rows))
     return '\n'.join(lines)
 
