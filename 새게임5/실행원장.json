@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 126,
+  "revision": 129,
   "quarter_index": 6,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -1289,7 +1289,7 @@
       }
     }
   },
-  "cash": "0.11773875",
+  "cash": "-5.88226125",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -3010,6 +3010,202 @@
           "reason": "사용자 확정: 착수 시 적용 역량만 재사용"
         }
       ]
+    },
+    "1837q3-event-1:project": {
+      "id": "1837q3-event-1:project",
+      "source_event": "1837q3-event-1",
+      "title": "연안 무역용 부두·창고 1단계 건설",
+      "choice": {
+        "number": 2,
+        "proposer_id": "person-16-chamber-commerce-chair-19",
+        "title": "연안 무역용 부두·창고 1단계 건설",
+        "speech": "당대 연안 선박을 위한 목재·석재 하역시설과 창고·계량공간을 갖추어 거래 기반을 마련하겠사옵니다. 대형 무역항의 1단계이며 근대식 심수항·외국 개항을 자동 실현하지는 않겠사옵니다.",
+        "expected_effect": "당대 연안 선박을 위한 목재·석재 하역시설과 창고·계량공간을 갖추어 거래 기반을 마련하겠사옵니다. 대형 무역항의 1단계이며 근대식 심수항·외국 개항을 자동 실현하지는 않겠사옵니다.",
+        "expected_effect_short": "경기도 상업 기반 강화. 대형항 1단계 연안 하역·창고 시설만 건설.",
+        "policy_id": "1837q3-q6-requested-regional-1-2",
+        "action_field_id": 18,
+        "mode": "project",
+        "cost_profile": "대규모",
+        "cash_cost": "6.00",
+        "reward_kind": "유료즉시",
+        "extra_burden": "1",
+        "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다.",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "상업",
+            "산업"
+          ],
+          "attitude_countries": [],
+          "modifier_reviews": [],
+          "policy_id": "1837q3-q6-requested-regional-1-2"
+        },
+        "growth_targets": [
+          {
+            "country": "조선",
+            "scope": "node",
+            "score": "상업",
+            "reason": "당대 연안 선박을 위한 목재·석재 하역시설과 창고·계량공간을 갖추어 거래 기반을 마련하겠사옵니다. 대형 무역항의 1단계이며 근대식 심수항·외국 개항을 자동 실현하지는 않겠사옵니다.",
+            "node_id": "joseon-node-02"
+          }
+        ],
+        "execution_by_grade": {
+          "초실패": "winner",
+          "대실패": "winner",
+          "실패": "winner",
+          "성공": "choice",
+          "대성공": "choice",
+          "초성공": "choice"
+        },
+        "effects_by_grade": {
+          "초실패": [],
+          "대실패": [],
+          "실패": [],
+          "성공": [],
+          "대성공": [],
+          "초성공": []
+        },
+        "component_spec": {
+          "field_id": 18,
+          "success_name": "연안 무역용 부두·창고 1단계 건설 경험",
+          "failure_name": "연안 무역용 부두·창고 1단계 건설의 혼선"
+        },
+        "project_spec": {
+          "completion_difficulty": "다소어려움",
+          "completion_dc": 13,
+          "completion_condition": "조수·접근 경로 검토와 부지 확보 후 목재·석재 하역시설·창고·계량공간 준공, 기존 연안선박의 시범 하역·보관 기록 인수",
+          "completion_field_ids": [
+            18
+          ],
+          "completion_effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "result_speech": {
+            "초실패": "연안 무역용 부두·창고 1단계 건설의 초실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "대실패": "연안 무역용 부두·창고 1단계 건설의 대실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "실패": "연안 무역용 부두·창고 1단계 건설의 실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "성공": "연안 무역용 부두·창고 1단계 건설의 성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "대성공": "연안 무역용 부두·창고 1단계 건설의 대성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "초성공": "연안 무역용 부두·창고 1단계 건설의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
+          },
+          "cash": {
+            "min": "5.00",
+            "base": "6.00",
+            "max": "8.00"
+          },
+          "duration": {
+            "min": 4,
+            "base": 6,
+            "max": 8
+          }
+        },
+        "economy_multiplier": "1.00",
+        "base_cash_cost": 6,
+        "disclosure": {
+          "participant_count": 1,
+          "rows": [
+            {
+              "grade": "초실패",
+              "growth": [
+                "조선 경기도 상업 −1.97%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "winner",
+              "cash": "6.00",
+              "duration": 8
+            },
+            {
+              "grade": "대실패",
+              "growth": [
+                "조선 경기도 상업 −0.49%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "winner",
+              "cash": "6.00",
+              "duration": 7
+            },
+            {
+              "grade": "실패",
+              "growth": [
+                "조선 경기도 상업 0.00%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "winner",
+              "cash": "6.00",
+              "duration": 6
+            },
+            {
+              "grade": "성공",
+              "growth": [
+                "조선 경기도 상업 +0.61~+0.93%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "6.00",
+              "duration": 6
+            },
+            {
+              "grade": "대성공",
+              "growth": [
+                "조선 경기도 상업 +2.46~+3.74%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "6.00",
+              "duration": 5
+            },
+            {
+              "grade": "초성공",
+              "growth": [
+                "조선 경기도 상업 +4.31~+6.56%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "6.00",
+              "duration": 4
+            }
+          ],
+          "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+          "targets": [
+            "조선 경기도 상업 (당대 연안 선박을 위한 목재·석재 하역시설과 창고·계량공간을 갖추어 거래 기반을 마련하겠사옵니다. 대형 무역항의 1단계이며 근대식 심수항·외국 개항을 자동 실현하지는 않겠사옵니다.)"
+          ]
+        },
+        "reward_duration": 7
+      },
+      "reporter_id": "person-16-chamber-commerce-chair-19",
+      "started": 6,
+      "due": 13,
+      "status": "active",
+      "paid": "6.00",
+      "duration": 7,
+      "completion_dc": 13,
+      "completion_bonus": {
+        "parts": {
+          "통상·해외조달 역량": 1
+        },
+        "excluded": [],
+        "total": 1,
+        "source_field_id": 18,
+        "applied_capacity_field_ids": [
+          18
+        ],
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "rule": "start-capacities"
+      },
+      "start_grade": "대실패",
+      "rules_hash": "0648969765b10449274363ddde1a96a3e16011b4a7e89fecfedafe1957ddafb1"
     }
   },
   "events": {
@@ -3525,7 +3721,7 @@
         "초성공": "경기도 · 인천 제물포 대형 무역항 개발의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
       },
       "quarter": 6,
-      "status": "published",
+      "status": "resolved",
       "rules_hash": "0648969765b10449274363ddde1a96a3e16011b4a7e89fecfedafe1957ddafb1",
       "bonuses": {
         "1": {
@@ -11052,6 +11248,20 @@
           "node_id": "joseon-node-01"
         }
       ]
+    },
+    {
+      "event_id": "1837q3-event-1",
+      "quarter": 6,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "교통·통신",
+          "reason": "예비조사 기록과 항만 기본 배치·단계별 예산 정리로 경기도 교통행정 기반을 개선함. 실제 항만 시설·선박 접안 능력을 생성하지 않음.",
+          "node_id": "joseon-node-02"
+        }
+      ]
     }
   ],
   "draws": {
@@ -11118,6 +11328,18 @@
     "1837q3-event-4:faction": {
       "sides": 1,
       "value": 1
+    },
+    "1837q3-event-1:choice:1": {
+      "sides": 10,
+      "value": 1
+    },
+    "1837q3-event-1:choice:2": {
+      "sides": 10,
+      "value": 8
+    },
+    "1837q3-event-1:choice:3": {
+      "sides": 10,
+      "value": 4
     }
   },
   "transactions": [
@@ -11210,6 +11432,21 @@
       "id": "mark-saved-player-choice-statuses",
       "quarter": 6,
       "revision": 126
+    },
+    {
+      "id": "authorize-jemulpo-opponent-negative-cash",
+      "quarter": 6,
+      "revision": 127
+    },
+    {
+      "id": "resolve:1837q3-event-1",
+      "quarter": 6,
+      "revision": 128
+    },
+    {
+      "id": "report-jemulpo-new-result-only",
+      "quarter": 6,
+      "revision": 129
     }
   ],
   "settlements": [],
@@ -11584,6 +11821,106 @@
             "안동김씨파": "40",
             "왕권파": "35"
           }
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1837q3-event-1",
+      "kind": "event",
+      "quarter": 6,
+      "reporter_id": "person-11-railway-director-15",
+      "title": "경기도 · 인천 제물포 대형 무역항 개발",
+      "speech": "경기도 · 인천 제물포 대형 무역항 개발의 대실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+      "choice": 1,
+      "adopted": 2,
+      "grade": "대실패",
+      "player_die": 1,
+      "player_bonus": 12,
+      "player_final": 12,
+      "adjustment": -1,
+      "opponent": {
+        "choice": 2,
+        "die": 8,
+        "bonus": 11,
+        "final": 19
+      },
+      "opponents": [
+        {
+          "choice": 2,
+          "die": 8,
+          "bonus": 11,
+          "final": 19
+        },
+        {
+          "choice": 3,
+          "die": 4,
+          "bonus": 8,
+          "final": 12
+        }
+      ],
+      "opponent_name": "박진아",
+      "margin": -7,
+      "bonuses": {
+        "parts": {
+          "조선 교통·통신": 4,
+          "조선 기술": 2,
+          "왕권파": 3,
+          "교통·물류 역량": 1,
+          "산업·자원·에너지 역량": 1,
+          "공공협의·의견수렴 역량": 1
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": 17,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-05"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-05"
+        ],
+        "applied_capacity_field_ids": [
+          14,
+          16,
+          17
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 상업": 4,
+          "조선 산업": 3,
+          "왕권파": 3,
+          "통상·해외조달 역량": 1
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": 18,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-04"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-04"
+        ],
+        "applied_capacity_field_ids": [
+          18
+        ]
+      },
+      "cash_before": "0.11773875",
+      "cash_after": "-5.88226125",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "장기 착수",
+          "project_id": "1837q3-event-1:project",
+          "paid": "6.00",
+          "duration": 7,
+          "due": 13
+        },
+        {
+          "label": "사용자 승인 상대안 집행 적자",
+          "before": "0.11773875",
+          "after": "-5.88226125"
         }
       ],
       "deferred": []
@@ -14470,6 +14807,14 @@
       "due": 6,
       "status": "pending",
       "source_event": "1836q4-event-5"
+    },
+    {
+      "id": "1837q3-event-1:project",
+      "kind": "project",
+      "title": "연안 무역용 부두·창고 1단계 건설",
+      "due": 13,
+      "status": "pending",
+      "source_event": "1837q3-event-1"
     }
   ],
   "active_commitments": [],
@@ -14619,7 +14964,7 @@
       "event_id": "1837q3-event-1",
       "choice": 1,
       "player_text": "경: 1 교통·물류역량과 산업·자원·에너지역량으로 조사. 공공협의·의견수렴역량으로 여러 계층 의견 수렴하여 결정.",
-      "status": "blocked_cash_before_roll"
+      "status": "resolved"
     },
     {
       "event_id": "1837q3-event-2",
@@ -14639,5 +14984,17 @@
       "player_text": "중: 3 공공협의·의견수렴역량으로 이의 접수 안내. 구휼·사회보장 역량으로 피해자 보장.",
       "status": "resolved"
     }
+  ],
+  "policy_competition_overdrafts": {
+    "1837q3-event-1": {
+      "choice": 1,
+      "player_text": "경기도 1번은 현금 0인데 뭔소리야. 만약 다른 선택지가 골라진다면 현금은 -로 처리하자",
+      "quarter": 6,
+      "scope": "이 사건에서 선택1 패배로 다른안 집행시 해당비용 음수허용. 선택자체 추가예산/착수비 융자아님."
+    }
+  },
+  "authorized_cash_floor": "-5.88226125",
+  "report_result_ids": [
+    "1837q3-event-1"
   ]
 }

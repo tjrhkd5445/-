@@ -121,7 +121,9 @@ def refresh_views(s):
 def valid_state(s):
     require(type(s['quarter_index']) is int and s['quarter_index']>=0,'분기 오류')
     require(s['phase'] in ('ready','open'),'단계 오류')
-    num(s['cash'],True)
+    floor=num(s.get('authorized_cash_floor',0))
+    require(floor<=0 and num(s['cash'])>=floor,'승인된 음수현금 한도 초과')
+    if floor<0:require(bool(s.get('policy_competition_overdrafts')),'음수현금 사용자 승인 누락')
     for country in s['countries'].values():
         for ident,node in country['nodes'].items():
             require(ident==node['id'] and set(node['scores'])==set(LOCAL),'거점/분야 오류')
@@ -364,6 +366,7 @@ def begin_quarter(state):
             update_economy(s, gross-cost)
             s['finance_reference']={'gross':gross,'upkeep':cost,'net':gross-cost,'reference':str(year)+'Q2'}
             s['settlements'].append({'id':key,'quarter':q,'kind':'finance','gross':gross,'upkeep':cost,'before':before,'after':after})
+        s.pop('report_result_ids',None)
         s['phase']='open';s['started']=True;s['royal_used']=False
         s['followup_review']=[copy.deepcopy(r) for r in s.get('followups',[]) if r.get('status')=='pending' and r.get('due',s['quarter_index'])<=s['quarter_index']]
         s['schedule']=[];s['history_review']=[];s['quarter_opening']=opening(s);s['central_opening']=central_opening(s)
@@ -807,7 +810,13 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             loss=max([sum((-num(e['delta']) for e in effects if e['kind']=='cash' and num(e['delta'])<0),Decimal(0)) for effects in c['effects_by_grade'].values()])
             worst=max(worst,base+loss)
         budget_cost=num(extra_budget)*economy_multiplier(original)
-        require(num(s['cash'])>=worst+budget_cost,'공개된 최대 집행비/실패 손실을 감당할 현금 부족')
+        authorization=s.get('policy_competition_overdrafts',{}).get(event_id)
+        allow_opponent_deficit=bool(authorization and event['type']=='policy_competition' and authorization.get('choice')==choice_number and text(authorization.get('player_text')))
+        if allow_opponent_deficit:
+            own_cost=max(project_terms(original,g)[0] for g in GRADES) if original['mode']=='project' else num(original['cash_cost'])*participants(original)
+            require(num(s['cash'])>=own_cost+budget_cost,'선택안 자체 비용·추가예산 현금 부족')
+        else:
+            require(num(s['cash'])>=worst+budget_cost,'공개된 최대 집행비/실패 손실을 감당할 현금 부족')
         before_cash=num(s['cash']);s['cash']=before_cash-budget_cost
         our_bonus=event['bonuses'][str(choice_number)]['total']+extra_budget
         if royal:our_bonus+=tier(s['countries']['조선']['central']['왕권']);s['royal_used']=True
@@ -836,7 +845,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
         elif actual['mode']=='project':
             cost,duration=project_terms(actual,outcome)
             s['cash']=num(s['cash'])-cost
-            require(num(s['cash'])>=0,'장기 착수비 부족')
+            require(num(s['cash'])>=0 or (allow_opponent_deficit and execution=='winner'),'장기 착수비 부족')
             for e in actual['effects_by_grade'][outcome]:change_direct(s,e,changes,deferred)
             spec=actual['project_spec'];completion_bonus=freeze_start_capacities(event['bonuses'][str(actual['number'])])
             ident=event_id+':project'
@@ -874,6 +883,10 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             delta=-1 if action_kind=='강경' else 1 if action_kind=='협상' and outcome in SUCCESS else 0
             if c in s['attitudes']:change_direct(s,{'kind':'attitude','country':c,'delta':delta,'reason':'공개한 외교 행동 효과'},changes,deferred)
             else:deferred.append({'kind':'외교태도','reason':'미수교·관계값 미등록 유지','country':c})
+        if num(s['cash'])<num(s.get('authorized_cash_floor',0)):
+            require(allow_opponent_deficit and execution=='winner','상대안 집행 이외 음수현금 금지')
+            s['authorized_cash_floor']=num(s['cash'])
+            changes.append({'label':'사용자 승인 상대안 집행 적자','before':before_cash,'after':num(s['cash'])})
         register_component(s,actual,outcome,event_id,changes)
         reported_bonus=copy.deepcopy(event['bonuses'][str(choice_number)])
         if extra_budget:reported_bonus['parts']['추가예산']=extra_budget

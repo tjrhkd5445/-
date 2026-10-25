@@ -183,7 +183,7 @@ def render_report(s):
             content='“직전 연도의 조선과 외국 국정 점수 정기정산을 마쳤사옵니다.”'
         periodic.append(fill('row',reporter='정기정산',content=content))
     periodic_text='\n\n'+fill('periodic_table',rows='\n'.join(periodic)) if periodic else ''
-    result_rows=[fill('row',reporter=report_person(s,r['reporter_id']),content=result_block(r,s)) for r in report_results(s) if r['quarter']==q and r['kind']!='completion']
+    result_rows=[fill('row',reporter=report_person(s,r['reporter_id']),content=result_block(r,s)) for r in report_results(s) if r['quarter']==q and r['kind']!='completion' and (not s.get('report_result_ids') or r['id'] in s['report_result_ids'])]
     completion_text='\n\n'+fill('table',title='판정·성과',rows='\n'.join(result_rows)) if result_rows else ''
     rows=[fill('row',reporter=report_person(s,e['reporter_id']),content=event_block(s,e)) for e in s['events'].values() if e['quarter']==q and e['status']=='published']
     events='\n\n'+fill('table',title='사건·선택지',rows='\n'.join(rows)) if rows else ''

@@ -1,0 +1,25 @@
+import unittest
+from unittest.mock import patch
+from test_standard_runtime import e,event_payload,open_planned
+class OpponentOverdraft(unittest.TestCase):
+ def prepared(self):
+  s=open_planned(e.fresh_state('overdraft'));v=event_payload(s,s['schedule'][0],project=True,cost=4)
+  v['type']='policy_competition'
+  for c in v['choices']:c['execution_by_grade']={g:'winner' if g in e.GRADES[:3] else 'choice' for g in e.GRADES}
+  s=e.publish_event(s,v);s['cash']=e.num(0)
+  return s,v
+ def test_unapproved_blocks_without_drawing(self):
+  s,v=self.prepared();before=dict(s['draws'])
+  with self.assertRaises(ValueError):e.resolve_event(s,v['id'],2)
+  self.assertEqual(s['draws'],before)
+ def test_approved_free_choice_can_fund_losing_opponent_project_below_zero(self):
+  s,v=self.prepared();s['policy_competition_overdrafts']={v['id']:{'choice':2,'player_text':'상대안 비용은 현금 음수 허용'}}
+  def die(state,key,sides):return 10 if key.endswith(':choice:1') else 1
+  with patch.object(e,'roll',side_effect=die),patch.object(e,'grade',return_value='대실패'):
+   result=e.resolve_event(s,v['id'],2)
+  self.assertLess(e.num(result['cash']),0);self.assertEqual(result['results'][-1]['adopted'],1)
+  self.assertEqual(result['authorized_cash_floor'],result['cash']);self.assertEqual(result['projects'][v['id']+':project']['paid'],4)
+  e.valid_state(result)
+ def test_approval_does_not_fund_original_paid_choice(self):
+  s,v=self.prepared();s['policy_competition_overdrafts']={v['id']:{'choice':1,'player_text':'상대안 비용 음수 허용'}}
+  with self.assertRaises(ValueError):e.resolve_event(s,v['id'],1)
