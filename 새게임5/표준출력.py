@@ -79,6 +79,7 @@ def changes_text(record):
             if c.get('reward_die') is not None:line+=' · 보상 주사위 '+str(c['reward_die'])
         elif c['label']=='파벌 이전':
             line=' '.join(fill('faction_change',faction=esc(name),before=faction_score(c['faction_before'][name]),after=faction_score(c['faction_after'][name])) for name in (c['from'],c['to']))
+        elif c['label']=='특별조사단 설치':line=c['name']+' 설치'
         elif c['label']=='장기 착수':line='장기 착수 · 현금 '+g.format_score(c['paid'])+' · '+str(c['duration'])+'분기'
         elif c['label']=='시설 보정치 등록':line='시설 보정치 '+c['name']+' · '+c['field_name']+' '+f'{c["modifier"]:+d}'
         elif c['label']=='등록 보정치':line='등록 보정치 '+c['name']+' '+f'{c["modifier"]:+d}'

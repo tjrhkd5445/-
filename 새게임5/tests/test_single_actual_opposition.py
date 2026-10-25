@@ -1,0 +1,37 @@
+import copy
+import importlib.util
+from pathlib import Path
+import unittest
+ROOT=Path(__file__).resolve().parents[1]
+def engine():
+ sp=importlib.util.spec_from_file_location('single_event_engine',ROOT/'표준운영.py');m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m);return m
+class SingleActualOppositionTests(unittest.TestCase):
+ def setUp(self):
+  self.m=engine();current=self.m.read_state(ROOT/'실행원장.json')
+  event=next((e for e in current['events'].values() if e['type']=='actual_opposition' and len(e['choices'])==1),None)
+  if event is None:self.skipTest('단일 실제대항 사건 fixture 없음')
+  self.event=copy.deepcopy(event)
+  for key in ('status','quarter','rules_hash','disclosure_hash','bonuses','opponent_bonus','completion_bonuses'):self.event.pop(key,None)
+  for c in self.event['choices']:
+   for key in ('economy_multiplier','base_cash_cost','disclosure'):c.pop(key,None)
+  self.state=self.m.begin_quarter(self.m.fresh_state('single-opposition-test'));self.state['cash']=10
+  self.state['schedule']=[{'id':event['slot_id'],'field_ids':event['field_ids']}]
+ def test_single_choice_publishes_and_invalid_number_is_rejected(self):
+  s=self.m.publish_event(self.state,self.event)
+  self.assertEqual(len(s['events'][self.event['id']]['choices']),1)
+  with self.assertRaises(ValueError):self.m.resolve_event(s,self.event['id'],2)
+ def test_policy_competition_and_foreign_opposition_keep_three_choices(self):
+  for foreign in (False,True):
+   event=copy.deepcopy(self.event)
+   if foreign:event['opponent']['country']='영국'
+   else:event['type']='policy_competition'
+   with self.assertRaises(ValueError):self.m.publish_event(self.state,event)
+ def test_only_success_creates_investigation_unit(self):
+  s=self.m.publish_event(self.state,self.event)
+  for succeeds in (True,False):
+   self.m.roll=lambda state,key,sides: (1 if key.endswith(':actual_opponent') else 10) if succeeds else (10 if key.endswith(':actual_opponent') else 1)
+   result=self.m.resolve_event(s,self.event['id'],1)
+   self.assertEqual(bool(result.get('investigation_units')),succeeds)
+   self.assertEqual(self.m.num(result['cash']),self.m.num(s['cash'])-(1 if succeeds else 0))
+   self.assertEqual(result['factions'],s['factions'])
+if __name__=='__main__':unittest.main()

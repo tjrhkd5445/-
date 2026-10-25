@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 117,
+  "revision": 119,
   "quarter_index": 6,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -5022,27 +5022,27 @@
         2,
         1
       ],
-      "type": "policy_competition",
+      "type": "actual_opposition",
       "difficulty": "보통",
-      "reporter_id": "person-36-local-administration-inspector-ryu-jeongmin-37",
-      "title": "특별 · 충청 견본·측정 사업 책임자 문책과 징계",
-      "speech": "앞선 조사에 따른 가상 조사 결과안을 토대로 실무책임관 윤채령의 구형 견본 미회수·교육인계 누락, 감독관 김서원의 시정 확인 소홀을 심리하옵니다. 두 사람은 이 사건 전용 임시 대상자이며, 횡령·고의 방해·파벌 사주는 인정되지 않았사옵니다. 소명·이의를 거쳐 문책 수위를 정해 주시옵소서.",
+      "reporter_id": "person-27-audit-chief-choi-eunjae-12",
+      "title": "특별 · 안동김씨파의 반대와 왕명 특별조사단 설치",
+      "speech": "충청 견본의 수량 불일치와 반출 진술, 중앙 관료 연루 의혹을 별도 기구에서 조사할 필요가 제기되었사옵니다. 안동김씨파는 관청의 기존 권한 침해와 편파 조사 우려를 내세워 설치 승인을 저지하고 있사옵니다.",
       "choices": [
         {
           "number": 1,
-          "proposer_id": "person-36-local-administration-inspector-ryu-jeongmin-37",
-          "title": "직무배제 후 독립 재감사·징계 건의",
-          "speech": "두 임시 대상자를 해당 사업의 후속 검수에서 배제하고 지방감찰로 책임을 재확인한 뒤, 소명 절차를 거쳐 권한 회수·징계를 건의하겠사옵니다. 정식 인물 명부는 변경하지 않겠사옵니다.",
-          "expected_effect": "두 임시 대상자를 해당 사업의 후속 검수에서 배제하고 지방감찰로 책임을 재확인한 뒤, 소명 절차를 거쳐 권한 회수·징계를 건의하겠사옵니다. 정식 인물 명부는 변경하지 않겠사옵니다.",
-          "expected_effect_short": "충청도 행정 기반 강화. 사건 전용 대상자의 소명·문책 절차. 과거 완료판정·성장손실·역량은 취소하지 않음·상시명부 신규등록 없음.",
-          "policy_id": "1837q3-q6-special-chungcheong-repair-standards-discipline-1",
+          "proposer_id": "person-27-audit-chief-choi-eunjae-12",
+          "title": "왕명 특별조사단 창설",
+          "speech": "신이 중앙 관청의 기록과 관료 연루 의혹을 조사하고, 류정민 감찰관이 지방의 견본 반출·운반 경위를 조사하도록 특별조사단을 설치하겠사옵니다. 경무청에는 호송·경비 등 필요한 업무만 왕명으로 요청하고, 조사 결과는 평리원 심리에 제출하겠사옵니다.",
+          "expected_effect": "성공 시 왕명 견본 반출 특별조사단 설치. 김서령의 유죄나 대상자의 처벌은 확정하지 않음.",
+          "expected_effect_short": "성공 시 특별조사단 설치·중앙/지방 조사 분담. 실패 시 설치안 부결·미집행. 유죄·징계 수위는 별도.",
+          "policy_id": "1837q3-special-investigation-unit-1",
           "action_field_id": 3,
           "mode": "immediate",
           "cost_profile": "표준유료",
           "cash_cost": "1.00",
           "reward_kind": "유료즉시",
           "extra_burden": "1",
-          "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다.",
+          "burden_reason": "기존 감사 인력의 사건 한정 조사단 구성과 기록 확보·행정 준비 비용. 국정 성장 중복 지급 없음.",
           "basis": {
             "country": "조선",
             "fields": [
@@ -5050,22 +5050,14 @@
               "재정"
             ],
             "attitude_countries": [],
-            "modifier_reviews": [],
-            "policy_id": "1837q3-q6-special-chungcheong-repair-standards-discipline-1"
+            "policy_id": "1837q3-special-investigation-unit-1",
+            "capacity_reviews": []
           },
-          "growth_targets": [
-            {
-              "country": "조선",
-              "scope": "node",
-              "score": "행정",
-              "reason": "두 임시 대상자를 해당 사업의 후속 검수에서 배제하고 지방감찰로 책임을 재확인한 뒤, 소명 절차를 거쳐 권한 회수·징계를 건의하겠사옵니다. 정식 인물 명부는 변경하지 않겠사옵니다.",
-              "node_id": "joseon-node-03"
-            }
-          ],
+          "growth_targets": [],
           "execution_by_grade": {
-            "초실패": "winner",
-            "대실패": "winner",
-            "실패": "winner",
+            "초실패": "none",
+            "대실패": "none",
+            "실패": "none",
             "성공": "choice",
             "대성공": "choice",
             "초성공": "choice"
@@ -5074,14 +5066,47 @@
             "초실패": [],
             "대실패": [],
             "실패": [],
-            "성공": [],
-            "대성공": [],
-            "초성공": []
+            "성공": [
+              {
+                "kind": "investigation_unit",
+                "unit_id": "royal-repair-standards-special-investigation",
+                "name": "왕명 견본 반출 특별조사단",
+                "head_id": "person-27-audit-chief-choi-eunjae-12",
+                "local_investigator_id": "person-36-local-administration-inspector-ryu-jeongmin-37",
+                "mandate": "충청 견본 반출과 중앙 관료 연루 의혹의 조사. 감사원장은 중앙 기록·관료, 지방감찰관은 현지 인계·운반 경위를 담당. 소명·기록 대조 후 평리원 심리에 제출하며 유죄·형벌은 별도 판단.",
+                "delta": 0,
+                "reason": "사용자가 특별조사단 설치를 단일 집행안으로 요청"
+              }
+            ],
+            "대성공": [
+              {
+                "kind": "investigation_unit",
+                "unit_id": "royal-repair-standards-special-investigation",
+                "name": "왕명 견본 반출 특별조사단",
+                "head_id": "person-27-audit-chief-choi-eunjae-12",
+                "local_investigator_id": "person-36-local-administration-inspector-ryu-jeongmin-37",
+                "mandate": "충청 견본 반출과 중앙 관료 연루 의혹의 조사. 감사원장은 중앙 기록·관료, 지방감찰관은 현지 인계·운반 경위를 담당. 소명·기록 대조 후 평리원 심리에 제출하며 유죄·형벌은 별도 판단.",
+                "delta": 0,
+                "reason": "사용자가 특별조사단 설치를 단일 집행안으로 요청"
+              }
+            ],
+            "초성공": [
+              {
+                "kind": "investigation_unit",
+                "unit_id": "royal-repair-standards-special-investigation",
+                "name": "왕명 견본 반출 특별조사단",
+                "head_id": "person-27-audit-chief-choi-eunjae-12",
+                "local_investigator_id": "person-36-local-administration-inspector-ryu-jeongmin-37",
+                "mandate": "충청 견본 반출과 중앙 관료 연루 의혹의 조사. 감사원장은 중앙 기록·관료, 지방감찰관은 현지 인계·운반 경위를 담당. 소명·기록 대조 후 평리원 심리에 제출하며 유죄·형벌은 별도 판단.",
+                "delta": 0,
+                "reason": "사용자가 특별조사단 설치를 단일 집행안으로 요청"
+              }
+            ]
           },
           "component_spec": {
             "field_id": 3,
-            "success_name": "직무배제 후 독립 재감사·징계 건의 경험",
-            "failure_name": "직무배제 후 독립 재감사·징계 건의의 혼선"
+            "success_name": "왕명 특별조사단 창설 경험",
+            "failure_name": "왕명 특별조사단 창설의 혼선"
           },
           "economy_multiplier": "1.00",
           "base_cash_cost": "1",
@@ -5090,43 +5115,37 @@
             "rows": [
               {
                 "grade": "초실패",
-                "growth": [
-                  "조선 충청도 행정 −1.58%p"
-                ],
+                "growth": [],
                 "direct": [],
                 "start_direct": [],
-                "execution": "winner",
-                "cash": "1.00",
+                "execution": "none",
+                "cash": "0",
                 "duration": 0
               },
               {
                 "grade": "대실패",
-                "growth": [
-                  "조선 충청도 행정 −0.39%p"
-                ],
+                "growth": [],
                 "direct": [],
                 "start_direct": [],
-                "execution": "winner",
-                "cash": "1.00",
+                "execution": "none",
+                "cash": "0",
                 "duration": 0
               },
               {
                 "grade": "실패",
-                "growth": [
-                  "조선 충청도 행정 0.00%p"
-                ],
+                "growth": [],
                 "direct": [],
                 "start_direct": [],
-                "execution": "winner",
-                "cash": "1.00",
+                "execution": "none",
+                "cash": "0",
                 "duration": 0
               },
               {
                 "grade": "성공",
-                "growth": [
-                  "조선 충청도 행정 +0.39%p"
+                "growth": [],
+                "direct": [
+                  "왕명 견본 반출 특별조사단 설치 · 충청 견본 반출과 중앙 관료 연루 의혹의 조사. 감사원장은 중앙 기록·관료, 지방감찰관은 현지 인계·운반 경위를 담당. 소명·기록 대조 후 평리원 심리에 제출하며 유죄·형벌은 별도 판단."
                 ],
-                "direct": [],
                 "start_direct": [],
                 "execution": "choice",
                 "cash": "1.00",
@@ -5134,10 +5153,10 @@
               },
               {
                 "grade": "대성공",
-                "growth": [
-                  "조선 충청도 행정 +1.58%p"
+                "growth": [],
+                "direct": [
+                  "왕명 견본 반출 특별조사단 설치 · 충청 견본 반출과 중앙 관료 연루 의혹의 조사. 감사원장은 중앙 기록·관료, 지방감찰관은 현지 인계·운반 경위를 담당. 소명·기록 대조 후 평리원 심리에 제출하며 유죄·형벌은 별도 판단."
                 ],
-                "direct": [],
                 "start_direct": [],
                 "execution": "choice",
                 "cash": "1.00",
@@ -5145,318 +5164,66 @@
               },
               {
                 "grade": "초성공",
-                "growth": [
-                  "조선 충청도 행정 +2.76%p"
+                "growth": [],
+                "direct": [
+                  "왕명 견본 반출 특별조사단 설치 · 충청 견본 반출과 중앙 관료 연루 의혹의 조사. 감사원장은 중앙 기록·관료, 지방감찰관은 현지 인계·운반 경위를 담당. 소명·기록 대조 후 평리원 심리에 제출하며 유죄·형벌은 별도 판단."
                 ],
-                "direct": [],
                 "start_direct": [],
                 "execution": "choice",
                 "cash": "1.00",
                 "duration": 0
               }
             ],
-            "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
-            "targets": [
-              "조선 충청도 행정 (두 임시 대상자를 해당 사업의 후속 검수에서 배제하고 지방감찰로 책임을 재확인한 뒤, 소명 절차를 거쳐 권한 회수·징계를 건의하겠사옵니다. 정식 인물 명부는 변경하지 않겠사옵니다.)"
-            ]
-          }
-        },
-        {
-          "number": 2,
-          "proposer_id": "person-28-chief-justice-kang-hyewon-13",
-          "title": "개별 소명 심리와 책임 비례 처분",
-          "speech": "두 임시 대상자의 진술·문서를 따로 심리하고 실무와 감독 책임을 구분하여 견책·담당업무 배제 등 비례 처분을 결정하겠사옵니다. 이의 절차를 보장하겠사옵니다.",
-          "expected_effect": "두 임시 대상자의 진술·문서를 따로 심리하고 실무와 감독 책임을 구분하여 견책·담당업무 배제 등 비례 처분을 결정하겠사옵니다. 이의 절차를 보장하겠사옵니다.",
-          "expected_effect_short": "충청도 민심 기반 강화. 사건 전용 대상자의 소명·문책 절차. 과거 완료판정·성장손실·역량은 취소하지 않음·상시명부 신규등록 없음.",
-          "policy_id": "1837q3-q6-special-chungcheong-repair-standards-discipline-2",
-          "action_field_id": 2,
-          "mode": "immediate",
-          "cost_profile": "표준유료",
-          "cash_cost": "1.00",
-          "reward_kind": "유료즉시",
-          "extra_burden": "1",
-          "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다.",
-          "basis": {
-            "country": "조선",
-            "fields": [
-              "행정",
-              "민심"
-            ],
-            "attitude_countries": [],
-            "modifier_reviews": [],
-            "policy_id": "1837q3-q6-special-chungcheong-repair-standards-discipline-2"
-          },
-          "growth_targets": [
-            {
-              "country": "조선",
-              "scope": "node",
-              "score": "민심",
-              "reason": "두 임시 대상자의 진술·문서를 따로 심리하고 실무와 감독 책임을 구분하여 견책·담당업무 배제 등 비례 처분을 결정하겠사옵니다. 이의 절차를 보장하겠사옵니다.",
-              "node_id": "joseon-node-03"
-            }
-          ],
-          "execution_by_grade": {
-            "초실패": "winner",
-            "대실패": "winner",
-            "실패": "winner",
-            "성공": "choice",
-            "대성공": "choice",
-            "초성공": "choice"
-          },
-          "effects_by_grade": {
-            "초실패": [],
-            "대실패": [],
-            "실패": [],
-            "성공": [],
-            "대성공": [],
-            "초성공": []
-          },
-          "component_spec": {
-            "field_id": 2,
-            "success_name": "개별 소명 심리와 책임 비례 처분 경험",
-            "failure_name": "개별 소명 심리와 책임 비례 처분의 혼선"
-          },
-          "economy_multiplier": "1.00",
-          "base_cash_cost": "1",
-          "disclosure": {
-            "participant_count": 1,
-            "rows": [
-              {
-                "grade": "초실패",
-                "growth": [
-                  "조선 충청도 민심 −1.45%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "winner",
-                "cash": "1.00",
-                "duration": 0
-              },
-              {
-                "grade": "대실패",
-                "growth": [
-                  "조선 충청도 민심 −0.36%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "winner",
-                "cash": "1.00",
-                "duration": 0
-              },
-              {
-                "grade": "실패",
-                "growth": [
-                  "조선 충청도 민심 0.00%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "winner",
-                "cash": "1.00",
-                "duration": 0
-              },
-              {
-                "grade": "성공",
-                "growth": [
-                  "조선 충청도 민심 +0.36%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "1.00",
-                "duration": 0
-              },
-              {
-                "grade": "대성공",
-                "growth": [
-                  "조선 충청도 민심 +1.45%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "1.00",
-                "duration": 0
-              },
-              {
-                "grade": "초성공",
-                "growth": [
-                  "조선 충청도 민심 +2.53%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "1.00",
-                "duration": 0
-              }
-            ],
-            "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
-            "targets": [
-              "조선 충청도 민심 (두 임시 대상자의 진술·문서를 따로 심리하고 실무와 감독 책임을 구분하여 견책·담당업무 배제 등 비례 처분을 결정하겠사옵니다. 이의 절차를 보장하겠사옵니다.)"
-            ]
-          }
-        },
-        {
-          "number": 3,
-          "proposer_id": "person-01-interior-minister-2",
-          "title": "견책·재교육과 인수 감독 강화",
-          "speech": "두 임시 대상자에게 소명 기회를 준 뒤 확인된 업무상 과실을 견책하고 재교육·공동인수·감독 확인을 의무화하겠사옵니다. 과거 초실패·손실·역량 혼선은 취소하지 않겠사옵니다.",
-          "expected_effect": "두 임시 대상자에게 소명 기회를 준 뒤 확인된 업무상 과실을 견책하고 재교육·공동인수·감독 확인을 의무화하겠사옵니다. 과거 초실패·손실·역량 혼선은 취소하지 않겠사옵니다.",
-          "expected_effect_short": "충청도 교육 기반 강화. 사건 전용 대상자의 소명·문책 절차. 과거 완료판정·성장손실·역량은 취소하지 않음·상시명부 신규등록 없음.",
-          "policy_id": "1837q3-q6-special-chungcheong-repair-standards-discipline-3",
-          "action_field_id": 1,
-          "mode": "immediate",
-          "cost_profile": "무료운영",
-          "cash_cost": "0.00",
-          "reward_kind": "무료즉시",
-          "extra_burden": "1",
-          "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다.",
-          "basis": {
-            "country": "조선",
-            "fields": [
-              "교육",
-              "행정"
-            ],
-            "attitude_countries": [],
-            "modifier_reviews": [],
-            "policy_id": "1837q3-q6-special-chungcheong-repair-standards-discipline-3"
-          },
-          "growth_targets": [
-            {
-              "country": "조선",
-              "scope": "node",
-              "score": "교육",
-              "reason": "두 임시 대상자에게 소명 기회를 준 뒤 확인된 업무상 과실을 견책하고 재교육·공동인수·감독 확인을 의무화하겠사옵니다. 과거 초실패·손실·역량 혼선은 취소하지 않겠사옵니다.",
-              "node_id": "joseon-node-03"
-            }
-          ],
-          "execution_by_grade": {
-            "초실패": "winner",
-            "대실패": "winner",
-            "실패": "winner",
-            "성공": "choice",
-            "대성공": "choice",
-            "초성공": "choice"
-          },
-          "effects_by_grade": {
-            "초실패": [],
-            "대실패": [],
-            "실패": [],
-            "성공": [],
-            "대성공": [],
-            "초성공": []
-          },
-          "component_spec": {
-            "field_id": 1,
-            "success_name": "견책·재교육과 인수 감독 강화 경험",
-            "failure_name": "견책·재교육과 인수 감독 강화의 혼선"
-          },
-          "economy_multiplier": "1.00",
-          "base_cash_cost": "0",
-          "disclosure": {
-            "participant_count": 1,
-            "rows": [
-              {
-                "grade": "초실패",
-                "growth": [
-                  "조선 충청도 교육 −1.99%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "winner",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "대실패",
-                "growth": [
-                  "조선 충청도 교육 −0.50%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "winner",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "실패",
-                "growth": [
-                  "조선 충청도 교육 0.00%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "winner",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "성공",
-                "growth": [
-                  "조선 충청도 교육 +0.38%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "대성공",
-                "growth": [
-                  "조선 충청도 교육 +1.49%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "초성공",
-                "growth": [
-                  "조선 충청도 교육 +2.61%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              }
-            ],
-            "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
-            "targets": [
-              "조선 충청도 교육 (두 임시 대상자에게 소명 기회를 준 뒤 확인된 업무상 과실을 견책하고 재교육·공동인수·감독 확인을 의무화하겠사옵니다. 과거 초실패·손실·역량 혼선은 취소하지 않겠사옵니다.)"
-            ]
+            "burden_reason": "기존 감사 인력의 사건 한정 조사단 구성과 기록 확보·행정 준비 비용. 국정 성장 중복 지급 없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": []
           }
         }
       ],
       "result_speech": {
-        "초실패": "특별 · 충청 견본·측정 사업 책임자 문책과 징계의 초실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-        "대실패": "특별 · 충청 견본·측정 사업 책임자 문책과 징계의 대실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-        "실패": "특별 · 충청 견본·측정 사업 책임자 문책과 징계의 실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-        "성공": "특별 · 충청 견본·측정 사업 책임자 문책과 징계의 성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-        "대성공": "특별 · 충청 견본·측정 사업 책임자 문책과 징계의 대성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-        "초성공": "특별 · 충청 견본·측정 사업 책임자 문책과 징계의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
+        "초실패": "안동김씨파의 반대 속 특별조사단 설치 판정 결과는 초실패이옵니다.",
+        "대실패": "안동김씨파의 반대 속 특별조사단 설치 판정 결과는 대실패이옵니다.",
+        "실패": "안동김씨파의 반대 속 특별조사단 설치 판정 결과는 실패이옵니다.",
+        "성공": "안동김씨파의 반대 속 특별조사단 설치 판정 결과는 성공이옵니다.",
+        "대성공": "안동김씨파의 반대 속 특별조사단 설치 판정 결과는 대성공이옵니다.",
+        "초성공": "안동김씨파의 반대 속 특별조사단 설치 판정 결과는 초성공이옵니다."
       },
-      "temporary_subjects": [
-        {
-          "name": "윤채령",
-          "office": "충청 수리품 견본·측정 정비사업 실무책임관",
-          "faction": "풍양조씨파",
-          "responsibility": "개정 지침 배포 후 구형 견본 미회수 및 담당자 교육·인수인계 확인 누락"
-        },
-        {
-          "name": "김서원",
-          "office": "충청감영 공방사업 감독관",
-          "faction": "안동김씨파",
-          "responsibility": "시험 측정 불일치 보고를 받고도 시정 여부를 확인하지 않은 감독상 과실"
+      "opponent": {
+        "name": "특별조사단 설치에 반대하는 안동김씨파 관료진",
+        "faction": "안동김씨파",
+        "action": "설치 승인과 인력 배치 저지·기존 관청 관할권 유지 요구",
+        "failure_effect": "특별조사단 미설치·설치비 지출 없음. 기존 의혹은 미해결 상태로 유지.",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "행정",
+            "민심"
+          ],
+          "attitude_countries": []
         }
-      ],
-      "proposed_findings": {
-        "source_event": "1837q2-event-5",
-        "status": "가상 조사 결과안·이 사건 전용",
-        "cause": "관청·공방의 견본/측정 지침 불일치, 구형 견본 미회수와 교육·인수인계 누락, 감독 확인 소홀",
-        "limits": "업무상 과실로 한정. 횡령·고의 방해·파벌의 조직적 사주는 인정하지 않음. 원 사업 초실패·성장손실·역량 혼선은 유지."
       },
-      "temporary_subject_policy": "다음 턴 징계 사건에만 쓰는 가상 조사 결과안의 임시 대상자. 정식 인물/상시 관료/정치파벌 명부에 등록하지 않으며 사건 종료 후 사건 기록과 함께 보관한다.",
+      "case_context": {
+        "temporary_subjects": [
+          {
+            "name": "윤채령",
+            "office": "충청 수리품 견본·측정 정비사업 실무책임관",
+            "faction": "풍양조씨파",
+            "responsibility": "개정 지침 배포 후 구형 견본 미회수 및 담당자 교육·인수인계 확인 누락"
+          },
+          {
+            "name": "김서원",
+            "office": "충청감영 공방사업 감독관",
+            "faction": "안동김씨파",
+            "responsibility": "시험 측정 불일치 보고를 받고도 시정 여부를 확인하지 않은 감독상 과실"
+          }
+        ],
+        "allegations": [
+          "윤채령·김서원의 공동 반출 지시와 김서령 사주 주장",
+          "김서령 집에서 견본이 발견됐다는 주장"
+        ],
+        "scenario_truth": "사용자 역할극 설정상 일부 증언은 매수됐고 김서령 집의 견본은 심어진 물건이다. 조사단 설치 성공을 유죄 입증이나 조작 증거의 진실성 확정으로 취급하지 않는다.",
+        "verified_basis": "김서원의 무단 반출 지시와 수량 불일치라는 역할극 조사 설정.",
+        "evidence_bonus": "별도 고정 증거 보정 없음. 명시 요청 추가 역량은 별도 재검수."
+      },
       "quarter": 6,
       "status": "published",
       "rules_hash": "0648969765b10449274363ddde1a96a3e16011b4a7e89fecfedafe1957ddafb1",
@@ -5480,48 +5247,30 @@
           "applied_capacity_field_ids": [
             3
           ]
-        },
-        "2": {
-          "parts": {
-            "조선 행정": 4,
-            "조선 민심": 4,
-            "풍양조씨파": 2,
-            "사법·권리구제 역량": 0
-          },
-          "excluded": [],
-          "total": 10,
-          "source_field_id": 2,
-          "automatic_modifier_ids": [],
-          "applied_modifier_ids": [],
-          "applied_capacity_field_ids": [
-            2
-          ]
-        },
-        "3": {
-          "parts": {
-            "조선 교육": 2,
-            "조선 행정": 4,
-            "안동김씨파": 3,
-            "행정운영 역량": 0
-          },
-          "excluded": [],
-          "total": 9,
-          "source_field_id": 1,
-          "automatic_modifier_ids": [
-            "joseon1836-modifier-01",
-            "joseon1836-modifier-09"
-          ],
-          "applied_modifier_ids": [
-            "joseon1836-modifier-01",
-            "joseon1836-modifier-09"
-          ],
-          "applied_capacity_field_ids": [
-            1
-          ]
         }
       },
       "completion_bonuses": {},
-      "disclosure_hash": "39657cbb1cfaa32313a22decc27db19e973be166ce8a7c3694b56ece4db5ec41"
+      "opponent_bonus": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 민심": 4,
+          "안동김씨파": 3,
+          "공공감사·청렴 역량": -1
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": 3,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-10"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-10"
+        ],
+        "applied_capacity_field_ids": [
+          3
+        ]
+      },
+      "disclosure_hash": "a4b6e4c92d19aad1816dc773e84e7705108b4146680a704d1877fd387943bc3f"
     }
   },
   "schedule": [
@@ -11104,36 +10853,6 @@
       "score": "상업",
       "reason": "기존 장시의 거래 표시와 이의접수 안내를 정리하여 한성의 상업 신뢰를 다지겠사옵니다.",
       "node_id": "joseon-node-01"
-    },
-    {
-      "event_id": "1837q3-event-5",
-      "choice": 1,
-      "quarter": 6,
-      "country": "조선",
-      "scope": "node",
-      "score": "행정",
-      "reason": "두 임시 대상자를 해당 사업의 후속 검수에서 배제하고 지방감찰로 책임을 재확인한 뒤, 소명 절차를 거쳐 권한 회수·징계를 건의하겠사옵니다. 정식 인물 명부는 변경하지 않겠사옵니다.",
-      "node_id": "joseon-node-03"
-    },
-    {
-      "event_id": "1837q3-event-5",
-      "choice": 2,
-      "quarter": 6,
-      "country": "조선",
-      "scope": "node",
-      "score": "민심",
-      "reason": "두 임시 대상자의 진술·문서를 따로 심리하고 실무와 감독 책임을 구분하여 견책·담당업무 배제 등 비례 처분을 결정하겠사옵니다. 이의 절차를 보장하겠사옵니다.",
-      "node_id": "joseon-node-03"
-    },
-    {
-      "event_id": "1837q3-event-5",
-      "choice": 3,
-      "quarter": 6,
-      "country": "조선",
-      "scope": "node",
-      "score": "교육",
-      "reason": "두 임시 대상자에게 소명 기회를 준 뒤 확인된 업무상 과실을 견책하고 재교육·공동인수·감독 확인을 의무화하겠사옵니다. 과거 초실패·손실·역량 혼선은 취소하지 않겠사옵니다.",
-      "node_id": "joseon-node-03"
     }
   ],
   "selected_opportunities": [],
@@ -11196,6 +10915,16 @@
       "id": "rewrite-jemulpo-survey-as-free-current-quarter-choice",
       "quarter": 6,
       "revision": 117
+    },
+    {
+      "id": "withdraw-unresolved-discipline-special",
+      "quarter": 6,
+      "revision": 118
+    },
+    {
+      "id": "publish:1837q3-event-5",
+      "quarter": 6,
+      "revision": 119
     }
   ],
   "settlements": [],
@@ -12396,7 +12125,7 @@
       "id": "chungcheong-repair-standards-discipline",
       "quarter": 6,
       "node_id": "joseon-node-03",
-      "title": "충청 견본·측정 사업 책임자 윤채령·김서원 문책과 징계",
+      "title": "안동김씨파의 반대와 왕명 특별조사단 설치",
       "field_ids": [
         3,
         2,
@@ -12405,11 +12134,9 @@
       "player_text": "다음턴에 이 두사람을 처벌하는 사건을 추가해줘",
       "source_event": "1837q2-event-5",
       "constraints": [
-        "두 인물의 확인된 업무상 과실을 대상으로 문책 수위와 집행 방식을 선택",
-        "소명·이의 절차 포함",
-        "예약만으로 해임·징계·지출·파벌 수치 변동 없음",
-        "과거 완료 판정·주사위·성장손실·역량을 취소하거나 추가 감산하지 않음",
-        "사건 작성 후 내용에 따라 정책경쟁/실제대항 판단"
+        "감사원장 단일 집행안·안동김씨파 실제대항",
+        "설치 성공과 유죄/처벌 판정 분리",
+        "조작 증거·매수 진술을 진실한 증거로 확정하지 않음"
       ],
       "status": "scheduled",
       "requested_at": 5,
@@ -13987,12 +13714,12 @@
   "followups": [
     {
       "id": "chungcheong-repair-standards-discipline",
-      "kind": "discipline",
-      "title": "윤채령·김서원 문책과 징계",
+      "kind": "special-investigation",
+      "title": "견본 반출 특별조사단 설치 심의",
       "due": 6,
       "status": "pending",
       "source_event": "1837q2-event-5",
-      "summary": "실무 과실과 감독 소홀의 책임자 2명에 대한 처벌 수위·집행을 다음 턴 특별사건에서 결정"
+      "summary": "이번 특별사건을 단일 집행안 실제대항으로 교체. 징계 수위·유죄는 미확정."
     },
     {
       "id": "jemulpo-large-ship-trade-port-foundation",

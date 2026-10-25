@@ -513,6 +513,11 @@ def target(s,t):
 
 def validate_direct(s,e):
     require(text(e.get('reason')),'직접 효과 근거 누락')
+    if e['kind']=='investigation_unit':
+        require(text(e.get('unit_id')) and text(e.get('name')) and text(e.get('mandate')),'조사단 식별자/이름/권한 필요')
+        require(e.get('head_id') in s['people'] and e.get('local_investigator_id') in s['people'],'조사단 담당 인물 미등록')
+        require(num(e.get('delta',0))==0,'조사단 설치는 국정/역량 직접 가산 아님')
+        return
     if e['kind']=='finance_rule':
         require(e.get('parameter') in ('capacity_multiplier','base_multiplier','civil_multiplier'),'재정계수 항목 오류')
         value=num(e['value'])
@@ -578,6 +583,7 @@ def validate_choice(s,c,event):
 
 
 def direct_description(s,e):
+    if e['kind']=='investigation_unit':return e['name']+' 설치 · '+e['mandate']
     if e['kind']=='finance_rule':return e['parameter']+' = '+str(e['value'])+' (매년Q2부터 정산·동일계수 중복누적없음; '+e['reason']+')'
     if e['kind']=='cash':label='현금'
     elif e['kind']=='attitude':label=e['country']+' 태도'
@@ -635,9 +641,11 @@ def publish_event(state,event):
         require(event['type'] in ('policy_competition','actual_opposition'),'일반사건2종만 지원')
         require(all(text(event.get(k)) for k in ('title','speech')),'사건 제목/보고대사 누락')
         person(s,event['reporter_id'])
-        choices=event['choices'];require(len(choices)==3 and [c['number'] for c in choices]==[1,2,3],'선택지3개 고정')
+        choices=event['choices']
+        allowed=(3,) if event['type']=='policy_competition' or event.get('opponent',{}).get('country') else (1,3)
+        require(len(choices) in allowed and [c['number'] for c in choices]==list(range(1,len(choices)+1)),'정책경쟁/외국대항은3안·국내 실제대항은1또는3안·연속번호 필요')
         require(choices[0]['proposer_id']==event['reporter_id'],'1번은 보고자 본인 제안')
-        require(len({c['proposer_id'] for c in choices})==3,'서로 다른 제안자 필요')
+        require(len({c['proposer_id'] for c in choices})==len(choices),'서로 다른 제안자 필요')
         record=copy.deepcopy(event);record['quarter']=s['quarter_index'];record['status']='published'
         require(set(event['result_speech'])==set(GRADES) and all(text(v) for v in event['result_speech'].values()),'등급별 결과 대사 누락')
         record['rules_hash']=rules_hash()
@@ -701,6 +709,13 @@ def project_terms(choice,result_grade):
 
 
 def change_direct(s,e,changes,deferred):
+    if e['kind']=='investigation_unit':
+        units=s.setdefault('investigation_units',{})
+        require(e['unit_id'] not in units,'같은 특별조사단 중복 설치 금지')
+        units[e['unit_id']]={k:copy.deepcopy(v) for k,v in e.items() if k not in ('kind','delta','reason')}
+        units[e['unit_id']].update(status='active',created_quarter=s['quarter_index'])
+        changes.append({'label':'특별조사단 설치','name':e['name']})
+        return
     validate_direct(s,e);delta=num(e['delta'])
     if e['kind']=='finance_rule':
         key=e['parameter'];policy=s.setdefault('fiscal_policy',{});before=num(policy.get(key,1));value=num(e['value'])
@@ -779,7 +794,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
         require(event['quarter']==s['quarter_index'] and event['status']=='published','사건 미공개/이미 판정/다른 분기')
         require(event['rules_hash']==rules_hash(),'공개 후 적용 규정 변경·재검수 필요')
         require(digest({k:v for k,v in event.items() if k not in ('status','disclosure_hash')})==event['disclosure_hash'],'공개 후 선택지/보정 변경 감지')
-        require(type(choice_number) is int and 1<=choice_number<=3,'선택 번호 오류')
+        require(type(choice_number) is int and 1<=choice_number<=len(event['choices']),'선택 번호 오류')
         require(type(extra_budget) is int and 0<=extra_budget<=2 and type(royal) is bool,'추가예산/왕권 입력 오류')
         require(not royal or not s['royal_used'],'왕권 턴당1회')
         original=event['choices'][choice_number-1]
