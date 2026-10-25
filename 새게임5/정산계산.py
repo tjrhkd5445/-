@@ -29,7 +29,7 @@ def count(value, label):
     return result
 
 
-def annual_tax(nodes):
+def annual_tax(nodes, *, capacity_multiplier=1, base_multiplier=1):
     """동일 거점 중복을 거부하고 거점별 징수 병목을 합산한다."""
     coeff = rules()['taxation']['coefficients']
     total = Decimal(0)
@@ -44,7 +44,7 @@ def annual_tax(nodes):
                 + number(scores['산업'], '산업') / coeff['industry_divisor']
                 + number(scores['상업'], '상업') / coeff['commerce_divisor'])
         capacity = number(scores['재정'], '재정') / coeff['finance_divisor']
-        total += min(base, capacity)
+        total += min(base*number(base_multiplier,'세원계수'), capacity*number(capacity_multiplier,'징수역량계수'))
     return total
 
 
@@ -60,9 +60,9 @@ def military_annual_cost(personnel, ships):
             / policy['ships_per_weighted_cash'])
 
 
-def annual_upkeep(personnel, ships, administration):
+def annual_upkeep(personnel, ships, administration, *, civil_multiplier=1):
     policy = rules()['peace_upkeep']
-    return military_annual_cost(personnel, ships) + number(administration, '행정') / policy['administration_per_cash']
+    return military_annual_cost(personnel, ships) + number(administration, '행정') / policy['administration_per_cash'] * number(civil_multiplier,'일반행정비계수')
 
 
 def war_quarter(*, cash, payment, personnel, ships, endurance,

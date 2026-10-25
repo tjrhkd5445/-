@@ -353,8 +353,9 @@ def begin_quarter(state):
             key=f'finance:{year}'
             require(key not in s['settled'],'재정 중복 정산')
             nodes=list(s['countries']['조선']['nodes'].values())
-            gross=FINANCE.annual_tax(nodes)
-            cost=FINANCE.annual_upkeep(s['army']['personnel'],s['ships'],totals(s['countries']['조선'])['행정'])
+            fiscal=s.get('fiscal_policy',{})
+            gross=FINANCE.annual_tax(nodes,capacity_multiplier=fiscal.get('capacity_multiplier',1),base_multiplier=fiscal.get('base_multiplier',1))
+            cost=FINANCE.annual_upkeep(s['army']['personnel'],s['ships'],totals(s['countries']['조선'])['행정'],civil_multiplier=fiscal.get('civil_multiplier',1))
             before=num(s['cash']);after=before+gross-cost
             require(after>=0,'평시비 현금 부족·정책결정 필요·자동차입 없음')
             s['cash']=after;s['settled'].append(key)
@@ -503,6 +504,12 @@ def target(s,t):
 
 def validate_direct(s,e):
     require(text(e.get('reason')),'직접 효과 근거 누락')
+    if e['kind']=='finance_rule':
+        require(e.get('parameter') in ('capacity_multiplier','base_multiplier','civil_multiplier'),'재정계수 항목 오류')
+        value=num(e['value'])
+        require((Decimal('0.9')<=value<=1) if e['parameter']=='civil_multiplier' else (1<=value<=Decimal('1.1')),'재정계수 공개범위 오류')
+        require(num(e['delta'])==0,'재정계수 변경으로 현금 즉시 지급 금지')
+        return
     require(e['kind'] in ('cash','attitude','score'),'미지원 직접효과·군사물량은 별도 승인 처리 필요')
     num(e['delta'])
     if e['kind']=='attitude':require(e['country'] in s['attitudes'],'미수교국 태도는 관계 생성 절차 필요')
@@ -562,6 +569,7 @@ def validate_choice(s,c,event):
 
 
 def direct_description(s,e):
+    if e['kind']=='finance_rule':return e['parameter']+' = '+str(e['value'])+' (매년Q2부터 정산·동일계수 중복누적없음; '+e['reason']+')'
     if e['kind']=='cash':label='현금'
     elif e['kind']=='attitude':label=e['country']+' 태도'
     else:
@@ -639,7 +647,7 @@ def publish_event(state,event):
                 s['offered_opportunities'].append({'event_id':record['id'],'choice':c['number'],'quarter':s['quarter_index'],**copy.deepcopy(t)})
         if record['type']=='policy_competition':
             require(len({tuple(sorted(c['basis']['fields'])) for c in choices})==3,'정책대안 판정조합 중복')
-            main=[c['growth_targets'][0]['score'] if c['growth_targets'] else None for c in choices]
+            main=[c['growth_targets'][0]['score'] if c['growth_targets'] else next((x['parameter'] for x in c['effects_by_grade']['성공'] if x['kind']=='finance_rule'),None) for c in choices]
             require(len(set(main))==3,'정책대안 주된 성과 분야 중복')
         else:
             opponent=record['opponent'];require(text(opponent['name']) and text(opponent['action']) and text(opponent['failure_effect']),'실제 상대 행동/피해 공개 필요')
@@ -685,6 +693,12 @@ def project_terms(choice,result_grade):
 
 def change_direct(s,e,changes,deferred):
     validate_direct(s,e);delta=num(e['delta'])
+    if e['kind']=='finance_rule':
+        key=e['parameter'];policy=s.setdefault('fiscal_policy',{});before=num(policy.get(key,1));value=num(e['value'])
+        after=min(before,value) if key=='civil_multiplier' else max(before,value)
+        policy[key]=after
+        changes.append({'label':'재정식 '+key+' (다음Q2정산부터·동일계수중복누적없음)','before':before,'after':after})
+        return
     if e['kind']=='cash':
         before=num(s['cash']);after=before+delta
         require(after>=0,'현금 부족·직접 거래 취소')
