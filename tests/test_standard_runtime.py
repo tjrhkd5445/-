@@ -45,6 +45,10 @@ def event_payload(s,slot,project=False,cost=0):
                                'completion_effects_by_grade':{g:[] for g in e.GRADES},
                                'result_speech':{g:'완료 검증 결과를 보고합니다.' for g in e.GRADES}}
         event['choices'].append(c)
+    situation={'problem':'검증용 지역 조직의 집행 방해','context_basis':'테스트에서 생성한 관청 업무','fact_status':'검증용 가상 상황','stakes':'집행 지연','stakeholders':copy.deepcopy(event['stakeholder_review'])}
+    event.update(e.dependency('사건유형검수').prepare_situation(situation))
+    for choice in event['choices']:
+        choice['response']={'action':'협의 후 집행','burden':'담당자의 협의 시간','observable_result':'업무 인수 기록'}
     return event
 
 

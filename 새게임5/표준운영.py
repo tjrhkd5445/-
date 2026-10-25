@@ -631,7 +631,7 @@ def publish_event(state,event):
         require(slot is not None and not any(r['slot_id']==slot['id'] for r in s['events'].values() if r['quarter']==s['quarter_index']),'슬롯 누락/중복')
         require(event['field_ids']==slot['field_ids'],'추출 분야 사후 변경 금지')
         require(event['type'] in ('policy_competition','actual_opposition'),'일반사건2종만 지원')
-        event_types=dependency('사건유형검수');event_types.validate_event(event)
+        event_types=dependency('사건유형검수');event_types.validate_event(event, require_situation=True)
         require(all(text(event.get(k)) for k in ('title','speech')),'사건 제목/보고대사 누락')
         person(s,event['reporter_id'])
         choices=event['choices'];require(len(choices)==3 and [c['number'] for c in choices]==[1,2,3],'선택지3개 고정')
