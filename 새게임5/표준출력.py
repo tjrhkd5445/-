@@ -314,7 +314,8 @@ def deliver_report(state, folder, candidate_body=None):
     expected='<!-- 원장 revision: '+str(state['revision'])+' -->\n'+render_report(state)+'\n'
     if original!=expected:
         raise ValueError('원장/현재 출력틀/보고 원문 불일치·refresh 후 재검수 필요')
+    backup=BACKUP.verify(ROOT.parent)
+    original=original.rstrip('\n')+'\n\n'+fill('push_confirmation',branch=esc(backup['branch']),commit=esc(backup['commit']))+'\n'
     if candidate_body is not None and candidate_body!=original:
         raise ValueError('전달 예정 본문이 검수 원문과 다름·요약/재작성/누락 전달 금지')
-    BACKUP.verify(ROOT.parent)
     return original

@@ -128,6 +128,20 @@ class HistoryStorageTests(unittest.TestCase):
         updated=self.engine.atomic(state,'begin',lambda s:None)
         self.assertEqual(updated['report_phase'],'turn_start')
 
+    def test_push_footer_uses_verified_remote_commit_only(self):
+        renderer=module('표준출력');commit='0123456789abcdef0123456789abcdef01234567'
+        with tempfile.TemporaryDirectory() as td:
+            renderer.write_views(self.state,td)
+            renderer.BACKUP.verify=lambda repo:{'branch':'검증브랜치','commit':commit,'remote_head_matches':True}
+            text=renderer.deliver_report(self.state,td)
+            self.assertTrue(text.endswith('원격 push 확인: **검증브랜치** · 커밋 `'+commit+'`\n'))
+            self.assertNotIn('원격 push 확인:',renderer.render_report(self.state))
+            self.assertEqual(text,renderer.deliver_report(self.state,td,text))
+            with self.assertRaises(ValueError):renderer.deliver_report(self.state,td,'본문 누락')
+            def rejected(repo):raise ValueError('원격 불일치')
+            renderer.BACKUP.verify=rejected
+            with self.assertRaises(ValueError):renderer.deliver_report(self.state,td)
+
     def test_report_does_not_reconstruct_past_factions(self):
         renderer=module('표준출력');s=copy.deepcopy(self.state)
         past={'id':'past-unusable','quarter':-1,'changes':None}
