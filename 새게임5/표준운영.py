@@ -452,7 +452,7 @@ def person(s,ident):
 def text(value):return isinstance(value,str) and bool(value.strip())
 
 
-def basis(s,b,event_fields,*,person_id=None,faction_id=None,experience_field_ids=None):
+def basis(s,b,event_fields,*,person_id=None,faction_id=None,experience_field_ids=None,include_capacity=True):
     require(b['country'] in s['countries'],'판정 국가 미등록')
     fields=b['fields'];require(len(fields)==2 and len(set(fields))==2,'판정 국정은 서로 다른2분야')
     require(all(f in LOCAL+CENTRAL for f in fields),'판정 국정 분야 오류')
@@ -478,6 +478,10 @@ def basis(s,b,event_fields,*,person_id=None,faction_id=None,experience_field_ids
     attitudes=b.get('attitude_countries',[])
     require(len(attitudes)==len(set(attitudes)) and all(c in s['attitudes'] for c in attitudes),'태도 보정 미등록/중복')
     for c in attitudes:parts[c+' 태도']=band(s['attitudes'][c],POLICY['judgment']['attitude_bands'])
+    if not include_capacity:
+        return {'parts':parts,'excluded':[],'total':sum(parts.values()),
+                'source_field_id':None,'automatic_modifier_ids':[],
+                'applied_modifier_ids':[],'applied_capacity_field_ids':[]}
     source_fields=set(experience_field_ids if experience_field_ids is not None else [event_fields[0]])
     require(len(source_fields)==1 and source_fields<=set(event_fields),'판정 출처분야는 추출분야 중 하나')
     field=next(iter(source_fields))
@@ -505,6 +509,25 @@ def basis(s,b,event_fields,*,person_id=None,faction_id=None,experience_field_ids
     return {'parts':parts,'excluded':excluded,'total':sum(parts.values()),
             'source_field_id':field,'automatic_modifier_ids':sorted(automatic),
             'applied_modifier_ids':sorted(automatic),'applied_capacity_field_ids':sorted(applied_fields)}
+
+
+
+def actual_faction_transfer(s,event,choice,outcome,changes):
+    """국내 실제대항은 선택안 제안자와 상대 파벌 사이에 한 번 이전한다."""
+    opponent=event['opponent']
+    if opponent.get('country'):return
+    transfer=event.get('faction_transfer')
+    ours=transfer['ours'] if transfer else person(s,choice['proposer_id'])['faction']
+    other=transfer['other'] if transfer else opponent.get('faction')
+    require(ours in s['factions'] and other in s['factions'],'실제대항 파벌 이전 대상 필요')
+    if ours==other:return
+    sides=3 if outcome in ('초성공','초실패') else 2 if outcome in ('대성공','대실패') else 1
+    amount=roll(s,event['id']+':faction',sides)
+    donor,receiver=(other,ours) if outcome in SUCCESS else (ours,other)
+    amount=min(num(s['factions'][donor]),num(amount))
+    before={donor:num(s['factions'][donor]),receiver:num(s['factions'][receiver])}
+    s['factions'][donor]=before[donor]-amount;s['factions'][receiver]=before[receiver]+amount
+    changes.append({'label':'파벌 이전','from':donor,'to':receiver,'amount':amount,'faction_before':before,'faction_after':{donor:s['factions'][donor],receiver:s['factions'][receiver]}})
 
 
 def request_modifier(state, request):
@@ -730,7 +753,10 @@ def publish_event(state,event):
                 require(all(person(s,c['proposer_id'])['faction']==transfer['ours'] for c in choices),'선택지 제안자와 수혜파벌 불일치')
                 require(opponent.get('faction')==transfer['other'],'상대 파벌 불일치')
             require(not opponent.get('country') or not opponent.get('faction'),'외국상대 국내 파벌 보정 금지')
-            record['opponent_bonus']=basis(s,opponent['basis'],record['field_ids'],faction_id=opponent.get('faction'))
+            record['automatic_faction_transfer']=not bool(opponent.get('country'))
+            if not opponent.get('country'):
+                require(opponent.get('faction') in s['factions'] and text(opponent.get('faction_basis_reason')),'국내 실제 상대의 지지기반 연결 파벌과 근거 필요')
+            record['opponent_bonus']=basis(s,opponent['basis'],record['field_ids'],faction_id=opponent.get('faction'),include_capacity=False)
             if opponent.get('country'):
                 require({c['foreign_action'] for c in choices}=={'강경','협상','회피'},'외교대항은 강경/협상/회피 각1개')
         require(record['difficulty'] in POLICY['judgment']['difficulty'],'난이도 누락')
@@ -957,15 +983,8 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
                 faction_before={donor:num(s['factions'][donor]),receiver:num(s['factions'][receiver])}
                 s['factions'][donor]=faction_before[donor]-amount;s['factions'][receiver]=faction_before[receiver]+amount
                 changes.append({'label':'파벌 이전','from':donor,'to':receiver,'amount':amount,'faction_before':faction_before,'faction_after':{donor:s['factions'][donor],receiver:s['factions'][receiver]}})
-        if event['type']=='actual_opposition' and event.get('faction_transfer'):
-            transfer=event['faction_transfer'];ours=transfer['ours'];other=transfer['other']
-            sides=3 if outcome in ('초성공','초실패') else 2 if outcome in ('대성공','대실패') else 1
-            amount=roll(s,event_id+':faction',sides)
-            donor,receiver=(other,ours) if outcome in SUCCESS else (ours,other)
-            amount=min(num(s['factions'][donor]),num(amount))
-            before={donor:num(s['factions'][donor]),receiver:num(s['factions'][receiver])}
-            s['factions'][donor]=before[donor]-amount;s['factions'][receiver]=before[receiver]+amount
-            changes.append({'label':'파벌 이전','from':donor,'to':receiver,'amount':amount,'faction_before':before,'faction_after':{donor:s['factions'][donor],receiver:s['factions'][receiver]}})
+        if event['type']=='actual_opposition':
+            actual_faction_transfer(s,event,original,outcome,changes)
         if event['type']=='actual_opposition' and event['opponent'].get('country'):
             c=event['opponent']['country'];action_kind=original['foreign_action']
             delta=-1 if action_kind=='강경' else 1 if action_kind=='협상' and outcome in SUCCESS else 0
