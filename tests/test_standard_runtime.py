@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+import random
 from decimal import Decimal as D
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -52,9 +54,19 @@ def event_payload(s,slot,project=False,cost=0):
     return event
 
 
+def legacy_plan(s):
+    """기공개 3분야 사건의 판정 회귀 픽스처. 신규 생성은 test_generation_stages에서 검증."""
+    module=e.dependency('사건생성절차')
+    rng=random.Random(e.digest([s['seed'],'fields',s['quarter_index']]))
+    pool=[i for i in e.LINKS.FIELDS if i!=31 or s['aviation_introduced']]
+    module.initial_slot=lambda *args:{'field_ids':rng.sample(pool,3)}
+    original=e.dependency
+    with patch.object(e,'dependency',side_effect=lambda name:module if name=='사건생성절차' else original(name)):
+        return e.plan_quarter(s,reviews(s))
+
+
 def open_planned(s):
-    s=e.begin_quarter(s)
-    return e.plan_quarter(s,reviews(s))
+    return legacy_plan(e.begin_quarter(s))
 
 
 def finish_events(s):
@@ -81,7 +93,7 @@ class StandardRuntimeTests(unittest.TestCase):
         self.assertEqual(len(s['schedule']),4)
         nodes=[x['node_id'] for x in s['schedule'] if x['kind']=='regional']
         self.assertEqual(len(set(nodes)),3)
-        self.assertTrue(all(len(x['field_ids'])==3 and 31 not in x['field_ids'] for x in s['schedule']))
+        self.assertTrue(all(len(x['field_ids'])==1 and 31 not in x['field_ids'] for x in s['schedule']))
         with self.assertRaises(ValueError):e.plan_quarter(s,reviews(s))
 
     def test_end_to_end_four_quarters_annual_growth_tax_and_foreign(self):
@@ -263,7 +275,7 @@ class StandardRuntimeTests(unittest.TestCase):
                 e.save_state(path,next_state,expected_revision=current['revision'])
                 return e.read_state(path)
             for _ in range(4):
-                state=commit(e.begin_quarter(state));state=commit(e.plan_quarter(state,reviews(state)))
+                state=commit(e.begin_quarter(state));state=commit(legacy_plan(state))
                 for slot in state['schedule']:
                     payload=event_payload(state,slot)
                     for choice in payload['choices']:choice['growth_targets']=[]
