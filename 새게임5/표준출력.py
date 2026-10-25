@@ -173,8 +173,10 @@ def result_block(record, state):
 def render_report(s):
     q=s['quarter_index'] if s['phase']=='open' or not s['started'] else s['quarter_index']-1
     year,quarter=1836+q//4,q%4+1
+    fallback='judgment' if any(r['kind']=='event' for r in report_results(s)) else 'turn_start'
+    show_turn_start=s.get('report_phase',fallback)=='turn_start'
     periodic=[]
-    for r in s['settlements']:
+    for r in (s['settlements'] if show_turn_start else []):
         if r['quarter']!=q:continue
         if r['kind']=='finance':content=fill('periodic',speech='올해 세입과 평시 운영비를 정산했습니다.',changes='총징세 '+g.format_score(r['gross'])+' · 운영비 '+g.format_score(r['upkeep'])+' · 현금 '+g.format_score(r['before'])+' → '+g.format_score(r['after']))
         else:
@@ -187,8 +189,8 @@ def render_report(s):
     events='\n\n'+fill('table',title='사건·선택지',rows='\n'.join(rows)) if rows else ''
     projects=[p for p in s['projects'].values() if p['status']=='active']
     project_text='\n\n'+fill('project_table',rows='\n'.join('| '+esc(p['title'])+' | 진행 중 | '+str(1836+p['due']//4)+'년 '+str(p['due']%4+1)+'분기 |' for p in projects)) if projects else ''
-    completed={r['id']:r for r in report_results(s) if r['kind']=='completion'}
-    for notice in s.get('completion_reports',[]):
+    completed={r['id']:r for r in report_results(s) if show_turn_start and r['kind']=='completion'}
+    for notice in (s.get('completion_reports',[]) if show_turn_start else []):
         record=notice['record']
         if record['quarter']<=q<=notice['report_through_quarter']:
             completed.setdefault(record['id'],record)
