@@ -220,6 +220,7 @@ def render_report(s):
     completion_text='\n\n'+fill('table',title='판정·성과',rows='\n'.join(result_rows)) if result_rows else ''
     rows=[fill('row',reporter=report_person(s,e['reporter_id']),content=event_block(s,e)) for e in s['events'].values() if e['quarter']==q and e['status']=='published']
     for draft in s.get('event_drafts',[]):
+        if s.get('report_result_ids') and draft['id'] not in s['report_result_ids']:continue
         if draft['quarter']!=q or draft['status'] not in ('awaiting_player_free_action','awaiting_start_modifiers'):continue
         if draft['status']=='awaiting_start_modifiers':
             rows.append(fill('row',reporter=report_person(s,draft['reporter_id']),content=event_block(s,draft)+'<br><br>**착수 사전공개 · 사용자 추가 역량 제안 대기 · 아직 주사위를 굴리지 않았습니다.**'))
