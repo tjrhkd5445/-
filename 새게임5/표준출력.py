@@ -184,7 +184,7 @@ def result_block(record, state):
         return f"{person['name']} {person['office']}의 {choice['number']}번 안 ‘{choice['title']}’"
     speech=record['speech']
     if record['adopted'] is None:
-        speech=choice_label(chosen)+'을 선택하셨으나, 공개된 조건에 따라 집행하지 않았사옵니다.'
+        speech=choice_label(chosen)+'을 추진하였으나, '+record['opponent_name']+'의 반대에 막혀 집행하지 못하였사옵니다.'
         adoption='<br>집행안: 없음'
     else:
         adopted=next(c for c in event['choices'] if c['number']==record['adopted'])

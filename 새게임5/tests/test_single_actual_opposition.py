@@ -8,7 +8,7 @@ def engine():
 class SingleActualOppositionTests(unittest.TestCase):
  def setUp(self):
   self.m=engine();current=self.m.read_state(ROOT/'실행원장.json')
-  event=next((e for e in current['events'].values() if e['type']=='actual_opposition' and len(e['choices'])==1),None)
+  event=next((e for e in current['events'].values() if e['type']=='actual_opposition' and len(e['choices'])==1 and any(effect['kind']=='investigation_unit' for c in e['choices'] for effects in c['effects_by_grade'].values() for effect in effects)),None)
   if event is None:self.skipTest('단일 실제대항 사건 fixture 없음')
   self.event=copy.deepcopy(event)
   self.event['type_reason']='조직 설치에 대한 특정 상대의 방해를 해소하는 것이 핵심이다.'
