@@ -826,7 +826,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
         allow_opponent_deficit=bool(authorization and event['type']=='policy_competition' and authorization.get('choice')==choice_number and text(authorization.get('player_text')))
         if allow_opponent_deficit:
             own_cost=max(project_terms(original,g)[0] for g in GRADES) if original['mode']=='project' else num(original['cash_cost'])*participants(original)
-            require(num(s['cash'])>=own_cost+budget_cost,'선택안 자체 비용·추가예산 현금 부족')
+            require((own_cost==0 and budget_cost==0) or num(s['cash'])>=own_cost+budget_cost,'선택안 자체 비용·추가예산 현금 부족')
         else:
             require(num(s['cash'])>=worst+budget_cost,'공개된 최대 집행비/실패 손실을 감당할 현금 부족')
         before_cash=num(s['cash']);s['cash']=before_cash-budget_cost

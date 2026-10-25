@@ -23,3 +23,10 @@ class OpponentOverdraft(unittest.TestCase):
  def test_approval_does_not_fund_original_paid_choice(self):
   s,v=self.prepared();s['policy_competition_overdrafts']={v['id']:{'choice':1,'player_text':'상대안 비용 음수 허용'}}
   with self.assertRaises(ValueError):e.resolve_event(s,v['id'],1)
+
+ def test_free_action_remains_available_with_prior_authorized_deficit(self):
+  s,v=self.prepared();s['cash']=e.num(-1);s['authorized_cash_floor']=e.num(-1)
+  s['policy_competition_overdrafts']={v['id']:{'choice':2,'player_text':'상대안 비용 음수 허용'}}
+  with patch.object(e,'grade',return_value='성공'):
+   result=e.resolve_event(s,v['id'],2)
+  self.assertEqual(result['cash'],e.num(-1));self.assertEqual(result['results'][-1]['adopted'],2)
