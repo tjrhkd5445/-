@@ -573,6 +573,7 @@ def validate_choice(s,c,event):
     p=person(s,c['proposer_id'])
     require(text(c.get('policy_id')),'정책/시설 고유ID 누락')
     comp=c['component_spec']
+    dependency('보정분류').category(comp,True);dependency('보정분류').category(comp,False)
     require(c['basis'].get('policy_id',c['policy_id'])==c['policy_id'],'판정 선택지정책ID 불일치')
     c['basis']['policy_id']=c['policy_id']
     if c['mode']=='project':require('completion_basis' not in c['project_spec'],'완료판정 국정/파벌/태도/기타 보정 입력 금지·출처 분야 역량만 자동 합산')
@@ -856,12 +857,14 @@ def apply_growth(s,choice,result_grade,key,changes,deferred):
 def register_component(s,choice,result_grade,key,changes):
     if result_grade not in ('초성공','초실패'):return None
     spec=choice['component_spec'];positive=result_grade=='초성공'
-    before_summary=sum(m['modifier'] for m in s['modifiers'] if m['field_id']==spec['field_id'] and m.get('kind')=='field_experience' and m.get('country','조선')=='조선')
+    category=dependency('보정분류').category(spec,positive)
+    prefix='success' if positive else 'failure'
+    before_summary=sum(m['modifier'] for m in s['modifiers'] if m['field_id']==spec['field_id'] and m.get('country','조선')=='조선')
     ident=key+':component'
     require(not any(m['id']==ident for m in s['modifiers']),'보정치 중복등록')
     item={'id':ident,'field_id':spec['field_id'],'field_name':LINKS.FIELDS[spec['field_id']]['name'],
           'sign':'positive' if positive else 'negative','name':spec['success_name'] if positive else spec['failure_name'],
-          'kind':'field_experience','country':'조선',
+          'kind':'field_experience','category':category,'category_basis':spec.get(prefix+'_basis'),'country':'조선',
           'scope':LINKS.FIELDS[spec['field_id']]['name']+' 분야 전체','condition':None,
           'no_double_counting':'동일 결과ID 중복등록/자동적용과명시적용 중복가산 금지',
           'modifier':1 if positive else -1,'status':'실제 초등급 결과 등록','source':key}

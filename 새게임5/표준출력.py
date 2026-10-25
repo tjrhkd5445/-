@@ -13,6 +13,8 @@ spec=importlib.util.spec_from_file_location('display_numbers',ROOT/'성장률계
 g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)
 spec_backup=importlib.util.spec_from_file_location('new5_backup',ROOT/'백업검수.py')
 BACKUP=importlib.util.module_from_spec(spec_backup);spec_backup.loader.exec_module(BACKUP)
+spec_category=importlib.util.spec_from_file_location('modifier_category',ROOT/'보정분류.py')
+generation_category=importlib.util.module_from_spec(spec_category);spec_category.loader.exec_module(generation_category)
 
 
 def esc(value):return html.escape(str(value),quote=False).replace('|','&#124;').replace('\n','<br>')
@@ -147,6 +149,9 @@ def event_block(s,event):
         effect=compact_effects(s,c)
         if c['disclosure'].get('attitude'):effect+=' · '+esc(c['disclosure']['attitude'])
         effect+='<br>'+fill('critical_experience',success=esc(c['component_spec']['success_name']),failure=esc(c['component_spec']['failure_name']))
+        component=c['component_spec']
+        if 'success_category' in component or 'failure_category' in component:
+            effect+='<br>등록 종류: 초성공 '+esc(generation_category.LABELS[component.get('success_category','experience')])+' / 초실패 '+esc(generation_category.LABELS[component.get('failure_category','experience')])
         choices.append(fill('choice',number=c['number'],proposer=person_heading(s,c['proposer_id']),title=esc(c['title']),speech=esc(c['speech']),
             field=esc(fields[c['component_spec']['field_id']]),mode=({'construction':'장기 구축형','objective':'장기 목표형'}.get(c['project_spec'].get('project_type'),'장기·유형 지정 필요') if c['mode']=='project' else '즉시형'),difficulty=esc(event['difficulty']),opposition={'policy_competition':'정책경쟁','actual_opposition':'실제대항','project_start':'합의 장기착수 D20'}[event['type']],
             cost_period=cost+'<br>',basis=bonus_text(event['bonuses'][str(c['number'])],bold=True),expected_effect=effect))
@@ -339,7 +344,7 @@ def render_modifiers(s):
     lines.append('## 개별 보정 목록 — 사용자 확인용\n\n아래 목록은 역량 합계의 구성 이력이다. 진행자는 사건 생성·판정 시 이 목록을 읽거나 항목별로 선별하지 않고 위의 32개 역량 합계만 사용한다. 시설 예약은 활성화된 뒤 이 목록에 포함된다.\n')
     grouped={field['id']:[] for field in fields}
     for item in s['modifiers']:
-        kind={'field_experience':'경험','facility':'시설'}.get(item.get('kind'),'기초 보정')
+        kind=generation_category.label(item)
         grouped[item['field_id']].append([item.get('country','조선'),item['name'],f"{item['modifier']:+d}",kind])
     for field in fields:
         items=grouped[field['id']]
