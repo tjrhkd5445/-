@@ -29,7 +29,7 @@ class CompletionSnapshotTests(unittest.TestCase):
    field=c['component_spec']['field_id'];name=m.LINKS.FIELDS[field]['name']+' 역량'
    event['bonuses'][str(c['number'])]={'parts':{name:0},'total':0,'source_field_id':field,'excluded':[]}
   actual=event['choices'][1];actual['mode']='project'
-  actual['project_spec']={'cash':{'min':1,'base':2,'max':3},'duration':{'min':1,'base':2,'max':3},'completion_dc':11}
+  actual['project_spec']={'project_type':'objective','cash':{'min':1,'base':2,'max':3},'duration':{'min':1,'base':2,'max':3},'completion_dc':11}
   field=actual['component_spec']['field_id'];name=m.LINKS.FIELDS[field]['name']+' 역량'
   bonus={'parts':{name:2,'조선 행정':100,'왕권파':3},'total':105,'source_field_id':field,'excluded':[],'applied_capacity_field_ids':[field]}
   event['bonuses']['2']=bonus;event['completion_bonuses']={'2':{'total':999}}

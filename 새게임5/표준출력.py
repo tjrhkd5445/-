@@ -82,6 +82,7 @@ def changes_text(record):
         elif c['label']=='특별조사단 설치':line=c['name']+' 설치'
         elif c['label']=='장기 착수':line='장기 착수 · 현금 '+g.format_score(c['paid'])+' · '+str(c['duration'])+'분기'
         elif c['label']=='시설 보정치 등록':line='시설 보정치 '+c['name']+' · '+c['field_name']+' '+f'{c["modifier"]:+d}'
+        elif c['label']=='준공 지연·성장률 없음':line='성장률 보상 없음 · '+quarter_label(c['due'])+' 자동 완공 예정'
         elif c['label']=='등록 보정치':line='등록 보정치 '+c['name']+' '+f'{c["modifier"]:+d}'
         else:raise ValueError('미지원 결과 표시·누락 금지')
         lines.append(esc(line))
@@ -129,7 +130,7 @@ def event_block(s,event):
         if c['disclosure'].get('attitude'):effect+=' · '+esc(c['disclosure']['attitude'])
         effect+='<br>'+fill('critical_experience',success=esc(c['component_spec']['success_name']),failure=esc(c['component_spec']['failure_name']))
         choices.append(fill('choice',number=c['number'],proposer=person_heading(s,c['proposer_id']),title=esc(c['title']),speech=esc(c['speech']),
-            field=esc(fields[c['component_spec']['field_id']]),mode='장기' if c['mode']=='project' else '즉시',difficulty=esc(event['difficulty']),opposition='정책경쟁' if event['type']=='policy_competition' else '실제대항',
+            field=esc(fields[c['component_spec']['field_id']]),mode=({'construction':'장기 구축형','objective':'장기 목표형'}.get(c['project_spec'].get('project_type'),'장기·유형 지정 필요') if c['mode']=='project' else '즉시형'),difficulty=esc(event['difficulty']),opposition='정책경쟁' if event['type']=='policy_competition' else '실제대항',
             cost_period=cost+'<br>',basis=bonus_text(event['bonuses'][str(c['number'])],bold=True),expected_effect=effect))
     opponent=''
     if event['type']=='actual_opposition':
@@ -140,9 +141,13 @@ def event_block(s,event):
 
 def result_block(record, state):
     if record['kind']=='completion':
+        if record.get('automatic'):
+            return '**'+esc(record['title'])+' — 지연 후 자동 완공**<br>“'+esc(record['speech'])+'”<br>최초 완료 판정: '+esc(record['grade'])+' 유지 · 성장률 보상 없음 · 재판정·추가 비용 없음<br>'+changes_text(record)
         judgment=fill('comparison_nonopposed',die_sides=20,player_die=record['die'],player_bonus=record['bonus']['total'],adjustment='',player_final=record['final'],dc=record['dc'],margin=record['margin'],grade=record['grade'])
         judgment+='<br>완료 보정: '+bonus_text(record['bonus'])
         if not record['condition_met']:judgment+='<br>완료조건 불성립으로 실패 확정·위 주사위는 참고값'
+        if record.get('auto_complete_quarter') is not None:
+            judgment+='<br>성장률 보상 없음 · '+quarter_label(record['auto_complete_quarter'])+' 자동 완공 예정'
         return fill('completion',project=esc(record['title']),grade=record['grade'],speech=esc(record['speech']),judgment=judgment,status=record['status'],changes=changes_text(record))
     other=record['opponent']
     compare=fill('comparison_opposed',die_sides=10,player_die=record['player_die'],player_bonus=record['player_bonus'],adjustment=f'{record["adjustment"]:+d}',player_final=record['player_final'],
@@ -203,8 +208,8 @@ def render_report(s):
         content+='<br><br>**논의 중 · 자유행동을 채운 뒤 전체안을 확정하며 아직 판정하지 않습니다.**'
         rows.append(fill('row',reporter=report_person(s,draft['reporter_id']),content=content))
     events='\n\n'+fill('table',title='사건·선택지',rows='\n'.join(rows)) if rows else ''
-    projects=[p for p in s['projects'].values() if p['status']=='active']
-    project_text='\n\n'+fill('project_table',rows='\n'.join('| '+esc(p['title'])+' | 진행 중 | '+str(1836+p['due']//4)+'년 '+str(p['due']%4+1)+'분기 |' for p in projects)) if projects else ''
+    projects=[p for p in s['projects'].values() if p['status'] in ('active','delayed')]
+    project_text='\n\n'+fill('project_table',rows='\n'.join('| '+esc(p['title'])+' | '+('준공 지연' if p['status']=='delayed' else '진행 중')+' | '+str(1836+p.get('auto_complete_quarter',p['due'])//4)+'년 '+str(p.get('auto_complete_quarter',p['due'])%4+1)+'분기 |' for p in projects)) if projects else ''
     completed={r['id']:r for r in report_results(s) if show_turn_start and r['kind']=='completion'}
     for notice in (s.get('completion_reports',[]) if show_turn_start else []):
         record=notice['record']

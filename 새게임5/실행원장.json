@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 142,
+  "revision": 143,
   "quarter_index": 7,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -10993,10 +10993,31 @@
       "id": "prepare-two-special-free-action-drafts",
       "quarter": 7,
       "revision": 142
+    },
+    {
+      "id": "activate-project-types",
+      "quarter": 7,
+      "revision": 143
     }
   ],
   "settlements": [],
-  "results": [],
+  "results": [
+    {
+      "id": "1836q4-event-5:project:automatic",
+      "project_id": "1836q4-event-5:project",
+      "kind": "completion",
+      "quarter": 7,
+      "reporter_id": "person-18-engineer-chief-22",
+      "title": "평안도 생산·품질 중심 대공방 건설",
+      "speech": "미진한 공정을 마무리하여 시설을 사용할 수 있게 되었사옵니다.",
+      "grade": "실패",
+      "status": "completed",
+      "automatic": true,
+      "project_type": "construction",
+      "changes": [],
+      "deferred": []
+    }
+  ],
   "quarter_opening": {
     "조선": {
       "joseon-node-01": {
@@ -13892,7 +13913,7 @@
     },
     "1836q4-event-5:project": {
       "title": "평안도 생산·품질 중심 대공방 건설",
-      "status": "failed",
+      "status": "completed",
       "source_event": "1836q4-event-5"
     }
   },
@@ -13979,11 +14000,31 @@
         "final": 8,
         "condition_met": true,
         "condition_reason": "게임 내 만기 인수검수: 공개된 기존 수공업 작업동·자재 보관·생산도구·검수공간과 시험제작 기록을 사업의 해당 거점에서 검사한다. 현지 부지·장인 작업공간의 인수이며 미확보 근대기술이나 군사물량은 포함하지 않는다. 품질과 운영 성과는 착수 때 적용한 역량 스냅샷과 공개DC로 판정한다.",
-        "status": "failed",
+        "status": "delayed",
+        "changes": [],
+        "deferred": [],
+        "project_type": "construction",
+        "auto_complete_quarter": 7
+      },
+      "report_through_quarter": 7
+    },
+    {
+      "record": {
+        "id": "1836q4-event-5:project:automatic",
+        "project_id": "1836q4-event-5:project",
+        "kind": "completion",
+        "quarter": 7,
+        "reporter_id": "person-18-engineer-chief-22",
+        "title": "평안도 생산·품질 중심 대공방 건설",
+        "speech": "미진한 공정을 마무리하여 시설을 사용할 수 있게 되었사옵니다.",
+        "grade": "실패",
+        "status": "completed",
+        "automatic": true,
+        "project_type": "construction",
         "changes": [],
         "deferred": []
       },
-      "report_through_quarter": 7
+      "report_through_quarter": 8
     }
   ],
   "report_phase": "turn_start",
@@ -14199,7 +14240,8 @@
               "min": 2,
               "base": 3,
               "max": 5
-            }
+            },
+            "project_type": "objective"
           },
           "economy_multiplier": "1.00",
           "base_cash_cost": 3,
@@ -14366,7 +14408,8 @@
               "min": 3,
               "base": 4,
               "max": 6
-            }
+            },
+            "project_type": "construction"
           },
           "economy_multiplier": "1.00",
           "base_cash_cost": 4,
@@ -14504,5 +14547,6 @@
       "choices": [],
       "opponent_name": "처벌 집행에 대항하는 안동김씨파"
     }
-  ]
+  ],
+  "project_types_version": 1
 }

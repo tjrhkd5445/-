@@ -92,7 +92,7 @@ def compact(state, folder):
             else:kept.append(r)
         if key in s:s[key]=kept
     for pid,project in list(s['projects'].items()):
-        if project['status']!='active' and not any(r['id']==pid for r in s['results']):
+        if project['status'] not in ('active','delayed') and not any(r['id']==pid for r in s['results']):
             archive('projects',{pid:project})
             s.setdefault('completed_assets',{})[pid]={'title':project['title'],'status':project['status'],'source_event':project['source_event']}
             del s['projects'][pid]
@@ -117,8 +117,8 @@ def compact(state, folder):
     for label,payload in buckets.items():write_segment(folder,label,payload)
     followups=[r for r in s.get('followups',[]) if r.get('kind')!='project']
     for pid,project in s['projects'].items():
-        if project['status']=='active':
-            followups.append({'id':pid,'kind':'project','title':project['title'],'due':project['due'],'status':'pending','source_event':project['source_event']})
+        if project['status'] in ('active','delayed'):
+            followups.append({'id':pid,'kind':'project','title':project['title'],'due':project.get('auto_complete_quarter',project['due']),'status':'pending','source_event':project['source_event']})
     s['followups']=followups
     s.setdefault('active_commitments',[])
     s['history_storage_version']=1

@@ -17,6 +17,8 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 GRADES = ('초실패','대실패','실패','성공','대성공','초성공')
 SUCCESS = GRADES[3:]
+PROJECT_TYPES = ('construction','objective')
+COMPLETION_DELAYS = {'실패':1,'대실패':2,'초실패':3}
 CENTRAL = ('왕권','외교','육군','해군','공군')
 
 
@@ -368,6 +370,7 @@ def begin_quarter(state):
             s['settlements'].append({'id':key,'quarter':q,'kind':'finance','gross':gross,'upkeep':cost,'before':before,'after':after})
         s.pop('report_result_ids',None)
         s['phase']='open';s['started']=True;s['royal_used']=False
+        finish_delayed_projects(s)
         s['followup_review']=[copy.deepcopy(r) for r in s.get('followups',[]) if r.get('status')=='pending' and r.get('due',s['quarter_index'])<=s['quarter_index']]
         s['schedule']=[];s['history_review']=[];s['quarter_opening']=opening(s);s['central_opening']=central_opening(s)
     return atomic(state,'begin',action)
@@ -568,6 +571,9 @@ def validate_choice(s,c,event):
     for t in checked:target(s,t)
     if c['mode']=='project':
         spec=c['project_spec']
+        require(spec.get('project_type') in PROJECT_TYPES,'장기는 construction(구축형)/objective(목표형)를 공개 전에 지정해야 함')
+        if spec['project_type']=='construction':
+            require(all(e['kind'] not in ('cash','attitude') for e in spec['completion_effects_by_grade']['성공']),'구축형 준공 효과에 현금/태도 보상·추가비용 금지')
         for k in ('cash','duration'):
             require(set(spec[k])=={'min','base','max'},'장기 최소/기본/최대 누락')
             lo,base,hi=[num(spec[k][x],True) for x in ('min','base','max')]
@@ -620,12 +626,14 @@ def disclose_choice(s,c):
         growth=[]
         for t in c['growth_targets']:
             value=num(GROWTH.CENTRAL_RULE['grade_annual_pp'][outcome] if t['scope']=='central' else GROWTH.RULE['fields'][t['score']][outcome])
+            if c['mode']=='project' and c['project_spec'].get('project_type')=='construction' and outcome not in SUCCESS:value=Decimal(0)
             low,high=value*lo,value*hi
             node='중앙' if t['scope']=='central' else s['countries'][t['country']]['nodes'][t['node_id']]['name']
             growth.append(t['country']+' '+node+' '+t['score']+' '+GROWTH.format_score(low,change=True)+(('~'+GROWTH.format_score(high,change=True)) if low!=high else '')+'%p')
         if c['mode']=='project':
             # 착수등급과 완료등급은 별도 판정. 완료성과 행은 완료등급 기준으로 공개한다.
             direct=c['project_spec']['completion_effects_by_grade'][outcome]
+            if c['project_spec'].get('project_type')=='construction' and outcome not in SUCCESS:direct=[]
         else:direct=c['effects_by_grade'][outcome]
         if c['execution_by_grade'][outcome]=='none':cost=Decimal(0);duration=0
         rows.append({'grade':outcome,'growth':growth,'direct':[direct_description(s,e) for e in direct],
@@ -849,7 +857,9 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             s['cash']=num(s['cash'])-cost
             require(num(s['cash'])>=0 or (allow_opponent_deficit and execution=='winner'),'장기 착수비 부족')
             for e in actual['effects_by_grade'][outcome]:change_direct(s,e,changes,deferred)
-            spec=actual['project_spec'];completion_bonus=freeze_start_capacities(event['bonuses'][str(actual['number'])])
+            spec=actual['project_spec']
+            require(spec.get('project_type') in PROJECT_TYPES,'장기사업 유형 지정·재공개 필요')
+            completion_bonus=freeze_start_capacities(event['bonuses'][str(actual['number'])])
             ident=event_id+':project'
             stored_choice=copy.deepcopy(actual);stored_choice['reward_duration']=duration//participants(actual)
             s['projects'][ident]={'id':ident,'source_event':event_id,'title':actual['title'],'choice':stored_choice,'reporter_id':actual['proposer_id'],
@@ -970,6 +980,62 @@ def activate_facility_modifiers(s, project_id, changes):
         changes.append({'label':'시설 보정치 등록','name':item['name'],'field_name':item['field_name'],'modifier':item['modifier']})
 
 
+def finish_delayed_projects(s):
+    """정해진 분기 시작에 준공만 처리. 재추첨·성장률·경험·추가 지출 없음."""
+    for pid,p in s['projects'].items():
+        if p['status']!='delayed' or p['auto_complete_quarter']>s['quarter_index']:continue
+        spec=p['choice']['project_spec']
+        require(spec['project_type']=='construction','목표형 자동 완료 금지')
+        changes=[];deferred=[]
+        for effect in spec['completion_effects_by_grade']['성공']:
+            require(effect['kind'] not in ('cash','attitude'),'자동 준공 추가 비용/보상 금지')
+            change_direct(s,effect,changes,deferred)
+        p['status']='completed';p['completed_quarter']=s['quarter_index']
+        activate_facility_modifiers(s,pid,changes)
+        s['results'].append({'id':pid+':automatic','project_id':pid,'kind':'completion',
+            'quarter':s['quarter_index'],'reporter_id':p['reporter_id'],'title':p['title'],
+            'speech':'미진한 공정을 마무리하여 시설을 사용할 수 있게 되었사옵니다.',
+            'grade':p['completion_grade'],'status':'completed','automatic':True,
+            'project_type':'construction','changes':changes,'deferred':deferred})
+
+
+def activate_project_types(state,*,choice_types=None,project_types=None,restore_projects=None):
+    """기존 사업은 명시 매핑으로 분류. 요청한 실패 구축사업만 등급/주사위 보존하여 이관."""
+    def action(s):
+        require(not s.get('project_types_version'),'이미 사업 유형 이관됨')
+        choices=choice_types or {};projects=project_types or {}
+        for pid,p in (restore_projects or {}).items():
+            require(pid not in s['projects'] and s.get('completed_assets',{}).get(pid,{}).get('status')=='failed','실패 보관사업만 복원 가능')
+            require(p['id']==pid and p['status']=='failed' and projects.get(pid)=='construction','복원 대상/유형 불일치')
+            s['projects'][pid]=copy.deepcopy(p);del s['completed_assets'][pid]
+        for event in list(s['events'].values())+s.get('event_drafts',[]):
+            published=event.get('status')=='published'
+            if published:require(event['disclosure_hash']==digest({k:v for k,v in event.items() if k not in ('status','disclosure_hash')}),'기공개 사건 변조')
+            for c in event.get('choices',[]):
+                if c['mode']!='project':continue
+                kind=choices.get(event['id'],{}).get(str(c['number']))
+                require(kind in PROJECT_TYPES,'기존 선택지 유형 매핑 누락')
+                c['project_spec']['project_type']=kind
+                if published:c['disclosure']=disclose_choice(s,c)
+            if published:event['disclosure_hash']=digest({k:v for k,v in event.items() if k not in ('status','disclosure_hash')})
+        for pid,p in s['projects'].items():
+            kind=projects.get(pid)
+            require(kind in PROJECT_TYPES,'기존 사업 유형 매핑 누락')
+            p['choice']['project_spec']['project_type']=kind
+            if p['status']=='failed' and kind=='construction':
+                record=next((n['record'] for n in s.get('completion_reports',[]) if n['record']['id']==pid),None)
+                require(record is not None and record['grade']==p['completion_grade'],'기존 완료 판정 근거 필요')
+                require(not record['changes'] and not record['deferred'],'기존 수치 효과가 있는 사업은 별도 이관 필요')
+                p['status']='delayed';p['auto_complete_quarter']=record['quarter']+COMPLETION_DELAYS[p['completion_grade']]
+                # 원래 실패 판정과 주사위는 보존하고 처리 의미만 지연으로 명시한다.
+                record['status']='delayed';record['project_type']='construction';record['auto_complete_quarter']=p['auto_complete_quarter']
+                for reservation in s.get('facility_modifier_reservations',[]):
+                    if reservation['project_id']==pid and reservation['status']=='failed':reservation['status']='pending'
+        s['project_types_version']=1
+        finish_delayed_projects(s)
+    return atomic(state,'activate-project-types',action)
+
+
 def complete_project(state,project_id,*,condition_met,reason):
     def action(s):
         require(s['phase']=='open' and type(condition_met) is bool and text(reason),'완료조건 판정과 근거 필요')
@@ -984,14 +1050,22 @@ def complete_project(state,project_id,*,condition_met,reason):
         outcome=grade(margin,False) if condition_met else '실패'
         changes=[];deferred=[];c=p['choice']
         # 완료 직접효과와 착수 직접효과를 구분하여 같은 현금/피해를 두 번 지급하지 않는다.
-        for e in c['project_spec']['completion_effects_by_grade'][outcome]:change_direct(s,e,changes,deferred)
-        apply_growth(s,c,outcome,project_id+':completion',changes,deferred)
+        kind=c['project_spec'].get('project_type')
+        require(kind in PROJECT_TYPES,'장기사업 유형 이관 필요')
+        delayed=kind=='construction' and outcome not in SUCCESS
+        if not delayed:
+            for e in c['project_spec']['completion_effects_by_grade'][outcome]:change_direct(s,e,changes,deferred)
+            apply_growth(s,c,outcome,project_id+':completion',changes,deferred)
         register_component(s,c,outcome,project_id+':completion',changes)
-        p['status']='completed' if outcome in SUCCESS else 'failed';p['completion_grade']=outcome
+        p['status']='delayed' if delayed else 'completed' if outcome in SUCCESS else 'failed';p['completion_grade']=outcome
+        if delayed:
+            if c['growth_targets']:s['opportunities'].append({'opportunity_id':project_id+':completion','quarter':s['quarter_index'],'grade':outcome,'stage':'completion','targets':copy.deepcopy(c['growth_targets'])})
+            p['auto_complete_quarter']=s['quarter_index']+COMPLETION_DELAYS[outcome]
+            changes.append({'label':'준공 지연·성장률 없음','due':p['auto_complete_quarter']})
         activate_facility_modifiers(s,project_id,changes)
         s['results'].append({'id':project_id,'kind':'completion','quarter':s['quarter_index'],'reporter_id':p['reporter_id'],'title':p['title'],
                              'speech':c['project_spec']['result_speech'][outcome],'grade':outcome,'die':d,'bonus':bonus,'dc':p['completion_dc'],
-                             'margin':margin,'final':final,'condition_met':condition_met,'condition_reason':reason,'status':p['status'],'changes':changes,'deferred':deferred})
+                             'project_type':kind,'auto_complete_quarter':p.get('auto_complete_quarter'),'margin':margin,'final':final,'condition_met':condition_met,'condition_reason':reason,'status':p['status'],'changes':changes,'deferred':deferred})
     return atomic(state,'complete:'+project_id,action)
 
 
@@ -1066,7 +1140,7 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-central','activate-completion','compact-history','history-query','inspect-plan','inspect-event','inspect-result','inspect-capacities'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-central','activate-completion','compact-history','history-query','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int);parser.add_argument('--country',default='조선')
     args=parser.parse_args();p=safe_path(args.state)
@@ -1092,6 +1166,7 @@ def main():
                 elif args.command=='inspect-result':view=query.result_view(state,args.event)
                 else:view=query.capacities_view(state,args.country)
                 print(json.dumps(view,ensure_ascii=False,indent=2,default=str));return
+            elif args.command=='activate-project-types':state=activate_project_types(state,**(payload or {}))
             elif args.command=='compact-history':state=atomic(state,'compact-history',lambda s:None)
             elif args.command=='activate-completion':state=activate_completion_rule(state)
             elif args.command=='activate-central':state=activate_central_growth(state)

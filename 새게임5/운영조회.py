@@ -29,7 +29,7 @@ def plan_view(state):
         next_regional_nodes=[nodes[(state['rotation']+i)%len(nodes)]['name'] for i in range(3)],
         schedule=[pick(r,('id','kind','node_id','field_ids','history_id','requested_title')) for r in state['schedule']],
         events=[pick(e,('id','title','type','status')) for e in state['events'].values()],
-        projects=[pick(p,('id','title','status','due','completion_dc')) for p in state['projects'].values() if p['status']=='active'],
+        projects=[dict(pick(p,('id','title','status','due','auto_complete_quarter','completion_dc')),project_type=p['choice']['project_spec'].get('project_type')) for p in state['projects'].values() if p['status'] in ('active','delayed')],
         followups=[pick(r,('id','kind','title','due','status','summary','source_event','source_action')) for r in state.get('followups',[]) if r.get('status')=='pending'],
         commitments=[pick(r,('id','title','status','summary','due','source_event')) for r in state.get('active_commitments',[])],
         special_requests=[pick(r,('id','quarter','node_id','title','status','field_ids')) for r in state.get('special_events',[]) if r['status'] in ('queued','scheduled')],
@@ -42,7 +42,7 @@ def choice_view(state,event,choice):
     out=dict(pick(choice,('number','title','mode','cash_cost','expected_effect_short')),
         proposer=pick(person,('id','name','office','faction')),field_id=choice['component_spec']['field_id'],
         national_fields=choice['basis']['fields'],bonus=bonus_view(state,event['bonuses'][str(choice['number'])]),outcomes=rows)
-    if choice['mode']=='project':out['completion']=pick(choice['project_spec'],('cash','duration','completion_dc','completion_condition'))
+    if choice['mode']=='project':out['completion']=pick(choice['project_spec'],('project_type','cash','duration','completion_dc','completion_condition'))
     return out
 
 
@@ -61,7 +61,7 @@ def event_view(state,event_id,choice_number=None):
 
 
 def result_record(state,record):
-    out=pick(record,('id','title','kind','quarter','choice','adopted','grade','player_die','player_bonus','player_final','adjustment','opponent','opponents','opponent_name','margin','cash_before','cash_after','die','final','dc','status','condition_met'))
+    out=pick(record,('id','title','kind','quarter','choice','adopted','grade','player_die','player_bonus','player_final','adjustment','opponent','opponents','opponent_name','margin','cash_before','cash_after','die','final','dc','status','condition_met','automatic','project_id','project_type','auto_complete_quarter'))
     out['changes']=changes_view(record.get('changes',[]))
     out['deferred']=[pick(r,('kind','reason')) for r in record.get('deferred',[])]
     for key in ('bonuses','opponent_bonuses','bonus'):
