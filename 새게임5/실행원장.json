@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 155,
+  "revision": 156,
   "quarter_index": 7,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -2345,13 +2345,13 @@
     },
     {
       "id": "1837q4-special-1-start:component",
-      "field_id": 17,
-      "field_name": "교통·물류",
+      "field_id": 14,
+      "field_name": "공공협의·의견수렴",
       "sign": "positive",
       "name": "제물포 항만 착수 조정 경험",
       "kind": "field_experience",
       "country": "조선",
-      "scope": "교통·물류 분야 전체",
+      "scope": "공공협의·의견수렴 분야 전체",
       "condition": null,
       "no_double_counting": "동일 결과ID 중복등록/자동적용과명시적용 중복가산 금지",
       "modifier": 1,
@@ -11998,6 +11998,11 @@
       "id": "resolve:1837q4-special-1-start",
       "quarter": 7,
       "revision": 155
+    },
+    {
+      "id": "transfer-jemulpo-experience-to-public-consultation",
+      "quarter": 7,
+      "revision": 156
     }
   ],
   "settlements": [],
@@ -12485,13 +12490,20 @@
           "label": "등록 보정치",
           "name": "제물포 항만 착수 조정 경험",
           "modifier": 1,
-          "field_id": 17,
-          "field_name": "교통·물류",
+          "field_id": 14,
+          "field_name": "공공협의·의견수렴",
           "before_summary": 0,
           "after_summary": 1
         }
       ],
-      "deferred": []
+      "deferred": [],
+      "experience_field_override": {
+        "from_field_id": 17,
+        "to_field_id": 14,
+        "reason": "사용자 명시 정정: 민간 출자·부지 협의의 착수 조정 경험을 공공협의·의견수렴으로 이전",
+        "judgment_preserved": true,
+        "completion_bonus_preserved": true
+      }
     }
   ],
   "quarter_opening": {
@@ -13976,11 +13988,12 @@
       },
       "14": {
         "name": "공공협의·의견수렴",
-        "positive": 1,
+        "positive": 2,
         "negative": 0,
-        "total": 1,
+        "total": 2,
         "modifier_ids": [
-          "joseon1836-modifier-06"
+          "joseon1836-modifier-06",
+          "1837q4-special-1-start:component"
         ]
       },
       "15": {
@@ -14004,12 +14017,11 @@
       },
       "17": {
         "name": "교통·물류",
-        "positive": 2,
+        "positive": 1,
         "negative": 0,
-        "total": 2,
+        "total": 1,
         "modifier_ids": [
-          "joseon1836-modifier-05",
-          "1837q4-special-1-start:component"
+          "joseon1836-modifier-05"
         ]
       },
       "18": {
