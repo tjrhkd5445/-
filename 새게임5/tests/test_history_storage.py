@@ -87,6 +87,31 @@ class HistoryStorageTests(unittest.TestCase):
             self.engine.save_state(p,state,self.state['revision'])
             self.assertEqual(state,self.engine.read_state(p))
 
+    def test_completion_notice_survives_one_transition_without_archive_reads(self):
+        renderer=module('표준출력')
+        state=copy.deepcopy(self.state);q=state['quarter_index']
+        person_id=next(iter(state['people']))
+        record={'id':'test-completed-project','title':'검증 완료 사업','kind':'completion','quarter':q,'reporter_id':person_id,'speech':'완료 결과',
+                'grade':'성공','die':12,'bonus':{'parts':{'검증 역량':0},'total':0},'final':12,'dc':11,'margin':1,
+                'condition_met':True,'condition_reason':'검증 조건','status':'completed','changes':[],'deferred':[]}
+        state['results']=[record];state['completion_reports']=[];state['settlements']=[]
+        with tempfile.TemporaryDirectory() as td:
+            self.storage.read_quarter=lambda *args:self.fail('보고 중 과거 조회 금지')
+            state=self.storage.compact(state,td)
+            text=renderer.render_report(state)
+            self.assertEqual(text.count('검증 완료 사업 — 완료판정'),1)
+            self.assertLess(text.index('| 사업 | 상태 |'),text.index('사업 완료 보고'))
+            state['quarter_index']=q+1;state['phase']='open'
+            state=self.storage.compact(state,td)
+            self.assertFalse(state['results'])
+            text=renderer.render_report(state)
+            self.assertEqual(text.count('검증 완료 사업 — 완료판정'),1)
+            self.assertIn(renderer.quarter_label(q),text)
+            state['quarter_index']=q+2
+            state=self.storage.compact(state,td)
+            self.assertFalse(state['completion_reports'])
+            self.assertNotIn('검증 완료 사업 — 완료판정',renderer.render_report(state))
+
     def test_report_does_not_reconstruct_past_factions(self):
         renderer=module('표준출력');s=copy.deepcopy(self.state)
         past={'id':'past-unusable','quarter':-1,'changes':None}
