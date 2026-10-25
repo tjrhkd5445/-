@@ -811,12 +811,11 @@
           "title": "추천·심사·임명 분리와 결정 사유 기록",
           "speech": "기존 관청의 추천·심사·임명 담당을 분리하고 후보 기준·결정 사유를 기록하여 가문의 비공식 개입을 차단하겠사옵니다. 추천과 임명을 가문의 요구로 좌우하지 못하게 하겠사옵니다.",
           "expected_effect": "기존 관청의 추천·심사·임명 담당을 분리하고 후보 기준·결정 사유를 기록하여 가문의 비공식 개입을 차단하겠사옵니다. 추천과 임명을 가문의 요구로 좌우하지 못하게 하겠사옵니다.",
-          "expected_effect_short": "성공/대성공/초성공 모두 **세도 가문의 인사 개입 −1 제거**, 행정운영 역량 **0→+1**(다른 변동 없을 때). 실패계열은 부정치 유지·비용0. 국정 성장·파벌 이전 추가 지급 없음. 초등급 경험은 별도 기존 규칙.",
+          "expected_effect_short": "장기 목표형·기본 4분기(착수 대성공 3·초성공 2분기)·현금 0. 착수 시 부정치 유지. 완료 검증 성공 이상에만 **세도 가문의 인사 개입 −1 제거**. 완료 실패 시 유지·자동 달성 없음. 국정 성장·파벌 이전 없음.",
           "policy_id": "1838q1-q8-special-patronage-personnel-interference-removal-1",
           "action_field_id": 1,
-          "mode": "immediate",
-          "cost_profile": "무료운영",
-          "cash_cost": 0,
+          "mode": "project",
+          "cash_cost": "0.00",
           "reward_kind": "무료즉시",
           "extra_burden": "1",
           "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다.",
@@ -827,7 +826,8 @@
               "교육"
             ],
             "attitude_countries": [],
-            "modifier_reviews": []
+            "modifier_reviews": [],
+            "policy_id": "1838q1-q8-special-patronage-personnel-interference-removal-1"
           },
           "growth_targets": [],
           "execution_by_grade": {
@@ -842,35 +842,140 @@
             "초실패": [],
             "대실패": [],
             "실패": [],
-            "성공": [
-              {
-                "kind": "retire_negative_modifier",
-                "modifier_id": "joseon1836-modifier-09",
-                "delta": 0,
-                "reason": "추천·심사·임명 분리와 결정 사유 기록에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거"
-              }
-            ],
-            "대성공": [
-              {
-                "kind": "retire_negative_modifier",
-                "modifier_id": "joseon1836-modifier-09",
-                "delta": 0,
-                "reason": "추천·심사·임명 분리와 결정 사유 기록에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거"
-              }
-            ],
-            "초성공": [
-              {
-                "kind": "retire_negative_modifier",
-                "modifier_id": "joseon1836-modifier-09",
-                "delta": 0,
-                "reason": "추천·심사·임명 분리와 결정 사유 기록에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거"
-              }
-            ]
+            "성공": [],
+            "대성공": [],
+            "초성공": []
           },
           "component_spec": {
             "field_id": 1,
             "success_name": "추천·심사·임명 분리와 결정 사유 기록 경험",
             "failure_name": "추천·심사·임명 분리와 결정 사유 기록의 혼선"
+          },
+          "economy_multiplier": "1.00",
+          "base_cash_cost": "0",
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-09 (성공 이상에만 제거·과거 판정 유지; 추천·심사·임명 분리와 결정 사유 기록에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0",
+                "duration": 4
+              },
+              {
+                "grade": "대성공",
+                "growth": [],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-09 (성공 이상에만 제거·과거 판정 유지; 추천·심사·임명 분리와 결정 사유 기록에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 3
+              },
+              {
+                "grade": "초성공",
+                "growth": [],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-09 (성공 이상에만 제거·과거 판정 유지; 추천·심사·임명 분리와 결정 사유 기록에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 2
+              }
+            ],
+            "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": []
+          },
+          "project_spec": {
+            "project_type": "objective",
+            "cash": {
+              "min": 0,
+              "base": 0,
+              "max": 0
+            },
+            "duration": {
+              "min": 2,
+              "base": 4,
+              "max": 6
+            },
+            "completion_dc": 11,
+            "completion_condition": "추천·심사·임명 담당 분리와 결정 사유 기록을 실제 인사 업무에 시행하고, 후보 심사·임명 기록 및 부당 지시 차단 기록을 인수검사한다. 기간 경과만으로 달성하지 않으며, D20+착수 당시 적용 역량 합계 대 DC11로 실제 제도 정착을 검증한다. 실패 시 부정치 유지·자동 완공 및 매턴 자동 재판정 없음.",
+            "completion_field_ids": [
+              1,
+              3,
+              2
+            ],
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-09",
+                  "delta": 0,
+                  "reason": "추천·심사·임명 분리와 결정 사유 기록에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거"
+                }
+              ],
+              "대성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-09",
+                  "delta": 0,
+                  "reason": "추천·심사·임명 분리와 결정 사유 기록에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거"
+                }
+              ],
+              "초성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-09",
+                  "delta": 0,
+                  "reason": "추천·심사·임명 분리와 결정 사유 기록에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거"
+                }
+              ]
+            },
+            "result_speech": {
+              "초실패": "담당자 사이의 인계와 협조가 크게 무너져 업무에 심각한 혼선이 생겼사옵니다.",
+              "대실패": "추진 과정에서 큰 차질이 생겨 업무가 위축되었사옵니다.",
+              "실패": "필요한 협조와 준비를 충분히 갖추지 못하여 뜻한 성과를 거두지 못했사옵니다.",
+              "성공": "담당자들이 절차를 정리하고 협조하여 맡은 일을 추진하였사옵니다.",
+              "대성공": "업무 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
+              "초성공": "각 담당자의 협조와 현장 대응이 두드러져 크게 성과를 거두었사옵니다."
+            }
           }
         },
         {
@@ -879,12 +984,11 @@
           "title": "인사 개입 신고·회피·감사 절차 확립",
           "speech": "인사 청탁 신고와 이해관계자의 심사 회피, 감사 기록 인계를 기존 업무에 의무화하여 인사 개입 경로를 차단하겠사옵니다. 가문의 부당한 청탁이 실제 인사 결정에 끼어들지 못하게 하겠사옵니다.",
           "expected_effect": "인사 청탁 신고와 이해관계자의 심사 회피, 감사 기록 인계를 기존 업무에 의무화하여 인사 개입 경로를 차단하겠사옵니다. 가문의 부당한 청탁이 실제 인사 결정에 끼어들지 못하게 하겠사옵니다.",
-          "expected_effect_short": "성공/대성공/초성공 모두 **세도 가문의 인사 개입 −1 제거**, 행정운영 역량 **0→+1**(다른 변동 없을 때). 실패계열은 부정치 유지·비용0. 국정 성장·파벌 이전 추가 지급 없음. 초등급 경험은 별도 기존 규칙.",
+          "expected_effect_short": "장기 목표형·기본 4분기(착수 대성공 3·초성공 2분기)·현금 0. 착수 시 부정치 유지. 완료 검증 성공 이상에만 **세도 가문의 인사 개입 −1 제거**. 완료 실패 시 유지·자동 달성 없음. 국정 성장·파벌 이전 없음.",
           "policy_id": "1838q1-q8-special-patronage-personnel-interference-removal-2",
           "action_field_id": 3,
-          "mode": "immediate",
-          "cost_profile": "무료운영",
-          "cash_cost": 0,
+          "mode": "project",
+          "cash_cost": "0.00",
           "reward_kind": "무료즉시",
           "extra_burden": "1",
           "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다.",
@@ -895,7 +999,8 @@
               "재정"
             ],
             "attitude_countries": [],
-            "modifier_reviews": []
+            "modifier_reviews": [],
+            "policy_id": "1838q1-q8-special-patronage-personnel-interference-removal-2"
           },
           "growth_targets": [],
           "execution_by_grade": {
@@ -910,35 +1015,140 @@
             "초실패": [],
             "대실패": [],
             "실패": [],
-            "성공": [
-              {
-                "kind": "retire_negative_modifier",
-                "modifier_id": "joseon1836-modifier-09",
-                "delta": 0,
-                "reason": "인사 개입 신고·회피·감사 절차 확립에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거"
-              }
-            ],
-            "대성공": [
-              {
-                "kind": "retire_negative_modifier",
-                "modifier_id": "joseon1836-modifier-09",
-                "delta": 0,
-                "reason": "인사 개입 신고·회피·감사 절차 확립에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거"
-              }
-            ],
-            "초성공": [
-              {
-                "kind": "retire_negative_modifier",
-                "modifier_id": "joseon1836-modifier-09",
-                "delta": 0,
-                "reason": "인사 개입 신고·회피·감사 절차 확립에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거"
-              }
-            ]
+            "성공": [],
+            "대성공": [],
+            "초성공": []
           },
           "component_spec": {
             "field_id": 3,
             "success_name": "인사 개입 신고·회피·감사 절차 확립 경험",
             "failure_name": "인사 개입 신고·회피·감사 절차 확립의 혼선"
+          },
+          "economy_multiplier": "1.00",
+          "base_cash_cost": "0",
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-09 (성공 이상에만 제거·과거 판정 유지; 인사 개입 신고·회피·감사 절차 확립에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0",
+                "duration": 4
+              },
+              {
+                "grade": "대성공",
+                "growth": [],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-09 (성공 이상에만 제거·과거 판정 유지; 인사 개입 신고·회피·감사 절차 확립에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 3
+              },
+              {
+                "grade": "초성공",
+                "growth": [],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-09 (성공 이상에만 제거·과거 판정 유지; 인사 개입 신고·회피·감사 절차 확립에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 2
+              }
+            ],
+            "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": []
+          },
+          "project_spec": {
+            "project_type": "objective",
+            "cash": {
+              "min": 0,
+              "base": 0,
+              "max": 0
+            },
+            "duration": {
+              "min": 2,
+              "base": 4,
+              "max": 6
+            },
+            "completion_dc": 11,
+            "completion_condition": "인사 청탁 신고·이해관계자 회피·감사 인계를 시행하고, 신고 처리·회피 적용·감사 시정 확인 기록을 인수검사한다. 기간 경과만으로 달성하지 않으며, D20+착수 당시 적용 역량 합계 대 DC11로 실제 제도 정착을 검증한다. 실패 시 부정치 유지·자동 완공 및 매턴 자동 재판정 없음.",
+            "completion_field_ids": [
+              1,
+              3,
+              2
+            ],
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-09",
+                  "delta": 0,
+                  "reason": "인사 개입 신고·회피·감사 절차 확립에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거"
+                }
+              ],
+              "대성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-09",
+                  "delta": 0,
+                  "reason": "인사 개입 신고·회피·감사 절차 확립에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거"
+                }
+              ],
+              "초성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-09",
+                  "delta": 0,
+                  "reason": "인사 개입 신고·회피·감사 절차 확립에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거"
+                }
+              ]
+            },
+            "result_speech": {
+              "초실패": "담당자 사이의 인계와 협조가 크게 무너져 업무에 심각한 혼선이 생겼사옵니다.",
+              "대실패": "추진 과정에서 큰 차질이 생겨 업무가 위축되었사옵니다.",
+              "실패": "필요한 협조와 준비를 충분히 갖추지 못하여 뜻한 성과를 거두지 못했사옵니다.",
+              "성공": "담당자들이 절차를 정리하고 협조하여 맡은 일을 추진하였사옵니다.",
+              "대성공": "업무 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
+              "초성공": "각 담당자의 협조와 현장 대응이 두드러져 크게 성과를 거두었사옵니다."
+            }
           }
         },
         {
@@ -947,12 +1157,11 @@
           "title": "인사 이의심사와 부당 지시 무효화",
           "speech": "부당한 인사 지시에 대한 이의심사와 결정 사유 통지, 위법 지시의 무효화 절차를 마련하여 가문 개입을 차단하겠사옵니다. 가문의 부당한 청탁이 실제 인사 결정에 끼어들지 못하게 하겠사옵니다.",
           "expected_effect": "부당한 인사 지시에 대한 이의심사와 결정 사유 통지, 위법 지시의 무효화 절차를 마련하여 가문 개입을 차단하겠사옵니다. 가문의 부당한 청탁이 실제 인사 결정에 끼어들지 못하게 하겠사옵니다.",
-          "expected_effect_short": "성공/대성공/초성공 모두 **세도 가문의 인사 개입 −1 제거**, 행정운영 역량 **0→+1**(다른 변동 없을 때). 실패계열은 부정치 유지·비용0. 국정 성장·파벌 이전 추가 지급 없음. 초등급 경험은 별도 기존 규칙.",
+          "expected_effect_short": "장기 목표형·기본 4분기(착수 대성공 3·초성공 2분기)·현금 0. 착수 시 부정치 유지. 완료 검증 성공 이상에만 **세도 가문의 인사 개입 −1 제거**. 완료 실패 시 유지·자동 달성 없음. 국정 성장·파벌 이전 없음.",
           "policy_id": "1838q1-q8-special-patronage-personnel-interference-removal-3",
           "action_field_id": 2,
-          "mode": "immediate",
-          "cost_profile": "무료운영",
-          "cash_cost": 0,
+          "mode": "project",
+          "cash_cost": "0.00",
           "reward_kind": "무료즉시",
           "extra_burden": "1",
           "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다.",
@@ -963,7 +1172,8 @@
               "민심"
             ],
             "attitude_countries": [],
-            "modifier_reviews": []
+            "modifier_reviews": [],
+            "policy_id": "1838q1-q8-special-patronage-personnel-interference-removal-3"
           },
           "growth_targets": [],
           "execution_by_grade": {
@@ -978,35 +1188,140 @@
             "초실패": [],
             "대실패": [],
             "실패": [],
-            "성공": [
-              {
-                "kind": "retire_negative_modifier",
-                "modifier_id": "joseon1836-modifier-09",
-                "delta": 0,
-                "reason": "인사 이의심사와 부당 지시 무효화에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거"
-              }
-            ],
-            "대성공": [
-              {
-                "kind": "retire_negative_modifier",
-                "modifier_id": "joseon1836-modifier-09",
-                "delta": 0,
-                "reason": "인사 이의심사와 부당 지시 무효화에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거"
-              }
-            ],
-            "초성공": [
-              {
-                "kind": "retire_negative_modifier",
-                "modifier_id": "joseon1836-modifier-09",
-                "delta": 0,
-                "reason": "인사 이의심사와 부당 지시 무효화에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거"
-              }
-            ]
+            "성공": [],
+            "대성공": [],
+            "초성공": []
           },
           "component_spec": {
             "field_id": 2,
             "success_name": "인사 이의심사와 부당 지시 무효화 경험",
             "failure_name": "인사 이의심사와 부당 지시 무효화의 혼선"
+          },
+          "economy_multiplier": "1.00",
+          "base_cash_cost": "0",
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-09 (성공 이상에만 제거·과거 판정 유지; 인사 이의심사와 부당 지시 무효화에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0",
+                "duration": 4
+              },
+              {
+                "grade": "대성공",
+                "growth": [],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-09 (성공 이상에만 제거·과거 판정 유지; 인사 이의심사와 부당 지시 무효화에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 3
+              },
+              {
+                "grade": "초성공",
+                "growth": [],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-09 (성공 이상에만 제거·과거 판정 유지; 인사 이의심사와 부당 지시 무효화에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 2
+              }
+            ],
+            "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": []
+          },
+          "project_spec": {
+            "project_type": "objective",
+            "cash": {
+              "min": 0,
+              "base": 0,
+              "max": 0
+            },
+            "duration": {
+              "min": 2,
+              "base": 4,
+              "max": 6
+            },
+            "completion_dc": 11,
+            "completion_condition": "인사 이의심사·결정 사유 통지·부당 지시 무효화 절차를 시행하고, 이의 처리·통지·시정 확인 기록을 인수검사한다. 기간 경과만으로 달성하지 않으며, D20+착수 당시 적용 역량 합계 대 DC11로 실제 제도 정착을 검증한다. 실패 시 부정치 유지·자동 완공 및 매턴 자동 재판정 없음.",
+            "completion_field_ids": [
+              1,
+              3,
+              2
+            ],
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-09",
+                  "delta": 0,
+                  "reason": "인사 이의심사와 부당 지시 무효화에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거"
+                }
+              ],
+              "대성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-09",
+                  "delta": 0,
+                  "reason": "인사 이의심사와 부당 지시 무효화에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거"
+                }
+              ],
+              "초성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-09",
+                  "delta": 0,
+                  "reason": "인사 이의심사와 부당 지시 무효화에 따른 인사 개입 경로 차단·사용자 요청 부정치 제거"
+                }
+              ]
+            },
+            "result_speech": {
+              "초실패": "담당자 사이의 인계와 협조가 크게 무너져 업무에 심각한 혼선이 생겼사옵니다.",
+              "대실패": "추진 과정에서 큰 차질이 생겨 업무가 위축되었사옵니다.",
+              "실패": "필요한 협조와 준비를 충분히 갖추지 못하여 뜻한 성과를 거두지 못했사옵니다.",
+              "성공": "담당자들이 절차를 정리하고 협조하여 맡은 일을 추진하였사옵니다.",
+              "대성공": "업무 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
+              "초성공": "각 담당자의 협조와 현장 대응이 두드러져 크게 성과를 거두었사옵니다."
+            }
           }
         }
       ],
@@ -1022,7 +1337,7 @@
         "name": "인사권 개편에 반대하는 안동김씨파 관료진",
         "faction": "안동김씨파",
         "action": "추천·배치권 통제 유지, 인사규정 승인과 자료 인계 저지",
-        "failure_effect": "인사개편 미집행·세도 가문의 인사 개입−1 유지. 무료안이므로 사업비 지출 없음. 이 사건만으로 인물 파직·형벌·파벌 세력 이전 없음.",
+        "failure_effect": "착수 대항 실패 시 인사개편 미착수·부정치 −1 유지。완료 검증 실패 시에도 부정치 유지·자동 달성 없음。사업비 0·인물 처벌·파벌 이전 없음。",
         "basis": {
           "country": "조선",
           "fields": [
@@ -1047,7 +1362,139 @@
           "demand": "부당 지시 차단과 소명·이의절차",
           "action": "추천·임명 분리 또는 감사·이의심사 방안을 제안"
         }
-      ]
+      ],
+      "quarter": 8,
+      "status": "published",
+      "type_validation_version": 1,
+      "dialogue_validation_version": 1,
+      "rules_hash": "0648969765b10449274363ddde1a96a3e16011b4a7e89fecfedafe1957ddafb1",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "조선 행정": 4,
+            "조선 교육": 2,
+            "안동김씨파": 3,
+            "행정운영 역량": 0
+          },
+          "excluded": [],
+          "total": 9,
+          "source_field_id": 1,
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-01",
+            "joseon1836-modifier-09"
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-01",
+            "joseon1836-modifier-09"
+          ],
+          "applied_capacity_field_ids": [
+            1
+          ]
+        },
+        "2": {
+          "parts": {
+            "조선 행정": 4,
+            "조선 재정": 3,
+            "왕권파": 3,
+            "공공감사·청렴 역량": -1
+          },
+          "excluded": [],
+          "total": 9,
+          "source_field_id": 3,
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-10"
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-10"
+          ],
+          "applied_capacity_field_ids": [
+            3
+          ]
+        },
+        "3": {
+          "parts": {
+            "조선 행정": 4,
+            "조선 민심": 4,
+            "안동김씨파": 3,
+            "사법·권리구제 역량": 0
+          },
+          "excluded": [],
+          "total": 11,
+          "source_field_id": 2,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "applied_capacity_field_ids": [
+            2
+          ]
+        }
+      },
+      "completion_bonuses": {
+        "1": {
+          "parts": {
+            "행정운영 역량": 0
+          },
+          "excluded": [],
+          "total": 0,
+          "source_field_id": 1,
+          "applied_capacity_field_ids": [
+            1
+          ],
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "start-capacities"
+        },
+        "2": {
+          "parts": {
+            "공공감사·청렴 역량": -1
+          },
+          "excluded": [],
+          "total": -1,
+          "source_field_id": 3,
+          "applied_capacity_field_ids": [
+            3
+          ],
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "start-capacities"
+        },
+        "3": {
+          "parts": {
+            "사법·권리구제 역량": 0
+          },
+          "excluded": [],
+          "total": 0,
+          "source_field_id": 2,
+          "applied_capacity_field_ids": [
+            2
+          ],
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "start-capacities"
+        }
+      },
+      "opponent_bonus": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 민심": 4,
+          "안동김씨파": 3,
+          "행정운영 역량": 0
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": 1,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-01",
+          "joseon1836-modifier-09"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-01",
+          "joseon1836-modifier-09"
+        ],
+        "applied_capacity_field_ids": [
+          1
+        ]
+      },
+      "disclosure_hash": "461b6cc0ec206ed963a0da23c10dca4fe00bcc8c1042afec0986f1e3f2d19ec4"
     }
   ]
 }
