@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 60,
+  "revision": 61,
   "quarter_index": 3,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -12168,24 +12168,23 @@
       "type": "actual_opposition",
       "difficulty": "보통",
       "reporter_id": "person-18-engineer-chief-22",
-      "title": "특별 · 한성대공방 설립 재논의",
-      "speech": "대공방 공동 작업동은 1837년 3분기, 대학당은 1837년 2분기 완료 검증 예정이옵니다. 기존 공사의 비용·기간을 유지하면서 완공 후 운영 방향을 다시 논의하옵니다. 안동김씨파 공방 인사망이 왕실 주도의 운영규정 승인을 저지하고 있사옵니다.",
+      "title": "특별 · 한성대공방 재논의와 내부시설 착공",
+      "speech": "기존 공동 작업동 건설은 유지하고, 재논의에서 승인받은 안의 내부시설·설비 공사를 착공하옵니다. 기존 건물 공사비를 다시 청구하지 않으며, 안동김씨파 공방 인사망이 설비 배치와 운영 승인을 저지하고 있사옵니다.",
       "choices": [
         {
           "number": 1,
           "proposer_id": "person-18-engineer-chief-22",
-          "title": "왕실 감독 생산·품질 운영원칙",
-          "speech": "기존 공사를 유지하면서 완공 후 공동 작업동의 주문 배분·도구 인수·품질 확인 원칙을 왕실 감독 아래 정하겠사옵니다. 새 건물을 중복 착공하지 않겠사옵니다.",
-          "expected_effect": "기존 공사를 유지하면서 완공 후 공동 작업동의 주문 배분·도구 인수·품질 확인 원칙을 왕실 감독 아래 정하겠사옵니다. 새 건물을 중복 착공하지 않겠사옵니다.",
-          "expected_effect_short": "한성 산업 기반 강화. 운영원칙 정비만 반영·기존 공사 비용/기간 유지. 승리 시 안동김씨파→왕권파 이전: 성공1·대성공D2·초성공D3, 패배 시 역방향.",
+          "title": "왕실 감독 생산·품질 작업장 조성",
+          "speech": "기존 공동 작업동에 작업대·공구 보관대·검수 공간을 설치하고 주문 배분·품질 확인 절차를 갖추겠사옵니다.",
+          "expected_effect": "기존 공동 작업동에 작업대·공구 보관대·검수 공간을 설치하고 주문 배분·품질 확인 절차를 갖추겠사옵니다.",
+          "expected_effect_short": "한성 산업 기반 강화. 승인 시 내부시설 공사 착공·기존 건물 비용 중복 없음. 완료 후 장기 성과 반영. 착수 승리 시 안동김씨파→왕권파: 성공1·대성공D2·초성공D3, 패배 시 역방향.",
           "policy_id": "1836q4-q3-special-grand-workshop-reconsideration-1",
           "action_field_id": 16,
-          "mode": "immediate",
-          "cost_profile": "무료운영",
-          "cash_cost": "0.00",
-          "reward_kind": "무료즉시",
+          "mode": "project",
+          "cash_cost": "3.00",
+          "reward_kind": "유료즉시",
           "extra_burden": "1",
-          "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다.",
+          "burden_reason": "기존 공동 작업동을 활용하는 내부시설 사업으로 개별 설계. 기존 건물·대학당 공사비 중복 제외, 현금 최소2·기본3·최대3. 추가희생 배율1.",
           "basis": {
             "country": "조선",
             "fields": [
@@ -12201,7 +12200,7 @@
               "country": "조선",
               "scope": "node",
               "score": "산업",
-              "reason": "기존 공사를 유지하면서 완공 후 공동 작업동의 주문 배분·도구 인수·품질 확인 원칙을 왕실 감독 아래 정하겠사옵니다. 새 건물을 중복 착공하지 않겠사옵니다.",
+              "reason": "기존 공동 작업동에 작업대·공구 보관대·검수 공간을 설치하고 주문 배분·품질 확인 절차를 갖추겠사옵니다.",
               "node_id": "joseon-node-01"
             }
           ],
@@ -12223,11 +12222,11 @@
           },
           "component_spec": {
             "field_id": 16,
-            "success_name": "왕실 감독 생산·품질 운영원칙 경험",
-            "failure_name": "왕실 감독 생산·품질 운영원칙의 혼선"
+            "success_name": "왕실 감독 생산·품질 작업장 조성 경험",
+            "failure_name": "왕실 감독 생산·품질 작업장 조성의 혼선"
           },
           "economy_multiplier": "1.00",
-          "base_cash_cost": "0",
+          "base_cash_cost": "3",
           "disclosure": {
             "participant_count": 1,
             "rows": [
@@ -12267,58 +12266,91 @@
               {
                 "grade": "성공",
                 "growth": [
-                  "조선 한성 산업 +0.56%p"
+                  "조선 한성 산업 +0.78~+1.11%p"
                 ],
                 "direct": [],
                 "start_direct": [],
                 "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
+                "cash": "3.00",
+                "duration": 4
               },
               {
                 "grade": "대성공",
                 "growth": [
-                  "조선 한성 산업 +2.22%p"
+                  "조선 한성 산업 +3.11~+4.44%p"
                 ],
                 "direct": [],
                 "start_direct": [],
                 "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
+                "cash": "3.00",
+                "duration": 3
               },
               {
                 "grade": "초성공",
                 "growth": [
-                  "조선 한성 산업 +3.89%p"
+                  "조선 한성 산업 +5.44~+7.77%p"
                 ],
                 "direct": [],
                 "start_direct": [],
                 "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
+                "cash": "2.00",
+                "duration": 3
               }
             ],
-            "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "burden_reason": "기존 공동 작업동을 활용하는 내부시설 사업으로 개별 설계. 기존 건물·대학당 공사비 중복 제외, 현금 최소2·기본3·최대3. 추가희생 배율1. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
             "targets": [
-              "조선 한성 산업 (기존 공사를 유지하면서 완공 후 공동 작업동의 주문 배분·도구 인수·품질 확인 원칙을 왕실 감독 아래 정하겠사옵니다. 새 건물을 중복 착공하지 않겠사옵니다.)"
+              "조선 한성 산업 (기존 공동 작업동에 작업대·공구 보관대·검수 공간을 설치하고 주문 배분·품질 확인 절차를 갖추겠사옵니다.)"
             ]
+          },
+          "project_spec": {
+            "cash": {
+              "min": "2.00",
+              "base": "3.00",
+              "max": "3.00"
+            },
+            "duration": {
+              "min": 3,
+              "base": 4,
+              "max": 6
+            },
+            "completion_difficulty": "보통",
+            "completion_dc": 11,
+            "completion_condition": "공동 작업동 인수 완료, 작업대·공구 보관대·검수 공간 설치 및 시험 제작·품질 확인 기록",
+            "completion_field_ids": [
+              16
+            ],
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "result_speech": {
+              "초실패": "왕실 감독 생산·품질 작업장 조성의 완료 검증 결과는 초실패이옵니다.",
+              "대실패": "왕실 감독 생산·품질 작업장 조성의 완료 검증 결과는 대실패이옵니다.",
+              "실패": "왕실 감독 생산·품질 작업장 조성의 완료 검증 결과는 실패이옵니다.",
+              "성공": "왕실 감독 생산·품질 작업장 조성의 완료 검증 결과는 성공이옵니다.",
+              "대성공": "왕실 감독 생산·품질 작업장 조성의 완료 검증 결과는 대성공이옵니다.",
+              "초성공": "왕실 감독 생산·품질 작업장 조성의 완료 검증 결과는 초성공이옵니다."
+            }
           }
         },
         {
           "number": 2,
           "proposer_id": "person-30-communications-director-jin-seowoo-31",
-          "title": "기술 교본·측정법 공동관리 원칙",
-          "speech": "기존 공사와 별개로 운영규정을 정리하여 완공 뒤 기존 제작법 교본과 측정 기록을 공동 관리하도록 하겠사옵니다. 미래 기술이나 새 장비를 자동 취득하지 않겠사옵니다.",
-          "expected_effect": "기존 공사와 별개로 운영규정을 정리하여 완공 뒤 기존 제작법 교본과 측정 기록을 공동 관리하도록 하겠사옵니다. 미래 기술이나 새 장비를 자동 취득하지 않겠사옵니다.",
-          "expected_effect_short": "한성 기술 기반 강화. 운영원칙 정비만 반영·기존 공사 비용/기간 유지. 승리 시 안동김씨파→왕권파 이전: 성공1·대성공D2·초성공D3, 패배 시 역방향.",
+          "title": "기술 교본·측정 실습실 조성",
+          "speech": "기존 공동 작업동 안에 교본·견본 보관실과 측정 실습 공간을 마련하고 기존 제작법을 정리하겠사옵니다.",
+          "expected_effect": "기존 공동 작업동 안에 교본·견본 보관실과 측정 실습 공간을 마련하고 기존 제작법을 정리하겠사옵니다.",
+          "expected_effect_short": "한성 기술 기반 강화. 승인 시 내부시설 공사 착공·기존 건물 비용 중복 없음. 완료 후 장기 성과 반영. 착수 승리 시 안동김씨파→왕권파: 성공1·대성공D2·초성공D3, 패배 시 역방향.",
           "policy_id": "1836q4-q3-special-grand-workshop-reconsideration-2",
           "action_field_id": 22,
-          "mode": "immediate",
-          "cost_profile": "표준유료",
-          "cash_cost": "1.00",
+          "mode": "project",
+          "cash_cost": "3.00",
           "reward_kind": "유료즉시",
           "extra_burden": "1",
-          "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다.",
+          "burden_reason": "기존 공동 작업동을 활용하는 내부시설 사업으로 개별 설계. 기존 건물·대학당 공사비 중복 제외, 현금 최소2·기본3·최대3. 추가희생 배율1.",
           "basis": {
             "country": "조선",
             "fields": [
@@ -12334,7 +12366,7 @@
               "country": "조선",
               "scope": "node",
               "score": "기술",
-              "reason": "기존 공사와 별개로 운영규정을 정리하여 완공 뒤 기존 제작법 교본과 측정 기록을 공동 관리하도록 하겠사옵니다. 미래 기술이나 새 장비를 자동 취득하지 않겠사옵니다.",
+              "reason": "기존 공동 작업동 안에 교본·견본 보관실과 측정 실습 공간을 마련하고 기존 제작법을 정리하겠사옵니다.",
               "node_id": "joseon-node-01"
             }
           ],
@@ -12356,11 +12388,11 @@
           },
           "component_spec": {
             "field_id": 22,
-            "success_name": "기술 교본·측정법 공동관리 원칙 경험",
-            "failure_name": "기술 교본·측정법 공동관리 원칙의 혼선"
+            "success_name": "기술 교본·측정 실습실 조성 경험",
+            "failure_name": "기술 교본·측정 실습실 조성의 혼선"
           },
           "economy_multiplier": "1.00",
-          "base_cash_cost": "1",
+          "base_cash_cost": "3",
           "disclosure": {
             "participant_count": 1,
             "rows": [
@@ -12400,58 +12432,91 @@
               {
                 "grade": "성공",
                 "growth": [
-                  "조선 한성 기술 +0.55%p"
+                  "조선 한성 기술 +0.58~+0.83%p"
                 ],
                 "direct": [],
                 "start_direct": [],
                 "execution": "choice",
-                "cash": "1.00",
-                "duration": 0
+                "cash": "3.00",
+                "duration": 4
               },
               {
                 "grade": "대성공",
                 "growth": [
-                  "조선 한성 기술 +2.19%p"
+                  "조선 한성 기술 +2.30~+3.29%p"
                 ],
                 "direct": [],
                 "start_direct": [],
                 "execution": "choice",
-                "cash": "1.00",
-                "duration": 0
+                "cash": "3.00",
+                "duration": 3
               },
               {
                 "grade": "초성공",
                 "growth": [
-                  "조선 한성 기술 +3.84%p"
+                  "조선 한성 기술 +4.03~+5.76%p"
                 ],
                 "direct": [],
                 "start_direct": [],
                 "execution": "choice",
-                "cash": "1.00",
-                "duration": 0
+                "cash": "2.00",
+                "duration": 3
               }
             ],
-            "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "burden_reason": "기존 공동 작업동을 활용하는 내부시설 사업으로 개별 설계. 기존 건물·대학당 공사비 중복 제외, 현금 최소2·기본3·최대3. 추가희생 배율1. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
             "targets": [
-              "조선 한성 기술 (기존 공사와 별개로 운영규정을 정리하여 완공 뒤 기존 제작법 교본과 측정 기록을 공동 관리하도록 하겠사옵니다. 미래 기술이나 새 장비를 자동 취득하지 않겠사옵니다.)"
+              "조선 한성 기술 (기존 공동 작업동 안에 교본·견본 보관실과 측정 실습 공간을 마련하고 기존 제작법을 정리하겠사옵니다.)"
             ]
+          },
+          "project_spec": {
+            "cash": {
+              "min": "2.00",
+              "base": "3.00",
+              "max": "3.00"
+            },
+            "duration": {
+              "min": 3,
+              "base": 4,
+              "max": 6
+            },
+            "completion_difficulty": "보통",
+            "completion_dc": 11,
+            "completion_condition": "공동 작업동 인수 완료, 교본·견본 보관실과 측정 실습 공간 설치 및 기존 제작법 교본·측정 실습 기록",
+            "completion_field_ids": [
+              22
+            ],
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "result_speech": {
+              "초실패": "기술 교본·측정 실습실 조성의 완료 검증 결과는 초실패이옵니다.",
+              "대실패": "기술 교본·측정 실습실 조성의 완료 검증 결과는 대실패이옵니다.",
+              "실패": "기술 교본·측정 실습실 조성의 완료 검증 결과는 실패이옵니다.",
+              "성공": "기술 교본·측정 실습실 조성의 완료 검증 결과는 성공이옵니다.",
+              "대성공": "기술 교본·측정 실습실 조성의 완료 검증 결과는 대성공이옵니다.",
+              "초성공": "기술 교본·측정 실습실 조성의 완료 검증 결과는 초성공이옵니다."
+            }
           }
         },
         {
           "number": 3,
           "proposer_id": "person-26-royal-consort-hong-yejin-30",
-          "title": "대학당 연계 실습·공개선발 원칙",
-          "speech": "대공방과 대학당의 기존 공사를 유지하고, 각각 인수한 뒤 시행할 실습 연계와 공개선발 원칙을 마련하겠사옵니다. 지금 수료자나 관료를 생성하지 않겠사옵니다.",
-          "expected_effect": "대공방과 대학당의 기존 공사를 유지하고, 각각 인수한 뒤 시행할 실습 연계와 공개선발 원칙을 마련하겠사옵니다. 지금 수료자나 관료를 생성하지 않겠사옵니다.",
-          "expected_effect_short": "한성 교육 기반 강화. 운영원칙 정비만 반영·기존 공사 비용/기간 유지. 승리 시 안동김씨파→왕권파 이전: 성공1·대성공D2·초성공D3, 패배 시 역방향.",
+          "title": "대학당 연계 장학생 실습장 조성",
+          "speech": "기존 공동 작업동에 장학생 실습장과 교관 작업대를 설치하고 대학당과 공개선발·실습 운영을 연결하겠사옵니다.",
+          "expected_effect": "기존 공동 작업동에 장학생 실습장과 교관 작업대를 설치하고 대학당과 공개선발·실습 운영을 연결하겠사옵니다.",
+          "expected_effect_short": "한성 교육 기반 강화. 승인 시 내부시설 공사 착공·기존 건물 비용 중복 없음. 완료 후 장기 성과 반영. 착수 승리 시 안동김씨파→왕권파: 성공1·대성공D2·초성공D3, 패배 시 역방향.",
           "policy_id": "1836q4-q3-special-grand-workshop-reconsideration-3",
           "action_field_id": 7,
-          "mode": "immediate",
-          "cost_profile": "표준유료",
-          "cash_cost": "1.00",
+          "mode": "project",
+          "cash_cost": "3.00",
           "reward_kind": "유료즉시",
           "extra_burden": "1",
-          "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다.",
+          "burden_reason": "기존 공동 작업동을 활용하는 내부시설 사업으로 개별 설계. 기존 건물·대학당 공사비 중복 제외, 현금 최소2·기본3·최대3. 추가희생 배율1.",
           "basis": {
             "country": "조선",
             "fields": [
@@ -12467,7 +12532,7 @@
               "country": "조선",
               "scope": "node",
               "score": "교육",
-              "reason": "대공방과 대학당의 기존 공사를 유지하고, 각각 인수한 뒤 시행할 실습 연계와 공개선발 원칙을 마련하겠사옵니다. 지금 수료자나 관료를 생성하지 않겠사옵니다.",
+              "reason": "기존 공동 작업동에 장학생 실습장과 교관 작업대를 설치하고 대학당과 공개선발·실습 운영을 연결하겠사옵니다.",
               "node_id": "joseon-node-01"
             }
           ],
@@ -12489,11 +12554,11 @@
           },
           "component_spec": {
             "field_id": 7,
-            "success_name": "대학당 연계 실습·공개선발 원칙 경험",
-            "failure_name": "대학당 연계 실습·공개선발 원칙의 혼선"
+            "success_name": "대학당 연계 장학생 실습장 조성 경험",
+            "failure_name": "대학당 연계 장학생 실습장 조성의 혼선"
           },
           "economy_multiplier": "1.00",
-          "base_cash_cost": "1",
+          "base_cash_cost": "3",
           "disclosure": {
             "participant_count": 1,
             "rows": [
@@ -12533,51 +12598,85 @@
               {
                 "grade": "성공",
                 "growth": [
-                  "조선 한성 교육 +0.50%p"
+                  "조선 한성 교육 +0.53~+0.75%p"
                 ],
                 "direct": [],
                 "start_direct": [],
                 "execution": "choice",
-                "cash": "1.00",
-                "duration": 0
+                "cash": "3.00",
+                "duration": 4
               },
               {
                 "grade": "대성공",
                 "growth": [
-                  "조선 한성 교육 +1.99%p"
+                  "조선 한성 교육 +2.09~+2.99%p"
                 ],
                 "direct": [],
                 "start_direct": [],
                 "execution": "choice",
-                "cash": "1.00",
-                "duration": 0
+                "cash": "3.00",
+                "duration": 3
               },
               {
                 "grade": "초성공",
                 "growth": [
-                  "조선 한성 교육 +3.48%p"
+                  "조선 한성 교육 +3.65~+5.22%p"
                 ],
                 "direct": [],
                 "start_direct": [],
                 "execution": "choice",
-                "cash": "1.00",
-                "duration": 0
+                "cash": "2.00",
+                "duration": 3
               }
             ],
-            "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "burden_reason": "기존 공동 작업동을 활용하는 내부시설 사업으로 개별 설계. 기존 건물·대학당 공사비 중복 제외, 현금 최소2·기본3·최대3. 추가희생 배율1. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
             "targets": [
-              "조선 한성 교육 (대공방과 대학당의 기존 공사를 유지하고, 각각 인수한 뒤 시행할 실습 연계와 공개선발 원칙을 마련하겠사옵니다. 지금 수료자나 관료를 생성하지 않겠사옵니다.)"
+              "조선 한성 교육 (기존 공동 작업동에 장학생 실습장과 교관 작업대를 설치하고 대학당과 공개선발·실습 운영을 연결하겠사옵니다.)"
             ]
+          },
+          "project_spec": {
+            "cash": {
+              "min": "2.00",
+              "base": "3.00",
+              "max": "3.00"
+            },
+            "duration": {
+              "min": 3,
+              "base": 4,
+              "max": 6
+            },
+            "completion_difficulty": "보통",
+            "completion_dc": 11,
+            "completion_condition": "공동 작업동과 대학당 인수 완료, 실습장·교관 작업대 설치 및 공개선발 규정·시범 실습 기록",
+            "completion_field_ids": [
+              7
+            ],
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "result_speech": {
+              "초실패": "대학당 연계 장학생 실습장 조성의 완료 검증 결과는 초실패이옵니다.",
+              "대실패": "대학당 연계 장학생 실습장 조성의 완료 검증 결과는 대실패이옵니다.",
+              "실패": "대학당 연계 장학생 실습장 조성의 완료 검증 결과는 실패이옵니다.",
+              "성공": "대학당 연계 장학생 실습장 조성의 완료 검증 결과는 성공이옵니다.",
+              "대성공": "대학당 연계 장학생 실습장 조성의 완료 검증 결과는 대성공이옵니다.",
+              "초성공": "대학당 연계 장학생 실습장 조성의 완료 검증 결과는 초성공이옵니다."
+            }
           }
         }
       ],
       "result_speech": {
-        "초실패": "특별 · 한성대공방 설립 재논의의 초실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-        "대실패": "특별 · 한성대공방 설립 재논의의 대실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-        "실패": "특별 · 한성대공방 설립 재논의의 실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-        "성공": "특별 · 한성대공방 설립 재논의의 성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-        "대성공": "특별 · 한성대공방 설립 재논의의 대성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-        "초성공": "특별 · 한성대공방 설립 재논의의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
+        "초실패": "공방 인사망의 저지로 선택하신 내부시설 공사는 착공하지 못하였사옵니다.",
+        "대실패": "공방 인사망의 저지로 선택하신 내부시설 공사는 착공하지 못하였사옵니다.",
+        "실패": "공방 인사망의 저지로 선택하신 내부시설 공사는 착공하지 못하였사옵니다.",
+        "성공": "공방 인사망의 저지를 넘어 선택하신 내부시설 공사를 착공하였사옵니다.",
+        "대성공": "공방 인사망의 저지를 넘어 선택하신 내부시설 공사를 착공하였사옵니다.",
+        "초성공": "공방 인사망의 저지를 넘어 선택하신 내부시설 공사를 착공하였사옵니다."
       },
       "faction_transfer": {
         "ours": "왕권파",
@@ -12586,8 +12685,8 @@
       "opponent": {
         "name": "안동김씨파 공방 인사망",
         "faction": "안동김씨파",
-        "action": "왕실 감독 운영규정 승인 저지",
-        "failure_effect": "재논의안 미집행·기존 건설사업 유지. 실패1·대실패D2·초실패D3을 왕권파에서 안동김씨파로 이전. 추가 사업비 없음.",
+        "action": "내부시설 공사·설비 배치 및 왕실 감독 운영 승인 저지",
+        "failure_effect": "해당 추가 공사 미착공·사업비 지출 없음·기존 건설사업 유지. 실패1·대실패D2·초실패D3을 왕권파에서 안동김씨파로 이전.",
         "basis": {
           "country": "조선",
           "fields": [
@@ -12606,7 +12705,8 @@
           "parts": {
             "조선 산업": 3,
             "조선 행정": 4,
-            "왕권파": 2
+            "왕권파": 2,
+            "산업·자원·에너지 역량": 0
           },
           "excluded": [],
           "total": 9,
@@ -12618,7 +12718,8 @@
           "parts": {
             "조선 기술": 2,
             "조선 교육": 2,
-            "왕권파": 2
+            "왕권파": 2,
+            "연구·기술개발 역량": 0
           },
           "excluded": [],
           "total": 6,
@@ -12631,7 +12732,7 @@
             "조선 교육": 2,
             "조선 민심": 4,
             "왕권파": 2,
-            "향교·서당의 지역 인재망 [joseon1836-modifier-03]": 1
+            "교육·인력양성 역량": 1
           },
           "excluded": [],
           "total": 9,
@@ -12644,12 +12745,51 @@
           ]
         }
       },
-      "completion_bonuses": {},
+      "completion_bonuses": {
+        "1": {
+          "parts": {
+            "산업·자원·에너지 역량": 0
+          },
+          "excluded": [],
+          "total": 0,
+          "source_field_id": 16,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "field-only"
+        },
+        "2": {
+          "parts": {
+            "연구·기술개발 역량": 0
+          },
+          "excluded": [],
+          "total": 0,
+          "source_field_id": 22,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "field-only"
+        },
+        "3": {
+          "parts": {
+            "교육·인력양성 역량": 1
+          },
+          "excluded": [],
+          "total": 1,
+          "source_field_id": 7,
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-03"
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-03"
+          ],
+          "rule": "field-only"
+        }
+      },
       "opponent_bonus": {
         "parts": {
           "조선 행정": 4,
           "조선 산업": 3,
-          "안동김씨파": 3
+          "안동김씨파": 3,
+          "산업·자원·에너지 역량": 0
         },
         "excluded": [],
         "total": 10,
@@ -12657,7 +12797,7 @@
         "automatic_modifier_ids": [],
         "applied_modifier_ids": []
       },
-      "disclosure_hash": "e5ff3b6da51ce7550a2794600dc6cc8a2a6e1ca6a6c29c35b3cc49622d31ff44"
+      "disclosure_hash": "45816c43029f823c67a7b4d0750ca4f4948d7108c5963c9b71a8ca4bc9eef96c"
     }
   },
   "schedule": [
@@ -43576,6 +43716,11 @@
       "id": "resolve:1836q4-event-4",
       "quarter": 3,
       "revision": 60
+    },
+    {
+      "id": "revise-workshop-reconsideration-to-project",
+      "quarter": 3,
+      "revision": 61
     }
   ],
   "settlements": [
@@ -50541,6 +50686,515 @@
       "player_text": "특별 사건은 잠시 보류",
       "quarter": 3,
       "status": "held_until_player_selection"
+    }
+  ],
+  "event_revision_audit": [
+    {
+      "event_id": "1836q4-event-5",
+      "reason": "사용자 요청: 재논의 후 착공하는 장기정책으로 변경",
+      "previous": {
+        "id": "1836q4-event-5",
+        "slot_id": "q3-special-grand-workshop-reconsideration",
+        "field_ids": [
+          16,
+          22,
+          7
+        ],
+        "type": "actual_opposition",
+        "difficulty": "보통",
+        "reporter_id": "person-18-engineer-chief-22",
+        "title": "특별 · 한성대공방 설립 재논의",
+        "speech": "대공방 공동 작업동은 1837년 3분기, 대학당은 1837년 2분기 완료 검증 예정이옵니다. 기존 공사의 비용·기간을 유지하면서 완공 후 운영 방향을 다시 논의하옵니다. 안동김씨파 공방 인사망이 왕실 주도의 운영규정 승인을 저지하고 있사옵니다.",
+        "choices": [
+          {
+            "number": 1,
+            "proposer_id": "person-18-engineer-chief-22",
+            "title": "왕실 감독 생산·품질 운영원칙",
+            "speech": "기존 공사를 유지하면서 완공 후 공동 작업동의 주문 배분·도구 인수·품질 확인 원칙을 왕실 감독 아래 정하겠사옵니다. 새 건물을 중복 착공하지 않겠사옵니다.",
+            "expected_effect": "기존 공사를 유지하면서 완공 후 공동 작업동의 주문 배분·도구 인수·품질 확인 원칙을 왕실 감독 아래 정하겠사옵니다. 새 건물을 중복 착공하지 않겠사옵니다.",
+            "expected_effect_short": "한성 산업 기반 강화. 운영원칙 정비만 반영·기존 공사 비용/기간 유지. 승리 시 안동김씨파→왕권파 이전: 성공1·대성공D2·초성공D3, 패배 시 역방향.",
+            "policy_id": "1836q4-q3-special-grand-workshop-reconsideration-1",
+            "action_field_id": 16,
+            "mode": "immediate",
+            "cost_profile": "무료운영",
+            "cash_cost": "0.00",
+            "reward_kind": "무료즉시",
+            "extra_burden": "1",
+            "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다.",
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "산업",
+                "행정"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": [],
+              "policy_id": "1836q4-q3-special-grand-workshop-reconsideration-1"
+            },
+            "growth_targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "score": "산업",
+                "reason": "기존 공사를 유지하면서 완공 후 공동 작업동의 주문 배분·도구 인수·품질 확인 원칙을 왕실 감독 아래 정하겠사옵니다. 새 건물을 중복 착공하지 않겠사옵니다.",
+                "node_id": "joseon-node-01"
+              }
+            ],
+            "execution_by_grade": {
+              "초실패": "none",
+              "대실패": "none",
+              "실패": "none",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "component_spec": {
+              "field_id": 16,
+              "success_name": "왕실 감독 생산·품질 운영원칙 경험",
+              "failure_name": "왕실 감독 생산·품질 운영원칙의 혼선"
+            },
+            "economy_multiplier": "1.00",
+            "base_cash_cost": "0",
+            "disclosure": {
+              "participant_count": 1,
+              "rows": [
+                {
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 산업 −2.96%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 산업 −0.74%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 산업 0.00%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 산업 +0.56%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 산업 +2.22%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 산업 +3.89%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                }
+              ],
+              "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "targets": [
+                "조선 한성 산업 (기존 공사를 유지하면서 완공 후 공동 작업동의 주문 배분·도구 인수·품질 확인 원칙을 왕실 감독 아래 정하겠사옵니다. 새 건물을 중복 착공하지 않겠사옵니다.)"
+              ]
+            }
+          },
+          {
+            "number": 2,
+            "proposer_id": "person-30-communications-director-jin-seowoo-31",
+            "title": "기술 교본·측정법 공동관리 원칙",
+            "speech": "기존 공사와 별개로 운영규정을 정리하여 완공 뒤 기존 제작법 교본과 측정 기록을 공동 관리하도록 하겠사옵니다. 미래 기술이나 새 장비를 자동 취득하지 않겠사옵니다.",
+            "expected_effect": "기존 공사와 별개로 운영규정을 정리하여 완공 뒤 기존 제작법 교본과 측정 기록을 공동 관리하도록 하겠사옵니다. 미래 기술이나 새 장비를 자동 취득하지 않겠사옵니다.",
+            "expected_effect_short": "한성 기술 기반 강화. 운영원칙 정비만 반영·기존 공사 비용/기간 유지. 승리 시 안동김씨파→왕권파 이전: 성공1·대성공D2·초성공D3, 패배 시 역방향.",
+            "policy_id": "1836q4-q3-special-grand-workshop-reconsideration-2",
+            "action_field_id": 22,
+            "mode": "immediate",
+            "cost_profile": "표준유료",
+            "cash_cost": "1.00",
+            "reward_kind": "유료즉시",
+            "extra_burden": "1",
+            "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다.",
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "기술",
+                "교육"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": [],
+              "policy_id": "1836q4-q3-special-grand-workshop-reconsideration-2"
+            },
+            "growth_targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "score": "기술",
+                "reason": "기존 공사와 별개로 운영규정을 정리하여 완공 뒤 기존 제작법 교본과 측정 기록을 공동 관리하도록 하겠사옵니다. 미래 기술이나 새 장비를 자동 취득하지 않겠사옵니다.",
+                "node_id": "joseon-node-01"
+              }
+            ],
+            "execution_by_grade": {
+              "초실패": "none",
+              "대실패": "none",
+              "실패": "none",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "component_spec": {
+              "field_id": 22,
+              "success_name": "기술 교본·측정법 공동관리 원칙 경험",
+              "failure_name": "기술 교본·측정법 공동관리 원칙의 혼선"
+            },
+            "economy_multiplier": "1.00",
+            "base_cash_cost": "1",
+            "disclosure": {
+              "participant_count": 1,
+              "rows": [
+                {
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 기술 −2.19%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 기술 −0.55%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 기술 0.00%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 기술 +0.55%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "1.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 기술 +2.19%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "1.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 기술 +3.84%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "1.00",
+                  "duration": 0
+                }
+              ],
+              "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "targets": [
+                "조선 한성 기술 (기존 공사와 별개로 운영규정을 정리하여 완공 뒤 기존 제작법 교본과 측정 기록을 공동 관리하도록 하겠사옵니다. 미래 기술이나 새 장비를 자동 취득하지 않겠사옵니다.)"
+              ]
+            }
+          },
+          {
+            "number": 3,
+            "proposer_id": "person-26-royal-consort-hong-yejin-30",
+            "title": "대학당 연계 실습·공개선발 원칙",
+            "speech": "대공방과 대학당의 기존 공사를 유지하고, 각각 인수한 뒤 시행할 실습 연계와 공개선발 원칙을 마련하겠사옵니다. 지금 수료자나 관료를 생성하지 않겠사옵니다.",
+            "expected_effect": "대공방과 대학당의 기존 공사를 유지하고, 각각 인수한 뒤 시행할 실습 연계와 공개선발 원칙을 마련하겠사옵니다. 지금 수료자나 관료를 생성하지 않겠사옵니다.",
+            "expected_effect_short": "한성 교육 기반 강화. 운영원칙 정비만 반영·기존 공사 비용/기간 유지. 승리 시 안동김씨파→왕권파 이전: 성공1·대성공D2·초성공D3, 패배 시 역방향.",
+            "policy_id": "1836q4-q3-special-grand-workshop-reconsideration-3",
+            "action_field_id": 7,
+            "mode": "immediate",
+            "cost_profile": "표준유료",
+            "cash_cost": "1.00",
+            "reward_kind": "유료즉시",
+            "extra_burden": "1",
+            "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다.",
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "교육",
+                "민심"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": [],
+              "policy_id": "1836q4-q3-special-grand-workshop-reconsideration-3"
+            },
+            "growth_targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "score": "교육",
+                "reason": "대공방과 대학당의 기존 공사를 유지하고, 각각 인수한 뒤 시행할 실습 연계와 공개선발 원칙을 마련하겠사옵니다. 지금 수료자나 관료를 생성하지 않겠사옵니다.",
+                "node_id": "joseon-node-01"
+              }
+            ],
+            "execution_by_grade": {
+              "초실패": "none",
+              "대실패": "none",
+              "실패": "none",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "component_spec": {
+              "field_id": 7,
+              "success_name": "대학당 연계 실습·공개선발 원칙 경험",
+              "failure_name": "대학당 연계 실습·공개선발 원칙의 혼선"
+            },
+            "economy_multiplier": "1.00",
+            "base_cash_cost": "1",
+            "disclosure": {
+              "participant_count": 1,
+              "rows": [
+                {
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 교육 −1.99%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 교육 −0.50%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 교육 0.00%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 교육 +0.50%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "1.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 교육 +1.99%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "1.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 교육 +3.48%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "1.00",
+                  "duration": 0
+                }
+              ],
+              "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "targets": [
+                "조선 한성 교육 (대공방과 대학당의 기존 공사를 유지하고, 각각 인수한 뒤 시행할 실습 연계와 공개선발 원칙을 마련하겠사옵니다. 지금 수료자나 관료를 생성하지 않겠사옵니다.)"
+              ]
+            }
+          }
+        ],
+        "result_speech": {
+          "초실패": "특별 · 한성대공방 설립 재논의의 초실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+          "대실패": "특별 · 한성대공방 설립 재논의의 대실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+          "실패": "특별 · 한성대공방 설립 재논의의 실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+          "성공": "특별 · 한성대공방 설립 재논의의 성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+          "대성공": "특별 · 한성대공방 설립 재논의의 대성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+          "초성공": "특별 · 한성대공방 설립 재논의의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
+        },
+        "faction_transfer": {
+          "ours": "왕권파",
+          "other": "안동김씨파"
+        },
+        "opponent": {
+          "name": "안동김씨파 공방 인사망",
+          "faction": "안동김씨파",
+          "action": "왕실 감독 운영규정 승인 저지",
+          "failure_effect": "재논의안 미집행·기존 건설사업 유지. 실패1·대실패D2·초실패D3을 왕권파에서 안동김씨파로 이전. 추가 사업비 없음.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "산업"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          }
+        },
+        "quarter": 3,
+        "status": "published",
+        "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc",
+        "bonuses": {
+          "1": {
+            "parts": {
+              "조선 산업": 3,
+              "조선 행정": 4,
+              "왕권파": 2
+            },
+            "excluded": [],
+            "total": 9,
+            "source_field_id": 16,
+            "automatic_modifier_ids": [],
+            "applied_modifier_ids": []
+          },
+          "2": {
+            "parts": {
+              "조선 기술": 2,
+              "조선 교육": 2,
+              "왕권파": 2
+            },
+            "excluded": [],
+            "total": 6,
+            "source_field_id": 22,
+            "automatic_modifier_ids": [],
+            "applied_modifier_ids": []
+          },
+          "3": {
+            "parts": {
+              "조선 교육": 2,
+              "조선 민심": 4,
+              "왕권파": 2,
+              "향교·서당의 지역 인재망 [joseon1836-modifier-03]": 1
+            },
+            "excluded": [],
+            "total": 9,
+            "source_field_id": 7,
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-03"
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-03"
+            ]
+          }
+        },
+        "completion_bonuses": {},
+        "opponent_bonus": {
+          "parts": {
+            "조선 행정": 4,
+            "조선 산업": 3,
+            "안동김씨파": 3
+          },
+          "excluded": [],
+          "total": 10,
+          "source_field_id": 16,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": []
+        },
+        "disclosure_hash": "e5ff3b6da51ce7550a2794600dc6cc8a2a6e1ca6a6c29c35b3cc49622d31ff44"
+      },
+      "new_disclosure_hash": "45816c43029f823c67a7b4d0750ca4f4948d7108c5963c9b71a8ca4bc9eef96c"
     }
   ]
 }
