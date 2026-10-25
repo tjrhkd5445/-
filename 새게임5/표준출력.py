@@ -324,11 +324,20 @@ def verify_views(state,folder):
     return True
 
 
+def next_region_names(state):
+    """순환 순서만 미리 표시한다. 편성·추첨·턴 진행은 하지 않는다."""
+    nodes=list(state['countries']['조선']['nodes'].values())
+    if len(nodes)<3:raise ValueError('지역 사건 예정 거점 부족')
+    start=state['rotation']
+    return [nodes[(start+i)%len(nodes)]['name'] for i in range(3)]
+
+
 def deliver_report(state, folder, candidate_body=None):
     """원장에서 전달 본문을 생성한다. 보고서.md는 읽거나 쓰지 않는다."""
     verify_views(state, folder)
     backup=BACKUP.verify(ROOT.parent)
-    original='<!-- 원장 revision: '+str(state['revision'])+' -->\n'+render_report(state)+'\n\n'+fill('push_confirmation',branch=esc(backup['branch']),commit=esc(backup['commit']))+'\n'
+    next_regions=fill('next_regions_notice',regions=esc(' · '.join(next_region_names(state))))
+    original='<!-- 원장 revision: '+str(state['revision'])+' -->\n'+render_report(state)+'\n\n'+next_regions+'\n\n'+fill('push_confirmation',branch=esc(backup['branch']),commit=esc(backup['commit']))+'\n'
     if candidate_body is not None and candidate_body!=original:
         raise ValueError('전달 예정 본문이 검수 원문과 다름·요약/재작성/누락 전달 금지')
     return original
