@@ -23,6 +23,7 @@ class AutomaticModifierTests(unittest.TestCase):
     def test_both_signs_and_experience_are_automatic_regardless_of_condition(self):
         for ident,value in [('positive',1),('negative',-1),('experience',1)]:
             self.s['modifiers'].append({'id':ident,'field_id':28,'name':'같은이름','modifier':value,'kind':'field_experience' if ident=='experience' else 'situation','condition':'적용하지말라는임의조건'})
+        e.refresh_views(self.s)
         actual=self.bonus(28)
         self.assertEqual(actual['total'],5)
         self.assertEqual(actual['automatic_modifier_ids'],['experience','negative','positive'])
@@ -30,19 +31,25 @@ class AutomaticModifierTests(unittest.TestCase):
         bad=copy.deepcopy(self.b);bad['modifier_reviews']=[{'id':'negative','applies':False,'reason':'부정 보정을 임의 제외'}]
         with self.assertRaises(ValueError):self.bonus(28,bad)
         bad['modifier_reviews'][0]['applies']=True
-        self.assertEqual(self.bonus(28,bad)['total'],5)
+        with self.assertRaises(ValueError):self.bonus(28,bad)
+        self.assertEqual(self.bonus(28)['total'],5)
 
-    def test_outside_request_is_bound_to_modifier_policy_and_country(self):
+    def test_outside_request_is_bound_to_field_policy_and_country(self):
         b=copy.deepcopy(self.b)
-        b['modifier_reviews']=[{'id':'joseon1836-modifier-06','applies':True,'reason':'관련성 인정','request_id':'req-1'}]
+        b['capacity_reviews']=[{'field_id':14,'applies':True,'reason':'관련성 인정','request_id':'req-1'}]
         with self.assertRaises(ValueError):self.bonus(28,b)
-        request={'id':'req-1','policy_id':'choice-2','modifier_id':'joseon1836-modifier-06','country':'조선','player_text':'2번에도 계 협력망 보정을 사용하겠다'}
+        request={'id':'req-1','policy_id':'choice-2','field_id':14,'country':'조선','player_text':'공공협의·의견수렴 역량으로 의견을 듣는다'}
         self.s=e.request_modifier(self.s,request)
         self.assertEqual(self.bonus(28,b)['total'],5)
-        b['policy_id']='choice-3'
-        with self.assertRaises(ValueError):self.bonus(28,b)
+        self.assertEqual(self.bonus(14,b)['total'],5)  # 기본 출처와 중복 가산하지 않는다.
+        for key,value in [('policy_id','choice-3'),('country','일본')]:
+            wrong=copy.deepcopy(b);wrong[key]=value
+            with self.assertRaises(ValueError):self.bonus(28,wrong)
         with self.assertRaises(ValueError):e.request_modifier(self.s,request)
+        legacy=dict(request,id='legacy',modifier_id='joseon1836-modifier-06')
+        with self.assertRaises(ValueError):e.request_modifier(self.s,legacy)
         self.s['modifiers'].append({'id':'foreign','field_id':28,'country':'일본','name':'외국경험','modifier':1})
+        e.refresh_views(self.s)
         self.assertNotIn('foreign',self.bonus(28)['applied_modifier_ids'])
 
 if __name__=='__main__':unittest.main()

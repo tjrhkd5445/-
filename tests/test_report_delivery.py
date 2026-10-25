@@ -14,12 +14,12 @@ from test_standard_runtime import e, r, open_planned, event_payload
 
 class ReportDeliveryTests(unittest.TestCase):
     def setUp(self):
-        self.backup=patch.object(r.BACKUP,'verify',return_value={'remote_head_matches':True})
+        self.backup=patch.object(r.BACKUP,'verify',return_value={'remote_head_matches':True,'branch':'test-branch','commit':'test-commit'})
         self.backup_mock=self.backup.start();self.addCleanup(self.backup.stop)
 
     def invoke_cli(self,path,candidate):
-        output=io.StringIO()
-        with patch.object(sys,'argv',['표준운영','--state',str(path),'deliver','--candidate-body',str(candidate)]), patch.object(e,'dependency',return_value=r),redirect_stdout(output):
+        output=io.StringIO();dependency=e.dependency
+        with patch.object(sys,'argv',['표준운영','--state',str(path),'deliver','--candidate-body',str(candidate)]), patch.object(e,'dependency',side_effect=lambda name:r if name=='표준출력' else dependency(name)),redirect_stdout(output):
             e.main()
         return output.getvalue().encode()
 
@@ -37,9 +37,11 @@ class ReportDeliveryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             folder=Path(directory);e.save_state(folder/'실행원장.json',s)
             r.write_views(s,folder)
-            original=(folder/'보고서.md').read_bytes().decode('utf-8')
+            before=copy.deepcopy(s)
+            original=r.deliver_report(s,folder)
+            self.assertTrue((folder/'보고서.md').exists())
             self.assertEqual(r.deliver_report(s,folder,original),original)
-            self.assertIn('](/workspace/-/outputs/portraits/',original)
+            self.assertIn('/outputs/portraits/',original)
             candidate=folder/'candidate.txt';candidate.write_bytes(original.encode())
             self.assertEqual(self.invoke_cli(folder/'실행원장.json',candidate),original.encode())
             candidate.write_bytes((original+' ').encode())
