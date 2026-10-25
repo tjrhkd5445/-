@@ -143,6 +143,8 @@ def result_block(record, state):
     other=record['opponent']
     compare=fill('comparison_opposed',die_sides=10,player_die=record['player_die'],player_bonus=record['player_bonus'],adjustment=f'{record["adjustment"]:+d}',player_final=record['player_final'],
                  opponent_name=esc(record['opponent_name']),opponent_die=other['die'],opponent_bonus=other['bonus'],opponent_final=other['final'],margin=record['margin'],grade=record['grade'])
+    if record.get('adjudication_override'):
+        compare='사용자 확정: '+str(record['choice'])+'번 안을 '+esc(record['grade'])+'으로 처리 · 기존 주사위는 변경 없이 이력에 보존'
     event=state['events'][record['id']]
     chosen=next(c for c in event['choices'] if c['number']==record['choice'])
     def choice_label(choice):
