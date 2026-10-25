@@ -204,6 +204,10 @@ def render_report(s):
     if pending:
         message='<br>'.join('**'+esc(quarter_label(r['quarter']))+' · '+esc(r['title'])+'** — 건설 방안과 비용·기간을 선택할 특별사건으로 편성합니다.' for r in pending)
         report+='\n\n'+fill('notice',title='다음 분기 특별사건',message=message)
+    blocked=[r for r in s.get('pending_player_choices',[]) if r.get('status')=='blocked_cash_before_roll' and s['events'].get(r['event_id'],{}).get('quarter')==q and s['events'][r['event_id']]['status']=='published']
+    if blocked:
+        message='<br>'.join('**'+esc(s['events'][r['event_id']]['title'])+' · '+str(r['choice'])+'번 선택 대기** — 공개된 최대 집행비를 감당할 현금이 부족하여 주사위를 굴리지 않았습니다. 선택과 추가 역량 요청은 저장되어 있습니다.' for r in blocked)
+        report+='\n\n'+fill('notice',title='자금 부족으로 판정 보류',message=message)
     return report
 
 

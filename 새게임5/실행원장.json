@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 121,
+  "revision": 126,
   "quarter_index": 6,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -1289,7 +1289,7 @@
       }
     }
   },
-  "cash": "1.11773875",
+  "cash": "0.11773875",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -2536,6 +2536,36 @@
       "start": 6,
       "end": 46,
       "country": "조선"
+    },
+    {
+      "source_id": "1837q3-q6-slot-2-2",
+      "node_id": "joseon-node-01",
+      "field": "재정",
+      "scope": "node",
+      "annual_pp": "1.387500",
+      "start": 7,
+      "end": 47,
+      "country": "조선"
+    },
+    {
+      "source_id": "1837q3-q6-slot-3-1",
+      "node_id": "joseon-node-03",
+      "field": "기술",
+      "scope": "node",
+      "annual_pp": "-0.55",
+      "start": 7,
+      "end": 47,
+      "country": "조선"
+    },
+    {
+      "source_id": "1837q3-q6-slot-4-3",
+      "node_id": "joseon-node-01",
+      "field": "상업",
+      "scope": "node",
+      "annual_pp": "0.4900",
+      "start": 7,
+      "end": 47,
+      "country": "조선"
     }
   ],
   "projects": {
@@ -3019,7 +3049,27 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "1837q3-q6-requested-regional-1-1"
+            "policy_id": "1837q3-q6-requested-regional-1-1",
+            "capacity_reviews": [
+              {
+                "field_id": 17,
+                "request_id": "1837q3-choice1-capacity17",
+                "applies": true,
+                "reason": "기존 수로·육로 운송망과 화물 동선을 활용하여 항만 입지·배치를 조사함"
+              },
+              {
+                "field_id": 16,
+                "request_id": "1837q3-choice1-capacity16",
+                "applies": true,
+                "reason": "기존 공방·자재·하역 생산 기반을 검토하여 예비조사·기본배치에 반영함"
+              },
+              {
+                "field_id": 14,
+                "request_id": "1837q3-choice1-capacity14",
+                "applies": true,
+                "reason": "여러 계층 의견을 수렴하여 항만 예비배치와 조사 방향을 정함"
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -3128,7 +3178,8 @@
               "조선 경기도 교통·통신 (예비조사 기록과 항만 기본 배치·단계별 예산 정리로 경기도 교통행정 기반을 개선함. 실제 항만 시설·선박 접안 능력을 생성하지 않음.)"
             ]
           },
-          "cost_profile": "무료운영"
+          "cost_profile": "무료운영",
+          "player_execution_instructions": "경: 1 교통·물류역량과 산업·자원·에너지역량으로 조사. 공공협의·의견수렴역량으로 여러 계층 의견 수렴하여 결정."
         },
         {
           "number": 2,
@@ -3482,10 +3533,12 @@
             "조선 교통·통신": 4,
             "조선 기술": 2,
             "왕권파": 3,
-            "교통·물류 역량": 1
+            "교통·물류 역량": 1,
+            "산업·자원·에너지 역량": 1,
+            "공공협의·의견수렴 역량": 1
           },
           "excluded": [],
-          "total": 10,
+          "total": 12,
           "source_field_id": 17,
           "automatic_modifier_ids": [
             "joseon1836-modifier-05"
@@ -3494,6 +3547,8 @@
             "joseon1836-modifier-05"
           ],
           "applied_capacity_field_ids": [
+            14,
+            16,
             17
           ]
         },
@@ -3568,7 +3623,7 @@
           "rule": "start-capacities"
         }
       },
-      "disclosure_hash": "a0adbbf33e65230072545d07372b42eeba32c09674293cb4519d0823ded415b2"
+      "disclosure_hash": "5e947a16fb33a0f2f2a40de2b43292f9ee2effdd795a248a101d32881bb3972f"
     },
     "1837q3-event-2": {
       "id": "1837q3-event-2",
@@ -3848,7 +3903,8 @@
             "targets": [
               "조선 한성 재정 (기존 자금 대차·인계 기록을 대조하고 증빙을 정리하여 재정 운영 기반을 다지겠사옵니다. 새 금융상품은 도입하지 않겠사옵니다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "한: 2"
         },
         {
           "number": 3,
@@ -3992,7 +4048,7 @@
         "초성공": "한성 · 수공업 기술과 금융·군역 업무 정비의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
       },
       "quarter": 6,
-      "status": "published",
+      "status": "resolved",
       "rules_hash": "0648969765b10449274363ddde1a96a3e16011b4a7e89fecfedafe1957ddafb1",
       "bonuses": {
         "1": {
@@ -4049,7 +4105,7 @@
         }
       },
       "completion_bonuses": {},
-      "disclosure_hash": "8d5a980cc50a8a985cbee74d345681a6679227c0b40da4626cc55c405ada174d"
+      "disclosure_hash": "ed3abae4be41a4852d143c2094cdb4f5fcf0d12ec0330fcf7c3582acc81315cc"
     },
     "1837q3-event-3": {
       "id": "1837q3-event-3",
@@ -4353,7 +4409,15 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "1837q3-q6-slot-3-3"
+            "policy_id": "1837q3-q6-slot-3-3",
+            "capacity_reviews": [
+              {
+                "field_id": 16,
+                "request_id": "1837q3-choice3-capacity16",
+                "applies": true,
+                "reason": "군수 수리공간의 도구·자재 정비에 기존 생산·보관 실무를 활용함"
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -4461,7 +4525,8 @@
             "targets": [
               "조선 충청도 산업 (기존 군수 수리공간의 도구와 자재 보관·인수 절차를 정리하여 산업 기반을 다지겠사옵니다. 새 무기 체계를 생성하지 않겠사옵니다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "충: 3 산업·자원·에너지역량."
         }
       ],
       "result_speech": {
@@ -4473,7 +4538,7 @@
         "초성공": "충청도 · 품질·주둔군·군수 실무 정비의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
       },
       "quarter": 6,
-      "status": "published",
+      "status": "resolved",
       "rules_hash": "0648969765b10449274363ddde1a96a3e16011b4a7e89fecfedafe1957ddafb1",
       "bonuses": {
         "1": {
@@ -4513,10 +4578,11 @@
             "조선 산업": 3,
             "조선 행정": 4,
             "왕권파": 3,
-            "군수개발·지원 역량": -1
+            "군수개발·지원 역량": -1,
+            "산업·자원·에너지 역량": 1
           },
           "excluded": [],
-          "total": 9,
+          "total": 10,
           "source_field_id": 28,
           "automatic_modifier_ids": [
             "1836q1-chungcheong-records:project:completion:component"
@@ -4525,12 +4591,13 @@
             "1836q1-chungcheong-records:project:completion:component"
           ],
           "applied_capacity_field_ids": [
+            16,
             28
           ]
         }
       },
       "completion_bonuses": {},
-      "disclosure_hash": "37c7b34a2de3bba050fca07f830335e9e415f51f8f46c55bcaa55bd1db08d87a"
+      "disclosure_hash": "55c16d7159981d0da619b8b122878cb9e7b98a316647c3f2f1178a74d87f01c1"
     },
     "1837q3-event-4": {
       "id": "1837q3-event-4",
@@ -4835,7 +4902,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "1837q3-q6-slot-4-3"
+            "policy_id": "1837q3-q6-slot-4-3",
+            "capacity_reviews": [
+              {
+                "field_id": 14,
+                "request_id": "1837q3-choice4-capacity14",
+                "applies": true,
+                "reason": "거래 피해자의 이의접수를 안내하고 의견을 수렴함"
+              },
+              {
+                "field_id": 6,
+                "request_id": "1837q3-choice4-capacity6",
+                "applies": true,
+                "reason": "기존 피해자 지원·구제 경로를 안내하여 거래 이의접수와 피해 보장을 지원함"
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -4943,7 +5024,8 @@
             "targets": [
               "조선 한성 상업 (기존 장시의 거래 표시와 이의접수 안내를 정리하여 한성의 상업 신뢰를 다지겠사옵니다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "중: 3 공공협의·의견수렴역량으로 이의 접수 안내. 구휼·사회보장 역량으로 피해자 보장."
         }
       ],
       "result_speech": {
@@ -4955,7 +5037,7 @@
         "초성공": "중앙 · 군역·자금·거래 업무 정비의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
       },
       "quarter": 6,
-      "status": "published",
+      "status": "resolved",
       "rules_hash": "0648969765b10449274363ddde1a96a3e16011b4a7e89fecfedafe1957ddafb1",
       "bonuses": {
         "1": {
@@ -4999,20 +5081,24 @@
             "조선 상업": 4,
             "조선 민심": 4,
             "왕권파": 3,
-            "공정거래·소비자보호 역량": 0
+            "공정거래·소비자보호 역량": 0,
+            "공공협의·의견수렴 역량": 1,
+            "구휼·사회보장 역량": 1
           },
           "excluded": [],
-          "total": 11,
+          "total": 13,
           "source_field_id": 24,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
+            6,
+            14,
             24
           ]
         }
       },
       "completion_bonuses": {},
-      "disclosure_hash": "8ad2ad23053d91d61982e3f182f403389bb85b4d6791a5132639e85b72ba171a"
+      "disclosure_hash": "c316b978c37274d10651810f5141bd64115b29b75f525b0cb33cdd2a9f761226"
     },
     "1837q3-event-5": {
       "id": "1837q3-event-5",
@@ -10751,7 +10837,53 @@
     }
   },
   "growth_audit": [],
-  "opportunities": [],
+  "opportunities": [
+    {
+      "opportunity_id": "1837q3-event-2:immediate",
+      "quarter": 6,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "재정",
+          "reason": "기존 자금 대차·인계 기록을 대조하고 증빙을 정리하여 재정 운영 기반을 다지겠사옵니다. 새 금융상품은 도입하지 않겠사옵니다.",
+          "node_id": "joseon-node-01"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "1837q3-event-3:immediate",
+      "quarter": 6,
+      "grade": "대실패",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "기술",
+          "reason": "기존 공방의 품질 확인표와 작업자 설명을 정리하여 기술 기반을 다지겠사옵니다. 과거 사업의 손실은 그대로이옵니다.",
+          "node_id": "joseon-node-03"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "1837q3-event-4:immediate",
+      "quarter": 6,
+      "grade": "성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "상업",
+          "reason": "기존 장시의 거래 표시와 이의접수 안내를 정리하여 한성의 상업 신뢰를 다지겠사옵니다.",
+          "node_id": "joseon-node-01"
+        }
+      ]
+    }
+  ],
   "offered_opportunities": [
     {
       "event_id": "1837q3-event-1",
@@ -10878,6 +11010,48 @@
       "quarter": 6,
       "stage": "immediate",
       "targets": []
+    },
+    {
+      "event_id": "1837q3-event-2",
+      "quarter": 6,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "재정",
+          "reason": "기존 자금 대차·인계 기록을 대조하고 증빙을 정리하여 재정 운영 기반을 다지겠사옵니다. 새 금융상품은 도입하지 않겠사옵니다.",
+          "node_id": "joseon-node-01"
+        }
+      ]
+    },
+    {
+      "event_id": "1837q3-event-3",
+      "quarter": 6,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "산업",
+          "reason": "기존 군수 수리공간의 도구와 자재 보관·인수 절차를 정리하여 산업 기반을 다지겠사옵니다. 새 무기 체계를 생성하지 않겠사옵니다.",
+          "node_id": "joseon-node-03"
+        }
+      ]
+    },
+    {
+      "event_id": "1837q3-event-4",
+      "quarter": 6,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "상업",
+          "reason": "기존 장시의 거래 표시와 이의접수 안내를 정리하여 한성의 상업 신뢰를 다지겠사옵니다.",
+          "node_id": "joseon-node-01"
+        }
+      ]
     }
   ],
   "draws": {
@@ -10900,6 +11074,50 @@
     "1837q3-event-5:actual_opponent": {
       "sides": 10,
       "value": 3
+    },
+    "1837q3-event-2:choice:2": {
+      "sides": 10,
+      "value": 10
+    },
+    "1837q3-event-2:choice:1": {
+      "sides": 10,
+      "value": 6
+    },
+    "1837q3-event-2:choice:3": {
+      "sides": 10,
+      "value": 6
+    },
+    "1837q3-event-2:faction": {
+      "sides": 2,
+      "value": 1
+    },
+    "1837q3-event-3:choice:3": {
+      "sides": 10,
+      "value": 1
+    },
+    "1837q3-event-3:choice:1": {
+      "sides": 10,
+      "value": 10
+    },
+    "1837q3-event-3:choice:2": {
+      "sides": 10,
+      "value": 2
+    },
+    "1837q3-event-4:choice:3": {
+      "sides": 10,
+      "value": 5
+    },
+    "1837q3-event-4:choice:1": {
+      "sides": 10,
+      "value": 7
+    },
+    "1837q3-event-4:choice:2": {
+      "sides": 10,
+      "value": 8
+    },
+    "1837q3-event-4:faction": {
+      "sides": 1,
+      "value": 1
     }
   },
   "transactions": [
@@ -10967,6 +11185,31 @@
       "id": "resolve:1837q3-event-5",
       "quarter": 6,
       "revision": 121
+    },
+    {
+      "id": "review-explicit-1837q3-capacities",
+      "quarter": 6,
+      "revision": 122
+    },
+    {
+      "id": "resolve:1837q3-event-2",
+      "quarter": 6,
+      "revision": 123
+    },
+    {
+      "id": "resolve:1837q3-event-3",
+      "quarter": 6,
+      "revision": 124
+    },
+    {
+      "id": "resolve:1837q3-event-4",
+      "quarter": 6,
+      "revision": 125
+    },
+    {
+      "id": "mark-saved-player-choice-statuses",
+      "quarter": 6,
+      "revision": 126
     }
   ],
   "settlements": [],
@@ -11054,6 +11297,293 @@
         {
           "label": "특별조사단 설치",
           "name": "왕명 견본 반출 특별조사단"
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1837q3-event-2",
+      "kind": "event",
+      "quarter": 6,
+      "reporter_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+      "title": "한성 · 수공업 기술과 금융·군역 업무 정비",
+      "speech": "한성 · 수공업 기술과 금융·군역 업무 정비의 대성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+      "choice": 2,
+      "adopted": 2,
+      "grade": "대성공",
+      "player_die": 10,
+      "player_bonus": 10,
+      "player_final": 20,
+      "adjustment": 0,
+      "opponent": {
+        "choice": 1,
+        "die": 6,
+        "bonus": 7,
+        "final": 13
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": 6,
+          "bonus": 7,
+          "final": 13
+        },
+        {
+          "choice": 3,
+          "die": 6,
+          "bonus": 7,
+          "final": 13
+        }
+      ],
+      "opponent_name": "권세린",
+      "margin": 7,
+      "bonuses": {
+        "parts": {
+          "조선 재정": 3,
+          "조선 상업": 4,
+          "안동김씨파": 3,
+          "금융·통화 역량": 0
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": 19,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          19
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 기술": 2,
+          "조선 교육": 2,
+          "왕권파": 3,
+          "연구·기술개발 역량": 0
+        },
+        "excluded": [],
+        "total": 7,
+        "source_field_id": 22,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          22
+        ]
+      },
+      "cash_before": "1.11773875",
+      "cash_after": "1.11773875",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 한성 재정 연성장 보정",
+          "annual_pp": "1.387500",
+          "start": 7,
+          "end": 47,
+          "reward_die": null
+        },
+        {
+          "label": "파벌 이전",
+          "from": "왕권파",
+          "to": "안동김씨파",
+          "amount": "1",
+          "faction_before": {
+            "왕권파": "35",
+            "안동김씨파": "40"
+          },
+          "faction_after": {
+            "왕권파": "34",
+            "안동김씨파": "41"
+          }
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1837q3-event-3",
+      "kind": "event",
+      "quarter": 6,
+      "reporter_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+      "title": "충청도 · 품질·주둔군·군수 실무 정비",
+      "speech": "충청도 · 품질·주둔군·군수 실무 정비의 대실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+      "choice": 3,
+      "adopted": 1,
+      "grade": "대실패",
+      "player_die": 1,
+      "player_bonus": 10,
+      "player_final": 11,
+      "adjustment": 0,
+      "opponent": {
+        "choice": 1,
+        "die": 10,
+        "bonus": 8,
+        "final": 18
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": 10,
+          "bonus": 8,
+          "final": 18
+        },
+        {
+          "choice": 2,
+          "die": 2,
+          "bonus": 8,
+          "final": 10
+        }
+      ],
+      "opponent_name": "권세린",
+      "margin": -7,
+      "bonuses": {
+        "parts": {
+          "조선 산업": 3,
+          "조선 행정": 4,
+          "왕권파": 3,
+          "군수개발·지원 역량": -1,
+          "산업·자원·에너지 역량": 1
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": 28,
+        "automatic_modifier_ids": [
+          "1836q1-chungcheong-records:project:completion:component"
+        ],
+        "applied_modifier_ids": [
+          "1836q1-chungcheong-records:project:completion:component"
+        ],
+        "applied_capacity_field_ids": [
+          16,
+          28
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 기술": 2,
+          "조선 산업": 3,
+          "왕권파": 3,
+          "표준·품질관리 역량": 0
+        },
+        "excluded": [],
+        "total": 8,
+        "source_field_id": 23,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          23
+        ]
+      },
+      "cash_before": "1.11773875",
+      "cash_after": "1.11773875",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 충청도 기술 연성장 보정",
+          "annual_pp": "-0.55",
+          "start": 7,
+          "end": 47,
+          "reward_die": null
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1837q3-event-4",
+      "kind": "event",
+      "quarter": 6,
+      "reporter_id": "person-07-war-minister-8",
+      "title": "중앙 · 군역·자금·거래 업무 정비",
+      "speech": "중앙 · 군역·자금·거래 업무 정비의 성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+      "choice": 3,
+      "adopted": 3,
+      "grade": "성공",
+      "player_die": 5,
+      "player_bonus": 13,
+      "player_final": 18,
+      "adjustment": 0,
+      "opponent": {
+        "choice": 2,
+        "die": 8,
+        "bonus": 10,
+        "final": 18
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": 7,
+          "bonus": 7,
+          "final": 14
+        },
+        {
+          "choice": 2,
+          "die": 8,
+          "bonus": 10,
+          "final": 18
+        }
+      ],
+      "opponent_name": "임수현",
+      "margin": 0,
+      "bonuses": {
+        "parts": {
+          "조선 상업": 4,
+          "조선 민심": 4,
+          "왕권파": 3,
+          "공정거래·소비자보호 역량": 0,
+          "공공협의·의견수렴 역량": 1,
+          "구휼·사회보장 역량": 1
+        },
+        "excluded": [],
+        "total": 13,
+        "source_field_id": 24,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          6,
+          14,
+          24
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 재정": 3,
+          "조선 상업": 4,
+          "안동김씨파": 3,
+          "금융·통화 역량": 0
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": 19,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          19
+        ]
+      },
+      "cash_before": "1.11773875",
+      "cash_after": "0.11773875",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 한성 상업 연성장 보정",
+          "annual_pp": "0.4900",
+          "start": 7,
+          "end": 47,
+          "reward_die": null
+        },
+        {
+          "label": "파벌 이전",
+          "from": "안동김씨파",
+          "to": "왕권파",
+          "amount": "1",
+          "faction_before": {
+            "안동김씨파": "41",
+            "왕권파": "34"
+          },
+          "faction_after": {
+            "안동김씨파": "40",
+            "왕권파": "35"
+          }
         }
       ],
       "deferred": []
@@ -13572,6 +14102,54 @@
       "field_id": 14,
       "player_text": "판정도 해줘. 왕권보정과 아까 말한 역량으로 보정한다. 공공협의·의견수렴 역량으로 보정.",
       "quarter": 6
+    },
+    {
+      "id": "1837q3-choice1-capacity17",
+      "policy_id": "1837q3-q6-requested-regional-1-1",
+      "country": "조선",
+      "field_id": 17,
+      "player_text": "경: 1 교통·물류역량과 산업·자원·에너지역량으로 조사. 공공협의·의견수렴역량으로 여러 계층 의견 수렴하여 결정.",
+      "quarter": 6
+    },
+    {
+      "id": "1837q3-choice1-capacity16",
+      "policy_id": "1837q3-q6-requested-regional-1-1",
+      "country": "조선",
+      "field_id": 16,
+      "player_text": "경: 1 교통·물류역량과 산업·자원·에너지역량으로 조사. 공공협의·의견수렴역량으로 여러 계층 의견 수렴하여 결정.",
+      "quarter": 6
+    },
+    {
+      "id": "1837q3-choice1-capacity14",
+      "policy_id": "1837q3-q6-requested-regional-1-1",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "경: 1 교통·물류역량과 산업·자원·에너지역량으로 조사. 공공협의·의견수렴역량으로 여러 계층 의견 수렴하여 결정.",
+      "quarter": 6
+    },
+    {
+      "id": "1837q3-choice3-capacity16",
+      "policy_id": "1837q3-q6-slot-3-3",
+      "country": "조선",
+      "field_id": 16,
+      "player_text": "충: 3 산업·자원·에너지역량.",
+      "quarter": 6
+    },
+    {
+      "id": "1837q3-choice4-capacity14",
+      "policy_id": "1837q3-q6-slot-4-3",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "중: 3 공공협의·의견수렴역량으로 이의 접수 안내. 구휼·사회보장 역량으로 피해자 보장.",
+      "quarter": 6
+    },
+    {
+      "id": "1837q3-choice4-capacity6",
+      "policy_id": "1837q3-q6-slot-4-3",
+      "country": "조선",
+      "field_id": 6,
+      "player_text": "중: 3 공공협의·의견수렴역량으로 이의 접수 안내. 구휼·사회보장 역량으로 피해자 보장.",
+      "quarter": 6
     }
   ],
   "opportunity_counts": {
@@ -14035,5 +14613,31 @@
       "status": "active",
       "created_quarter": 6
     }
-  }
+  },
+  "pending_player_choices": [
+    {
+      "event_id": "1837q3-event-1",
+      "choice": 1,
+      "player_text": "경: 1 교통·물류역량과 산업·자원·에너지역량으로 조사. 공공협의·의견수렴역량으로 여러 계층 의견 수렴하여 결정.",
+      "status": "blocked_cash_before_roll"
+    },
+    {
+      "event_id": "1837q3-event-2",
+      "choice": 2,
+      "player_text": "한: 2",
+      "status": "resolved"
+    },
+    {
+      "event_id": "1837q3-event-3",
+      "choice": 3,
+      "player_text": "충: 3 산업·자원·에너지역량.",
+      "status": "resolved"
+    },
+    {
+      "event_id": "1837q3-event-4",
+      "choice": 3,
+      "player_text": "중: 3 공공협의·의견수렴역량으로 이의 접수 안내. 구휼·사회보장 역량으로 피해자 보장.",
+      "status": "resolved"
+    }
+  ]
 }
