@@ -282,9 +282,9 @@ def write_views(state,folder):
     import os
     import tempfile
     folder=Path(folder)
-    report=render_report(state);scoreboard=render_scoreboard(state)
+    scoreboard=render_scoreboard(state)
     stamp='<!-- 원장 revision: '+str(state['revision'])+' -->\n'
-    texts={'보고서.md':stamp+report+'\n','점수표.md':stamp+scoreboard,'보정치.md':stamp+render_modifiers(state)}
+    texts={'점수표.md':stamp+scoreboard,'보정치.md':stamp+render_modifiers(state)}
     manifest={'revision':state['revision'],'files':{name:hashlib.sha256(value.encode()).hexdigest() for name,value in texts.items()}}
     texts['출력검수.json']=json.dumps(manifest,ensure_ascii=False,indent=2)+'\n'
     for name,value in texts.items():
@@ -301,19 +301,16 @@ def verify_views(state,folder):
     folder=Path(folder)
     manifest=json.loads((folder/'출력검수.json').read_text())
     if manifest['revision']!=state['revision']:raise ValueError('원장/출력 버전 불일치·refresh 필요')
-    for name in ('보고서.md','점수표.md','보정치.md'):
+    for name in ('점수표.md','보정치.md'):
         value=(folder/name).read_bytes()
         if hashlib.sha256(value).hexdigest()!=manifest['files'].get(name):raise ValueError('출력 변경 감지·refresh 필요')
     return True
 
 
 def deliver_report(state, folder, candidate_body=None):
-    """원장/저장본/전달후보를 대조하고 저장 원문만 반환한다. 상태는 변경하지 않는다."""
+    """원장에서 전달 본문을 생성한다. 보고서.md는 읽거나 쓰지 않는다."""
     verify_views(state, folder)
-    original=(Path(folder)/'보고서.md').read_bytes().decode('utf-8')
-    expected='<!-- 원장 revision: '+str(state['revision'])+' -->\n'+render_report(state)+'\n'
-    if original!=expected:
-        raise ValueError('원장/현재 출력틀/보고 원문 불일치·refresh 후 재검수 필요')
+    original='<!-- 원장 revision: '+str(state['revision'])+' -->\n'+render_report(state)+'\n'
     if candidate_body is not None and candidate_body!=original:
         raise ValueError('전달 예정 본문이 검수 원문과 다름·요약/재작성/누락 전달 금지')
     BACKUP.verify(ROOT.parent)
