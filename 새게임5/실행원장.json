@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 83,
+  "revision": 85,
   "quarter_index": 4,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -1310,8 +1310,8 @@
     "청나라": 65
   },
   "factions": {
-    "왕권파": "28",
-    "안동김씨파": "42",
+    "왕권파": "30",
+    "안동김씨파": "40",
     "풍양조씨파": "30"
   },
   "people": {
@@ -2448,6 +2448,16 @@
       "field": "교통·통신",
       "scope": "node",
       "annual_pp": "0.4900",
+      "start": 5,
+      "end": 45,
+      "country": "조선"
+    },
+    {
+      "source_id": "1837q1-q4-special-college-graduates-recruitment-reconsideration-1",
+      "node_id": "joseon-node-01",
+      "field": "행정",
+      "scope": "node",
+      "annual_pp": "1.185000",
       "start": 5,
       "end": 45,
       "country": "조선"
@@ -5118,7 +5128,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "1837q1-q4-special-college-graduates-recruitment-reconsideration-1"
+            "policy_id": "1837q1-q4-special-college-graduates-recruitment-reconsideration-1",
+            "capacity_reviews": [
+              {
+                "field_id": 14,
+                "request_id": "1837q1-event-5:private-meeting:capacity:14",
+                "applies": true,
+                "reason": "독대에서 안동김씨파 수장에게 정책을 설명하고 내무부 지지를 조율함"
+              },
+              {
+                "field_id": 7,
+                "request_id": "1837q1-event-5:private-meeting:capacity:7",
+                "applies": true,
+                "reason": "교육받은 업무에 하급 실무직을 배치하고 수료·시험 후 채용하는 교육과 인력배치 정책"
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -5226,7 +5250,14 @@
             "targets": [
               "조선 한성 행정 (수료 후 산술·장부·문서 시험 합격자를 제한된 하급 실무직에 채용할 규정을 마련하겠사옵니다. 실제 임용은 수료와 시험 이후이옵니다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "특: 1선택. 안동김씨의 지지로 공공협의·의견수렴역량 보정. 실무직 채용으로 교육·인력양성역량보정.",
+          "employment_conditions": [
+            "하급 실무직 한정",
+            "교육받은 업무에 배치",
+            "기존 관리와 동일한 지휘·문책",
+            "실제 채용은 교육 수료와 시험 이후"
+          ]
         },
         {
           "number": 2,
@@ -5523,7 +5554,7 @@
         }
       },
       "quarter": 4,
-      "status": "published",
+      "status": "resolved",
       "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc",
       "bonuses": {
         "1": {
@@ -5531,10 +5562,13 @@
             "조선 재정": 3,
             "조선 교육": 2,
             "왕권파": 2,
-            "통계·정책평가 역량": 0
+            "통계·정책평가 역량": 0,
+            "공공협의·의견수렴 역량": 1,
+            "교육·인력양성 역량": 1,
+            "안동김씨파 지지": 3
           },
           "excluded": [],
-          "total": 7,
+          "total": 12,
           "source_field_id": 13,
           "automatic_modifier_ids": [
             "joseon1836-modifier-02",
@@ -5545,7 +5579,9 @@
             "joseon1836-modifier-11"
           ],
           "applied_capacity_field_ids": [
-            13
+            7,
+            13,
+            14
           ]
         },
         "2": {
@@ -5596,11 +5632,10 @@
         "parts": {
           "조선 행정": 4,
           "조선 교육": 2,
-          "안동김씨파": 3,
           "통계·정책평가 역량": 0
         },
         "excluded": [],
-        "total": 9,
+        "total": 6,
         "source_field_id": 13,
         "automatic_modifier_ids": [
           "joseon1836-modifier-02",
@@ -5614,7 +5649,15 @@
           13
         ]
       },
-      "disclosure_hash": "ac17874c88d60b32db2d03db61016ef459462779a1c18eac27c5067cd2dc7b37"
+      "disclosure_hash": "6ff76e4ebb134b476b0b184e9d5fbf384f98d7c31331d0de4493ed910b1dafbf",
+      "player_political_agreement": {
+        "player_text": "이번 특별사건 1번에 한정: 왕권파+2 유지, 안동김씨파+3을 상대 보정에서 제외하고 우리 보정에 추가. 독대에서 내무부 지지를 요청하고 합의함. 파벌 세력 자체나 소속은 변경하지 않음.",
+        "scope": "이 사건 1번 한정",
+        "supporting_person_id": "person-01-interior-minister-2",
+        "removed_opponent_bonus": 3,
+        "added_player_bonus": 3,
+        "changes_faction_scores": false
+      }
     }
   },
   "schedule": [
@@ -5728,6 +5771,21 @@
           "score": "교통·통신",
           "reason": "기존 나루와 산길의 물자 인계와 연락 순서를 맞추어 교통 기반을 다지겠사옵니다.",
           "node_id": "joseon-node-06"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "1837q1-event-5:immediate",
+      "quarter": 4,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "행정",
+          "reason": "수료 후 산술·장부·문서 시험 합격자를 제한된 하급 실무직에 채용할 규정을 마련하겠사옵니다. 실제 임용은 수료와 시험 이후이옵니다.",
+          "node_id": "joseon-node-01"
         }
       ]
     }
@@ -5900,6 +5958,20 @@
           "node_id": "joseon-node-06"
         }
       ]
+    },
+    {
+      "event_id": "1837q1-event-5",
+      "quarter": 4,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "행정",
+          "reason": "수료 후 산술·장부·문서 시험 합격자를 제한된 하급 실무직에 채용할 규정을 마련하겠사옵니다. 실제 임용은 수료와 시험 이후이옵니다.",
+          "node_id": "joseon-node-01"
+        }
+      ]
     }
   ],
   "draws": {
@@ -5970,6 +6042,18 @@
     "1837q1-event-4:faction": {
       "sides": 1,
       "value": 1
+    },
+    "1837q1-event-5:choice:1": {
+      "sides": 10,
+      "value": 8
+    },
+    "1837q1-event-5:actual_opponent": {
+      "sides": 10,
+      "value": 8
+    },
+    "1837q1-event-5:faction": {
+      "sides": 2,
+      "value": 2
     }
   },
   "transactions": [
@@ -6037,6 +6121,16 @@
       "id": "resolve:1837q1-event-4",
       "quarter": 4,
       "revision": 83
+    },
+    {
+      "id": "review-special-private-meeting-support",
+      "quarter": 4,
+      "revision": 84
+    },
+    {
+      "id": "resolve:1837q1-event-5",
+      "quarter": 4,
+      "revision": 85
     }
   ],
   "settlements": [
@@ -13649,6 +13743,113 @@
         }
       ],
       "deferred": []
+    },
+    {
+      "id": "1837q1-event-5",
+      "kind": "event",
+      "quarter": 4,
+      "reporter_id": "person-10-statistics-director-11",
+      "title": "특별 · 한성대학당 출신 하급 실무관료 채용 원칙 재논의",
+      "speech": "특별 · 한성대학당 출신 하급 실무관료 채용 원칙 재논의의 대성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "대성공",
+      "player_die": 8,
+      "player_bonus": 12,
+      "player_final": 20,
+      "adjustment": 0,
+      "opponent": {
+        "choice": null,
+        "die": 8,
+        "bonus": 6,
+        "final": 14
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": 8,
+          "bonus": 6,
+          "final": 14
+        }
+      ],
+      "opponent_name": "안동김씨파 관청 인사망",
+      "margin": 6,
+      "bonuses": {
+        "parts": {
+          "조선 재정": 3,
+          "조선 교육": 2,
+          "왕권파": 2,
+          "통계·정책평가 역량": 0,
+          "공공협의·의견수렴 역량": 1,
+          "교육·인력양성 역량": 1,
+          "안동김씨파 지지": 3
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": 13,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-02",
+          "joseon1836-modifier-11"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-02",
+          "joseon1836-modifier-11"
+        ],
+        "applied_capacity_field_ids": [
+          7,
+          13,
+          14
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 교육": 2,
+          "통계·정책평가 역량": 0
+        },
+        "excluded": [],
+        "total": 6,
+        "source_field_id": 13,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-02",
+          "joseon1836-modifier-11"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-02",
+          "joseon1836-modifier-11"
+        ],
+        "applied_capacity_field_ids": [
+          13
+        ]
+      },
+      "cash_before": "0.00",
+      "cash_after": "0.00",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 한성 행정 연성장 보정",
+          "annual_pp": "1.185000",
+          "start": 5,
+          "end": 45,
+          "reward_die": null
+        },
+        {
+          "label": "파벌 이전",
+          "from": "안동김씨파",
+          "to": "왕권파",
+          "amount": "2",
+          "faction_before": {
+            "안동김씨파": "42",
+            "왕권파": "28"
+          },
+          "faction_after": {
+            "안동김씨파": "40",
+            "왕권파": "30"
+          }
+        }
+      ],
+      "deferred": []
     }
   ],
   "quarter_opening": {
@@ -16000,6 +16201,22 @@
       "field_id": 14,
       "player_text": "강: 2 왕권보정. 공공협의·의견수렴역량으로 순서를 맞춘다.",
       "quarter": 4
+    },
+    {
+      "id": "1837q1-event-5:private-meeting:capacity:14",
+      "policy_id": "1837q1-q4-special-college-graduates-recruitment-reconsideration-1",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "특: 1선택. 안동김씨의 지지로 공공협의·의견수렴역량 보정. 실무직 채용으로 교육·인력양성역량보정.",
+      "quarter": 4
+    },
+    {
+      "id": "1837q1-event-5:private-meeting:capacity:7",
+      "policy_id": "1837q1-q4-special-college-graduates-recruitment-reconsideration-1",
+      "country": "조선",
+      "field_id": 7,
+      "player_text": "특: 1선택. 안동김씨의 지지로 공공협의·의견수렴역량 보정. 실무직 채용으로 교육·인력양성역량보정.",
+      "quarter": 4
     }
   ],
   "opportunity_counts": {
@@ -16297,5 +16514,6 @@
       },
       "report_through_quarter": 4
     }
-  ]
+  ],
+  "report_phase": "judgment"
 }
