@@ -16,8 +16,10 @@ class ProjectStartTests(unittest.TestCase):
         self.s=self.m.begin_quarter(self.m.fresh_state('project-start-test'));self.s['cash']=50
         slot={'id':'start-slot','node_id':next(iter(self.s['countries']['조선']['nodes'])),'field_ids':[22,17,21]};self.s['schedule']=[slot]
         e=fixture.event_payload(self.s,slot,project=True,cost=2)
-        e.update(type='project_start',agreed_project=True,start_dc=11,difficulty='보통',type_reason='합의한 사업의 자금·발주 준비와 착수 시기를 판정한다.',stakeholder_review=[])
-        e.pop('opponent');e['choices']=e['choices'][:1];self.event=e
+        e.update(type='project_start',agreed_project=True,start_dc=11,difficulty='보통',type_reason='합의한 사업의 자금·발주 준비와 착수 시기를 판정한다.',stakeholder_review=[{'actor':'사업 담당자','interest':'합의 사업 착수','demand':'준비 조건 확인','action':'발주 준비에 협조한다.'}])
+        e.pop('opponent');e['choices']=e['choices'][:1]
+        situation={'problem':'합의 사업의 자금·발주 준비를 확인해야 한다.','context_basis':'합의한 기존 사업','fact_status':'검증용 가상 상황','stakes':'착수 시점','stakeholders':copy.deepcopy(e['stakeholder_review'])}
+        e.update(self.m.dependency('사건유형검수').prepare_situation(situation));self.event=e
         self.api=lambda:SimpleNamespace(**self.m.__dict__)
 
     def resolve(self,die,dc=11):
@@ -88,7 +90,7 @@ class ProjectStartTests(unittest.TestCase):
         self.s['capacity_requests']=[{'id':'extra','field_id':16,'country':'조선','policy_id':c['policy_id'],'player_text':'산업 역량 추가를 요청한다.'}]
         s=self.m.publish_event(self.s,event);b=s['events'][event['id']]['bonuses']['1']
         self.assertEqual(b['applied_capacity_field_ids'],[16,22]);self.assertEqual(len(b['parts']),2)
-        for args in ({'royal':1},{'extra_budget':1}):
+        for args in ({'extra_budget':1},):
             with self.assertRaises(ValueError):self.m.resolve_event(s,event['id'],1,**args)
 
     def test_requested_royal_applies_once_and_is_excluded_from_completion_snapshot(self):

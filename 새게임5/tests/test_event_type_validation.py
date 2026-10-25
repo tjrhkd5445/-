@@ -51,7 +51,7 @@ class EventTypeValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'type_reason'):engine.publish_event(state,bad)
         self.assertEqual(state,before)
         published=engine.publish_event(state,event);record=published['events'][event['id']]
-        self.assertEqual(record['type_validation_version'],1)
+        self.assertEqual(record['type_validation_version'],self.validator.VERSION)
         self.assertEqual(record['stakeholder_review'],event['stakeholder_review'])
         self.assertEqual(record['type_reason'],event['type_reason'])
         broken=copy.deepcopy(record);broken.pop('type_reason')

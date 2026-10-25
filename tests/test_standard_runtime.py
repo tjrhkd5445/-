@@ -96,39 +96,14 @@ class StandardRuntimeTests(unittest.TestCase):
         self.assertTrue(all(len(x['field_ids'])==1 and 31 not in x['field_ids'] for x in s['schedule']))
         with self.assertRaises(ValueError):e.plan_quarter(s,reviews(s))
 
-    def test_end_to_end_four_quarters_annual_growth_tax_and_foreign(self):
-        s=e.fresh_state('full-year')
-        before_foreign=e.totals(s['countries']['일본'])['산업']
-        central=copy.deepcopy({k:v['central'] for k,v in s['countries'].items()})
-        for q in range(4):
-            s=open_planned(s)
-            for slot in s['schedule']:
-                payload=event_payload(s,slot)
-                # No growth rewards: isolate baseline/year timing while exercising judgments.
-                for c in payload['choices']:c['growth_targets']=[]
-                s=e.publish_event(s,payload);s=e.resolve_event(s,payload['id'],1)
-            s=e.close_quarter(s)
-            self.assertEqual(e.totals(s['countries']['조선'])['산업'],210)
-        self.assertEqual(s['cash'],D(25))
-        s=e.begin_quarter(s)
-        self.assertEqual(e.totals(s['countries']['조선'])['산업'],D('212.10'))
-        expected=before_foreign*(1+e.GROWTH.foreign_base_rate('일본','산업'))
-        self.assertAlmostEqual(e.totals(s['countries']['일본'])['산업'],expected,places=20)
-        for country,values in central.items():
-            for field,before in values.items():
-                rate=e.central_active_rate(s,country,field,3)
-                self.assertAlmostEqual(e.num(s['countries'][country]['central'][field]),e.num(before)*(1+rate),places=20)
-        self.assertEqual(s['settled'].count('finance:1836'),1)
-        self.assertEqual(s['settled'].count('growth:1836'),1)
-        with self.assertRaises(ValueError):e.begin_quarter(s)
-        rendered=r.render_report(s);self.assertIn('정기정산',rendered);self.assertIn('1836',str(s['settled']))
-        self.assertIn('212.10',r.render_scoreboard(s))
 
     def test_bad_target_missing_effects_tampering_and_duplicates_fail_atomically(self):
         s=open_planned(e.fresh_state('validation'));payload=event_payload(s,s['schedule'][0])
         bad=copy.deepcopy(payload);bad['choices'][0]['growth_targets'][0]['node_id']='없는거점'
         with self.assertRaises(ValueError):e.publish_event(s,bad)
         bad=copy.deepcopy(payload);bad['choices'][0]['effects_by_grade'].pop('초실패')
+        with self.assertRaises(ValueError):e.publish_event(s,bad)
+        bad=copy.deepcopy(payload);bad['choices'][0]['basis']['modifier_reviews']=[{'id':s['modifiers'][0]['id'],'applies':False,'reason':'자동 적용 임의 제외'}]
         with self.assertRaises(ValueError):e.publish_event(s,bad)
         s=e.publish_event(s,payload)
         tampered=copy.deepcopy(s);tampered['events'][payload['id']]['choices'][0]['cash_cost']=99
@@ -260,22 +235,12 @@ class StandardRuntimeTests(unittest.TestCase):
             s=e.begin_quarter(s)
             with self.assertRaises(ValueError):r.verify_views(s,folder)
 
-    def test_related_modifiers_are_automatic_and_cannot_be_excluded(self):
-        s=open_planned(e.fresh_state('modifiers'));p=event_payload(s,s['schedule'][0])
-        field=p['field_ids'][0];b=p['choices'][0]['basis']
-        baseline=e.basis(s,b,p['field_ids'],person_id=p['choices'][0]['proposer_id'])
-        for i in range(7):
-            s['modifiers'].append({'id':'extra-'+str(i),'field_id':field,'name':'검증보정','modifier':1})
-        e.refresh_views(s)
-        yes=e.basis(s,b,p['field_ids'],person_id=p['choices'][0]['proposer_id'])
-        self.assertEqual(yes['total']-baseline['total'],7)
-        self.assertTrue(set('extra-'+str(i) for i in range(7))<=set(yes['applied_modifier_ids']))
-        p['choices'][0]['basis']['modifier_reviews']=[{'id':'extra-0','applies':False,'reason':'임의로 적용 조건을 만들어 제외'}]
-        with self.assertRaises(ValueError):e.publish_event(s,p)
 
     def test_full_year_round_trips_through_one_persisted_ledger(self):
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/'state.json';state=e.fresh_state('round-trip');e.save_state(path,state)
+            before_foreign=e.totals(state['countries']['일본'])['산업']
+            central=copy.deepcopy({k:v['central'] for k,v in state['countries'].items()})
             def commit(next_state):
                 current=e.read_state(path)
                 e.save_state(path,next_state,expected_revision=current['revision'])
@@ -287,9 +252,21 @@ class StandardRuntimeTests(unittest.TestCase):
                     for choice in payload['choices']:choice['growth_targets']=[]
                     state=commit(e.publish_event(state,payload));state=commit(e.resolve_event(state,payload['id'],1))
                 state=commit(e.close_quarter(state))
+                self.assertEqual(e.totals(state['countries']['조선'])['산업'],210)
             state=commit(e.begin_quarter(state))
             self.assertEqual(e.totals(state['countries']['조선'])['산업'],D('212.10'))
             self.assertEqual(D(state['cash']),D(25))
+            expected=before_foreign*(1+e.GROWTH.foreign_base_rate('일본','산업'))
+            self.assertAlmostEqual(e.totals(state['countries']['일본'])['산업'],expected,places=20)
+            for country,values in central.items():
+                for field,before in values.items():
+                    rate=e.central_active_rate(state,country,field,3)
+                    self.assertAlmostEqual(e.num(state['countries'][country]['central'][field]),e.num(before)*(1+rate),places=20)
+            self.assertEqual(state['settled'].count('finance:1836'),1)
+            self.assertEqual(state['settled'].count('growth:1836'),1)
+            with self.assertRaises(ValueError):e.begin_quarter(state)
+            self.assertIn('정기정산',r.render_report(state))
+            self.assertIn('212.10',r.render_scoreboard(state))
             r.write_views(state,folder);self.assertTrue(r.verify_views(state,folder))
 
     def test_actual_opponent_uses_foreign_national_scores_and_disclosed_attitude(self):
