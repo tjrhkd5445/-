@@ -411,6 +411,13 @@ def plan_quarter(state,reviews):
                 require(len(fields)==3 and len(set(fields))==3 and all(i in LINKS.FIELDS and (i!=31 or s['aviation_introduced']) for i in fields),'요청 중앙분야 오류')
                 slots.append({'id':f'q{s["quarter_index"]}-requested-central','kind':'central','node_id':None,'field_ids':fields,'history_id':None,'player_request_id':request['id']})
                 central=True
+        for request in s.get('player_event_requests',[]):
+            if request.get('target_quarter')==s['quarter_index'] and request.get('regional_field_ids'):
+                node=request.get('node_id');fields=request['regional_field_ids']
+                require(node in domestic and node not in used and len(used)<3,'플레이어 지역요청과 역사/지역 슬롯 충돌')
+                require(len(fields)==3 and len(set(fields))==3 and all(i in LINKS.FIELDS and (i!=31 or s['aviation_introduced']) for i in fields),'요청 지역분야 오류')
+                slots.append({'id':f'q{s["quarter_index"]}-requested-regional-{len(used)+1}','kind':'regional','node_id':node,'field_ids':fields,'history_id':None,'player_request_id':request['id'],'requested_title':request['title']})
+                used.add(node)
         eligible=[i for i in LINKS.FIELDS if i!=31 or s['aviation_introduced']]
         rng=random.Random(digest([s['seed'],'fields',s['quarter_index']]))
         order=list(domestic)
