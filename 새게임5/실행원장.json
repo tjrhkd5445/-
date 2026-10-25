@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 156,
+  "revision": 157,
   "quarter_index": 7,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -12003,6 +12003,11 @@
       "id": "transfer-jemulpo-experience-to-public-consultation",
       "quarter": 7,
       "revision": 156
+    },
+    {
+      "id": "prepare-special2-materials-and-summon-han",
+      "quarter": 7,
+      "revision": 157
     }
   ],
   "settlements": [],
@@ -15805,7 +15810,61 @@
       "speech": "특별조사단 결과에 따라 김서령 처벌이 결정되었다는 전하의 확정을 사건 전제로 기록하옵니다. 안동김씨파가 집행에 대항하옵니다. 처벌 수위·집행 방식·비용·효과·판정보정은 전하의 자유행동 뒤 검수하며, 지금 해임·형벌 집행이나 파벌 수치 변경을 하지 않사옵니다.",
       "status": "awaiting_player_free_action",
       "choices": [],
-      "opponent_name": "처벌 집행에 대항하는 안동김씨파"
+      "opponent_name": "처벌 집행에 대항하는 안동김씨파",
+      "case_context": {
+        "prepared_at_quarter": 7,
+        "preparation_status": "역할극 내 자료 준비·미공개·미판정",
+        "public_evidence_bundle": [
+          {
+            "id": "letter",
+            "claim": "김서령이 견본 반출을 지시했다는 서신",
+            "status": "역할극 소품 준비",
+            "truth_status": "사용자 지시로 꾸민 서신·진정한 지시 증거가 아님",
+            "text": "본문·필체·인장·제작 방법은 작성하지 않음"
+          },
+          {
+            "id": "carrier-testimony",
+            "claim": "운반인의 견본 운반·반입 관련 진술",
+            "status": "기존 역할극 설정의 진술 준비",
+            "truth_status": "사용자 설정상 매수된 운반인·독립된 신빙성 입증으로 간주하지 않음"
+          },
+          {
+            "id": "samples-at-house",
+            "claim": "김서령의 집에서 견본이 발견됨",
+            "status": "기존 발견 정황을 자료로 정리",
+            "truth_status": "발견 사실과 별개로 사용자 역할극 설정상 심어진 견본·사주를 자동 입증하지 않음"
+          },
+          {
+            "id": "quantity-ledger",
+            "claim": "공방 견본 수량의 불일치",
+            "status": "기존 조사 설정의 장부 자료 정리",
+            "truth_status": "수량 불일치는 반출 정황이며 김서령의 사주를 단독 입증하지 않음"
+          }
+        ],
+        "rebuttal_materials": {
+          "items": [
+            "실제 발송·인수 기록",
+            "김서령 집의 출입·물품 수령 기록",
+            "관청 원본 지시·보고",
+            "공작에 관여하지 않은 사람의 진술"
+          ],
+          "status": "자료별 실제 내용·추가 확보 여부 미확정",
+          "use": "김서령 해명에 대한 정치적 반박 논거로 검토. 기록 부재를 은밀한 지시라는 의혹으로 공격하려는 방침이며 새로운 독립 증거가 아님"
+        },
+        "private_context": "국왕·감사원장 측 비공개 공작과 공개 제시 주장을 구분한다. 조작 사실은 민서하·김서령·한도연에게 자동 공유하지 않는다.",
+        "yoon_chaeryeong_status": "사용자 확정: 윤채령 방면·이번 핵심 증언자는 운반인",
+        "constraints": [
+          "추가 범죄·서신 진정성·유죄 입증을 자동 확정하지 않음",
+          "별도 고정 증거 보정 없음·사용자 요청 역량은 판정 전 별도 검토",
+          "처벌 수위·공개 공세·수치 효과·판정은 자유행동 확정 후 별도 처리"
+        ]
+      },
+      "audience_scene": {
+        "time": "감사원장과의 하루 전 비공개 대화에 이어",
+        "summoned_person_id": "person-00-prime-minister-1",
+        "purpose": "풍양조씨파 수장 한도연 총리대신 독대 대기",
+        "briefing_given": false
+      }
     }
   ],
   "project_types_version": 1,
