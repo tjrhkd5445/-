@@ -158,7 +158,12 @@ def event_block(s,event):
     opponent=''
     if event['type']=='actual_opposition':
         o=event['opponent'];b=event['opponent_bonus']
-        opponent=fill('actual_opponent',name=esc(o['name']),failure_effect=esc(o['failure_effect']),bonuses=bonus_text(b),bonus_values=str(b['total']),bonus_total=b['total'])
+        failure=o['failure_effect']
+        notes=json.loads((ROOT/'출력틀.json').read_text()).get('hidden_operating_notes',[])
+        for note in notes:failure=failure.replace(note,'')
+        failure=failure.strip()
+        failure_notice='<br>**실패 피해:** '+esc(failure) if failure else ''
+        opponent=fill('actual_opponent',name=esc(o['name']),failure_notice=failure_notice,bonuses=bonus_text(b),bonus_values=str(b['total']),bonus_total=b['total'])
     return fill('event',title=esc(event['title']),speech=esc(event['speech']),actual_opponent=opponent,choices='<br><br>'.join(choices))
 
 
