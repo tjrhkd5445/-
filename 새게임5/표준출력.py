@@ -43,7 +43,16 @@ def bonus_text(b, *, bold=False):
         return re.sub(r' \[(?:joseon[0-9]+-modifier-[0-9]+|[^\[\]\r\n]*:component)\]$','',key)
     def value(v):return '**'+f'{int(v):+d}'+'**' if bold else f'{int(v):+d}'
     total='**'+f'{b["total"]:+d}'+'**' if bold else str(b['total'])
-    return ' + '.join(esc(label(k))+' '+value(v) for k,v in b['parts'].items())+' = '+total
+    parts=dict(b['parts'])
+    # 과거 저장값도 합계는 유지하고 출처 분야 역량 하나로 표시한다.
+    automatic=set(b.get('automatic_modifier_ids',[]))
+    keys=[k for k in parts if any(k.endswith(' ['+ident+']') for ident in automatic)]
+    if keys and b.get('source_field_id') is not None:
+        fields={f['id']:f['name'] for f in json.loads((ROOT/'사건분야.json').read_text())['fields']}
+        aggregate=sum(parts.pop(k) for k in keys)
+        name=fields[b['source_field_id']]+' 역량'
+        parts[name]=parts.get(name,0)+aggregate
+    return ' + '.join(esc(label(k))+' '+value(v) for k,v in parts.items())+' = '+total
 
 
 def quarter_label(index):return str(1836+index//4)+'년 '+str(index%4+1)+'분기'
@@ -263,16 +272,10 @@ def render_growth_status(s):
 
 def render_modifiers(s):
     fields=json.loads((ROOT/'사건분야.json').read_text())['fields']
-    lines=['# 보정치 — 현재 등록 현황\n','긍정 1개당 +1, 부정 1개당 −1. 분야 경험은 해당 분야에 조건 없이 자동 적용하고, 출처 분야 등록 보정은 자동 합산하며 분야 밖 항목만 플레이어 명시 요청에 따라 관련성을 검토한다. 요약과 개별 항목을 중복 합산하지 않는다.\n']
+    lines=['# 역량 — 32개 분야 현재 집계\n','긍정 1개당 +1, 부정 1개당 −1. 분야 경험은 해당 분야에 조건 없이 자동 적용하고, 출처 분야 등록 보정은 자동 합산하며 분야 밖 항목만 플레이어 명시 요청에 따라 관련성을 검토한다. 요약과 개별 항목을 중복 합산하지 않는다.\n']
     rows=[]
-    for field in fields:
-        items=[m for m in s['modifiers'] if m['field_id']==field['id']]
-        positive=sum(m['modifier']>0 for m in items);negative=sum(m['modifier']<0 for m in items)
-        rows.append([field['name'],positive,negative,f'{sum(m["modifier"] for m in items):+d}'])
-        lines.append('## '+esc(field['name'])+'\n')
-        for m in items:
-            lines.append('### '+esc(m['name'])+f' ({m["modifier"]:+d})\n\n'+ '\n'.join('- '+label+': '+esc('조건 없음·해당 분야 전체 자동 적용' if key=='condition' and m.get('kind')=='field_experience' else m.get(key,'—')) for label,key in [('적용 업무','scope'),('적용 조건','condition'),('중복 방지','no_double_counting'),('등록 상태','status'),('출처','source')])+'\n')
-        if not items:lines.append('등록 보정치 없음.\n')
+    for row in s['field_capacities']['조선'].values():
+        rows.append([row['name'],row['positive'],row['negative'],f"{row['total']:+d}"])
     reservations=s.get('facility_modifier_reservations',[])
     if reservations:
         lines.append('## 시설 보정 예약\n\n완공 성공 후 해당 분야 판정에 자동 적용한다. 건설 중에는 합산하지 않는다.\n')
