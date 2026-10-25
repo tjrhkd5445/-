@@ -14,6 +14,10 @@ class SingleActualOppositionTests(unittest.TestCase):
   for key in ('status','quarter','rules_hash','disclosure_hash','bonuses','opponent_bonus','completion_bonuses'):self.event.pop(key,None)
   for c in self.event['choices']:
    for key in ('economy_multiplier','base_cash_cost','disclosure'):c.pop(key,None)
+  self.event['speech']='별도의 조사기구 설치를 청하옵니다.'
+  self.event['result_speech']={g:'설치안의 처리 결과를 아뢰옵니다.' for g in self.m.GRADES}
+  for c in self.event['choices']:
+   c['speech']='조사기구를 구성해 기록을 살피겠사옵니다.'
   self.state=self.m.begin_quarter(self.m.fresh_state('single-opposition-test'));self.state['cash']=10
   self.state['schedule']=[{'id':event['slot_id'],'field_ids':event['field_ids']}]
  def test_single_choice_publishes_and_invalid_number_is_rejected(self):

@@ -636,6 +636,7 @@ def disclose_choice(s,c):
 
 def publish_event(state,event):
     def action(s):
+        dialogue=dependency('대사검수');dialogue.validate_event(event)
         require(s['phase']=='open' and s['schedule'],'편성 후 사건 공개 가능')
         require(event['id'] not in s['events'],'사건ID 중복')
         slot=next((r for r in s['schedule'] if r['id']==event['slot_id']),None)
@@ -650,6 +651,7 @@ def publish_event(state,event):
         require(choices[0]['proposer_id']==event['reporter_id'],'1번은 보고자 본인 제안')
         require(len({c['proposer_id'] for c in choices})==len(choices),'서로 다른 제안자 필요')
         record=copy.deepcopy(event);record['quarter']=s['quarter_index'];record['status']='published'
+        record['dialogue_validation_version']=dialogue.VERSION
         require(set(event['result_speech'])==set(GRADES) and all(text(v) for v in event['result_speech'].values()),'등급별 결과 대사 누락')
         record['rules_hash']=rules_hash()
         record['bonuses']={};record['completion_bonuses']={}
