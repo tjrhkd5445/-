@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 65,
+  "revision": 66,
   "quarter_index": 3,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -1289,7 +1289,7 @@
       }
     }
   },
-  "cash": "2.00",
+  "cash": "1.00",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -1311,8 +1311,8 @@
   },
   "factions": {
     "왕권파": "24",
-    "안동김씨파": "42",
-    "풍양조씨파": "34"
+    "안동김씨파": "44",
+    "풍양조씨파": "32"
   },
   "people": {
     "person-00-prime-minister-1": {
@@ -2254,6 +2254,21 @@
       "modifier": -1
     },
     {
+      "id": "1836q4-event-2:component",
+      "field_id": 6,
+      "field_name": "구휼·사회보장",
+      "sign": "positive",
+      "name": "기존 구휼 창구의 배분·이의절차 정리 경험",
+      "kind": "field_experience",
+      "country": "조선",
+      "scope": "구휼·사회보장 분야 전체",
+      "condition": null,
+      "no_double_counting": "동일 결과ID 중복등록/자동적용과명시적용 중복가산 금지",
+      "modifier": 1,
+      "status": "실제 초등급 결과 등록",
+      "source": "1836q4-event-2"
+    },
+    {
       "id": "1836q4-event-5:component",
       "field_id": 16,
       "field_name": "산업·자원·에너지",
@@ -2353,11 +2368,21 @@
       "country": "조선"
     },
     {
+      "source_id": "1836q4-q3-slot-1-3",
+      "node_id": "joseon-node-01",
+      "field": "산업",
+      "scope": "node",
+      "annual_pp": "0.7400",
+      "start": 4,
+      "end": 44,
+      "country": "조선"
+    },
+    {
       "source_id": "1836q4-q3-slot-2-1",
       "node_id": "joseon-node-02",
       "field": "민심",
       "scope": "node",
-      "annual_pp": "1.087500",
+      "annual_pp": "1.897500",
       "start": 4,
       "end": 44,
       "country": "조선"
@@ -10637,15 +10662,21 @@
               "상업"
             ],
             "attitude_countries": [],
-            "policy_id": "1836q4-q3-slot-1-3",
-            "capacity_reviews": [
+            "modifier_reviews": [
               {
-                "field_id": 1,
-                "request_id": "q4-capacity-1-1",
+                "id": "joseon1836-modifier-01",
+                "request_id": "q4-player-1-joseon1836-modifier-01",
                 "applies": true,
-                "reason": "사용자가 관청 지원 또는 기존 기록의 집계·정리 활용을 명시함. 역량 단위로 관련성 인정."
+                "reason": "플레이어가 관청의 실제 집행·지원 경로를 명시함"
+              },
+              {
+                "id": "joseon1836-modifier-09",
+                "request_id": "q4-player-1-joseon1836-modifier-09",
+                "applies": false,
+                "reason": "임명·감찰·인사개편 또는 세도 가문의 구체적 인사 개입이 공개된 사건이 아님"
               }
-            ]
+            ],
+            "policy_id": "1836q4-q3-slot-1-3"
           },
           "growth_targets": [
             {
@@ -10807,21 +10838,21 @@
             "조선 상업": 4,
             "안동김씨파": 3,
             "산업·자원·에너지 역량": 0,
-            "행정운영 역량": 0
+            "관찰사·감영의 행정망 [joseon1836-modifier-01]": 1
           },
-          "excluded": [],
-          "total": 10,
+          "excluded": [
+            "세도 가문의 인사 개입: 임명·감찰·인사개편 또는 세도 가문의 구체적 인사 개입이 공개된 사건이 아님"
+          ],
+          "total": 11,
           "source_field_id": 16,
           "automatic_modifier_ids": [],
-          "applied_modifier_ids": [],
-          "applied_capacity_field_ids": [
-            1,
-            16
+          "applied_modifier_ids": [
+            "joseon1836-modifier-01"
           ]
         }
       },
       "completion_bonuses": {},
-      "disclosure_hash": "5c603bb4e3069e0a73040897f1a0e3fd20cd5054accab8987356e1d1533f4ca7"
+      "disclosure_hash": "f31a29210dbdba14a413bc0f29fc2d36b3e94eb9c44321e6f561f774af2dbeac"
     },
     "1836q4-event-2": {
       "id": "1836q4-event-2",
@@ -10859,21 +10890,33 @@
               "농림수산"
             ],
             "attitude_countries": [],
-            "policy_id": "1836q4-q3-slot-2-1",
-            "capacity_reviews": [
+            "modifier_reviews": [
               {
-                "field_id": 1,
-                "request_id": "q4-capacity-2-1",
+                "id": "joseon1836-modifier-01",
+                "request_id": "q4-player-2-joseon1836-modifier-01",
                 "applies": true,
-                "reason": "사용자가 관청 지원 또는 기존 기록의 집계·정리 활용을 명시함. 역량 단위로 관련성 인정."
+                "reason": "플레이어가 관청의 실제 집행·지원 경로를 명시함"
               },
               {
-                "field_id": 13,
-                "request_id": "q4-capacity-2-13",
+                "id": "joseon1836-modifier-02",
+                "request_id": "q4-player-2-joseon1836-modifier-02",
                 "applies": true,
-                "reason": "사용자가 관청 지원 또는 기존 기록의 집계·정리 활용을 명시함. 역량 단위로 관련성 인정."
+                "reason": "구휼 배분·이의 절차와 기존 장부의 대조를 플레이어가 명시함"
+              },
+              {
+                "id": "joseon1836-modifier-09",
+                "request_id": "q4-player-2-joseon1836-modifier-09",
+                "applies": false,
+                "reason": "임명·감찰·인사개편 또는 세도 가문의 구체적 인사 개입이 공개된 사건이 아님"
+              },
+              {
+                "id": "joseon1836-modifier-11",
+                "request_id": "q4-player-2-joseon1836-modifier-11",
+                "applies": false,
+                "reason": "해당 장부의 누락·시차·오류가 확인되지 않음"
               }
-            ]
+            ],
+            "policy_id": "1836q4-q3-slot-2-1"
           },
           "growth_targets": [
             {
@@ -11268,18 +11311,19 @@
             "조선 농림수산": 5,
             "왕권파": 2,
             "구휼·사회보장 역량": 0,
-            "행정운영 역량": 0,
-            "통계·정책평가 역량": 0
+            "관찰사·감영의 행정망 [joseon1836-modifier-01]": 1,
+            "양안·호적 등 기존 장부 [joseon1836-modifier-02]": 1
           },
-          "excluded": [],
-          "total": 11,
+          "excluded": [
+            "세도 가문의 인사 개입: 임명·감찰·인사개편 또는 세도 가문의 구체적 인사 개입이 공개된 사건이 아님",
+            "장부의 누락·현실 불일치: 해당 장부의 누락·시차·오류가 확인되지 않음"
+          ],
+          "total": 13,
           "source_field_id": 6,
           "automatic_modifier_ids": [],
-          "applied_modifier_ids": [],
-          "applied_capacity_field_ids": [
-            1,
-            6,
-            13
+          "applied_modifier_ids": [
+            "joseon1836-modifier-01",
+            "joseon1836-modifier-02"
           ]
         },
         "2": {
@@ -11318,7 +11362,7 @@
         }
       },
       "completion_bonuses": {},
-      "disclosure_hash": "b3a2ee58b91806df377af2c633e3b6759b4318bade41e6122ccecca43a31b6f7"
+      "disclosure_hash": "ec6a18611bbdab8db534087f6c4d819faf86c60b3803e28fe959d94d8b9719f1"
     },
     "1836q4-event-3": {
       "id": "1836q4-event-3",
@@ -11356,21 +11400,33 @@
               "민심"
             ],
             "attitude_countries": [],
-            "policy_id": "1836q4-q3-slot-3-1",
-            "capacity_reviews": [
+            "modifier_reviews": [
               {
-                "field_id": 1,
-                "request_id": "q4-capacity-3-1",
+                "id": "joseon1836-modifier-01",
+                "request_id": "q4-player-3-joseon1836-modifier-01",
                 "applies": true,
-                "reason": "사용자가 관청 지원 또는 기존 기록의 집계·정리 활용을 명시함. 역량 단위로 관련성 인정."
+                "reason": "플레이어가 관청의 실제 집행·지원 경로를 명시함"
               },
               {
-                "field_id": 13,
-                "request_id": "q4-capacity-3-13",
-                "applies": true,
-                "reason": "사용자가 관청 지원 또는 기존 기록의 집계·정리 활용을 명시함. 역량 단위로 관련성 인정."
+                "id": "joseon1836-modifier-02",
+                "request_id": "q4-player-3-joseon1836-modifier-02",
+                "applies": false,
+                "reason": "등록 항목은 토지·호구·부담 조사용 양안·호적이며, 요청한 신고·인계 기록 또는 운송 인계 순서와 직접 연결되는 등록 역량은 없음"
+              },
+              {
+                "id": "joseon1836-modifier-09",
+                "request_id": "q4-player-3-joseon1836-modifier-09",
+                "applies": false,
+                "reason": "임명·감찰·인사개편 또는 세도 가문의 구체적 인사 개입이 공개된 사건이 아님"
+              },
+              {
+                "id": "joseon1836-modifier-11",
+                "request_id": "q4-player-3-joseon1836-modifier-11",
+                "applies": false,
+                "reason": "대상 기록의 누락·시차·오류가 확인되지 않음"
               }
-            ]
+            ],
+            "policy_id": "1836q4-q3-slot-3-1"
           },
           "growth_targets": [
             {
@@ -11765,18 +11821,18 @@
             "조선 민심": 4,
             "풍양조씨파": 3,
             "치안·수사 역량": 0,
-            "행정운영 역량": 0,
-            "통계·정책평가 역량": 0
+            "관찰사·감영의 행정망 [joseon1836-modifier-01]": 1
           },
-          "excluded": [],
-          "total": 11,
+          "excluded": [
+            "양안·호적 등 기존 장부: 등록 항목은 토지·호구·부담 조사용 양안·호적이며, 요청한 신고·인계 기록 또는 운송 인계 순서와 직접 연결되는 등록 역량은 없음",
+            "세도 가문의 인사 개입: 임명·감찰·인사개편 또는 세도 가문의 구체적 인사 개입이 공개된 사건이 아님",
+            "장부의 누락·현실 불일치: 대상 기록의 누락·시차·오류가 확인되지 않음"
+          ],
+          "total": 12,
           "source_field_id": 4,
           "automatic_modifier_ids": [],
-          "applied_modifier_ids": [],
-          "applied_capacity_field_ids": [
-            1,
-            4,
-            13
+          "applied_modifier_ids": [
+            "joseon1836-modifier-01"
           ]
         },
         "2": {
@@ -11805,7 +11861,7 @@
         }
       },
       "completion_bonuses": {},
-      "disclosure_hash": "c5e3ab4eb9605ef6182073d6f7ba752b9bca9aa4a367670aedc31e2ca74e4ede"
+      "disclosure_hash": "69e53e0bc50f492313cb36501b5880c2e8e12d98dd19d32d7a649cda389d1848"
     },
     "1836q4-event-4": {
       "id": "1836q4-event-4",
@@ -11843,21 +11899,33 @@
               "상업"
             ],
             "attitude_countries": [],
-            "policy_id": "1836q4-q3-slot-4-1",
-            "capacity_reviews": [
+            "modifier_reviews": [
               {
-                "field_id": 1,
-                "request_id": "q4-capacity-4-1",
+                "id": "joseon1836-modifier-01",
+                "request_id": "q4-player-4-joseon1836-modifier-01",
                 "applies": true,
-                "reason": "사용자가 관청 지원 또는 기존 기록의 집계·정리 활용을 명시함. 역량 단위로 관련성 인정."
+                "reason": "플레이어가 관청의 실제 집행·지원 경로를 명시함"
               },
               {
-                "field_id": 13,
-                "request_id": "q4-capacity-4-13",
-                "applies": true,
-                "reason": "사용자가 관청 지원 또는 기존 기록의 집계·정리 활용을 명시함. 역량 단위로 관련성 인정."
+                "id": "joseon1836-modifier-02",
+                "request_id": "q4-player-4-joseon1836-modifier-02",
+                "applies": false,
+                "reason": "등록 항목은 토지·호구·부담 조사용 양안·호적이며, 요청한 신고·인계 기록 또는 운송 인계 순서와 직접 연결되는 등록 역량은 없음"
+              },
+              {
+                "id": "joseon1836-modifier-09",
+                "request_id": "q4-player-4-joseon1836-modifier-09",
+                "applies": false,
+                "reason": "임명·감찰·인사개편 또는 세도 가문의 구체적 인사 개입이 공개된 사건이 아님"
+              },
+              {
+                "id": "joseon1836-modifier-11",
+                "request_id": "q4-player-4-joseon1836-modifier-11",
+                "applies": false,
+                "reason": "대상 기록의 누락·시차·오류가 확인되지 않음"
               }
-            ]
+            ],
+            "policy_id": "1836q4-q3-slot-4-1"
           },
           "growth_targets": [
             {
@@ -12253,22 +12321,21 @@
             "조선 상업": 4,
             "왕권파": 2,
             "교통·물류 역량": 1,
-            "행정운영 역량": 0,
-            "통계·정책평가 역량": 0
+            "관찰사·감영의 행정망 [joseon1836-modifier-01]": 1
           },
-          "excluded": [],
-          "total": 11,
+          "excluded": [
+            "양안·호적 등 기존 장부: 등록 항목은 토지·호구·부담 조사용 양안·호적이며, 요청한 신고·인계 기록 또는 운송 인계 순서와 직접 연결되는 등록 역량은 없음",
+            "세도 가문의 인사 개입: 임명·감찰·인사개편 또는 세도 가문의 구체적 인사 개입이 공개된 사건이 아님",
+            "장부의 누락·현실 불일치: 대상 기록의 누락·시차·오류가 확인되지 않음"
+          ],
+          "total": 12,
           "source_field_id": 17,
           "automatic_modifier_ids": [
             "joseon1836-modifier-05"
           ],
           "applied_modifier_ids": [
+            "joseon1836-modifier-01",
             "joseon1836-modifier-05"
-          ],
-          "applied_capacity_field_ids": [
-            1,
-            13,
-            17
           ]
         },
         "2": {
@@ -12310,7 +12377,7 @@
         }
       },
       "completion_bonuses": {},
-      "disclosure_hash": "e0a95c21106ac70524db2489e1513671818c7835673bd7861a099f440d75af5a"
+      "disclosure_hash": "7aab829ed9b27384d32e74fc7aa20212e17d2f0a24cd9db2c70af691e8d5865e"
     },
     "1836q4-event-5": {
       "id": "1836q4-event-5",
@@ -42467,14 +42534,14 @@
     {
       "opportunity_id": "1836q4-event-1:immediate",
       "quarter": 3,
-      "grade": "실패",
+      "grade": "성공",
       "stage": "immediate",
       "targets": [
         {
           "country": "조선",
           "scope": "node",
-          "score": "상업",
-          "reason": "기존 공방 거래 분쟁의 이의접수와 심리 절차를 정리하여 상인의 거래 신뢰를 높이겠사옵니다.",
+          "score": "산업",
+          "reason": "대공방 건설사업과 별개인 기존 민간 공방의 도구·자재 관리를 정리해 산업 기반을 다지겠사옵니다.",
           "node_id": "joseon-node-01"
         }
       ]
@@ -42482,7 +42549,7 @@
     {
       "opportunity_id": "1836q4-event-2:immediate",
       "quarter": 3,
-      "grade": "대성공",
+      "grade": "초성공",
       "stage": "immediate",
       "targets": [
         {
@@ -43953,6 +44020,11 @@
       "id": "resolve:1836q4-event-5",
       "quarter": 3,
       "revision": 65
+    },
+    {
+      "id": "user-restore-revision60-and-preserve-special-super-success",
+      "quarter": 3,
+      "revision": 66
     }
   ],
   "settlements": [
@@ -45231,13 +45303,13 @@
       "quarter": 3,
       "reporter_id": "person-36-local-administration-inspector-ryu-jeongmin-37",
       "title": "한성 · 관청 업무와 공방 지원의 정비",
-      "speech": "한성 · 관청 업무와 공방 지원의 정비의 실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+      "speech": "한성 · 관청 업무와 공방 지원의 정비의 성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
       "choice": 3,
-      "adopted": 2,
-      "grade": "실패",
+      "adopted": 3,
+      "grade": "성공",
       "player_die": 7,
-      "player_bonus": 10,
-      "player_final": 17,
+      "player_bonus": 11,
+      "player_final": 18,
       "adjustment": 0,
       "opponent": {
         "choice": 2,
@@ -45260,23 +45332,23 @@
         }
       ],
       "opponent_name": "강혜원",
-      "margin": -1,
+      "margin": 0,
       "bonuses": {
         "parts": {
           "조선 산업": 3,
           "조선 상업": 4,
           "안동김씨파": 3,
           "산업·자원·에너지 역량": 0,
-          "행정운영 역량": 0
+          "관찰사·감영의 행정망 [joseon1836-modifier-01]": 1
         },
-        "excluded": [],
-        "total": 10,
+        "excluded": [
+          "세도 가문의 인사 개입: 임명·감찰·인사개편 또는 세도 가문의 구체적 인사 개입이 공개된 사건이 아님"
+        ],
+        "total": 11,
         "source_field_id": 16,
         "automatic_modifier_ids": [],
-        "applied_modifier_ids": [],
-        "applied_capacity_field_ids": [
-          1,
-          16
+        "applied_modifier_ids": [
+          "joseon1836-modifier-01"
         ]
       },
       "opponent_bonuses": {
@@ -45292,22 +45364,29 @@
         "applied_modifier_ids": []
       },
       "cash_before": "5.00",
-      "cash_after": "5.00",
+      "cash_after": "4.00",
       "extra_budget": 0,
       "extra_budget_cost": "0.00",
       "changes": [
         {
+          "label": "조선 한성 산업 연성장 보정",
+          "annual_pp": "0.7400",
+          "start": 4,
+          "end": 44,
+          "reward_die": null
+        },
+        {
           "label": "파벌 이전",
-          "from": "안동김씨파",
-          "to": "풍양조씨파",
+          "from": "풍양조씨파",
+          "to": "안동김씨파",
           "amount": "1",
           "faction_before": {
-            "안동김씨파": "45",
-            "풍양조씨파": "34"
+            "풍양조씨파": "34",
+            "안동김씨파": "45"
           },
           "faction_after": {
-            "안동김씨파": "44",
-            "풍양조씨파": "35"
+            "풍양조씨파": "33",
+            "안동김씨파": "46"
           }
         }
       ],
@@ -45319,13 +45398,13 @@
       "quarter": 3,
       "reporter_id": "person-40-princess-lee-myeonghui-41",
       "title": "경기도 · 구휼 창구와 관청 집행·군역 업무",
-      "speech": "경기도 · 구휼 창구와 관청 집행·군역 업무의 대성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+      "speech": "경기도 · 구휼 창구와 관청 집행·군역 업무의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
       "choice": 1,
       "adopted": 1,
-      "grade": "대성공",
+      "grade": "초성공",
       "player_die": 10,
-      "player_bonus": 11,
-      "player_final": 21,
+      "player_bonus": 13,
+      "player_final": 23,
       "adjustment": 0,
       "opponent": {
         "choice": 3,
@@ -45348,25 +45427,26 @@
         }
       ],
       "opponent_name": "정유진",
-      "margin": 7,
+      "margin": 9,
       "bonuses": {
         "parts": {
           "조선 민심": 4,
           "조선 농림수산": 5,
           "왕권파": 2,
           "구휼·사회보장 역량": 0,
-          "행정운영 역량": 0,
-          "통계·정책평가 역량": 0
+          "관찰사·감영의 행정망 [joseon1836-modifier-01]": 1,
+          "양안·호적 등 기존 장부 [joseon1836-modifier-02]": 1
         },
-        "excluded": [],
-        "total": 11,
+        "excluded": [
+          "세도 가문의 인사 개입: 임명·감찰·인사개편 또는 세도 가문의 구체적 인사 개입이 공개된 사건이 아님",
+          "장부의 누락·현실 불일치: 해당 장부의 누락·시차·오류가 확인되지 않음"
+        ],
+        "total": 13,
         "source_field_id": 6,
         "automatic_modifier_ids": [],
-        "applied_modifier_ids": [],
-        "applied_capacity_field_ids": [
-          1,
-          6,
-          13
+        "applied_modifier_ids": [
+          "joseon1836-modifier-01",
+          "joseon1836-modifier-02"
         ]
       },
       "opponent_bonuses": {
@@ -45386,14 +45466,14 @@
           "joseon1836-modifier-12"
         ]
       },
-      "cash_before": "5.00",
-      "cash_after": "5.00",
+      "cash_before": "4.00",
+      "cash_after": "4.00",
       "extra_budget": 0,
       "extra_budget_cost": "0.00",
       "changes": [
         {
           "label": "조선 경기도 민심 연성장 보정",
-          "annual_pp": "1.087500",
+          "annual_pp": "1.897500",
           "start": 4,
           "end": 44,
           "reward_die": null
@@ -45404,13 +45484,22 @@
           "to": "왕권파",
           "amount": "1",
           "faction_before": {
-            "풍양조씨파": "35",
+            "풍양조씨파": "33",
             "왕권파": "21"
           },
           "faction_after": {
-            "풍양조씨파": "34",
+            "풍양조씨파": "32",
             "왕권파": "22"
           }
+        },
+        {
+          "label": "등록 보정치",
+          "name": "기존 구휼 창구의 배분·이의절차 정리 경험",
+          "modifier": 1,
+          "field_id": 6,
+          "field_name": "구휼·사회보장",
+          "before_summary": 0,
+          "after_summary": 1
         }
       ],
       "deferred": []
@@ -45426,8 +45515,8 @@
       "adopted": 1,
       "grade": "성공",
       "player_die": 10,
-      "player_bonus": 11,
-      "player_final": 21,
+      "player_bonus": 12,
+      "player_final": 22,
       "adjustment": 0,
       "opponent": {
         "choice": 2,
@@ -45450,25 +45539,25 @@
         }
       ],
       "opponent_name": "이태연",
-      "margin": 2,
+      "margin": 3,
       "bonuses": {
         "parts": {
           "조선 행정": 4,
           "조선 민심": 4,
           "풍양조씨파": 3,
           "치안·수사 역량": 0,
-          "행정운영 역량": 0,
-          "통계·정책평가 역량": 0
+          "관찰사·감영의 행정망 [joseon1836-modifier-01]": 1
         },
-        "excluded": [],
-        "total": 11,
+        "excluded": [
+          "양안·호적 등 기존 장부: 등록 항목은 토지·호구·부담 조사용 양안·호적이며, 요청한 신고·인계 기록 또는 운송 인계 순서와 직접 연결되는 등록 역량은 없음",
+          "세도 가문의 인사 개입: 임명·감찰·인사개편 또는 세도 가문의 구체적 인사 개입이 공개된 사건이 아님",
+          "장부의 누락·현실 불일치: 대상 기록의 누락·시차·오류가 확인되지 않음"
+        ],
+        "total": 12,
         "source_field_id": 4,
         "automatic_modifier_ids": [],
-        "applied_modifier_ids": [],
-        "applied_capacity_field_ids": [
-          1,
-          4,
-          13
+        "applied_modifier_ids": [
+          "joseon1836-modifier-01"
         ]
       },
       "opponent_bonuses": {
@@ -45483,8 +45572,8 @@
         "automatic_modifier_ids": [],
         "applied_modifier_ids": []
       },
-      "cash_before": "5.00",
-      "cash_after": "5.00",
+      "cash_before": "4.00",
+      "cash_after": "4.00",
       "extra_budget": 0,
       "extra_budget_cost": "0.00",
       "changes": [
@@ -45509,8 +45598,8 @@
       "adopted": 1,
       "grade": "대성공",
       "player_die": 6,
-      "player_bonus": 11,
-      "player_final": 17,
+      "player_bonus": 12,
+      "player_final": 18,
       "adjustment": 0,
       "opponent": {
         "choice": 2,
@@ -45533,29 +45622,28 @@
         }
       ],
       "opponent_name": "서복희",
-      "margin": 4,
+      "margin": 5,
       "bonuses": {
         "parts": {
           "조선 교통·통신": 4,
           "조선 상업": 4,
           "왕권파": 2,
           "교통·물류 역량": 1,
-          "행정운영 역량": 0,
-          "통계·정책평가 역량": 0
+          "관찰사·감영의 행정망 [joseon1836-modifier-01]": 1
         },
-        "excluded": [],
-        "total": 11,
+        "excluded": [
+          "양안·호적 등 기존 장부: 등록 항목은 토지·호구·부담 조사용 양안·호적이며, 요청한 신고·인계 기록 또는 운송 인계 순서와 직접 연결되는 등록 역량은 없음",
+          "세도 가문의 인사 개입: 임명·감찰·인사개편 또는 세도 가문의 구체적 인사 개입이 공개된 사건이 아님",
+          "장부의 누락·현실 불일치: 대상 기록의 누락·시차·오류가 확인되지 않음"
+        ],
+        "total": 12,
         "source_field_id": 17,
         "automatic_modifier_ids": [
           "joseon1836-modifier-05"
         ],
         "applied_modifier_ids": [
+          "joseon1836-modifier-01",
           "joseon1836-modifier-05"
-        ],
-        "applied_capacity_field_ids": [
-          1,
-          13,
-          17
         ]
       },
       "opponent_bonuses": {
@@ -45575,8 +45663,8 @@
           "joseon1836-modifier-13"
         ]
       },
-      "cash_before": "5.00",
-      "cash_after": "4.00",
+      "cash_before": "4.00",
+      "cash_after": "3.00",
       "extra_budget": 0,
       "extra_budget_cost": "0.00",
       "changes": [
@@ -45593,11 +45681,11 @@
           "to": "왕권파",
           "amount": "1",
           "faction_before": {
-            "안동김씨파": "44",
+            "안동김씨파": "46",
             "왕권파": "22"
           },
           "faction_after": {
-            "안동김씨파": "43",
+            "안동김씨파": "45",
             "왕권파": "23"
           }
         }
@@ -45671,8 +45759,8 @@
           16
         ]
       },
-      "cash_before": "4.00",
-      "cash_after": "2.00",
+      "cash_before": "3.00",
+      "cash_after": "1.00",
       "extra_budget": 0,
       "extra_budget_cost": "0.00",
       "changes": [
@@ -45689,11 +45777,11 @@
           "to": "왕권파",
           "amount": "1",
           "faction_before": {
-            "안동김씨파": "43",
+            "안동김씨파": "45",
             "왕권파": "23"
           },
           "faction_after": {
-            "안동김씨파": "42",
+            "안동김씨파": "44",
             "왕권파": "24"
           }
         },
@@ -47827,10 +47915,12 @@
       },
       "6": {
         "name": "구휼·사회보장",
-        "positive": 0,
+        "positive": 1,
         "negative": 0,
-        "total": 0,
-        "modifier_ids": []
+        "total": 1,
+        "modifier_ids": [
+          "1836q4-event-2:component"
+        ]
       },
       "7": {
         "name": "교육·인력양성",
@@ -55364,6 +55454,2403 @@
       },
       "new_hash": "fc2737a7bc50da31e665f25b8e9fffc1e4c3560764bd415150c0f37803ee4355",
       "preserved": "사업비용/기간/완료조건/DC/성장성과/상대/다른대안/기존주사위 보존, 선택1 착수보정만 사용자요청 재검수"
+    }
+  ],
+  "user_authorized_restorations": [
+    {
+      "source_revision": 60,
+      "source_commit": "16ac8ec",
+      "player_text": "<!-- 원장 revision: 60 -->으로 적용해줄래? 파일, 수치들도 적용해주고, 특별 사건은 초성공한걸로 판정한거니 그거도 적용해줘",
+      "previous_state": {
+        "cash": "2.00",
+        "factions": {
+          "왕권파": "24",
+          "안동김씨파": "42",
+          "풍양조씨파": "34"
+        },
+        "effects": [
+          {
+            "source_id": "1836q1-한성-14-1",
+            "node_id": "joseon-node-01",
+            "field": "민심",
+            "scope": "node",
+            "annual_pp": "0.270000",
+            "start": 1,
+            "end": 41,
+            "country": "조선"
+          },
+          {
+            "source_id": "1836q1-경기도-6-1",
+            "node_id": "joseon-node-02",
+            "field": "민심",
+            "scope": "node",
+            "annual_pp": "1.087500",
+            "start": 1,
+            "end": 41,
+            "country": "조선"
+          },
+          {
+            "source_id": "1836q1-한성-4-1",
+            "node_id": "joseon-node-01",
+            "field": "행정",
+            "scope": "node",
+            "annual_pp": "0.3900",
+            "start": 1,
+            "end": 41,
+            "country": "조선"
+          },
+          {
+            "source_id": "1836q2-joseon-node-04-17-3",
+            "node_id": "joseon-node-04",
+            "field": "교통·통신",
+            "scope": "node",
+            "annual_pp": "1.9600",
+            "start": 2,
+            "end": 42,
+            "country": "조선"
+          },
+          {
+            "source_id": "1836q2-joseon-node-05-17-3",
+            "node_id": "joseon-node-05",
+            "field": "교통·통신",
+            "scope": "node",
+            "annual_pp": "0.4900",
+            "start": 2,
+            "end": 42,
+            "country": "조선"
+          },
+          {
+            "source_id": "1836q2-joseon-node-06-27-2",
+            "node_id": "joseon-node-06",
+            "field": "행정",
+            "scope": "node",
+            "annual_pp": "-0.39",
+            "start": 2,
+            "end": 42,
+            "country": "조선"
+          },
+          {
+            "source_id": "1836q3-q2-slot-2-2",
+            "node_id": "joseon-node-07",
+            "field": "재정",
+            "scope": "node",
+            "annual_pp": "-0.46",
+            "start": 3,
+            "end": 43,
+            "country": "조선"
+          },
+          {
+            "source_id": "1836q3-q2-slot-3-1",
+            "node_id": "joseon-node-08",
+            "field": "민심",
+            "scope": "node",
+            "annual_pp": "0.270000",
+            "start": 3,
+            "end": 43,
+            "country": "조선"
+          },
+          {
+            "source_id": "1836q4-q3-slot-2-1",
+            "node_id": "joseon-node-02",
+            "field": "민심",
+            "scope": "node",
+            "annual_pp": "1.087500",
+            "start": 4,
+            "end": 44,
+            "country": "조선"
+          },
+          {
+            "source_id": "1836q4-q3-slot-3-1",
+            "node_id": "joseon-node-03",
+            "field": "행정",
+            "scope": "node",
+            "annual_pp": "0.292500",
+            "start": 4,
+            "end": 44,
+            "country": "조선"
+          },
+          {
+            "source_id": "1836q4-q3-slot-4-1",
+            "node_id": "joseon-node-01",
+            "field": "교통·통신",
+            "scope": "node",
+            "annual_pp": "1.9600",
+            "start": 4,
+            "end": 44,
+            "country": "조선"
+          }
+        ],
+        "modifiers": [
+          {
+            "id": "joseon1836-modifier-01",
+            "field_id": 1,
+            "field_name": "행정운영",
+            "sign": "positive",
+            "name": "관찰사·감영의 행정망",
+            "scope": "감영을 통해 여러 군현의 업무·인력을 조정할 때",
+            "condition": "해당 지역의 감영·수령 연락망을 실제 집행 수단으로 사용한다. 명령 전달이 가능하고 해당 조직의 협조가 확보된 범위.",
+            "no_double_counting": "국가 행정점수 자체가 높다는 이유로 자동 가산하지 않음.",
+            "status": "등록된 명시 보정치",
+            "modifier": 1
+          },
+          {
+            "id": "joseon1836-modifier-02",
+            "field_id": 13,
+            "field_name": "통계·정책평가",
+            "sign": "positive",
+            "name": "양안·호적 등 기존 장부",
+            "scope": "토지·호구·부담을 파악하는 조사",
+            "condition": "해당 지역의 장부가 남아 있고 실제 대조·확인에 사용한다. 장부 전체가 정확하다고 가정하지 않음.",
+            "no_double_counting": "장부 부실 부정항목과 기계적으로 상쇄하지 않고 검증 여부·사용 방식으로 적용을 구분.",
+            "status": "등록된 명시 보정치",
+            "modifier": 1
+          },
+          {
+            "id": "joseon1836-modifier-03",
+            "field_id": 7,
+            "field_name": "교육·인력양성",
+            "sign": "positive",
+            "name": "향교·서당의 지역 인재망",
+            "scope": "교육·문서 작성·정책 설명에 지역 인재를 활용",
+            "condition": "실제로 협조하는 훈장·유생과 교육·문서 업무가 있다. 근대 보편교육을 부여하지 않음.",
+            "no_double_counting": "교육점수 자체나 같은 인재 동원을 다른 분야로 중복 가산하지 않음.",
+            "status": "등록된 명시 보정치",
+            "modifier": 1
+          },
+          {
+            "id": "joseon1836-modifier-04",
+            "field_id": 18,
+            "field_name": "통상·해외조달",
+            "sign": "positive",
+            "name": "장시·포구의 상인망",
+            "scope": "물자 조달·유통·가격 정보 수집",
+            "condition": "해당 장시·포구에 연결된 상인이 실제 조달·거래·정보 제공을 맡는다.",
+            "no_double_counting": "상업점수 자체를 반복 가산하거나 동일 거래망을 여러 역량에 복제하지 않음.",
+            "status": "등록된 명시 보정치",
+            "modifier": 1
+          },
+          {
+            "id": "joseon1836-modifier-05",
+            "field_id": 17,
+            "field_name": "교통·물류",
+            "sign": "positive",
+            "name": "조운·수운의 기존 운송망",
+            "scope": "수로·선박을 이용한 곡물·물자 운송",
+            "condition": "사용 가능한 수로·선박·인력과 수송 경로가 확인된다.",
+            "no_double_counting": "교통점수·함선 척수 자체와 구분하며 같은 수송 이점을 작전/난이도 보정에 재가산하지 않음.",
+            "status": "등록된 명시 보정치",
+            "modifier": 1
+          },
+          {
+            "id": "joseon1836-modifier-06",
+            "field_id": 14,
+            "field_name": "공공협의·의견수렴",
+            "sign": "positive",
+            "name": "계·향촌 공동체의 협력망",
+            "scope": "공동 구매·수리시설 관리·구휼의 주민 협의",
+            "condition": "실제 계·공동체의 협력과 합의가 확보된 사업에 한정.",
+            "no_double_counting": "주민 전원이 협조한다고 가정하거나 민심점수를 다시 가산하지 않음.",
+            "status": "등록된 명시 보정치",
+            "modifier": 1
+          },
+          {
+            "id": "joseon1836-modifier-07",
+            "field_id": 26,
+            "field_name": "외교·조약·재외보호",
+            "sign": "positive",
+            "name": "청과의 사행·역관 통로",
+            "scope": "청과 교섭·정보·서적을 확보",
+            "condition": "기존 사행·역관의 연결을 실제 사용하고 접촉 가능한 사안이다.",
+            "no_double_counting": "청의 대조선태도65가 주는 호의/신뢰 보정과 다른 연락·통역 기반만 평가. 같은 협력 근거 중복 금지.",
+            "status": "등록된 명시 보정치",
+            "modifier": 1
+          },
+          {
+            "id": "joseon1836-modifier-08",
+            "field_id": 26,
+            "field_name": "외교·조약·재외보호",
+            "sign": "positive",
+            "name": "쓰시마·왜관의 교섭 통로",
+            "scope": "일본과 기존 교역·연락·분쟁 조정",
+            "condition": "쓰시마·왜관의 기존 교섭 경로를 실제 이용하는 사안이다.",
+            "no_double_counting": "일본 태도55의 관계 호의와 같은 원인으로 이중 가산하지 않음.",
+            "status": "등록된 명시 보정치",
+            "modifier": 1
+          },
+          {
+            "id": "joseon1836-modifier-09",
+            "field_id": 1,
+            "field_name": "행정운영",
+            "sign": "negative",
+            "name": "세도 가문의 인사 개입",
+            "scope": "가문 이해에 반하는 임명·감찰·인사 개편",
+            "condition": "해당 가문의 구체적 인사 개입이 사건 집행을 방해하는 것으로 공개된 경우.",
+            "no_double_counting": "동일 가문 저항을 파벌 대항점수나 왕권 제약으로 이미 계산했다면 같은 근거를 다시 차감하지 않음.",
+            "status": "등록된 명시 보정치",
+            "modifier": -1
+          },
+          {
+            "id": "joseon1836-modifier-10",
+            "field_id": 3,
+            "field_name": "공공감사·청렴",
+            "sign": "negative",
+            "name": "수령·향리의 지역 정보 독점",
+            "scope": "중앙의 독립적인 지방 실태 조사",
+            "condition": "현지 정보 접근·보고가 해당 수령·향리망에 묶여 독립 확인을 방해한다.",
+            "no_double_counting": "전국 모든 관료가 은폐한다고 가정하지 않으며 동일 실제대항의 방해 보정과 중복 금지.",
+            "status": "등록된 명시 보정치",
+            "modifier": -1
+          },
+          {
+            "id": "joseon1836-modifier-11",
+            "field_id": 13,
+            "field_name": "통계·정책평가",
+            "sign": "negative",
+            "name": "장부의 누락·현실 불일치",
+            "scope": "검증하지 않은 장부를 이용하는 징세·동원·실태 파악",
+            "condition": "사건 대상 장부의 누락·시차·오류가 확인되었는데 이를 바로 사용한다.",
+            "no_double_counting": "국가 재정점수의 일반적 징수 제약이나 긍정 장부 항목과 같은 문제를 중복 계산하지 않음.",
+            "status": "등록된 명시 보정치",
+            "modifier": -1
+          },
+          {
+            "id": "joseon1836-modifier-12",
+            "field_id": 27,
+            "field_name": "군정·인력동원",
+            "sign": "negative",
+            "name": "군역 부담의 불균등",
+            "scope": "기존 부담을 바로잡지 않은 모집·군역 재편",
+            "condition": "해당 지역·대상에서 부담 전가나 복무·납부의 불균형이 실제로 집행을 방해한다.",
+            "no_double_counting": "군종 운용점수·확정 동원인원·같은 주민 저항을 이미 낮춘 근거와 중복 차감하지 않음.",
+            "status": "등록된 명시 보정치",
+            "modifier": -1
+          },
+          {
+            "id": "joseon1836-modifier-13",
+            "field_id": 15,
+            "field_name": "농림수산·식량",
+            "sign": "negative",
+            "name": "환곡 운영의 폐단",
+            "scope": "실태 확인·시정 없이 환곡을 활용·확대",
+            "condition": "대상 지역의 운영 폐단이 확인되고 제안한 활용 방식에 직접 영향을 준다.",
+            "no_double_counting": "모든 환곡을 부정으로 단정하지 않으며 재정/민심의 같은 피해를 반복 계산하지 않음.",
+            "status": "등록된 명시 보정치",
+            "modifier": -1
+          },
+          {
+            "id": "joseon1836-modifier-14",
+            "field_id": 20,
+            "field_name": "재정·조세",
+            "sign": "negative",
+            "name": "관서별 재정의 분산",
+            "scope": "여러 관서에 묶인 재원의 통합·전용",
+            "condition": "해당 재원에 사용 목적·관서 권한 등의 제약이 있어 실제 재배분을 방해한다.",
+            "no_double_counting": "이미 가용 현금에서 제외한 자금을 같은 이유로 다시 차감하거나 징세식에 동일 누수를 추가하지 않음.",
+            "status": "등록된 명시 보정치",
+            "modifier": -1
+          },
+          {
+            "id": "joseon1836-modifier-15",
+            "field_id": 12,
+            "field_name": "토지·주거",
+            "sign": "negative",
+            "name": "문중·향촌 유력층의 기득권",
+            "scope": "토지·수리·교육 운영권을 바꾸는 지역 정책",
+            "condition": "특정 문중·향촌 유력층의 기존 권리·이해와 충돌하는 사건.",
+            "no_double_counting": "모든 향촌을 한 파벌 지지로 취급하지 않고 동일 파벌/실제대항 저항과 중복 차감하지 않음.",
+            "status": "등록된 명시 보정치",
+            "modifier": -1
+          },
+          {
+            "id": "joseon1836-modifier-16",
+            "field_id": 21,
+            "field_name": "국가사업 집행",
+            "sign": "negative",
+            "name": "실무 전문인력의 부족",
+            "scope": "측량·회계·기술 업무의 동시 확대",
+            "condition": "해당 사업의 필수 인력 수요가 현재 동원 가능한 전문인력을 넘는다고 공개된 경우.",
+            "no_double_counting": "국정 교육·기술의 일반적 수준 또는 이미 확정한 기간/난이도상의 같은 인력 부담과 중복 차감하지 않음.",
+            "status": "등록된 명시 보정치",
+            "modifier": -1
+          },
+          {
+            "id": "1836q4-event-5:component",
+            "field_id": 16,
+            "field_name": "산업·자원·에너지",
+            "sign": "positive",
+            "name": "평안도 생산·품질 중심 대공방 건설 경험",
+            "kind": "field_experience",
+            "country": "조선",
+            "scope": "산업·자원·에너지 분야 전체",
+            "condition": null,
+            "no_double_counting": "동일 결과ID 중복등록/자동적용과명시적용 중복가산 금지",
+            "modifier": 1,
+            "status": "실제 초등급 결과 등록",
+            "source": "1836q4-event-5"
+          }
+        ],
+        "opportunities": [
+          {
+            "opportunity_id": "1836q1-hanseong-workshops:immediate",
+            "quarter": 0,
+            "grade": "성공",
+            "stage": "immediate",
+            "targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "node_id": "joseon-node-01",
+                "score": "민심",
+                "reason": "한성의 공방·상인과 관청 사이 협의 절차를 마련해 공동 업무에 대한 협조를 넓힌다."
+              }
+            ]
+          },
+          {
+            "opportunity_id": "1836q1-gyeonggi-relief:immediate",
+            "quarter": 0,
+            "grade": "대성공",
+            "stage": "immediate",
+            "targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "node_id": "joseon-node-02",
+                "score": "민심",
+                "reason": "경기도의 구휼 신청·이의 접수와 배분 절차를 명확히 해 주민의 협조 기반을 넓힌다. 실제 재해 발생이나 별도 곡물 재고를 가정하지 않는다."
+              }
+            ]
+          },
+          {
+            "opportunity_id": "1836q1-central-seohak:immediate",
+            "quarter": 0,
+            "grade": "성공",
+            "stage": "immediate",
+            "targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "node_id": "joseon-node-01",
+                "score": "행정",
+                "reason": "한성의 인적 왕래 확인·보고 양식을 정비해 행정 업무의 일관성을 높인다."
+              }
+            ]
+          },
+          {
+            "opportunity_id": "1836q2-event-1:immediate",
+            "quarter": 1,
+            "grade": "대성공",
+            "stage": "immediate",
+            "targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "score": "교통·통신",
+                "reason": "기존 포구의 진입로와 짐 인계 지점을 보수해 육로와 수로의 연결을 개선하겠사옵니다.",
+                "node_id": "joseon-node-04"
+              }
+            ]
+          },
+          {
+            "opportunity_id": "1836q2-event-2:immediate",
+            "quarter": 1,
+            "grade": "성공",
+            "stage": "immediate",
+            "targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "score": "교통·통신",
+                "reason": "기존 장시와 나루 사이의 길과 운송 인계 절차를 정비하여 물자 이동을 개선하겠사옵니다.",
+                "node_id": "joseon-node-05"
+              }
+            ]
+          },
+          {
+            "opportunity_id": "1836q2-event-3:immediate",
+            "quarter": 1,
+            "grade": "대실패",
+            "stage": "immediate",
+            "targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "score": "행정",
+                "reason": "기존 군역 담당자에게 명부 작성과 보급 인계 절차를 교육하여 지방 행정 업무를 다지겠사옵니다.",
+                "node_id": "joseon-node-06"
+              }
+            ]
+          },
+          {
+            "opportunity_id": "1836q2-event-4:immediate",
+            "quarter": 1,
+            "grade": "실패",
+            "stage": "immediate",
+            "targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "score": "산업",
+                "reason": "진행 중인 관청 수선 업무의 공구와 자재 인계 기준을 정리하여 한성의 작업 기반을 개선하겠사옵니다.",
+                "node_id": "joseon-node-01"
+              }
+            ]
+          },
+          {
+            "opportunity_id": "1836q3-event-2:immediate",
+            "quarter": 2,
+            "grade": "대실패",
+            "stage": "immediate",
+            "targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "score": "재정",
+                "reason": "기존 자금 대차 기록과 인수 증빙을 대조하여 재정 운영 기반을 다지겠사옵니다.",
+                "node_id": "joseon-node-07"
+              }
+            ]
+          },
+          {
+            "opportunity_id": "1836q3-event-3:immediate",
+            "quarter": 2,
+            "grade": "성공",
+            "stage": "immediate",
+            "targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "score": "민심",
+                "reason": "공동업무의 부담과 순서를 마을에서 협의하고 기록하여 자발적 협조를 높이겠사옵니다.",
+                "node_id": "joseon-node-08"
+              }
+            ]
+          },
+          {
+            "opportunity_id": "1836q3-event-4:immediate",
+            "quarter": 2,
+            "grade": "실패",
+            "stage": "immediate",
+            "targets": [
+              {
+                "country": "조선",
+                "scope": "central",
+                "score": "외교",
+                "reason": "기존 역관에게 대외 문서의 표기와 해석을 대조하는 교육을 시행해 교섭 실무를 다지겠사옵니다. 새 수교는 포함하지 않겠사옵니다."
+              }
+            ]
+          },
+          {
+            "opportunity_id": "1836q4-event-1:immediate",
+            "quarter": 3,
+            "grade": "실패",
+            "stage": "immediate",
+            "targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "score": "상업",
+                "reason": "기존 공방 거래 분쟁의 이의접수와 심리 절차를 정리하여 상인의 거래 신뢰를 높이겠사옵니다.",
+                "node_id": "joseon-node-01"
+              }
+            ]
+          },
+          {
+            "opportunity_id": "1836q4-event-2:immediate",
+            "quarter": 3,
+            "grade": "대성공",
+            "stage": "immediate",
+            "targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "score": "민심",
+                "reason": "기존 구휼 창구의 배분 안내와 이의절차를 정리해 자발적 협조를 높이겠사옵니다.",
+                "node_id": "joseon-node-02"
+              }
+            ]
+          },
+          {
+            "opportunity_id": "1836q4-event-3:immediate",
+            "quarter": 3,
+            "grade": "성공",
+            "stage": "immediate",
+            "targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "score": "행정",
+                "reason": "기존 장시 순찰의 신고와 인계 기록을 통일하여 행정 대응을 개선하겠사옵니다.",
+                "node_id": "joseon-node-03"
+              }
+            ]
+          },
+          {
+            "opportunity_id": "1836q4-event-4:immediate",
+            "quarter": 3,
+            "grade": "대성공",
+            "stage": "immediate",
+            "targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "score": "교통·통신",
+                "reason": "한성의 기존 나루에서 물자 인계 순서를 맞추고 운송 연락을 정리하겠사옵니다.",
+                "node_id": "joseon-node-01"
+              }
+            ]
+          }
+        ],
+        "results": [
+          {
+            "id": "1836q1-hanseong-workshops",
+            "kind": "event",
+            "quarter": 0,
+            "reporter_id": "person-26-royal-consort-hong-yejin-30",
+            "title": "한성 · 군영 주문과 민간 공방의 일감 배분",
+            "speech": "한성 · 군영 주문과 민간 공방의 일감 배분의 집행 절차를 마련했습니다. 정해진 범위에서 일을 진행하겠습니다.",
+            "choice": 1,
+            "adopted": 1,
+            "grade": "성공",
+            "player_die": 9,
+            "player_bonus": 11,
+            "player_final": 20,
+            "adjustment": 0,
+            "opponent": {
+              "choice": 3,
+              "die": 8,
+              "bonus": 10,
+              "final": 18
+            },
+            "opponents": [
+              {
+                "choice": 2,
+                "die": 6,
+                "bonus": 7,
+                "final": 13
+              },
+              {
+                "choice": 3,
+                "die": 8,
+                "bonus": 10,
+                "final": 18
+              }
+            ],
+            "opponent_name": "김서령",
+            "margin": 2,
+            "bonuses": {
+              "parts": {
+                "조선 민심": 4,
+                "조선 상업": 4,
+                "왕권파": 2,
+                "계·향촌 공동체의 협력망 [joseon1836-modifier-06]": 1
+              },
+              "excluded": [],
+              "total": 11,
+              "source_field_id": 14,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-06"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-06"
+              ]
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 산업": 3,
+                "조선 행정": 4,
+                "안동김씨파": 3
+              },
+              "excluded": [],
+              "total": 10,
+              "source_field_id": 16,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": []
+            },
+            "cash_before": "20",
+            "cash_after": "20.00",
+            "extra_budget": 0,
+            "extra_budget_cost": "0.00",
+            "changes": [
+              {
+                "label": "조선 한성 민심 연성장 보정",
+                "annual_pp": "0.270000",
+                "start": 1,
+                "end": 41,
+                "reward_die": null
+              },
+              {
+                "label": "파벌 이전",
+                "from": "안동김씨파",
+                "to": "왕권파",
+                "amount": "1",
+                "faction_before": {
+                  "안동김씨파": "45",
+                  "왕권파": "20"
+                },
+                "faction_after": {
+                  "안동김씨파": "44",
+                  "왕권파": "21"
+                }
+              }
+            ],
+            "deferred": []
+          },
+          {
+            "id": "1836q1-gyeonggi-relief",
+            "kind": "event",
+            "quarter": 0,
+            "reporter_id": "person-40-princess-lee-myeonghui-41",
+            "title": "경기도 · 봄철 구휼과 나루 운영의 연계",
+            "speech": "경기도 · 봄철 구휼과 나루 운영의 연계의 집행 준비와 협조가 원활히 이루어졌습니다. 정해진 성과를 보고드립니다.",
+            "choice": 1,
+            "adopted": 1,
+            "grade": "대성공",
+            "player_die": 9,
+            "player_bonus": 11,
+            "player_final": 20,
+            "adjustment": 0,
+            "opponent": {
+              "choice": 2,
+              "die": 6,
+              "bonus": 7,
+              "final": 13
+            },
+            "opponents": [
+              {
+                "choice": 2,
+                "die": 6,
+                "bonus": 7,
+                "final": 13
+              },
+              {
+                "choice": 3,
+                "die": 1,
+                "bonus": 8,
+                "final": 9
+              }
+            ],
+            "opponent_name": "유하린",
+            "margin": 7,
+            "bonuses": {
+              "parts": {
+                "조선 민심": 4,
+                "조선 농림수산": 5,
+                "왕권파": 2
+              },
+              "excluded": [],
+              "total": 11,
+              "source_field_id": 6,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": []
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 보건": 1,
+                "조선 행정": 4,
+                "왕권파": 2
+              },
+              "excluded": [],
+              "total": 7,
+              "source_field_id": 8,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": []
+            },
+            "cash_before": "20.00",
+            "cash_after": "20.00",
+            "extra_budget": 0,
+            "extra_budget_cost": "0.00",
+            "changes": [
+              {
+                "label": "조선 경기도 민심 연성장 보정",
+                "annual_pp": "1.087500",
+                "start": 1,
+                "end": 41,
+                "reward_die": null
+              }
+            ],
+            "deferred": []
+          },
+          {
+            "id": "1836q1-chungcheong-records",
+            "kind": "event",
+            "quarter": 0,
+            "reporter_id": "person-10-statistics-director-11",
+            "title": "충청도 · 물자 장부와 군수 납품 기준 정리",
+            "speech": "충청도 · 물자 장부와 군수 납품 기준 정리에서 충분한 성과를 얻지 못했습니다. 공개한 집행 조건에 따라 처리했습니다.",
+            "choice": 1,
+            "adopted": 3,
+            "grade": "실패",
+            "player_die": 2,
+            "player_bonus": 10,
+            "player_final": 12,
+            "adjustment": 0,
+            "opponent": {
+              "choice": 3,
+              "die": 9,
+              "bonus": 6,
+              "final": 15
+            },
+            "opponents": [
+              {
+                "choice": 2,
+                "die": 2,
+                "bonus": 10,
+                "final": 12
+              },
+              {
+                "choice": 3,
+                "die": 9,
+                "bonus": 6,
+                "final": 15
+              }
+            ],
+            "opponent_name": "김우린",
+            "margin": -3,
+            "bonuses": {
+              "parts": {
+                "조선 재정": 3,
+                "조선 행정": 4,
+                "왕권파": 2,
+                "양안·호적 등 기존 장부 [joseon1836-modifier-02]": 1,
+                "장부의 누락·현실 불일치 [joseon1836-modifier-11]": -1,
+                "왕권보정": 1
+              },
+              "excluded": [],
+              "total": 10,
+              "source_field_id": 13,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-02",
+                "joseon1836-modifier-11"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-02",
+                "joseon1836-modifier-11"
+              ]
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 기술": 2,
+                "조선 교육": 2,
+                "왕권파": 2
+              },
+              "excluded": [],
+              "total": 6,
+              "source_field_id": 28,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": []
+            },
+            "cash_before": "20.00",
+            "cash_after": "17.00",
+            "extra_budget": 0,
+            "extra_budget_cost": "0.00",
+            "changes": [
+              {
+                "label": "장기 착수",
+                "project_id": "1836q1-chungcheong-records:project",
+                "paid": "3.00",
+                "duration": 3,
+                "due": 3
+              }
+            ],
+            "deferred": [],
+            "royal_declaration": "충: 1 왕권보정"
+          },
+          {
+            "id": "1836q1-central-seohak",
+            "kind": "event",
+            "quarter": 0,
+            "reporter_id": "person-01-interior-minister-2",
+            "title": "중앙 · 서학과 비공식 외국인 왕래에 대한 대응",
+            "speech": "중앙 · 서학과 비공식 외국인 왕래에 대한 대응의 집행 절차를 마련했습니다. 정해진 범위에서 일을 진행하겠습니다.",
+            "choice": 1,
+            "adopted": 1,
+            "grade": "성공",
+            "player_die": 3,
+            "player_bonus": 11,
+            "player_final": 14,
+            "adjustment": 0,
+            "opponent": {
+              "choice": 3,
+              "die": 3,
+              "bonus": 9,
+              "final": 12
+            },
+            "opponents": [
+              {
+                "choice": 2,
+                "die": 3,
+                "bonus": 8,
+                "final": 11
+              },
+              {
+                "choice": 3,
+                "die": 3,
+                "bonus": 9,
+                "final": 12
+              }
+            ],
+            "opponent_name": "윤태희",
+            "margin": 2,
+            "bonuses": {
+              "parts": {
+                "조선 행정": 4,
+                "조선 민심": 4,
+                "안동김씨파": 3
+              },
+              "excluded": [],
+              "total": 11,
+              "source_field_id": 4,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": []
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 외교": 2,
+                "조선 기술": 2,
+                "풍양조씨파": 3,
+                "청과의 사행·역관 통로 [joseon1836-modifier-07]": 1,
+                "쓰시마·왜관의 교섭 통로 [joseon1836-modifier-08]": 1
+              },
+              "excluded": [],
+              "total": 9,
+              "source_field_id": 26,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-07",
+                "joseon1836-modifier-08"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-07",
+                "joseon1836-modifier-08"
+              ]
+            },
+            "cash_before": "17.00",
+            "cash_after": "16.00",
+            "extra_budget": 0,
+            "extra_budget_cost": "0.00",
+            "changes": [
+              {
+                "label": "조선 한성 행정 연성장 보정",
+                "annual_pp": "0.3900",
+                "start": 1,
+                "end": 41,
+                "reward_die": null
+              },
+              {
+                "label": "파벌 이전",
+                "from": "풍양조씨파",
+                "to": "안동김씨파",
+                "amount": "1",
+                "faction_before": {
+                  "풍양조씨파": "35",
+                  "안동김씨파": "44"
+                },
+                "faction_after": {
+                  "풍양조씨파": "34",
+                  "안동김씨파": "45"
+                }
+              }
+            ],
+            "deferred": []
+          },
+          {
+            "id": "1836q2-event-1",
+            "kind": "event",
+            "quarter": 1,
+            "reporter_id": "person-15-local-advisory-chair-18",
+            "title": "전라도 · 포구와 배후 마을의 물자 이동",
+            "speech": "전라도 · 포구와 배후 마을의 물자 이동의 대성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "choice": 3,
+            "adopted": 3,
+            "grade": "대성공",
+            "player_die": 6,
+            "player_bonus": 12,
+            "player_final": 18,
+            "adjustment": 0,
+            "opponent": {
+              "choice": 1,
+              "die": 3,
+              "bonus": 11,
+              "final": 14
+            },
+            "opponents": [
+              {
+                "choice": 1,
+                "die": 3,
+                "bonus": 11,
+                "final": 14
+              },
+              {
+                "choice": 2,
+                "die": 6,
+                "bonus": 8,
+                "final": 14
+              }
+            ],
+            "opponent_name": "배상희",
+            "margin": 4,
+            "bonuses": {
+              "parts": {
+                "조선 교통·통신": 4,
+                "조선 상업": 4,
+                "왕권파": 2,
+                "조운·수운의 기존 운송망 [joseon1836-modifier-05]": 1,
+                "왕권보정": 1
+              },
+              "excluded": [],
+              "total": 12,
+              "source_field_id": 17,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-05"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-05"
+              ]
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 행정": 4,
+                "조선 농림수산": 5,
+                "안동김씨파": 3,
+                "문중·향촌 유력층의 기득권 [joseon1836-modifier-15]": -1
+              },
+              "excluded": [],
+              "total": 11,
+              "source_field_id": 12,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-15"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-15"
+              ]
+            },
+            "cash_before": "21.00",
+            "cash_after": "20.00",
+            "extra_budget": 0,
+            "extra_budget_cost": "0.00",
+            "changes": [
+              {
+                "label": "조선 전라도 교통·통신 연성장 보정",
+                "annual_pp": "1.9600",
+                "start": 2,
+                "end": 42,
+                "reward_die": null
+              },
+              {
+                "label": "파벌 이전",
+                "from": "안동김씨파",
+                "to": "왕권파",
+                "amount": "2",
+                "faction_before": {
+                  "안동김씨파": "45",
+                  "왕권파": "21"
+                },
+                "faction_after": {
+                  "안동김씨파": "43",
+                  "왕권파": "23"
+                }
+              }
+            ],
+            "deferred": []
+          },
+          {
+            "id": "1836q2-event-2",
+            "kind": "event",
+            "quarter": 1,
+            "reporter_id": "person-03-foreign-minister-4",
+            "title": "경상도 · 대외 왕래와 지방 동원·수송의 정비",
+            "speech": "경상도 · 대외 왕래와 지방 동원·수송의 정비의 성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "choice": 3,
+            "adopted": 3,
+            "grade": "성공",
+            "player_die": 9,
+            "player_bonus": 10,
+            "player_final": 19,
+            "adjustment": 0,
+            "opponent": {
+              "choice": 1,
+              "die": 7,
+              "bonus": 9,
+              "final": 16
+            },
+            "opponents": [
+              {
+                "choice": 1,
+                "die": 7,
+                "bonus": 9,
+                "final": 16
+              },
+              {
+                "choice": 2,
+                "die": 7,
+                "bonus": 8,
+                "final": 15
+              }
+            ],
+            "opponent_name": "윤태희",
+            "margin": 3,
+            "bonuses": {
+              "parts": {
+                "조선 교통·통신": 4,
+                "조선 산업": 3,
+                "왕권파": 2,
+                "조운·수운의 기존 운송망 [joseon1836-modifier-05]": 1
+              },
+              "excluded": [],
+              "total": 10,
+              "source_field_id": 17,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-05"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-05"
+              ]
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 외교": 2,
+                "조선 교육": 2,
+                "풍양조씨파": 3,
+                "청과의 사행·역관 통로 [joseon1836-modifier-07]": 1,
+                "쓰시마·왜관의 교섭 통로 [joseon1836-modifier-08]": 1
+              },
+              "excluded": [],
+              "total": 9,
+              "source_field_id": 26,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-07",
+                "joseon1836-modifier-08"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-07",
+                "joseon1836-modifier-08"
+              ]
+            },
+            "cash_before": "20.00",
+            "cash_after": "19.00",
+            "extra_budget": 0,
+            "extra_budget_cost": "0.00",
+            "changes": [
+              {
+                "label": "조선 경상도 교통·통신 연성장 보정",
+                "annual_pp": "0.4900",
+                "start": 2,
+                "end": 42,
+                "reward_die": null
+              },
+              {
+                "label": "파벌 이전",
+                "from": "풍양조씨파",
+                "to": "왕권파",
+                "amount": "1",
+                "faction_before": {
+                  "풍양조씨파": "34",
+                  "왕권파": "23"
+                },
+                "faction_after": {
+                  "풍양조씨파": "33",
+                  "왕권파": "24"
+                }
+              }
+            ],
+            "deferred": []
+          },
+          {
+            "id": "1836q2-event-3",
+            "kind": "event",
+            "quarter": 1,
+            "reporter_id": "person-13-industrial-bank-governor-14",
+            "title": "강원도 · 산간 관청의 자금·군역·수비 업무",
+            "speech": "강원도 · 산간 관청의 자금·군역·수비 업무의 대실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "choice": 3,
+            "adopted": 2,
+            "grade": "대실패",
+            "player_die": 5,
+            "player_bonus": 9,
+            "player_final": 14,
+            "adjustment": 0,
+            "opponent": {
+              "choice": 2,
+              "die": 10,
+              "bonus": 8,
+              "final": 18
+            },
+            "opponents": [
+              {
+                "choice": 1,
+                "die": 1,
+                "bonus": 10,
+                "final": 11
+              },
+              {
+                "choice": 2,
+                "die": 10,
+                "bonus": 8,
+                "final": 18
+              }
+            ],
+            "opponent_name": "정유진",
+            "margin": -4,
+            "bonuses": {
+              "parts": {
+                "조선 육군": 2,
+                "조선 교통·통신": 4,
+                "풍양조씨파": 3
+              },
+              "excluded": [],
+              "total": 9,
+              "source_field_id": 29,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": []
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 행정": 4,
+                "조선 교육": 2,
+                "풍양조씨파": 3,
+                "군역 부담의 불균등 [joseon1836-modifier-12]": -1
+              },
+              "excluded": [],
+              "total": 8,
+              "source_field_id": 27,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-12"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-12"
+              ]
+            },
+            "cash_before": "19.00",
+            "cash_after": "18.00",
+            "extra_budget": 0,
+            "extra_budget_cost": "0.00",
+            "changes": [
+              {
+                "label": "조선 강원도 행정 연성장 보정",
+                "annual_pp": "-0.39",
+                "start": 2,
+                "end": 42,
+                "reward_die": null
+              }
+            ],
+            "deferred": []
+          },
+          {
+            "id": "1836q2-event-4",
+            "kind": "event",
+            "quarter": 1,
+            "reporter_id": "person-33-journalists-association-kim-hyojin-34",
+            "title": "중앙 · 관청 공지와 작업장 안전·집행 점검",
+            "speech": "중앙 · 관청 공지와 작업장 안전·집행 점검의 실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "choice": 1,
+            "adopted": 3,
+            "grade": "실패",
+            "player_die": 4,
+            "player_bonus": 10,
+            "player_final": 14,
+            "adjustment": 0,
+            "opponent": {
+              "choice": 3,
+              "die": 8,
+              "bonus": 7,
+              "final": 15
+            },
+            "opponents": [
+              {
+                "choice": 2,
+                "die": 8,
+                "bonus": 6,
+                "final": 14
+              },
+              {
+                "choice": 3,
+                "die": 8,
+                "bonus": 7,
+                "final": 15
+              }
+            ],
+            "opponent_name": "김우린",
+            "margin": -1,
+            "bonuses": {
+              "parts": {
+                "조선 행정": 4,
+                "조선 민심": 4,
+                "왕권파": 2
+              },
+              "excluded": [],
+              "total": 10,
+              "source_field_id": 9,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": []
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 산업": 3,
+                "조선 재정": 3,
+                "왕권파": 2,
+                "실무 전문인력의 부족 [joseon1836-modifier-16]": -1
+              },
+              "excluded": [],
+              "total": 7,
+              "source_field_id": 21,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-16"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-16"
+              ]
+            },
+            "cash_before": "18.00",
+            "cash_after": "17.00",
+            "extra_budget": 0,
+            "extra_budget_cost": "0.00",
+            "changes": [],
+            "deferred": []
+          },
+          {
+            "id": "1836q2-event-5",
+            "kind": "event",
+            "quarter": 1,
+            "reporter_id": "person-04-agriculture-commerce-minister-5",
+            "title": "특별 · 한성 대공방 건설",
+            "speech": "특별 · 한성 대공방 건설의 대실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "choice": 3,
+            "adopted": 1,
+            "grade": "대실패",
+            "player_die": 10,
+            "player_bonus": 6,
+            "player_final": 16,
+            "adjustment": 0,
+            "opponent": {
+              "choice": 1,
+              "die": 10,
+              "bonus": 10,
+              "final": 20
+            },
+            "opponents": [
+              {
+                "choice": 1,
+                "die": 10,
+                "bonus": 10,
+                "final": 20
+              },
+              {
+                "choice": 2,
+                "die": 10,
+                "bonus": 9,
+                "final": 19
+              }
+            ],
+            "opponent_name": "김서령",
+            "margin": -4,
+            "bonuses": {
+              "parts": {
+                "조선 기술": 2,
+                "조선 교육": 2,
+                "왕권파": 2
+              },
+              "excluded": [],
+              "total": 6,
+              "source_field_id": 22,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": []
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 산업": 3,
+                "조선 상업": 4,
+                "안동김씨파": 3
+              },
+              "excluded": [],
+              "total": 10,
+              "source_field_id": 16,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": []
+            },
+            "cash_before": "17.00",
+            "cash_after": "13.00",
+            "extra_budget": 0,
+            "extra_budget_cost": "0.00",
+            "changes": [
+              {
+                "label": "장기 착수",
+                "project_id": "1836q2-event-5:project",
+                "paid": "4.00",
+                "duration": 5,
+                "due": 6
+              },
+              {
+                "label": "파벌 이전",
+                "from": "왕권파",
+                "to": "안동김씨파",
+                "amount": "2",
+                "faction_before": {
+                  "왕권파": "24",
+                  "안동김씨파": "43"
+                },
+                "faction_after": {
+                  "왕권파": "22",
+                  "안동김씨파": "45"
+                }
+              }
+            ],
+            "deferred": []
+          },
+          {
+            "id": "1836q3-event-1",
+            "kind": "event",
+            "quarter": 2,
+            "reporter_id": "person-10-statistics-director-11",
+            "title": "중앙 · 한성대학당 출신의 하급 실무관료 채용 원칙",
+            "speech": "중앙 · 한성대학당 출신의 하급 실무관료 채용 원칙의 실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "choice": 3,
+            "adopted": null,
+            "grade": "실패",
+            "player_die": 5,
+            "player_bonus": 9,
+            "player_final": 14,
+            "adjustment": 0,
+            "opponent": {
+              "choice": null,
+              "die": 7,
+              "bonus": 9,
+              "final": 16
+            },
+            "opponents": [
+              {
+                "choice": null,
+                "die": 7,
+                "bonus": 9,
+                "final": 16
+              }
+            ],
+            "opponent_name": "안동김씨파 관청 인사망",
+            "margin": -2,
+            "bonuses": {
+              "parts": {
+                "조선 행정": 4,
+                "조선 민심": 4,
+                "왕권파": 2,
+                "수령·향리의 지역 정보 독점 [joseon1836-modifier-10]": -1
+              },
+              "excluded": [],
+              "total": 9,
+              "source_field_id": 3,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-10"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-10"
+              ]
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 행정": 4,
+                "조선 교육": 2,
+                "안동김씨파": 3,
+                "양안·호적 등 기존 장부 [joseon1836-modifier-02]": 1,
+                "장부의 누락·현실 불일치 [joseon1836-modifier-11]": -1
+              },
+              "excluded": [],
+              "total": 9,
+              "source_field_id": 13,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-02",
+                "joseon1836-modifier-11"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-02",
+                "joseon1836-modifier-11"
+              ]
+            },
+            "cash_before": "13.00",
+            "cash_after": "13.00",
+            "extra_budget": 0,
+            "extra_budget_cost": "0.00",
+            "changes": [
+              {
+                "label": "파벌 이전",
+                "from": "왕권파",
+                "to": "안동김씨파",
+                "amount": "1",
+                "faction_before": {
+                  "왕권파": "22",
+                  "안동김씨파": "45"
+                },
+                "faction_after": {
+                  "왕권파": "21",
+                  "안동김씨파": "46"
+                }
+              }
+            ],
+            "deferred": [
+              {
+                "kind": "사업집행",
+                "reason": "공개한 미착수/미집행 조건"
+              }
+            ]
+          },
+          {
+            "id": "1836q3-event-2",
+            "kind": "event",
+            "quarter": 2,
+            "reporter_id": "person-36-local-administration-inspector-ryu-jeongmin-37",
+            "title": "황해도 · 관청 장부와 자금 인계 정비",
+            "speech": "황해도 · 관청 장부와 자금 인계 정비의 대실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "choice": 1,
+            "adopted": 2,
+            "grade": "대실패",
+            "player_die": 2,
+            "player_bonus": 10,
+            "player_final": 12,
+            "adjustment": 0,
+            "opponent": {
+              "choice": 2,
+              "die": 8,
+              "bonus": 10,
+              "final": 18
+            },
+            "opponents": [
+              {
+                "choice": 2,
+                "die": 8,
+                "bonus": 10,
+                "final": 18
+              },
+              {
+                "choice": 3,
+                "die": 8,
+                "bonus": 8,
+                "final": 16
+              }
+            ],
+            "opponent_name": "임수현",
+            "margin": -6,
+            "bonuses": {
+              "parts": {
+                "조선 행정": 4,
+                "조선 민심": 4,
+                "왕권파": 2,
+                "관찰사·감영의 행정망 [joseon1836-modifier-01]": 1,
+                "세도 가문의 인사 개입 [joseon1836-modifier-09]": -1
+              },
+              "excluded": [],
+              "total": 10,
+              "source_field_id": 1,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-01",
+                "joseon1836-modifier-09"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-01",
+                "joseon1836-modifier-09"
+              ]
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 재정": 3,
+                "조선 상업": 4,
+                "안동김씨파": 3
+              },
+              "excluded": [],
+              "total": 10,
+              "source_field_id": 19,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": []
+            },
+            "cash_before": "13.00",
+            "cash_after": "12.00",
+            "extra_budget": 0,
+            "extra_budget_cost": "0.00",
+            "changes": [
+              {
+                "label": "조선 황해도 재정 연성장 보정",
+                "annual_pp": "-0.46",
+                "start": 3,
+                "end": 43,
+                "reward_die": null
+              },
+              {
+                "label": "파벌 이전",
+                "from": "왕권파",
+                "to": "안동김씨파",
+                "amount": "2",
+                "faction_before": {
+                  "왕권파": "21",
+                  "안동김씨파": "46"
+                },
+                "faction_after": {
+                  "왕권파": "19",
+                  "안동김씨파": "48"
+                }
+              }
+            ],
+            "deferred": []
+          },
+          {
+            "id": "1836q3-event-3",
+            "kind": "event",
+            "quarter": 2,
+            "reporter_id": "person-26-royal-consort-hong-yejin-30",
+            "title": "평안도 · 농촌 협의와 식량·보건 관리",
+            "speech": "평안도 · 농촌 협의와 식량·보건 관리의 성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "choice": 1,
+            "adopted": 1,
+            "grade": "성공",
+            "player_die": 8,
+            "player_bonus": 11,
+            "player_final": 19,
+            "adjustment": 0,
+            "opponent": {
+              "choice": 3,
+              "die": 9,
+              "bonus": 7,
+              "final": 16
+            },
+            "opponents": [
+              {
+                "choice": 2,
+                "die": 4,
+                "bonus": 11,
+                "final": 15
+              },
+              {
+                "choice": 3,
+                "die": 9,
+                "bonus": 7,
+                "final": 16
+              }
+            ],
+            "opponent_name": "유하린",
+            "margin": 3,
+            "bonuses": {
+              "parts": {
+                "조선 민심": 4,
+                "조선 행정": 4,
+                "왕권파": 2,
+                "계·향촌 공동체의 협력망 [joseon1836-modifier-06]": 1
+              },
+              "excluded": [],
+              "total": 11,
+              "source_field_id": 14,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-06"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-06"
+              ]
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 보건": 1,
+                "조선 행정": 4,
+                "왕권파": 2
+              },
+              "excluded": [],
+              "total": 7,
+              "source_field_id": 8,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": []
+            },
+            "cash_before": "12.00",
+            "cash_after": "12.00",
+            "extra_budget": 0,
+            "extra_budget_cost": "0.00",
+            "changes": [
+              {
+                "label": "조선 평안도 민심 연성장 보정",
+                "annual_pp": "0.270000",
+                "start": 3,
+                "end": 43,
+                "reward_die": null
+              }
+            ],
+            "deferred": []
+          },
+          {
+            "id": "1836q3-event-4",
+            "kind": "event",
+            "quarter": 2,
+            "reporter_id": "person-04-agriculture-commerce-minister-5",
+            "title": "함경도 · 공방·관청·대외 문서 업무",
+            "speech": "함경도 · 공방·관청·대외 문서 업무의 실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "choice": 2,
+            "adopted": 3,
+            "grade": "실패",
+            "player_die": 2,
+            "player_bonus": 11,
+            "player_final": 13,
+            "adjustment": 0,
+            "opponent": {
+              "choice": 3,
+              "die": 7,
+              "bonus": 9,
+              "final": 16
+            },
+            "opponents": [
+              {
+                "choice": 1,
+                "die": 5,
+                "bonus": 10,
+                "final": 15
+              },
+              {
+                "choice": 3,
+                "die": 7,
+                "bonus": 9,
+                "final": 16
+              }
+            ],
+            "opponent_name": "윤태희",
+            "margin": -3,
+            "bonuses": {
+              "parts": {
+                "조선 행정": 4,
+                "조선 민심": 4,
+                "안동김씨파": 3,
+                "관찰사·감영의 행정망 [joseon1836-modifier-01]": 1,
+                "세도 가문의 인사 개입 [joseon1836-modifier-09]": -1
+              },
+              "excluded": [],
+              "total": 11,
+              "source_field_id": 1,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-01",
+                "joseon1836-modifier-09"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-01",
+                "joseon1836-modifier-09"
+              ]
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 외교": 2,
+                "조선 교육": 2,
+                "풍양조씨파": 3,
+                "청과의 사행·역관 통로 [joseon1836-modifier-07]": 1,
+                "쓰시마·왜관의 교섭 통로 [joseon1836-modifier-08]": 1
+              },
+              "excluded": [],
+              "total": 9,
+              "source_field_id": 26,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-07",
+                "joseon1836-modifier-08"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-07",
+                "joseon1836-modifier-08"
+              ]
+            },
+            "cash_before": "12.00",
+            "cash_after": "11.00",
+            "extra_budget": 0,
+            "extra_budget_cost": "0.00",
+            "changes": [
+              {
+                "label": "파벌 이전",
+                "from": "안동김씨파",
+                "to": "풍양조씨파",
+                "amount": "1",
+                "faction_before": {
+                  "안동김씨파": "48",
+                  "풍양조씨파": "33"
+                },
+                "faction_after": {
+                  "안동김씨파": "47",
+                  "풍양조씨파": "34"
+                }
+              }
+            ],
+            "deferred": []
+          },
+          {
+            "id": "1836q3-event-5",
+            "kind": "event",
+            "quarter": 2,
+            "reporter_id": "person-18-engineer-chief-22",
+            "title": "특별 · 한성대공방 기술교육을 위한 한성대학당 설립",
+            "speech": "특별 · 한성대공방 기술교육을 위한 한성대학당 설립의 대성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "choice": 3,
+            "adopted": 3,
+            "grade": "대성공",
+            "player_die": 6,
+            "player_bonus": 12,
+            "player_final": 18,
+            "adjustment": 0,
+            "opponent": {
+              "choice": null,
+              "die": 1,
+              "bonus": 10,
+              "final": 11
+            },
+            "opponents": [
+              {
+                "choice": null,
+                "die": 1,
+                "bonus": 10,
+                "final": 11
+              }
+            ],
+            "opponent_name": "안동김씨파 공방·교육 유력층",
+            "margin": 7,
+            "bonuses": {
+              "parts": {
+                "조선 민심": 4,
+                "조선 교육": 2,
+                "왕권파": 2,
+                "계·향촌 공동체의 협력망 [joseon1836-modifier-06]": 1,
+                "추가예산": 2,
+                "왕권보정": 1
+              },
+              "excluded": [],
+              "total": 12,
+              "source_field_id": 14,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-06"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-06"
+              ]
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 행정": 4,
+                "조선 교육": 2,
+                "안동김씨파": 3,
+                "향교·서당의 지역 인재망 [joseon1836-modifier-03]": 1
+              },
+              "excluded": [],
+              "total": 10,
+              "source_field_id": 7,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-03"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-03"
+              ]
+            },
+            "cash_before": "11.00",
+            "cash_after": "5.00",
+            "extra_budget": 2,
+            "extra_budget_cost": "2.00",
+            "changes": [
+              {
+                "label": "장기 착수",
+                "project_id": "1836q3-event-5:project",
+                "paid": "4.00",
+                "duration": 3,
+                "due": 5
+              },
+              {
+                "label": "파벌 이전",
+                "from": "안동김씨파",
+                "to": "왕권파",
+                "amount": "2",
+                "faction_before": {
+                  "안동김씨파": "47",
+                  "왕권파": "19"
+                },
+                "faction_after": {
+                  "안동김씨파": "45",
+                  "왕권파": "21"
+                }
+              }
+            ],
+            "deferred": []
+          },
+          {
+            "id": "1836q4-event-1",
+            "kind": "event",
+            "quarter": 3,
+            "reporter_id": "person-36-local-administration-inspector-ryu-jeongmin-37",
+            "title": "한성 · 관청 업무와 공방 지원의 정비",
+            "speech": "한성 · 관청 업무와 공방 지원의 정비의 실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "choice": 3,
+            "adopted": 2,
+            "grade": "실패",
+            "player_die": 7,
+            "player_bonus": 10,
+            "player_final": 17,
+            "adjustment": 0,
+            "opponent": {
+              "choice": 2,
+              "die": 7,
+              "bonus": 11,
+              "final": 18
+            },
+            "opponents": [
+              {
+                "choice": 1,
+                "die": 1,
+                "bonus": 10,
+                "final": 11
+              },
+              {
+                "choice": 2,
+                "die": 7,
+                "bonus": 11,
+                "final": 18
+              }
+            ],
+            "opponent_name": "강혜원",
+            "margin": -1,
+            "bonuses": {
+              "parts": {
+                "조선 산업": 3,
+                "조선 상업": 4,
+                "안동김씨파": 3,
+                "산업·자원·에너지 역량": 0,
+                "행정운영 역량": 0
+              },
+              "excluded": [],
+              "total": 10,
+              "source_field_id": 16,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": [],
+              "applied_capacity_field_ids": [
+                1,
+                16
+              ]
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 상업": 4,
+                "조선 행정": 4,
+                "풍양조씨파": 3
+              },
+              "excluded": [],
+              "total": 11,
+              "source_field_id": 2,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": []
+            },
+            "cash_before": "5.00",
+            "cash_after": "5.00",
+            "extra_budget": 0,
+            "extra_budget_cost": "0.00",
+            "changes": [
+              {
+                "label": "파벌 이전",
+                "from": "안동김씨파",
+                "to": "풍양조씨파",
+                "amount": "1",
+                "faction_before": {
+                  "안동김씨파": "45",
+                  "풍양조씨파": "34"
+                },
+                "faction_after": {
+                  "안동김씨파": "44",
+                  "풍양조씨파": "35"
+                }
+              }
+            ],
+            "deferred": []
+          },
+          {
+            "id": "1836q4-event-2",
+            "kind": "event",
+            "quarter": 3,
+            "reporter_id": "person-40-princess-lee-myeonghui-41",
+            "title": "경기도 · 구휼 창구와 관청 집행·군역 업무",
+            "speech": "경기도 · 구휼 창구와 관청 집행·군역 업무의 대성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "choice": 1,
+            "adopted": 1,
+            "grade": "대성공",
+            "player_die": 10,
+            "player_bonus": 11,
+            "player_final": 21,
+            "adjustment": 0,
+            "opponent": {
+              "choice": 3,
+              "die": 8,
+              "bonus": 6,
+              "final": 14
+            },
+            "opponents": [
+              {
+                "choice": 2,
+                "die": 3,
+                "bonus": 8,
+                "final": 11
+              },
+              {
+                "choice": 3,
+                "die": 8,
+                "bonus": 6,
+                "final": 14
+              }
+            ],
+            "opponent_name": "정유진",
+            "margin": 7,
+            "bonuses": {
+              "parts": {
+                "조선 민심": 4,
+                "조선 농림수산": 5,
+                "왕권파": 2,
+                "구휼·사회보장 역량": 0,
+                "행정운영 역량": 0,
+                "통계·정책평가 역량": 0
+              },
+              "excluded": [],
+              "total": 11,
+              "source_field_id": 6,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": [],
+              "applied_capacity_field_ids": [
+                1,
+                6,
+                13
+              ]
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 육군": 2,
+                "조선 교육": 2,
+                "풍양조씨파": 3,
+                "군역 부담의 불균등 [joseon1836-modifier-12]": -1
+              },
+              "excluded": [],
+              "total": 6,
+              "source_field_id": 27,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-12"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-12"
+              ]
+            },
+            "cash_before": "5.00",
+            "cash_after": "5.00",
+            "extra_budget": 0,
+            "extra_budget_cost": "0.00",
+            "changes": [
+              {
+                "label": "조선 경기도 민심 연성장 보정",
+                "annual_pp": "1.087500",
+                "start": 4,
+                "end": 44,
+                "reward_die": null
+              },
+              {
+                "label": "파벌 이전",
+                "from": "풍양조씨파",
+                "to": "왕권파",
+                "amount": "1",
+                "faction_before": {
+                  "풍양조씨파": "35",
+                  "왕권파": "21"
+                },
+                "faction_after": {
+                  "풍양조씨파": "34",
+                  "왕권파": "22"
+                }
+              }
+            ],
+            "deferred": []
+          },
+          {
+            "id": "1836q4-event-3",
+            "kind": "event",
+            "quarter": 3,
+            "reporter_id": "person-29-police-commissioner-10",
+            "title": "충청도 · 장시 치안과 주둔군·위생 관리",
+            "speech": "충청도 · 장시 치안과 주둔군·위생 관리의 성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "choice": 1,
+            "adopted": 1,
+            "grade": "성공",
+            "player_die": 10,
+            "player_bonus": 11,
+            "player_final": 21,
+            "adjustment": 0,
+            "opponent": {
+              "choice": 2,
+              "die": 10,
+              "bonus": 9,
+              "final": 19
+            },
+            "opponents": [
+              {
+                "choice": 2,
+                "die": 10,
+                "bonus": 9,
+                "final": 19
+              },
+              {
+                "choice": 3,
+                "die": 4,
+                "bonus": 7,
+                "final": 11
+              }
+            ],
+            "opponent_name": "이태연",
+            "margin": 2,
+            "bonuses": {
+              "parts": {
+                "조선 행정": 4,
+                "조선 민심": 4,
+                "풍양조씨파": 3,
+                "치안·수사 역량": 0,
+                "행정운영 역량": 0,
+                "통계·정책평가 역량": 0
+              },
+              "excluded": [],
+              "total": 11,
+              "source_field_id": 4,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": [],
+              "applied_capacity_field_ids": [
+                1,
+                4,
+                13
+              ]
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 육군": 2,
+                "조선 교통·통신": 4,
+                "풍양조씨파": 3
+              },
+              "excluded": [],
+              "total": 9,
+              "source_field_id": 29,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": []
+            },
+            "cash_before": "5.00",
+            "cash_after": "5.00",
+            "extra_budget": 0,
+            "extra_budget_cost": "0.00",
+            "changes": [
+              {
+                "label": "조선 충청도 행정 연성장 보정",
+                "annual_pp": "0.292500",
+                "start": 4,
+                "end": 44,
+                "reward_die": null
+              }
+            ],
+            "deferred": []
+          },
+          {
+            "id": "1836q4-event-4",
+            "kind": "event",
+            "quarter": 3,
+            "reporter_id": "person-11-railway-director-15",
+            "title": "중앙 · 조운과 식량·물자 집계의 정비",
+            "speech": "중앙 · 조운과 식량·물자 집계의 정비의 대성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
+            "choice": 1,
+            "adopted": 1,
+            "grade": "대성공",
+            "player_die": 6,
+            "player_bonus": 11,
+            "player_final": 17,
+            "adjustment": 0,
+            "opponent": {
+              "choice": 2,
+              "die": 2,
+              "bonus": 11,
+              "final": 13
+            },
+            "opponents": [
+              {
+                "choice": 2,
+                "die": 2,
+                "bonus": 11,
+                "final": 13
+              },
+              {
+                "choice": 3,
+                "die": 6,
+                "bonus": 7,
+                "final": 13
+              }
+            ],
+            "opponent_name": "서복희",
+            "margin": 4,
+            "bonuses": {
+              "parts": {
+                "조선 교통·통신": 4,
+                "조선 상업": 4,
+                "왕권파": 2,
+                "교통·물류 역량": 1,
+                "행정운영 역량": 0,
+                "통계·정책평가 역량": 0
+              },
+              "excluded": [],
+              "total": 11,
+              "source_field_id": 17,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-05"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-05"
+              ],
+              "applied_capacity_field_ids": [
+                1,
+                13,
+                17
+              ]
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 농림수산": 5,
+                "조선 행정": 4,
+                "안동김씨파": 3,
+                "환곡 운영의 폐단 [joseon1836-modifier-13]": -1
+              },
+              "excluded": [],
+              "total": 11,
+              "source_field_id": 15,
+              "automatic_modifier_ids": [
+                "joseon1836-modifier-13"
+              ],
+              "applied_modifier_ids": [
+                "joseon1836-modifier-13"
+              ]
+            },
+            "cash_before": "5.00",
+            "cash_after": "4.00",
+            "extra_budget": 0,
+            "extra_budget_cost": "0.00",
+            "changes": [
+              {
+                "label": "조선 한성 교통·통신 연성장 보정",
+                "annual_pp": "1.9600",
+                "start": 4,
+                "end": 44,
+                "reward_die": null
+              },
+              {
+                "label": "파벌 이전",
+                "from": "안동김씨파",
+                "to": "왕권파",
+                "amount": "1",
+                "faction_before": {
+                  "안동김씨파": "44",
+                  "왕권파": "22"
+                },
+                "faction_after": {
+                  "안동김씨파": "43",
+                  "왕권파": "23"
+                }
+              }
+            ],
+            "deferred": []
+          },
+          {
+            "id": "1836q4-event-5",
+            "kind": "event",
+            "quarter": 3,
+            "reporter_id": "person-18-engineer-chief-22",
+            "title": "특별 · 평안도 대공방 건설",
+            "speech": "공방 인사망의 저지를 넘어 선택하신 평안도 대공방 공사를 착공하였사옵니다.",
+            "choice": 1,
+            "adopted": 1,
+            "grade": "초성공",
+            "player_die": 10,
+            "player_bonus": 11,
+            "player_final": 21,
+            "adjustment": 0,
+            "opponent": {
+              "choice": null,
+              "die": 1,
+              "bonus": 10,
+              "final": 11
+            },
+            "opponents": [
+              {
+                "choice": null,
+                "die": 1,
+                "bonus": 10,
+                "final": 11
+              }
+            ],
+            "opponent_name": "안동김씨파 공방 인사망",
+            "margin": 10,
+            "bonuses": {
+              "parts": {
+                "조선 산업": 3,
+                "조선 행정": 4,
+                "왕권파": 2,
+                "산업·자원·에너지 역량": 0,
+                "행정운영 역량": 0,
+                "교통·물류 역량": 1,
+                "왕권보정": 1
+              },
+              "excluded": [],
+              "total": 11,
+              "source_field_id": 16,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": [],
+              "applied_capacity_field_ids": [
+                1,
+                16,
+                17
+              ]
+            },
+            "opponent_bonuses": {
+              "parts": {
+                "조선 행정": 4,
+                "조선 산업": 3,
+                "안동김씨파": 3,
+                "산업·자원·에너지 역량": 0
+              },
+              "excluded": [],
+              "total": 10,
+              "source_field_id": 16,
+              "automatic_modifier_ids": [],
+              "applied_modifier_ids": [],
+              "applied_capacity_field_ids": [
+                16
+              ]
+            },
+            "cash_before": "4.00",
+            "cash_after": "2.00",
+            "extra_budget": 0,
+            "extra_budget_cost": "0.00",
+            "changes": [
+              {
+                "label": "장기 착수",
+                "project_id": "1836q4-event-5:project",
+                "paid": "2.00",
+                "duration": 3,
+                "due": 6
+              },
+              {
+                "label": "파벌 이전",
+                "from": "안동김씨파",
+                "to": "왕권파",
+                "amount": "1",
+                "faction_before": {
+                  "안동김씨파": "43",
+                  "왕권파": "23"
+                },
+                "faction_after": {
+                  "안동김씨파": "42",
+                  "왕권파": "24"
+                }
+              },
+              {
+                "label": "등록 보정치",
+                "name": "평안도 생산·품질 중심 대공방 건설 경험",
+                "modifier": 1,
+                "field_id": 16,
+                "field_name": "산업·자원·에너지",
+                "before_summary": 0,
+                "after_summary": 1
+              }
+            ],
+            "deferred": []
+          }
+        ]
+      },
+      "preserved_special": {
+        "id": "1836q4-event-5",
+        "kind": "event",
+        "quarter": 3,
+        "reporter_id": "person-18-engineer-chief-22",
+        "title": "특별 · 평안도 대공방 건설",
+        "speech": "공방 인사망의 저지를 넘어 선택하신 평안도 대공방 공사를 착공하였사옵니다.",
+        "choice": 1,
+        "adopted": 1,
+        "grade": "초성공",
+        "player_die": 10,
+        "player_bonus": 11,
+        "player_final": 21,
+        "adjustment": 0,
+        "opponent": {
+          "choice": null,
+          "die": 1,
+          "bonus": 10,
+          "final": 11
+        },
+        "opponents": [
+          {
+            "choice": null,
+            "die": 1,
+            "bonus": 10,
+            "final": 11
+          }
+        ],
+        "opponent_name": "안동김씨파 공방 인사망",
+        "margin": 10,
+        "bonuses": {
+          "parts": {
+            "조선 산업": 3,
+            "조선 행정": 4,
+            "왕권파": 2,
+            "산업·자원·에너지 역량": 0,
+            "행정운영 역량": 0,
+            "교통·물류 역량": 1,
+            "왕권보정": 1
+          },
+          "excluded": [],
+          "total": 11,
+          "source_field_id": 16,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "applied_capacity_field_ids": [
+            1,
+            16,
+            17
+          ]
+        },
+        "opponent_bonuses": {
+          "parts": {
+            "조선 행정": 4,
+            "조선 산업": 3,
+            "안동김씨파": 3,
+            "산업·자원·에너지 역량": 0
+          },
+          "excluded": [],
+          "total": 10,
+          "source_field_id": 16,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "applied_capacity_field_ids": [
+            16
+          ]
+        },
+        "cash_before": "3.00",
+        "cash_after": "1.00",
+        "extra_budget": 0,
+        "extra_budget_cost": "0.00",
+        "changes": [
+          {
+            "label": "장기 착수",
+            "project_id": "1836q4-event-5:project",
+            "paid": "2.00",
+            "duration": 3,
+            "due": 6
+          },
+          {
+            "label": "파벌 이전",
+            "from": "안동김씨파",
+            "to": "왕권파",
+            "amount": "1",
+            "faction_before": {
+              "안동김씨파": "45",
+              "왕권파": "23"
+            },
+            "faction_after": {
+              "안동김씨파": "44",
+              "왕권파": "24"
+            }
+          },
+          {
+            "label": "등록 보정치",
+            "name": "평안도 생산·품질 중심 대공방 건설 경험",
+            "modifier": 1,
+            "field_id": 16,
+            "field_name": "산업·자원·에너지",
+            "before_summary": 0,
+            "after_summary": 1
+          }
+        ],
+        "deferred": []
+      },
+      "policy": "Q4 일반4결과·비용·파벌·효과·경험을revision60으로복원. 특별초성공/주사위/사업/착수비/기간/경험보존, 현금·파벌전후만복원상태에맞춰연결. 이후역량규칙이과거확정결과를자동재계산하지않음."
     }
   ]
 }
