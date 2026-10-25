@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 104,
+  "revision": 105,
   "quarter_index": 5,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -2058,34 +2058,6 @@
       "activation": "사용자 지정 직책으로 초기 인물 사용",
       "available_for_domestic_cabinet": true,
       "portrait_policy": "동일 이미지 재사용. outputs/portraits는 보관 이미지 폴더로 연결한 자산 전용 링크. 나이·현대 의복 등 이미지는 사용자 지시에 따라 유지."
-    },
-    "person-npc-yun-chaeryeong": {
-      "id": "person-npc-yun-chaeryeong",
-      "name": "윤채령",
-      "office": "충청 수리품 견본·측정 정비사업 실무책임관",
-      "faction": "풍양조씨파",
-      "responsibility": "개정 지침 배포 후 구형 견본 미회수 및 담당자 교육·인수인계 확인 누락",
-      "role": "국내 인물",
-      "active_at_start": true,
-      "available_for_domestic_cabinet": false,
-      "identity_source": "사용자 요청에 따른 가상 사건 인물",
-      "introduced_quarter": 5,
-      "source_event": "1837q2-event-5",
-      "discipline_status": "처벌 수위·집행 대기"
-    },
-    "person-npc-kim-seowon": {
-      "id": "person-npc-kim-seowon",
-      "name": "김서원",
-      "office": "충청감영 공방사업 감독관",
-      "faction": "안동김씨파",
-      "responsibility": "시험 측정 불일치 보고를 받고도 시정 여부를 확인하지 않은 감독상 과실",
-      "role": "국내 인물",
-      "active_at_start": true,
-      "available_for_domestic_cabinet": false,
-      "identity_source": "사용자 요청에 따른 가상 사건 인물",
-      "introduced_quarter": 5,
-      "source_event": "1837q2-event-5",
-      "discipline_status": "처벌 수위·집행 대기"
     }
   },
   "modifiers": [
@@ -10855,6 +10827,11 @@
       "id": "define-office-representation-and-responsibilities",
       "quarter": 5,
       "revision": 104
+    },
+    {
+      "id": "remove-temporary-case-subjects-from-personnel",
+      "quarter": 5,
+      "revision": 105
     }
   ],
   "settlements": [
@@ -12574,10 +12551,6 @@
       ],
       "player_text": "다음턴에 이 두사람을 처벌하는 사건을 추가해줘",
       "source_event": "1837q2-event-5",
-      "responsible_people": [
-        "person-npc-yun-chaeryeong",
-        "person-npc-kim-seowon"
-      ],
       "constraints": [
         "두 인물의 확인된 업무상 과실을 대상으로 문책 수위와 집행 방식을 선택",
         "소명·이의 절차 포함",
@@ -12587,7 +12560,28 @@
       ],
       "status": "queued",
       "requested_at": 5,
-      "source": "player_request"
+      "source": "player_request",
+      "temporary_subjects": [
+        {
+          "name": "윤채령",
+          "office": "충청 수리품 견본·측정 정비사업 실무책임관",
+          "faction": "풍양조씨파",
+          "responsibility": "개정 지침 배포 후 구형 견본 미회수 및 담당자 교육·인수인계 확인 누락"
+        },
+        {
+          "name": "김서원",
+          "office": "충청감영 공방사업 감독관",
+          "faction": "안동김씨파",
+          "responsibility": "시험 측정 불일치 보고를 받고도 시정 여부를 확인하지 않은 감독상 과실"
+        }
+      ],
+      "temporary_subject_policy": "다음 턴 징계 사건에만 쓰는 가상 조사 결과안의 임시 대상자. 정식 인물/상시 관료/정치파벌 명부에 등록하지 않으며 사건 종료 후 사건 기록과 함께 보관한다.",
+      "proposed_findings": {
+        "source_event": "1837q2-event-5",
+        "status": "가상 조사 결과안·이 사건 전용",
+        "cause": "관청·공방의 견본/측정 지침 불일치, 구형 견본 미회수와 교육·인수인계 누락, 감독 확인 소홀",
+        "limits": "업무상 과실로 한정. 횡령·고의 방해·파벌의 조직적 사주는 인정하지 않음. 원 사업 초실패·성장손실·역량 혼선은 유지."
+      }
     }
   ],
   "completion_rule_version": 1,
@@ -14161,17 +14155,5 @@
   },
   "completion_reports": [],
   "report_phase": "judgment",
-  "completion_capacity_snapshot_version": 1,
-  "investigation_findings": {
-    "chungcheong-repair-standards-discipline": {
-      "source_event": "1837q2-event-5",
-      "status": "사용자 승인 사건 설정",
-      "cause": "관청·공방의 견본/측정 지침 불일치, 구형 견본 미회수와 교육·인수인계 누락, 감독 확인 소홀",
-      "responsible_people": [
-        "person-npc-yun-chaeryeong",
-        "person-npc-kim-seowon"
-      ],
-      "limits": "업무상 과실로 한정. 횡령·고의 방해·파벌의 조직적 사주는 인정하지 않음. 원 사업 초실패·성장손실·역량 혼선은 유지."
-    }
-  }
+  "completion_capacity_snapshot_version": 1
 }
