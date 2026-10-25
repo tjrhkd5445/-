@@ -137,7 +137,6 @@ def result_block(record, state):
     if record['kind']=='completion':
         judgment=fill('comparison_nonopposed',die_sides=20,player_die=record['die'],player_bonus=record['bonus']['total'],adjustment='',player_final=record['final'],dc=record['dc'],margin=record['margin'],grade=record['grade'])
         judgment+='<br>완료 보정: '+bonus_text(record['bonus'])
-        judgment+='<br>완료조건: '+esc(record['condition_reason'])
         if not record['condition_met']:judgment+='<br>완료조건 불성립으로 실패 확정·위 주사위는 참고값'
         return fill('completion',project=esc(record['title']),grade=record['grade'],speech=esc(record['speech']),judgment=judgment,status=record['status'],changes=changes_text(record))
     other=record['opponent']
