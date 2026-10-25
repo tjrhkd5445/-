@@ -222,7 +222,13 @@ def render_scoreboard(s):
     ref=s['finance_reference'];lines.append(markdown_table(['재정 참고 ('+str(ref['reference'])+')','금액'],[['총징세',g.format_score(ref['gross'])],['평시비',g.format_score(ref['upkeep'])],['순수입',g.format_score(ref['net'])]]))
     lines.append('### 거점별 국정점수\n');lines.append(markdown_table(['거점']+list(g.RULE['fields']),[[n['name']]+[g.format_score(n['scores'][f]) for f in g.RULE['fields']] for n in nation['nodes'].values()]))
     lines.append('한성은 경기와 분리, 제주는 전라도에 포함. 국가 합계는 반올림 전 값 기준.\n')
-    lines.append('## 정치세력\n'+markdown_table(['파벌','세력'],[[p,g.format_score(v)] for p,v in s['factions'].items()]))
+    leaders=json.loads((ROOT/'정치파벌.json').read_text())['leaders']
+    def leader_name(faction):
+        leader=leaders[faction]
+        if 'person_id' not in leader:return leader['name']
+        person=s['people'][leader['person_id']]
+        return person['name']+' '+person['office']
+    lines.append('## 정치세력\n'+markdown_table(['파벌','수장','세력'],[[p,leader_name(p),g.format_score(v)] for p,v in s['factions'].items()]))
     fields=list(g.RULE['fields'])+['육군','해군','공군','외교'];rows=[]
     for name,country in s['countries'].items():
         if name=='조선':continue
