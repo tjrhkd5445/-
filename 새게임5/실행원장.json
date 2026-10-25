@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 115,
+  "revision": 116,
   "quarter_index": 6,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -11233,6 +11233,11 @@
       "id": "publish:1837q3-event-5",
       "quarter": 6,
       "revision": 115
+    },
+    {
+      "id": "order-jemulpo-survey-and-reserve-foundation-discussion",
+      "quarter": 6,
+      "revision": 116
     }
   ],
   "settlements": [],
@@ -12472,6 +12477,31 @@
         "cause": "관청·공방의 견본/측정 지침 불일치, 구형 견본 미회수와 교육·인수인계 누락, 감독 확인 소홀",
         "limits": "업무상 과실로 한정. 횡령·고의 방해·파벌의 조직적 사주는 인정하지 않음. 원 사업 초실패·성장손실·역량 혼선은 유지."
       }
+    },
+    {
+      "id": "jemulpo-large-ship-trade-port-foundation",
+      "quarter": 7,
+      "node_id": "joseon-node-02",
+      "title": "대형 외국 상선 직접 접안을 위한 제물포 교역항 착공 논의",
+      "field_ids": [
+        17,
+        21,
+        22
+      ],
+      "player_text": "이번 분기에는 항만 조사와 설계안을 마련하고, 다음 분기에 특별 사건으로 제물포항 착공을 논하면 되겠소.",
+      "prerequisite_action": "jemulpo-large-ship-trade-port-foundation:survey-design",
+      "constraints": [
+        "이번 분기 항만 조사·설계 결과를 확인한 뒤 선택지를 작성한다",
+        "대형선 직접 접안에 필요한 기술·장비·수심·지반 조건을 검토한다",
+        "조사 결과 필요한 선행공정·비용·기간·완료DC를 공개하고 사용자 선택 전 고정한다",
+        "기술 미확보나 공법 부적합이면 무조건 착공시키지 않고 선행사업 또는 단계별 건설안을 제시한다",
+        "외교 교섭과 실제 개항 허가는 별도이며 예약만으로 수교/무역/개항하지 않는다",
+        "예약만으로 착공·현금 지출·국정/역량 증가 없음",
+        "현금6·6분기를 고정 견적으로 강제하지 않는다"
+      ],
+      "status": "queued",
+      "requested_at": 6,
+      "source": "player_request"
     }
   ],
   "completion_rule_version": 1,
@@ -14007,6 +14037,15 @@
       "summary": "실무 과실과 감독 소홀의 책임자 2명에 대한 처벌 수위·집행을 다음 턴 특별사건에서 결정"
     },
     {
+      "id": "jemulpo-large-ship-trade-port-foundation",
+      "kind": "port-planning",
+      "title": "제물포 교역항 조사·설계 결과 확인 및 착공안 심의",
+      "due": 7,
+      "status": "pending",
+      "source_action": "jemulpo-large-ship-trade-port-foundation:survey-design",
+      "summary": "경기도 제물포에 대형 외국 상선 직접 접안 교역항. 조사 결과와 기술·비용·기간을 검토해 다음 분기 특별사건 편성. 외교는 별도 협의."
+    },
+    {
       "id": "1836q2-event-5:project",
       "kind": "project",
       "title": "공동 작업동과 기존 생산도구 중심 건설",
@@ -14124,5 +14163,31 @@
     }
   ],
   "report_phase": "turn_start",
-  "completion_capacity_snapshot_version": 1
+  "completion_capacity_snapshot_version": 1,
+  "preparatory_actions": [
+    {
+      "id": "jemulpo-large-ship-trade-port-foundation:survey-design",
+      "quarter": 6,
+      "due": 6,
+      "node_id": "joseon-node-02",
+      "title": "제물포 대형 상선 교역항 조사와 설계안 마련",
+      "status": "ordered",
+      "player_text": "이번 분기에는 항만 조사와 설계안을 마련하고, 다음 분기에 특별 사건으로 제물포항 착공을 논하면 되겠소.",
+      "coordinator": "박진아 조선상공회의소 회장",
+      "technical_office": "교통국",
+      "scope": [
+        "대형 외국 상선의 직접 접안을 목표로 대상 선박의 크기·흘수와 설계 수심을 정한다",
+        "항로·정박지 수심, 조수차·갯벌·지반, 준설 필요량을 조사한다",
+        "당시 확보 가능한 기술·장비·인력·자재로 가능한 공법을 검토한다",
+        "항로·부두·창고·배후 진입로와 통관/검역/경비용 공간의 배치안을 작성한다",
+        "공정별 비용·기간·유지관리 및 필요한 선행 기술을 산정한다"
+      ],
+      "constraints": [
+        "조사·설계 지시를 완료된 측량 결과나 착공으로 취급하지 않는다",
+        "조사 또는 건설 비용·기간·효과는 별도 확정 전까지 지급/적용하지 않는다",
+        "현금6·6분기는 잠정 참고치이며 완공 보장 또는 확정 견적이 아니다",
+        "수교·무역협정·개항 허가는 외무대신과 별도 협의한다"
+      ]
+    }
+  ]
 }
