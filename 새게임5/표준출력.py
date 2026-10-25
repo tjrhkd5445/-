@@ -114,6 +114,10 @@ def compact_effects(s,c):
 
 
 def event_block(s,event):
+    if event.get('type_validation_version'):
+        spec=importlib.util.spec_from_file_location('event_type_validator',ROOT/'사건유형검수.py')
+        validator=importlib.util.module_from_spec(spec);spec.loader.exec_module(validator)
+        validator.validate_event(event)
     choices=[]
     fields={f['id']:f['name'] for f in json.loads((ROOT/'사건분야.json').read_text())['fields']}
     for c in event['choices']:

@@ -29,6 +29,8 @@ def event_payload(s,slot,project=False,cost=0):
            'type':'actual_opposition','reporter_id':ids[0],'title':'검증용 집행 사건','speech':'공개된 방해에 대응할 방안을 보고합니다.',
            'difficulty':'매우쉬움','result_speech':{g:'확인된 집행 결과를 보고합니다.' for g in e.GRADES},
            'opponent':{'name':'검증용 지역 조직','action':'공개된 집행을 방해한다','failure_effect':'공개된 등급별 손실','basis':basis(s,['교육','보건'],slot['field_ids'])},'choices':[]}
+    event['type_reason']='지역 조직의 실제 집행 방해를 해소하는 것이 핵심이다.'
+    event['stakeholder_review']=[{'actor':event['opponent']['name'],'interest':'기존 집행권 유지','demand':'집행안 재검토','action':event['opponent']['action']}]
     for i,(person_id,field,pair) in enumerate(zip(ids,['교육','민심','재정'],[['행정','민심'],['재정','상업'],['교육','기술']]),1):
         c={'number':i,'proposer_id':person_id,'title':f'검증용 대안{i}','speech':'현지 인력과 협의하여 집행하겠습니다.','expected_effect':f'{field} 기반 개선',
            'policy_id':event['id']+'-'+str(i),'mode':'project' if project and i==1 else 'immediate',
