@@ -133,7 +133,7 @@ def event_block(s,event):
     return fill('event',title=esc(event['title']),speech=esc(event['speech']),actual_opponent=opponent,choices='<br><br>'.join(choices))
 
 
-def result_block(record):
+def result_block(record, state):
     if record['kind']=='completion':
         judgment=fill('comparison_nonopposed',die_sides=20,player_die=record['die'],player_bonus=record['bonus']['total'],adjustment='',player_final=record['final'],dc=record['dc'],margin=record['margin'],grade=record['grade'])
         judgment+='<br>완료 보정: '+bonus_text(record['bonus'])
@@ -143,14 +143,30 @@ def result_block(record):
     other=record['opponent']
     compare=fill('comparison_opposed',die_sides=10,player_die=record['player_die'],player_bonus=record['player_bonus'],adjustment=f'{record["adjustment"]:+d}',player_final=record['player_final'],
                  opponent_name=esc(record['opponent_name']),opponent_die=other['die'],opponent_bonus=other['bonus'],opponent_final=other['final'],margin=record['margin'],grade=record['grade'])
-    adoption='' if record['adopted'] is None else '<br>집행안: '+str(record['adopted'])+'번'
+    event=state['events'][record['id']]
+    chosen=next(c for c in event['choices'] if c['number']==record['choice'])
+    def choice_label(choice):
+        person=state['people'][choice['proposer_id']]
+        return f"{person['name']} {person['office']}의 {choice['number']}번 안 ‘{choice['title']}’"
+    speech=record['speech']
+    if record['adopted'] is None:
+        speech=choice_label(chosen)+'을 선택하셨으나, 공개된 조건에 따라 집행하지 않았사옵니다.'
+        adoption='<br>집행안: 없음'
+    else:
+        adopted=next(c for c in event['choices'] if c['number']==record['adopted'])
+        label=choice_label(adopted)
+        if record['choice']!=record['adopted']:
+            speech=choice_label(chosen)+'을 선택하셨으나 정책경쟁에서 패하여, '+label+'을 집행하였사옵니다.'
+        elif '공개된 집행·성과 기준으로 처리' in speech:
+            speech=label+'을 선택하여 집행하였사옵니다.'
+        adoption='<br>집행안: '+esc(label)
     bonuses='<br>우리 보정: '+bonus_text(record['bonuses'])+'<br>상대 보정: '+bonus_text(record['opponent_bonuses'])
     # 모든 정책 대안의 저장 주사위를 노출해 최종 상대 선택을 검토할 수 있게 한다.
     if len(record['opponents'])>1:bonuses+='<br>다른 대안 판정: '+' / '.join(str(o['choice'])+'번 D10 '+str(o['die'])+'+보정'+str(o['bonus'])+'='+str(o['final']) for o in record['opponents'])
     components=[c for c in record['changes'] if c['label']=='등록 보정치']
     registration=''.join(fill('component_registration',polarity='긍정' if c['modifier']>0 else '부정',component=esc(c['name']),capacity=esc(c['field_name']),before=c['before_summary'],after=c['after_summary']) for c in components)
     if registration:registration+='<br>해당 분야 역량 누적값이며 이후 그 분야 판정에 조건 없이 자동 적용'
-    return fill('result',heading=esc(record['title'])+' — '+record['grade'],speech=esc(record['speech']),comparison='<br>'+compare,adoption=adoption,bonuses=bonuses,
+    return fill('result',heading=esc(record['title'])+' — '+record['grade'],speech=esc(speech),comparison='<br>'+compare,adoption=adoption,bonuses=bonuses,
                 excluded='<br>'.join(esc(x.split(':',1)[0]) for x in record['bonuses']['excluded']) or '없음',operation='',registration=registration,changes=changes_text(record))
 
 
@@ -166,7 +182,7 @@ def render_report(s):
             content+='<br>성장 기회 검토(부족 순): '+ '<br>'.join(esc(s['countries']['조선']['nodes'][row['node_id']]['name']+' '+row['field'])+': 제안 '+str(row['offered'])+' / 선택 '+str(row['selected'])+' / 성과판정 '+str(row['executed']) for row in r['opportunity_review'])
         periodic.append(fill('row',reporter='정기정산',content=content))
     periodic_text='\n\n'+fill('periodic_table',rows='\n'.join(periodic)) if periodic else ''
-    result_rows=[fill('row',reporter=report_person(s,r['reporter_id']),content=result_block(r)) for r in report_results(s) if r['quarter']==q]
+    result_rows=[fill('row',reporter=report_person(s,r['reporter_id']),content=result_block(r,s)) for r in report_results(s) if r['quarter']==q]
     completion_text='\n\n'+fill('table',title='판정·성과',rows='\n'.join(result_rows)) if result_rows else ''
     rows=[fill('row',reporter=report_person(s,e['reporter_id']),content=event_block(s,e)) for e in s['events'].values() if e['quarter']==q and e['status']=='published']
     events='\n\n'+fill('table',title='사건·선택지',rows='\n'.join(rows)) if rows else ''
