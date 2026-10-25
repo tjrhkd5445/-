@@ -452,44 +452,42 @@ def basis(s,b,event_fields,*,person_id=None,faction_id=None,experience_field_ids
     capacity=s['field_capacities'][country][str(field)]
     parts[capacity['name']+' 역량']=capacity['total']
     automatic=set(capacity['modifier_ids'])
-    reviews=b.get('modifier_reviews',[]);ids=[r['id'] for r in reviews]
-    require(len(ids)==len(set(ids)),'명시 보정치 중복')
-    applied=[];excluded=[]
-    applied.extend(sorted(automatic))
-    # 개별 항목 조회는 사용자가 명시한 예외 요청이 있을 때만 수행한다.
-    items={m['id']:m for m in s['modifiers']} if reviews else {}
-    requests={r['id']:r for r in s.get('modifier_requests',[])}
+    require(not b.get('modifier_reviews'),'개별 보정 요청 경로 폐기·역량 단위로 재검수 필요')
+    reviews=b.get('capacity_reviews',[])
+    ids=[r['field_id'] for r in reviews]
+    require(len(ids)==len(set(ids)),'명시 역량 중복 요청')
+    requests={r['id']:r for r in s.get('capacity_requests',[])}
+    applied_fields={field};excluded=[]
     for review in reviews:
-        ident=review['id'];require(ident in items,'보정치 미등록')
-        require(type(review.get('applies')) is bool,'보정치 적용 여부 필요')
-        if ident in automatic:
-            require(review['applies'],'자동 연결 보정치 임의 제외 금지')
-            continue  # 자동 연결 항목은 한 번만 합산하고 서술 조건은 평가하지 않음
+        fid=review['field_id']
+        require(fid in LINKS.FIELDS and type(review.get('applies')) is bool,'요청 역량/적용 여부 오류')
         request=requests.get(review.get('request_id'))
-        require(request is not None and request['modifier_id']==ident and request['policy_id']==b.get('policy_id') and request['country']==country,'분야 밖 보정치는 저장된 플레이어 명시 요청 필요')
-        require(text(review.get('reason')),'분야 밖 보정치 관련성 판단 근거 필요')
-        item=items[ident];require(item.get('country','조선')==country,'다른 국가의 보정치 적용 불가')
+        require(request is not None and request['field_id']==fid and request['policy_id']==b.get('policy_id') and request['country']==country and text(request.get('player_text')),'추가 역량은 저장된 사용자 명시 요청 필요')
+        require(text(review.get('reason')),'요청 역량 관련성 근거 필요')
+        row=s['field_capacities'][country][str(fid)]
+        if fid==field:continue  # 기본 출처 역량은 추가 요청으로 다시 가산하지 않는다.
         if review['applies']:
-            parts[item['name']+' ['+ident+']']=item['modifier'];applied.append(ident)
-        else:excluded.append(item['name']+': '+review['reason'])
-    require(len(applied)==len(set(applied)),'보정치 중복 가산')
+            parts[row['name']+' 역량']=row['total']
+            applied_fields.add(fid)
+        else:excluded.append(row['name']+' 역량: '+review['reason'])
     return {'parts':parts,'excluded':excluded,'total':sum(parts.values()),
-            'source_field_id':next(iter(source_fields)),
-            'automatic_modifier_ids':sorted(automatic),'applied_modifier_ids':sorted(applied)}
+            'source_field_id':field,'automatic_modifier_ids':sorted(automatic),
+            'applied_modifier_ids':sorted(automatic),'applied_capacity_field_ids':sorted(applied_fields)}
 
 
 def request_modifier(state, request):
-    """사용자가 명시한 분야 밖 항목을 기록하는 별도 단계. 사건 작성자가 임의 등록하지 않는다."""
+    """추가 요청은 역량 단위로 등록하며 개별 보정ID는 받지 않는다."""
     def action(s):
-        require(s['phase']=='open','열린 분기에서만 추가 보정 요청')
-        require(all(text(request.get(k)) for k in ('id','policy_id','modifier_id','country','player_text')),'플레이어 요청ID/선택지정책ID/보정ID/국가/원문 필요')
-        require(request['country'] in s['countries'],'요청 국가 미등록')
-        require(any(m['id']==request['modifier_id'] and m.get('country','조선')==request['country'] for m in s['modifiers']),'요청 보정치 미등록')
-        requests=s.setdefault('modifier_requests',[])
-        require(not any(r['id']==request['id'] for r in requests),'플레이어 요청ID 중복')
-        require(not any(c['policy_id']==request['policy_id'] for event in s['events'].values() for c in event['choices']),'이미 공개된 선택지 변경은 재검수 필요')
+        require(s['phase']=='open','열린 분기에서만 추가 역량 요청')
+        require(all(text(request.get(k)) for k in ('id','policy_id','country','player_text')),'요청ID/정책ID/국가/사용자 원문 필요')
+        require('modifier_id' not in request and request.get('field_id') in LINKS.FIELDS,'개별 보정ID 금지·32개 분야 field_id 필요')
+        require(request['country'] in s['field_capacities'],'요청 국가 미등록')
+        requests=s.setdefault('capacity_requests',[])
+        require(not any(r['id']==request['id'] for r in requests),'요청ID 중복')
+        require(not any(c['policy_id']==request['policy_id'] for event in s['events'].values() for c in event['choices']),'공개된 선택지는 별도 재검수 필요')
         requests.append(dict(copy.deepcopy(request),quarter=s['quarter_index']))
-    return atomic(state,'player-modifier-request:'+request['id'],action)
+    return atomic(state,'player-capacity-request:'+request['id'],action)
+
 
 
 def target(s,t):
