@@ -100,16 +100,21 @@ def resolve(state,event_id,choice_number,extra_budget,royal,e):
         event=s['events'][event_id]
         e.require(s['phase']=='open' and event['quarter']==s['quarter_index'] and event['status']=='published','착수안 미공개/이미 판정/다른 분기')
         e.require(event['rules_hash']==e.rules_hash() and event['disclosure_hash']==e.digest({k:v for k,v in event.items() if k not in ('status','disclosure_hash')}),'공개 착수안 변경·재검수 필요')
-        e.require(type(choice_number) is int and choice_number==1 and type(extra_budget) is int and extra_budget==0 and royal is False,'D20 착수는 단일안·역량만 적용(왕권/추가예산 없음)')
+        e.require(type(choice_number) is int and choice_number==1 and type(extra_budget) is int and extra_budget==0 and type(royal) is bool,'D20 착수는 단일안·역량과 요청한 왕권만 적용(추가예산 없음)')
         c=event['choices'][0];max_cash=max(terms(c,g,e)[2] for g in e.GRADES)
         e.require(e.num(s['cash'])-reserved(s,e)>=max_cash,'기본 착수비 예약 재원 부족')
-        b=copy.deepcopy(event['bonuses']['1']);die=e.roll(s,event_id+':start',20);final=die+b['total'];margin=final-event['start_dc'];grade=e.grade(margin,False)
+        e.require(not royal or not s['royal_used'],'왕권 턴당1회')
+        capacity_bonus=copy.deepcopy(event['bonuses']['1']);b=copy.deepcopy(capacity_bonus)
+        if royal:
+            royal_bonus=e.tier(s['countries']['조선']['central']['왕권'])
+            b['parts']['왕권보정']=royal_bonus;b['total']+=royal_bonus;s['royal_used']=True
+        die=e.roll(s,event_id+':start',20);final=die+b['total'];margin=final-event['start_dc'];grade=e.grade(margin,False)
         cost,duration,state_cash=terms(c,grade,e);delay=e.COMPLETION_DELAYS.get(grade,0);pid=event_id+':project'
         stored=copy.deepcopy(c);stored['reward_duration']=duration//e.participants(c)
         p={'id':pid,'source_event':event_id,'title':c['title'],'choice':stored,'reporter_id':event['reporter_id'],
             'started':None,'due':None,'status':'awaiting_start','paid':0,'reserved_cash':state_cash,'duration':duration,'total_project_cost':cost,
             'auto_start_quarter':s['quarter_index']+delay,'completion_dc':c['project_spec']['completion_dc'],
-            'completion_bonus':copy.deepcopy(b),'start_grade':grade,'rules_hash':event['rules_hash']}
+            'completion_bonus':capacity_bonus,'start_grade':grade,'rules_hash':event['rules_hash']}
         s['projects'][pid]=p;changes=[]
         if delay:changes.append({'label':'착수 지연·재판정 없음','due':p['auto_start_quarter']})
         else:start(s,p,e);changes.append({'label':'장기 착수','project_id':pid,'paid':p['paid'],'duration':p['duration'],'due':p['due']})
