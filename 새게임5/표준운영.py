@@ -467,6 +467,16 @@ def basis(s,b,event_fields,*,person_id=None,faction_id=None,experience_field_ids
     if faction_id is not None:
         require(country=='조선' and faction_id in s['factions'],'국내 파벌 보정 대상 오류')
         parts[faction_id]=band(s['factions'][faction_id],POLICY['judgment']['faction_bands'])
+    supporters=b.get('supporting_factions',[])
+    require(isinstance(supporters,list),'정치파벌 지지 목록 필요')
+    seen_support=set()
+    for support in supporters:
+        party=support.get('faction')
+        require(country=='조선' and party in s['factions'] and party!=faction_id and party not in seen_support,'지원 파벌 중복/기본 파벌 중복 금지')
+        require(text(support.get('player_text')) and text(support.get('reason')) and support.get('policy_id')==b.get('policy_id') and text(b.get('policy_id')),'해당 선택지에 대한 사용자 명시 지지 요청 필요')
+        leader=person(s,support.get('supporter_id'))
+        require(leader['faction']==party,'지지 인물과 파벌 불일치')
+        parts[party+' 지지']=band(s['factions'][party],POLICY['judgment']['faction_bands']);seen_support.add(party)
     attitudes=b.get('attitude_countries',[])
     require(len(attitudes)==len(set(attitudes)) and all(c in s['attitudes'] for c in attitudes),'태도 보정 미등록/중복')
     for c in attitudes:parts[c+' 태도']=band(s['attitudes'][c],POLICY['judgment']['attitude_bands'])
@@ -526,6 +536,11 @@ def target(s,t):
 
 def validate_direct(s,e):
     require(text(e.get('reason')),'직접 효과 근거 누락')
+    if e['kind']=='dismissal':
+        target_person=person(s,e.get('person_id'))
+        require(target_person.get('office')==e.get('office') and text(e.get('office')),'파직 대상 현직 불일치')
+        require(num(e.get('delta',0))==0,'파직에 임의 국정점수 직접 가산 금지')
+        return
     if e['kind']=='investigation_unit':
         require(text(e.get('unit_id')) and text(e.get('name')) and text(e.get('mandate')),'조사단 식별자/이름/권한 필요')
         require(e.get('head_id') in s['people'] and e.get('local_investigator_id') in s['people'],'조사단 담당 인물 미등록')
@@ -603,6 +618,7 @@ def validate_choice(s,c,event):
 
 
 def direct_description(s,e):
+    if e['kind']=='dismissal':return s['people'][e['person_id']]['name']+' '+e['office']+' 파직·관인 회수·업무 인계'
     if e['kind']=='investigation_unit':return e['name']+' 설치 · '+e['mandate']
     if e['kind']=='finance_rule':return e['parameter']+' = '+str(e['value'])+' (매년Q2부터 정산·동일계수 중복누적없음; '+e['reason']+')'
     if e['kind']=='cash':label='현금'
@@ -709,7 +725,20 @@ def publish_event(state,event):
         require(record['difficulty'] in POLICY['judgment']['difficulty'],'난이도 누락')
         record['disclosure_hash']=digest({k:v for k,v in record.items() if k not in ('status','disclosure_hash')})
         s['events'][record['id']]=record
+        s['event_drafts']=[d for d in s.get('event_drafts',[]) if d['slot_id']!=record['slot_id']]
     return atomic(state,'publish:'+event['id'],action)
+
+
+def prepare_opposition(state,event):
+    require(event.get('type')=='actual_opposition','실제대항 사전공개만 허용')
+    checked=publish_event(state,event)['events'][event['id']]
+    def action(s):
+        prior=[d for d in s.get('event_drafts',[]) if d['slot_id']==event['slot_id']]
+        s.setdefault('opposition_preparation_corrections',[]).append({'quarter':s['quarter_index'],'previous':copy.deepcopy(prior),'reason':'사용자 지시: 김서령 파직 단일안·풍양조씨 지지·추가 역량 대기'})
+        draft=copy.deepcopy(checked);draft['status']='awaiting_capacity_requests';draft['raw_input']=copy.deepcopy(event)
+        s['event_drafts']=[d for d in s.get('event_drafts',[]) if d['slot_id']!=event['slot_id']]+[draft]
+        s['report_result_ids']=[event['id']]
+    return atomic(state,'prepare-opposition',action)
 
 
 def rules_hash():
@@ -736,6 +765,12 @@ def project_terms(choice,result_grade):
 
 
 def change_direct(s,e,changes,deferred):
+    if e['kind']=='dismissal':
+        validate_direct(s,e);p=s['people'][e['person_id']];office=p['office']
+        p.update(office='전 '+office,active_at_start=False,status='파직',dismissed_quarter=s['quarter_index'])
+        s.setdefault('vacant_offices',{})[office]={'previous_person_id':p['id'],'vacated_quarter':s['quarter_index'],'status':'후임 미정'}
+        changes.append({'label':'관직 파직','name':p['name'],'office':office})
+        return
     if e['kind']=='investigation_unit':
         units=s.setdefault('investigation_units',{})
         require(e['unit_id'] not in units,'같은 특별조사단 중복 설치 금지')
@@ -1169,7 +1204,7 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-central','activate-completion','compact-history','history-query','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','prepare-start'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-central','activate-completion','compact-history','history-query','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','prepare-start','prepare-opposition'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int);parser.add_argument('--country',default='조선')
     args=parser.parse_args();p=safe_path(args.state)
@@ -1204,6 +1239,7 @@ def main():
             elif args.command=='plan':state=plan_quarter(state,payload)
             elif args.command=='publish':state=publish_event(state,payload)
             elif args.command=='prepare-start':state=dependency('장기착수').prepare(state,payload,SimpleNamespace(**globals()))
+            elif args.command=='prepare-opposition':state=prepare_opposition(state,payload)
             elif args.command=='resolve':state=resolve_event(state,args.event,args.choice,extra_budget=args.extra_budget,royal=args.royal)
             elif args.command=='complete':state=complete_project(state,args.project,**payload)
             elif args.command=='close':state=close_quarter(state)

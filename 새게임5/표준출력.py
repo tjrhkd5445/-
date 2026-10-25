@@ -83,6 +83,7 @@ def changes_text(record):
             if c.get('reward_die') is not None:line+=' · 보상 주사위 '+str(c['reward_die'])
         elif c['label']=='파벌 이전':
             line=' '.join(fill('faction_change',faction=esc(name),before=faction_score(c['faction_before'][name]),after=faction_score(c['faction_after'][name])) for name in (c['from'],c['to']))
+        elif c['label']=='관직 파직':line=c['name']+' '+c['office']+' 파직 · 후임 미정'
         elif c['label']=='특별조사단 설치':line=c['name']+' 설치'
         elif c['label']=='장기 착수':line='장기 착수 · 현금 '+g.format_score(c['paid'])+' · '+str(c['duration'])+'분기'
         elif c['label']=='시설 보정치 등록':line='시설 보정치 '+c['name']+' · '+c['field_name']+' '+f'{c["modifier"]:+d}'
@@ -221,7 +222,10 @@ def render_report(s):
     rows=[fill('row',reporter=report_person(s,e['reporter_id']),content=event_block(s,e)) for e in s['events'].values() if e['quarter']==q and e['status']=='published']
     for draft in s.get('event_drafts',[]):
         if s.get('report_result_ids') and draft['id'] not in s['report_result_ids']:continue
-        if draft['quarter']!=q or draft['status'] not in ('awaiting_player_free_action','awaiting_start_modifiers'):continue
+        if draft['quarter']!=q or draft['status'] not in ('awaiting_player_free_action','awaiting_start_modifiers','awaiting_capacity_requests'):continue
+        if draft['status']=='awaiting_capacity_requests':
+            rows.append(fill('row',reporter=report_person(s,draft['reporter_id']),content=event_block(s,draft)+'<br><br>**사전공개 · 사용자 추가 역량 제안 대기 · 미판정**'))
+            continue
         if draft['status']=='awaiting_start_modifiers':
             rows.append(fill('row',reporter=report_person(s,draft['reporter_id']),content=event_block(s,draft)+'<br><br>**착수 사전공개 · 사용자 추가 역량 제안 대기 · 아직 주사위를 굴리지 않았습니다.**'))
             continue

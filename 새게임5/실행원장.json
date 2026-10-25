@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 157,
+  "revision": 158,
   "quarter_index": 7,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -12008,6 +12008,11 @@
       "id": "prepare-special2-materials-and-summon-han",
       "quarter": 7,
       "revision": 157
+    },
+    {
+      "id": "prepare-opposition",
+      "quarter": 7,
+      "revision": 158
     }
   ],
   "settlements": [],
@@ -15801,16 +15806,203 @@
   ],
   "event_drafts": [
     {
-      "id": "1837q4-special-2-draft",
+      "id": "1837q4-special-2-dismissal",
       "slot_id": "q7-special-kim-seoryeong-punishment-opposition",
-      "quarter": 7,
-      "title": "특별사건 2 · 김서령 처벌 집행과 안동김씨파의 대항",
+      "field_ids": [
+        2,
+        3,
+        1
+      ],
       "type": "actual_opposition",
       "reporter_id": "person-27-audit-chief-choi-eunjae-12",
-      "speech": "특별조사단 결과에 따라 김서령 처벌이 결정되었다는 전하의 확정을 사건 전제로 기록하옵니다. 안동김씨파가 집행에 대항하옵니다. 처벌 수위·집행 방식·비용·효과·판정보정은 전하의 자유행동 뒤 검수하며, 지금 해임·형벌 집행이나 파벌 수치 변경을 하지 않사옵니다.",
-      "status": "awaiting_player_free_action",
-      "choices": [],
-      "opponent_name": "처벌 집행에 대항하는 안동김씨파",
+      "title": "특별사건 2 · 김서령 파직과 안동김씨파의 저지",
+      "speech": "전하, 김서령 대신의 소명을 들었으며 한도연 총리대신은 파직을 지지하였사옵니다. 민서하 내무대신은 대질과 서신의 출처 확인을 요구하며 파직 교지와 관인 회수에 반대하고 있사옵니다.",
+      "difficulty": "보통",
+      "type_reason": "왕명에 따른 김서령 파직을 민서하와 안동김씨파가 실제로 저지하므로 단일 집행안 실제대항이다.",
+      "stakeholder_review": [
+        {
+          "actor": "민서하와 안동김씨파",
+          "interest": "김서령의 관직과 파벌 인사 영향력 유지",
+          "demand": "대질·서신 출처 확인 전 파직 유보",
+          "action": "대신들의 연명을 모으고 파직 교지·관인 회수·인계에 반대한다."
+        },
+        {
+          "actor": "한도연과 풍양조씨파",
+          "interest": "김서령 개인의 책임 추궁과 국정 업무 인계",
+          "demand": "처분 범위를 김서령 개인의 파직으로 한정",
+          "action": "국정회의에서 김서령 파직안을 지지한다."
+        }
+      ],
+      "opponent": {
+        "name": "민서하와 안동김씨파",
+        "faction": "안동김씨파",
+        "action": "파직 유보 연명과 관인·업무 인계 반대로 김서령 파직 집행을 저지한다.",
+        "failure_effect": "파직이 저지되어 김서령이 현직을 유지하고 왕권파에서 안동김씨파로 공개 등급만큼 지지가 이전된다.",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "행정",
+            "민심"
+          ],
+          "policy_id": "kim-dismissal-opposition",
+          "attitude_countries": [],
+          "capacity_reviews": []
+        }
+      },
+      "faction_transfer": {
+        "ours": "왕권파",
+        "other": "안동김씨파"
+      },
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-27-audit-chief-choi-eunjae-12",
+          "title": "김서령 농상공부대신 파직",
+          "speech": "전하, 김 대신을 파직하고 관인과 장부를 거두어 업무를 인계하도록 명하여 주시옵소서. 한도연 총리대신도 이 처분을 지지하였사옵니다.",
+          "policy_id": "kim-seoryeong-dismissal-single",
+          "mode": "immediate",
+          "cash_cost": "0.00",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "별도 추가 희생 없음·형벌과 재산 처분은 이번 안에 포함하지 않음",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "policy_id": "kim-seoryeong-dismissal-single",
+            "attitude_countries": [],
+            "capacity_reviews": [],
+            "supporting_factions": [
+              {
+                "faction": "풍양조씨파",
+                "supporter_id": "person-00-prime-minister-1",
+                "policy_id": "kim-seoryeong-dismissal-single",
+                "reason": "한도연이 독대와 공개 국정회의에서 김서령 파직 지지를 약속함",
+                "player_text": "특별 사건은 안동김씨와의 실제대항. 선택지는 단 하나 김서령의 파직. 우리쪽 정치파벌 보정치는 왕권파, 풍양조씨파. 사건과 선택지를 만들어주면 역량 보정을 명시하겠다."
+              }
+            ]
+          },
+          "growth_targets": [],
+          "execution_by_grade": {
+            "초실패": "none",
+            "대실패": "none",
+            "실패": "none",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [
+              {
+                "kind": "dismissal",
+                "person_id": "person-04-agriculture-commerce-minister-5",
+                "office": "농상공부대신",
+                "delta": 0,
+                "reason": "성공한 왕명 파직안에 따라 김서령의 현직을 해제하고 관인과 업무를 인계한다. 추가 형벌·재산 몰수는 없음."
+              }
+            ],
+            "대성공": [
+              {
+                "kind": "dismissal",
+                "person_id": "person-04-agriculture-commerce-minister-5",
+                "office": "농상공부대신",
+                "delta": 0,
+                "reason": "성공한 왕명 파직안에 따라 김서령의 현직을 해제하고 관인과 업무를 인계한다. 추가 형벌·재산 몰수는 없음."
+              }
+            ],
+            "초성공": [
+              {
+                "kind": "dismissal",
+                "person_id": "person-04-agriculture-commerce-minister-5",
+                "office": "농상공부대신",
+                "delta": 0,
+                "reason": "성공한 왕명 파직안에 따라 김서령의 현직을 해제하고 관인과 업무를 인계한다. 추가 형벌·재산 몰수는 없음."
+              }
+            ]
+          },
+          "component_spec": {
+            "field_id": 1,
+            "success_name": "대신 파직 집행 경험",
+            "failure_name": "대신 파직 집행 좌절 경험"
+          },
+          "expected_effect": "성공 이상이면 김서령의 현직 해제·관인 회수·업무 인계를 집행하고 후임은 미정으로 둔다. 실패 이하이면 파직을 집행하지 못하여 현직을 유지한다. 국정점수·성장률 직접 보상 없음. 파벌 이전은 왕권파↔안동김씨파에 기존 등급 규칙을 적용하며 풍양조씨는 이번 선택지 지지 보정만 가산한다.",
+          "expected_effect_short": "성공: 김서령 파직·관인 회수·업무 인계, 후임 미정. 실패: 파직 저지·현직 유지. 파벌 점수 이전은 왕권파↔안동김씨파의 기존 규칙, 풍양조씨는 지지 보정.",
+          "economy_multiplier": "1.00",
+          "base_cash_cost": 0,
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [],
+                "direct": [
+                  "김서령 농상공부대신 파직·관인 회수·업무 인계"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "대성공",
+                "growth": [],
+                "direct": [
+                  "김서령 농상공부대신 파직·관인 회수·업무 인계"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "초성공",
+                "growth": [],
+                "direct": [
+                  "김서령 농상공부대신 파직·관인 회수·업무 인계"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              }
+            ],
+            "burden_reason": "별도 추가 희생 없음·형벌과 재산 처분은 이번 안에 포함하지 않음 · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": []
+          }
+        }
+      ],
       "case_context": {
         "prepared_at_quarter": 7,
         "preparation_status": "역할극 내 자료 준비·미공개·미판정",
@@ -15857,13 +16049,263 @@
           "추가 범죄·서신 진정성·유죄 입증을 자동 확정하지 않음",
           "별도 고정 증거 보정 없음·사용자 요청 역량은 판정 전 별도 검토",
           "처벌 수위·공개 공세·수치 효과·판정은 자유행동 확정 후 별도 처리"
+        ],
+        "political_support": {
+          "faction": "풍양조씨파",
+          "supporter_id": "person-00-prime-minister-1",
+          "scope_policy_id": "kim-seoryeong-dismissal-single",
+          "public_position": "국정회의에서 김서령 파직을 지지",
+          "private_context_shared": false
+        }
+      },
+      "result_speech": {
+        "초실패": "최은재 감사원장이 제안한 김서령 파직안은 민서하와 안동김씨 측의 반대에 막혀 집행하지 못하였사옵니다.",
+        "대실패": "최은재 감사원장이 제안한 김서령 파직안은 민서하와 안동김씨 측의 반대에 막혀 집행하지 못하였사옵니다.",
+        "실패": "최은재 감사원장이 제안한 김서령 파직안은 민서하와 안동김씨 측의 반대에 막혀 집행하지 못하였사옵니다.",
+        "성공": "최은재 감사원장이 제안한 김서령 파직안을 집행하여 관인과 장부의 인계를 명하였사옵니다.",
+        "대성공": "최은재 감사원장이 제안한 김서령 파직안을 집행하여 관인과 장부의 인계를 명하였사옵니다.",
+        "초성공": "최은재 감사원장이 제안한 김서령 파직안을 집행하여 관인과 장부의 인계를 명하였사옵니다."
+      },
+      "quarter": 7,
+      "status": "awaiting_capacity_requests",
+      "type_validation_version": 1,
+      "dialogue_validation_version": 1,
+      "rules_hash": "0648969765b10449274363ddde1a96a3e16011b4a7e89fecfedafe1957ddafb1",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "조선 행정": 4,
+            "조선 민심": 4,
+            "왕권파": 3,
+            "풍양조씨파 지지": 2,
+            "행정운영 역량": 0
+          },
+          "excluded": [],
+          "total": 13,
+          "source_field_id": 1,
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-01",
+            "joseon1836-modifier-09"
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-01",
+            "joseon1836-modifier-09"
+          ],
+          "applied_capacity_field_ids": [
+            1
+          ]
+        }
+      },
+      "completion_bonuses": {},
+      "opponent_bonus": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 민심": 4,
+          "안동김씨파": 3,
+          "사법·권리구제 역량": 0
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": 2,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          2
         ]
       },
-      "audience_scene": {
-        "time": "감사원장과의 하루 전 비공개 대화에 이어",
-        "summoned_person_id": "person-00-prime-minister-1",
-        "purpose": "풍양조씨파 수장 한도연 총리대신 독대 대기",
-        "briefing_given": false
+      "disclosure_hash": "84311fa9b9c617d6722c6c64aae5792991fc1f0d14dcc918baf5c469e12ab30f",
+      "raw_input": {
+        "id": "1837q4-special-2-dismissal",
+        "slot_id": "q7-special-kim-seoryeong-punishment-opposition",
+        "field_ids": [
+          2,
+          3,
+          1
+        ],
+        "type": "actual_opposition",
+        "reporter_id": "person-27-audit-chief-choi-eunjae-12",
+        "title": "특별사건 2 · 김서령 파직과 안동김씨파의 저지",
+        "speech": "전하, 김서령 대신의 소명을 들었으며 한도연 총리대신은 파직을 지지하였사옵니다. 민서하 내무대신은 대질과 서신의 출처 확인을 요구하며 파직 교지와 관인 회수에 반대하고 있사옵니다.",
+        "difficulty": "보통",
+        "type_reason": "왕명에 따른 김서령 파직을 민서하와 안동김씨파가 실제로 저지하므로 단일 집행안 실제대항이다.",
+        "stakeholder_review": [
+          {
+            "actor": "민서하와 안동김씨파",
+            "interest": "김서령의 관직과 파벌 인사 영향력 유지",
+            "demand": "대질·서신 출처 확인 전 파직 유보",
+            "action": "대신들의 연명을 모으고 파직 교지·관인 회수·인계에 반대한다."
+          },
+          {
+            "actor": "한도연과 풍양조씨파",
+            "interest": "김서령 개인의 책임 추궁과 국정 업무 인계",
+            "demand": "처분 범위를 김서령 개인의 파직으로 한정",
+            "action": "국정회의에서 김서령 파직안을 지지한다."
+          }
+        ],
+        "opponent": {
+          "name": "민서하와 안동김씨파",
+          "faction": "안동김씨파",
+          "action": "파직 유보 연명과 관인·업무 인계 반대로 김서령 파직 집행을 저지한다.",
+          "failure_effect": "파직이 저지되어 김서령이 현직을 유지하고 왕권파에서 안동김씨파로 공개 등급만큼 지지가 이전된다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "policy_id": "kim-dismissal-opposition",
+            "attitude_countries": [],
+            "capacity_reviews": []
+          }
+        },
+        "faction_transfer": {
+          "ours": "왕권파",
+          "other": "안동김씨파"
+        },
+        "choices": [
+          {
+            "number": 1,
+            "proposer_id": "person-27-audit-chief-choi-eunjae-12",
+            "title": "김서령 농상공부대신 파직",
+            "speech": "전하, 김 대신을 파직하고 관인과 장부를 거두어 업무를 인계하도록 명하여 주시옵소서. 한도연 총리대신도 이 처분을 지지하였사옵니다.",
+            "policy_id": "kim-seoryeong-dismissal-single",
+            "mode": "immediate",
+            "cash_cost": 0,
+            "reward_kind": "무료즉시",
+            "extra_burden": "1",
+            "burden_reason": "별도 추가 희생 없음·형벌과 재산 처분은 이번 안에 포함하지 않음",
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "행정",
+                "민심"
+              ],
+              "policy_id": "kim-seoryeong-dismissal-single",
+              "attitude_countries": [],
+              "capacity_reviews": [],
+              "supporting_factions": [
+                {
+                  "faction": "풍양조씨파",
+                  "supporter_id": "person-00-prime-minister-1",
+                  "policy_id": "kim-seoryeong-dismissal-single",
+                  "reason": "한도연이 독대와 공개 국정회의에서 김서령 파직 지지를 약속함",
+                  "player_text": "특별 사건은 안동김씨와의 실제대항. 선택지는 단 하나 김서령의 파직. 우리쪽 정치파벌 보정치는 왕권파, 풍양조씨파. 사건과 선택지를 만들어주면 역량 보정을 명시하겠다."
+                }
+              ]
+            },
+            "growth_targets": [],
+            "execution_by_grade": {
+              "초실패": "none",
+              "대실패": "none",
+              "실패": "none",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [
+                {
+                  "kind": "dismissal",
+                  "person_id": "person-04-agriculture-commerce-minister-5",
+                  "office": "농상공부대신",
+                  "delta": 0,
+                  "reason": "성공한 왕명 파직안에 따라 김서령의 현직을 해제하고 관인과 업무를 인계한다. 추가 형벌·재산 몰수는 없음."
+                }
+              ],
+              "대성공": [
+                {
+                  "kind": "dismissal",
+                  "person_id": "person-04-agriculture-commerce-minister-5",
+                  "office": "농상공부대신",
+                  "delta": 0,
+                  "reason": "성공한 왕명 파직안에 따라 김서령의 현직을 해제하고 관인과 업무를 인계한다. 추가 형벌·재산 몰수는 없음."
+                }
+              ],
+              "초성공": [
+                {
+                  "kind": "dismissal",
+                  "person_id": "person-04-agriculture-commerce-minister-5",
+                  "office": "농상공부대신",
+                  "delta": 0,
+                  "reason": "성공한 왕명 파직안에 따라 김서령의 현직을 해제하고 관인과 업무를 인계한다. 추가 형벌·재산 몰수는 없음."
+                }
+              ]
+            },
+            "component_spec": {
+              "field_id": 1,
+              "success_name": "대신 파직 집행 경험",
+              "failure_name": "대신 파직 집행 좌절 경험"
+            },
+            "expected_effect": "성공 이상이면 김서령의 현직 해제·관인 회수·업무 인계를 집행하고 후임은 미정으로 둔다. 실패 이하이면 파직을 집행하지 못하여 현직을 유지한다. 국정점수·성장률 직접 보상 없음. 파벌 이전은 왕권파↔안동김씨파에 기존 등급 규칙을 적용하며 풍양조씨는 이번 선택지 지지 보정만 가산한다.",
+            "expected_effect_short": "성공: 김서령 파직·관인 회수·업무 인계, 후임 미정. 실패: 파직 저지·현직 유지. 파벌 점수 이전은 왕권파↔안동김씨파의 기존 규칙, 풍양조씨는 지지 보정."
+          }
+        ],
+        "case_context": {
+          "prepared_at_quarter": 7,
+          "preparation_status": "역할극 내 자료 준비·미공개·미판정",
+          "public_evidence_bundle": [
+            {
+              "id": "letter",
+              "claim": "김서령이 견본 반출을 지시했다는 서신",
+              "status": "역할극 소품 준비",
+              "truth_status": "사용자 지시로 꾸민 서신·진정한 지시 증거가 아님",
+              "text": "본문·필체·인장·제작 방법은 작성하지 않음"
+            },
+            {
+              "id": "carrier-testimony",
+              "claim": "운반인의 견본 운반·반입 관련 진술",
+              "status": "기존 역할극 설정의 진술 준비",
+              "truth_status": "사용자 설정상 매수된 운반인·독립된 신빙성 입증으로 간주하지 않음"
+            },
+            {
+              "id": "samples-at-house",
+              "claim": "김서령의 집에서 견본이 발견됨",
+              "status": "기존 발견 정황을 자료로 정리",
+              "truth_status": "발견 사실과 별개로 사용자 역할극 설정상 심어진 견본·사주를 자동 입증하지 않음"
+            },
+            {
+              "id": "quantity-ledger",
+              "claim": "공방 견본 수량의 불일치",
+              "status": "기존 조사 설정의 장부 자료 정리",
+              "truth_status": "수량 불일치는 반출 정황이며 김서령의 사주를 단독 입증하지 않음"
+            }
+          ],
+          "rebuttal_materials": {
+            "items": [
+              "실제 발송·인수 기록",
+              "김서령 집의 출입·물품 수령 기록",
+              "관청 원본 지시·보고",
+              "공작에 관여하지 않은 사람의 진술"
+            ],
+            "status": "자료별 실제 내용·추가 확보 여부 미확정",
+            "use": "김서령 해명에 대한 정치적 반박 논거로 검토. 기록 부재를 은밀한 지시라는 의혹으로 공격하려는 방침이며 새로운 독립 증거가 아님"
+          },
+          "private_context": "국왕·감사원장 측 비공개 공작과 공개 제시 주장을 구분한다. 조작 사실은 민서하·김서령·한도연에게 자동 공유하지 않는다.",
+          "yoon_chaeryeong_status": "사용자 확정: 윤채령 방면·이번 핵심 증언자는 운반인",
+          "constraints": [
+            "추가 범죄·서신 진정성·유죄 입증을 자동 확정하지 않음",
+            "별도 고정 증거 보정 없음·사용자 요청 역량은 판정 전 별도 검토",
+            "처벌 수위·공개 공세·수치 효과·판정은 자유행동 확정 후 별도 처리"
+          ],
+          "political_support": {
+            "faction": "풍양조씨파",
+            "supporter_id": "person-00-prime-minister-1",
+            "scope_policy_id": "kim-seoryeong-dismissal-single",
+            "public_position": "국정회의에서 김서령 파직을 지지",
+            "private_context_shared": false
+          }
+        },
+        "result_speech": {
+          "초실패": "최은재 감사원장이 제안한 김서령 파직안은 민서하와 안동김씨 측의 반대에 막혀 집행하지 못하였사옵니다.",
+          "대실패": "최은재 감사원장이 제안한 김서령 파직안은 민서하와 안동김씨 측의 반대에 막혀 집행하지 못하였사옵니다.",
+          "실패": "최은재 감사원장이 제안한 김서령 파직안은 민서하와 안동김씨 측의 반대에 막혀 집행하지 못하였사옵니다.",
+          "성공": "최은재 감사원장이 제안한 김서령 파직안을 집행하여 관인과 장부의 인계를 명하였사옵니다.",
+          "대성공": "최은재 감사원장이 제안한 김서령 파직안을 집행하여 관인과 장부의 인계를 명하였사옵니다.",
+          "초성공": "최은재 감사원장이 제안한 김서령 파직안을 집행하여 관인과 장부의 인계를 명하였사옵니다."
+        }
       }
     }
   ],
@@ -15911,6 +16353,6 @@
     }
   },
   "report_result_ids": [
-    "1837q4-special-1-start"
+    "1837q4-special-2-dismissal"
   ]
 }
