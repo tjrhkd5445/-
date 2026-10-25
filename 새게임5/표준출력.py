@@ -178,7 +178,7 @@ def render_report(s):
         if r['quarter']!=q:continue
         if r['kind']=='finance':content=fill('periodic',speech='올해 세입과 평시 운영비를 정산했습니다.',changes='총징세 '+g.format_score(r['gross'])+' · 운영비 '+g.format_score(r['upkeep'])+' · 현금 '+g.format_score(r['before'])+' → '+g.format_score(r['after']))
         else:
-            content=fill('periodic',speech='직전 연도의 국정 성장을 정산했습니다.',changes='<br>'.join(esc(label)+' '+g.format_score(value,change=True) for label,value in r['summary'].items()))
+            content='“직전 연도의 조선과 외국 국정 점수 정기정산을 마쳤사옵니다.”'
         periodic.append(fill('row',reporter='정기정산',content=content))
     periodic_text='\n\n'+fill('periodic_table',rows='\n'.join(periodic)) if periodic else ''
     result_rows=[fill('row',reporter=report_person(s,r['reporter_id']),content=result_block(r,s)) for r in report_results(s) if r['quarter']==q]
