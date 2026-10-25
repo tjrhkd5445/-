@@ -64,19 +64,9 @@ def faction_score(value):
 
 
 def report_results(s):
-    """구원장의 파벌 전후값은 저장된 현재값·이전량을 역산. 출력 중 원장 변경 없음."""
-    results=copy.deepcopy(s['results'])
-    values={name:g.number(value) for name,value in s['factions'].items()}
-    for record in reversed(results):
-        for change in reversed(record['changes']):
-            if change['label']!='파벌 이전':continue
-            donor,receiver=change['from'],change['to'];amount=g.number(change['amount'])
-            after={name:values[name] for name in (donor,receiver)}
-            before={donor:after[donor]+amount,receiver:after[receiver]-amount}
-            if 'faction_before' not in change:
-                change['faction_before']=before;change['faction_after']=after
-            values.update(before)
-    return results
+    """이번 보고 분기의 저장 결과만 사용한다. 과거 역산·복사·보관 조회 없음."""
+    q=s['quarter_index'] if s['phase']=='open' or not s['started'] else s['quarter_index']-1
+    return [r for r in s['results'] if r['quarter']==q]
 
 
 def changes_text(record):
@@ -172,7 +162,6 @@ def render_report(s):
         if r['kind']=='finance':content=fill('periodic',speech='올해 세입과 평시 운영비를 정산했습니다.',changes='총징세 '+g.format_score(r['gross'])+' · 운영비 '+g.format_score(r['upkeep'])+' · 현금 '+g.format_score(r['before'])+' → '+g.format_score(r['after']))
         else:
             content=fill('periodic',speech='직전 연도의 국정 성장을 정산했습니다.',changes='<br>'.join(esc(label)+' '+g.format_score(value,change=True) for label,value in r['summary'].items()))
-            content+='<br>성장 기회 검토(부족 순): '+ '<br>'.join(esc(s['countries']['조선']['nodes'][row['node_id']]['name']+' '+row['field'])+': 제안 '+str(row['offered'])+' / 선택 '+str(row['selected'])+' / 성과판정 '+str(row['executed']) for row in r['opportunity_review'])
         periodic.append(fill('row',reporter='정기정산',content=content))
     periodic_text='\n\n'+fill('periodic_table',rows='\n'.join(periodic)) if periodic else ''
     result_rows=[fill('row',reporter=report_person(s,r['reporter_id']),content=result_block(r)) for r in report_results(s) if r['quarter']==q]
