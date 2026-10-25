@@ -30,3 +30,13 @@ class OpponentOverdraft(unittest.TestCase):
   with patch.object(e,'grade',return_value='성공'):
    result=e.resolve_event(s,v['id'],2)
   self.assertEqual(result['cash'],e.num(-1));self.assertEqual(result['results'][-1]['adopted'],2)
+
+ def test_original_immediate_cost_requires_explicit_capped_authorization(self):
+  s,v=self.prepared();event=s['events'][v['id']];event['choices'][1]['cash_cost']=e.num(1)
+  event['disclosure_hash']=e.digest({k:x for k,x in event.items() if k not in ('status','disclosure_hash')})
+  s['policy_competition_overdrafts']={v['id']:{'choice':2,'player_text':'선택2 비용1 적자 허용','allow_original_cost':True,'original_cost_limit':1}}
+  with patch.object(e,'grade',return_value='성공'):
+   result=e.resolve_event(s,v['id'],2)
+  self.assertEqual(result['cash'],e.num(-1));self.assertEqual(result['results'][-1]['adopted'],2)
+  s['policy_competition_overdrafts'][v['id']]['original_cost_limit']=0
+  with self.assertRaises(ValueError):e.resolve_event(s,v['id'],2)

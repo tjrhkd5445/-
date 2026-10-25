@@ -892,9 +892,11 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
         budget_cost=num(extra_budget)*economy_multiplier(original)
         authorization=s.get('policy_competition_overdrafts',{}).get(event_id)
         allow_opponent_deficit=bool(authorization and event['type']=='policy_competition' and authorization.get('choice')==choice_number and text(authorization.get('player_text')))
+        allow_original_deficit=False
         if allow_opponent_deficit:
             own_cost=max(project_terms(original,g)[0] for g in GRADES) if original['mode']=='project' else num(original['cash_cost'])*participants(original)
-            require((own_cost==0 and budget_cost==0) or num(s['cash'])>=own_cost+budget_cost,'선택안 자체 비용·추가예산 현금 부족')
+            allow_original_deficit=bool(authorization.get('allow_original_cost') is True and original['mode']=='immediate' and budget_cost==0 and num(authorization.get('original_cost_limit',0),True)>=own_cost)
+            require(allow_original_deficit or (own_cost==0 and budget_cost==0) or num(s['cash'])>=own_cost+budget_cost,'선택안 자체 비용·추가예산 현금 부족')
         else:
             require(num(s['cash'])>=worst+budget_cost,'공개된 최대 집행비/실패 손실을 감당할 현금 부족')
         before_cash=num(s['cash']);s['cash']=before_cash-budget_cost
@@ -966,9 +968,9 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             if c in s['attitudes']:change_direct(s,{'kind':'attitude','country':c,'delta':delta,'reason':'공개한 외교 행동 효과'},changes,deferred)
             else:deferred.append({'kind':'외교태도','reason':'미수교·관계값 미등록 유지','country':c})
         if num(s['cash'])<num(s.get('authorized_cash_floor',0)):
-            require(allow_opponent_deficit and execution=='winner','상대안 집행 이외 음수현금 금지')
+            require((allow_opponent_deficit and execution=='winner') or (allow_original_deficit and execution=='choice'),'사용자 승인 범위 이외 음수현금 금지')
             s['authorized_cash_floor']=num(s['cash'])
-            changes.append({'label':'사용자 승인 상대안 집행 적자','before':before_cash,'after':num(s['cash'])})
+            changes.append({'label':'사용자 승인 선택안 집행 적자' if execution=='choice' else '사용자 승인 상대안 집행 적자','before':before_cash,'after':num(s['cash'])})
         register_component(s,actual,outcome,event_id,changes)
         reported_bonus=copy.deepcopy(event['bonuses'][str(choice_number)])
         if extra_budget:reported_bonus['parts']['추가예산']=extra_budget

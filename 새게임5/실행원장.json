@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 176,
+  "revision": 178,
   "quarter_index": 8,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -1289,7 +1289,7 @@
       }
     }
   },
-  "cash": "0.11773875",
+  "cash": "-0.88226125",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -1310,9 +1310,9 @@
     "청나라": 65
   },
   "factions": {
-    "왕권파": "38",
+    "왕권파": "37",
     "안동김씨파": "37",
-    "풍양조씨파": "25"
+    "풍양조씨파": "26"
   },
   "people": {
     "person-00-prime-minister-1": {
@@ -2703,6 +2703,16 @@
       "field": "상업",
       "scope": "node",
       "annual_pp": "2.587500",
+      "start": 9,
+      "end": 49,
+      "country": "조선"
+    },
+    {
+      "source_id": "1838q1-q8-slot-4-3",
+      "node_id": null,
+      "field": "육군",
+      "scope": "central",
+      "annual_pp": "0.5000",
       "start": 9,
       "end": 49,
       "country": "조선"
@@ -4961,7 +4971,7 @@
         }
       ],
       "quarter": 8,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 1,
       "dialogue_validation_version": 1,
       "rules_hash": "0648969765b10449274363ddde1a96a3e16011b4a7e89fecfedafe1957ddafb1",
@@ -5857,6 +5867,20 @@
           "node_id": "joseon-node-09"
         }
       ]
+    },
+    {
+      "opportunity_id": "1838q1-event-4:immediate",
+      "quarter": 8,
+      "grade": "성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "score": "육군",
+          "reason": "기존 주둔군의 경계·연락 인계 훈련으로 육군 운용을 다지겠사옵니다. 병력·무기는 늘리지 않겠사옵니다."
+        }
+      ]
     }
   ],
   "offered_opportunities": [
@@ -6026,6 +6050,19 @@
       "quarter": 8,
       "stage": "start",
       "targets": []
+    },
+    {
+      "event_id": "1838q1-event-4",
+      "quarter": 8,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "score": "육군",
+          "reason": "기존 주둔군의 경계·연락 인계 훈련으로 육군 운용을 다지겠사옵니다. 병력·무기는 늘리지 않겠사옵니다."
+        }
+      ]
     }
   ],
   "draws": {
@@ -6108,6 +6145,22 @@
     "1838q1-event-5:actual_opponent": {
       "sides": 10,
       "value": 4
+    },
+    "1838q1-event-4:choice:3": {
+      "sides": 10,
+      "value": 5
+    },
+    "1838q1-event-4:choice:1": {
+      "sides": 10,
+      "value": 9
+    },
+    "1838q1-event-4:choice:2": {
+      "sides": 10,
+      "value": 8
+    },
+    "1838q1-event-4:faction": {
+      "sides": 1,
+      "value": 1
     }
   },
   "transactions": [
@@ -6175,6 +6228,16 @@
       "id": "resolve:1838q1-event-5",
       "quarter": 8,
       "revision": 176
+    },
+    {
+      "id": "authorize-central-original-cost-one-deficit",
+      "quarter": 8,
+      "revision": 177
+    },
+    {
+      "id": "resolve:1838q1-event-4",
+      "quarter": 8,
+      "revision": 178
     }
   ],
   "settlements": [
@@ -13778,6 +13841,107 @@
           "reason": "공개한 미착수/미집행 조건"
         }
       ]
+    },
+    {
+      "id": "1838q1-event-4",
+      "kind": "event",
+      "quarter": 8,
+      "reporter_id": "person-31-hygiene-director-yu-harin-32",
+      "title": "중앙 · 관청 보건과 인수·주둔군 업무 정비",
+      "speech": "담당자들이 절차를 정리하고 협조하여 맡은 일을 추진하였사옵니다.",
+      "choice": 3,
+      "adopted": 3,
+      "grade": "성공",
+      "player_die": 5,
+      "player_bonus": 12,
+      "player_final": 17,
+      "adjustment": 0,
+      "opponent": {
+        "choice": 1,
+        "die": 9,
+        "bonus": 8,
+        "final": 17
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": 9,
+          "bonus": 8,
+          "final": 17
+        },
+        {
+          "choice": 2,
+          "die": 8,
+          "bonus": 8,
+          "final": 16
+        }
+      ],
+      "opponent_name": "유하린",
+      "margin": 0,
+      "bonuses": {
+        "parts": {
+          "조선 육군": 2,
+          "조선 교통·통신": 4,
+          "풍양조씨파": 2,
+          "육군 지상작전 역량": 0,
+          "공공협의·의견수렴 역량": 2,
+          "교육·인력양성 역량": 2
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": 29,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          7,
+          14,
+          29
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 보건": 1,
+          "조선 민심": 4,
+          "왕권파": 3,
+          "의료·보건 역량": 0
+        },
+        "excluded": [],
+        "total": 8,
+        "source_field_id": 8,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          8
+        ]
+      },
+      "cash_before": "0.11773875",
+      "cash_after": "-0.88226125",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 중앙 육군 연성장 보정",
+          "annual_pp": "0.5000",
+          "start": 9,
+          "end": 49,
+          "reward_die": null
+        },
+        {
+          "label": "파벌 이전",
+          "from": "왕권파",
+          "to": "풍양조씨파",
+          "amount": "1",
+          "faction_before": {
+            "왕권파": "38",
+            "풍양조씨파": "25"
+          },
+          "faction_after": {
+            "왕권파": "37",
+            "풍양조씨파": "26"
+          }
+        }
+      ],
+      "deferred": []
     }
   ],
   "quarter_opening": {
@@ -16666,7 +16830,7 @@
       "event_id": "1838q1-event-4",
       "choice": 3,
       "player_text": "중: 3 공공협의·의견수렴역량으로 연락. 교육·인력양성역량으로 훈련.",
-      "status": "awaiting_original_choice_deficit_answer"
+      "status": "resolved"
     }
   ],
   "policy_competition_overdrafts": {
@@ -16717,6 +16881,14 @@
       "player_text": "만약 다른 선택지가 골라진다면 현금은 -로 처리하자",
       "source": "이 채팅 기존 사용자 명시 지시·상대안 집행비만 음수허용",
       "quarter": 8
+    },
+    "1838q1-event-4": {
+      "choice": 3,
+      "player_text": "중앙 3번도 음수 지출 허용",
+      "quarter": 8,
+      "allow_original_cost": true,
+      "original_cost_limit": 1,
+      "scope": "중앙 선택3 즉시 비용1만 적자 허용·추가예산 없음"
     }
   },
   "authorized_cash_floor": "-5.88226125",
@@ -17358,5 +17530,8 @@
         "disclosure_hash": "9402b4a21b27e715c7741bb00ac5f3ce8fadadc74c95f89f9c580ba7ef471131"
       }
     }
+  ],
+  "report_result_ids": [
+    "1838q1-event-4"
   ]
 }
