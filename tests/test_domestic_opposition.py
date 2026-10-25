@@ -11,9 +11,9 @@ class DomesticOpposition(unittest.TestCase):
   return s,v
  def test_success_and_failure_transfer_conserve_total(self):
   for outcome in ('성공','초실패'):
-   s,v=self.make();s=e.publish_event(s,v);before=dict(s['factions'])
+   s,v=self.make();s=e.publish_event(s,v);before={k:e.num(x) for k,x in s['factions'].items()};s['factions']={k:str(x) for k,x in s['factions'].items()}
    with patch.object(e,'grade',return_value=outcome):after=e.resolve_event(s,v['id'],1)
-   self.assertEqual(sum(before.values()),sum(after['factions'].values()))
+   self.assertEqual(sum(before.values()),sum(e.num(x) for x in after['factions'].values()))
    self.assertEqual(after['factions']['왕권파']>before['왕권파'],outcome=='성공')
    self.assertEqual(len([c for c in after['results'][-1]['changes'] if c.get('label')=='파벌 이전']),1)
  def test_foreign_transfer_rejected(self):

@@ -814,7 +814,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             donor,receiver=(other,ours) if outcome in SUCCESS else (ours,other)
             amount=min(num(s['factions'][donor]),num(amount))
             before={donor:num(s['factions'][donor]),receiver:num(s['factions'][receiver])}
-            s['factions'][donor]-=amount;s['factions'][receiver]+=amount
+            s['factions'][donor]=before[donor]-amount;s['factions'][receiver]=before[receiver]+amount
             changes.append({'label':'파벌 이전','from':donor,'to':receiver,'amount':amount,'faction_before':before,'faction_after':{donor:s['factions'][donor],receiver:s['factions'][receiver]}})
         if event['type']=='actual_opposition' and event['opponent'].get('country'):
             c=event['opponent']['country'];action_kind=original['foreign_action']
