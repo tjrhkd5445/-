@@ -80,7 +80,7 @@ def compact(state, folder):
             if key in ('growth_audit','central_growth_audit'):continue
             if s[key]:archive(key,s.pop(key))
     for key in ('modifier_requests','capacity_requests'):
-        current_policies={c['policy_id'] for event in s['events'].values() for c in event['choices']}
+        current_policies={c['policy_id'] for event in list(s['events'].values())+s.get('event_drafts',[]) for c in event.get('choices',[])}
         old=[r for r in s.get(key,[]) if r['policy_id'] not in current_policies]
         if old:archive(key,old)
         if key in s:s[key]=[r for r in s[key] if r['policy_id'] in current_policies]
@@ -92,7 +92,7 @@ def compact(state, folder):
             else:kept.append(r)
         if key in s:s[key]=kept
     for pid,project in list(s['projects'].items()):
-        if project['status'] not in ('active','delayed') and not any(r['id']==pid for r in s['results']):
+        if project['status'] not in ('active','delayed','awaiting_start') and not any(r['id']==pid for r in s['results']):
             archive('projects',{pid:project})
             s.setdefault('completed_assets',{})[pid]={'title':project['title'],'status':project['status'],'source_event':project['source_event']}
             del s['projects'][pid]
@@ -117,8 +117,8 @@ def compact(state, folder):
     for label,payload in buckets.items():write_segment(folder,label,payload)
     followups=[r for r in s.get('followups',[]) if r.get('kind')!='project']
     for pid,project in s['projects'].items():
-        if project['status'] in ('active','delayed'):
-            followups.append({'id':pid,'kind':'project','title':project['title'],'due':project.get('auto_complete_quarter',project['due']),'status':'pending','source_event':project['source_event']})
+        if project['status'] in ('active','delayed','awaiting_start'):
+            followups.append({'id':pid,'kind':'project','title':project['title'],'due':(project['auto_start_quarter'] if project['status']=='awaiting_start' else project.get('auto_complete_quarter',project['due'])),'status':'pending','source_event':project['source_event']})
     s['followups']=followups
     s.setdefault('active_commitments',[])
     s['history_storage_version']=1

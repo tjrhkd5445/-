@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 150,
+  "revision": 151,
   "quarter_index": 7,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -11350,6 +11350,11 @@
       "id": "register-workshop-public-income",
       "quarter": 7,
       "revision": 150
+    },
+    {
+      "id": "prepare-project-start",
+      "quarter": 7,
+      "revision": 151
     }
   ],
   "settlements": [],
@@ -15047,58 +15052,91 @@
   ],
   "event_drafts": [
     {
-      "id": "1837q4-special-1-draft",
-      "slot_id": "q7-special-jemulpo-large-ship-trade-port-foundation",
+      "id": "1837q4-special-2-draft",
+      "slot_id": "q7-special-kim-seoryeong-punishment-opposition",
       "quarter": 7,
+      "title": "특별사건 2 · 김서령 처벌 집행과 안동김씨파의 대항",
+      "type": "actual_opposition",
+      "reporter_id": "person-27-audit-chief-choi-eunjae-12",
+      "speech": "특별조사단 결과에 따라 김서령 처벌이 결정되었다는 전하의 확정을 사건 전제로 기록하옵니다. 안동김씨파가 집행에 대항하옵니다. 처벌 수위·집행 방식·비용·효과·판정보정은 전하의 자유행동 뒤 검수하며, 지금 해임·형벌 집행이나 파벌 수치 변경을 하지 않사옵니다.",
+      "status": "awaiting_player_free_action",
+      "choices": [],
+      "opponent_name": "처벌 집행에 대항하는 안동김씨파"
+    },
+    {
+      "id": "1837q4-special-1-start",
+      "slot_id": "q7-special-jemulpo-large-ship-trade-port-foundation",
       "field_ids": [
         17,
         21,
         22
       ],
-      "type": "policy_competition",
+      "type": "project_start",
+      "agreed_project": true,
+      "reporter_id": "person-16-chamber-commerce-chair-19",
+      "title": "특별사건 1 · 민간 투자 제물포 교역항 통합계획 착수",
+      "speech": "관청 협의의 창구를 모으고 민간 출자를 모집하여 항만 조사부터 진행하고자 하옵니다. 조사 뒤 토지 비용과 본공사 범위를 다시 여쭙겠사옵니다.",
       "difficulty": "다소어려움",
-      "reporter_id": "person-11-railway-director-15",
-      "title": "특별사건 1 · 제물포 교역항 착공 논의",
-      "speech": "예비조사와 기본 배치만 마련되어 전문 수심·지반 검증은 남아 있사옵니다. 아래 1·2번은 담판 전 논의안이며 가용 현금은 약0.12이옵니다. 공법·장비·실행 범위와 재원은 전체안 공개 검수 때 고정하옵니다. 3번은 상공회의소 회장과의 담판 뒤 전하의 자유행동으로 채우옵소서.",
+      "start_dc": 13,
+      "type_reason": "사용자가 민간 투자 통합계획 추진을 지시했고 교통국·중추원이 절차 조정에 협조하므로 대안 경쟁·특정 상대 저지가 아니라 자금·허가·발주 준비에 따른 착수 시기를 판정한다.",
+      "stakeholder_review": [
+        {
+          "actor": "박진아 상공회의소 회장",
+          "interest": "민간 투자금 회수와 운영 수익",
+          "demand": "예측 가능한 운영권과 수익 배분",
+          "action": "출자 모집과 조사 선행 통합계획을 제안한다."
+        },
+        {
+          "actor": "차도희 교통국장",
+          "interest": "대형 상선 접안의 기술적 타당성",
+          "demand": "수심·조수·지반 검증을 유지",
+          "action": "선행공사 순서를 양보하고 관청 협의 창구를 맡는 방안에 협조한다."
+        },
+        {
+          "actor": "유정연 중추원 의장",
+          "interest": "지방 관청 협조와 기존 이용자 권리 보장",
+          "demand": "부지 실태 확인과 정당한 보상",
+          "action": "부지·통행·발주 협의를 한 자리로 모으는 방안을 지지한다."
+        }
+      ],
       "choices": [
         {
           "number": 1,
-          "proposer_id": "person-11-railway-director-15",
-          "title": "전문 측량·지반조사와 실시설계 선행사업",
-          "speech": "예비조사의 기본 배치를 바탕으로 전문 수심·조수 측량과 지반조사·항로 검토를 실시하고, 대형 외국 상선의 목표 흘수·선형에 맞는 실시설계와 공정별 견적을 마련하겠사옵니다. 이 사업만으로 직접접안항이 완공되지는 않겠사옵니다.",
-          "expected_effect": "예비조사의 기본 배치를 바탕으로 전문 수심·조수 측량과 지반조사·항로 검토를 실시하고, 대형 외국 상선의 목표 흘수·선형에 맞는 실시설계와 공정별 견적을 마련하겠사옵니다. 이 사업만으로 직접접안항이 완공되지는 않겠사옵니다.",
-          "expected_effect_short": "경기도 교통·통신 기반 강화.",
-          "policy_id": "1837q4-jemulpo-draft-1",
+          "proposer_id": "person-16-chamber-commerce-chair-19",
+          "title": "민간 투자 제물포 교역항 통합계획 착수",
+          "speech": "상인들의 출자를 모으고 조사와 설계부터 시작하겠사옵니다. 조사 결과를 살핀 뒤 토지 비용과 실제 부두 공사의 범위를 다시 올리겠사옵니다.",
+          "expected_effect": "민간 자금으로 조사·설계부터 통합 항만계획을 진행한다. 수심·지반과 토지 비용 확인 후 본공사 범위를 별도 확정하며, 본항만 완공이나 개항을 지금 보장하지 않는다.",
+          "expected_effect_short": "제물포 조사·설계부터 단계 추진. 본공사·토지 비용은 조사 후 별도 확정.",
+          "policy_id": "jemulpo-private-integrated-start",
           "action_field_id": 17,
           "mode": "project",
-          "cost_profile": "소규모",
-          "cash_cost": "3.00",
+          "cash_cost": "9.00",
           "reward_kind": "유료즉시",
           "extra_burden": "1",
-          "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다.",
+          "burden_reason": "추가 희생 배율 없음·민간 공사비 부담과 국가 현금 지출을 구분",
           "basis": {
             "country": "조선",
             "fields": [
-              "교통·통신",
-              "기술"
+              "행정",
+              "교통·통신"
             ],
+            "policy_id": "jemulpo-private-integrated-start",
             "attitude_countries": [],
-            "modifier_reviews": [],
-            "policy_id": "1837q4-jemulpo-draft-1"
+            "capacity_reviews": []
           },
           "growth_targets": [
             {
               "country": "조선",
               "scope": "node",
+              "node_id": "joseon-node-02",
               "score": "교통·통신",
-              "reason": "예비조사의 기본 배치를 바탕으로 전문 수심·조수 측량과 지반조사·항로 검토를 실시하고, 대형 외국 상선의 목표 흘수·선형에 맞는 실시설계와 공정별 견적을 마련하겠사옵니다. 이 사업만으로 직접접안항이 완공되지는 않겠사옵니다.",
-              "node_id": "joseon-node-02"
+              "reason": "본공사 범위를 별도 확정하고 실제 준공한 항만·배후 운송 기반의 성과이며 착수 때 지급하지 않는다."
             }
           ],
           "execution_by_grade": {
-            "초실패": "winner",
-            "대실패": "winner",
-            "실패": "winner",
+            "초실패": "choice",
+            "대실패": "choice",
+            "실패": "choice",
             "성공": "choice",
             "대성공": "choice",
             "초성공": "choice"
@@ -15113,16 +15151,26 @@
           },
           "component_spec": {
             "field_id": 17,
-            "success_name": "전문 측량·지반조사와 실시설계 선행사업 경험",
-            "failure_name": "전문 측량·지반조사와 실시설계 선행사업의 혼선"
+            "success_name": "제물포 항만 착수 조정 경험",
+            "failure_name": "제물포 항만 착수 지연 경험"
           },
           "project_spec": {
-            "completion_difficulty": "보통",
-            "completion_dc": 11,
-            "completion_condition": "전문 수심·조수·지반 조사, 목표선박·항로·공법·장비의 적용 가능성 검토와 실시설계·공정별 견적 인수. 부적합 시 선행공정과 제한을 보고하며 본항만 완공으로 처리하지 않음",
+            "project_type": "construction",
+            "cash": {
+              "min": "7.00",
+              "base": "9.00",
+              "max": "9.00"
+            },
+            "duration": {
+              "min": 7,
+              "base": 9,
+              "max": 9
+            },
+            "completion_dc": 13,
             "completion_field_ids": [
               17
             ],
+            "completion_condition": "수심·지반 검증 뒤 사용자와 토지 비용·본공사 범위를 별도 확정하고, 확보한 기존 기술 범위에서 확정 시설을 인수한다. 무역 허용은 별도이며 조사만으로 본항만 완공을 처리하지 않는다.",
             "completion_effects_by_grade": {
               "초실패": [],
               "대실패": [],
@@ -15132,51 +15180,78 @@
               "초성공": []
             },
             "result_speech": {
-              "초실패": "전문 측량·지반조사와 실시설계 선행사업의 초실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-              "대실패": "전문 측량·지반조사와 실시설계 선행사업의 대실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-              "실패": "전문 측량·지반조사와 실시설계 선행사업의 실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-              "성공": "전문 측량·지반조사와 실시설계 선행사업의 성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-              "대성공": "전문 측량·지반조사와 실시설계 선행사업의 대성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-              "초성공": "전문 측량·지반조사와 실시설계 선행사업의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
+              "초실패": "확정된 공사 범위의 시공과 인수 상태를 살펴 아뢰옵니다.",
+              "대실패": "확정된 공사 범위의 시공과 인수 상태를 살펴 아뢰옵니다.",
+              "실패": "확정된 공사 범위의 시공과 인수 상태를 살펴 아뢰옵니다.",
+              "성공": "확정된 공사 범위의 시공과 인수 상태를 살펴 아뢰옵니다.",
+              "대성공": "확정된 공사 범위의 시공과 인수 상태를 살펴 아뢰옵니다.",
+              "초성공": "확정된 공사 범위의 시공과 인수 상태를 살펴 아뢰옵니다."
             },
-            "cash": {
-              "min": "2.00",
-              "base": "3.00",
-              "max": "4.00"
+            "funding": {
+              "state_cash_share": "0",
+              "private_cash_share": "1"
             },
-            "duration": {
-              "min": 2,
-              "base": 3,
-              "max": 5
-            },
-            "project_type": "objective"
+            "scope_confirmation_required": true,
+            "scope_review_offset": 3,
+            "provisional_scope": {
+              "survey_design": {
+                "cost": 3,
+                "quarters": 3
+              },
+              "site_access": {
+                "cost": 1,
+                "quarters": 1
+              },
+              "quay": {
+                "cost": 3,
+                "quarters": 4
+              },
+              "storage_handling": {
+                "cost": 2,
+                "quarters": 1
+              },
+              "unpriced_items": [
+                "토지 임차·기존 이용자 보상"
+              ],
+              "unconfirmed_items": [
+                "수심·지반·공법에 따른 본공사 범위",
+                "최종 총사업비",
+                "민간 출자 약정",
+                "운영권·수익 배분 계약",
+                "무역 허용"
+              ]
+            }
           },
           "economy_multiplier": "1.00",
-          "base_cash_cost": 3,
+          "base_cash_cost": 9,
           "disclosure": {
             "participant_count": 1,
             "rows": [
               {
                 "grade": "초실패",
                 "growth": [
-                  "조선 경기도 교통·통신 −1.96%p"
+                  "조선 경기도 교통·통신 0.00%p"
                 ],
                 "direct": [],
                 "start_direct": [],
-                "execution": "winner",
-                "cash": "3.00",
-                "duration": 5
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 9,
+                "total_project_cost": "9.00",
+                "start_delay": 3
               },
               {
                 "grade": "대실패",
                 "growth": [
-                  "조선 경기도 교통·통신 −0.49%p"
+                  "조선 경기도 교통·통신 0.00%p"
                 ],
                 "direct": [],
                 "start_direct": [],
-                "execution": "winner",
-                "cash": "3.00",
-                "duration": 4
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 9,
+                "total_project_cost": "9.00",
+                "start_delay": 2
               },
               {
                 "grade": "실패",
@@ -15185,113 +15260,184 @@
                 ],
                 "direct": [],
                 "start_direct": [],
-                "execution": "winner",
-                "cash": "3.00",
-                "duration": 3
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 9,
+                "total_project_cost": "9.00",
+                "start_delay": 1
               },
               {
                 "grade": "성공",
                 "growth": [
-                  "조선 경기도 교통·통신 +0.51~+0.74%p"
+                  "조선 경기도 교통·통신 +0.76~+0.93%p"
                 ],
                 "direct": [],
                 "start_direct": [],
                 "execution": "choice",
-                "cash": "3.00",
-                "duration": 3
+                "cash": "0.00",
+                "duration": 9,
+                "total_project_cost": "9.00",
+                "start_delay": 0
               },
               {
                 "grade": "대성공",
                 "growth": [
-                  "조선 경기도 교통·통신 +2.06~+2.94%p"
+                  "조선 경기도 교통·통신 +3.04~+3.72%p"
                 ],
                 "direct": [],
                 "start_direct": [],
                 "execution": "choice",
-                "cash": "3.00",
-                "duration": 2
+                "cash": "0.00",
+                "duration": 8,
+                "total_project_cost": "9.00",
+                "start_delay": 0
               },
               {
                 "grade": "초성공",
                 "growth": [
-                  "조선 경기도 교통·통신 +3.60~+5.15%p"
+                  "조선 경기도 교통·통신 +5.32~+6.52%p"
                 ],
                 "direct": [],
                 "start_direct": [],
                 "execution": "choice",
-                "cash": "2.00",
-                "duration": 2
+                "cash": "0.00",
+                "duration": 7,
+                "total_project_cost": "9.00",
+                "start_delay": 0
               }
             ],
-            "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "burden_reason": "추가 희생 배율 없음·민간 공사비 부담과 국가 현금 지출을 구분 · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
             "targets": [
-              "조선 경기도 교통·통신 (예비조사의 기본 배치를 바탕으로 전문 수심·조수 측량과 지반조사·항로 검토를 실시하고, 대형 외국 상선의 목표 흘수·선형에 맞는 실시설계와 공정별 견적을 마련하겠사옵니다. 이 사업만으로 직접접안항이 완공되지는 않겠사옵니다.)"
+              "조선 경기도 교통·통신 (본공사 범위를 별도 확정하고 실제 준공한 항만·배후 운송 기반의 성과이며 착수 때 지급하지 않는다.)"
             ]
           }
-        },
-        {
-          "number": 2,
-          "proposer_id": "person-14-state-council-chair-17",
-          "title": "부지·발주·배후 진입로 선행공정 통합사업",
-          "speech": "지방 관청의 부지·통행·발주 책임을 조정하고 전문 조사·설계에 따라 시행 가능한 배후 진입로와 작업공간의 선행공정을 묶겠사옵니다. 준설·본부두는 수심·지반·장비 검증 후 별도 착공 범위와 견적을 확정하겠사옵니다.",
-          "expected_effect": "지방 관청의 부지·통행·발주 책임을 조정하고 전문 조사·설계에 따라 시행 가능한 배후 진입로와 작업공간의 선행공정을 묶겠사옵니다. 준설·본부두는 수심·지반·장비 검증 후 별도 착공 범위와 견적을 확정하겠사옵니다.",
-          "expected_effect_short": "경기도 행정 기반 강화.",
-          "policy_id": "1837q4-jemulpo-draft-2",
-          "action_field_id": 21,
-          "mode": "project",
-          "cost_profile": "통합사업",
-          "cash_cost": "4.00",
-          "reward_kind": "유료즉시",
-          "extra_burden": "1",
-          "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다.",
-          "basis": {
-            "country": "조선",
-            "fields": [
-              "행정",
-              "재정"
-            ],
-            "attitude_countries": [],
-            "modifier_reviews": [],
-            "policy_id": "1837q4-jemulpo-draft-2"
+        }
+      ],
+      "result_speech": {
+        "초실패": "출자와 허가·발주 준비를 조정하여 약정한 일정에 따라 사업을 진행하겠사옵니다.",
+        "대실패": "출자와 허가·발주 준비를 조정하여 약정한 일정에 따라 사업을 진행하겠사옵니다.",
+        "실패": "출자와 허가·발주 준비를 조정하여 약정한 일정에 따라 사업을 진행하겠사옵니다.",
+        "성공": "출자와 허가·발주 준비를 조정하여 약정한 일정에 따라 사업을 진행하겠사옵니다.",
+        "대성공": "출자와 허가·발주 준비를 조정하여 약정한 일정에 따라 사업을 진행하겠사옵니다.",
+        "초성공": "출자와 허가·발주 준비를 조정하여 약정한 일정에 따라 사업을 진행하겠사옵니다."
+      },
+      "quarter": 7,
+      "status": "awaiting_start_modifiers",
+      "rules_hash": "0648969765b10449274363ddde1a96a3e16011b4a7e89fecfedafe1957ddafb1",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "교통·물류 역량": 1
           },
-          "growth_targets": [
-            {
-              "country": "조선",
-              "scope": "node",
-              "score": "행정",
-              "reason": "지방 관청의 부지·통행·발주 책임을 조정하고 전문 조사·설계에 따라 시행 가능한 배후 진입로와 작업공간의 선행공정을 묶겠사옵니다. 준설·본부두는 수심·지반·장비 검증 후 별도 착공 범위와 견적을 확정하겠사옵니다.",
-              "node_id": "joseon-node-02"
-            }
+          "total": 1,
+          "excluded": [],
+          "source_field_id": 17,
+          "applied_capacity_field_ids": [
+            17
           ],
-          "execution_by_grade": {
-            "초실패": "winner",
-            "대실패": "winner",
-            "실패": "winner",
-            "성공": "choice",
-            "대성공": "choice",
-            "초성공": "choice"
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "start-capacities"
+        }
+      },
+      "completion_bonuses": {
+        "1": {
+          "parts": {
+            "교통·물류 역량": 1
           },
-          "effects_by_grade": {
-            "초실패": [],
-            "대실패": [],
-            "실패": [],
-            "성공": [],
-            "대성공": [],
-            "초성공": []
+          "total": 1,
+          "excluded": [],
+          "source_field_id": 17,
+          "applied_capacity_field_ids": [
+            17
+          ],
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "start-capacities"
+        }
+      },
+      "type_validation_version": 1,
+      "dialogue_validation_version": 1,
+      "disclosure_hash": "fa32ded77acf3621c6a1106bcbb480cc8fc4ef098f65dbb1ce1706a575331944",
+      "raw_input": {
+        "id": "1837q4-special-1-start",
+        "slot_id": "q7-special-jemulpo-large-ship-trade-port-foundation",
+        "field_ids": [
+          17,
+          21,
+          22
+        ],
+        "type": "project_start",
+        "agreed_project": true,
+        "reporter_id": "person-16-chamber-commerce-chair-19",
+        "title": "특별사건 1 · 민간 투자 제물포 교역항 통합계획 착수",
+        "speech": "관청 협의의 창구를 모으고 민간 출자를 모집하여 항만 조사부터 진행하고자 하옵니다. 조사 뒤 토지 비용과 본공사 범위를 다시 여쭙겠사옵니다.",
+        "difficulty": "다소어려움",
+        "start_dc": 13,
+        "type_reason": "사용자가 민간 투자 통합계획 추진을 지시했고 교통국·중추원이 절차 조정에 협조하므로 대안 경쟁·특정 상대 저지가 아니라 자금·허가·발주 준비에 따른 착수 시기를 판정한다.",
+        "stakeholder_review": [
+          {
+            "actor": "박진아 상공회의소 회장",
+            "interest": "민간 투자금 회수와 운영 수익",
+            "demand": "예측 가능한 운영권과 수익 배분",
+            "action": "출자 모집과 조사 선행 통합계획을 제안한다."
           },
-          "component_spec": {
-            "field_id": 21,
-            "success_name": "부지·발주·배후 진입로 선행공정 통합사업 경험",
-            "failure_name": "부지·발주·배후 진입로 선행공정 통합사업의 혼선"
+          {
+            "actor": "차도희 교통국장",
+            "interest": "대형 상선 접안의 기술적 타당성",
+            "demand": "수심·조수·지반 검증을 유지",
+            "action": "선행공사 순서를 양보하고 관청 협의 창구를 맡는 방안에 협조한다."
           },
-          "project_spec": {
-            "completion_difficulty": "보통",
-            "completion_dc": 11,
-            "completion_condition": "부지·통행·관청책임·발주 기준 확보, 전문 조사·설계 검토와 검증된 범위의 배후 진입로·작업공간 인수. 미검증 준설·본부두는 포함하지 않음",
-            "completion_field_ids": [
-              21
+          {
+            "actor": "유정연 중추원 의장",
+            "interest": "지방 관청 협조와 기존 이용자 권리 보장",
+            "demand": "부지 실태 확인과 정당한 보상",
+            "action": "부지·통행·발주 협의를 한 자리로 모으는 방안을 지지한다."
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "proposer_id": "person-16-chamber-commerce-chair-19",
+            "title": "민간 투자 제물포 교역항 통합계획 착수",
+            "speech": "상인들의 출자를 모으고 조사와 설계부터 시작하겠사옵니다. 조사 결과를 살핀 뒤 토지 비용과 실제 부두 공사의 범위를 다시 올리겠사옵니다.",
+            "expected_effect": "민간 자금으로 조사·설계부터 통합 항만계획을 진행한다. 수심·지반과 토지 비용 확인 후 본공사 범위를 별도 확정하며, 본항만 완공이나 개항을 지금 보장하지 않는다.",
+            "expected_effect_short": "제물포 조사·설계부터 단계 추진. 본공사·토지 비용은 조사 후 별도 확정.",
+            "policy_id": "jemulpo-private-integrated-start",
+            "action_field_id": 17,
+            "mode": "project",
+            "cash_cost": 9,
+            "reward_kind": "유료즉시",
+            "extra_burden": "1",
+            "burden_reason": "추가 희생 배율 없음·민간 공사비 부담과 국가 현금 지출을 구분",
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "행정",
+                "교통·통신"
+              ],
+              "policy_id": "jemulpo-private-integrated-start",
+              "attitude_countries": [],
+              "capacity_reviews": []
+            },
+            "growth_targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "node_id": "joseon-node-02",
+                "score": "교통·통신",
+                "reason": "본공사 범위를 별도 확정하고 실제 준공한 항만·배후 운송 기반의 성과이며 착수 때 지급하지 않는다."
+              }
             ],
-            "completion_effects_by_grade": {
+            "execution_by_grade": {
+              "초실패": "choice",
+              "대실패": "choice",
+              "실패": "choice",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "effects_by_grade": {
               "초실패": [],
               "대실패": [],
               "실패": [],
@@ -15299,161 +15445,90 @@
               "대성공": [],
               "초성공": []
             },
-            "result_speech": {
-              "초실패": "부지·발주·배후 진입로 선행공정 통합사업의 초실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-              "대실패": "부지·발주·배후 진입로 선행공정 통합사업의 대실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-              "실패": "부지·발주·배후 진입로 선행공정 통합사업의 실패 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-              "성공": "부지·발주·배후 진입로 선행공정 통합사업의 성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-              "대성공": "부지·발주·배후 진입로 선행공정 통합사업의 대성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다.",
-              "초성공": "부지·발주·배후 진입로 선행공정 통합사업의 초성공 결과에 따라 공개된 집행·성과 기준으로 처리하였사옵니다."
+            "component_spec": {
+              "field_id": 17,
+              "success_name": "제물포 항만 착수 조정 경험",
+              "failure_name": "제물포 항만 착수 지연 경험"
             },
-            "cash": {
-              "min": "3.00",
-              "base": "4.00",
-              "max": "6.00"
-            },
-            "duration": {
-              "min": 3,
-              "base": 4,
-              "max": 6
-            },
-            "project_type": "construction"
-          },
-          "economy_multiplier": "1.00",
-          "base_cash_cost": 4,
-          "disclosure": {
-            "participant_count": 1,
-            "rows": [
-              {
-                "grade": "초실패",
-                "growth": [
-                  "조선 경기도 행정 −1.58%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "winner",
-                "cash": "4.00",
-                "duration": 6
+            "project_spec": {
+              "project_type": "construction",
+              "cash": {
+                "min": 7,
+                "base": 9,
+                "max": 9
               },
-              {
-                "grade": "대실패",
-                "growth": [
-                  "조선 경기도 행정 −0.39%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "winner",
-                "cash": "4.00",
-                "duration": 5
+              "duration": {
+                "min": 7,
+                "base": 9,
+                "max": 9
               },
-              {
-                "grade": "실패",
-                "growth": [
-                  "조선 경기도 행정 0.00%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "winner",
-                "cash": "4.00",
-                "duration": 4
+              "completion_dc": 13,
+              "completion_field_ids": [
+                17
+              ],
+              "completion_condition": "수심·지반 검증 뒤 사용자와 토지 비용·본공사 범위를 별도 확정하고, 확보한 기존 기술 범위에서 확정 시설을 인수한다. 무역 허용은 별도이며 조사만으로 본항만 완공을 처리하지 않는다.",
+              "completion_effects_by_grade": {
+                "초실패": [],
+                "대실패": [],
+                "실패": [],
+                "성공": [],
+                "대성공": [],
+                "초성공": []
               },
-              {
-                "grade": "성공",
-                "growth": [
-                  "조선 경기도 행정 +0.41~+0.59%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "4.00",
-                "duration": 4
+              "result_speech": {
+                "초실패": "확정된 공사 범위의 시공과 인수 상태를 살펴 아뢰옵니다.",
+                "대실패": "확정된 공사 범위의 시공과 인수 상태를 살펴 아뢰옵니다.",
+                "실패": "확정된 공사 범위의 시공과 인수 상태를 살펴 아뢰옵니다.",
+                "성공": "확정된 공사 범위의 시공과 인수 상태를 살펴 아뢰옵니다.",
+                "대성공": "확정된 공사 범위의 시공과 인수 상태를 살펴 아뢰옵니다.",
+                "초성공": "확정된 공사 범위의 시공과 인수 상태를 살펴 아뢰옵니다."
               },
-              {
-                "grade": "대성공",
-                "growth": [
-                  "조선 경기도 행정 +1.66~+2.37%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "4.00",
-                "duration": 3
+              "funding": {
+                "state_cash_share": "0",
+                "private_cash_share": "1"
               },
-              {
-                "grade": "초성공",
-                "growth": [
-                  "조선 경기도 행정 +2.90~+4.14%p"
+              "scope_confirmation_required": true,
+              "scope_review_offset": 3,
+              "provisional_scope": {
+                "survey_design": {
+                  "cost": 3,
+                  "quarters": 3
+                },
+                "site_access": {
+                  "cost": 1,
+                  "quarters": 1
+                },
+                "quay": {
+                  "cost": 3,
+                  "quarters": 4
+                },
+                "storage_handling": {
+                  "cost": 2,
+                  "quarters": 1
+                },
+                "unpriced_items": [
+                  "토지 임차·기존 이용자 보상"
                 ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "3.00",
-                "duration": 3
+                "unconfirmed_items": [
+                  "수심·지반·공법에 따른 본공사 범위",
+                  "최종 총사업비",
+                  "민간 출자 약정",
+                  "운영권·수익 배분 계약",
+                  "무역 허용"
+                ]
               }
-            ],
-            "burden_reason": "기본 사업비 외 추가 희생 없음. 같은 성과를 중복 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
-            "targets": [
-              "조선 경기도 행정 (지방 관청의 부지·통행·발주 책임을 조정하고 전문 조사·설계에 따라 시행 가능한 배후 진입로와 작업공간의 선행공정을 묶겠사옵니다. 준설·본부두는 수심·지반·장비 검증 후 별도 착공 범위와 견적을 확정하겠사옵니다.)"
-            ]
+            }
           }
+        ],
+        "result_speech": {
+          "초실패": "출자와 허가·발주 준비를 조정하여 약정한 일정에 따라 사업을 진행하겠사옵니다.",
+          "대실패": "출자와 허가·발주 준비를 조정하여 약정한 일정에 따라 사업을 진행하겠사옵니다.",
+          "실패": "출자와 허가·발주 준비를 조정하여 약정한 일정에 따라 사업을 진행하겠사옵니다.",
+          "성공": "출자와 허가·발주 준비를 조정하여 약정한 일정에 따라 사업을 진행하겠사옵니다.",
+          "대성공": "출자와 허가·발주 준비를 조정하여 약정한 일정에 따라 사업을 진행하겠사옵니다.",
+          "초성공": "출자와 허가·발주 준비를 조정하여 약정한 일정에 따라 사업을 진행하겠사옵니다."
         }
-      ],
-      "bonuses": {
-        "1": {
-          "parts": {
-            "조선 교통·통신": 4,
-            "조선 기술": 2,
-            "왕권파": 3,
-            "교통·물류 역량": 1
-          },
-          "excluded": [],
-          "total": 10,
-          "source_field_id": 17,
-          "automatic_modifier_ids": [
-            "joseon1836-modifier-05"
-          ],
-          "applied_modifier_ids": [
-            "joseon1836-modifier-05"
-          ],
-          "applied_capacity_field_ids": [
-            17
-          ]
-        },
-        "2": {
-          "parts": {
-            "조선 행정": 4,
-            "조선 재정": 3,
-            "풍양조씨파": 2,
-            "국가사업 집행 역량": -1
-          },
-          "excluded": [],
-          "total": 8,
-          "source_field_id": 21,
-          "automatic_modifier_ids": [
-            "joseon1836-modifier-16"
-          ],
-          "applied_modifier_ids": [
-            "joseon1836-modifier-16"
-          ],
-          "applied_capacity_field_ids": [
-            21
-          ]
-        }
-      },
-      "status": "awaiting_player_free_action",
-      "third_choice_proposer_id": "person-16-chamber-commerce-chair-19"
-    },
-    {
-      "id": "1837q4-special-2-draft",
-      "slot_id": "q7-special-kim-seoryeong-punishment-opposition",
-      "quarter": 7,
-      "title": "특별사건 2 · 김서령 처벌 집행과 안동김씨파의 대항",
-      "type": "actual_opposition",
-      "reporter_id": "person-27-audit-chief-choi-eunjae-12",
-      "speech": "특별조사단 결과에 따라 김서령 처벌이 결정되었다는 전하의 확정을 사건 전제로 기록하옵니다. 안동김씨파가 집행에 대항하옵니다. 처벌 수위·집행 방식·비용·효과·판정보정은 전하의 자유행동 뒤 검수하며, 지금 해임·형벌 집행이나 파벌 수치 변경을 하지 않사옵니다.",
-      "status": "awaiting_player_free_action",
-      "choices": [],
-      "opponent_name": "처벌 집행에 대항하는 안동김씨파"
+      }
     }
   ],
   "project_types_version": 1,
