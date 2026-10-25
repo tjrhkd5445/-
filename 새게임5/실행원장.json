@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 130,
+  "revision": 131,
   "quarter_index": 6,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -11281,6 +11281,11 @@
       "id": "user-confirm-gyeonggi-choice1-success",
       "quarter": 6,
       "revision": 130
+    },
+    {
+      "id": "reserve-jemulpo-third-choice-player-negotiation",
+      "quarter": 6,
+      "revision": 131
     }
   ],
   "settlements": [],
@@ -13016,11 +13021,36 @@
         "기술 미확보나 공법 부적합이면 무조건 착공시키지 않고 선행사업 또는 단계별 건설안을 제시한다",
         "외교 교섭과 실제 개항 허가는 별도이며 예약만으로 수교/무역/개항하지 않는다",
         "예약만으로 착공·현금 지출·국정/역량 증가 없음",
-        "현금6·6분기를 고정 견적으로 강제하지 않는다"
+        "현금6·6분기를 고정 견적으로 강제하지 않는다",
+        "사용자최신지정:정책경쟁,내용있는제안1·2만우선제시",
+        "3번은상공회의소회장박진아만지정·내용공란·담판자유행동대기",
+        "기존연안부두창고사업을취소/중복착공/대형직접접안항으로자동전환하지않음"
       ],
       "status": "queued",
       "requested_at": 6,
-      "source": "player_request"
+      "source": "player_request",
+      "event_type": "policy_competition",
+      "choice_preparation": {
+        "present_written_choices": [
+          1,
+          2
+        ],
+        "third_choice": {
+          "number": 3,
+          "proposer_id": "person-16-chamber-commerce-chair-19",
+          "proposer_name": "박진아",
+          "proposer_office": "조선상공회의소 회장",
+          "status": "awaiting_player_free_action_negotiation"
+        },
+        "instructions": "1·2번만내용작성·제시. 3번은박진아제안자만표시하고제목/대사/비용/기간/행동/효과/판정보정/사업범위를생성하지않음. 사용자가회장과담판한자유행동으로3안을채운후검수·공개확정하고정책경쟁판정. 빈3안을상대안으로추첨하거나임의완성금지.",
+        "resolution_gate": "사용자 자유행동으로 제3안 완성·비용/성과/보정 사전 검수 전 resolve 금지"
+      },
+      "player_updates": [
+        {
+          "quarter": 6,
+          "player_text": "다음 제물포 교역항 착공 논의는 정책경쟁으로 하자. 그런데 선택지는 2개만 주고, 선택지 3번은 상공회의소 회장이 제안하는 것만 확정하고 내용은 빼줘. 내가 회장과 담판해서 자유행동으로 선택지를 채울거야."
+        }
+      ]
     }
   ],
   "completion_rule_version": 1,
@@ -14826,5 +14856,37 @@
   "authorized_cash_floor": "-5.88226125",
   "report_result_ids": [
     "1837q3-event-1"
+  ],
+  "event_request_updates": [
+    {
+      "id": "jemulpo-large-ship-trade-port-foundation",
+      "previous_request": {
+        "id": "jemulpo-large-ship-trade-port-foundation",
+        "quarter": 7,
+        "node_id": "joseon-node-02",
+        "title": "대형 외국 상선 직접 접안을 위한 제물포 교역항 착공 논의",
+        "field_ids": [
+          17,
+          21,
+          22
+        ],
+        "player_text": "이번 분기에는 항만 조사와 설계안을 마련하고, 다음 분기에 특별 사건으로 제물포항 착공을 논하면 되겠소.",
+        "prerequisite_action": "jemulpo-large-ship-trade-port-foundation:survey-design",
+        "constraints": [
+          "이번 분기 항만 조사·설계 결과를 확인한 뒤 선택지를 작성한다",
+          "대형선 직접 접안에 필요한 기술·장비·수심·지반 조건을 검토한다",
+          "조사 결과 필요한 선행공정·비용·기간·완료DC를 공개하고 사용자 선택 전 고정한다",
+          "기술 미확보나 공법 부적합이면 무조건 착공시키지 않고 선행사업 또는 단계별 건설안을 제시한다",
+          "외교 교섭과 실제 개항 허가는 별도이며 예약만으로 수교/무역/개항하지 않는다",
+          "예약만으로 착공·현금 지출·국정/역량 증가 없음",
+          "현금6·6분기를 고정 견적으로 강제하지 않는다"
+        ],
+        "status": "queued",
+        "requested_at": 6,
+        "source": "player_request"
+      },
+      "player_text": "다음 제물포 교역항 착공 논의는 정책경쟁으로 하자. 그런데 선택지는 2개만 주고, 선택지 3번은 상공회의소 회장이 제안하는 것만 확정하고 내용은 빼줘. 내가 회장과 담판해서 자유행동으로 선택지를 채울거야.",
+      "quarter": 6
+    }
   ]
 }
