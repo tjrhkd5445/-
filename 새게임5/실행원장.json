@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 63,
+  "revision": 65,
   "quarter_index": 3,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -1289,7 +1289,7 @@
       }
     }
   },
-  "cash": "4.00",
+  "cash": "2.00",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -1310,8 +1310,8 @@
     "청나라": 65
   },
   "factions": {
-    "왕권파": "23",
-    "안동김씨파": "43",
+    "왕권파": "24",
+    "안동김씨파": "42",
     "풍양조씨파": "34"
   },
   "people": {
@@ -2252,10 +2252,25 @@
       "no_double_counting": "국정 교육·기술의 일반적 수준 또는 이미 확정한 기간/난이도상의 같은 인력 부담과 중복 차감하지 않음.",
       "status": "등록된 명시 보정치",
       "modifier": -1
+    },
+    {
+      "id": "1836q4-event-5:component",
+      "field_id": 16,
+      "field_name": "산업·자원·에너지",
+      "sign": "positive",
+      "name": "평안도 생산·품질 중심 대공방 건설 경험",
+      "kind": "field_experience",
+      "country": "조선",
+      "scope": "산업·자원·에너지 분야 전체",
+      "condition": null,
+      "no_double_counting": "동일 결과ID 중복등록/자동적용과명시적용 중복가산 금지",
+      "modifier": 1,
+      "status": "실제 초등급 결과 등록",
+      "source": "1836q4-event-5"
     }
   ],
   "aviation_introduced": false,
-  "royal_used": false,
+  "royal_used": true,
   "effects": [
     {
       "source_id": "1836q1-한성-14-1",
@@ -2971,6 +2986,213 @@
         "rule": "field-only"
       },
       "start_grade": "대성공",
+      "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc"
+    },
+    "1836q4-event-5:project": {
+      "id": "1836q4-event-5:project",
+      "source_event": "1836q4-event-5",
+      "title": "평안도 생산·품질 중심 대공방 건설",
+      "choice": {
+        "number": 1,
+        "proposer_id": "person-18-engineer-chief-22",
+        "title": "평안도 생산·품질 중심 대공방 건설",
+        "speech": "평안도에 소규모 공동 작업동을 세우고 작업대·공구 보관대·검수 공간을 갖춰 생산과 품질 확인을 운영하겠사옵니다.",
+        "expected_effect": "평안도에 소규모 공동 작업동을 세우고 작업대·공구 보관대·검수 공간을 갖춰 생산과 품질 확인을 운영하겠사옵니다.",
+        "expected_effect_short": "평안도 산업 기반 강화. 승인 시 평안도 별도 대공방 착공. 완료 후 장기 성과 반영. 착수 승리 시 안동김씨파→왕권파: 성공1·대성공D2·초성공D3, 패배 시 역방향.",
+        "policy_id": "1836q4-pyongan-workshop-1",
+        "action_field_id": 16,
+        "mode": "project",
+        "cash_cost": "3.00",
+        "reward_kind": "유료즉시",
+        "extra_burden": "1",
+        "burden_reason": "평안도 단일거점의 소규모 기본 작업동과 기존 도구를 함께 갖추는 개별설계 사업. 현금 최소2·기본3·최대3, 기간 최소3·기본4·최대6분기. 기존 한성 사업의 부지·건물·비용·성과를 사용하거나 이전하지 않음. 추가희생 배율1.",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "산업",
+            "행정"
+          ],
+          "attitude_countries": [],
+          "modifier_reviews": [],
+          "policy_id": "1836q4-pyongan-workshop-1",
+          "capacity_reviews": [
+            {
+              "field_id": 1,
+              "request_id": "q4-special-choice1-capacity-1",
+              "applies": true,
+              "reason": "관료 파견으로 인수·인력·행정 업무를 지원하고 기술자와 업무를 분담하는 실제 집행수단"
+            },
+            {
+              "field_id": 17,
+              "request_id": "q4-special-choice1-capacity-17",
+              "applies": true,
+              "reason": "수운·육로에서 대공방 공사용 화물 운송 우선권을 부여하는 실제 물류 집행수단"
+            }
+          ]
+        },
+        "growth_targets": [
+          {
+            "country": "조선",
+            "scope": "node",
+            "score": "산업",
+            "reason": "평안도에 소규모 공동 작업동을 세우고 작업대·공구 보관대·검수 공간을 갖춰 생산과 품질 확인을 운영하겠사옵니다.",
+            "node_id": "joseon-node-08"
+          }
+        ],
+        "execution_by_grade": {
+          "초실패": "none",
+          "대실패": "none",
+          "실패": "none",
+          "성공": "choice",
+          "대성공": "choice",
+          "초성공": "choice"
+        },
+        "effects_by_grade": {
+          "초실패": [],
+          "대실패": [],
+          "실패": [],
+          "성공": [],
+          "대성공": [],
+          "초성공": []
+        },
+        "component_spec": {
+          "field_id": 16,
+          "success_name": "평안도 생산·품질 중심 대공방 건설 경험",
+          "failure_name": "평안도 생산·품질 중심 대공방 건설의 혼선"
+        },
+        "economy_multiplier": "1.00",
+        "base_cash_cost": "3",
+        "disclosure": {
+          "participant_count": 1,
+          "rows": [
+            {
+              "grade": "초실패",
+              "growth": [
+                "조선 평안도 산업 −2.96%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "대실패",
+              "growth": [
+                "조선 평안도 산업 −0.74%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "실패",
+              "growth": [
+                "조선 평안도 산업 0.00%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "성공",
+              "growth": [
+                "조선 평안도 산업 +0.78~+1.11%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "3.00",
+              "duration": 4
+            },
+            {
+              "grade": "대성공",
+              "growth": [
+                "조선 평안도 산업 +3.11~+4.44%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "3.00",
+              "duration": 3
+            },
+            {
+              "grade": "초성공",
+              "growth": [
+                "조선 평안도 산업 +5.44~+7.77%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "2.00",
+              "duration": 3
+            }
+          ],
+          "burden_reason": "평안도 단일거점의 소규모 기본 작업동과 기존 도구를 함께 갖추는 개별설계 사업. 현금 최소2·기본3·최대3, 기간 최소3·기본4·최대6분기. 기존 한성 사업의 부지·건물·비용·성과를 사용하거나 이전하지 않음. 추가희생 배율1. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+          "targets": [
+            "조선 평안도 산업 (평안도에 소규모 공동 작업동을 세우고 작업대·공구 보관대·검수 공간을 갖춰 생산과 품질 확인을 운영하겠사옵니다.)"
+          ]
+        },
+        "project_spec": {
+          "cash": {
+            "min": "2.00",
+            "base": "3.00",
+            "max": "3.00"
+          },
+          "duration": {
+            "min": 3,
+            "base": 4,
+            "max": 6
+          },
+          "completion_difficulty": "보통",
+          "completion_dc": 11,
+          "completion_condition": "평안도 부지 확보, 현지 공동 작업동·작업대·공구 보관대·검수 공간 완공 및 시험 제작·품질 확인 기록",
+          "completion_field_ids": [
+            16
+          ],
+          "completion_effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "result_speech": {
+            "초실패": "평안도 생산·품질 중심 대공방 건설의 완료 검증 결과는 초실패이옵니다.",
+            "대실패": "평안도 생산·품질 중심 대공방 건설의 완료 검증 결과는 대실패이옵니다.",
+            "실패": "평안도 생산·품질 중심 대공방 건설의 완료 검증 결과는 실패이옵니다.",
+            "성공": "평안도 생산·품질 중심 대공방 건설의 완료 검증 결과는 성공이옵니다.",
+            "대성공": "평안도 생산·품질 중심 대공방 건설의 완료 검증 결과는 대성공이옵니다.",
+            "초성공": "평안도 생산·품질 중심 대공방 건설의 완료 검증 결과는 초성공이옵니다."
+          }
+        },
+        "player_execution_instructions": "1번 선택할게. 왕권보정도 넣는다. 중앙에서 관료를 파견해서 행정 지원을 해주고 기술자들은 작업만 할 수 있게 지원해준다. 행정운영 역량 보정. 수운, 육로 모든 화물 중 대공방 화물에 우선권을 준다. 교통·물류역량 보정.",
+        "reward_duration": 3
+      },
+      "reporter_id": "person-18-engineer-chief-22",
+      "started": 3,
+      "due": 6,
+      "status": "active",
+      "paid": "2.00",
+      "duration": 3,
+      "completion_dc": 11,
+      "completion_bonus": {
+        "parts": {
+          "산업·자원·에너지 역량": 0
+        },
+        "excluded": [],
+        "total": 0,
+        "source_field_id": 16,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "rule": "field-only"
+      },
+      "start_grade": "초성공",
       "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc"
     }
   },
@@ -12126,7 +12348,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "1836q4-pyongan-workshop-1"
+            "policy_id": "1836q4-pyongan-workshop-1",
+            "capacity_reviews": [
+              {
+                "field_id": 1,
+                "request_id": "q4-special-choice1-capacity-1",
+                "applies": true,
+                "reason": "관료 파견으로 인수·인력·행정 업무를 지원하고 기술자와 업무를 분담하는 실제 집행수단"
+              },
+              {
+                "field_id": 17,
+                "request_id": "q4-special-choice1-capacity-17",
+                "applies": true,
+                "reason": "수운·육로에서 대공방 공사용 화물 운송 우선권을 부여하는 실제 물류 집행수단"
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -12268,7 +12504,8 @@
               "대성공": "평안도 생산·품질 중심 대공방 건설의 완료 검증 결과는 대성공이옵니다.",
               "초성공": "평안도 생산·품질 중심 대공방 건설의 완료 검증 결과는 초성공이옵니다."
             }
-          }
+          },
+          "player_execution_instructions": "1번 선택할게. 왕권보정도 넣는다. 중앙에서 관료를 파견해서 행정 지원을 해주고 기술자들은 작업만 할 수 있게 지원해준다. 행정운영 역량 보정. 수운, 육로 모든 화물 중 대공방 화물에 우선권을 준다. 교통·물류역량 보정."
         },
         {
           "number": 2,
@@ -12631,7 +12868,7 @@
         }
       },
       "quarter": 3,
-      "status": "published",
+      "status": "resolved",
       "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc",
       "bonuses": {
         "1": {
@@ -12639,15 +12876,19 @@
             "조선 산업": 3,
             "조선 행정": 4,
             "왕권파": 2,
-            "산업·자원·에너지 역량": 0
+            "산업·자원·에너지 역량": 0,
+            "행정운영 역량": 0,
+            "교통·물류 역량": 1
           },
           "excluded": [],
-          "total": 9,
+          "total": 10,
           "source_field_id": 16,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
-            16
+            1,
+            16,
+            17
           ]
         },
         "2": {
@@ -12742,7 +12983,7 @@
           16
         ]
       },
-      "disclosure_hash": "fa8690d95d9168cd720f668db3292d6c17cf35b94bb37c82a3c89e4cc5f32c27"
+      "disclosure_hash": "fc2737a7bc50da31e665f25b8e9fffc1e4c3560764bd415150c0f37803ee4355"
     }
   },
   "schedule": [
@@ -43101,6 +43342,20 @@
           "node_id": "joseon-node-01"
         }
       ]
+    },
+    {
+      "event_id": "1836q4-event-5",
+      "quarter": 3,
+      "stage": "start",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "산업",
+          "reason": "평안도에 소규모 공동 작업동을 세우고 작업대·공구 보관대·검수 공간을 갖춰 생산과 품질 확인을 운영하겠사옵니다.",
+          "node_id": "joseon-node-08"
+        }
+      ]
     }
   ],
   "draws": {
@@ -43358,6 +43613,18 @@
     },
     "1836q4-event-4:faction": {
       "sides": 2,
+      "value": 1
+    },
+    "1836q4-event-5:choice:1": {
+      "sides": 10,
+      "value": 10
+    },
+    "1836q4-event-5:actual_opponent": {
+      "sides": 10,
+      "value": 1
+    },
+    "1836q4-event-5:faction": {
+      "sides": 3,
       "value": 1
     }
   },
@@ -43676,6 +43943,16 @@
       "id": "relocate-special-workshop-to-pyongan",
       "quarter": 3,
       "revision": 63
+    },
+    {
+      "id": "review-special-capacities-and-release-hold",
+      "quarter": 3,
+      "revision": 64
+    },
+    {
+      "id": "resolve:1836q4-event-5",
+      "quarter": 3,
+      "revision": 65
     }
   ],
   "settlements": [
@@ -45323,6 +45600,111 @@
             "안동김씨파": "43",
             "왕권파": "23"
           }
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1836q4-event-5",
+      "kind": "event",
+      "quarter": 3,
+      "reporter_id": "person-18-engineer-chief-22",
+      "title": "특별 · 평안도 대공방 건설",
+      "speech": "공방 인사망의 저지를 넘어 선택하신 평안도 대공방 공사를 착공하였사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "초성공",
+      "player_die": 10,
+      "player_bonus": 11,
+      "player_final": 21,
+      "adjustment": 0,
+      "opponent": {
+        "choice": null,
+        "die": 1,
+        "bonus": 10,
+        "final": 11
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": 1,
+          "bonus": 10,
+          "final": 11
+        }
+      ],
+      "opponent_name": "안동김씨파 공방 인사망",
+      "margin": 10,
+      "bonuses": {
+        "parts": {
+          "조선 산업": 3,
+          "조선 행정": 4,
+          "왕권파": 2,
+          "산업·자원·에너지 역량": 0,
+          "행정운영 역량": 0,
+          "교통·물류 역량": 1,
+          "왕권보정": 1
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": 16,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          1,
+          16,
+          17
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 산업": 3,
+          "안동김씨파": 3,
+          "산업·자원·에너지 역량": 0
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": 16,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          16
+        ]
+      },
+      "cash_before": "4.00",
+      "cash_after": "2.00",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "장기 착수",
+          "project_id": "1836q4-event-5:project",
+          "paid": "2.00",
+          "duration": 3,
+          "due": 6
+        },
+        {
+          "label": "파벌 이전",
+          "from": "안동김씨파",
+          "to": "왕권파",
+          "amount": "1",
+          "faction_before": {
+            "안동김씨파": "43",
+            "왕권파": "23"
+          },
+          "faction_after": {
+            "안동김씨파": "42",
+            "왕권파": "24"
+          }
+        },
+        {
+          "label": "등록 보정치",
+          "name": "평안도 생산·품질 중심 대공방 건설 경험",
+          "modifier": 1,
+          "field_id": 16,
+          "field_name": "산업·자원·에너지",
+          "before_summary": 0,
+          "after_summary": 1
         }
       ],
       "deferred": []
@@ -47526,10 +47908,12 @@
       },
       "16": {
         "name": "산업·자원·에너지",
-        "positive": 0,
+        "positive": 1,
         "negative": 0,
-        "total": 0,
-        "modifier_ids": []
+        "total": 1,
+        "modifier_ids": [
+          "1836q4-event-5:component"
+        ]
       },
       "17": {
         "name": "교통·물류",
@@ -50495,7 +50879,7 @@
       "event_id": "1836q4-event-5",
       "player_text": "특별 사건은 잠시 보류",
       "quarter": 3,
-      "status": "held_until_player_selection"
+      "status": "released_by_player_selection"
     }
   ],
   "event_revision_audit": [
@@ -51709,6 +52093,22 @@
       "country": "조선",
       "field_id": 13,
       "player_text": "중: 1 정리할 때 기존에 정리되어있던 장부들을 활용해 순서와 연략을 정비한다. 통계·정책평가역량으로 보정. 특별사업으로 지정해서 관청에서 돕는다. 행정운영으로 보정.",
+      "quarter": 3
+    },
+    {
+      "id": "q4-special-choice1-capacity-1",
+      "policy_id": "1836q4-pyongan-workshop-1",
+      "country": "조선",
+      "field_id": 1,
+      "player_text": "1번 선택할게. 왕권보정도 넣는다. 중앙에서 관료를 파견해서 행정 지원을 해주고 기술자들은 작업만 할 수 있게 지원해준다. 행정운영 역량 보정. 수운, 육로 모든 화물 중 대공방 화물에 우선권을 준다. 교통·물류역량 보정.",
+      "quarter": 3
+    },
+    {
+      "id": "q4-special-choice1-capacity-17",
+      "policy_id": "1836q4-pyongan-workshop-1",
+      "country": "조선",
+      "field_id": 17,
+      "player_text": "1번 선택할게. 왕권보정도 넣는다. 중앙에서 관료를 파견해서 행정 지원을 해주고 기술자들은 작업만 할 수 있게 지원해준다. 행정운영 역량 보정. 수운, 육로 모든 화물 중 대공방 화물에 우선권을 준다. 교통·물류역량 보정.",
       "quarter": 3
     }
   ],
@@ -54302,6 +54702,668 @@
         ]
       ],
       "preserved": "저장된 모든 주사위·특별사건 장기전환·기존사업·비용/기간. 경기 파벌이전은 등급 D3→D2이나 기존 눈1이 범위 안이므로 재추첨 없이 1 유지."
+    }
+  ],
+  "capacity_revalidations": [
+    {
+      "event_id": "1836q4-event-5",
+      "player_text": "1번 선택할게. 왕권보정도 넣는다. 중앙에서 관료를 파견해서 행정 지원을 해주고 기술자들은 작업만 할 수 있게 지원해준다. 행정운영 역량 보정. 수운, 육로 모든 화물 중 대공방 화물에 우선권을 준다. 교통·물류역량 보정.",
+      "previous_event": {
+        "id": "1836q4-event-5",
+        "slot_id": "q3-special-grand-workshop-reconsideration",
+        "field_ids": [
+          16,
+          22,
+          7
+        ],
+        "type": "actual_opposition",
+        "difficulty": "보통",
+        "reporter_id": "person-18-engineer-chief-22",
+        "title": "특별 · 평안도 대공방 건설",
+        "speech": "평안도에 별도 대공방을 건설하는 세 방안을 올리옵니다. 부지·작업동과 필요한 기존 생산도구를 갖추며, 안동김씨파 공방 인사망이 현지 부지와 설립 승인을 저지하고 있사옵니다.",
+        "choices": [
+          {
+            "number": 1,
+            "proposer_id": "person-18-engineer-chief-22",
+            "title": "평안도 생산·품질 중심 대공방 건설",
+            "speech": "평안도에 소규모 공동 작업동을 세우고 작업대·공구 보관대·검수 공간을 갖춰 생산과 품질 확인을 운영하겠사옵니다.",
+            "expected_effect": "평안도에 소규모 공동 작업동을 세우고 작업대·공구 보관대·검수 공간을 갖춰 생산과 품질 확인을 운영하겠사옵니다.",
+            "expected_effect_short": "평안도 산업 기반 강화. 승인 시 평안도 별도 대공방 착공. 완료 후 장기 성과 반영. 착수 승리 시 안동김씨파→왕권파: 성공1·대성공D2·초성공D3, 패배 시 역방향.",
+            "policy_id": "1836q4-pyongan-workshop-1",
+            "action_field_id": 16,
+            "mode": "project",
+            "cash_cost": "3.00",
+            "reward_kind": "유료즉시",
+            "extra_burden": "1",
+            "burden_reason": "평안도 단일거점의 소규모 기본 작업동과 기존 도구를 함께 갖추는 개별설계 사업. 현금 최소2·기본3·최대3, 기간 최소3·기본4·최대6분기. 기존 한성 사업의 부지·건물·비용·성과를 사용하거나 이전하지 않음. 추가희생 배율1.",
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "산업",
+                "행정"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": [],
+              "policy_id": "1836q4-pyongan-workshop-1"
+            },
+            "growth_targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "score": "산업",
+                "reason": "평안도에 소규모 공동 작업동을 세우고 작업대·공구 보관대·검수 공간을 갖춰 생산과 품질 확인을 운영하겠사옵니다.",
+                "node_id": "joseon-node-08"
+              }
+            ],
+            "execution_by_grade": {
+              "초실패": "none",
+              "대실패": "none",
+              "실패": "none",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "component_spec": {
+              "field_id": 16,
+              "success_name": "평안도 생산·품질 중심 대공방 건설 경험",
+              "failure_name": "평안도 생산·품질 중심 대공방 건설의 혼선"
+            },
+            "economy_multiplier": "1.00",
+            "base_cash_cost": "3",
+            "disclosure": {
+              "participant_count": 1,
+              "rows": [
+                {
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 평안도 산업 −2.96%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 평안도 산업 −0.74%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "실패",
+                  "growth": [
+                    "조선 평안도 산업 0.00%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "성공",
+                  "growth": [
+                    "조선 평안도 산업 +0.78~+1.11%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "3.00",
+                  "duration": 4
+                },
+                {
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 평안도 산업 +3.11~+4.44%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "3.00",
+                  "duration": 3
+                },
+                {
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 평안도 산업 +5.44~+7.77%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "2.00",
+                  "duration": 3
+                }
+              ],
+              "burden_reason": "평안도 단일거점의 소규모 기본 작업동과 기존 도구를 함께 갖추는 개별설계 사업. 현금 최소2·기본3·최대3, 기간 최소3·기본4·최대6분기. 기존 한성 사업의 부지·건물·비용·성과를 사용하거나 이전하지 않음. 추가희생 배율1. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "targets": [
+                "조선 평안도 산업 (평안도에 소규모 공동 작업동을 세우고 작업대·공구 보관대·검수 공간을 갖춰 생산과 품질 확인을 운영하겠사옵니다.)"
+              ]
+            },
+            "project_spec": {
+              "cash": {
+                "min": "2.00",
+                "base": "3.00",
+                "max": "3.00"
+              },
+              "duration": {
+                "min": 3,
+                "base": 4,
+                "max": 6
+              },
+              "completion_difficulty": "보통",
+              "completion_dc": 11,
+              "completion_condition": "평안도 부지 확보, 현지 공동 작업동·작업대·공구 보관대·검수 공간 완공 및 시험 제작·품질 확인 기록",
+              "completion_field_ids": [
+                16
+              ],
+              "completion_effects_by_grade": {
+                "초실패": [],
+                "대실패": [],
+                "실패": [],
+                "성공": [],
+                "대성공": [],
+                "초성공": []
+              },
+              "result_speech": {
+                "초실패": "평안도 생산·품질 중심 대공방 건설의 완료 검증 결과는 초실패이옵니다.",
+                "대실패": "평안도 생산·품질 중심 대공방 건설의 완료 검증 결과는 대실패이옵니다.",
+                "실패": "평안도 생산·품질 중심 대공방 건설의 완료 검증 결과는 실패이옵니다.",
+                "성공": "평안도 생산·품질 중심 대공방 건설의 완료 검증 결과는 성공이옵니다.",
+                "대성공": "평안도 생산·품질 중심 대공방 건설의 완료 검증 결과는 대성공이옵니다.",
+                "초성공": "평안도 생산·품질 중심 대공방 건설의 완료 검증 결과는 초성공이옵니다."
+              }
+            }
+          },
+          {
+            "number": 2,
+            "proposer_id": "person-30-communications-director-jin-seowoo-31",
+            "title": "평안도 교본·측정 중심 대공방 건설",
+            "speech": "평안도에 작업동과 교본·견본 보관실, 측정 실습 공간을 갖춘 공방을 세워 기존 제작법을 정리하겠사옵니다.",
+            "expected_effect": "평안도에 작업동과 교본·견본 보관실, 측정 실습 공간을 갖춘 공방을 세워 기존 제작법을 정리하겠사옵니다.",
+            "expected_effect_short": "평안도 기술 기반 강화. 승인 시 평안도 별도 대공방 착공. 완료 후 장기 성과 반영. 착수 승리 시 안동김씨파→왕권파: 성공1·대성공D2·초성공D3, 패배 시 역방향.",
+            "policy_id": "1836q4-pyongan-workshop-2",
+            "action_field_id": 22,
+            "mode": "project",
+            "cash_cost": "3.00",
+            "reward_kind": "유료즉시",
+            "extra_burden": "1",
+            "burden_reason": "평안도 단일거점의 소규모 기본 작업동과 기존 도구를 함께 갖추는 개별설계 사업. 현금 최소2·기본3·최대3, 기간 최소3·기본4·최대6분기. 기존 한성 사업의 부지·건물·비용·성과를 사용하거나 이전하지 않음. 추가희생 배율1.",
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "기술",
+                "교육"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": [],
+              "policy_id": "1836q4-pyongan-workshop-2"
+            },
+            "growth_targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "score": "기술",
+                "reason": "평안도에 작업동과 교본·견본 보관실, 측정 실습 공간을 갖춘 공방을 세워 기존 제작법을 정리하겠사옵니다.",
+                "node_id": "joseon-node-08"
+              }
+            ],
+            "execution_by_grade": {
+              "초실패": "none",
+              "대실패": "none",
+              "실패": "none",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "component_spec": {
+              "field_id": 22,
+              "success_name": "평안도 교본·측정 중심 대공방 건설 경험",
+              "failure_name": "평안도 교본·측정 중심 대공방 건설의 혼선"
+            },
+            "economy_multiplier": "1.00",
+            "base_cash_cost": "3",
+            "disclosure": {
+              "participant_count": 1,
+              "rows": [
+                {
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 평안도 기술 −2.19%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 평안도 기술 −0.55%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "실패",
+                  "growth": [
+                    "조선 평안도 기술 0.00%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "성공",
+                  "growth": [
+                    "조선 평안도 기술 +0.58~+0.83%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "3.00",
+                  "duration": 4
+                },
+                {
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 평안도 기술 +2.30~+3.29%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "3.00",
+                  "duration": 3
+                },
+                {
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 평안도 기술 +4.03~+5.76%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "2.00",
+                  "duration": 3
+                }
+              ],
+              "burden_reason": "평안도 단일거점의 소규모 기본 작업동과 기존 도구를 함께 갖추는 개별설계 사업. 현금 최소2·기본3·최대3, 기간 최소3·기본4·최대6분기. 기존 한성 사업의 부지·건물·비용·성과를 사용하거나 이전하지 않음. 추가희생 배율1. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "targets": [
+                "조선 평안도 기술 (평안도에 작업동과 교본·견본 보관실, 측정 실습 공간을 갖춘 공방을 세워 기존 제작법을 정리하겠사옵니다.)"
+              ]
+            },
+            "project_spec": {
+              "cash": {
+                "min": "2.00",
+                "base": "3.00",
+                "max": "3.00"
+              },
+              "duration": {
+                "min": 3,
+                "base": 4,
+                "max": 6
+              },
+              "completion_difficulty": "보통",
+              "completion_dc": 11,
+              "completion_condition": "평안도 부지 확보, 현지 작업동·교본견본 보관실·측정 실습 공간 완공 및 기존 제작법 교본·측정 실습 기록",
+              "completion_field_ids": [
+                22
+              ],
+              "completion_effects_by_grade": {
+                "초실패": [],
+                "대실패": [],
+                "실패": [],
+                "성공": [],
+                "대성공": [],
+                "초성공": []
+              },
+              "result_speech": {
+                "초실패": "평안도 교본·측정 중심 대공방 건설의 완료 검증 결과는 초실패이옵니다.",
+                "대실패": "평안도 교본·측정 중심 대공방 건설의 완료 검증 결과는 대실패이옵니다.",
+                "실패": "평안도 교본·측정 중심 대공방 건설의 완료 검증 결과는 실패이옵니다.",
+                "성공": "평안도 교본·측정 중심 대공방 건설의 완료 검증 결과는 성공이옵니다.",
+                "대성공": "평안도 교본·측정 중심 대공방 건설의 완료 검증 결과는 대성공이옵니다.",
+                "초성공": "평안도 교본·측정 중심 대공방 건설의 완료 검증 결과는 초성공이옵니다."
+              }
+            }
+          },
+          {
+            "number": 3,
+            "proposer_id": "person-26-royal-consort-hong-yejin-30",
+            "title": "평안도 장인교육·실습 중심 대공방 건설",
+            "speech": "평안도에 작업동·장학생 실습장·교관 작업대를 갖춘 공방을 세우고 현지 교관을 확보해 공개선발과 실습을 운영하겠사옵니다. 한성대학당과는 설립 후 교육과정 연계를 추진하겠사옵니다.",
+            "expected_effect": "평안도에 작업동·장학생 실습장·교관 작업대를 갖춘 공방을 세우고 현지 교관을 확보해 공개선발과 실습을 운영하겠사옵니다. 한성대학당과는 설립 후 교육과정 연계를 추진하겠사옵니다.",
+            "expected_effect_short": "평안도 교육 기반 강화. 승인 시 평안도 별도 대공방 착공. 완료 후 장기 성과 반영. 착수 승리 시 안동김씨파→왕권파: 성공1·대성공D2·초성공D3, 패배 시 역방향.",
+            "policy_id": "1836q4-pyongan-workshop-3",
+            "action_field_id": 7,
+            "mode": "project",
+            "cash_cost": "3.00",
+            "reward_kind": "유료즉시",
+            "extra_burden": "1",
+            "burden_reason": "평안도 단일거점의 소규모 기본 작업동과 기존 도구를 함께 갖추는 개별설계 사업. 현금 최소2·기본3·최대3, 기간 최소3·기본4·최대6분기. 기존 한성 사업의 부지·건물·비용·성과를 사용하거나 이전하지 않음. 추가희생 배율1.",
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "교육",
+                "민심"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": [],
+              "policy_id": "1836q4-pyongan-workshop-3"
+            },
+            "growth_targets": [
+              {
+                "country": "조선",
+                "scope": "node",
+                "score": "교육",
+                "reason": "평안도에 작업동·장학생 실습장·교관 작업대를 갖춘 공방을 세우고 현지 교관을 확보해 공개선발과 실습을 운영하겠사옵니다. 한성대학당과는 설립 후 교육과정 연계를 추진하겠사옵니다.",
+                "node_id": "joseon-node-08"
+              }
+            ],
+            "execution_by_grade": {
+              "초실패": "none",
+              "대실패": "none",
+              "실패": "none",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "component_spec": {
+              "field_id": 7,
+              "success_name": "평안도 장인교육·실습 중심 대공방 건설 경험",
+              "failure_name": "평안도 장인교육·실습 중심 대공방 건설의 혼선"
+            },
+            "economy_multiplier": "1.00",
+            "base_cash_cost": "3",
+            "disclosure": {
+              "participant_count": 1,
+              "rows": [
+                {
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 평안도 교육 −1.99%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 평안도 교육 −0.50%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "실패",
+                  "growth": [
+                    "조선 평안도 교육 0.00%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "성공",
+                  "growth": [
+                    "조선 평안도 교육 +0.53~+0.75%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "3.00",
+                  "duration": 4
+                },
+                {
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 평안도 교육 +2.09~+2.99%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "3.00",
+                  "duration": 3
+                },
+                {
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 평안도 교육 +3.65~+5.22%p"
+                  ],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "2.00",
+                  "duration": 3
+                }
+              ],
+              "burden_reason": "평안도 단일거점의 소규모 기본 작업동과 기존 도구를 함께 갖추는 개별설계 사업. 현금 최소2·기본3·최대3, 기간 최소3·기본4·최대6분기. 기존 한성 사업의 부지·건물·비용·성과를 사용하거나 이전하지 않음. 추가희생 배율1. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "targets": [
+                "조선 평안도 교육 (평안도에 작업동·장학생 실습장·교관 작업대를 갖춘 공방을 세우고 현지 교관을 확보해 공개선발과 실습을 운영하겠사옵니다. 한성대학당과는 설립 후 교육과정 연계를 추진하겠사옵니다.)"
+              ]
+            },
+            "project_spec": {
+              "cash": {
+                "min": "2.00",
+                "base": "3.00",
+                "max": "3.00"
+              },
+              "duration": {
+                "min": 3,
+                "base": 4,
+                "max": 6
+              },
+              "completion_difficulty": "보통",
+              "completion_dc": 11,
+              "completion_condition": "평안도 부지 확보, 현지 작업동·실습장·교관 작업대 완공, 실제 교관 확보 및 공개선발 규정·시범 실습 기록. 한성대학당 인수를 선행조건으로 삼지 않음",
+              "completion_field_ids": [
+                7
+              ],
+              "completion_effects_by_grade": {
+                "초실패": [],
+                "대실패": [],
+                "실패": [],
+                "성공": [],
+                "대성공": [],
+                "초성공": []
+              },
+              "result_speech": {
+                "초실패": "평안도 장인교육·실습 중심 대공방 건설의 완료 검증 결과는 초실패이옵니다.",
+                "대실패": "평안도 장인교육·실습 중심 대공방 건설의 완료 검증 결과는 대실패이옵니다.",
+                "실패": "평안도 장인교육·실습 중심 대공방 건설의 완료 검증 결과는 실패이옵니다.",
+                "성공": "평안도 장인교육·실습 중심 대공방 건설의 완료 검증 결과는 성공이옵니다.",
+                "대성공": "평안도 장인교육·실습 중심 대공방 건설의 완료 검증 결과는 대성공이옵니다.",
+                "초성공": "평안도 장인교육·실습 중심 대공방 건설의 완료 검증 결과는 초성공이옵니다."
+              }
+            }
+          }
+        ],
+        "result_speech": {
+          "초실패": "공방 인사망의 저지로 평안도 대공방은 착공하지 못하였사옵니다.",
+          "대실패": "공방 인사망의 저지로 평안도 대공방은 착공하지 못하였사옵니다.",
+          "실패": "공방 인사망의 저지로 평안도 대공방은 착공하지 못하였사옵니다.",
+          "성공": "공방 인사망의 저지를 넘어 선택하신 평안도 대공방 공사를 착공하였사옵니다.",
+          "대성공": "공방 인사망의 저지를 넘어 선택하신 평안도 대공방 공사를 착공하였사옵니다.",
+          "초성공": "공방 인사망의 저지를 넘어 선택하신 평안도 대공방 공사를 착공하였사옵니다."
+        },
+        "faction_transfer": {
+          "ours": "왕권파",
+          "other": "안동김씨파"
+        },
+        "opponent": {
+          "name": "안동김씨파 공방 인사망",
+          "faction": "안동김씨파",
+          "action": "평안도 대공방 부지 확보·설립 승인 및 인력 배치 저지",
+          "failure_effect": "평안도 대공방 미착공·사업비 지출 없음. 실패1·대실패D2·초실패D3을 왕권파에서 안동김씨파로 이전.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "산업"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          }
+        },
+        "quarter": 3,
+        "status": "published",
+        "rules_hash": "3d237e5c506f7892ebd6cb70950106c72342dcc803eeee3c101aa7e6d5ce4fdc",
+        "bonuses": {
+          "1": {
+            "parts": {
+              "조선 산업": 3,
+              "조선 행정": 4,
+              "왕권파": 2,
+              "산업·자원·에너지 역량": 0
+            },
+            "excluded": [],
+            "total": 9,
+            "source_field_id": 16,
+            "automatic_modifier_ids": [],
+            "applied_modifier_ids": [],
+            "applied_capacity_field_ids": [
+              16
+            ]
+          },
+          "2": {
+            "parts": {
+              "조선 기술": 2,
+              "조선 교육": 2,
+              "왕권파": 2,
+              "연구·기술개발 역량": 0
+            },
+            "excluded": [],
+            "total": 6,
+            "source_field_id": 22,
+            "automatic_modifier_ids": [],
+            "applied_modifier_ids": [],
+            "applied_capacity_field_ids": [
+              22
+            ]
+          },
+          "3": {
+            "parts": {
+              "조선 교육": 2,
+              "조선 민심": 4,
+              "왕권파": 2,
+              "교육·인력양성 역량": 1
+            },
+            "excluded": [],
+            "total": 9,
+            "source_field_id": 7,
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-03"
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-03"
+            ],
+            "applied_capacity_field_ids": [
+              7
+            ]
+          }
+        },
+        "completion_bonuses": {
+          "1": {
+            "parts": {
+              "산업·자원·에너지 역량": 0
+            },
+            "excluded": [],
+            "total": 0,
+            "source_field_id": 16,
+            "automatic_modifier_ids": [],
+            "applied_modifier_ids": [],
+            "rule": "field-only"
+          },
+          "2": {
+            "parts": {
+              "연구·기술개발 역량": 0
+            },
+            "excluded": [],
+            "total": 0,
+            "source_field_id": 22,
+            "automatic_modifier_ids": [],
+            "applied_modifier_ids": [],
+            "rule": "field-only"
+          },
+          "3": {
+            "parts": {
+              "교육·인력양성 역량": 1
+            },
+            "excluded": [],
+            "total": 1,
+            "source_field_id": 7,
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-03"
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-03"
+            ],
+            "rule": "field-only"
+          }
+        },
+        "opponent_bonus": {
+          "parts": {
+            "조선 행정": 4,
+            "조선 산업": 3,
+            "안동김씨파": 3,
+            "산업·자원·에너지 역량": 0
+          },
+          "excluded": [],
+          "total": 10,
+          "source_field_id": 16,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "applied_capacity_field_ids": [
+            16
+          ]
+        },
+        "disclosure_hash": "fa8690d95d9168cd720f668db3292d6c17cf35b94bb37c82a3c89e4cc5f32c27"
+      },
+      "new_hash": "fc2737a7bc50da31e665f25b8e9fffc1e4c3560764bd415150c0f37803ee4355",
+      "preserved": "사업비용/기간/완료조건/DC/성장성과/상대/다른대안/기존주사위 보존, 선택1 착수보정만 사용자요청 재검수"
     }
   ]
 }
