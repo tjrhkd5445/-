@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 148,
+  "revision": 149,
   "quarter_index": 7,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -2269,19 +2269,19 @@
       "source": "1836q4-event-2"
     },
     {
-      "id": "1836q4-event-5:component",
+      "id": "facility:평안도대공방",
       "field_id": 16,
       "field_name": "산업·자원·에너지",
       "sign": "positive",
-      "name": "평안도 생산·품질 중심 대공방 건설 경험",
-      "kind": "field_experience",
+      "name": "평안도대공방",
+      "kind": "facility",
       "country": "조선",
       "scope": "산업·자원·에너지 분야 전체",
       "condition": null,
-      "no_double_counting": "동일 결과ID 중복등록/자동적용과명시적용 중복가산 금지",
+      "no_double_counting": "기존 경험 +1을 시설 +1로 전환·동일 시설ID 한 번만 합산",
       "modifier": 1,
-      "status": "실제 초등급 결과 등록",
-      "source": "1836q4-event-5"
+      "status": "완공 시설 보정·사용자 지정 분류 전환",
+      "source": "1836q4-event-5:project"
     },
     {
       "id": "1836q1-chungcheong-records:project:completion:component",
@@ -11340,6 +11340,11 @@
       "id": "resolve:1837q4-event-4",
       "quarter": 7,
       "revision": 148
+    },
+    {
+      "id": "reclassify-pyeongan-facility",
+      "quarter": 7,
+      "revision": 149
     }
   ],
   "settlements": [],
@@ -13131,6 +13136,26 @@
         "source": "1836q3-event-5:project"
       },
       "activated_quarter": 5
+    },
+    {
+      "project_id": "1836q4-event-5:project",
+      "status": "activated",
+      "activated_quarter": 7,
+      "modifier": {
+        "id": "facility:평안도대공방",
+        "field_id": 16,
+        "field_name": "산업·자원·에너지",
+        "sign": "positive",
+        "name": "평안도대공방",
+        "kind": "facility",
+        "country": "조선",
+        "scope": "산업·자원·에너지 분야 전체",
+        "condition": null,
+        "no_double_counting": "기존 경험 +1을 시설 +1로 전환·동일 시설ID 한 번만 합산",
+        "modifier": 1,
+        "status": "완공 시설 보정·사용자 지정 분류 전환",
+        "source": "1836q4-event-5:project"
+      }
     }
   ],
   "field_capacities": {
@@ -13265,7 +13290,7 @@
         "negative": 0,
         "total": 2,
         "modifier_ids": [
-          "1836q4-event-5:component",
+          "facility:평안도대공방",
           "facility:한성대공방"
         ]
       },
@@ -14765,7 +14790,8 @@
     "1836q4-event-5:project": {
       "title": "평안도 생산·품질 중심 대공방 건설",
       "status": "completed",
-      "source_event": "1836q4-event-5"
+      "source_event": "1836q4-event-5",
+      "facility_modifier_id": "facility:평안도대공방"
     }
   },
   "completion_reports": [
