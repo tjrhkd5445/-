@@ -38,7 +38,7 @@ def event_payload(s,slot,project=False,cost=0):
            'execution_by_grade':{g:'choice' for g in e.GRADES},'effects_by_grade':{g:[] for g in e.GRADES},
            'component_spec':{'field_id':slot['field_ids'][0],'success_name':'검증한 집행 경험','failure_name':'확인한 집행 실패','condition':'같은 방식의 집행 조건이 성립할 때'}}
         if c['mode']=='project':
-            c['project_spec']={'cash':{'min':0,'base':cost,'max':cost+2},'duration':{'min':1,'base':2,'max':4},'completion_dc':0,
+            c['project_spec']={'project_type':'objective','cash':{'min':0,'base':cost,'max':cost+2},'duration':{'min':1,'base':2,'max':4},'completion_dc':0,
                                'completion_condition':'검증용 인력 양성과 시설 인수를 확인','completion_field_ids':slot['field_ids'],
                                'completion_effects_by_grade':{g:[] for g in e.GRADES},
                                'result_speech':{g:'완료 검증 결과를 보고합니다.' for g in e.GRADES}}
