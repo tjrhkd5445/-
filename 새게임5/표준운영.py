@@ -414,14 +414,26 @@ def plan_quarter(state,reviews):
                     slots.append({'id':f'q{s["quarter_index"]}-slot-{len(slots)+1}','kind':kind,'node_id':node,'field_ids':fields,'history_id':event['id'],'history_title':event['title']})
                     record['decision']='우선 편성'
             s['history_review'].append(record)
-        eligible=[i for i in LINKS.FIELDS if i!=31 or s['aviation_introduced']]
-        rng=random.Random(digest([s['seed'],'fields',s['quarter_index']]))
+        for request in s.get('player_event_requests',[]):
+            if request.get('target_quarter')==s['quarter_index'] and request.get('central_field_ids'):
+                require(not central,'역사 중앙사건 우선·플레이어 중앙요청 충돌')
+                fields=request['central_field_ids']
+                require(len(fields)==3 and len(set(fields))==3 and all(i in LINKS.FIELDS and (i!=31 or s['aviation_introduced']) for i in fields),'요청 중앙분야 오류')
+                slots.append({'id':f'q{s["quarter_index"]}-requested-central','kind':'central','node_id':None,'field_ids':fields,'history_id':None,'player_request_id':request['id']})
+                central=True
+        for request in s.get('player_event_requests',[]):
+            if request.get('target_quarter')==s['quarter_index'] and request.get('regional_field_ids'):
+                node=request.get('node_id');fields=request['regional_field_ids']
+                require(node in domestic and node not in used and len(used)<3,'플레이어 지역요청과 역사/지역 슬롯 충돌')
+                require(len(fields)==3 and len(set(fields))==3 and all(i in LINKS.FIELDS and (i!=31 or s['aviation_introduced']) for i in fields),'요청 지역분야 오류')
+                slots.append({'id':f'q{s["quarter_index"]}-requested-regional-{len(used)+1}','kind':'regional','node_id':node,'field_ids':fields,'history_id':None,'player_request_id':request['id'],'requested_title':request['title']})
+                used.add(node)
         order=list(domestic)
         while len(used)<3:
             node=order[s['rotation']%len(order)];s['rotation']=(s['rotation']+1)%len(order)
             if node in used:continue
-            used.add(node);slots.append({'id':f'q{s["quarter_index"]}-slot-{len(slots)+1}','kind':'regional','node_id':node,'field_ids':rng.sample(eligible,3),'history_id':None})
-        if not central:slots.append({'id':f'q{s["quarter_index"]}-slot-{len(slots)+1}','kind':'central','node_id':None,'field_ids':rng.sample(eligible,3),'history_id':None})
+            used.add(node);slots.append({'id':f'q{s["quarter_index"]}-slot-{len(slots)+1}','kind':'regional','node_id':node,'history_id':None,**dependency('사건생성절차').initial_slot(s['seed'],s['quarter_index'],f'q{s["quarter_index"]}-slot-{len(slots)+1}','regional',s['aviation_introduced'])})
+        if not central:slots.append({'id':f'q{s["quarter_index"]}-slot-{len(slots)+1}','kind':'central','node_id':None,'history_id':None,**dependency('사건생성절차').initial_slot(s['seed'],s['quarter_index'],f'q{s["quarter_index"]}-slot-{len(slots)+1}','central',s['aviation_introduced'])})
         require(len(slots)==4,'3거점+1중앙 편성 불일치')
         s['schedule']=SPECIAL.attach_slots(s,slots)
     return atomic(state,'plan',action)
@@ -624,6 +636,9 @@ def disclose_choice(s,c):
 
 def publish_event(state,event):
     if event.get('type')=='project_start':return dependency('장기착수').publish(state,event,SimpleNamespace(**globals()))
+    slot=next((r for r in state['schedule'] if r['id']==event['slot_id']),None)
+    if slot and slot.get('generation_version')==1:
+        event=dependency('사건생성절차').hydrate(event,slot,SimpleNamespace(**globals()))
     def action(s):
         require(s['phase']=='open' and s['schedule'],'편성 후 사건 공개 가능')
         require(event['id'] not in s['events'],'사건ID 중복')
@@ -1099,7 +1114,7 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-central','activate-completion','compact-history','history-query','activate-project-types','prepare-start'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-central','activate-completion','compact-history','history-query','activate-project-types','prepare-start','freeze-situation','draw-response-fields','block-generation','inspect-plan'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int)
     args=parser.parse_args();p=safe_path(args.state)
@@ -1112,6 +1127,8 @@ def main():
         else:
             state=read_state(p);before=state['revision']
             payload=json.loads(safe_path(args.input).read_text()) if args.input else None
+            if args.command=='inspect-plan':
+                print(json.dumps(dependency('운영조회').plan_view(state),ensure_ascii=False,indent=2,default=str));return
             if args.command=='history-query':
                 print(json.dumps(dependency('기록보관').read_quarter(p.parent,args.year,args.quarter),ensure_ascii=False,indent=2));return
             elif args.command=='activate-project-types':state=activate_project_types(state,**(payload or {}))
@@ -1122,6 +1139,9 @@ def main():
             elif args.command=='begin':state=begin_quarter(state)
             elif args.command=='plan':state=plan_quarter(state,payload)
             elif args.command=='publish':state=publish_event(state,payload)
+            elif args.command in ('freeze-situation','draw-response-fields','block-generation'):
+                method={'freeze-situation':'freeze','draw-response-fields':'draw_responses','block-generation':'block'}[args.command]
+                state=getattr(dependency('사건생성절차'),method)(state,payload,SimpleNamespace(**globals()))
             elif args.command=='prepare-start':state=dependency('장기착수').prepare(state,payload,SimpleNamespace(**globals()))
             elif args.command=='resolve':state=resolve_event(state,args.event,args.choice,extra_budget=args.extra_budget,royal=args.royal)
             elif args.command=='complete':state=complete_project(state,args.project,**payload)

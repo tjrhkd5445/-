@@ -61,14 +61,14 @@ def prepare_situation(situation):
 def validate_situation_link(event):
     prepared=prepare_situation(event.get('situation'))
     if event.get('situation_hash')!=prepared['situation_hash']:
-        raise ValueError('상황 초안 누락/변경: 유형 판단 전에 상황을 다시 고정해야 함')
+        raise ValueError('상황 초안 누락/변경: 고정된 원문과 해시 필요')
     actors=prepared['situation']['stakeholders']
     if event['stakeholder_review']!=actors:
-        raise ValueError('유형 판단 단계에서 상황의 이해관계자·행동 변경 금지')
+        raise ValueError('상황 고정 후 이해관계자·행동 변경 금지')
     if event['type']=='actual_opposition':
         opponent=event['opponent']
         if not any(a['actor']==opponent['name'] and a['action']==opponent['action'] for a in actors):
-            raise ValueError('상대와 저지 행동은 유형 판단 전 상황에 있어야 함')
+            raise ValueError('상대와 저지 행동은 고정된 상황에 있어야 함')
     for choice in event.get('choices',[]):
         response=choice.get('response')
         if not isinstance(response,dict) or not all(nonempty(response.get(k)) for k in ('action','burden','observable_result')):
