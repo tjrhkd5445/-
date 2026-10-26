@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 218,
+  "revision": 224,
   "quarter_index": 10,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -1310,9 +1310,9 @@
     "청나라": 65
   },
   "factions": {
-    "왕권파": "42",
+    "왕권파": "43",
     "안동김씨파": "32",
-    "풍양조씨파": "26"
+    "풍양조씨파": "25"
   },
   "people": {
     "person-00-prime-minister-1": {
@@ -2392,7 +2392,7 @@
     }
   ],
   "aviation_introduced": false,
-  "royal_used": false,
+  "royal_used": true,
   "effects": [
     {
       "source_id": "1836q1-한성-14-1",
@@ -3289,6 +3289,230 @@
           7,
           9,
           14
+        ],
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "rule": "start-capacities"
+      },
+      "start_grade": "대성공",
+      "rules_hash": "0efe8ee14e696f9d56c986dbeb95f1e1fb0bb3997a76ba3314dcbd314c63cb3f"
+    },
+    "1838q3-event-5:project": {
+      "id": "1838q3-event-5:project",
+      "source_event": "1838q3-event-5",
+      "title": "장인 교관·공통 교재와 대학당 실습을 통한 실무인력 양성",
+      "choice": {
+        "number": 1,
+        "proposer_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+        "title": "장인 교관·공통 교재와 대학당 실습을 통한 실무인력 양성",
+        "speech": "숙련 장인 가운데 교습에 적합한 이를 교관으로 선정하고 공통 기초교재와 분야별 실습과정을 마련하겠사옵니다. 교본은 시범수업과 작업 결과를 살펴 보완하고, 업무별 수행평가를 통과한 학생부터 관청과 공방에 단계적으로 배치하겠사옵니다. 교관의 기존 일감과 교습 시간을 조정하여 본업 공백을 줄이겠사옵니다.",
+        "expected_effect": "숙련 장인 가운데 교습에 적합한 이를 교관으로 선정하고 공통 기초교재와 분야별 실습과정을 마련하겠사옵니다. 교본은 시범수업과 작업 결과를 살펴 보완하고, 업무별 수행평가를 통과한 학생부터 관청과 공방에 단계적으로 배치하겠사옵니다. 교관의 기존 일감과 교습 시간을 조정하여 본업 공백을 줄이겠사옵니다.",
+        "expected_effect_short": "착수 시 제거 없음. **완료 성공 이상에만 실무 전문인력의 부족 −1 제거**, 국가사업 집행 역량 **−1→0**(다른 변동 없을 때). 완료 실패 유지·자동 제거/매턴 재판정 없음. 국정 성장·파벌 이전 추가 지급 없음.",
+        "policy_id": "1838q3-special-personnel-1",
+        "action_field_id": 7,
+        "mode": "project",
+        "cash_cost": "0E-8",
+        "reward_kind": "무료즉시",
+        "extra_burden": "1",
+        "burden_reason": "기존 교습공간·관청·장인 인력의 업무분담을 바꾸는 1거점 기준 장기목표형, 현금0·기간최소2/기본4/최대6. 신규시설건설·물량증가·수료자생성없음.",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "교육",
+            "기술"
+          ],
+          "attitude_countries": [],
+          "modifier_reviews": [],
+          "policy_id": "1838q3-special-personnel-1",
+          "capacity_reviews": [
+            {
+              "field_id": 16,
+              "request_id": "1838q3-event-5-integrated-capacity-16",
+              "applies": true,
+              "reason": "기존 생산·작업 분담을 조정하여 교관 파견에 따른 현장 공백을 줄임"
+            },
+            {
+              "field_id": 14,
+              "request_id": "1838q3-event-5-integrated-capacity-14",
+              "applies": true,
+              "reason": "교관과 소속 관청·공방의 협의로 기존 업무·교습 부담을 조정함"
+            }
+          ]
+        },
+        "growth_targets": [],
+        "execution_by_grade": {
+          "초실패": "none",
+          "대실패": "none",
+          "실패": "none",
+          "성공": "choice",
+          "대성공": "choice",
+          "초성공": "choice"
+        },
+        "effects_by_grade": {
+          "초실패": [],
+          "대실패": [],
+          "실패": [],
+          "성공": [],
+          "대성공": [],
+          "초성공": []
+        },
+        "component_spec": {
+          "field_id": 7,
+          "success_name": "장인 교관·공통 교재와 대학당 실습을 통한 실무인력 양성 경험",
+          "failure_name": "장인 교관·공통 교재와 대학당 실습을 통한 실무인력 양성의 혼선"
+        },
+        "project_spec": {
+          "completion_difficulty": "보통",
+          "completion_dc": 11,
+          "completion_condition": "교관의 실제 숙련과 교습 능력, 공통 기초교재·분야별 작업법, 시범수업 보완 기록, 업무별 수행평가, 평가 통과자의 단계적 관청·공방 배치와 업무 인수, 교관 본업의 업무조정 기록을 확인하여 실무 전문인력 공백 해소 여부를 검증한다. 출석·시설 완공만으로 수료·임용을 인정하지 않는다.",
+          "completion_field_ids": [
+            7
+          ],
+          "completion_effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [
+              {
+                "kind": "retire_negative_modifier",
+                "modifier_id": "joseon1836-modifier-16",
+                "delta": 0,
+                "reason": "교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소"
+              }
+            ],
+            "대성공": [
+              {
+                "kind": "retire_negative_modifier",
+                "modifier_id": "joseon1836-modifier-16",
+                "delta": 0,
+                "reason": "교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소"
+              }
+            ],
+            "초성공": [
+              {
+                "kind": "retire_negative_modifier",
+                "modifier_id": "joseon1836-modifier-16",
+                "delta": 0,
+                "reason": "교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소"
+              }
+            ]
+          },
+          "result_speech": {
+            "초실패": "협의와 인계가 크게 어긋나 업무에 심각한 혼선이 생겼사옵니다.",
+            "대실패": "집행 과정의 차질이 커서 관련 업무가 위축되었사옵니다.",
+            "실패": "상대의 협조를 충분히 얻지 못하여 뜻한 성과를 거두지 못했사옵니다.",
+            "성공": "필요한 협조를 얻어 맡은 업무를 추진하였사옵니다.",
+            "대성공": "담당자 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
+            "초성공": "현장 대응과 담당자의 협조가 두드러져 크게 성과를 거두었사옵니다."
+          },
+          "project_type": "objective",
+          "cash": {
+            "min": "0E-8",
+            "base": "0E-8",
+            "max": "0E-8"
+          },
+          "duration": {
+            "min": 2,
+            "base": 4,
+            "max": 6
+          }
+        },
+        "response": {
+          "action": "숙련 장인 가운데 교습에 적합한 이를 교관으로 선정하고 공통 기초교재와 분야별 실습과정을 마련하겠사옵니다. 교본은 시범수업과 작업 결과를 살펴 보완하고, 업무별 수행평가를 통과한 학생부터 관청과 공방에 단계적으로 배치하겠사옵니다. 교관의 기존 일감과 교습 시간을 조정하여 본업 공백을 줄이겠사옵니다.",
+          "burden": "기존 관청·장인의 본업과 교습·파견 부담을 분담, 공개비용0·기본4분기",
+          "observable_result": "교관의 실제 숙련과 교습 능력, 공통 기초교재·분야별 작업법, 시범수업 보완 기록, 업무별 수행평가, 평가 통과자의 단계적 관청·공방 배치와 업무 인수, 교관 본업의 업무조정 기록을 확인하여 실무 전문인력 공백 해소 여부를 검증한다. 출석·시설 완공만으로 수료·임용을 인정하지 않는다."
+        },
+        "economy_multiplier": "1.00",
+        "base_cash_cost": "0.000000",
+        "disclosure": {
+          "participant_count": 1,
+          "rows": [
+            {
+              "grade": "초실패",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "대실패",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "실패",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "성공",
+              "growth": [],
+              "direct": [
+                "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소)"
+              ],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "0E-8",
+              "duration": 4
+            },
+            {
+              "grade": "대성공",
+              "growth": [],
+              "direct": [
+                "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소)"
+              ],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "0E-8",
+              "duration": 3
+            },
+            {
+              "grade": "초성공",
+              "growth": [],
+              "direct": [
+                "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소)"
+              ],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "0E-8",
+              "duration": 2
+            }
+          ],
+          "burden_reason": "기존 교습공간·관청·장인 인력의 업무분담을 바꾸는 1거점 기준 장기목표형, 현금0·기간최소2/기본4/최대6. 신규시설건설·물량증가·수료자생성없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+          "targets": []
+        },
+        "reward_duration": 3
+      },
+      "reporter_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+      "started": 10,
+      "due": 13,
+      "status": "active",
+      "paid": "0E-8",
+      "duration": 3,
+      "completion_dc": 11,
+      "completion_bonus": {
+        "parts": {
+          "교육·인력양성 역량": 2,
+          "산업·자원·에너지 역량": 2,
+          "공공협의·의견수렴 역량": 2
+        },
+        "excluded": [],
+        "total": 6,
+        "source_field_id": 7,
+        "applied_capacity_field_ids": [
+          7,
+          14,
+          16
         ],
         "automatic_modifier_ids": [],
         "applied_modifier_ids": [],
@@ -5661,21 +5885,21 @@
       ],
       "type": "actual_opposition",
       "difficulty": "어려움",
-      "reporter_id": "person-05-education-minister-6",
+      "reporter_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
       "title": "특별 · 실무 전문인력의 부족 해소",
-      "speech": "측량·회계·기술 업무에 필요한 실무자가 부족하옵니다. 소속 관청과 공방의 기존 담당자들은 본업 공백을 이유로 장기 파견과 교관 겸임에 협조하지 않고 있사옵니다. 본업과 양성을 함께 감당할 인력 확보 방안을 정해 주시옵소서.",
+      "speech": "숙련 장인 가운데 교습에 적합한 이를 교관으로 선정하고 공통 기초교재와 분야별 실습과정을 마련하겠사옵니다. 교본은 시범수업과 작업 결과를 살펴 보완하고, 업무별 수행평가를 통과한 학생부터 관청과 공방에 단계적으로 배치하겠사옵니다. 교관의 기존 일감과 교습 시간을 조정하여 본업 공백을 줄이겠사옵니다.",
       "choices": [
         {
           "number": 1,
-          "proposer_id": "person-05-education-minister-6",
-          "title": "기존 교습공간의 측량·회계·실무 견습 양성",
-          "speech": "기존 대학당과 관청 실무자를 연결해 기초 측량·장부·계산 교습과 현장 견습을 운영하고 교관 부담을 협의하겠사옵니다. 출석만으로 수료 처리하지 않고 실제 수행 평가를 남기겠사옵니다.",
-          "expected_effect": "기존 대학당과 관청 실무자를 연결해 기초 측량·장부·계산 교습과 현장 견습을 운영하고 교관 부담을 협의하겠사옵니다. 출석만으로 수료 처리하지 않고 실제 수행 평가를 남기겠사옵니다.",
+          "proposer_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+          "title": "장인 교관·공통 교재와 대학당 실습을 통한 실무인력 양성",
+          "speech": "숙련 장인 가운데 교습에 적합한 이를 교관으로 선정하고 공통 기초교재와 분야별 실습과정을 마련하겠사옵니다. 교본은 시범수업과 작업 결과를 살펴 보완하고, 업무별 수행평가를 통과한 학생부터 관청과 공방에 단계적으로 배치하겠사옵니다. 교관의 기존 일감과 교습 시간을 조정하여 본업 공백을 줄이겠사옵니다.",
+          "expected_effect": "숙련 장인 가운데 교습에 적합한 이를 교관으로 선정하고 공통 기초교재와 분야별 실습과정을 마련하겠사옵니다. 교본은 시범수업과 작업 결과를 살펴 보완하고, 업무별 수행평가를 통과한 학생부터 관청과 공방에 단계적으로 배치하겠사옵니다. 교관의 기존 일감과 교습 시간을 조정하여 본업 공백을 줄이겠사옵니다.",
           "expected_effect_short": "착수 시 제거 없음. **완료 성공 이상에만 실무 전문인력의 부족 −1 제거**, 국가사업 집행 역량 **−1→0**(다른 변동 없을 때). 완료 실패 유지·자동 제거/매턴 재판정 없음. 국정 성장·파벌 이전 추가 지급 없음.",
           "policy_id": "1838q3-special-personnel-1",
           "action_field_id": 7,
           "mode": "project",
-          "cash_cost": "0.00",
+          "cash_cost": "0E-8",
           "reward_kind": "무료즉시",
           "extra_burden": "1",
           "burden_reason": "기존 교습공간·관청·장인 인력의 업무분담을 바꾸는 1거점 기준 장기목표형, 현금0·기간최소2/기본4/최대6. 신규시설건설·물량증가·수료자생성없음.",
@@ -5687,7 +5911,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "1838q3-special-personnel-1"
+            "policy_id": "1838q3-special-personnel-1",
+            "capacity_reviews": [
+              {
+                "field_id": 16,
+                "request_id": "1838q3-event-5-integrated-capacity-16",
+                "applies": true,
+                "reason": "기존 생산·작업 분담을 조정하여 교관 파견에 따른 현장 공백을 줄임"
+              },
+              {
+                "field_id": 14,
+                "request_id": "1838q3-event-5-integrated-capacity-14",
+                "applies": true,
+                "reason": "교관과 소속 관청·공방의 협의로 기존 업무·교습 부담을 조정함"
+              }
+            ]
           },
           "growth_targets": [],
           "execution_by_grade": {
@@ -5708,13 +5946,13 @@
           },
           "component_spec": {
             "field_id": 7,
-            "success_name": "기존 교습공간의 측량·회계·실무 견습 양성 경험",
-            "failure_name": "기존 교습공간의 측량·회계·실무 견습 양성의 혼선"
+            "success_name": "장인 교관·공통 교재와 대학당 실습을 통한 실무인력 양성 경험",
+            "failure_name": "장인 교관·공통 교재와 대학당 실습을 통한 실무인력 양성의 혼선"
           },
           "project_spec": {
             "completion_difficulty": "보통",
             "completion_dc": 11,
-            "completion_condition": "교관과 본업 대체·겸임 분담을 확보하고, 측량·회계·기술 업무의 견습·실습평가 및 해당 업무 인수 기록을 통해 동시 사업의 인력 공백이 해소되었는지 확인",
+            "completion_condition": "교관의 실제 숙련과 교습 능력, 공통 기초교재·분야별 작업법, 시범수업 보완 기록, 업무별 수행평가, 평가 통과자의 단계적 관청·공방 배치와 업무 인수, 교관 본업의 업무조정 기록을 확인하여 실무 전문인력 공백 해소 여부를 검증한다. 출석·시설 완공만으로 수료·임용을 인정하지 않는다.",
             "completion_field_ids": [
               7
             ],
@@ -5727,7 +5965,7 @@
                   "kind": "retire_negative_modifier",
                   "modifier_id": "joseon1836-modifier-16",
                   "delta": 0,
-                  "reason": "기존 교습공간의 측량·회계·실무 견습 양성에 따른 실무인력 양성·배치와 인수 정착"
+                  "reason": "교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소"
                 }
               ],
               "대성공": [
@@ -5735,7 +5973,7 @@
                   "kind": "retire_negative_modifier",
                   "modifier_id": "joseon1836-modifier-16",
                   "delta": 0,
-                  "reason": "기존 교습공간의 측량·회계·실무 견습 양성에 따른 실무인력 양성·배치와 인수 정착"
+                  "reason": "교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소"
                 }
               ],
               "초성공": [
@@ -5743,7 +5981,7 @@
                   "kind": "retire_negative_modifier",
                   "modifier_id": "joseon1836-modifier-16",
                   "delta": 0,
-                  "reason": "기존 교습공간의 측량·회계·실무 견습 양성에 따른 실무인력 양성·배치와 인수 정착"
+                  "reason": "교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소"
                 }
               ]
             },
@@ -5757,9 +5995,9 @@
             },
             "project_type": "objective",
             "cash": {
-              "min": "0.00",
-              "base": "0.00",
-              "max": "0.00"
+              "min": "0E-8",
+              "base": "0E-8",
+              "max": "0E-8"
             },
             "duration": {
               "min": 2,
@@ -5768,12 +6006,12 @@
             }
           },
           "response": {
-            "action": "기존 대학당과 관청 실무자를 연결해 기초 측량·장부·계산 교습과 현장 견습을 운영하고 교관 부담을 협의하겠사옵니다. 출석만으로 수료 처리하지 않고 실제 수행 평가를 남기겠사옵니다.",
+            "action": "숙련 장인 가운데 교습에 적합한 이를 교관으로 선정하고 공통 기초교재와 분야별 실습과정을 마련하겠사옵니다. 교본은 시범수업과 작업 결과를 살펴 보완하고, 업무별 수행평가를 통과한 학생부터 관청과 공방에 단계적으로 배치하겠사옵니다. 교관의 기존 일감과 교습 시간을 조정하여 본업 공백을 줄이겠사옵니다.",
             "burden": "기존 관청·장인의 본업과 교습·파견 부담을 분담, 공개비용0·기본4분기",
-            "observable_result": "교관과 본업 대체·겸임 분담을 확보하고, 측량·회계·기술 업무의 견습·실습평가 및 해당 업무 인수 기록을 통해 동시 사업의 인력 공백이 해소되었는지 확인"
+            "observable_result": "교관의 실제 숙련과 교습 능력, 공통 기초교재·분야별 작업법, 시범수업 보완 기록, 업무별 수행평가, 평가 통과자의 단계적 관청·공방 배치와 업무 인수, 교관 본업의 업무조정 기록을 확인하여 실무 전문인력 공백 해소 여부를 검증한다. 출석·시설 완공만으로 수료·임용을 인정하지 않는다."
           },
           "economy_multiplier": "1.00",
-          "base_cash_cost": 0,
+          "base_cash_cost": "0.000000",
           "disclosure": {
             "participant_count": 1,
             "rows": [
@@ -5808,387 +6046,33 @@
                 "grade": "성공",
                 "growth": [],
                 "direct": [
-                  "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 기존 교습공간의 측량·회계·실무 견습 양성에 따른 실무인력 양성·배치와 인수 정착)"
+                  "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소)"
                 ],
                 "start_direct": [],
                 "execution": "choice",
-                "cash": "0.00",
+                "cash": "0E-8",
                 "duration": 4
               },
               {
                 "grade": "대성공",
                 "growth": [],
                 "direct": [
-                  "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 기존 교습공간의 측량·회계·실무 견습 양성에 따른 실무인력 양성·배치와 인수 정착)"
+                  "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소)"
                 ],
                 "start_direct": [],
                 "execution": "choice",
-                "cash": "0.00",
+                "cash": "0E-8",
                 "duration": 3
               },
               {
                 "grade": "초성공",
                 "growth": [],
                 "direct": [
-                  "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 기존 교습공간의 측량·회계·실무 견습 양성에 따른 실무인력 양성·배치와 인수 정착)"
+                  "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소)"
                 ],
                 "start_direct": [],
                 "execution": "choice",
-                "cash": "0.00",
-                "duration": 2
-              }
-            ],
-            "burden_reason": "기존 교습공간·관청·장인 인력의 업무분담을 바꾸는 1거점 기준 장기목표형, 현금0·기간최소2/기본4/최대6. 신규시설건설·물량증가·수료자생성없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
-            "targets": []
-          }
-        },
-        {
-          "number": 2,
-          "proposer_id": "person-00-prime-minister-1",
-          "title": "관청 간 전문인력 순환배치·인수체계",
-          "speech": "중앙 부처의 실무 수요와 기존 인력을 대조해 겸임·순환배치·인수 기간을 조정하고, 소속 관청의 공백 대책을 마련하겠사옵니다. 사람을 장부에서만 늘리지 않겠사옵니다.",
-          "expected_effect": "중앙 부처의 실무 수요와 기존 인력을 대조해 겸임·순환배치·인수 기간을 조정하고, 소속 관청의 공백 대책을 마련하겠사옵니다. 사람을 장부에서만 늘리지 않겠사옵니다.",
-          "expected_effect_short": "착수 시 제거 없음. **완료 성공 이상에만 실무 전문인력의 부족 −1 제거**, 국가사업 집행 역량 **−1→0**(다른 변동 없을 때). 완료 실패 유지·자동 제거/매턴 재판정 없음. 국정 성장·파벌 이전 추가 지급 없음.",
-          "policy_id": "1838q3-special-personnel-2",
-          "action_field_id": 21,
-          "mode": "project",
-          "cash_cost": "0.00",
-          "reward_kind": "무료즉시",
-          "extra_burden": "1",
-          "burden_reason": "기존 교습공간·관청·장인 인력의 업무분담을 바꾸는 1거점 기준 장기목표형, 현금0·기간최소2/기본4/최대6. 신규시설건설·물량증가·수료자생성없음.",
-          "basis": {
-            "country": "조선",
-            "fields": [
-              "행정",
-              "교육"
-            ],
-            "attitude_countries": [],
-            "modifier_reviews": [],
-            "policy_id": "1838q3-special-personnel-2"
-          },
-          "growth_targets": [],
-          "execution_by_grade": {
-            "초실패": "none",
-            "대실패": "none",
-            "실패": "none",
-            "성공": "choice",
-            "대성공": "choice",
-            "초성공": "choice"
-          },
-          "effects_by_grade": {
-            "초실패": [],
-            "대실패": [],
-            "실패": [],
-            "성공": [],
-            "대성공": [],
-            "초성공": []
-          },
-          "component_spec": {
-            "field_id": 21,
-            "success_name": "관청 간 전문인력 순환배치·인수체계 경험",
-            "failure_name": "관청 간 전문인력 순환배치·인수체계의 혼선"
-          },
-          "project_spec": {
-            "completion_difficulty": "보통",
-            "completion_dc": 11,
-            "completion_condition": "소속 관청 공백 대책, 역할별 배치·겸임·인수 기록과 실제 업무 수행을 확인하여 동시 사업 필수 인력의 공급 병목이 해소되었는지 검증",
-            "completion_field_ids": [
-              21
-            ],
-            "completion_effects_by_grade": {
-              "초실패": [],
-              "대실패": [],
-              "실패": [],
-              "성공": [
-                {
-                  "kind": "retire_negative_modifier",
-                  "modifier_id": "joseon1836-modifier-16",
-                  "delta": 0,
-                  "reason": "관청 간 전문인력 순환배치·인수체계에 따른 실무인력 양성·배치와 인수 정착"
-                }
-              ],
-              "대성공": [
-                {
-                  "kind": "retire_negative_modifier",
-                  "modifier_id": "joseon1836-modifier-16",
-                  "delta": 0,
-                  "reason": "관청 간 전문인력 순환배치·인수체계에 따른 실무인력 양성·배치와 인수 정착"
-                }
-              ],
-              "초성공": [
-                {
-                  "kind": "retire_negative_modifier",
-                  "modifier_id": "joseon1836-modifier-16",
-                  "delta": 0,
-                  "reason": "관청 간 전문인력 순환배치·인수체계에 따른 실무인력 양성·배치와 인수 정착"
-                }
-              ]
-            },
-            "result_speech": {
-              "초실패": "협의와 인계가 크게 어긋나 업무에 심각한 혼선이 생겼사옵니다.",
-              "대실패": "집행 과정의 차질이 커서 관련 업무가 위축되었사옵니다.",
-              "실패": "상대의 협조를 충분히 얻지 못하여 뜻한 성과를 거두지 못했사옵니다.",
-              "성공": "필요한 협조를 얻어 맡은 업무를 추진하였사옵니다.",
-              "대성공": "담당자 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
-              "초성공": "현장 대응과 담당자의 협조가 두드러져 크게 성과를 거두었사옵니다."
-            },
-            "project_type": "objective",
-            "cash": {
-              "min": "0.00",
-              "base": "0.00",
-              "max": "0.00"
-            },
-            "duration": {
-              "min": 2,
-              "base": 4,
-              "max": 6
-            }
-          },
-          "response": {
-            "action": "중앙 부처의 실무 수요와 기존 인력을 대조해 겸임·순환배치·인수 기간을 조정하고, 소속 관청의 공백 대책을 마련하겠사옵니다. 사람을 장부에서만 늘리지 않겠사옵니다.",
-            "burden": "기존 관청·장인의 본업과 교습·파견 부담을 분담, 공개비용0·기본4분기",
-            "observable_result": "소속 관청 공백 대책, 역할별 배치·겸임·인수 기록과 실제 업무 수행을 확인하여 동시 사업 필수 인력의 공급 병목이 해소되었는지 검증"
-          },
-          "economy_multiplier": "1.00",
-          "base_cash_cost": 0,
-          "disclosure": {
-            "participant_count": 1,
-            "rows": [
-              {
-                "grade": "초실패",
-                "growth": [],
-                "direct": [],
-                "start_direct": [],
-                "execution": "none",
-                "cash": "0",
-                "duration": 0
-              },
-              {
-                "grade": "대실패",
-                "growth": [],
-                "direct": [],
-                "start_direct": [],
-                "execution": "none",
-                "cash": "0",
-                "duration": 0
-              },
-              {
-                "grade": "실패",
-                "growth": [],
-                "direct": [],
-                "start_direct": [],
-                "execution": "none",
-                "cash": "0",
-                "duration": 0
-              },
-              {
-                "grade": "성공",
-                "growth": [],
-                "direct": [
-                  "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 관청 간 전문인력 순환배치·인수체계에 따른 실무인력 양성·배치와 인수 정착)"
-                ],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 4
-              },
-              {
-                "grade": "대성공",
-                "growth": [],
-                "direct": [
-                  "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 관청 간 전문인력 순환배치·인수체계에 따른 실무인력 양성·배치와 인수 정착)"
-                ],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 3
-              },
-              {
-                "grade": "초성공",
-                "growth": [],
-                "direct": [
-                  "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 관청 간 전문인력 순환배치·인수체계에 따른 실무인력 양성·배치와 인수 정착)"
-                ],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 2
-              }
-            ],
-            "burden_reason": "기존 교습공간·관청·장인 인력의 업무분담을 바꾸는 1거점 기준 장기목표형, 현금0·기간최소2/기본4/최대6. 신규시설건설·물량증가·수료자생성없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
-            "targets": []
-          }
-        },
-        {
-          "number": 3,
-          "proposer_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
-          "title": "장인 작업지식 전수와 기술 실무 교관 양성",
-          "speech": "기존 장인의 측정·수리·작업 기록을 정리하고 분담 교습과 실습을 운영하여 기술 실무를 인수할 교관·견습 인력을 기르겠사옵니다. 생업 공백을 협의하며 미래 기술은 도입하지 않겠사옵니다.",
-          "expected_effect": "기존 장인의 측정·수리·작업 기록을 정리하고 분담 교습과 실습을 운영하여 기술 실무를 인수할 교관·견습 인력을 기르겠사옵니다. 생업 공백을 협의하며 미래 기술은 도입하지 않겠사옵니다.",
-          "expected_effect_short": "착수 시 제거 없음. **완료 성공 이상에만 실무 전문인력의 부족 −1 제거**, 국가사업 집행 역량 **−1→0**(다른 변동 없을 때). 완료 실패 유지·자동 제거/매턴 재판정 없음. 국정 성장·파벌 이전 추가 지급 없음.",
-          "policy_id": "1838q3-special-personnel-3",
-          "action_field_id": 22,
-          "mode": "project",
-          "cash_cost": "0.00",
-          "reward_kind": "무료즉시",
-          "extra_burden": "1",
-          "burden_reason": "기존 교습공간·관청·장인 인력의 업무분담을 바꾸는 1거점 기준 장기목표형, 현금0·기간최소2/기본4/최대6. 신규시설건설·물량증가·수료자생성없음.",
-          "basis": {
-            "country": "조선",
-            "fields": [
-              "기술",
-              "교육"
-            ],
-            "attitude_countries": [],
-            "modifier_reviews": [],
-            "policy_id": "1838q3-special-personnel-3"
-          },
-          "growth_targets": [],
-          "execution_by_grade": {
-            "초실패": "none",
-            "대실패": "none",
-            "실패": "none",
-            "성공": "choice",
-            "대성공": "choice",
-            "초성공": "choice"
-          },
-          "effects_by_grade": {
-            "초실패": [],
-            "대실패": [],
-            "실패": [],
-            "성공": [],
-            "대성공": [],
-            "초성공": []
-          },
-          "component_spec": {
-            "field_id": 22,
-            "success_name": "장인 작업지식 전수와 기술 실무 교관 양성 경험",
-            "failure_name": "장인 작업지식 전수와 기술 실무 교관 양성의 혼선"
-          },
-          "project_spec": {
-            "completion_difficulty": "보통",
-            "completion_dc": 11,
-            "completion_condition": "장인 교관의 업무분담·기존 작업지식 교재·실습검사·업무인수 기록을 갖추고 측량·회계·기술 업무에서 실제로 전문인력 공백이 해소되었는지 확인",
-            "completion_field_ids": [
-              22
-            ],
-            "completion_effects_by_grade": {
-              "초실패": [],
-              "대실패": [],
-              "실패": [],
-              "성공": [
-                {
-                  "kind": "retire_negative_modifier",
-                  "modifier_id": "joseon1836-modifier-16",
-                  "delta": 0,
-                  "reason": "장인 작업지식 전수와 기술 실무 교관 양성에 따른 실무인력 양성·배치와 인수 정착"
-                }
-              ],
-              "대성공": [
-                {
-                  "kind": "retire_negative_modifier",
-                  "modifier_id": "joseon1836-modifier-16",
-                  "delta": 0,
-                  "reason": "장인 작업지식 전수와 기술 실무 교관 양성에 따른 실무인력 양성·배치와 인수 정착"
-                }
-              ],
-              "초성공": [
-                {
-                  "kind": "retire_negative_modifier",
-                  "modifier_id": "joseon1836-modifier-16",
-                  "delta": 0,
-                  "reason": "장인 작업지식 전수와 기술 실무 교관 양성에 따른 실무인력 양성·배치와 인수 정착"
-                }
-              ]
-            },
-            "result_speech": {
-              "초실패": "협의와 인계가 크게 어긋나 업무에 심각한 혼선이 생겼사옵니다.",
-              "대실패": "집행 과정의 차질이 커서 관련 업무가 위축되었사옵니다.",
-              "실패": "상대의 협조를 충분히 얻지 못하여 뜻한 성과를 거두지 못했사옵니다.",
-              "성공": "필요한 협조를 얻어 맡은 업무를 추진하였사옵니다.",
-              "대성공": "담당자 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
-              "초성공": "현장 대응과 담당자의 협조가 두드러져 크게 성과를 거두었사옵니다."
-            },
-            "project_type": "objective",
-            "cash": {
-              "min": "0.00",
-              "base": "0.00",
-              "max": "0.00"
-            },
-            "duration": {
-              "min": 2,
-              "base": 4,
-              "max": 6
-            }
-          },
-          "response": {
-            "action": "기존 장인의 측정·수리·작업 기록을 정리하고 분담 교습과 실습을 운영하여 기술 실무를 인수할 교관·견습 인력을 기르겠사옵니다. 생업 공백을 협의하며 미래 기술은 도입하지 않겠사옵니다.",
-            "burden": "기존 관청·장인의 본업과 교습·파견 부담을 분담, 공개비용0·기본4분기",
-            "observable_result": "장인 교관의 업무분담·기존 작업지식 교재·실습검사·업무인수 기록을 갖추고 측량·회계·기술 업무에서 실제로 전문인력 공백이 해소되었는지 확인"
-          },
-          "economy_multiplier": "1.00",
-          "base_cash_cost": 0,
-          "disclosure": {
-            "participant_count": 1,
-            "rows": [
-              {
-                "grade": "초실패",
-                "growth": [],
-                "direct": [],
-                "start_direct": [],
-                "execution": "none",
-                "cash": "0",
-                "duration": 0
-              },
-              {
-                "grade": "대실패",
-                "growth": [],
-                "direct": [],
-                "start_direct": [],
-                "execution": "none",
-                "cash": "0",
-                "duration": 0
-              },
-              {
-                "grade": "실패",
-                "growth": [],
-                "direct": [],
-                "start_direct": [],
-                "execution": "none",
-                "cash": "0",
-                "duration": 0
-              },
-              {
-                "grade": "성공",
-                "growth": [],
-                "direct": [
-                  "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 장인 작업지식 전수와 기술 실무 교관 양성에 따른 실무인력 양성·배치와 인수 정착)"
-                ],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 4
-              },
-              {
-                "grade": "대성공",
-                "growth": [],
-                "direct": [
-                  "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 장인 작업지식 전수와 기술 실무 교관 양성에 따른 실무인력 양성·배치와 인수 정착)"
-                ],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 3
-              },
-              {
-                "grade": "초성공",
-                "growth": [],
-                "direct": [
-                  "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 장인 작업지식 전수와 기술 실무 교관 양성에 따른 실무인력 양성·배치와 인수 정착)"
-                ],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
+                "cash": "0E-8",
                 "duration": 2
               }
             ],
@@ -6257,115 +6141,8 @@
         ]
       },
       "situation_hash": "41b1f0b671fa4e9d61910647efd3eabe514dfe35b20d9fc9d3d8201d62603448",
-      "quarter": 10,
-      "status": "published",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
-      "rules_hash": "0efe8ee14e696f9d56c986dbeb95f1e1fb0bb3997a76ba3314dcbd314c63cb3f",
-      "bonuses": {
-        "1": {
-          "parts": {
-            "조선 교육": 2,
-            "조선 기술": 2,
-            "풍양조씨파": 2,
-            "교육·인력양성 역량": 2
-          },
-          "excluded": [],
-          "total": 8,
-          "source_field_id": 7,
-          "automatic_modifier_ids": [
-            "facility:한성대학당",
-            "joseon1836-modifier-03"
-          ],
-          "applied_modifier_ids": [
-            "facility:한성대학당",
-            "joseon1836-modifier-03"
-          ],
-          "applied_capacity_field_ids": [
-            7
-          ]
-        },
-        "2": {
-          "parts": {
-            "조선 행정": 4,
-            "조선 교육": 2,
-            "풍양조씨파": 2,
-            "국가사업 집행 역량": -1
-          },
-          "excluded": [],
-          "total": 7,
-          "source_field_id": 21,
-          "automatic_modifier_ids": [
-            "joseon1836-modifier-16"
-          ],
-          "applied_modifier_ids": [
-            "joseon1836-modifier-16"
-          ],
-          "applied_capacity_field_ids": [
-            21
-          ]
-        },
-        "3": {
-          "parts": {
-            "조선 기술": 2,
-            "조선 교육": 2,
-            "왕권파": 3,
-            "연구·기술개발 역량": 0
-          },
-          "excluded": [],
-          "total": 7,
-          "source_field_id": 22,
-          "automatic_modifier_ids": [],
-          "applied_modifier_ids": [],
-          "applied_capacity_field_ids": [
-            22
-          ]
-        }
-      },
-      "completion_bonuses": {
-        "1": {
-          "parts": {
-            "교육·인력양성 역량": 2
-          },
-          "excluded": [],
-          "total": 2,
-          "source_field_id": 7,
-          "applied_capacity_field_ids": [
-            7
-          ],
-          "automatic_modifier_ids": [],
-          "applied_modifier_ids": [],
-          "rule": "start-capacities"
-        },
-        "2": {
-          "parts": {
-            "국가사업 집행 역량": -1
-          },
-          "excluded": [],
-          "total": -1,
-          "source_field_id": 21,
-          "applied_capacity_field_ids": [
-            21
-          ],
-          "automatic_modifier_ids": [],
-          "applied_modifier_ids": [],
-          "rule": "start-capacities"
-        },
-        "3": {
-          "parts": {
-            "연구·기술개발 역량": 0
-          },
-          "excluded": [],
-          "total": 0,
-          "source_field_id": 22,
-          "applied_capacity_field_ids": [
-            22
-          ],
-          "automatic_modifier_ids": [],
-          "applied_modifier_ids": [],
-          "rule": "start-capacities"
-        }
-      },
       "opponent_bonus": {
         "parts": {
           "조선 행정": 4,
@@ -6379,8 +6156,75 @@
         "applied_modifier_ids": [],
         "applied_capacity_field_ids": []
       },
-      "disclosure_hash": "ea6c697eb3c7b2ebc365e617937b189b28f5f009c0bc5f6278cfb39fe699f718",
-      "automatic_faction_transfer": true
+      "disclosure_hash": "4c56756084fa93bfb3bb39935f8164fe0ac3e7e0065fe184051039c551eec0c5",
+      "automatic_faction_transfer": true,
+      "roleplay_agreement": {
+        "summary": "사용자 요청으로 기존 세 안을 단일 통합안으로 대체",
+        "responsibilities": {
+          "박은채": "교재·교육과정·교관 교습평가·학생 수행평가",
+          "권세린": "장인 교관 협의·작업법 비교·현장 실습",
+          "한도연": "관청 업무조정·가능 인력 확인 후 공백 분담",
+          "김서령": "농상공부 소관 관청·공방 협조 및 인수 연계"
+        },
+        "constraints": [
+          "상이한 우수 작업법을 획일적으로 폐기하지 않음",
+          "교관 본업 공백 조정·소규모 시범 후 확대",
+          "수행평가 전 대량 수료·채용 자동 생성 없음"
+        ],
+        "modifiers": "출처 교육·인력양성만 자동 적용. 추가 역량·파벌 지지·왕권 요청 미지정으로 추가 가산 없음.",
+        "representative_executor": "권세린"
+      },
+      "quarter": 10,
+      "status": "resolved",
+      "rules_hash": "0efe8ee14e696f9d56c986dbeb95f1e1fb0bb3997a76ba3314dcbd314c63cb3f",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "조선 교육": 2,
+            "조선 기술": 2,
+            "왕권파": 3,
+            "교육·인력양성 역량": 2,
+            "산업·자원·에너지 역량": 2,
+            "공공협의·의견수렴 역량": 2
+          },
+          "excluded": [],
+          "total": 13,
+          "source_field_id": 7,
+          "automatic_modifier_ids": [
+            "facility:한성대학당",
+            "joseon1836-modifier-03"
+          ],
+          "applied_modifier_ids": [
+            "facility:한성대학당",
+            "joseon1836-modifier-03"
+          ],
+          "applied_capacity_field_ids": [
+            7,
+            14,
+            16
+          ]
+        }
+      },
+      "completion_bonuses": {
+        "1": {
+          "parts": {
+            "교육·인력양성 역량": 2,
+            "산업·자원·에너지 역량": 2,
+            "공공협의·의견수렴 역량": 2
+          },
+          "excluded": [],
+          "total": 6,
+          "source_field_id": 7,
+          "applied_capacity_field_ids": [
+            7,
+            14,
+            16
+          ],
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "start-capacities"
+        }
+      }
     }
   },
   "schedule": [
@@ -12188,6 +12032,12 @@
           "node_id": "joseon-node-01"
         }
       ]
+    },
+    {
+      "event_id": "1838q3-event-5",
+      "quarter": 10,
+      "stage": "start",
+      "targets": []
     }
   ],
   "draws": {
@@ -12254,6 +12104,18 @@
     "1838q3-event-4:actual_opponent": {
       "sides": 10,
       "value": 8
+    },
+    "1838q3-event-5:choice:1": {
+      "sides": 10,
+      "value": 5
+    },
+    "1838q3-event-5:actual_opponent": {
+      "sides": 10,
+      "value": 3
+    },
+    "1838q3-event-5:faction": {
+      "sides": 2,
+      "value": 1
     }
   },
   "transactions": [
@@ -12366,6 +12228,36 @@
       "id": "resolve:1838q3-event-4",
       "quarter": 10,
       "revision": 218
+    },
+    {
+      "id": "publish:1838q3-event-5",
+      "quarter": 10,
+      "revision": 219
+    },
+    {
+      "id": "publish:1838q3-event-5",
+      "quarter": 10,
+      "revision": 220
+    },
+    {
+      "id": "player-capacity-request:1838q3-event-5-integrated-capacity-16",
+      "quarter": 10,
+      "revision": 221
+    },
+    {
+      "id": "player-capacity-request:1838q3-event-5-integrated-capacity-14",
+      "quarter": 10,
+      "revision": 222
+    },
+    {
+      "id": "publish:1838q3-event-5",
+      "quarter": 10,
+      "revision": 223
+    },
+    {
+      "id": "resolve:1838q3-event-5",
+      "quarter": 10,
+      "revision": 224
     }
   ],
   "settlements": [],
@@ -12723,6 +12615,105 @@
           "start": 11,
           "end": 51,
           "reward_die": null
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1838q3-event-5",
+      "kind": "event",
+      "quarter": 10,
+      "reporter_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+      "title": "특별 · 실무 전문인력의 부족 해소",
+      "speech": "담당자 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "대성공",
+      "player_die": 5,
+      "player_bonus": 14,
+      "player_final": 17,
+      "adjustment": -2,
+      "opponent": {
+        "choice": null,
+        "die": 3,
+        "bonus": 8,
+        "final": 11
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": 3,
+          "bonus": 8,
+          "final": 11
+        }
+      ],
+      "opponent_name": "본업 공백을 우려하는 소속 관청·공방 담당자 모임",
+      "margin": 6,
+      "bonuses": {
+        "parts": {
+          "조선 교육": 2,
+          "조선 기술": 2,
+          "왕권파": 3,
+          "교육·인력양성 역량": 2,
+          "산업·자원·에너지 역량": 2,
+          "공공협의·의견수렴 역량": 2,
+          "왕권보정": 1
+        },
+        "excluded": [],
+        "total": 14,
+        "source_field_id": 7,
+        "automatic_modifier_ids": [
+          "facility:한성대학당",
+          "joseon1836-modifier-03"
+        ],
+        "applied_modifier_ids": [
+          "facility:한성대학당",
+          "joseon1836-modifier-03"
+        ],
+        "applied_capacity_field_ids": [
+          7,
+          14,
+          16
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 교육": 2,
+          "풍양조씨파": 2
+        },
+        "excluded": [],
+        "total": 8,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "cash_before": "1.53023336684375",
+      "cash_after": "1.53023336684375",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "장기 착수",
+          "project_id": "1838q3-event-5:project",
+          "paid": "0E-8",
+          "duration": 3,
+          "due": 13
+        },
+        {
+          "label": "파벌 이전",
+          "from": "풍양조씨파",
+          "to": "왕권파",
+          "amount": "1",
+          "faction_before": {
+            "풍양조씨파": "26",
+            "왕권파": "42"
+          },
+          "faction_after": {
+            "풍양조씨파": "25",
+            "왕권파": "43"
+          }
         }
       ],
       "deferred": []
@@ -15246,6 +15237,22 @@
       "field_id": 16,
       "player_text": "중: 2 공공협의·의견수렴 역량으로 협의, 산업·자원·에너지역량으로 검사 범위, 재작업 부담 줄이기.",
       "quarter": 10
+    },
+    {
+      "id": "1838q3-event-5-integrated-capacity-16",
+      "policy_id": "1838q3-special-personnel-1",
+      "country": "조선",
+      "field_id": 16,
+      "player_text": "규정도 반영해줘. 그리고 판정도 해줘. 통합안으로 선택하고, 보정은 왕권보정, 산업·자원·에너지역량으로 공백 줄이기. 공공협의·의견수렴역량으로 교관의 기존 업무 조정",
+      "quarter": 10
+    },
+    {
+      "id": "1838q3-event-5-integrated-capacity-14",
+      "policy_id": "1838q3-special-personnel-1",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "규정도 반영해줘. 그리고 판정도 해줘. 통합안으로 선택하고, 보정은 왕권보정, 산업·자원·에너지역량으로 공백 줄이기. 공공협의·의견수렴역량으로 교관의 기존 업무 조정",
+      "quarter": 10
     }
   ],
   "opportunity_counts": {
@@ -15653,6 +15660,14 @@
       "due": 12,
       "status": "pending",
       "source_event": "1838q2-event-5"
+    },
+    {
+      "id": "1838q3-event-5:project",
+      "kind": "project",
+      "title": "장인 교관·공통 교재와 대학당 실습을 통한 실무인력 양성",
+      "due": 13,
+      "status": "pending",
+      "source_event": "1838q3-event-5"
     }
   ],
   "active_commitments": [
@@ -22553,6 +22568,1408 @@
           "applied_capacity_field_ids": []
         },
         "disclosure_hash": "867a21ad277a6d5a8c1dffc23af4ccf40f66213c9e631af34109c02f2baa1c9c"
+      }
+    },
+    {
+      "event_id": "1838q3-event-5",
+      "reason": "사용자 요청: 역할극 합의를 단일 선택지로 등록, 재판정 없음",
+      "previous": {
+        "id": "1838q3-event-5",
+        "slot_id": "q10-special-practical-specialist-shortage-removal",
+        "field_ids": [
+          7,
+          21,
+          22
+        ],
+        "type": "actual_opposition",
+        "difficulty": "어려움",
+        "reporter_id": "person-05-education-minister-6",
+        "title": "특별 · 실무 전문인력의 부족 해소",
+        "speech": "측량·회계·기술 업무에 필요한 실무자가 부족하옵니다. 소속 관청과 공방의 기존 담당자들은 본업 공백을 이유로 장기 파견과 교관 겸임에 협조하지 않고 있사옵니다. 본업과 양성을 함께 감당할 인력 확보 방안을 정해 주시옵소서.",
+        "choices": [
+          {
+            "number": 1,
+            "proposer_id": "person-05-education-minister-6",
+            "title": "기존 교습공간의 측량·회계·실무 견습 양성",
+            "speech": "기존 대학당과 관청 실무자를 연결해 기초 측량·장부·계산 교습과 현장 견습을 운영하고 교관 부담을 협의하겠사옵니다. 출석만으로 수료 처리하지 않고 실제 수행 평가를 남기겠사옵니다.",
+            "expected_effect": "기존 대학당과 관청 실무자를 연결해 기초 측량·장부·계산 교습과 현장 견습을 운영하고 교관 부담을 협의하겠사옵니다. 출석만으로 수료 처리하지 않고 실제 수행 평가를 남기겠사옵니다.",
+            "expected_effect_short": "착수 시 제거 없음. **완료 성공 이상에만 실무 전문인력의 부족 −1 제거**, 국가사업 집행 역량 **−1→0**(다른 변동 없을 때). 완료 실패 유지·자동 제거/매턴 재판정 없음. 국정 성장·파벌 이전 추가 지급 없음.",
+            "policy_id": "1838q3-special-personnel-1",
+            "action_field_id": 7,
+            "mode": "project",
+            "cash_cost": "0.00",
+            "reward_kind": "무료즉시",
+            "extra_burden": "1",
+            "burden_reason": "기존 교습공간·관청·장인 인력의 업무분담을 바꾸는 1거점 기준 장기목표형, 현금0·기간최소2/기본4/최대6. 신규시설건설·물량증가·수료자생성없음.",
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "교육",
+                "기술"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": [],
+              "policy_id": "1838q3-special-personnel-1"
+            },
+            "growth_targets": [],
+            "execution_by_grade": {
+              "초실패": "none",
+              "대실패": "none",
+              "실패": "none",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "component_spec": {
+              "field_id": 7,
+              "success_name": "기존 교습공간의 측량·회계·실무 견습 양성 경험",
+              "failure_name": "기존 교습공간의 측량·회계·실무 견습 양성의 혼선"
+            },
+            "project_spec": {
+              "completion_difficulty": "보통",
+              "completion_dc": 11,
+              "completion_condition": "교관과 본업 대체·겸임 분담을 확보하고, 측량·회계·기술 업무의 견습·실습평가 및 해당 업무 인수 기록을 통해 동시 사업의 인력 공백이 해소되었는지 확인",
+              "completion_field_ids": [
+                7
+              ],
+              "completion_effects_by_grade": {
+                "초실패": [],
+                "대실패": [],
+                "실패": [],
+                "성공": [
+                  {
+                    "kind": "retire_negative_modifier",
+                    "modifier_id": "joseon1836-modifier-16",
+                    "delta": 0,
+                    "reason": "기존 교습공간의 측량·회계·실무 견습 양성에 따른 실무인력 양성·배치와 인수 정착"
+                  }
+                ],
+                "대성공": [
+                  {
+                    "kind": "retire_negative_modifier",
+                    "modifier_id": "joseon1836-modifier-16",
+                    "delta": 0,
+                    "reason": "기존 교습공간의 측량·회계·실무 견습 양성에 따른 실무인력 양성·배치와 인수 정착"
+                  }
+                ],
+                "초성공": [
+                  {
+                    "kind": "retire_negative_modifier",
+                    "modifier_id": "joseon1836-modifier-16",
+                    "delta": 0,
+                    "reason": "기존 교습공간의 측량·회계·실무 견습 양성에 따른 실무인력 양성·배치와 인수 정착"
+                  }
+                ]
+              },
+              "result_speech": {
+                "초실패": "협의와 인계가 크게 어긋나 업무에 심각한 혼선이 생겼사옵니다.",
+                "대실패": "집행 과정의 차질이 커서 관련 업무가 위축되었사옵니다.",
+                "실패": "상대의 협조를 충분히 얻지 못하여 뜻한 성과를 거두지 못했사옵니다.",
+                "성공": "필요한 협조를 얻어 맡은 업무를 추진하였사옵니다.",
+                "대성공": "담당자 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
+                "초성공": "현장 대응과 담당자의 협조가 두드러져 크게 성과를 거두었사옵니다."
+              },
+              "project_type": "objective",
+              "cash": {
+                "min": "0.00",
+                "base": "0.00",
+                "max": "0.00"
+              },
+              "duration": {
+                "min": 2,
+                "base": 4,
+                "max": 6
+              }
+            },
+            "response": {
+              "action": "기존 대학당과 관청 실무자를 연결해 기초 측량·장부·계산 교습과 현장 견습을 운영하고 교관 부담을 협의하겠사옵니다. 출석만으로 수료 처리하지 않고 실제 수행 평가를 남기겠사옵니다.",
+              "burden": "기존 관청·장인의 본업과 교습·파견 부담을 분담, 공개비용0·기본4분기",
+              "observable_result": "교관과 본업 대체·겸임 분담을 확보하고, 측량·회계·기술 업무의 견습·실습평가 및 해당 업무 인수 기록을 통해 동시 사업의 인력 공백이 해소되었는지 확인"
+            },
+            "economy_multiplier": "1.00",
+            "base_cash_cost": 0,
+            "disclosure": {
+              "participant_count": 1,
+              "rows": [
+                {
+                  "grade": "초실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "대실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "성공",
+                  "growth": [],
+                  "direct": [
+                    "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 기존 교습공간의 측량·회계·실무 견습 양성에 따른 실무인력 양성·배치와 인수 정착)"
+                  ],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 4
+                },
+                {
+                  "grade": "대성공",
+                  "growth": [],
+                  "direct": [
+                    "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 기존 교습공간의 측량·회계·실무 견습 양성에 따른 실무인력 양성·배치와 인수 정착)"
+                  ],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 3
+                },
+                {
+                  "grade": "초성공",
+                  "growth": [],
+                  "direct": [
+                    "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 기존 교습공간의 측량·회계·실무 견습 양성에 따른 실무인력 양성·배치와 인수 정착)"
+                  ],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 2
+                }
+              ],
+              "burden_reason": "기존 교습공간·관청·장인 인력의 업무분담을 바꾸는 1거점 기준 장기목표형, 현금0·기간최소2/기본4/최대6. 신규시설건설·물량증가·수료자생성없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "targets": []
+            }
+          },
+          {
+            "number": 2,
+            "proposer_id": "person-00-prime-minister-1",
+            "title": "관청 간 전문인력 순환배치·인수체계",
+            "speech": "중앙 부처의 실무 수요와 기존 인력을 대조해 겸임·순환배치·인수 기간을 조정하고, 소속 관청의 공백 대책을 마련하겠사옵니다. 사람을 장부에서만 늘리지 않겠사옵니다.",
+            "expected_effect": "중앙 부처의 실무 수요와 기존 인력을 대조해 겸임·순환배치·인수 기간을 조정하고, 소속 관청의 공백 대책을 마련하겠사옵니다. 사람을 장부에서만 늘리지 않겠사옵니다.",
+            "expected_effect_short": "착수 시 제거 없음. **완료 성공 이상에만 실무 전문인력의 부족 −1 제거**, 국가사업 집행 역량 **−1→0**(다른 변동 없을 때). 완료 실패 유지·자동 제거/매턴 재판정 없음. 국정 성장·파벌 이전 추가 지급 없음.",
+            "policy_id": "1838q3-special-personnel-2",
+            "action_field_id": 21,
+            "mode": "project",
+            "cash_cost": "0.00",
+            "reward_kind": "무료즉시",
+            "extra_burden": "1",
+            "burden_reason": "기존 교습공간·관청·장인 인력의 업무분담을 바꾸는 1거점 기준 장기목표형, 현금0·기간최소2/기본4/최대6. 신규시설건설·물량증가·수료자생성없음.",
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "행정",
+                "교육"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": [],
+              "policy_id": "1838q3-special-personnel-2"
+            },
+            "growth_targets": [],
+            "execution_by_grade": {
+              "초실패": "none",
+              "대실패": "none",
+              "실패": "none",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "component_spec": {
+              "field_id": 21,
+              "success_name": "관청 간 전문인력 순환배치·인수체계 경험",
+              "failure_name": "관청 간 전문인력 순환배치·인수체계의 혼선"
+            },
+            "project_spec": {
+              "completion_difficulty": "보통",
+              "completion_dc": 11,
+              "completion_condition": "소속 관청 공백 대책, 역할별 배치·겸임·인수 기록과 실제 업무 수행을 확인하여 동시 사업 필수 인력의 공급 병목이 해소되었는지 검증",
+              "completion_field_ids": [
+                21
+              ],
+              "completion_effects_by_grade": {
+                "초실패": [],
+                "대실패": [],
+                "실패": [],
+                "성공": [
+                  {
+                    "kind": "retire_negative_modifier",
+                    "modifier_id": "joseon1836-modifier-16",
+                    "delta": 0,
+                    "reason": "관청 간 전문인력 순환배치·인수체계에 따른 실무인력 양성·배치와 인수 정착"
+                  }
+                ],
+                "대성공": [
+                  {
+                    "kind": "retire_negative_modifier",
+                    "modifier_id": "joseon1836-modifier-16",
+                    "delta": 0,
+                    "reason": "관청 간 전문인력 순환배치·인수체계에 따른 실무인력 양성·배치와 인수 정착"
+                  }
+                ],
+                "초성공": [
+                  {
+                    "kind": "retire_negative_modifier",
+                    "modifier_id": "joseon1836-modifier-16",
+                    "delta": 0,
+                    "reason": "관청 간 전문인력 순환배치·인수체계에 따른 실무인력 양성·배치와 인수 정착"
+                  }
+                ]
+              },
+              "result_speech": {
+                "초실패": "협의와 인계가 크게 어긋나 업무에 심각한 혼선이 생겼사옵니다.",
+                "대실패": "집행 과정의 차질이 커서 관련 업무가 위축되었사옵니다.",
+                "실패": "상대의 협조를 충분히 얻지 못하여 뜻한 성과를 거두지 못했사옵니다.",
+                "성공": "필요한 협조를 얻어 맡은 업무를 추진하였사옵니다.",
+                "대성공": "담당자 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
+                "초성공": "현장 대응과 담당자의 협조가 두드러져 크게 성과를 거두었사옵니다."
+              },
+              "project_type": "objective",
+              "cash": {
+                "min": "0.00",
+                "base": "0.00",
+                "max": "0.00"
+              },
+              "duration": {
+                "min": 2,
+                "base": 4,
+                "max": 6
+              }
+            },
+            "response": {
+              "action": "중앙 부처의 실무 수요와 기존 인력을 대조해 겸임·순환배치·인수 기간을 조정하고, 소속 관청의 공백 대책을 마련하겠사옵니다. 사람을 장부에서만 늘리지 않겠사옵니다.",
+              "burden": "기존 관청·장인의 본업과 교습·파견 부담을 분담, 공개비용0·기본4분기",
+              "observable_result": "소속 관청 공백 대책, 역할별 배치·겸임·인수 기록과 실제 업무 수행을 확인하여 동시 사업 필수 인력의 공급 병목이 해소되었는지 검증"
+            },
+            "economy_multiplier": "1.00",
+            "base_cash_cost": 0,
+            "disclosure": {
+              "participant_count": 1,
+              "rows": [
+                {
+                  "grade": "초실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "대실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "성공",
+                  "growth": [],
+                  "direct": [
+                    "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 관청 간 전문인력 순환배치·인수체계에 따른 실무인력 양성·배치와 인수 정착)"
+                  ],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 4
+                },
+                {
+                  "grade": "대성공",
+                  "growth": [],
+                  "direct": [
+                    "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 관청 간 전문인력 순환배치·인수체계에 따른 실무인력 양성·배치와 인수 정착)"
+                  ],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 3
+                },
+                {
+                  "grade": "초성공",
+                  "growth": [],
+                  "direct": [
+                    "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 관청 간 전문인력 순환배치·인수체계에 따른 실무인력 양성·배치와 인수 정착)"
+                  ],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 2
+                }
+              ],
+              "burden_reason": "기존 교습공간·관청·장인 인력의 업무분담을 바꾸는 1거점 기준 장기목표형, 현금0·기간최소2/기본4/최대6. 신규시설건설·물량증가·수료자생성없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "targets": []
+            }
+          },
+          {
+            "number": 3,
+            "proposer_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+            "title": "장인 작업지식 전수와 기술 실무 교관 양성",
+            "speech": "기존 장인의 측정·수리·작업 기록을 정리하고 분담 교습과 실습을 운영하여 기술 실무를 인수할 교관·견습 인력을 기르겠사옵니다. 생업 공백을 협의하며 미래 기술은 도입하지 않겠사옵니다.",
+            "expected_effect": "기존 장인의 측정·수리·작업 기록을 정리하고 분담 교습과 실습을 운영하여 기술 실무를 인수할 교관·견습 인력을 기르겠사옵니다. 생업 공백을 협의하며 미래 기술은 도입하지 않겠사옵니다.",
+            "expected_effect_short": "착수 시 제거 없음. **완료 성공 이상에만 실무 전문인력의 부족 −1 제거**, 국가사업 집행 역량 **−1→0**(다른 변동 없을 때). 완료 실패 유지·자동 제거/매턴 재판정 없음. 국정 성장·파벌 이전 추가 지급 없음.",
+            "policy_id": "1838q3-special-personnel-3",
+            "action_field_id": 22,
+            "mode": "project",
+            "cash_cost": "0.00",
+            "reward_kind": "무료즉시",
+            "extra_burden": "1",
+            "burden_reason": "기존 교습공간·관청·장인 인력의 업무분담을 바꾸는 1거점 기준 장기목표형, 현금0·기간최소2/기본4/최대6. 신규시설건설·물량증가·수료자생성없음.",
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "기술",
+                "교육"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": [],
+              "policy_id": "1838q3-special-personnel-3"
+            },
+            "growth_targets": [],
+            "execution_by_grade": {
+              "초실패": "none",
+              "대실패": "none",
+              "실패": "none",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "component_spec": {
+              "field_id": 22,
+              "success_name": "장인 작업지식 전수와 기술 실무 교관 양성 경험",
+              "failure_name": "장인 작업지식 전수와 기술 실무 교관 양성의 혼선"
+            },
+            "project_spec": {
+              "completion_difficulty": "보통",
+              "completion_dc": 11,
+              "completion_condition": "장인 교관의 업무분담·기존 작업지식 교재·실습검사·업무인수 기록을 갖추고 측량·회계·기술 업무에서 실제로 전문인력 공백이 해소되었는지 확인",
+              "completion_field_ids": [
+                22
+              ],
+              "completion_effects_by_grade": {
+                "초실패": [],
+                "대실패": [],
+                "실패": [],
+                "성공": [
+                  {
+                    "kind": "retire_negative_modifier",
+                    "modifier_id": "joseon1836-modifier-16",
+                    "delta": 0,
+                    "reason": "장인 작업지식 전수와 기술 실무 교관 양성에 따른 실무인력 양성·배치와 인수 정착"
+                  }
+                ],
+                "대성공": [
+                  {
+                    "kind": "retire_negative_modifier",
+                    "modifier_id": "joseon1836-modifier-16",
+                    "delta": 0,
+                    "reason": "장인 작업지식 전수와 기술 실무 교관 양성에 따른 실무인력 양성·배치와 인수 정착"
+                  }
+                ],
+                "초성공": [
+                  {
+                    "kind": "retire_negative_modifier",
+                    "modifier_id": "joseon1836-modifier-16",
+                    "delta": 0,
+                    "reason": "장인 작업지식 전수와 기술 실무 교관 양성에 따른 실무인력 양성·배치와 인수 정착"
+                  }
+                ]
+              },
+              "result_speech": {
+                "초실패": "협의와 인계가 크게 어긋나 업무에 심각한 혼선이 생겼사옵니다.",
+                "대실패": "집행 과정의 차질이 커서 관련 업무가 위축되었사옵니다.",
+                "실패": "상대의 협조를 충분히 얻지 못하여 뜻한 성과를 거두지 못했사옵니다.",
+                "성공": "필요한 협조를 얻어 맡은 업무를 추진하였사옵니다.",
+                "대성공": "담당자 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
+                "초성공": "현장 대응과 담당자의 협조가 두드러져 크게 성과를 거두었사옵니다."
+              },
+              "project_type": "objective",
+              "cash": {
+                "min": "0.00",
+                "base": "0.00",
+                "max": "0.00"
+              },
+              "duration": {
+                "min": 2,
+                "base": 4,
+                "max": 6
+              }
+            },
+            "response": {
+              "action": "기존 장인의 측정·수리·작업 기록을 정리하고 분담 교습과 실습을 운영하여 기술 실무를 인수할 교관·견습 인력을 기르겠사옵니다. 생업 공백을 협의하며 미래 기술은 도입하지 않겠사옵니다.",
+              "burden": "기존 관청·장인의 본업과 교습·파견 부담을 분담, 공개비용0·기본4분기",
+              "observable_result": "장인 교관의 업무분담·기존 작업지식 교재·실습검사·업무인수 기록을 갖추고 측량·회계·기술 업무에서 실제로 전문인력 공백이 해소되었는지 확인"
+            },
+            "economy_multiplier": "1.00",
+            "base_cash_cost": 0,
+            "disclosure": {
+              "participant_count": 1,
+              "rows": [
+                {
+                  "grade": "초실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "대실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "성공",
+                  "growth": [],
+                  "direct": [
+                    "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 장인 작업지식 전수와 기술 실무 교관 양성에 따른 실무인력 양성·배치와 인수 정착)"
+                  ],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 4
+                },
+                {
+                  "grade": "대성공",
+                  "growth": [],
+                  "direct": [
+                    "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 장인 작업지식 전수와 기술 실무 교관 양성에 따른 실무인력 양성·배치와 인수 정착)"
+                  ],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 3
+                },
+                {
+                  "grade": "초성공",
+                  "growth": [],
+                  "direct": [
+                    "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 장인 작업지식 전수와 기술 실무 교관 양성에 따른 실무인력 양성·배치와 인수 정착)"
+                  ],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 2
+                }
+              ],
+              "burden_reason": "기존 교습공간·관청·장인 인력의 업무분담을 바꾸는 1거점 기준 장기목표형, 현금0·기간최소2/기본4/최대6. 신규시설건설·물량증가·수료자생성없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "targets": []
+            }
+          }
+        ],
+        "result_speech": {
+          "초실패": "협의와 인계가 크게 어긋나 업무에 심각한 혼선이 생겼사옵니다.",
+          "대실패": "집행 과정의 차질이 커서 관련 업무가 위축되었사옵니다.",
+          "실패": "상대의 협조를 충분히 얻지 못하여 뜻한 성과를 거두지 못했사옵니다.",
+          "성공": "필요한 협조를 얻어 맡은 업무를 추진하였사옵니다.",
+          "대성공": "담당자 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
+          "초성공": "현장 대응과 담당자의 협조가 두드러져 크게 성과를 거두었사옵니다."
+        },
+        "type_reason": "인력 수요 부족 자체가 아니라, 본업 공백을 이유로 실제 파견·겸임을 거부하는 소속 담당자와 부담 분담을 협의·집행하는 대항",
+        "stakeholder_review": [
+          {
+            "actor": "본업 공백을 우려하는 소속 관청·공방 담당자 모임",
+            "interest": "기존 업무와 생업의 연속성",
+            "demand": "교관·파견 부담 분담과 공백 대책",
+            "action": "장기 파견과 교관 겸임·자료 인계 협조를 거부한다"
+          },
+          {
+            "actor": "학부·관청 사업 담당자와 장인",
+            "interest": "실무자 양성과 적정 배치",
+            "demand": "훈련·실습·인계 기록과 역할 분담",
+            "action": "교습·순환배치·기술전수 방안을 제안한다"
+          }
+        ],
+        "opponent": {
+          "name": "본업 공백을 우려하는 소속 관청·공방 담당자 모임",
+          "action": "장기 파견과 교관 겸임·자료 인계 협조를 거부한다",
+          "failure_effect": "인력 확보체계 착수 저지·실무 전문인력 부족−1 유지·현금0. 당사자 처벌이나 파벌 이전 없음.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "교육"
+            ],
+            "modifier_reviews": [],
+            "attitude_countries": []
+          },
+          "faction": "풍양조씨파",
+          "faction_basis_reason": "관학·중앙 관료 인맥을 매개로 교관 겸임·파견에 대응하는 관청·공방 담당자 연합 (이번 사건용 연결 설정)"
+        },
+        "situation": {
+          "problem": "측량·회계·기술 업무에 필요한 실무자가 부족하옵니다. 소속 관청과 공방의 기존 담당자들은 본업 공백을 이유로 장기 파견과 교관 겸임에 협조하지 않고 있사옵니다. 본업과 양성을 함께 감당할 인력 확보 방안을 정해 주시옵소서.",
+          "context_basis": "현재 국가사업 집행에 실무 전문인력의 부족−1이 등록됨. 한성대학당 완공·기존 관청과 장인 인력만 활용하며 수료·신규인원을 자동 생성하지 않음.",
+          "fact_status": "부정 구성은 확정 현재 상태. 본업 공백과 파견 협조 거부는 이번 논의의 가상 이해관계 상황이며 고의 방해·범죄로 단정하지 않음.",
+          "stakes": "측량·회계·기술 업무의 안정적인 인력 공급과 기존 업무 연속성",
+          "stakeholders": [
+            {
+              "actor": "본업 공백을 우려하는 소속 관청·공방 담당자 모임",
+              "interest": "기존 업무와 생업의 연속성",
+              "demand": "교관·파견 부담 분담과 공백 대책",
+              "action": "장기 파견과 교관 겸임·자료 인계 협조를 거부한다"
+            },
+            {
+              "actor": "학부·관청 사업 담당자와 장인",
+              "interest": "실무자 양성과 적정 배치",
+              "demand": "훈련·실습·인계 기록과 역할 분담",
+              "action": "교습·순환배치·기술전수 방안을 제안한다"
+            }
+          ]
+        },
+        "situation_hash": "41b1f0b671fa4e9d61910647efd3eabe514dfe35b20d9fc9d3d8201d62603448",
+        "quarter": 10,
+        "status": "published",
+        "type_validation_version": 2,
+        "dialogue_validation_version": 1,
+        "rules_hash": "0efe8ee14e696f9d56c986dbeb95f1e1fb0bb3997a76ba3314dcbd314c63cb3f",
+        "bonuses": {
+          "1": {
+            "parts": {
+              "조선 교육": 2,
+              "조선 기술": 2,
+              "풍양조씨파": 2,
+              "교육·인력양성 역량": 2
+            },
+            "excluded": [],
+            "total": 8,
+            "source_field_id": 7,
+            "automatic_modifier_ids": [
+              "facility:한성대학당",
+              "joseon1836-modifier-03"
+            ],
+            "applied_modifier_ids": [
+              "facility:한성대학당",
+              "joseon1836-modifier-03"
+            ],
+            "applied_capacity_field_ids": [
+              7
+            ]
+          },
+          "2": {
+            "parts": {
+              "조선 행정": 4,
+              "조선 교육": 2,
+              "풍양조씨파": 2,
+              "국가사업 집행 역량": -1
+            },
+            "excluded": [],
+            "total": 7,
+            "source_field_id": 21,
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-16"
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-16"
+            ],
+            "applied_capacity_field_ids": [
+              21
+            ]
+          },
+          "3": {
+            "parts": {
+              "조선 기술": 2,
+              "조선 교육": 2,
+              "왕권파": 3,
+              "연구·기술개발 역량": 0
+            },
+            "excluded": [],
+            "total": 7,
+            "source_field_id": 22,
+            "automatic_modifier_ids": [],
+            "applied_modifier_ids": [],
+            "applied_capacity_field_ids": [
+              22
+            ]
+          }
+        },
+        "completion_bonuses": {
+          "1": {
+            "parts": {
+              "교육·인력양성 역량": 2
+            },
+            "excluded": [],
+            "total": 2,
+            "source_field_id": 7,
+            "applied_capacity_field_ids": [
+              7
+            ],
+            "automatic_modifier_ids": [],
+            "applied_modifier_ids": [],
+            "rule": "start-capacities"
+          },
+          "2": {
+            "parts": {
+              "국가사업 집행 역량": -1
+            },
+            "excluded": [],
+            "total": -1,
+            "source_field_id": 21,
+            "applied_capacity_field_ids": [
+              21
+            ],
+            "automatic_modifier_ids": [],
+            "applied_modifier_ids": [],
+            "rule": "start-capacities"
+          },
+          "3": {
+            "parts": {
+              "연구·기술개발 역량": 0
+            },
+            "excluded": [],
+            "total": 0,
+            "source_field_id": 22,
+            "applied_capacity_field_ids": [
+              22
+            ],
+            "automatic_modifier_ids": [],
+            "applied_modifier_ids": [],
+            "rule": "start-capacities"
+          }
+        },
+        "opponent_bonus": {
+          "parts": {
+            "조선 행정": 4,
+            "조선 교육": 2,
+            "풍양조씨파": 2
+          },
+          "excluded": [],
+          "total": 8,
+          "source_field_id": null,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "applied_capacity_field_ids": []
+        },
+        "disclosure_hash": "ea6c697eb3c7b2ebc365e617937b189b28f5f009c0bc5f6278cfb39fe699f718",
+        "automatic_faction_transfer": true
+      }
+    },
+    {
+      "event_id": "1838q3-event-5",
+      "reason": "사용자 요청: 역할극 합의를 단일 선택지로 등록, 재판정 없음",
+      "previous": {
+        "id": "1838q3-event-5",
+        "slot_id": "q10-special-practical-specialist-shortage-removal",
+        "field_ids": [
+          7,
+          21,
+          22
+        ],
+        "type": "actual_opposition",
+        "difficulty": "어려움",
+        "reporter_id": "person-05-education-minister-6",
+        "title": "특별 · 실무 전문인력의 부족 해소",
+        "speech": "숙련 장인 가운데 교습에 적합한 이를 교관으로 선정하고 공통 기초교재와 분야별 실습과정을 마련하겠사옵니다. 교본은 시범수업과 작업 결과를 살펴 보완하고, 업무별 수행평가를 통과한 학생부터 관청과 공방에 단계적으로 배치하겠사옵니다. 교관의 기존 일감과 교습 시간을 조정하여 본업 공백을 줄이겠사옵니다.",
+        "choices": [
+          {
+            "number": 1,
+            "proposer_id": "person-05-education-minister-6",
+            "title": "장인 교관·공통 교재와 대학당 실습을 통한 실무인력 양성",
+            "speech": "숙련 장인 가운데 교습에 적합한 이를 교관으로 선정하고 공통 기초교재와 분야별 실습과정을 마련하겠사옵니다. 교본은 시범수업과 작업 결과를 살펴 보완하고, 업무별 수행평가를 통과한 학생부터 관청과 공방에 단계적으로 배치하겠사옵니다. 교관의 기존 일감과 교습 시간을 조정하여 본업 공백을 줄이겠사옵니다.",
+            "expected_effect": "숙련 장인 가운데 교습에 적합한 이를 교관으로 선정하고 공통 기초교재와 분야별 실습과정을 마련하겠사옵니다. 교본은 시범수업과 작업 결과를 살펴 보완하고, 업무별 수행평가를 통과한 학생부터 관청과 공방에 단계적으로 배치하겠사옵니다. 교관의 기존 일감과 교습 시간을 조정하여 본업 공백을 줄이겠사옵니다.",
+            "expected_effect_short": "착수 시 제거 없음. **완료 성공 이상에만 실무 전문인력의 부족 −1 제거**, 국가사업 집행 역량 **−1→0**(다른 변동 없을 때). 완료 실패 유지·자동 제거/매턴 재판정 없음. 국정 성장·파벌 이전 추가 지급 없음.",
+            "policy_id": "1838q3-special-personnel-1",
+            "action_field_id": 7,
+            "mode": "project",
+            "cash_cost": "0.0000",
+            "reward_kind": "무료즉시",
+            "extra_burden": "1",
+            "burden_reason": "기존 교습공간·관청·장인 인력의 업무분담을 바꾸는 1거점 기준 장기목표형, 현금0·기간최소2/기본4/최대6. 신규시설건설·물량증가·수료자생성없음.",
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "교육",
+                "기술"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": [],
+              "policy_id": "1838q3-special-personnel-1",
+              "capacity_reviews": []
+            },
+            "growth_targets": [],
+            "execution_by_grade": {
+              "초실패": "none",
+              "대실패": "none",
+              "실패": "none",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "component_spec": {
+              "field_id": 7,
+              "success_name": "장인 교관·공통 교재와 대학당 실습을 통한 실무인력 양성 경험",
+              "failure_name": "장인 교관·공통 교재와 대학당 실습을 통한 실무인력 양성의 혼선"
+            },
+            "project_spec": {
+              "completion_difficulty": "보통",
+              "completion_dc": 11,
+              "completion_condition": "교관의 실제 숙련과 교습 능력, 공통 기초교재·분야별 작업법, 시범수업 보완 기록, 업무별 수행평가, 평가 통과자의 단계적 관청·공방 배치와 업무 인수, 교관 본업의 업무조정 기록을 확인하여 실무 전문인력 공백 해소 여부를 검증한다. 출석·시설 완공만으로 수료·임용을 인정하지 않는다.",
+              "completion_field_ids": [
+                7
+              ],
+              "completion_effects_by_grade": {
+                "초실패": [],
+                "대실패": [],
+                "실패": [],
+                "성공": [
+                  {
+                    "kind": "retire_negative_modifier",
+                    "modifier_id": "joseon1836-modifier-16",
+                    "delta": 0,
+                    "reason": "교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소"
+                  }
+                ],
+                "대성공": [
+                  {
+                    "kind": "retire_negative_modifier",
+                    "modifier_id": "joseon1836-modifier-16",
+                    "delta": 0,
+                    "reason": "교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소"
+                  }
+                ],
+                "초성공": [
+                  {
+                    "kind": "retire_negative_modifier",
+                    "modifier_id": "joseon1836-modifier-16",
+                    "delta": 0,
+                    "reason": "교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소"
+                  }
+                ]
+              },
+              "result_speech": {
+                "초실패": "협의와 인계가 크게 어긋나 업무에 심각한 혼선이 생겼사옵니다.",
+                "대실패": "집행 과정의 차질이 커서 관련 업무가 위축되었사옵니다.",
+                "실패": "상대의 협조를 충분히 얻지 못하여 뜻한 성과를 거두지 못했사옵니다.",
+                "성공": "필요한 협조를 얻어 맡은 업무를 추진하였사옵니다.",
+                "대성공": "담당자 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
+                "초성공": "현장 대응과 담당자의 협조가 두드러져 크게 성과를 거두었사옵니다."
+              },
+              "project_type": "objective",
+              "cash": {
+                "min": "0.0000",
+                "base": "0.0000",
+                "max": "0.0000"
+              },
+              "duration": {
+                "min": 2,
+                "base": 4,
+                "max": 6
+              }
+            },
+            "response": {
+              "action": "숙련 장인 가운데 교습에 적합한 이를 교관으로 선정하고 공통 기초교재와 분야별 실습과정을 마련하겠사옵니다. 교본은 시범수업과 작업 결과를 살펴 보완하고, 업무별 수행평가를 통과한 학생부터 관청과 공방에 단계적으로 배치하겠사옵니다. 교관의 기존 일감과 교습 시간을 조정하여 본업 공백을 줄이겠사옵니다.",
+              "burden": "기존 관청·장인의 본업과 교습·파견 부담을 분담, 공개비용0·기본4분기",
+              "observable_result": "교관의 실제 숙련과 교습 능력, 공통 기초교재·분야별 작업법, 시범수업 보완 기록, 업무별 수행평가, 평가 통과자의 단계적 관청·공방 배치와 업무 인수, 교관 본업의 업무조정 기록을 확인하여 실무 전문인력 공백 해소 여부를 검증한다. 출석·시설 완공만으로 수료·임용을 인정하지 않는다."
+            },
+            "economy_multiplier": "1.00",
+            "base_cash_cost": "0.00",
+            "disclosure": {
+              "participant_count": 1,
+              "rows": [
+                {
+                  "grade": "초실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "대실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "성공",
+                  "growth": [],
+                  "direct": [
+                    "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소)"
+                  ],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.0000",
+                  "duration": 4
+                },
+                {
+                  "grade": "대성공",
+                  "growth": [],
+                  "direct": [
+                    "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소)"
+                  ],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.0000",
+                  "duration": 3
+                },
+                {
+                  "grade": "초성공",
+                  "growth": [],
+                  "direct": [
+                    "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소)"
+                  ],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.0000",
+                  "duration": 2
+                }
+              ],
+              "burden_reason": "기존 교습공간·관청·장인 인력의 업무분담을 바꾸는 1거점 기준 장기목표형, 현금0·기간최소2/기본4/최대6. 신규시설건설·물량증가·수료자생성없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "targets": []
+            }
+          }
+        ],
+        "result_speech": {
+          "초실패": "협의와 인계가 크게 어긋나 업무에 심각한 혼선이 생겼사옵니다.",
+          "대실패": "집행 과정의 차질이 커서 관련 업무가 위축되었사옵니다.",
+          "실패": "상대의 협조를 충분히 얻지 못하여 뜻한 성과를 거두지 못했사옵니다.",
+          "성공": "필요한 협조를 얻어 맡은 업무를 추진하였사옵니다.",
+          "대성공": "담당자 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
+          "초성공": "현장 대응과 담당자의 협조가 두드러져 크게 성과를 거두었사옵니다."
+        },
+        "type_reason": "인력 수요 부족 자체가 아니라, 본업 공백을 이유로 실제 파견·겸임을 거부하는 소속 담당자와 부담 분담을 협의·집행하는 대항",
+        "stakeholder_review": [
+          {
+            "actor": "본업 공백을 우려하는 소속 관청·공방 담당자 모임",
+            "interest": "기존 업무와 생업의 연속성",
+            "demand": "교관·파견 부담 분담과 공백 대책",
+            "action": "장기 파견과 교관 겸임·자료 인계 협조를 거부한다"
+          },
+          {
+            "actor": "학부·관청 사업 담당자와 장인",
+            "interest": "실무자 양성과 적정 배치",
+            "demand": "훈련·실습·인계 기록과 역할 분담",
+            "action": "교습·순환배치·기술전수 방안을 제안한다"
+          }
+        ],
+        "opponent": {
+          "name": "본업 공백을 우려하는 소속 관청·공방 담당자 모임",
+          "action": "장기 파견과 교관 겸임·자료 인계 협조를 거부한다",
+          "failure_effect": "인력 확보체계 착수 저지·실무 전문인력 부족−1 유지·현금0. 당사자 처벌이나 파벌 이전 없음.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "교육"
+            ],
+            "modifier_reviews": [],
+            "attitude_countries": []
+          },
+          "faction": "풍양조씨파",
+          "faction_basis_reason": "관학·중앙 관료 인맥을 매개로 교관 겸임·파견에 대응하는 관청·공방 담당자 연합 (이번 사건용 연결 설정)"
+        },
+        "situation": {
+          "problem": "측량·회계·기술 업무에 필요한 실무자가 부족하옵니다. 소속 관청과 공방의 기존 담당자들은 본업 공백을 이유로 장기 파견과 교관 겸임에 협조하지 않고 있사옵니다. 본업과 양성을 함께 감당할 인력 확보 방안을 정해 주시옵소서.",
+          "context_basis": "현재 국가사업 집행에 실무 전문인력의 부족−1이 등록됨. 한성대학당 완공·기존 관청과 장인 인력만 활용하며 수료·신규인원을 자동 생성하지 않음.",
+          "fact_status": "부정 구성은 확정 현재 상태. 본업 공백과 파견 협조 거부는 이번 논의의 가상 이해관계 상황이며 고의 방해·범죄로 단정하지 않음.",
+          "stakes": "측량·회계·기술 업무의 안정적인 인력 공급과 기존 업무 연속성",
+          "stakeholders": [
+            {
+              "actor": "본업 공백을 우려하는 소속 관청·공방 담당자 모임",
+              "interest": "기존 업무와 생업의 연속성",
+              "demand": "교관·파견 부담 분담과 공백 대책",
+              "action": "장기 파견과 교관 겸임·자료 인계 협조를 거부한다"
+            },
+            {
+              "actor": "학부·관청 사업 담당자와 장인",
+              "interest": "실무자 양성과 적정 배치",
+              "demand": "훈련·실습·인계 기록과 역할 분담",
+              "action": "교습·순환배치·기술전수 방안을 제안한다"
+            }
+          ]
+        },
+        "situation_hash": "41b1f0b671fa4e9d61910647efd3eabe514dfe35b20d9fc9d3d8201d62603448",
+        "type_validation_version": 2,
+        "dialogue_validation_version": 1,
+        "opponent_bonus": {
+          "parts": {
+            "조선 행정": 4,
+            "조선 교육": 2,
+            "풍양조씨파": 2
+          },
+          "excluded": [],
+          "total": 8,
+          "source_field_id": null,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "applied_capacity_field_ids": []
+        },
+        "disclosure_hash": "51c6864858a62638f35e1ad6db0713ccb3d2615593aabba97cd86deff71c2fab",
+        "automatic_faction_transfer": true,
+        "roleplay_agreement": {
+          "summary": "사용자 요청으로 기존 세 안을 단일 통합안으로 대체",
+          "responsibilities": {
+            "박은채": "교재·교육과정·교관 교습평가·학생 수행평가",
+            "권세린": "장인 교관 협의·작업법 비교·현장 실습",
+            "한도연": "관청 업무조정·가능 인력 확인 후 공백 분담",
+            "김서령": "농상공부 소관 관청·공방 협조 및 인수 연계"
+          },
+          "constraints": [
+            "상이한 우수 작업법을 획일적으로 폐기하지 않음",
+            "교관 본업 공백 조정·소규모 시범 후 확대",
+            "수행평가 전 대량 수료·채용 자동 생성 없음"
+          ],
+          "modifiers": "출처 교육·인력양성만 자동 적용. 추가 역량·파벌 지지·왕권 요청 미지정으로 추가 가산 없음."
+        },
+        "quarter": 10,
+        "status": "published",
+        "rules_hash": "0efe8ee14e696f9d56c986dbeb95f1e1fb0bb3997a76ba3314dcbd314c63cb3f",
+        "bonuses": {
+          "1": {
+            "parts": {
+              "조선 교육": 2,
+              "조선 기술": 2,
+              "풍양조씨파": 2,
+              "교육·인력양성 역량": 2
+            },
+            "excluded": [],
+            "total": 8,
+            "source_field_id": 7,
+            "automatic_modifier_ids": [
+              "facility:한성대학당",
+              "joseon1836-modifier-03"
+            ],
+            "applied_modifier_ids": [
+              "facility:한성대학당",
+              "joseon1836-modifier-03"
+            ],
+            "applied_capacity_field_ids": [
+              7
+            ]
+          }
+        },
+        "completion_bonuses": {
+          "1": {
+            "parts": {
+              "교육·인력양성 역량": 2
+            },
+            "excluded": [],
+            "total": 2,
+            "source_field_id": 7,
+            "applied_capacity_field_ids": [
+              7
+            ],
+            "automatic_modifier_ids": [],
+            "applied_modifier_ids": [],
+            "rule": "start-capacities"
+          }
+        }
+      }
+    },
+    {
+      "event_id": "1838q3-event-5",
+      "reason": "사용자 명시 추가역량 두 분야 등록·관련성 재검수, 왕권은 resolve에서 적용",
+      "previous": {
+        "id": "1838q3-event-5",
+        "slot_id": "q10-special-practical-specialist-shortage-removal",
+        "field_ids": [
+          7,
+          21,
+          22
+        ],
+        "type": "actual_opposition",
+        "difficulty": "어려움",
+        "reporter_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+        "title": "특별 · 실무 전문인력의 부족 해소",
+        "speech": "숙련 장인 가운데 교습에 적합한 이를 교관으로 선정하고 공통 기초교재와 분야별 실습과정을 마련하겠사옵니다. 교본은 시범수업과 작업 결과를 살펴 보완하고, 업무별 수행평가를 통과한 학생부터 관청과 공방에 단계적으로 배치하겠사옵니다. 교관의 기존 일감과 교습 시간을 조정하여 본업 공백을 줄이겠사옵니다.",
+        "choices": [
+          {
+            "number": 1,
+            "proposer_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+            "title": "장인 교관·공통 교재와 대학당 실습을 통한 실무인력 양성",
+            "speech": "숙련 장인 가운데 교습에 적합한 이를 교관으로 선정하고 공통 기초교재와 분야별 실습과정을 마련하겠사옵니다. 교본은 시범수업과 작업 결과를 살펴 보완하고, 업무별 수행평가를 통과한 학생부터 관청과 공방에 단계적으로 배치하겠사옵니다. 교관의 기존 일감과 교습 시간을 조정하여 본업 공백을 줄이겠사옵니다.",
+            "expected_effect": "숙련 장인 가운데 교습에 적합한 이를 교관으로 선정하고 공통 기초교재와 분야별 실습과정을 마련하겠사옵니다. 교본은 시범수업과 작업 결과를 살펴 보완하고, 업무별 수행평가를 통과한 학생부터 관청과 공방에 단계적으로 배치하겠사옵니다. 교관의 기존 일감과 교습 시간을 조정하여 본업 공백을 줄이겠사옵니다.",
+            "expected_effect_short": "착수 시 제거 없음. **완료 성공 이상에만 실무 전문인력의 부족 −1 제거**, 국가사업 집행 역량 **−1→0**(다른 변동 없을 때). 완료 실패 유지·자동 제거/매턴 재판정 없음. 국정 성장·파벌 이전 추가 지급 없음.",
+            "policy_id": "1838q3-special-personnel-1",
+            "action_field_id": 7,
+            "mode": "project",
+            "cash_cost": "0.000000",
+            "reward_kind": "무료즉시",
+            "extra_burden": "1",
+            "burden_reason": "기존 교습공간·관청·장인 인력의 업무분담을 바꾸는 1거점 기준 장기목표형, 현금0·기간최소2/기본4/최대6. 신규시설건설·물량증가·수료자생성없음.",
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "교육",
+                "기술"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": [],
+              "policy_id": "1838q3-special-personnel-1",
+              "capacity_reviews": []
+            },
+            "growth_targets": [],
+            "execution_by_grade": {
+              "초실패": "none",
+              "대실패": "none",
+              "실패": "none",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "component_spec": {
+              "field_id": 7,
+              "success_name": "장인 교관·공통 교재와 대학당 실습을 통한 실무인력 양성 경험",
+              "failure_name": "장인 교관·공통 교재와 대학당 실습을 통한 실무인력 양성의 혼선"
+            },
+            "project_spec": {
+              "completion_difficulty": "보통",
+              "completion_dc": 11,
+              "completion_condition": "교관의 실제 숙련과 교습 능력, 공통 기초교재·분야별 작업법, 시범수업 보완 기록, 업무별 수행평가, 평가 통과자의 단계적 관청·공방 배치와 업무 인수, 교관 본업의 업무조정 기록을 확인하여 실무 전문인력 공백 해소 여부를 검증한다. 출석·시설 완공만으로 수료·임용을 인정하지 않는다.",
+              "completion_field_ids": [
+                7
+              ],
+              "completion_effects_by_grade": {
+                "초실패": [],
+                "대실패": [],
+                "실패": [],
+                "성공": [
+                  {
+                    "kind": "retire_negative_modifier",
+                    "modifier_id": "joseon1836-modifier-16",
+                    "delta": 0,
+                    "reason": "교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소"
+                  }
+                ],
+                "대성공": [
+                  {
+                    "kind": "retire_negative_modifier",
+                    "modifier_id": "joseon1836-modifier-16",
+                    "delta": 0,
+                    "reason": "교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소"
+                  }
+                ],
+                "초성공": [
+                  {
+                    "kind": "retire_negative_modifier",
+                    "modifier_id": "joseon1836-modifier-16",
+                    "delta": 0,
+                    "reason": "교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소"
+                  }
+                ]
+              },
+              "result_speech": {
+                "초실패": "협의와 인계가 크게 어긋나 업무에 심각한 혼선이 생겼사옵니다.",
+                "대실패": "집행 과정의 차질이 커서 관련 업무가 위축되었사옵니다.",
+                "실패": "상대의 협조를 충분히 얻지 못하여 뜻한 성과를 거두지 못했사옵니다.",
+                "성공": "필요한 협조를 얻어 맡은 업무를 추진하였사옵니다.",
+                "대성공": "담당자 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
+                "초성공": "현장 대응과 담당자의 협조가 두드러져 크게 성과를 거두었사옵니다."
+              },
+              "project_type": "objective",
+              "cash": {
+                "min": "0.000000",
+                "base": "0.000000",
+                "max": "0.000000"
+              },
+              "duration": {
+                "min": 2,
+                "base": 4,
+                "max": 6
+              }
+            },
+            "response": {
+              "action": "숙련 장인 가운데 교습에 적합한 이를 교관으로 선정하고 공통 기초교재와 분야별 실습과정을 마련하겠사옵니다. 교본은 시범수업과 작업 결과를 살펴 보완하고, 업무별 수행평가를 통과한 학생부터 관청과 공방에 단계적으로 배치하겠사옵니다. 교관의 기존 일감과 교습 시간을 조정하여 본업 공백을 줄이겠사옵니다.",
+              "burden": "기존 관청·장인의 본업과 교습·파견 부담을 분담, 공개비용0·기본4분기",
+              "observable_result": "교관의 실제 숙련과 교습 능력, 공통 기초교재·분야별 작업법, 시범수업 보완 기록, 업무별 수행평가, 평가 통과자의 단계적 관청·공방 배치와 업무 인수, 교관 본업의 업무조정 기록을 확인하여 실무 전문인력 공백 해소 여부를 검증한다. 출석·시설 완공만으로 수료·임용을 인정하지 않는다."
+            },
+            "economy_multiplier": "1.00",
+            "base_cash_cost": "0.0000",
+            "disclosure": {
+              "participant_count": 1,
+              "rows": [
+                {
+                  "grade": "초실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "대실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "성공",
+                  "growth": [],
+                  "direct": [
+                    "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소)"
+                  ],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.000000",
+                  "duration": 4
+                },
+                {
+                  "grade": "대성공",
+                  "growth": [],
+                  "direct": [
+                    "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소)"
+                  ],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.000000",
+                  "duration": 3
+                },
+                {
+                  "grade": "초성공",
+                  "growth": [],
+                  "direct": [
+                    "부정 역량 구성 해소: joseon1836-modifier-16 (성공 이상에만 제거·과거 판정 유지; 교관·교육과정·실습평가·업무 인수 정착에 따른 실무 전문인력 부족 해소)"
+                  ],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.000000",
+                  "duration": 2
+                }
+              ],
+              "burden_reason": "기존 교습공간·관청·장인 인력의 업무분담을 바꾸는 1거점 기준 장기목표형, 현금0·기간최소2/기본4/최대6. 신규시설건설·물량증가·수료자생성없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "targets": []
+            }
+          }
+        ],
+        "result_speech": {
+          "초실패": "협의와 인계가 크게 어긋나 업무에 심각한 혼선이 생겼사옵니다.",
+          "대실패": "집행 과정의 차질이 커서 관련 업무가 위축되었사옵니다.",
+          "실패": "상대의 협조를 충분히 얻지 못하여 뜻한 성과를 거두지 못했사옵니다.",
+          "성공": "필요한 협조를 얻어 맡은 업무를 추진하였사옵니다.",
+          "대성공": "담당자 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
+          "초성공": "현장 대응과 담당자의 협조가 두드러져 크게 성과를 거두었사옵니다."
+        },
+        "type_reason": "인력 수요 부족 자체가 아니라, 본업 공백을 이유로 실제 파견·겸임을 거부하는 소속 담당자와 부담 분담을 협의·집행하는 대항",
+        "stakeholder_review": [
+          {
+            "actor": "본업 공백을 우려하는 소속 관청·공방 담당자 모임",
+            "interest": "기존 업무와 생업의 연속성",
+            "demand": "교관·파견 부담 분담과 공백 대책",
+            "action": "장기 파견과 교관 겸임·자료 인계 협조를 거부한다"
+          },
+          {
+            "actor": "학부·관청 사업 담당자와 장인",
+            "interest": "실무자 양성과 적정 배치",
+            "demand": "훈련·실습·인계 기록과 역할 분담",
+            "action": "교습·순환배치·기술전수 방안을 제안한다"
+          }
+        ],
+        "opponent": {
+          "name": "본업 공백을 우려하는 소속 관청·공방 담당자 모임",
+          "action": "장기 파견과 교관 겸임·자료 인계 협조를 거부한다",
+          "failure_effect": "인력 확보체계 착수 저지·실무 전문인력 부족−1 유지·현금0. 당사자 처벌이나 파벌 이전 없음.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "교육"
+            ],
+            "modifier_reviews": [],
+            "attitude_countries": []
+          },
+          "faction": "풍양조씨파",
+          "faction_basis_reason": "관학·중앙 관료 인맥을 매개로 교관 겸임·파견에 대응하는 관청·공방 담당자 연합 (이번 사건용 연결 설정)"
+        },
+        "situation": {
+          "problem": "측량·회계·기술 업무에 필요한 실무자가 부족하옵니다. 소속 관청과 공방의 기존 담당자들은 본업 공백을 이유로 장기 파견과 교관 겸임에 협조하지 않고 있사옵니다. 본업과 양성을 함께 감당할 인력 확보 방안을 정해 주시옵소서.",
+          "context_basis": "현재 국가사업 집행에 실무 전문인력의 부족−1이 등록됨. 한성대학당 완공·기존 관청과 장인 인력만 활용하며 수료·신규인원을 자동 생성하지 않음.",
+          "fact_status": "부정 구성은 확정 현재 상태. 본업 공백과 파견 협조 거부는 이번 논의의 가상 이해관계 상황이며 고의 방해·범죄로 단정하지 않음.",
+          "stakes": "측량·회계·기술 업무의 안정적인 인력 공급과 기존 업무 연속성",
+          "stakeholders": [
+            {
+              "actor": "본업 공백을 우려하는 소속 관청·공방 담당자 모임",
+              "interest": "기존 업무와 생업의 연속성",
+              "demand": "교관·파견 부담 분담과 공백 대책",
+              "action": "장기 파견과 교관 겸임·자료 인계 협조를 거부한다"
+            },
+            {
+              "actor": "학부·관청 사업 담당자와 장인",
+              "interest": "실무자 양성과 적정 배치",
+              "demand": "훈련·실습·인계 기록과 역할 분담",
+              "action": "교습·순환배치·기술전수 방안을 제안한다"
+            }
+          ]
+        },
+        "situation_hash": "41b1f0b671fa4e9d61910647efd3eabe514dfe35b20d9fc9d3d8201d62603448",
+        "type_validation_version": 2,
+        "dialogue_validation_version": 1,
+        "opponent_bonus": {
+          "parts": {
+            "조선 행정": 4,
+            "조선 교육": 2,
+            "풍양조씨파": 2
+          },
+          "excluded": [],
+          "total": 8,
+          "source_field_id": null,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "applied_capacity_field_ids": []
+        },
+        "disclosure_hash": "50575be117194a32663071da343885a9f04e636bbb407a5a876bae7c4cdc88ae",
+        "automatic_faction_transfer": true,
+        "roleplay_agreement": {
+          "summary": "사용자 요청으로 기존 세 안을 단일 통합안으로 대체",
+          "responsibilities": {
+            "박은채": "교재·교육과정·교관 교습평가·학생 수행평가",
+            "권세린": "장인 교관 협의·작업법 비교·현장 실습",
+            "한도연": "관청 업무조정·가능 인력 확인 후 공백 분담",
+            "김서령": "농상공부 소관 관청·공방 협조 및 인수 연계"
+          },
+          "constraints": [
+            "상이한 우수 작업법을 획일적으로 폐기하지 않음",
+            "교관 본업 공백 조정·소규모 시범 후 확대",
+            "수행평가 전 대량 수료·채용 자동 생성 없음"
+          ],
+          "modifiers": "출처 교육·인력양성만 자동 적용. 추가 역량·파벌 지지·왕권 요청 미지정으로 추가 가산 없음.",
+          "representative_executor": "권세린"
+        },
+        "quarter": 10,
+        "status": "published",
+        "rules_hash": "0efe8ee14e696f9d56c986dbeb95f1e1fb0bb3997a76ba3314dcbd314c63cb3f",
+        "bonuses": {
+          "1": {
+            "parts": {
+              "조선 교육": 2,
+              "조선 기술": 2,
+              "왕권파": 3,
+              "교육·인력양성 역량": 2
+            },
+            "excluded": [],
+            "total": 9,
+            "source_field_id": 7,
+            "automatic_modifier_ids": [
+              "facility:한성대학당",
+              "joseon1836-modifier-03"
+            ],
+            "applied_modifier_ids": [
+              "facility:한성대학당",
+              "joseon1836-modifier-03"
+            ],
+            "applied_capacity_field_ids": [
+              7
+            ]
+          }
+        },
+        "completion_bonuses": {
+          "1": {
+            "parts": {
+              "교육·인력양성 역량": 2
+            },
+            "excluded": [],
+            "total": 2,
+            "source_field_id": 7,
+            "applied_capacity_field_ids": [
+              7
+            ],
+            "automatic_modifier_ids": [],
+            "applied_modifier_ids": [],
+            "rule": "start-capacities"
+          }
+        }
       }
     }
   ],
