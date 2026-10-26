@@ -1,0 +1,83 @@
+"""대응 행동 작성 후 효과 선정·지원 경로·중복을 검수한다. 추첨은 하지 않는다."""
+import copy
+from decimal import Decimal
+
+VERSION=1
+COMMON={'growth','cash','finance_rule','negative_removal','political_influence'}
+
+
+def require(ok,message):
+    if not ok:raise ValueError(message)
+
+
+def nonempty(value):return isinstance(value,str) and bool(value.strip())
+
+
+def prepare(event):
+    """신규 공개 입력만 정규화한다. 기공개 사건과 원장은 수정하지 않는다."""
+    out=copy.deepcopy(event)
+    for choice in out.get('choices',[]):
+        review=choice.get('effect_review')
+        require(isinstance(review,dict),'대응 행동 작성 후 effect_review 효과 선정 기록 필요')
+        require(all(nonempty(review.get(k)) for k in ('direct_result','reason','nonduplication')),'직접 성과·효과 선정 근거·중복 검토 필요')
+        primary=review.get('primary');secondary=review.get('secondary',[])
+        require(isinstance(secondary,list) and len(secondary)==len(set(secondary)) and primary not in secondary,'보조 효과 중복 금지')
+        kinds={primary,*secondary}
+        require(kinds<=COMMON or kinds=={'dedicated'},'지원되지 않는 효과 후보·정보/조건/긍정역량/외국태도는 공통 보상 후보 아님')
+        review['version']=VERSION
+        if 'negative_removal' in kinds:
+            spec=choice.get('project_spec')
+            require(isinstance(spec,dict) and all(k in spec for k in ('cash','duration','completion_condition','completion_dc','completion_effects_by_grade')),'부정치 해소는 비용·기간·완료조건·DC를 갖춘 장기 목표형 필요')
+            choice.update(mode='project')
+            spec['project_type']='objective'
+            # 착수 효과로 잘못 작성한 제거는 같은 등급의 완료 효과로 연결한다.
+            for grade,effects in choice['effects_by_grade'].items():
+                removals=[e for e in effects if e['kind']=='retire_negative_modifier']
+                require(not removals or grade in ('성공','대성공','초성공'),'실패계열 부정치 제거 금지')
+                for effect in removals:
+                    target=spec['completion_effects_by_grade'][grade]
+                    if effect not in target:target.append(effect)
+                choice['effects_by_grade'][grade]=[e for e in effects if e['kind']!='retire_negative_modifier']
+        choice['effect_selection_version']=VERSION
+    out['effect_selection_version']=VERSION
+    return out
+
+
+def validate_choice(choice,event):
+    """수치 자체는 기존 검수에 맡기고 실제 지급 경로와 선정 기록을 대조한다."""
+    if not event.get('effect_selection_version'):return
+    review=choice['effect_review'];kinds={review['primary'],*review.get('secondary',[])}
+    immediate=choice['effects_by_grade']
+    completion=choice.get('project_spec',{}).get('completion_effects_by_grade',{}) if choice['mode']=='project' else {}
+    effects=[e for rows in (immediate,completion) for group in rows.values() for e in group]
+    present=set()
+    if choice['growth_targets']:present.add('growth')
+    for kind,label in [('cash','cash'),('finance_rule','finance_rule'),('retire_negative_modifier','negative_removal')]:
+        if any(e['kind']==kind for e in effects):present.add(label)
+    if 'political_influence' in kinds:
+        require(event['type'] in ('policy_competition','actual_opposition') and not event.get('opponent',{}).get('country'),'정치 영향력 확대는 국내 D10 대항만 지원')
+        present.add('political_influence')
+    if kinds=={'dedicated'}:
+        require(nonempty(review.get('dedicated_basis')),'전용 효과는 기존 처리 경로와 제한 근거 필요')
+        require(all(e['kind'] in ('dismissal','investigation_unit','score') for e in effects),'전용 경로로 공통 보상 검수를 우회할 수 없음')
+        require(any(e['kind'] in ('dismissal','investigation_unit','score') for e in effects) or 'public_facility' in choice.get('project_spec',{}),'전용 효과의 실제 지원 경로 필요')
+    else:
+        require(kinds==present,'선정 효과와 실제 지급 경로 불일치·자동 효과를 별도 보상으로 중복 지정 금지')
+        require(all(e['kind'] in ('cash','finance_rule','retire_negative_modifier') for e in effects),'전용 효과/외국태도는 공통 보상으로 추가 금지')
+    if 'cash' in kinds:
+        require(nonempty(review.get('cash_source')) and review.get('cash_not_already_counted') is True,'현금 재원·기존 현금/정산에 미포함 확인 필요')
+        require(any(e['kind']=='cash' and Decimal(str(e['delta']))>0 for e in effects),'현금 보상은 양수 지급 효과 필요')
+    removals=[e for e in effects if e['kind']=='retire_negative_modifier']
+    if removals:
+        require(choice['mode']=='project' and choice['project_spec']['project_type']=='objective','부정치 제거는 장기 목표형만 지원')
+        require(not any(e['kind']=='retire_negative_modifier' for group in immediate.values() for e in group),'착수 시 부정치 제거 금지')
+        require(not any(e['kind']=='retire_negative_modifier' for g,group in completion.items() if g not in ('성공','대성공','초성공') for e in group),'완료 실패계열 제거 금지')
+        targets=[{e['modifier_id'] for e in completion[g] if e['kind']=='retire_negative_modifier'} for g in ('성공','대성공','초성공')]
+        require(bool(targets[0]) and all(ids==targets[0] for ids in targets),'완료 성공 이상에 동일한 대상 부정치 제거 필요')
+
+
+def faction_multiplier(event,choice):
+    """정치 효과의 확대 이전은 기본 이전을 대체한다. 기존 사건은 항상 1배."""
+    if not event.get('effect_selection_version'):return 1
+    review=choice['effect_review']
+    return 2 if 'political_influence' in {review['primary'],*review.get('secondary',[])} else 1

@@ -147,6 +147,10 @@ def event_block(s,event):
             funding=c['project_spec'].get('funding',{'state_cash_share':1})
             cost+=' · 착수 D20+역량 대 DC **'+str(event['start_dc'])+'** · 국가 현금 부담 '+g.format_score(g.number(c['project_spec']['cash']['base'])*g.number(funding['state_cash_share']))
         effect=compact_effects(s,c)
+        if event.get('effect_selection_version'):
+            review=c['effect_review']
+            if 'political_influence' in {review['primary'],*review.get('secondary',[])}:
+                effect+=' · 파벌 이전 성공2/대성공2×D2/초성공2×D3, 실패 역방향·기본 이전 대체'
         if c['disclosure'].get('attitude'):effect+=' · '+esc(c['disclosure']['attitude'])
         effect+='<br>'+fill('critical_experience',success=esc(c['component_spec']['success_name']),failure=esc(c['component_spec']['failure_name']))
         component=c['component_spec']
@@ -164,7 +168,9 @@ def event_block(s,event):
         failure=failure.strip()
         failure_notice='<br>**실패 피해:** '+esc(failure) if failure else ''
         if event.get('automatic_faction_transfer'):
-            failure_notice+='<br>**파벌 이전:** 선택안 제안자↔상대 파벌 · 성공1/대성공D2/초성공D3, 실패 역방향 · 같은 파벌 이동 없음'
+            if event.get('effect_selection_version'):
+                failure_notice+='<br>**파벌 이전:** 선택안 제안자↔상대 파벌 · 기본 성공1/대성공D2/초성공D3 · 정치 영향력 효과안은 2배로 대체 · 실패 역방향 · 같은 파벌 이동 없음'
+            else:failure_notice+='<br>**파벌 이전:** 선택안 제안자↔상대 파벌 · 성공1/대성공D2/초성공D3, 실패 역방향 · 같은 파벌 이동 없음'
         if o.get('faction_basis_reason'):
             failure_notice+='<br>**상대 파벌 연결:** '+esc(o['faction'])
         opponent=fill('actual_opponent',name=esc(o['name']),failure_notice=failure_notice,bonuses=bonus_text(b),bonus_values=str(b['total']),bonus_total=b['total'])

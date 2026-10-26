@@ -522,7 +522,7 @@ def actual_faction_transfer(s,event,choice,outcome,changes):
     require(ours in s['factions'] and other in s['factions'],'실제대항 파벌 이전 대상 필요')
     if ours==other:return
     sides=3 if outcome in ('초성공','초실패') else 2 if outcome in ('대성공','대실패') else 1
-    amount=roll(s,event['id']+':faction',sides)
+    amount=roll(s,event['id']+':faction',sides)*dependency('효과선정').faction_multiplier(event,choice)
     donor,receiver=(other,ours) if outcome in SUCCESS else (ours,other)
     amount=min(num(s['factions'][donor]),num(amount))
     before={donor:num(s['factions'][donor]),receiver:num(s['factions'][receiver])}
@@ -593,6 +593,7 @@ def validate_direct(s,e):
 
 
 def validate_choice(s,c,event):
+    dependency('효과선정').validate_choice(c,event)
     p=person(s,c['proposer_id'])
     require(text(c.get('policy_id')),'정책/시설 고유ID 누락')
     comp=c['component_spec']
@@ -701,6 +702,7 @@ def disclose_choice(s,c):
             'targets':[t['country']+' '+(s['countries'][t['country']]['nodes'][t['node_id']]['name'] if t['scope']=='node' else '중앙')+' '+t['score']+' ('+t['reason']+')' for t in c['growth_targets']]}
 
 def publish_event(state,event):
+    event=dependency('효과선정').prepare(event)
     if event.get('type')=='project_start':return dependency('장기착수').publish(state,event,SimpleNamespace(**globals()))
     slot=next((r for r in state['schedule'] if r['id']==event['slot_id']),None)
     if slot and slot.get('generation_version')==1:
@@ -742,7 +744,9 @@ def publish_event(state,event):
         if record['type']=='policy_competition':
             require(len({tuple(sorted(c['basis']['fields'])) for c in choices})==3,'정책대안 판정조합 중복')
             main=[c['growth_targets'][0]['score'] if c['growth_targets'] else next((x['parameter'] for x in c['effects_by_grade']['성공'] if x['kind']=='finance_rule'),None) for c in choices]
-            require(len(set(main))==3,'정책대안 주된 성과 분야 중복')
+            if record.get('effect_selection_version'):
+                require(len({c['response']['action'] for c in choices})==3,'정책대안의 구체 행동 중복')
+            else:require(len(set(main))==3,'정책대안 주된 성과 분야 중복')
         else:
             opponent=record['opponent'];require(text(opponent['name']) and text(opponent['action']) and text(opponent['failure_effect']),'실제 상대 행동/피해 공개 필요')
             require(opponent['basis']['country']==(opponent.get('country') or '조선'),'실제 상대는 상대 국가의 국정 사용')
@@ -779,7 +783,12 @@ def prepare_opposition(state,event):
 
 
 def rules_hash():
-    return digest([POLICY,GROWTH.RULE,LINKS.CATALOG,COST_POLICY,GROWTH.CENTRAL_RULE,load('외국중앙성장률.json')])
+    growth=copy.deepcopy(GROWTH.RULE)
+    # 국정점수 직접효과 설명의 범위 명확화는 계산 변경이 아니다.
+    # 기공개 규칙 해시는 유지하고 새 효과 규칙은 사건별 버전/공개 해시로 고정한다.
+    if growth['direct_change']=='국정점수의 일반 개발 성과는 성장률 보정으로 반영한다. 전쟁 파괴·영토 편입 등 기반 자체 변화는 국정점수를 직접 증감한다. 동일 효과를 중복 지급하지 않는다.':
+        growth['direct_change']='일반 개발은 성장률만;전쟁 파괴/영토 편입 등 기반 자체 변화는 직접 증감·동일 효과 이중 지급 금지'
+    return digest([POLICY,growth,LINKS.CATALOG,COST_POLICY,GROWTH.CENTRAL_RULE,load('외국중앙성장률.json')])
 
 
 def participants(choice):
@@ -990,7 +999,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             ours=s['people'][original['proposer_id']]['faction'];other=s['people'][event['choices'][opponent['choice']-1]['proposer_id']]['faction']
             if ours!=other:
                 sides=3 if outcome in ('초성공','초실패') else 2 if outcome in ('대성공','대실패') else 1
-                amount=roll(s,event_id+':faction',sides)
+                amount=roll(s,event_id+':faction',sides)*dependency('효과선정').faction_multiplier(event,original)
                 donor,receiver=(other,ours) if outcome in SUCCESS else (ours,other)
                 amount=min(num(s['factions'][donor]),num(amount))
                 faction_before={donor:num(s['factions'][donor]),receiver:num(s['factions'][receiver])}
