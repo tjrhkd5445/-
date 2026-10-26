@@ -166,7 +166,7 @@ def event_block(s,event):
         if event.get('automatic_faction_transfer'):
             failure_notice+='<br>**파벌 이전:** 선택안 제안자↔상대 파벌 · 성공1/대성공D2/초성공D3, 실패 역방향 · 같은 파벌 이동 없음'
         if o.get('faction_basis_reason'):
-            failure_notice+='<br>**상대 파벌 연결:** '+esc(o['faction'])+' · '+esc(o['faction_basis_reason'])
+            failure_notice+='<br>**상대 파벌 연결:** '+esc(o['faction'])
         opponent=fill('actual_opponent',name=esc(o['name']),failure_notice=failure_notice,bonuses=bonus_text(b),bonus_values=str(b['total']),bonus_total=b['total'])
     return fill('event',title=esc(event['title']),speech=esc(event['speech']),actual_opponent=opponent,choices='<br><br>'.join(choices))
 
