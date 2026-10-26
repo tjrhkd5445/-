@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 242,
+  "revision": 245,
   "quarter_index": 11,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -3520,6 +3520,224 @@
       },
       "start_grade": "대성공",
       "rules_hash": "0efe8ee14e696f9d56c986dbeb95f1e1fb0bb3997a76ba3314dcbd314c63cb3f"
+    },
+    "1838q4-special-fiscal-unification:project": {
+      "id": "1838q4-special-fiscal-unification:project",
+      "source_event": "1838q4-special-fiscal-unification",
+      "title": "관서별 경비 사전심사와 잉여재정 중앙 회수 체계",
+      "choice": {
+        "number": 1,
+        "proposer_id": "person-02-finance-minister-3",
+        "title": "관서별 경비 사전심사와 잉여재정 중앙 회수 체계",
+        "speech": "각 관서는 연간 일상 경비와 사업비를 보고하고, 재정부는 일상 경비와 재원 근거를 검토하며 감사원은 증빙과 집행을 확인하겠사옵니다. 사업비는 국정회의의 심사와 재가를 거치고, 이듬해부터 첫 분기에 심사한 뒤 세금이 걷히는 둘째 분기에 승인 경비를 남기고 잉여를 중앙으로 납부하게 하겠사옵니다. 삭감 사유와 이의 절차를 두고 세입 부족은 회의에서 조정하겠사옵니다.",
+        "expected_effect": "각 관서는 연간 일상 경비와 사업비를 보고하고, 재정부는 일상 경비와 재원 근거를 검토하며 감사원은 증빙과 집행을 확인하겠사옵니다. 사업비는 국정회의의 심사와 재가를 거치고, 이듬해부터 첫 분기에 심사한 뒤 세금이 걷히는 둘째 분기에 승인 경비를 남기고 잉여를 중앙으로 납부하게 하겠사옵니다. 삭감 사유와 이의 절차를 두고 세입 부족은 회의에서 조정하겠사옵니다.",
+        "expected_effect_short": "착수 시 부정치 유지. 완료 성공 이상에만 관서별 재정의 분산 −1 제거. 새로운 현금·세입·국정 성장 별도 지급 없음.",
+        "policy_id": "1838q4-special-fiscal-unification-policy",
+        "action_field_id": 20,
+        "mode": "project",
+        "cash_cost": "0.0000",
+        "reward_kind": "무료즉시",
+        "extra_burden": "1",
+        "burden_reason": "기존 관청·재정부·감사원의 업무 조정. 신규 인원·시설·급료 없음. 현금0·기본4분기·최소2/최대6분기. 잉여 회수는 국가 내부 자금이동으로 신규 세입이나 중복 차감 없음.",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "재정",
+            "행정"
+          ],
+          "attitude_countries": [],
+          "modifier_reviews": [],
+          "policy_id": "1838q4-special-fiscal-unification-policy",
+          "capacity_reviews": [
+            {
+              "request_id": "1838q4-special-fiscal-unification-capacity-14",
+              "field_id": 14,
+              "applies": true,
+              "reason": "관서와 경비 산정·삭감 이의·사업 심사 절차를 협의하여 실행 가능한 심사체계를 마련함"
+            }
+          ]
+        },
+        "growth_targets": [],
+        "execution_by_grade": {
+          "초실패": "none",
+          "대실패": "none",
+          "실패": "none",
+          "성공": "choice",
+          "대성공": "choice",
+          "초성공": "choice"
+        },
+        "effects_by_grade": {
+          "초실패": [],
+          "대실패": [],
+          "실패": [],
+          "성공": [],
+          "대성공": [],
+          "초성공": []
+        },
+        "component_spec": {
+          "field_id": 20,
+          "success_name": "관서별 경비 사전심사와 잉여재정 중앙 회수 체계 경험",
+          "failure_name": "관서별 경비 사전심사와 잉여재정 중앙 회수 체계의 혼선",
+          "success_category": "experience",
+          "failure_category": "experience"
+        },
+        "project_spec": {
+          "completion_difficulty": "보통",
+          "completion_dc": 11,
+          "completion_condition": "첫 연간 소요보고·1분기 경비 및 사업비 심사·2분기 실제 세입과 승인 잔류경비의 대조 및 잉여 납부·집행 증빙 감사가 연결되어 작동하는지 확인한다. 삭감 사유 통지·재검토·부족액 조정 기록을 확인한다. 단순 선포나 장부 양식 작성만으로 완료하지 않는다.",
+          "completion_field_ids": [
+            20
+          ],
+          "completion_effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [
+              {
+                "kind": "retire_negative_modifier",
+                "modifier_id": "joseon1836-modifier-14",
+                "delta": 0,
+                "reason": "관서별 경비 심사·잉여 납부·증빙 감사의 실제 정착"
+              }
+            ],
+            "대성공": [
+              {
+                "kind": "retire_negative_modifier",
+                "modifier_id": "joseon1836-modifier-14",
+                "delta": 0,
+                "reason": "관서별 경비 심사·잉여 납부·증빙 감사의 실제 정착"
+              }
+            ],
+            "초성공": [
+              {
+                "kind": "retire_negative_modifier",
+                "modifier_id": "joseon1836-modifier-14",
+                "delta": 0,
+                "reason": "관서별 경비 심사·잉여 납부·증빙 감사의 실제 정착"
+              }
+            ]
+          },
+          "result_speech": {
+            "초실패": "협의와 인계가 크게 어긋나 업무에 심각한 혼선이 생겼사옵니다.",
+            "대실패": "집행 과정의 차질이 커서 관련 업무가 위축되었사옵니다.",
+            "실패": "상대의 협조를 충분히 얻지 못하여 뜻한 성과를 거두지 못했사옵니다.",
+            "성공": "필요한 협조를 얻어 맡은 업무를 추진하였사옵니다.",
+            "대성공": "담당자 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
+            "초성공": "현장 대응과 담당자의 협조가 두드러져 크게 성과를 거두었사옵니다."
+          },
+          "project_type": "objective",
+          "cash": {
+            "min": "0.0000",
+            "base": "0.0000",
+            "max": "0.0000"
+          },
+          "duration": {
+            "min": 2,
+            "base": 4,
+            "max": 6
+          }
+        },
+        "response": {
+          "action": "각 관서는 연간 일상 경비와 사업비를 보고하고, 재정부는 일상 경비와 재원 근거를 검토하며 감사원은 증빙과 집행을 확인하겠사옵니다. 사업비는 국정회의의 심사와 재가를 거치고, 이듬해부터 첫 분기에 심사한 뒤 세금이 걷히는 둘째 분기에 승인 경비를 남기고 잉여를 중앙으로 납부하게 하겠사옵니다. 삭감 사유와 이의 절차를 두고 세입 부족은 회의에서 조정하겠사옵니다.",
+          "burden": "기존 관청·재정부·감사원의 업무 조정. 신규 인원·시설·급료 없음. 현금0·기본4분기·최소2/최대6분기. 잉여 회수는 국가 내부 자금이동으로 신규 세입이나 중복 차감 없음.",
+          "observable_result": "첫 연간 소요보고·1분기 경비 및 사업비 심사·2분기 실제 세입과 승인 잔류경비의 대조 및 잉여 납부·집행 증빙 감사가 연결되어 작동하는지 확인한다. 삭감 사유 통지·재검토·부족액 조정 기록을 확인한다. 단순 선포나 장부 양식 작성만으로 완료하지 않는다."
+        },
+        "economy_multiplier": "1.00",
+        "base_cash_cost": "0.00",
+        "disclosure": {
+          "participant_count": 1,
+          "rows": [
+            {
+              "grade": "초실패",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "대실패",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "실패",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "성공",
+              "growth": [],
+              "direct": [
+                "부정 역량 구성 해소: joseon1836-modifier-14 (성공 이상에만 제거·과거 판정 유지; 관서별 경비 심사·잉여 납부·증빙 감사의 실제 정착)"
+              ],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "0.0000",
+              "duration": 4
+            },
+            {
+              "grade": "대성공",
+              "growth": [],
+              "direct": [
+                "부정 역량 구성 해소: joseon1836-modifier-14 (성공 이상에만 제거·과거 판정 유지; 관서별 경비 심사·잉여 납부·증빙 감사의 실제 정착)"
+              ],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "0.0000",
+              "duration": 3
+            },
+            {
+              "grade": "초성공",
+              "growth": [],
+              "direct": [
+                "부정 역량 구성 해소: joseon1836-modifier-14 (성공 이상에만 제거·과거 판정 유지; 관서별 경비 심사·잉여 납부·증빙 감사의 실제 정착)"
+              ],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "0.0000",
+              "duration": 2
+            }
+          ],
+          "burden_reason": "기존 관청·재정부·감사원의 업무 조정. 신규 인원·시설·급료 없음. 현금0·기본4분기·최소2/최대6분기. 잉여 회수는 국가 내부 자금이동으로 신규 세입이나 중복 차감 없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+          "targets": []
+        },
+        "reward_duration": 4
+      },
+      "reporter_id": "person-02-finance-minister-3",
+      "started": 11,
+      "due": 15,
+      "status": "active",
+      "paid": "0.0000",
+      "duration": 4,
+      "completion_dc": 11,
+      "completion_bonus": {
+        "parts": {
+          "재정·조세 역량": -1,
+          "공공협의·의견수렴 역량": 2
+        },
+        "excluded": [],
+        "total": 1,
+        "source_field_id": 20,
+        "applied_capacity_field_ids": [
+          14,
+          20
+        ],
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "rule": "start-capacities"
+      },
+      "start_grade": "성공",
+      "rules_hash": "0efe8ee14e696f9d56c986dbeb95f1e1fb0bb3997a76ba3314dcbd314c63cb3f"
     }
   },
   "events": {
@@ -5713,6 +5931,329 @@
       },
       "completion_bonuses": {},
       "disclosure_hash": "a6731550af5ba2ca84e5bb4cbc5b5fc23599a9f69217f31cd293e47e13508a13"
+    },
+    "1838q4-special-fiscal-unification": {
+      "id": "1838q4-special-fiscal-unification",
+      "slot_id": "q11-special-local-information-monopoly-discussion",
+      "title": "특별 · 관서별 재정의 분산 해소 논의",
+      "difficulty": "어려움",
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-02-finance-minister-3",
+          "title": "관서별 경비 사전심사와 잉여재정 중앙 회수 체계",
+          "speech": "각 관서는 연간 일상 경비와 사업비를 보고하고, 재정부는 일상 경비와 재원 근거를 검토하며 감사원은 증빙과 집행을 확인하겠사옵니다. 사업비는 국정회의의 심사와 재가를 거치고, 이듬해부터 첫 분기에 심사한 뒤 세금이 걷히는 둘째 분기에 승인 경비를 남기고 잉여를 중앙으로 납부하게 하겠사옵니다. 삭감 사유와 이의 절차를 두고 세입 부족은 회의에서 조정하겠사옵니다.",
+          "expected_effect": "각 관서는 연간 일상 경비와 사업비를 보고하고, 재정부는 일상 경비와 재원 근거를 검토하며 감사원은 증빙과 집행을 확인하겠사옵니다. 사업비는 국정회의의 심사와 재가를 거치고, 이듬해부터 첫 분기에 심사한 뒤 세금이 걷히는 둘째 분기에 승인 경비를 남기고 잉여를 중앙으로 납부하게 하겠사옵니다. 삭감 사유와 이의 절차를 두고 세입 부족은 회의에서 조정하겠사옵니다.",
+          "expected_effect_short": "착수 시 부정치 유지. 완료 성공 이상에만 관서별 재정의 분산 −1 제거. 새로운 현금·세입·국정 성장 별도 지급 없음.",
+          "policy_id": "1838q4-special-fiscal-unification-policy",
+          "action_field_id": 20,
+          "mode": "project",
+          "cash_cost": "0.0000",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 관청·재정부·감사원의 업무 조정. 신규 인원·시설·급료 없음. 현금0·기본4분기·최소2/최대6분기. 잉여 회수는 국가 내부 자금이동으로 신규 세입이나 중복 차감 없음.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "재정",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "policy_id": "1838q4-special-fiscal-unification-policy",
+            "capacity_reviews": [
+              {
+                "request_id": "1838q4-special-fiscal-unification-capacity-14",
+                "field_id": 14,
+                "applies": true,
+                "reason": "관서와 경비 산정·삭감 이의·사업 심사 절차를 협의하여 실행 가능한 심사체계를 마련함"
+              }
+            ]
+          },
+          "growth_targets": [],
+          "execution_by_grade": {
+            "초실패": "none",
+            "대실패": "none",
+            "실패": "none",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 20,
+            "success_name": "관서별 경비 사전심사와 잉여재정 중앙 회수 체계 경험",
+            "failure_name": "관서별 경비 사전심사와 잉여재정 중앙 회수 체계의 혼선",
+            "success_category": "experience",
+            "failure_category": "experience"
+          },
+          "project_spec": {
+            "completion_difficulty": "보통",
+            "completion_dc": 11,
+            "completion_condition": "첫 연간 소요보고·1분기 경비 및 사업비 심사·2분기 실제 세입과 승인 잔류경비의 대조 및 잉여 납부·집행 증빙 감사가 연결되어 작동하는지 확인한다. 삭감 사유 통지·재검토·부족액 조정 기록을 확인한다. 단순 선포나 장부 양식 작성만으로 완료하지 않는다.",
+            "completion_field_ids": [
+              20
+            ],
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-14",
+                  "delta": 0,
+                  "reason": "관서별 경비 심사·잉여 납부·증빙 감사의 실제 정착"
+                }
+              ],
+              "대성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-14",
+                  "delta": 0,
+                  "reason": "관서별 경비 심사·잉여 납부·증빙 감사의 실제 정착"
+                }
+              ],
+              "초성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-14",
+                  "delta": 0,
+                  "reason": "관서별 경비 심사·잉여 납부·증빙 감사의 실제 정착"
+                }
+              ]
+            },
+            "result_speech": {
+              "초실패": "협의와 인계가 크게 어긋나 업무에 심각한 혼선이 생겼사옵니다.",
+              "대실패": "집행 과정의 차질이 커서 관련 업무가 위축되었사옵니다.",
+              "실패": "상대의 협조를 충분히 얻지 못하여 뜻한 성과를 거두지 못했사옵니다.",
+              "성공": "필요한 협조를 얻어 맡은 업무를 추진하였사옵니다.",
+              "대성공": "담당자 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
+              "초성공": "현장 대응과 담당자의 협조가 두드러져 크게 성과를 거두었사옵니다."
+            },
+            "project_type": "objective",
+            "cash": {
+              "min": "0.0000",
+              "base": "0.0000",
+              "max": "0.0000"
+            },
+            "duration": {
+              "min": 2,
+              "base": 4,
+              "max": 6
+            }
+          },
+          "response": {
+            "action": "각 관서는 연간 일상 경비와 사업비를 보고하고, 재정부는 일상 경비와 재원 근거를 검토하며 감사원은 증빙과 집행을 확인하겠사옵니다. 사업비는 국정회의의 심사와 재가를 거치고, 이듬해부터 첫 분기에 심사한 뒤 세금이 걷히는 둘째 분기에 승인 경비를 남기고 잉여를 중앙으로 납부하게 하겠사옵니다. 삭감 사유와 이의 절차를 두고 세입 부족은 회의에서 조정하겠사옵니다.",
+            "burden": "기존 관청·재정부·감사원의 업무 조정. 신규 인원·시설·급료 없음. 현금0·기본4분기·최소2/최대6분기. 잉여 회수는 국가 내부 자금이동으로 신규 세입이나 중복 차감 없음.",
+            "observable_result": "첫 연간 소요보고·1분기 경비 및 사업비 심사·2분기 실제 세입과 승인 잔류경비의 대조 및 잉여 납부·집행 증빙 감사가 연결되어 작동하는지 확인한다. 삭감 사유 통지·재검토·부족액 조정 기록을 확인한다. 단순 선포나 장부 양식 작성만으로 완료하지 않는다."
+          },
+          "economy_multiplier": "1.00",
+          "base_cash_cost": "0.00",
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-14 (성공 이상에만 제거·과거 판정 유지; 관서별 경비 심사·잉여 납부·증빙 감사의 실제 정착)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.0000",
+                "duration": 4
+              },
+              {
+                "grade": "대성공",
+                "growth": [],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-14 (성공 이상에만 제거·과거 판정 유지; 관서별 경비 심사·잉여 납부·증빙 감사의 실제 정착)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.0000",
+                "duration": 3
+              },
+              {
+                "grade": "초성공",
+                "growth": [],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-14 (성공 이상에만 제거·과거 판정 유지; 관서별 경비 심사·잉여 납부·증빙 감사의 실제 정착)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.0000",
+                "duration": 2
+              }
+            ],
+            "burden_reason": "기존 관청·재정부·감사원의 업무 조정. 신규 인원·시설·급료 없음. 현금0·기본4분기·최소2/최대6분기. 잉여 회수는 국가 내부 자금이동으로 신규 세입이나 중복 차감 없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": []
+          }
+        }
+      ],
+      "result_speech": {
+        "초실패": "집행 순서가 크게 어긋나 업무에 심각한 혼선이 생겼사옵니다.",
+        "대실패": "담당자 사이의 조정이 어긋나 집행에 큰 차질이 생겼사옵니다.",
+        "실패": "뜻한 만큼 업무를 정비하지 못했사옵니다.",
+        "성공": "정한 절차에 따라 맡은 업무를 정비하였사옵니다.",
+        "대성공": "담당자들의 협조로 기대 이상의 성과를 거두었사옵니다.",
+        "초성공": "현장과 관청의 협조가 두드러져 크게 성과를 거두었사옵니다."
+      },
+      "type_reason": "사용자와의 논의로 통합안을 확정했으나 일부 재정 담당자 연합의 자료 제출·잉여 확정 거부가 남아 실제대항으로 처리",
+      "opponent": {
+        "name": "자체 수입과 지출 재량을 지키려는 일부 관서의 재정 담당자 연합",
+        "action": "통일 장부 양식 도입과 원본 증빙 제출을 유보하고 잉여액 확정에 협조하지 않는다",
+        "failure_effect": "경비 심사·잉여 납부 체계 착수 저지. 관서별 재정의 분산 −1 유지. 현금 지출·임의 처벌 없음.",
+        "faction": "안동김씨파",
+        "faction_basis_reason": "기존 지방 관청·세입 관리망에 연결된 이번 사건의 재정 담당자 연합. 직역 전체 소속이나 범죄를 뜻하지 않음.",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "행정",
+            "재정"
+          ],
+          "modifier_reviews": [],
+          "attitude_countries": []
+        }
+      },
+      "type": "actual_opposition",
+      "field_ids": [
+        20,
+        1,
+        3
+      ],
+      "reporter_id": "person-02-finance-minister-3",
+      "situation": {
+        "problem": "관서별 재정 분산을 해소하기 위한 연간 경비 심사와 잉여 납부 체계 논의",
+        "context_basis": "사용자 역할극 합의와 이번 사건의 이해관계 설정",
+        "fact_status": "사용자 승인 통합안 및 대항 상대 설정. 횡령·과거 범죄 확정 없음",
+        "stakes": "관서의 일상 업무 연속성과 중앙 재정 조정",
+        "stakeholders": [
+          {
+            "actor": "자체 수입과 지출 재량을 지키려는 일부 관서의 재정 담당자 연합",
+            "interest": "현지 자금 보유와 지출 재량·추가 업무 부담 제한",
+            "demand": "일상 경비 범위·지급 의무액 보전과 삭감 이의절차",
+            "action": "통일 장부 양식 도입과 원본 증빙 제출을 유보하고 잉여액 확정에 협조하지 않는다"
+          }
+        ]
+      },
+      "speech": "각 관서는 연간 일상 경비와 사업비를 보고하고, 재정부는 일상 경비와 재원 근거를 검토하며 감사원은 증빙과 집행을 확인하겠사옵니다. 사업비는 국정회의의 심사와 재가를 거치고, 이듬해부터 첫 분기에 심사한 뒤 세금이 걷히는 둘째 분기에 승인 경비를 남기고 잉여를 중앙으로 납부하게 하겠사옵니다. 삭감 사유와 이의 절차를 두고 세입 부족은 회의에서 조정하겠사옵니다.",
+      "stakeholder_review": [
+        {
+          "actor": "자체 수입과 지출 재량을 지키려는 일부 관서의 재정 담당자 연합",
+          "interest": "현지 자금 보유와 지출 재량·추가 업무 부담 제한",
+          "demand": "일상 경비 범위·지급 의무액 보전과 삭감 이의절차",
+          "action": "통일 장부 양식 도입과 원본 증빙 제출을 유보하고 잉여액 확정에 협조하지 않는다"
+        }
+      ],
+      "type_validation_version": 2,
+      "dialogue_validation_version": 1,
+      "automatic_faction_transfer": true,
+      "integration": {
+        "initiator": "국왕",
+        "representative": "서윤경",
+        "cooperators": {
+          "한도연": "국정회의 사업비 심사·관서 간 조정",
+          "최은재": "근거·집행 증빙 확인",
+          "민서하": "관서 업무 연속성·이의절차 협의"
+        },
+        "scope": "기존 관청 업무로 제도 정착. 실제 중앙 가용 현금에 포함되지 않은 자금의 중복 차감·새 수입 지급 없음."
+      },
+      "situation_hash": "23e786c9ac346ba8ce40109b8428f1ef02b6a3afa4e11e2040e3c5afe651048a",
+      "quarter": 11,
+      "status": "resolved",
+      "rules_hash": "0efe8ee14e696f9d56c986dbeb95f1e1fb0bb3997a76ba3314dcbd314c63cb3f",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "조선 재정": 3,
+            "조선 행정": 4,
+            "안동김씨파": 3,
+            "재정·조세 역량": -1,
+            "공공협의·의견수렴 역량": 2
+          },
+          "excluded": [],
+          "total": 11,
+          "source_field_id": 20,
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-14"
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-14"
+          ],
+          "applied_capacity_field_ids": [
+            14,
+            20
+          ]
+        }
+      },
+      "completion_bonuses": {
+        "1": {
+          "parts": {
+            "재정·조세 역량": -1,
+            "공공협의·의견수렴 역량": 2
+          },
+          "excluded": [],
+          "total": 1,
+          "source_field_id": 20,
+          "applied_capacity_field_ids": [
+            14,
+            20
+          ],
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "start-capacities"
+        }
+      },
+      "opponent_bonus": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 재정": 3,
+          "안동김씨파": 3
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "disclosure_hash": "b331769eaef8f1f5c9826db49135fb36eb21012e6ea2152d1a9493406debaeca"
     }
   },
   "schedule": [
@@ -12172,7 +12713,14 @@
       "node_id": "joseon-node-01"
     }
   ],
-  "selected_opportunities": [],
+  "selected_opportunities": [
+    {
+      "event_id": "1838q4-special-fiscal-unification",
+      "quarter": 11,
+      "stage": "start",
+      "targets": []
+    }
+  ],
   "draws": {
     "1836q1-chungcheong-records:project:completion": {
       "sides": 20,
@@ -12197,6 +12745,14 @@
     "1836q4-event-5:project:completion": {
       "sides": 20,
       "value": 7
+    },
+    "1838q4-special-fiscal-unification:choice:1": {
+      "sides": 10,
+      "value": 6
+    },
+    "1838q4-special-fiscal-unification:actual_opponent": {
+      "sides": 10,
+      "value": 4
     }
   },
   "transactions": [
@@ -12279,10 +12835,107 @@
       "id": "replace-special:fragmented-department-finances",
       "quarter": 11,
       "revision": 242
+    },
+    {
+      "id": "player-capacity-request:1838q4-special-fiscal-unification-capacity-14",
+      "quarter": 11,
+      "revision": 243
+    },
+    {
+      "id": "publish:1838q4-special-fiscal-unification",
+      "quarter": 11,
+      "revision": 244
+    },
+    {
+      "id": "resolve:1838q4-special-fiscal-unification",
+      "quarter": 11,
+      "revision": 245
     }
   ],
   "settlements": [],
-  "results": [],
+  "results": [
+    {
+      "id": "1838q4-special-fiscal-unification",
+      "kind": "event",
+      "quarter": 11,
+      "reporter_id": "person-02-finance-minister-3",
+      "title": "특별 · 관서별 재정의 분산 해소 논의",
+      "speech": "정한 절차에 따라 맡은 업무를 정비하였사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "성공",
+      "player_die": 6,
+      "player_bonus": 11,
+      "player_final": 15,
+      "adjustment": -2,
+      "opponent": {
+        "choice": null,
+        "die": 4,
+        "bonus": 10,
+        "final": 14
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": 4,
+          "bonus": 10,
+          "final": 14
+        }
+      ],
+      "opponent_name": "자체 수입과 지출 재량을 지키려는 일부 관서의 재정 담당자 연합",
+      "margin": 1,
+      "bonuses": {
+        "parts": {
+          "조선 재정": 3,
+          "조선 행정": 4,
+          "안동김씨파": 3,
+          "재정·조세 역량": -1,
+          "공공협의·의견수렴 역량": 2
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": 20,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-14"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-14"
+        ],
+        "applied_capacity_field_ids": [
+          14,
+          20
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 재정": 3,
+          "안동김씨파": 3
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "1.53023336684375",
+      "cash_after": "1.53023336684375",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "장기 착수",
+          "project_id": "1838q4-special-fiscal-unification:project",
+          "paid": "0.0000",
+          "duration": 4,
+          "due": 15
+        }
+      ],
+      "deferred": []
+    }
+  ],
   "quarter_opening": {
     "조선": {
       "joseon-node-01": {
@@ -14758,7 +15411,16 @@
     }
   },
   "held_events": [],
-  "capacity_requests": [],
+  "capacity_requests": [
+    {
+      "id": "1838q4-special-fiscal-unification-capacity-14",
+      "policy_id": "1838q4-special-fiscal-unification-policy",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "수치는 너가 조회해서 만들고 판정해줘. 선택지는 통합 선택지. 추가 보정: 공공협의·의견수렴역량으로 경비 심사체계 마련. 결과 보고할때 모든 사건들 다 보고 하지 말고 특별 사건만 출력틀 사용해서 보고해",
+      "quarter": 11
+    }
+  ],
   "opportunity_counts": {
     "joseon-node-01|민심": {
       "offered": 7,
@@ -15190,6 +15852,14 @@
       "due": 13,
       "status": "pending",
       "source_event": "1838q3-event-5"
+    },
+    {
+      "id": "1838q4-special-fiscal-unification:project",
+      "kind": "project",
+      "title": "관서별 경비 사전심사와 잉여재정 중앙 회수 체계",
+      "due": 15,
+      "status": "pending",
+      "source_event": "1838q4-special-fiscal-unification"
     }
   ],
   "active_commitments": [
@@ -15260,7 +15930,7 @@
     }
   },
   "completion_reports": [],
-  "report_phase": "turn_start",
+  "report_phase": "judgment",
   "completion_capacity_snapshot_version": 1,
   "preparatory_actions": [
     {
@@ -15426,30 +16096,7 @@
       "quarter": 6
     }
   ],
-  "event_drafts": [
-    {
-      "id": "1838q4-special-1-discussion",
-      "quarter": 11,
-      "slot_id": "q11-special-local-information-monopoly-discussion",
-      "title": "특별 · 관서별 재정의 분산 해소 논의",
-      "reporter_id": "person-02-finance-minister-3",
-      "status": "awaiting_player_free_action",
-      "choices": [],
-      "speech": "관서마다 재원이 나뉘어 있고 용처와 소관 권한에 제약이 있어, 필요한 곳으로 재원을 돌리는 데 어려움이 있사옵니다. 각 관서의 맡은 일을 유지하면서 재원의 사용과 조정을 어떻게 함께 살필지 대신들과 의논해 주시옵소서.",
-      "opponent_name": "미확정 — 대신들과의 논의 후 실제 이해관계와 대응 행동을 확인",
-      "field_ids": [
-        20,
-        1,
-        3
-      ],
-      "target_modifier_id": "joseon1836-modifier-14",
-      "player_text": "관서별 재정의 분산을 제거하는 사건으로 교체. 선택지 없이 대신들과 역할극 논의. 특별 사건부분만 출력.",
-      "discussion_constraints": [
-        "선택지·집행안·비용·기간·보정·유형·상대 행동은 대신들과의 논의 전 미확정",
-        "관서별 재정의 분산 −1은 실제 해소 판정 전 유지. 가용 현금에서 제외한 자금의 중복 차감이나 징세 누수 중복 추가 금지"
-      ]
-    }
-  ],
+  "event_drafts": [],
   "project_types_version": 1,
   "public_facilities": {
     "facility:한성대공방": {
@@ -23549,5 +24196,8 @@
         ]
       }
     }
+  ],
+  "report_result_ids": [
+    "1838q4-special-fiscal-unification"
   ]
 }
