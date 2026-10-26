@@ -154,7 +154,7 @@ def event_block(s,event):
             effect+='<br>등록 종류: 초성공 '+esc(generation_category.LABELS[component.get('success_category','experience')])+' / 초실패 '+esc(generation_category.LABELS[component.get('failure_category','experience')])
         choices.append(fill('choice',number=c['number'],proposer=person_heading(s,c['proposer_id']),title=esc(c['title']),speech=esc(c['speech']),
             field=esc(fields[c['component_spec']['field_id']]),mode=({'construction':'장기 구축형','objective':'장기 목표형'}.get(c['project_spec'].get('project_type'),'장기·유형 지정 필요') if c['mode']=='project' else '즉시형'),difficulty=esc(event['difficulty']),opposition={'policy_competition':'정책경쟁','actual_opposition':'실제대항','project_start':'합의 장기착수 D20'}[event['type']],
-            cost_period=cost+'<br>',basis=bonus_text(event['bonuses'][str(c['number'])],bold=True),expected_effect=effect))
+            cost_period=cost+'<br>',basis=bonus_text(event['bonuses'][str(c['number'])],bold=True)+(' · 역량은 이 안 선택 시에만 경쟁 판정에 적용' if event['type']=='policy_competition' else ''),expected_effect=effect))
     opponent=''
     if event['type']=='actual_opposition':
         o=event['opponent'];b=event['opponent_bonus']
