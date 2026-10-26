@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 213,
+  "revision": 218,
   "quarter_index": 10,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -1289,7 +1289,7 @@
       }
     }
   },
-  "cash": "2.53023336684375",
+  "cash": "1.53023336684375",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -1310,8 +1310,8 @@
     "청나라": 65
   },
   "factions": {
-    "왕권파": "39",
-    "안동김씨파": "35",
+    "왕권파": "42",
+    "안동김씨파": "32",
     "풍양조씨파": "26"
   },
   "people": {
@@ -1394,10 +1394,10 @@
       "identity_source": "이전게임보관자료/outputs/현재 사용 폴더/판정기준.json:portraits",
       "historical_identity": "사용자 지정 재사용 가상 인물. 실제1836년 실존 관료가 아님.",
       "role": "국내 인물",
-      "faction": "안동김씨파",
+      "faction": "왕권파",
       "support_base": "향촌 토지·농업·곡물 유통",
       "faction_reason": "농촌의 토지·생산·곡물 유통망을 담당하는 직책을 우선 반영. 농민 전체 지지로 해석하지 않음",
-      "faction_assignment_status": "지지 기반에 따른 검토용 추정",
+      "faction_assignment_status": "사용자 확정: 국정회의에서 전향 최종 승인. 직책 유지·파벌점수 이전 없음",
       "active_at_start": true,
       "activation": "사용자 지정 직책으로 초기 인물 사용",
       "available_for_domestic_cabinet": true,
@@ -2372,6 +2372,23 @@
       "modifier": 1,
       "status": "실제 초등급 결과 등록",
       "source": "1838q1-event-2"
+    },
+    {
+      "id": "1838q3-event-2:component",
+      "field_id": 17,
+      "field_name": "교통·물류",
+      "sign": "positive",
+      "name": "운반 동선·인계 지점의 조정 경험",
+      "kind": "field_experience",
+      "category": "experience",
+      "category_basis": null,
+      "country": "조선",
+      "scope": "교통·물류 분야 전체",
+      "condition": null,
+      "no_double_counting": "동일 결과ID 중복등록/자동적용과명시적용 중복가산 금지",
+      "modifier": 1,
+      "status": "실제 초등급 결과 등록",
+      "source": "1838q3-event-2"
     }
   ],
   "aviation_introduced": false,
@@ -2755,6 +2772,46 @@
       "annual_pp": "-0.55",
       "start": 10,
       "end": 50,
+      "country": "조선"
+    },
+    {
+      "source_id": "1838q3-q10-slot-1-3",
+      "node_id": "joseon-node-04",
+      "field": "민심",
+      "scope": "node",
+      "annual_pp": "1.087500",
+      "start": 11,
+      "end": 51,
+      "country": "조선"
+    },
+    {
+      "source_id": "1838q3-q10-slot-2-3",
+      "node_id": "joseon-node-05",
+      "field": "교통·통신",
+      "scope": "node",
+      "annual_pp": "3.4300",
+      "start": 11,
+      "end": 51,
+      "country": "조선"
+    },
+    {
+      "source_id": "1838q3-q10-slot-3-1",
+      "node_id": "joseon-node-06",
+      "field": "교통·통신",
+      "scope": "node",
+      "annual_pp": "1.470000",
+      "start": 11,
+      "end": 51,
+      "country": "조선"
+    },
+    {
+      "source_id": "1838q3-q10-slot-4-2",
+      "node_id": "joseon-node-01",
+      "field": "상업",
+      "scope": "node",
+      "annual_pp": "1.477500",
+      "start": 11,
+      "end": 51,
       "country": "조선"
     }
   ],
@@ -3554,7 +3611,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "1838q3-q10-slot-1-3"
+            "policy_id": "1838q3-q10-slot-1-3",
+            "capacity_reviews": [
+              {
+                "field_id": 14,
+                "request_id": "1838q3-event-1:choice3:capacity14",
+                "applies": true,
+                "reason": "신고와 이의 의견을 접수하여 필요한 경로를 협의한다."
+              },
+              {
+                "field_id": 7,
+                "request_id": "1838q3-event-1:choice3:capacity7",
+                "applies": true,
+                "reason": "신고·정정 방법을 설명하고 안내한다."
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -3667,7 +3738,8 @@
             "targets": [
               "조선 전라도 민심 (주민과 보관업자에게 신고·이의접수 경로와 필요한 기록의 범위를 설명하고 정정 방법을 안내하여 자료 대조 협조를 얻겠사옵니다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "전: 3 공공협의·의견수렴역량으로 신고,이의접수 경로 받기. 교육·인력양성역량으로 설명,안내"
         }
       ],
       "result_speech": {
@@ -3732,7 +3804,7 @@
         }
       ],
       "quarter": 10,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0efe8ee14e696f9d56c986dbeb95f1e1fb0bb3997a76ba3314dcbd314c63cb3f",
@@ -3774,15 +3846,19 @@
             "조선 민심": 4,
             "조선 행정": 4,
             "왕권파": 3,
-            "공공정보·언론 역량": 0
+            "공공정보·언론 역량": 0,
+            "공공협의·의견수렴 역량": 2,
+            "교육·인력양성 역량": 2
           },
           "excluded": [],
-          "total": 11,
+          "total": 15,
           "source_field_id": 9,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
-            9
+            7,
+            9,
+            14
           ]
         }
       },
@@ -3800,7 +3876,7 @@
         "applied_modifier_ids": [],
         "applied_capacity_field_ids": []
       },
-      "disclosure_hash": "0c920e96d6b77dfff1eb1d7d7cab6d221abfd8a76e166f0c698f566da81bddcf",
+      "disclosure_hash": "6625c6661c888eb99b587b69895abe8f251b2fe7f80395bb3f698ffc9bee54e5",
       "automatic_faction_transfer": true
     },
     "1838q3-event-2": {
@@ -4115,7 +4191,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "1838q3-q10-slot-2-3"
+            "policy_id": "1838q3-q10-slot-2-3",
+            "capacity_reviews": [
+              {
+                "field_id": 14,
+                "request_id": "1838q3-event-2:choice3:capacity14",
+                "applies": true,
+                "reason": "운반 당사자의 의견과 부담을 수렴하여 조정한다."
+              },
+              {
+                "field_id": 24,
+                "request_id": "1838q3-event-2:choice3:capacity24",
+                "applies": true,
+                "reason": "운반 거래의 순번과 부담을 공정하게 조정한다."
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -4228,7 +4318,8 @@
             "targets": [
               "조선 경상도 교통·통신 (기존 운반 동선과 인계 지점을 대조하여 작업 중복을 줄이고 담당자와 부담을 협의해 인수를 재개하도록 하겠사옵니다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "경: 3 공공협의·의견수렴역량, 공정거래·소비자보호역량으로 공정하게 조정."
         }
       ],
       "result_speech": {
@@ -4293,7 +4384,7 @@
         }
       ],
       "quarter": 10,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0efe8ee14e696f9d56c986dbeb95f1e1fb0bb3997a76ba3314dcbd314c63cb3f",
@@ -4341,10 +4432,12 @@
             "조선 교통·통신": 4,
             "조선 상업": 4,
             "왕권파": 3,
-            "교통·물류 역량": 1
+            "교통·물류 역량": 1,
+            "공공협의·의견수렴 역량": 2,
+            "공정거래·소비자보호 역량": 1
           },
           "excluded": [],
-          "total": 12,
+          "total": 15,
           "source_field_id": 17,
           "automatic_modifier_ids": [
             "joseon1836-modifier-05"
@@ -4353,7 +4446,9 @@
             "joseon1836-modifier-05"
           ],
           "applied_capacity_field_ids": [
-            17
+            14,
+            17,
+            24
           ]
         }
       },
@@ -4371,7 +4466,7 @@
         "applied_modifier_ids": [],
         "applied_capacity_field_ids": []
       },
-      "disclosure_hash": "142821f3fba223aba0c6d298c74d15cd7763733b2f27d5c20cd1390936668416",
+      "disclosure_hash": "8639033a458042fa03ee4decc3c0af551bade971331620c23d7f97ddb3e40966",
       "automatic_faction_transfer": true
     },
     "1838q3-event-3": {
@@ -4410,7 +4505,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "1838q3-q10-slot-3-1"
+            "policy_id": "1838q3-q10-slot-3-1",
+            "capacity_reviews": [
+              {
+                "field_id": 14,
+                "request_id": "1838q3-event-3:choice1:capacity14",
+                "applies": true,
+                "reason": "연락 담당자의 의견으로 불필요한 양식 항목을 선정한다."
+              },
+              {
+                "field_id": 7,
+                "request_id": "1838q3-event-3:choice1:capacity7",
+                "applies": true,
+                "reason": "담당자에게 간소화된 양식 작성법을 교육한다."
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -4523,7 +4632,8 @@
             "targets": [
               "조선 강원도 교통·통신 (새 양식의 불필요한 항목을 줄이고 기존 연락 담당자에게 작성법을 설명하여 교대·문서 인계를 다시 맞추겠사옵니다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "강: 1 공공협의·의견수렴역량으로 불필요한 항목 선정. 교육·인력양성역량으로 작성법 설명."
         },
         {
           "number": 2,
@@ -4864,7 +4974,7 @@
         }
       ],
       "quarter": 10,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0efe8ee14e696f9d56c986dbeb95f1e1fb0bb3997a76ba3314dcbd314c63cb3f",
@@ -4874,15 +4984,19 @@
             "조선 교통·통신": 4,
             "조선 행정": 4,
             "왕권파": 3,
-            "통신운영 역량": 0
+            "통신운영 역량": 0,
+            "공공협의·의견수렴 역량": 2,
+            "교육·인력양성 역량": 2
           },
           "excluded": [],
-          "total": 11,
+          "total": 15,
           "source_field_id": 10,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
-            10
+            7,
+            10,
+            14
           ]
         },
         "2": {
@@ -4942,7 +5056,7 @@
         "applied_modifier_ids": [],
         "applied_capacity_field_ids": []
       },
-      "disclosure_hash": "f827e3b65e92e6762855309a6fb476575862e5f3a12e0cfd31b01948e72c6e65",
+      "disclosure_hash": "17785ed51b9ba1c6918739603f58a28954c37b7cad912ff0a26fe1faa8f37e80",
       "automatic_faction_transfer": true
     },
     "1838q3-event-4": {
@@ -5119,7 +5233,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "1838q3-q10-slot-4-2"
+            "policy_id": "1838q3-q10-slot-4-2",
+            "capacity_reviews": [
+              {
+                "field_id": 14,
+                "request_id": "1838q3-event-4:choice2:capacity14",
+                "applies": true,
+                "reason": "납품 당사자와 검사·이의 절차 및 부담을 협의한다."
+              },
+              {
+                "field_id": 16,
+                "request_id": "1838q3-event-4:choice2:capacity16",
+                "applies": true,
+                "reason": "기존 수리 작업과 자재 소요를 검토하여 검사 범위와 재작업 부담을 줄인다."
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -5232,7 +5360,8 @@
             "targets": [
               "조선 한성 상업 (검사 범위와 재작업 부담, 이의접수 절차를 기존 납품 거래 당사자와 협의하여 견본 제출과 인수 검사 협조를 얻겠사옵니다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "중: 2 공공협의·의견수렴 역량으로 협의, 산업·자원·에너지역량으로 검사 범위, 재작업 부담 줄이기."
         },
         {
           "number": 3,
@@ -5435,7 +5564,7 @@
         }
       ],
       "quarter": 10,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0efe8ee14e696f9d56c986dbeb95f1e1fb0bb3997a76ba3314dcbd314c63cb3f",
@@ -5465,10 +5594,12 @@
             "조선 상업": 4,
             "조선 민심": 4,
             "왕권파": 3,
-            "공정거래·소비자보호 역량": 1
+            "공정거래·소비자보호 역량": 1,
+            "공공협의·의견수렴 역량": 2,
+            "산업·자원·에너지 역량": 2
           },
           "excluded": [],
-          "total": 12,
+          "total": 16,
           "source_field_id": 24,
           "automatic_modifier_ids": [
             "1838q1-event-2:component"
@@ -5477,6 +5608,8 @@
             "1838q1-event-2:component"
           ],
           "applied_capacity_field_ids": [
+            14,
+            16,
             24
           ]
         },
@@ -5515,7 +5648,7 @@
         "applied_modifier_ids": [],
         "applied_capacity_field_ids": []
       },
-      "disclosure_hash": "7aeae7b09c005fe32ee4abc2d218100614ddd4d789a24c94ab03588f97985704",
+      "disclosure_hash": "c9632405dddfa86da159dab1d655e16ce914098dcc4abc33f931b4886b4729fc",
       "automatic_faction_transfer": true
     },
     "1838q3-event-5": {
@@ -11815,7 +11948,68 @@
     }
   },
   "growth_audit": [],
-  "opportunities": [],
+  "opportunities": [
+    {
+      "opportunity_id": "1838q3-event-1:immediate",
+      "quarter": 10,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "민심",
+          "reason": "주민과 보관업자에게 신고·이의접수 경로와 필요한 기록의 범위를 설명하고 정정 방법을 안내하여 자료 대조 협조를 얻겠사옵니다.",
+          "node_id": "joseon-node-04"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "1838q3-event-2:immediate",
+      "quarter": 10,
+      "grade": "초성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "교통·통신",
+          "reason": "기존 운반 동선과 인계 지점을 대조하여 작업 중복을 줄이고 담당자와 부담을 협의해 인수를 재개하도록 하겠사옵니다.",
+          "node_id": "joseon-node-05"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "1838q3-event-3:immediate",
+      "quarter": 10,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "교통·통신",
+          "reason": "새 양식의 불필요한 항목을 줄이고 기존 연락 담당자에게 작성법을 설명하여 교대·문서 인계를 다시 맞추겠사옵니다.",
+          "node_id": "joseon-node-06"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "1838q3-event-4:immediate",
+      "quarter": 10,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "상업",
+          "reason": "검사 범위와 재작업 부담, 이의접수 절차를 기존 납품 거래 당사자와 협의하여 견본 제출과 인수 검사 협조를 얻겠사옵니다.",
+          "node_id": "joseon-node-01"
+        }
+      ]
+    }
+  ],
   "offered_opportunities": [
     {
       "event_id": "1838q3-event-1",
@@ -11938,7 +12132,64 @@
       "node_id": "joseon-node-01"
     }
   ],
-  "selected_opportunities": [],
+  "selected_opportunities": [
+    {
+      "event_id": "1838q3-event-1",
+      "quarter": 10,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "민심",
+          "reason": "주민과 보관업자에게 신고·이의접수 경로와 필요한 기록의 범위를 설명하고 정정 방법을 안내하여 자료 대조 협조를 얻겠사옵니다.",
+          "node_id": "joseon-node-04"
+        }
+      ]
+    },
+    {
+      "event_id": "1838q3-event-2",
+      "quarter": 10,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "교통·통신",
+          "reason": "기존 운반 동선과 인계 지점을 대조하여 작업 중복을 줄이고 담당자와 부담을 협의해 인수를 재개하도록 하겠사옵니다.",
+          "node_id": "joseon-node-05"
+        }
+      ]
+    },
+    {
+      "event_id": "1838q3-event-3",
+      "quarter": 10,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "교통·통신",
+          "reason": "새 양식의 불필요한 항목을 줄이고 기존 연락 담당자에게 작성법을 설명하여 교대·문서 인계를 다시 맞추겠사옵니다.",
+          "node_id": "joseon-node-06"
+        }
+      ]
+    },
+    {
+      "event_id": "1838q3-event-4",
+      "quarter": 10,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "상업",
+          "reason": "검사 범위와 재작업 부담, 이의접수 절차를 기존 납품 거래 당사자와 협의하여 견본 제출과 인수 검사 협조를 얻겠사옵니다.",
+          "node_id": "joseon-node-01"
+        }
+      ]
+    }
+  ],
   "draws": {
     "1836q1-chungcheong-records:project:completion": {
       "sides": 20,
@@ -11963,6 +12214,46 @@
     "1836q4-event-5:project:completion": {
       "sides": 20,
       "value": 7
+    },
+    "1838q3-event-1:choice:3": {
+      "sides": 10,
+      "value": 10
+    },
+    "1838q3-event-1:actual_opponent": {
+      "sides": 10,
+      "value": 8
+    },
+    "1838q3-event-1:faction": {
+      "sides": 2,
+      "value": 1
+    },
+    "1838q3-event-2:choice:3": {
+      "sides": 10,
+      "value": 7
+    },
+    "1838q3-event-2:actual_opponent": {
+      "sides": 10,
+      "value": 2
+    },
+    "1838q3-event-2:faction": {
+      "sides": 3,
+      "value": 2
+    },
+    "1838q3-event-3:choice:1": {
+      "sides": 10,
+      "value": 10
+    },
+    "1838q3-event-3:actual_opponent": {
+      "sides": 10,
+      "value": 8
+    },
+    "1838q3-event-4:choice:2": {
+      "sides": 10,
+      "value": 9
+    },
+    "1838q3-event-4:actual_opponent": {
+      "sides": 10,
+      "value": 8
     }
   },
   "transactions": [
@@ -12050,10 +12341,393 @@
       "id": "actual-opposition-automatic-faction-transfer",
       "quarter": 10,
       "revision": 213
+    },
+    {
+      "id": "capacity-review:1838q3-player-choices",
+      "quarter": 10,
+      "revision": 214
+    },
+    {
+      "id": "resolve:1838q3-event-1",
+      "quarter": 10,
+      "revision": 215
+    },
+    {
+      "id": "resolve:1838q3-event-2",
+      "quarter": 10,
+      "revision": 216
+    },
+    {
+      "id": "resolve:1838q3-event-3",
+      "quarter": 10,
+      "revision": 217
+    },
+    {
+      "id": "resolve:1838q3-event-4",
+      "quarter": 10,
+      "revision": 218
     }
   ],
   "settlements": [],
-  "results": [],
+  "results": [
+    {
+      "id": "1838q3-event-1",
+      "kind": "event",
+      "quarter": 10,
+      "reporter_id": "person-29-police-commissioner-10",
+      "title": "전라도 · 나루 보관 기록 대조 거부에 대한 대응",
+      "speech": "담당자 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
+      "choice": 3,
+      "adopted": 3,
+      "grade": "대성공",
+      "player_die": 10,
+      "player_bonus": 15,
+      "player_final": 25,
+      "adjustment": 0,
+      "opponent": {
+        "choice": null,
+        "die": 8,
+        "bonus": 11,
+        "final": 19
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": 8,
+          "bonus": 11,
+          "final": 19
+        }
+      ],
+      "opponent_name": "나루 보관업자 모임",
+      "margin": 6,
+      "bonuses": {
+        "parts": {
+          "조선 민심": 4,
+          "조선 행정": 4,
+          "왕권파": 3,
+          "공공정보·언론 역량": 0,
+          "공공협의·의견수렴 역량": 2,
+          "교육·인력양성 역량": 2
+        },
+        "excluded": [],
+        "total": 15,
+        "source_field_id": 9,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          7,
+          9,
+          14
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 민심": 4,
+          "안동김씨파": 3
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "cash_before": "2.53023336684375",
+      "cash_after": "2.53023336684375",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 전라도 민심 연성장 보정",
+          "annual_pp": "1.087500",
+          "start": 11,
+          "end": 51,
+          "reward_die": null
+        },
+        {
+          "label": "파벌 이전",
+          "from": "안동김씨파",
+          "to": "왕권파",
+          "amount": "1",
+          "faction_before": {
+            "안동김씨파": "35",
+            "왕권파": "39"
+          },
+          "faction_after": {
+            "안동김씨파": "34",
+            "왕권파": "40"
+          }
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1838q3-event-2",
+      "kind": "event",
+      "quarter": 10,
+      "reporter_id": "person-15-local-advisory-chair-18",
+      "title": "경상도 · 공동 운반 순번 협의와 인수 거부 대응",
+      "speech": "현장 대응과 담당자의 협조가 두드러져 크게 성과를 거두었사옵니다.",
+      "choice": 3,
+      "adopted": 3,
+      "grade": "초성공",
+      "player_die": 7,
+      "player_bonus": 15,
+      "player_final": 22,
+      "adjustment": 0,
+      "opponent": {
+        "choice": null,
+        "die": 2,
+        "bonus": 11,
+        "final": 13
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": 2,
+          "bonus": 11,
+          "final": 13
+        }
+      ],
+      "opponent_name": "장시 기존 운반 담당자 모임",
+      "margin": 9,
+      "bonuses": {
+        "parts": {
+          "조선 교통·통신": 4,
+          "조선 상업": 4,
+          "왕권파": 3,
+          "교통·물류 역량": 1,
+          "공공협의·의견수렴 역량": 2,
+          "공정거래·소비자보호 역량": 1
+        },
+        "excluded": [],
+        "total": 15,
+        "source_field_id": 17,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-05"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-05"
+        ],
+        "applied_capacity_field_ids": [
+          14,
+          17,
+          24
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 민심": 4,
+          "안동김씨파": 3
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "cash_before": "2.53023336684375",
+      "cash_after": "1.53023336684375",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 경상도 교통·통신 연성장 보정",
+          "annual_pp": "3.4300",
+          "start": 11,
+          "end": 51,
+          "reward_die": null
+        },
+        {
+          "label": "파벌 이전",
+          "from": "안동김씨파",
+          "to": "왕권파",
+          "amount": "2",
+          "faction_before": {
+            "안동김씨파": "34",
+            "왕권파": "40"
+          },
+          "faction_after": {
+            "안동김씨파": "32",
+            "왕권파": "42"
+          }
+        },
+        {
+          "label": "등록 보정치",
+          "name": "운반 동선·인계 지점의 조정 경험",
+          "modifier": 1,
+          "field_id": 17,
+          "field_name": "교통·물류",
+          "before_summary": 1,
+          "after_summary": 2
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1838q3-event-3",
+      "kind": "event",
+      "quarter": 10,
+      "reporter_id": "person-30-communications-director-jin-seowoo-31",
+      "title": "강원도 · 연락 담당자의 새 인계 양식 거부 대응",
+      "speech": "담당자 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "대성공",
+      "player_die": 10,
+      "player_bonus": 15,
+      "player_final": 25,
+      "adjustment": 0,
+      "opponent": {
+        "choice": null,
+        "die": 8,
+        "bonus": 11,
+        "final": 19
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": 8,
+          "bonus": 11,
+          "final": 19
+        }
+      ],
+      "opponent_name": "기존 연락 담당자 모임",
+      "margin": 6,
+      "bonuses": {
+        "parts": {
+          "조선 교통·통신": 4,
+          "조선 행정": 4,
+          "왕권파": 3,
+          "통신운영 역량": 0,
+          "공공협의·의견수렴 역량": 2,
+          "교육·인력양성 역량": 2
+        },
+        "excluded": [],
+        "total": 15,
+        "source_field_id": 10,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          7,
+          10,
+          14
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 민심": 4,
+          "왕권파": 3
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "cash_before": "1.53023336684375",
+      "cash_after": "1.53023336684375",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 강원도 교통·통신 연성장 보정",
+          "annual_pp": "1.470000",
+          "start": 11,
+          "end": 51,
+          "reward_die": null
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1838q3-event-4",
+      "kind": "event",
+      "quarter": 10,
+      "reporter_id": "person-18-engineer-chief-22",
+      "title": "중앙 · 군수 납품 장인의 견본·검사 협조 지연 대응",
+      "speech": "담당자 조정과 현장 협조가 원활하여 기대 이상의 성과를 거두었사옵니다.",
+      "choice": 2,
+      "adopted": 2,
+      "grade": "대성공",
+      "player_die": 9,
+      "player_bonus": 16,
+      "player_final": 25,
+      "adjustment": 0,
+      "opponent": {
+        "choice": null,
+        "die": 8,
+        "bonus": 11,
+        "final": 19
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": 8,
+          "bonus": 11,
+          "final": 19
+        }
+      ],
+      "opponent_name": "군수 납품 장인 모임",
+      "margin": 6,
+      "bonuses": {
+        "parts": {
+          "조선 상업": 4,
+          "조선 민심": 4,
+          "왕권파": 3,
+          "공정거래·소비자보호 역량": 1,
+          "공공협의·의견수렴 역량": 2,
+          "산업·자원·에너지 역량": 2
+        },
+        "excluded": [],
+        "total": 16,
+        "source_field_id": 24,
+        "automatic_modifier_ids": [
+          "1838q1-event-2:component"
+        ],
+        "applied_modifier_ids": [
+          "1838q1-event-2:component"
+        ],
+        "applied_capacity_field_ids": [
+          14,
+          16,
+          24
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 4,
+          "조선 민심": 4,
+          "왕권파": 3
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "cash_before": "1.53023336684375",
+      "cash_after": "1.53023336684375",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 한성 상업 연성장 보정",
+          "annual_pp": "1.477500",
+          "start": 11,
+          "end": 51,
+          "reward_die": null
+        }
+      ],
+      "deferred": []
+    }
+  ],
   "quarter_opening": {
     "조선": {
       "joseon-node-01": {
@@ -13471,11 +14145,12 @@
       },
       "17": {
         "name": "교통·물류",
-        "positive": 1,
+        "positive": 2,
         "negative": 0,
-        "total": 1,
+        "total": 2,
         "modifier_ids": [
-          "joseon1836-modifier-05"
+          "joseon1836-modifier-05",
+          "1838q3-event-2:component"
         ]
       },
       "18": {
@@ -14507,7 +15182,72 @@
     }
   },
   "held_events": [],
-  "capacity_requests": [],
+  "capacity_requests": [
+    {
+      "id": "1838q3-event-1:choice3:capacity14",
+      "policy_id": "1838q3-q10-slot-1-3",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "전: 3 공공협의·의견수렴역량으로 신고,이의접수 경로 받기. 교육·인력양성역량으로 설명,안내",
+      "quarter": 10
+    },
+    {
+      "id": "1838q3-event-1:choice3:capacity7",
+      "policy_id": "1838q3-q10-slot-1-3",
+      "country": "조선",
+      "field_id": 7,
+      "player_text": "전: 3 공공협의·의견수렴역량으로 신고,이의접수 경로 받기. 교육·인력양성역량으로 설명,안내",
+      "quarter": 10
+    },
+    {
+      "id": "1838q3-event-2:choice3:capacity14",
+      "policy_id": "1838q3-q10-slot-2-3",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "경: 3 공공협의·의견수렴역량, 공정거래·소비자보호역량으로 공정하게 조정.",
+      "quarter": 10
+    },
+    {
+      "id": "1838q3-event-2:choice3:capacity24",
+      "policy_id": "1838q3-q10-slot-2-3",
+      "country": "조선",
+      "field_id": 24,
+      "player_text": "경: 3 공공협의·의견수렴역량, 공정거래·소비자보호역량으로 공정하게 조정.",
+      "quarter": 10
+    },
+    {
+      "id": "1838q3-event-3:choice1:capacity14",
+      "policy_id": "1838q3-q10-slot-3-1",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "강: 1 공공협의·의견수렴역량으로 불필요한 항목 선정. 교육·인력양성역량으로 작성법 설명.",
+      "quarter": 10
+    },
+    {
+      "id": "1838q3-event-3:choice1:capacity7",
+      "policy_id": "1838q3-q10-slot-3-1",
+      "country": "조선",
+      "field_id": 7,
+      "player_text": "강: 1 공공협의·의견수렴역량으로 불필요한 항목 선정. 교육·인력양성역량으로 작성법 설명.",
+      "quarter": 10
+    },
+    {
+      "id": "1838q3-event-4:choice2:capacity14",
+      "policy_id": "1838q3-q10-slot-4-2",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "중: 2 공공협의·의견수렴 역량으로 협의, 산업·자원·에너지역량으로 검사 범위, 재작업 부담 줄이기.",
+      "quarter": 10
+    },
+    {
+      "id": "1838q3-event-4:choice2:capacity16",
+      "policy_id": "1838q3-q10-slot-4-2",
+      "country": "조선",
+      "field_id": 16,
+      "player_text": "중: 2 공공협의·의견수렴 역량으로 협의, 산업·자원·에너지역량으로 검사 범위, 재작업 부담 줄이기.",
+      "quarter": 10
+    }
+  ],
   "opportunity_counts": {
     "joseon-node-01|민심": {
       "offered": 7,
@@ -14915,7 +15655,18 @@
       "source_event": "1838q2-event-5"
     }
   ],
-  "active_commitments": [],
+  "active_commitments": [
+    {
+      "id": "roleplay-kim-seoryeong-defection-confirmed",
+      "status": "사용자 확정",
+      "person_id": "person-04-agriculture-commerce-minister-5",
+      "decision": "김서령은 안동김씨파에서 왕권파로 전향하고 농상공부대신 직책을 유지한다.",
+      "accountability": "견본품 사건은 국왕의 ‘일해서 책임을 갚으시오’라는 명에 따라 시정 업무를 맡는 것으로 정리한다. 세부 업무와 기한은 미정이며 과거 판정이나 사실관계를 소급 변경하지 않는다.",
+      "min_seoha_commitment": "민서하는 김서령에 대한 사적 보복 방지와 정당한 공무 수행에 협조한다. 다른 안동김씨파 인물의 전향 동의로 확대하지 않는다.",
+      "character_continuity": "김서령의 기존 인맥과 체면·실리를 중시하는 성격은 유지한다. 왕권파 소속이 무조건적 동의를 뜻하지 않는다.",
+      "mechanical_effect": "소속만 변경. 파벌 점수·역량·현금·직책·주사위·턴 변경 없음."
+    }
+  ],
   "history_storage_version": 1,
   "followup_review": [
     {
@@ -14972,7 +15723,7 @@
     }
   },
   "completion_reports": [],
-  "report_phase": "turn_start",
+  "report_phase": "judgment",
   "completion_capacity_snapshot_version": 1,
   "preparatory_actions": [
     {
@@ -21804,5 +22555,8 @@
         "disclosure_hash": "867a21ad277a6d5a8c1dffc23af4ccf40f66213c9e631af34109c02f2baa1c9c"
       }
     }
-  ]
+  ],
+  "player_event_holds": {
+    "1838q3-event-5": "사용자: 특은 보류."
+  }
 }
