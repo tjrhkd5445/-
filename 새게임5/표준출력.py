@@ -166,7 +166,7 @@ def event_block(s,event):
         if event.get('automatic_faction_transfer'):
             failure_notice+='<br>**파벌 이전:** 선택안 제안자↔상대 파벌 · 성공1/대성공D2/초성공D3, 실패 역방향 · 같은 파벌 이동 없음'
         if o.get('faction_basis_reason'):
-            failure_notice+='<br>**상대 파벌 연결:** '+esc(o['faction'])+' · '+esc(o['faction_basis_reason'])
+            failure_notice+='<br>**상대 파벌 연결:** '+esc(o['faction'])
         opponent=fill('actual_opponent',name=esc(o['name']),failure_notice=failure_notice,bonuses=bonus_text(b),bonus_values=str(b['total']),bonus_total=b['total'])
     return fill('event',title=esc(event['title']),speech=esc(event['speech']),actual_opponent=opponent,choices='<br><br>'.join(choices))
 
@@ -291,6 +291,8 @@ def render_scoreboard(s):
     ref=s['finance_reference'];lines.append(markdown_table(['재정 참고 ('+str(ref['reference'])+')','금액'],[['총징세',g.format_score(ref['gross'])],*([['공공시설 순수익',g.format_score(ref['public_facility_income'])]] if 'public_facility_income' in ref else []),['평시비',g.format_score(ref['upkeep'])],['순수입',g.format_score(ref['net'])]]))
     lines.append('### 거점별 국정점수\n');lines.append(markdown_table(['거점']+list(g.RULE['fields']),[[n['name']]+[g.format_score(n['scores'][f]) for f in g.RULE['fields']] for n in nation['nodes'].values()]))
     lines.append('한성은 경기와 분리, 제주는 전라도에 포함. 국가 합계는 반올림 전 값 기준.\n')
+    lines.append('### 거점별 국정점수 상승도\n\n현재 분기에 유효한 기본 성장률과 성과 보정을 합한 연간 성장률이다. 점수 반영은 매년 1분기 정산한다.\n')
+    lines.append(render_node_growth(s))
     leaders=json.loads((ROOT/'정치파벌.json').read_text())['leaders']
     def leader_name(faction):
         leader=leaders[faction]
@@ -316,7 +318,7 @@ def render_scoreboard(s):
     return '\n'.join(lines)
 
 
-def render_growth_status(s):
+def render_node_growth(s):
     from decimal import Decimal as D
     q=s['quarter_index'];rows=[]
     country='조선';c=s['countries'][country]
@@ -327,13 +329,19 @@ def render_growth_status(s):
             rate+=sum((D(str(e['annual_pp']))/100 for e in s['effects'] if e.get('scope')!='central' and (e['country'],e.get('node_id'),e['field'])==(country,node_id,field) and e['start']<=q<e['end']),D(0))
             values.append(g.format_score(rate*100)+'%')
         rows.append([country,node['name']]+values)
+    return markdown_table(['국가','거점']+list(g.RULE['fields']),rows)
+
+
+def render_growth_status(s):
+    from decimal import Decimal as D
+    q=s['quarter_index'];country='조선';c=s['countries'][country]
     central_rows=[]
     for field in c['central']:
         base=D(0) if field=='공군' and not s['aviation_introduced'] else D(g.CENTRAL_RULE['domestic_base_annual_rate'])
         bonus=sum((D(str(e['annual_pp']))/100 for e in s['effects'] if e.get('scope')=='central' and (e['country'],e['field'])==(country,field) and e['start']<=q<e['end']),D(0))
         central_rows.append([country,field,g.format_score(base*100)+'%',g.format_score(bonus*100,change=True)+'%p',g.format_score((base+bonus)*100)+'%'])
     central_table='\n### 중앙 점수 연간 성장률\n\n'+markdown_table(['국가','점수','기본','성과 보정','현재 연간 성장률'],central_rows)
-    return '## 현재 연간 성장률\n\n현재 분기 기준 연율이며 점수 반영은 매년 1분기에 직전 연도 유효기간을 정산한다. 중앙 점수도 같은 정산 시점을 사용한다.\n\n'+markdown_table(['국가','거점']+list(g.RULE['fields']),rows)+central_table
+    return '## 현재 연간 성장률\n\n거점별 연간 성장률은 위의 거점별 국정점수 상승도 표에 표시한다. 중앙 점수도 매년 1분기에 직전 연도 유효기간을 정산한다.\n'+central_table
 
 
 def render_modifiers(s):
