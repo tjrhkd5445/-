@@ -899,6 +899,18 @@ def register_component(s,choice,result_grade,key,changes):
     return item
 
 
+def unselected_competition_bonus(bonus):
+    """공개 스냅샷에서 미선택안의 양수·0·음수 역량을 모두 제외한다."""
+    result=copy.deepcopy(bonus)
+    result['parts']={k:v for k,v in bonus['parts'].items() if not k.endswith(' 역량')}
+    result['total']=sum(result['parts'].values())
+    for key in ('automatic_modifier_ids','applied_modifier_ids','applied_capacity_field_ids'):
+        result[key]=[]
+    result['excluded']=[]
+    result['capacity_application']='unselected-none'
+    return result
+
+
 def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
     if state['events'].get(event_id,{}).get('type')=='project_start':return dependency('장기착수').resolve(state,event_id,choice_number,extra_budget,royal,SimpleNamespace(**globals()))
     def action(s):
@@ -939,7 +951,8 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             for c in event['choices']:
                 if c['number']==choice_number:continue
                 die=roll(s,event_id+':choice:'+str(c['number']),10)
-                opponents.append({'choice':c['number'],'die':die,'bonus':event['bonuses'][str(c['number'])]['total'],'final':die+event['bonuses'][str(c['number'])]['total']})
+                competing_bonus=unselected_competition_bonus(event['bonuses'][str(c['number'])])
+                opponents.append({'choice':c['number'],'die':die,'bonus':competing_bonus['total'],'final':die+competing_bonus['total']})
             opponent=max(opponents,key=lambda r:(r['final'],-r['choice']))
             opponent_name=s['people'][event['choices'][opponent['choice']-1]['proposer_id']]['name']
         else:
@@ -1003,7 +1016,8 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
                 'speech':event['result_speech'][outcome],'choice':choice_number,'adopted':actual['number'] if execution!='none' else None,
                 'grade':outcome,'player_die':pd,'player_bonus':our_bonus,'player_final':player_final,
                 'adjustment':POLICY['judgment']['difficulty'][event['difficulty']], 'opponent':opponent,'opponents':opponents,'opponent_name':opponent_name,'margin':margin,
-                'bonuses':reported_bonus,'opponent_bonuses':event['bonuses'][str(opponent['choice'])] if opponent['choice'] else event['opponent_bonus'],
+                'bonuses':reported_bonus,'opponent_bonuses':unselected_competition_bonus(event['bonuses'][str(opponent['choice'])]) if opponent['choice'] else event['opponent_bonus'],
+                'competition_capacity_rule':'selected-only-v1' if event['type']=='policy_competition' else None,
                 'cash_before':before_cash,'cash_after':s['cash'],'extra_budget':extra_budget,'extra_budget_cost':budget_cost,'changes':changes,'deferred':deferred}
         event['status']='resolved';s['results'].append(record)
     return atomic(state,'resolve:'+event_id,action)
