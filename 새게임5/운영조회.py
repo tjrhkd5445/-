@@ -39,7 +39,7 @@ def plan_view(state):
 def choice_view(state,event,choice):
     person=state['people'][choice['proposer_id']]
     rows=[pick(r,('grade','cash','duration','execution','growth','direct','start_direct')) for r in choice.get('disclosure',{}).get('rows',[])]
-    out=dict(pick(choice,('number','title','mode','cash_cost','expected_effect_short')),
+    out=dict(pick(choice,('number','title','mode','cash_cost','expected_effect_short','effect_review','effect_selection_version')),
         proposer=pick(person,('id','name','office','faction')),field_id=choice['component_spec']['field_id'],
         national_fields=choice['basis']['fields'],bonus=bonus_view(state,event['bonuses'][str(choice['number'])]),outcomes=rows)
     if choice['mode']=='project':out['completion']=pick(choice['project_spec'],('project_type','cash','duration','completion_dc','completion_condition','scope_confirmation_required','scope_review_offset'))

@@ -32,6 +32,7 @@ def terms(c,grade,e):
 
 
 def publish(state,event,e):
+    event=e.dependency('효과선정').prepare(event)
     def action(s):
         e.require(s['phase']=='open','열린 분기에서 착수안 공개')
         e.require(event.get('type')=='project_start' and event.get('agreed_project') is True,'합의된 단일 장기사업만 D20 착수 가능')
