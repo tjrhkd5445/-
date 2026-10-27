@@ -12,7 +12,7 @@ class MilitaryAssetsTests(unittest.TestCase):
         c=self.p['choice'];c['effect_review']={'primary':'military_asset'}
         c['effects_by_grade']={g:[] for g in self.e.GRADES}
         c['project_spec']['military_asset']={
-            'kind':'personnel','operation':'new','quantity':100,'model':'기존 보병',
+            'origin_node_id':next(iter(self.s['countries']['조선']['nodes'])),'kind':'personnel','operation':'new','quantity':100,'model':'기존 보병',
             'technology_basis':'기존 병종','budget_basis':'최대 200명 훈련 비용 포함',
             'service_basis':'편제와 장비 확보','service_ready':True,
             'unit_annual_upkeep':self.e.FINANCE.military_annual_cost(1,{}),

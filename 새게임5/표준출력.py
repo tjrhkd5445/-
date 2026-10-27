@@ -324,7 +324,7 @@ def render_scoreboard(s):
     ref=s['finance_reference'];lines.append(markdown_table(['재정 참고 ('+str(ref['reference'])+')','금액'],[['총징세',g.format_score(ref['gross'])],*([['공공시설 순수익',g.format_score(ref['public_facility_income'])]] if 'public_facility_income' in ref else []),['평시비',g.format_score(ref['upkeep'])],['순수입',g.format_score(ref['net'])]]))
     lines.append('### 거점별 국정점수\n');lines.append(markdown_table(['거점','인구(명)']+list(g.RULE['fields']),[[n['name'],format(n['population'],',') if 'population' in n else '미등록']+[g.format_score(n['scores'][f]) for f in g.RULE['fields']] for n in nation['nodes'].values()]))
     if s.get('population_tracking'):
-        lines.append('조선 총인구: **'+format(sum(n['population'] for n in nation['nodes'].values()),',')+'명**. 1837년 자료 기반 게임용 추정값이며, 인구 성장·징세·동원 연계는 계수 미확정으로 미적용.\n')
+        lines.append('조선 총인구: **'+format(sum(n['population'] for n in nation['nodes'].values()),',')+'명**. 1837년 자료 기반 게임용 추정값이며, 인구 성장·징세·복무 상한은 승인 기본식과 유효한 정책을 적용.\n')
     lines.append('한성은 경기와 분리, 제주는 전라도에 포함. 국가 합계는 반올림 전 값 기준.\n')
     lines.append('### 거점별 국정점수 상승도\n\n현재 분기에 유효한 기본 성장률과 성과 보정을 합한 연간 성장률이다. 점수 반영은 매년 1분기 정산한다.\n')
     lines.append(render_node_growth(s))

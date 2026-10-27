@@ -34,6 +34,10 @@ def validate(state,choice,engine):
     require(type(spec.get('service_ready')) is bool,'인수 후 운용가능 여부 명시 필요')
     if spec['kind']=='aircraft':require(state['aviation_introduced'],'공군 도입 전 항공기 생산 금지')
     if spec['kind']=='ship':require(spec['model'] in state['ships'],'새 함종은 분류·유지비 규칙부터 확정 필요')
+    if spec['kind']=='personnel' and state.get('population_calculation'):
+        origin=spec.get('origin_node_id')
+        require(origin in state['countries']['조선']['nodes'],'병력 모집 출신거점 명시 필요')
+        require(spec['quantity']*RULE['max_multiplier']<=engine.dependency('인구계산').available(state,origin),'최대2배 인구 복무 상한 부족')
     upkeep=number(spec['unit_annual_upkeep'])
     if spec['kind']=='personnel':expected=engine.FINANCE.military_annual_cost(1,{})
     elif spec['kind']=='ship':expected=engine.FINANCE.military_annual_cost(0,{spec['model']:1})
@@ -62,6 +66,8 @@ def reserve(state,project,engine):
     if spec is None:return
     validate(state,project['choice'],engine)
     require('military_reservation' not in project,'군사 자원 중복 예약')
+    if spec['kind']=='personnel' and state.get('population_calculation'):
+        engine.dependency('인구계산').reserve(state,project['id'],spec['origin_node_id'],spec['quantity']*RULE['max_multiplier'])
     reservations=[]
     for resource in spec['resources']:
         pool=state.setdefault('military_resource_pools',{}).setdefault(resource['id'],dict(capacity=number(resource['capacity']),used=Decimal(0),reserved=Decimal(0),kind=resource['kind'],reusable=resource['reusable'],basis=resource['basis']))
@@ -87,6 +93,11 @@ def deliver(state,project,grade,changes,*,automatic=False):
         if not resource['reusable']:pool['used']+=number(resource['per_unit'])*quantity
     kind=spec['kind'];model=spec['model']
     if kind=='personnel':
+        if state.get('population_calculation'):
+            import importlib.util
+            loader=importlib.util.spec_from_file_location('population_assets',Path(__file__).with_name('인구계산.py'))
+            population=importlib.util.module_from_spec(loader);loader.loader.exec_module(population)
+            population.receive(state,project['id'],quantity)
         state['army']['personnel']+=quantity
         state['army']['division_equivalents']=number(state['army']['personnel'])/RULE['personnel_per_division_equivalent']
     elif kind=='ship':

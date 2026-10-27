@@ -99,6 +99,7 @@ def fresh_state(seed=None):
             'quarter_opening':None,'started':False,'active_wars':[],
             'completion_rule_version':1,'central_growth_version':1,'central_growth_start':0,'central_opening':None,'central_growth_accrual':{},'central_growth_audit':[]}
     dependency('인구계산').initialize(state,domestic)
+    dependency('인구계산').activate(state)
     refresh_views(state)
     return state
 
@@ -356,6 +357,7 @@ def begin_quarter(state):
                         node['scores'][field]=after
                         changes.append({'country':country,'node_id':ident,'field':field,'before':before,'after':after,'delta':after-before,'raw_delta':delta})
             settle_central(s,year-1,changes)
+            dependency('인구계산').settle(s,year-1)
             s['settled'].append(key)
             summary={}
             for change in changes:
@@ -367,7 +369,8 @@ def begin_quarter(state):
             require(key not in s['settled'],'재정 중복 정산')
             nodes=list(s['countries']['조선']['nodes'].values())
             fiscal=s.get('fiscal_policy',{})
-            gross=FINANCE.annual_tax(nodes,capacity_multiplier=fiscal.get('capacity_multiplier',1),base_multiplier=fiscal.get('base_multiplier',1))
+            tax_engine=dependency('인구계산') if s.get('population_calculation') else FINANCE
+            gross=tax_engine.annual_tax(s if s.get('population_calculation') else nodes,capacity_multiplier=fiscal.get('capacity_multiplier',1),base_multiplier=fiscal.get('base_multiplier',1))
             cost=FINANCE.annual_upkeep(s['army']['personnel'],s['ships'],totals(s['countries']['조선'])['행정'],civil_multiplier=fiscal.get('civil_multiplier',1))
             cost+=dependency('군사자산').aircraft_upkeep(s)
             facility=FINANCE.public_facility_settlement(s.get('public_facilities',{}),q)
@@ -1278,6 +1281,7 @@ def close_quarter(state):
                     entry['delta']=num(entry['delta'])+delta;entry['quarters'].append(q)
                     s['growth_audit'].append({'year':year,'quarter':q,'country':country,'node_id':ident,'field':field,'opening_score':value,'annual_rate':rate,'accrued':delta})
         accrue_central(s,q,year)
+        dependency('인구계산').accrue(s)
         SPECIAL.finish_quarter(s)
         s['quarter_index']+=1;s['phase']='ready';s['quarter_opening']=None;s['central_opening']=None
     return atomic(state,'close',action)
@@ -1327,7 +1331,7 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-population','activate-central','activate-completion','compact-history','history-query','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int);parser.add_argument('--country',default='조선')
     args=parser.parse_args();p=safe_path(args.state)
@@ -1353,6 +1357,9 @@ def main():
                 elif args.command=='inspect-result':view=query.result_view(state,args.event)
                 else:view=query.capacities_view(state,args.country)
                 print(json.dumps(view,ensure_ascii=False,indent=2,default=str));return
+            elif args.command=='activate-population-calculation':state=atomic(state,args.command,lambda s:dependency('인구계산').activate(s))
+            elif args.command=='end-population-policy':state=atomic(state,args.command,lambda s:dependency('인구계산').end_policy(s,payload['id']))
+            elif args.command=='population-policy':state=atomic(state,args.command,lambda s:dependency('인구계산').add_policy(s,payload))
             elif args.command=='activate-population':state=atomic(state,'activate-population',lambda s:dependency('인구계산').initialize(s,load('1836거점추정.json')))
             elif args.command=='activate-project-types':state=activate_project_types(state,**(payload or {}))
             elif args.command=='compact-history':state=atomic(state,'compact-history',lambda s:None)
