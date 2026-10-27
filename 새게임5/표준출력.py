@@ -87,6 +87,7 @@ def changes_text(record):
             line=' '.join(fill('faction_change',faction=esc(name),before=faction_score(c['faction_before'][name]),after=faction_score(c['faction_after'][name])) for name in (c['from'],c['to']))
         elif c['label']=='관직 파직':line=c['name']+' '+c['office']+' 파직 · 후임 미정'
         elif c['label']=='특별조사단 설치':line=c['name']+' 설치'
+        elif c['label']=='군사 자산 인수':line='군사 자산 '+c['name']+' '+str(c['amount'])+' 인수 · 계획량 ×'+str(c['multiplier'])+' · 연간 유지비 '+g.format_score(c['annual_upkeep'])+' · '+('운용 가능' if c['service_ready'] else '운용 인력·여건 확보 대기')
         elif c['label']=='장기 착수':line='장기 착수 · 현금 '+g.format_score(c['paid'])+' · '+str(c['duration'])+'분기'
         elif c['label']=='시설 보정치 등록':line='시설 보정치 '+c['name']+' · '+c['field_name']+' '+f'{c["modifier"]:+d}'
         elif c['label']=='착수 지연·재판정 없음':line=quarter_label(c['due'])+' 자동 착수 예정 · 성장률 보상 없음'
@@ -154,6 +155,13 @@ def event_block(s,event):
                 effect+=' · 파벌 이전 성공2/대성공2×D2/초성공2×D3, 실패 역방향·기본 이전 대체'
         if c['disclosure'].get('attitude'):effect+=' · '+esc(c['disclosure']['attitude'])
         effect+='<br>'+fill('critical_experience',success=esc(c['component_spec']['success_name']),failure=esc(c['component_spec']['failure_name']))
+        military=c.get('project_spec',{}).get('military_asset')
+        if military:
+            effect+='<br>계획 수량 '+str(military['quantity'])+' · 완료 성공 ×1 / 대성공·초성공 ×2 · 실패 1/2/3분기 지연 후 기본량 인수 · 초성공 출처 역량 +1'
+            effect+='<br>병종·선형·기종: '+esc(military['model'])+' · 대당/인당 연간 유지비 '+g.format_score(military['unit_annual_upkeep'])
+            effect+='<br>기술: '+esc(military['technology_basis'])+' · 최대 2배 예산: '+esc(military['budget_basis'])+' · 운용: '+esc(military['service_basis'])
+            for resource in military['resources']:
+                effect+='<br>자원 '+esc(resource['id'])+' · 가용 '+str(resource['capacity'])+' · 단위 소요 '+str(resource['per_unit'])+' · '+esc(resource['basis'])
         component=c['component_spec']
         if 'success_category' in component or 'failure_category' in component:
             effect+='<br>등록 종류: 초성공 '+esc(generation_category.LABELS[component.get('success_category','experience')])+' / 초실패 '+esc(generation_category.LABELS[component.get('failure_category','experience')])

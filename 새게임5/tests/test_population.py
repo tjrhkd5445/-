@@ -43,9 +43,55 @@ class PopulationTests(unittest.TestCase):
         state=copy.deepcopy(self.s);next(iter(state['countries']['조선']['nodes'].values())).pop('population')
         with self.assertRaises(ValueError):self.e.valid_state(state)
 
-    def test_unconfirmed_calculations_stay_disabled(self):
+    def test_approved_calculations_enabled(self):
         rules=self.e.load('인구규칙.json')
-        self.assertFalse(any(rules[k] for k in ('growth_enabled','tax_enabled','mobilization_enabled')))
+        self.assertTrue(all(rules[k] for k in ('growth_enabled','tax_enabled','mobilization_enabled')))
         self.assertEqual(self.e.FINANCE.annual_tax(list(self.s['countries']['조선']['nodes'].values())),self.e.FINANCE.annual_tax(self.e.load('1836거점추정.json')['nodes']))
+
+    def test_tax_and_growth_calibration(self):
+        self.assertEqual(self.p.annual_tax(self.s),__import__('decimal').Decimal('14.384525'))
+        self.assertTrue(all(self.p.growth_rate(self.s,n)<=__import__('decimal').Decimal('1.5') for n in self.s['countries']['조선']['nodes'].values()))
+        ident=next(iter(self.s['countries']['조선']['nodes']));before=self.s['countries']['조선']['nodes'][ident]['population']
+        self.p.accrue(self.s)
+        with self.assertRaises(ValueError):self.p.accrue(self.s)
+        self.p.settle(self.s,1836)
+        self.assertGreater(self.s['countries']['조선']['nodes'][ident]['population'],before)
+        with self.assertRaises(ValueError):self.p.settle(self.s,1836)
+
+    def test_policy_expiry_conflict_and_no_retroactivity(self):
+        ident=next(iter(self.s['countries']['조선']['nodes']))
+        policy=dict(id='law',name='징병법',basis='사용자 확정',start_quarter=1,end_quarter=3,node_ids=[ident],parameters={'service_ratio':'0.02'})
+        self.p.add_policy(self.s,policy)
+        self.assertEqual(self.p.parameters(self.s,ident,0)['service_ratio'],__import__('decimal').Decimal('.01'))
+        self.assertEqual(self.p.parameters(self.s,ident,1)['service_ratio'],__import__('decimal').Decimal('.02'))
+        self.assertEqual(self.p.parameters(self.s,ident,3)['service_ratio'],__import__('decimal').Decimal('.01'))
+        with self.assertRaises(ValueError):self.p.add_policy(self.s,dict(policy,id='conflict'))
+        self.s['quarter_index']=2
+        with self.assertRaises(ValueError):self.p.add_policy(self.s,dict(policy,id='past'))
+
+    def test_population_reservation_and_reduced_cap(self):
+        ident=next(iter(self.s['countries']['조선']['nodes']))
+        available=self.p.available(self.s,ident)
+        self.p.reserve(self.s,'p',ident,available)
+        self.assertEqual(self.p.available(self.s,ident),0)
+        with self.assertRaises(ValueError):self.p.reserve(self.s,'p2',ident,1)
+        self.p.receive(self.s,'p',100)
+        self.assertEqual(self.s['population_calculation']['service_by_node'][ident],100)
+        self.assertEqual(self.s['countries']['조선']['nodes'][ident]['population'],250000)
+
+    def test_finance_settlement_uses_population_formula(self):
+        self.s['quarter_index']=1
+        expected=self.p.annual_tax(self.s)
+        after=self.e.begin_quarter(self.s)
+        self.assertEqual(after['settlements'][-1]['gross'],expected)
+        self.assertEqual(after['quarter_index'],1)
+
+    def test_repeal_restores_default(self):
+        ident=next(iter(self.s['countries']['조선']['nodes']))
+        self.p.add_policy(self.s,dict(id='law',name='법',basis='승인',start_quarter=0,end_quarter=None,node_ids=[],parameters={'service_ratio':'.02'}))
+        self.s['quarter_index']=1
+        self.p.end_policy(self.s,'law')
+        self.assertEqual(self.p.parameters(self.s,ident)['service_ratio'],__import__('decimal').Decimal('.01'))
+        self.assertEqual(self.p.parameters(self.s,ident,0)['service_ratio'],__import__('decimal').Decimal('.02'))
 
 if __name__=='__main__':unittest.main()
