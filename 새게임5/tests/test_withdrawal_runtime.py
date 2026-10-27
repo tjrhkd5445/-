@@ -67,12 +67,12 @@ class WithdrawalRuntimeTests(unittest.TestCase):
         effect=next(x for x in out['effects'] if x['source_id']==event['choices'][0]['policy_id'])
         expected=Decimal(self.e.GROWTH.RULE['fields']['교육']['성공'])*Decimal('0.75')
         self.assertEqual(Decimal(effect['annual_pp']),expected)
-    def test_new_cooperation_principle_does_not_enable_unimplemented_candidates(self):
+    def test_new_cooperation_principle_has_explicit_successful_completion_route(self):
         rule=self.d.RULE['cooperation_lifecycle']
         self.assertEqual(rule['formation_basis'],'actual_executed_choice_after_resolution')
         self.assertEqual(rule['project_start'],'promise_only')
         self.assertEqual(set(rule['project_success_grades']),set(self.e.SUCCESS))
-        self.assertTrue(all(c['resolution_status']=='pending' for c in self.d.RULE['candidates'] if c['id'] in rule['candidate_ids']))
+        self.assertTrue(all(c['resolution_status']=='confirmed' for c in self.d.RULE['candidates'] if c['id'] in rule['candidate_ids']))
     def test_each_notice_changes_only_explicit_target(self):
         for candidate,field,expected in [('representative_recall','representative_present',False),('trade_stop','trade_active',False),('withdraw_cooperation','cooperations',None)]:
             with self.subTest(candidate=candidate):

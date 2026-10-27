@@ -5,14 +5,14 @@ import copy
 def bonus(s,c,e):
     fid=c['component_spec']['field_id'];country=c['basis']['country']
     e.require(country=='조선','착수 역량 국가는 조선')
-    fields={fid};parts={s['field_capacities'][country][str(fid)]['name']+' 역량':s['field_capacities'][country][str(fid)]['total']};excluded=[]
+    fields={fid};parts={e.dependency('인물분야').capacity(s,country,fid)['name']+' 역량':e.dependency('인물분야').capacity(s,country,fid)['total']};excluded=[]
     requests={r['id']:r for r in s.get('capacity_requests',[])};seen=set()
     for review in c['basis'].get('capacity_reviews',[]):
         field=review['field_id'];request=requests.get(review.get('request_id'))
-        e.require(field not in seen and field in e.LINKS.FIELDS and type(review.get('applies')) is bool,'착수 요청 역량 중복/형식 오류');seen.add(field)
+        e.require(field not in seen and field in e.LINKS.ALL_FIELDS and type(review.get('applies')) is bool,'착수 요청 역량 중복/형식 오류');seen.add(field)
         e.require(request is not None and request['field_id']==field and request['country']==country and request['policy_id']==c['policy_id'] and e.text(request.get('player_text')) and e.text(review.get('reason')),'사용자 명시 요청과 역량 검토 근거 필요')
         if field==fid:continue
-        row=s['field_capacities'][country][str(field)]
+        row=e.dependency('인물분야').capacity(s,country,field)
         if review['applies']:parts[row['name']+' 역량']=row['total'];fields.add(field)
         else:excluded.append(row['name']+' 역량: '+review['reason'])
     return {'parts':parts,'total':sum(parts.values()),'excluded':excluded,'source_field_id':fid,

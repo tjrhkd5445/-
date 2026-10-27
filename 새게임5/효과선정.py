@@ -90,7 +90,7 @@ def validate_choice(choice,event):
         spec=choice.get('project_spec',{});item=spec.get('facility_capacity',{})
         require(choice['mode']=='project' and spec.get('project_type')=='construction','시설은 장기 구축형 필요')
         require(bool(choice['growth_targets']) and len(choice['growth_targets'])==1,'시설은 직접 성장 대상 하나 필요')
-        require(item.get('kind')=='facility' and item.get('country')=='조선' and type(item.get('field_id')) is int and 1<=item['field_id']<=32 and type(item.get('modifier')) is int and item['modifier']>0 and nonempty(item.get('name')) and nonempty(item.get('field_name')),'시설 귀속 역량·양수 보정·이름 사전 공개 필요')
+        require(item.get('kind')=='facility' and item.get('country')=='조선' and type(item.get('field_id')) is int and (1<=item['field_id']<=32 or 101<=item['field_id']<=143) and type(item.get('modifier')) is int and item['modifier']>0 and nonempty(item.get('name')) and nonempty(item.get('field_name')),'시설 귀속 역량·양수 보정·이름 사전 공개 필요')
         require(all(nonempty(spec.get(k)) for k in ('facility_location','facility_scale','facility_technology','facility_operation')),'시설 입지·규모·기술·운영비와 운영 조건 공개 필요')
         require(not any(e['kind'] in ('cash','finance_rule') for e in effects) and 'public_facility' not in spec,'시설 기본 효과는 역량+성장이며 수익 중복 지급 금지')
         present.discard('growth');present.add('facility')
@@ -109,8 +109,8 @@ def validate_choice(choice,event):
         present.add('diplomatic_attitude')
     if kinds=={'dedicated'}:
         require(nonempty(review.get('dedicated_basis')),'전용 효과는 기존 처리 경로와 제한 근거 필요')
-        require(all(e['kind'] in ('dismissal','investigation_unit','score') for e in effects),'전용 경로로 공통 보상 검수를 우회할 수 없음')
-        require(any(e['kind'] in ('dismissal','investigation_unit','score') for e in all_effects) or 'public_facility' in choice.get('project_spec',{}),'전용 효과의 실제 지원 경로 필요')
+        require(all(e['kind'] in ('dismissal','investigation_unit','score','register_attitude') for e in effects),'전용 경로로 공통 보상 검수를 우회할 수 없음')
+        require(any(e['kind'] in ('dismissal','investigation_unit','score','register_attitude') for e in all_effects) or 'public_facility' in choice.get('project_spec',{}),'전용 효과의 실제 지원 경로 필요')
     else:
         require(kinds==present,'선정 효과와 실제 지급 경로 불일치·자동 효과를 별도 보상으로 중복 지정 금지')
         require(all(e['kind'] in ('cash','finance_rule','retire_negative_modifier','attitude') for e in effects),'전용 효과/외국태도는 공통 보상으로 추가 금지')
