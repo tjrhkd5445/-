@@ -90,6 +90,7 @@ class ProjectTypesTests(unittest.TestCase):
         import test_standard_runtime as fixture
         s=fixture.open_planned(self.m.fresh_state('type-required'))
         event=fixture.event_payload(s,s['schedule'][0],project=True,cost=2)
+        for c in event['choices']:c['effect_review']={'primary':'growth','direct_result':'시험 성과','reason':'직접 개선','nonduplication':'중복 없음'}
         for value in (None,'unknown'):
             candidate=copy.deepcopy(event)
             candidate['choices'][0]['project_spec']['project_type']=value

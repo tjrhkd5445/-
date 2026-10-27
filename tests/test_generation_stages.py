@@ -7,9 +7,14 @@ w=e.dependency('사건생성절차')
 api=SimpleNamespace(**vars(e))
 
 class GenerationStages(unittest.TestCase):
+    def core(self,s,sid):
+        rows={k:{'eligible':k=='growth','reason':'검증용 성장 기회만 가능한 상태'} for k in w.OPPORTUNITY['weights']}
+        return w.draw_opportunity(s,{'slot_id':sid,'reviews':rows},api)
     def planned(self):
         s=e.begin_quarter(e.fresh_state('new-generation-test'))
-        return e.plan_quarter(s,reviews(s))
+        s=e.plan_quarter(s,reviews(s))
+        for slot in list(s['schedule']):s=self.core(s,slot['id'])
+        return s
     def frozen(self):
         s=self.planned();slot=s['schedule'][0]
         actor={'actor':'현장 담당자','interest':'원활한 운영','demand':'책임 구분','action':'운영 조건 협의 요청'}
@@ -19,16 +24,26 @@ class GenerationStages(unittest.TestCase):
         return s,slot['id']
     def ready(self):
         s,sid=self.frozen();return w.draw_responses(s,{'slot_id':sid},api),sid
-    def test_pools_and_independent_types(self):
-        kinds=set()
+    def test_weighted_draw_candidates_and_no_redraw(self):
+        seen=set()
         for n in range(60):
-            for kind in ('regional','central'):
-                slot=w.initial_slot(str(n),0,'test',kind,False)
-                self.assertEqual(len(slot['field_ids']),1)
-                self.assertIn(slot['primary_field_id'],w.GENERAL if kind=='regional' else w.CENTRAL)
-                self.assertNotEqual(slot['primary_field_id'],31);kinds.add(slot['drawn_type'])
-                self.assertEqual(slot,w.initial_slot(str(n),0,'test',kind,False))
-        self.assertEqual(kinds,{'policy_competition','actual_opposition'})
+            s=e.begin_quarter(e.fresh_state(str(n)));s=e.plan_quarter(s,reviews(s));sid=s['schedule'][0]['id']
+            self.assertEqual(s['schedule'][0]['generation_stage'],'awaiting_opportunity')
+            s=self.core(s,sid);slot=s['schedule'][0];seen.add(slot['drawn_type'])
+            self.assertIn(slot['primary_field_id'],w.OPPORTUNITY['growth_links'][slot['core_target']])
+            self.assertEqual(slot['opportunity_weights'],{'growth':50})
+            with self.assertRaises(ValueError):self.core(s,sid)
+        self.assertEqual(seen,{'policy_competition','actual_opposition'})
+    def test_all_six_weights_and_targets(self):
+        seen=set()
+        for n in range(150):
+            s=e.begin_quarter(e.fresh_state(str(n)));s=e.plan_quarter(s,reviews(s));sid=s['schedule'][0]['id']
+            rows={k:{'eligible':True,'reason':'실행 가능 근거','target':'일본' if k=='diplomatic_attitude' else '구체적인 시험 대상','field_ids':w.OPPORTUNITY['effect_links'].get(k,[]),'contact_basis':'기존 연락'} for k in w.OPPORTUNITY['weights']}
+            out=w.draw_opportunity(s,{'slot_id':sid,'reviews':rows},api);slot=out['schedule'][0]
+            self.assertEqual(slot['opportunity_weights'],w.OPPORTUNITY['weights']);seen.add(slot['core_effect'])
+            self.assertEqual(out['cash'],s['cash']);self.assertEqual(out['projects'],s['projects'])
+        self.assertEqual(seen,set(w.OPPORTUNITY['weights']))
+
     def test_order_no_redraw_and_no_game_effects(self):
         s=self.planned();sid=s['schedule'][0]['id'];before=copy.deepcopy(s)
         with self.assertRaises(ValueError):w.draw_responses(s,{'slot_id':sid},api)
@@ -42,8 +57,14 @@ class GenerationStages(unittest.TestCase):
     def payload(self,s):
         slot=s['schedule'][0];p=event_payload(s,slot)
         for k in ('type','field_ids','reporter_id','situation','situation_hash','speech','stakeholder_review'):p.pop(k)
-        for c,fid in zip(p['choices'],slot['field_ids']):c['component_spec']['field_id']=fid
+        for c,fid in zip(p['choices'],slot['field_ids']):
+            c['component_spec']['field_id']=fid
+            c['response']['action']='시험 대응 '+str(c['number'])
+            c['effect_review']={'primary':'growth','direct_result':'시험 성과','reason':'직접 개선','nonduplication':'중복 없음'}
         p['choices'][0]['proposer_id']=slot['reporter_id']
+        target=p['choices'][0]['growth_targets'][0];target['score']=slot['core_target']
+        if slot['kind']=='central':target.update(scope='central',node_id=None)
+        p['opponent'].update(faction='왕권파',faction_basis_reason='시험 기반')
         p['opponent']['name']=slot['situation']['stakeholders'][0]['actor'];p['opponent'].pop('action')
         if slot['drawn_type']=='policy_competition':
             for c in p['choices']:
@@ -73,7 +94,7 @@ class GenerationStages(unittest.TestCase):
         seen=set()
         for n in range(20):
             s=e.begin_quarter(e.fresh_state(str(n)));s=e.plan_quarter(s,reviews(s))
-            slot=s['schedule'][0]
+            s=self.core(s,s['schedule'][0]['id']);slot=s['schedule'][0]
             if slot['drawn_type'] in seen:continue
             actor={'actor':'현장 담당자','interest':'담당 업무','demand':'운영 조건 조정','action':'인수 조건 협의 요청'}
             situation={'problem':'담당자들이 운영 조건 조정을 요청하였사옵니다.','context_basis':'기존 인수 업무','fact_status':'검증용 가상 상황','stakes':'인수 지연','stakeholders':[actor]}

@@ -82,6 +82,9 @@ def start(s,p,e):
     e.require(p['status']=='awaiting_start' and p['auto_start_quarter']<=s['quarter_index'],'착수 대기 분기 오류')
     cost=e.num(p['reserved_cash']);e.require(e.num(s['cash'])>=cost,'예약 착수비 부족')
     s['cash']=e.num(s['cash'])-cost;p['paid']=cost;p['reserved_cash']=0;p['status']='active';p['started']=s['quarter_index'];p['due']=p['started']+p['duration']
+    if p['choice']['project_spec'].get('facility_capacity'):
+        item=copy.deepcopy(p['choice']['project_spec']['facility_capacity']);item['id']=p['id']+':facility-capacity'
+        s.setdefault('facility_modifier_reservations',[]).append({'project_id':p['id'],'status':'pending','modifier':item})
     if p['choice']['project_spec'].get('scope_review_offset') is not None:
         s.setdefault('followups',[]).append({'id':p['id']+':scope-review','kind':'scope_review','title':p['title']+' 조사 후 범위·토지 비용 재확정','due':p['started']+p['choice']['project_spec']['scope_review_offset'],'status':'pending','source_event':p['source_event'],'summary':'수심·지반 검증과 토지 비용을 확인하고 본공사 범위를 사용자와 별도 확정한다.'})
 
