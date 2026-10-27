@@ -145,7 +145,10 @@ class EffectSelectionTests(unittest.TestCase):
         second.update(growth_targets=[],effect_review=review('cash',cash_source='별도 회수금',cash_not_already_counted=True))
         for g in self.m.SUCCESS:second['effects_by_grade'][g]=[{'kind':'cash','delta':3,'reason':'별도 회수금'}]
         self.m.roll=lambda state,key,sides:1 if key.endswith(':faction') or key.endswith(':choice:1') else 10
-        s=self.m.publish_event(self.s,e);out=self.m.resolve_event(s,e['id'],1);r=out['results'][-1]
+        s=self.m.publish_event(self.s,e);stored=s['events'][e['id']];stored.pop('numbered_policy');stored.pop('baseline_bonus')
+        stored['choices'][0]['execution_by_grade']=copy.deepcopy(e['choices'][0]['execution_by_grade'])
+        stored['disclosure_hash']=self.m.digest({k:v for k,v in stored.items() if k not in ('status','disclosure_hash')})
+        out=self.m.resolve_event(s,e['id'],1);r=out['results'][-1]
         self.assertNotIn(r['grade'],self.m.SUCCESS);self.assertNotEqual(r['adopted'],1)
         transfer=next(x for x in r['changes'] if x['label']=='파벌 이전')
         self.assertEqual(transfer['amount'],2)
