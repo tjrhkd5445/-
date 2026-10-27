@@ -1084,6 +1084,10 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
                 'bonuses':reported_bonus,'opponent_bonuses':opponent_bonus,
                 'competition_capacity_rule':'baseline-source-v1' if numbered else 'selected-only-v1' if event['type']=='policy_competition' else None,
                 'cash_before':before_cash,'cash_after':s['cash'],'extra_budget':extra_budget,'extra_budget_cost':budget_cost,'changes':changes,'deferred':deferred}
+        if outcome in SUCCESS and load('중앙성장규칙.json').get('royal_success_flat_bonus',False):
+            scores=s['countries']['조선']['central'];before=num(scores['왕권'])
+            scores['왕권']=before+1
+            changes.append({'label':'직접 선택안 성공 왕권','before':before,'after':scores['왕권']})
         event['status']='resolved';s['results'].append(record)
     return atomic(state,'resolve:'+event_id,action)
 
