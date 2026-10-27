@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "후보·필수조건 확정, 후보별 결과·재발기간은 미확정",
+  "status": "후보·필수조건·판정 유형 확정. 전쟁 후보 실패 이하 자동개전 확정. 기타 결과·재발기간·전쟁 실행 연결 대기",
   "bands": [
     {
       "id": "rupture",
@@ -58,10 +58,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "force_demonstration",
@@ -82,14 +83,15 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "war_outbreak",
-      "name": "전쟁 발발",
+      "name": "전쟁 위기 대응 논의",
       "bands": [
         "rupture"
       ],
@@ -110,10 +112,27 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
-      "state_effects": null,
-      "cooldown_quarters": null
+      "state_effects": {
+        "war_transition": {
+          "status": "confirmed",
+          "trigger_grades": [
+            "실패",
+            "대실패",
+            "초실패"
+          ],
+          "effect": "automatic_war_start",
+          "opponent": "selected_country",
+          "on_success": "no_automatic_war_start",
+          "execution_rule": "기존 전쟁 규칙",
+          "runtime_status": "pending_war_engine_connection"
+        }
+      },
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed",
+      "state_effects_status": "confirmed",
+      "runtime_block": "자동개전·전쟁 상태 등록·전투·전비의 전용 처리 연결 전 편성 활성화 금지"
     },
     {
       "id": "formal_protest",
@@ -129,10 +148,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "representative_recall",
@@ -153,10 +173,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "sever_relations",
@@ -181,10 +202,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "trade_stop",
@@ -205,10 +227,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "withdraw_cooperation",
@@ -229,10 +252,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "explanation",
@@ -248,10 +272,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "compensation",
@@ -272,10 +297,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "trade_restriction",
@@ -296,10 +322,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "renegotiate",
@@ -320,10 +347,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "routine_talks",
@@ -339,10 +367,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "trade_agreement",
@@ -358,10 +387,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "legation_offer",
@@ -383,10 +413,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "agreement_renewal",
@@ -407,10 +438,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "dispute_mediation",
@@ -431,10 +463,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "friendly_mission",
@@ -450,10 +483,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "advisor_offer",
@@ -478,10 +512,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "education_exchange",
@@ -502,10 +537,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "investment",
@@ -528,10 +564,11 @@
         "facility"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "disaster_relief",
@@ -557,10 +594,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "alliance_offer",
@@ -582,10 +620,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "nonaggression",
@@ -607,10 +646,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "expand_cooperation",
@@ -631,10 +671,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "joint_position",
@@ -655,10 +696,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "allied_assistance",
@@ -684,10 +726,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "first_contact",
@@ -713,10 +756,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     },
     {
       "id": "reopen_talks",
@@ -740,10 +784,11 @@
         "diplomatic_attitude"
       ],
       "resolution_status": "pending",
-      "judgment_type": null,
+      "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null
+      "cooldown_quarters": null,
+      "judgment_status": "confirmed"
     }
   ]
 }
