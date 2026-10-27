@@ -11,15 +11,16 @@ class CentralGrowthTests(unittest.TestCase):
     def finish(self,s,first=False):
         for i,slot in enumerate(s['schedule']):
             p=event_payload(s,slot,cost=1 if first and i==0 else 0)
-            for c in p['choices']:c['growth_targets']=[]
             if first and i==0:p['choices'][0]['growth_targets']=[{'country':'조선','scope':'central','score':'외교','reason':'외교 인력 교육'}]
             s=e.publish_event(s,p);s=e.resolve_event(s,p['id'],1)
         return s
 
     def test_full_year_partial_policy_effect_and_no_country_node_double_count(self):
         s=e.fresh_state('central')
-        for q in range(4):
-            s=open_planned(s);s=self.finish(s,first=q==0);s=e.close_quarter(s)
+        from unittest.mock import patch
+        with patch.object(e,'apply_royal_outcome'):
+            for q in range(4):
+                s=open_planned(s);s=self.finish(s,first=q==0);s=e.close_quarter(s)
         self.assertEqual(s['countries']['조선']['central']['외교'],160)
         pp=sum((e.num(x['annual_pp']) for x in s['effects'] if x.get('scope')=='central'),D(0))
         self.assertNotEqual(pp,0)

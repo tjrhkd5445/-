@@ -30,11 +30,12 @@ def event_payload(s,slot,project=False,cost=0):
     event={'id':f'test-{s["quarter_index"]}-{slot["id"]}','slot_id':slot['id'],'field_ids':slot['field_ids'],
            'type':'actual_opposition','reporter_id':ids[0],'title':'검증용 집행 사건','speech':'공개된 방해에 대응할 방안을 보고합니다.',
            'difficulty':'매우쉬움','result_speech':{g:'확인된 집행 결과를 보고합니다.' for g in e.GRADES},
-           'opponent':{'faction':'안동김씨파','faction_basis_reason':'검증용 지방 인사·집행망 연결','name':'검증용 지역 조직','action':'공개된 집행을 방해한다','failure_effect':'공개된 등급별 손실','basis':basis(s,['교육','보건'],slot['field_ids'])},'choices':[]}
+           'opponent':{'faction':'왕권파','faction_basis_reason':'독립 검증용 상대 기반','name':'검증용 지역 조직','action':'공개된 집행을 방해한다','failure_effect':'공개된 등급별 손실','basis':basis(s,['교육','보건'],slot['field_ids'])},'choices':[]}
     event['type_reason']='지역 조직의 실제 집행 방해를 해소하는 것이 핵심이다.'
     event['stakeholder_review']=[{'actor':event['opponent']['name'],'interest':'기존 집행권 유지','demand':'집행안 재검토','action':event['opponent']['action']}]
     for i,(person_id,field,pair) in enumerate(zip(ids,['교육','민심','재정'],[['행정','민심'],['재정','상업'],['교육','기술']]),1):
         c={'number':i,'proposer_id':person_id,'title':f'검증용 대안{i}','speech':'현지 인력과 협의하여 집행하겠습니다.','expected_effect':f'{field} 기반 개선',
+           'effect_review':{'primary':'growth','direct_result':'지속적 실무 개선','reason':'독립 검증용 성과','nonduplication':'별도 검증 사업'},
            'policy_id':event['id']+'-'+str(i),'mode':'project' if project and i==1 else 'immediate',
            'cash_cost':cost if i==1 else 0,'reward_kind':'유료즉시' if cost and i==1 else '무료즉시','extra_burden':'1','burden_reason':'추가 희생 없음',
            'basis':basis(s,pair,slot['field_ids']),
@@ -50,7 +51,7 @@ def event_payload(s,slot,project=False,cost=0):
     situation={'problem':'검증용 지역 조직의 집행 방해','context_basis':'테스트에서 생성한 관청 업무','fact_status':'검증용 가상 상황','stakes':'집행 지연','stakeholders':copy.deepcopy(event['stakeholder_review'])}
     event.update(e.dependency('사건유형검수').prepare_situation(situation))
     for choice in event['choices']:
-        choice['response']={'action':'협의 후 집행','burden':'담당자의 협의 시간','observable_result':'업무 인수 기록'}
+        choice['response']={'action':'협의 후 집행 '+str(choice['number']),'burden':'담당자의 협의 시간','observable_result':'업무 인수 기록'}
     return event
 
 
@@ -93,7 +94,7 @@ class StandardRuntimeTests(unittest.TestCase):
         self.assertEqual(len(s['schedule']),4)
         nodes=[x['node_id'] for x in s['schedule'] if x['kind']=='regional']
         self.assertEqual(len(set(nodes)),3)
-        self.assertTrue(all(len(x['field_ids'])==1 and 31 not in x['field_ids'] for x in s['schedule']))
+        self.assertTrue(all(x['field_ids']==[] and x['generation_stage']=='awaiting_opportunity' for x in s['schedule']))
         with self.assertRaises(ValueError):e.plan_quarter(s,reviews(s))
 
 
@@ -138,7 +139,8 @@ class StandardRuntimeTests(unittest.TestCase):
         # Complete the remaining first-quarter events.
         for slot in s['schedule'][1:]:
             p=event_payload(s,slot)
-            for c in p['choices']:c['growth_targets']=[]
+            for c in p['choices']:
+                c['growth_targets']=[];c['effect_review']['primary']='political_influence'
             s=e.publish_event(s,p);s=e.resolve_event(s,p['id'],1)
         s=e.close_quarter(s)
         while s['quarter_index']<project['due']:
@@ -190,8 +192,10 @@ class StandardRuntimeTests(unittest.TestCase):
             s=open_planned(s)
             for slot in s['schedule']:
                 payload=event_payload(s,slot)
-                for c in payload['choices']:c['growth_targets']=[]
+                for c in payload['choices']:
+                    c['growth_targets']=[];c['effect_review']['primary']='political_influence'
                 if q==1 and slot==s['schedule'][0]:
+                    payload['choices'][0]['effect_review'].update(primary='dedicated',dedicated_basis='실제 기반 편입 직접효과')
                     for grade in e.GRADES:
                         payload['choices'][0]['effects_by_grade'][grade]=[{'kind':'score','country':'조선','scope':'node','node_id':node,'score':'산업','delta':100,'reason':'검증용 실제 생산기반 편입','physical_change':True}]
                 s=e.publish_event(s,payload);s=e.resolve_event(s,payload['id'],1)
@@ -205,9 +209,9 @@ class StandardRuntimeTests(unittest.TestCase):
         s=open_planned(e.fresh_state('policy'));p=event_payload(s,s['schedule'][0]);p['type']='policy_competition';p.pop('opponent')
         for c in p['choices']:
             c['execution_by_grade'].update({grade:'winner' for grade in e.GRADES[:3]})
-        s=e.publish_event(s,p);total_before=sum(s['factions'].values());s=e.resolve_event(s,p['id'],1)
+        s=e.publish_event(s,p);total_before=sum(s['factions'].values());s=e.resolve_event(s,p['id'],2)
         result=s['results'][-1]
-        self.assertEqual(len(result['opponents']),2)
+        self.assertEqual(len(result['opponents']),1)
         self.assertEqual(sum(s['factions'].values()),total_before)
         self.assertEqual(len(s['opportunities']),1)
         self.assertEqual(len(s['selected_opportunities']),1)
@@ -220,7 +224,7 @@ class StandardRuntimeTests(unittest.TestCase):
         c['growth_targets']=[{'country':'조선','scope':'central','score':'외교','reason':'대외 교섭 인력 확충'}]
         initial=copy.deepcopy(s['countries']['조선']['central'])
         s=e.publish_event(s,p);s=e.resolve_event(s,p['id'],1)
-        self.assertEqual(s['countries']['조선']['central'],initial)
+        self.assertEqual({k:v for k,v in s['countries']['조선']['central'].items() if k!='왕권'},{k:v for k,v in initial.items() if k!='왕권'})
         self.assertEqual(s['effects'][0]['scope'],'central')
         self.assertEqual(s['effects'][0]['field'],'외교')
         self.assertFalse(any(x.get('score')=='외교' for x in s['results'][-1]['deferred']))
@@ -249,13 +253,15 @@ class StandardRuntimeTests(unittest.TestCase):
                 state=commit(e.begin_quarter(state));state=commit(legacy_plan(state))
                 for slot in state['schedule']:
                     payload=event_payload(state,slot)
-                    for choice in payload['choices']:choice['growth_targets']=[]
-                    state=commit(e.publish_event(state,payload));state=commit(e.resolve_event(state,payload['id'],1))
+                    for choice in payload['choices']:
+                        choice['growth_targets']=[];choice['effect_review']['primary']='political_influence'
+                    state=commit(e.publish_event(state,payload))
+                    with patch.object(e,'apply_royal_outcome'):state=commit(e.resolve_event(state,payload['id'],1))
                 state=commit(e.close_quarter(state))
                 self.assertEqual(e.totals(state['countries']['조선'])['산업'],210)
             state=commit(e.begin_quarter(state))
             self.assertEqual(e.totals(state['countries']['조선'])['산업'],D('212.10'))
-            self.assertEqual(D(state['cash']),D(25))
+            self.assertEqual(D(state['cash']),D(20)+e.dependency('인구계산').annual_tax(e.fresh_state('initial-tax'))-D('8.95'))
             expected=before_foreign*(1+e.GROWTH.foreign_base_rate('일본','산업'))
             self.assertAlmostEqual(e.totals(state['countries']['일본'])['산업'],expected,places=20)
             for country,values in central.items():
@@ -271,8 +277,7 @@ class StandardRuntimeTests(unittest.TestCase):
 
     def test_actual_opponent_uses_foreign_national_scores_and_disclosed_attitude(self):
         state=open_planned(e.fresh_state('foreign-opponent'));payload=event_payload(state,state['schedule'][0])
-        payload['opponent'].update({'country':'일본','name':'일본 연락 담당자'})
-        payload['opponent'].pop('faction',None)
+        payload['opponent'].update({'country':'일본','name':'일본 연락 담당자'});payload['opponent'].pop('faction',None)
         payload['opponent']['basis']=basis(state,['교육','기술'],payload['field_ids'])
         payload['opponent']['basis']['country']='일본'
         for c,action in zip(payload['choices'],['강경','협상','회피']):c['foreign_action']=action

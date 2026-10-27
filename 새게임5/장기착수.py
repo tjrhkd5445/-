@@ -103,7 +103,7 @@ def resolve(state,event_id,choice_number,extra_budget,royal,e):
     def action(s):
         event=s['events'][event_id]
         e.require(s['phase']=='open' and event['quarter']==s['quarter_index'] and event['status']=='published','착수안 미공개/이미 판정/다른 분기')
-        e.require(event['rules_hash']==e.rules_hash() and event['disclosure_hash']==e.digest({k:v for k,v in event.items() if k not in ('status','disclosure_hash')}),'공개 착수안 변경·재검수 필요')
+        e.require(e.compatible_rules_hash(event['rules_hash']) and event['disclosure_hash']==e.digest({k:v for k,v in event.items() if k not in ('status','disclosure_hash')}),'공개 착수안 변경·재검수 필요')
         e.require(type(choice_number) is int and choice_number==1 and type(extra_budget) is int and extra_budget==0 and type(royal) is bool,'D20 착수는 단일안·역량과 요청한 왕권만 적용(추가예산 없음)')
         c=event['choices'][0];max_cash=max(terms(c,g,e)[2] for g in e.GRADES)
         e.require(e.num(s['cash'])-reserved(s,e)>=max_cash,'기본 착수비 예약 재원 부족')
@@ -124,6 +124,7 @@ def resolve(state,event_id,choice_number,extra_budget,royal,e):
         if delay:changes.append({'label':'착수 지연·재판정 없음','due':p['auto_start_quarter']})
         else:start(s,p,e);changes.append({'label':'장기 착수','project_id':pid,'paid':p['paid'],'duration':p['duration'],'due':p['due']})
         e.register_component(s,c,grade,event_id,changes)
+        e.apply_royal_outcome(s,grade,changes)
         s['selected_opportunities'].append({'event_id':event_id,'quarter':s['quarter_index'],'stage':'start','targets':copy.deepcopy(c['growth_targets'])})
         s['results'].append({'id':event_id,'kind':'project_start','quarter':s['quarter_index'],'title':event['title'],
             'reporter_id':event['reporter_id'],'speech':event['result_speech'][grade],'grade':grade,'die':die,'bonus':b,'final':final,'dc':event['start_dc'],'margin':margin,

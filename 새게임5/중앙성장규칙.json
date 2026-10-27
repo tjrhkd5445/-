@@ -22,11 +22,19 @@
   "settlement": "매년Q1직전연도유효기간·분기시작점수×유효연률/4누적",
   "multipliers": "성공계열에기존무료/유료/장기/추가희생/공개경제배율·실패계열확대없음",
   "royal_success_flat_bonus": true,
-  "royal_success_flat_bonus_rule": "직접선택안 최초판정 성공이상 원점수+1·감쇠없음·실패0·장기착수포함·자동정산/자동착수/완료제외·이후판정부터·소급없음",
+  "royal_success_flat_bonus_rule": "직접 선택 최초판정 성공이상 왕권+1·D10 실제대항/정책대항 패배−1·비대항/D20착수 실패0·원점수 하한0·감쇠없음·장기착수포함·자동정산/자동착수/완료제외·소급없음",
   "country_level_once": true,
   "air": "조선실제도입전0·최초조직점수별도·외국0기준CAGR계산금지·추후도입초기치/기준률별도",
   "foreign_rates_file": "외국중앙성장률.json",
   "direct_change": "실제조직/인력기반훼손·편입등사전공개효과만·물량과중복차감금지",
   "experience": "32분야역량±1과별도",
-  "activation": "현재분기부터·이전성과소급지급/기공개보상변경없음"
+  "activation": "현재분기부터·이전성과소급지급/기공개보상변경없음",
+  "royal_outcome": {
+    "version": 1,
+    "success": 1,
+    "opposed_failure": -1,
+    "nonopposed_failure": 0,
+    "minimum": 0,
+    "scope": "직접 선택 최초 판정·D10/D20착수·자동처리와완료제외"
+  }
 }

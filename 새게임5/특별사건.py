@@ -23,6 +23,9 @@ def attach_slots(state,slots):
             slots.append({'id':f"q{state['quarter_index']}-special-{request['id']}",'kind':'special','node_id':request['node_id'],
                           'field_ids':copy.deepcopy(request['field_ids']),'history_id':None,'special_request_id':request['id'],'requested_title':request['title']})
             request['status']='scheduled'
+            for draft in state.get('event_drafts',[]):
+                if draft.get('status')=='deferred' and draft['slot_id']==slots[-1]['id']:
+                    draft['status']='awaiting_player_free_action'
     return slots
 
 
@@ -30,7 +33,8 @@ def expected_slots(state):
     slots=state['schedule'];ordinary=[r for r in slots if r['kind'] in ('regional','central')]
     if len(ordinary)!=4 or sum(r['kind']=='regional' for r in ordinary)!=3 or sum(r['kind']=='central' for r in ordinary)!=1:
         raise ValueError('일반3거점+1중앙 편성 불일치')
-    extras=[r for r in slots if r['kind']=='special']
+    extras=[r for r in slots if r['kind']=='special' and not r.get('disposition')]
+    slots=[r for r in slots if not r.get('disposition')]
     requests={r['id']:r for r in state.get('special_events',[]) if r['quarter']==state['quarter_index'] and r['status']=='scheduled'}
     if len(slots)!=4+len(extras) or len(extras)!=len(requests):raise ValueError('특별 슬롯/예약 불일치')
     seen=set()

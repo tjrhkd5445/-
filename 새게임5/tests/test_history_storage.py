@@ -1,3 +1,6 @@
+import sys
+sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parents[2]/'tests'))
+import isolated_game_fixtures as isolated
 import copy
 import importlib.util
 import json
@@ -14,7 +17,7 @@ def module(name):
 class HistoryStorageTests(unittest.TestCase):
     def setUp(self):
         self.engine=module('표준운영');self.storage=module('기록보관')
-        self.state=json.loads(self.engine.canonical(self.engine.fresh_state('history-storage-test')))
+        self.state=isolated.end_of_year(self.engine)
 
     def test_roundtrip_no_mechanical_changes_and_no_archive_reads(self):
         with tempfile.TemporaryDirectory() as td:
@@ -45,7 +48,7 @@ class HistoryStorageTests(unittest.TestCase):
 
     def test_yearly_growth_identical_after_compaction(self):
         # 현재 Q4를 닫는 검증용 복사본이며 실제 게임은 진행하지 않는다.
-        if self.state['quarter_index']!=3:self.skipTest('1836Q4 fixture')
+        self.assertEqual(self.state['quarter_index'],3)
         a=copy.deepcopy(self.state)
         # 예약 변경 후 남은 구 슬롯 위치는 복제한 검증 상태에서 정합화한다.
         reservations={r['id']:r for r in a.get('special_events',[])}

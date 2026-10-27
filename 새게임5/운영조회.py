@@ -15,6 +15,7 @@ def context(state):
 
 
 def bonus_view(state,bonus,country='조선'):
+    if bonus is None:return None
     parts=dict(bonus['parts']);automatic=set(bonus.get('automatic_modifier_ids',[]))
     keys=[key for key in parts if any(key.endswith(' ['+ident+']') for ident in automatic)]
     if keys:

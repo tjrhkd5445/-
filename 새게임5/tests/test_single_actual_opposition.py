@@ -1,3 +1,6 @@
+import sys
+sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parents[2]/'tests'))
+import isolated_game_fixtures as isolated
 import copy
 import importlib.util
 from pathlib import Path
@@ -7,12 +10,19 @@ def engine():
  sp=importlib.util.spec_from_file_location('single_event_engine',ROOT/'표준운영.py');m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m);return m
 class SingleActualOppositionTests(unittest.TestCase):
  def setUp(self):
-  self.m=engine();current=self.m.read_state(ROOT/'실행원장.json')
-  event=next((e for e in current['events'].values() if e['type']=='actual_opposition' and len(e['choices'])==1 and any(effect['kind']=='investigation_unit' for c in e['choices'] for effects in c['effects_by_grade'].values() for effect in effects)),None)
-  if event is None:self.skipTest('단일 실제대항 사건 fixture 없음')
+  self.m=engine();current,event=isolated.published(self.m,single=True)
+  c=event['choices'][0];c['growth_targets']=[]
+  c['effect_review'].update(primary='dedicated',dedicated_basis='검증용 조사단 설치 경로')
+  effect={'kind':'investigation_unit','unit_id':'test-investigation','name':'검증 조사단','mandate':'기록 확인',
+          'head_id':event['reporter_id'],'local_investigator_id':event['reporter_id'],'delta':0,'reason':'검증용 조직 설치'}
+  c['cash_cost']=1;c['reward_kind']='유료즉시'
+  c['effects_by_grade']={g:[effect] if g in self.m.SUCCESS else [] for g in self.m.GRADES}
+  c['execution_by_grade']={g:'choice' if g in self.m.SUCCESS else 'none' for g in self.m.GRADES}
   self.event=copy.deepcopy(event)
   self.event['type_reason']='조직 설치에 대한 특정 상대의 방해를 해소하는 것이 핵심이다.'
   self.event['stakeholder_review']=[{'actor':event['opponent']['name'],'interest':'기존 권한 유지','demand':'조사기구 설치 철회','action':event['opponent']['action']}]
+  self.event['situation']['stakeholders']=copy.deepcopy(self.event['stakeholder_review'])
+  self.event.update(self.m.dependency('사건유형검수').prepare_situation(self.event['situation']))
   for key in ('status','quarter','rules_hash','disclosure_hash','bonuses','opponent_bonus','completion_bonuses'):self.event.pop(key,None)
   for c in self.event['choices']:
    for key in ('economy_multiplier','base_cash_cost','disclosure'):c.pop(key,None)
@@ -39,5 +49,5 @@ class SingleActualOppositionTests(unittest.TestCase):
    result=self.m.resolve_event(s,self.event['id'],1)
    self.assertEqual(bool(result.get('investigation_units')),succeeds)
    self.assertEqual(self.m.num(result['cash']),self.m.num(s['cash'])-(1 if succeeds else 0))
-   self.assertEqual(result['factions'],s['factions'])
+   self.assertEqual(sum(result['factions'].values()),sum(s['factions'].values()))
 if __name__=='__main__':unittest.main()

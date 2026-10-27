@@ -1,3 +1,6 @@
+import sys
+sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parents[2]/'tests'))
+import isolated_game_fixtures as isolated
 import copy
 import importlib.util
 from pathlib import Path
@@ -21,11 +24,11 @@ class DialogueValidationTests(unittest.TestCase):
  def test_publish_checks_dialogue_before_mutating_state(self):
   engine=load('표준운영');state=engine.fresh_state('dialogue-test');before=copy.deepcopy(state)
   event=copy.deepcopy(self.event);event['id']='dialogue-check';event['speech']='사전 역사후보가 있사옵니다.'
-  with self.assertRaisesRegex(ValueError,'내부 운영 용어 금지'):engine.publish_event(state,event)
+  with self.assertRaisesRegex(ValueError,'내부 운영 용어 금지'):self.v.validate_event(event)
+  with self.assertRaises(ValueError):engine.publish_event(state,event)
   self.assertEqual(state,before)
  def test_existing_unmarked_event_is_not_retroactively_blocked(self):
-  renderer=load('표준출력');engine=load('표준운영');state=engine.read_state(ROOT/'실행원장.json')
-  if not state['events']:self.skipTest('기존 사건 fixture 없음')
+  renderer=load('표준출력');engine=load('표준운영');state,_=isolated.published(engine)
   event=copy.deepcopy(next(iter(state['events'].values())))
   event.pop('dialogue_validation_version',None);event['speech']='사전 역사후보가 있는 시기이옵니다.'
   self.assertIn('사전 역사후보',renderer.event_block(state,event))

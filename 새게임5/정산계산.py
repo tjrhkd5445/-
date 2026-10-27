@@ -111,18 +111,27 @@ def war_quarter(*, cash, payment, personnel, ships, endurance,
     return dict(result, endurance_after=after, quarterly_loss=loss, result=outcome)
 
 
-def preview():
+def preview(*, population_calculation=True):
     settings = json.loads((ROOT / '시작설정.json').read_text())
     nodes = json.loads((ROOT / '1836거점추정.json').read_text())['nodes']
     army = settings['military_initialization']
-    gross = annual_tax(nodes)
+    if population_calculation:
+        spec=importlib.util.spec_from_file_location('finance_population_preview',ROOT/'인구계산.py')
+        population=importlib.util.module_from_spec(spec);spec.loader.exec_module(population)
+        state={'countries':{'조선':{'nodes':{n['id']:n for n in nodes}}},'quarter_index':0}
+        gross=population.annual_tax(state)
+    else:gross=annual_tax(nodes)
     upkeep = annual_upkeep(army['personnel'], settings['naval_classification']['initial_ship_counts'],
                            sum(n['scores']['행정'] for n in nodes))
-    return {'mode': '읽기 전용·실제 지급 없음', 'opening_cash': settings['treasury']['initial_cash'],
+    return {'mode': '읽기 전용·실제 지급 없음', 'tax_formula':'인구 기반 현행' if population_calculation else '구형 min 공식·인구계산 미활성 호환', 'opening_cash': settings['treasury']['initial_cash'],
             'annual_gross_tax': gross, 'annual_upkeep': upkeep, 'annual_net_income': gross-upkeep,
             'war_example': war_quarter(cash=20, payment='0.85', personnel=30000,
                                        ships={'슬루프': 40}, endurance=100)}
 
 
 if __name__ == '__main__':
-    print(json.dumps(preview(), ensure_ascii=False, indent=2, default=str))
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--legacy-tax',action='store_true',help='인구계산 미활성 기존 원장용 구식 초기 추정')
+    args=parser.parse_args()
+    print(json.dumps(preview(population_calculation=not args.legacy_tax), ensure_ascii=False, indent=2, default=str))

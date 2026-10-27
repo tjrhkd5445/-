@@ -33,6 +33,8 @@ class NumberedPolicyTests(unittest.TestCase):
         r=out['results'][-1]
         self.assertEqual(len(calls),1);self.assertEqual(r['dc'],17)
         self.assertIsNone(r['opponent']);self.assertEqual(r['opponents'],[])
+        inspected=self.e.dependency('운영조회').result_view(out,self.event['id'])
+        self.assertIsNone(inspected['result']['opponent_bonuses'])
         self.assertEqual(out['factions'],s['factions'])
         self.assertIn('DC 17',self.r.result_block(r,out))
         self.assertNotIn('상대 보정:',self.r.result_block(r,out))
@@ -109,5 +111,135 @@ class NumberedPolicyTests(unittest.TestCase):
         ev['disclosure_hash']=self.e.digest({k:v for k,v in ev.items() if k not in ('status','disclosure_hash')})
         with patch.object(self.e,'roll',return_value=5):out=self.e.resolve_event(s,self.event['id'],1)
         self.assertEqual(len(out['results'][-1]['opponents']),2)
+
+    def test_free_action_empty_draft_discloses_original_type(self):
+        draft=copy.deepcopy(self.event)
+        draft.update(free_action=True,choices=[],status='awaiting_player_free_action',quarter=self.s['quarter_index'])
+        self.s['event_drafts']=[draft]
+        text=self.r.render_report(self.s)
+        self.assertIn('실제 상대:** 없음',text)
+        self.assertIn('완성된 1번은 비대항 D10',text)
+        draft['type']='actual_opposition'
+        draft['opponent']={'name':'공개 상대','action':'자료 인계 거부','bonus_text':'국정 +8','failure_effect':'착수 저지'}
+        text=self.r.render_report(self.s)
+        for value in ('공개 상대','자료 인계 거부','국정 +8','착수 저지','공개 상대와 D10 대항'):
+            self.assertIn(value,text)
+
+    def prepare_v2(self):
+        slot=self.s['schedule'][0]
+        slot.update(kind='special',special_request_id='free-request')
+        self.s['special_events']=[{'id':'free-request','title':'자유행동 검증','quarter':self.s['quarter_index'],'status':'scheduled','node_id':slot['node_id'],'field_ids':slot['field_ids']}]
+        draft=copy.deepcopy(self.event);draft['choices']=[]
+        return self.e.prepare_free_action(self.s,draft)
+
+    def test_v2_creation_and_final_single_choice_resolve(self):
+        before=copy.deepcopy(self.s);state=self.prepare_v2()
+        self.assertEqual(state['events'],before['events'])
+        self.assertEqual(state['draws'],before['draws'])
+        self.assertEqual(state['cash'],before['cash'])
+        event=copy.deepcopy(self.event);event.update(free_action=True,free_action_version=2)
+        event['choices']=event['choices'][:1]
+        prepared=self.e.prepare_policy(state,event)
+        self.assertIn('추가 보정 확정',self.r.render_report(prepared))
+        published=self.e.publish_event(prepared,event)
+        with patch.object(self.e,'roll',return_value=10):out=self.e.resolve_event(published,event['id'],1)
+        self.assertIsNone(out['results'][-1]['opponent'])
+        self.assertEqual(out['factions'],published['factions'])
+
+    def test_v2_rejects_type_change_and_second_choice(self):
+        state=self.prepare_v2();event=copy.deepcopy(self.event)
+        event.update(free_action=True,free_action_version=2)
+        event['choices']=event['choices'][:2]
+        with self.assertRaisesRegex(ValueError,'단일1번'):self.e.publish_event(state,event)
+        event['choices']=event['choices'][:1];event['type']='actual_opposition'
+        with self.assertRaisesRegex(ValueError,'유형·상대'):self.e.publish_event(state,event)
+
+    def test_explicit_defer_and_cancel_special_draft(self):
+        state=self.prepare_v2();q=state['quarter_index']
+        with self.assertRaisesRegex(ValueError,'사용자 지시'):self.e.defer_free_action(state,{'id':self.event['id'],'action':'cancel'})
+        out=self.e.defer_free_action(state,{'id':self.event['id'],'action':'defer','target_quarter':q+1,'player_text':'다음 분기로 이월'})
+        self.assertEqual(out['event_drafts'][0]['quarter'],q+1)
+        self.assertEqual(out['special_events'][0]['status'],'queued')
+        out['quarter_index']=q+1
+        slots=self.e.SPECIAL.attach_slots(out,[])
+        self.assertEqual(out['event_drafts'][0]['status'],'awaiting_player_free_action')
+        self.assertEqual(slots[0]['id'],out['event_drafts'][0]['slot_id'])
+        cancelled=self.e.defer_free_action(state,{'id':self.event['id'],'action':'cancel','player_text':'이 사건 취소'})
+        self.assertEqual(cancelled['event_drafts'],[])
+        self.assertEqual(cancelled['special_events'][0]['status'],'cancelled')
+
+    def test_backup_failure_reports_saved_result_without_success_footer(self):
+        before=copy.deepcopy(self.s)
+        with patch.object(self.r,'verify_views'),patch.object(self.r.BACKUP,'verify',side_effect=self.r.BACKUP.BackupIncomplete('미커밋 변경')):
+            body=self.r.deliver_report(self.s,ROOT)
+        self.assertIn('원격 백업 미완료',body)
+        self.assertNotIn('원격 push 확인:',body)
+        self.assertEqual(self.s,before)
+
+    def test_v2_actual_opponent_is_frozen_and_rolls_against_single_choice(self):
+        self.prepare_v2()
+        event=fixture.event_payload(self.s,self.s['schedule'][0])
+        event['opponent'].update(faction=next(iter(self.s['factions'])),faction_basis_reason='검증용 연결',bonus_text='사전 검수한 상대 보정')
+        for c in event['choices']:c['effect_review']=self.event['choices'][0]['effect_review']
+        draft=copy.deepcopy(event);draft['choices']=[]
+        state=self.e.prepare_free_action(self.s,draft)
+        event.update(free_action=True,free_action_version=2);event['choices']=event['choices'][:1]
+        changed=copy.deepcopy(event);changed['opponent']['name']='교체한 상대'
+        with self.assertRaisesRegex(ValueError,'유형·상대'):self.e.publish_event(state,changed)
+        published=self.e.publish_event(state,event)
+        self.assertEqual(published['events'][event['id']]['opponent_bonus'],state['event_drafts'][0]['free_action_origin']['opponent_bonus'])
+        with patch.object(self.e,'roll',return_value=10):out=self.e.resolve_event(published,event['id'],1)
+        self.assertEqual(out['results'][-1]['opponent_name'],event['opponent']['name'])
+
+    def test_v2_foreign_opposition_allows_one_declared_negotiation(self):
+        self.prepare_v2()
+        event=fixture.event_payload(self.s,self.s['schedule'][0])
+        event['opponent'].update(country='일본',bonus_text='일본 국정 보정');event['opponent'].pop('faction',None)
+        event['opponent']['basis']['country']='일본'
+        for c in event['choices']:
+            c['effect_review']=self.event['choices'][0]['effect_review']
+            c['foreign_action']='협상'
+        draft=copy.deepcopy(event);draft['choices']=[]
+        state=self.e.prepare_free_action(self.s,draft)
+        event.update(free_action=True,free_action_version=2);event['choices']=event['choices'][:1]
+        published=self.e.publish_event(state,event)
+        with patch.object(self.e,'roll',return_value=10):out=self.e.resolve_event(published,event['id'],1)
+        self.assertEqual(len(out['results'][-1]['opponents']),1)
+
+    def test_explicit_disposition_excludes_only_special_slot_from_close_count(self):
+        state=self.prepare_v2()
+        out=self.e.defer_free_action(state,{'id':self.event['id'],'action':'cancel','player_text':'특별사건 취소'})
+        out['schedule'] += [{'id':'ordinary-'+str(i),'kind':'regional' if i<3 else 'central'} for i in range(4)]
+        self.assertEqual(self.e.SPECIAL.expected_slots(out),4)
+
+    def test_explicit_project_overdraft_is_scoped_and_failure_spends_nothing(self):
+        choice=fixture.event_payload(self.s,self.s['schedule'][0],project=True,cost=4)['choices'][0]
+        choice['effect_review']=self.event['choices'][0]['effect_review']
+        self.event.update(free_action=True,choices=[choice],difficulty='보통')
+        self.s['cash']=0;published=self.publish()
+        with patch.object(self.e,'roll',side_effect=AssertionError('must not roll')):
+            with self.assertRaises(ValueError):self.e.resolve_event(published,self.event['id'],1)
+        authorized=self.e.authorize_project_overdraft(published,{'event_id':self.event['id'],'choice':1,'cost_limit':4,'player_text':'이번 장기사업비 4 적자 허용'})
+        with patch.object(self.e,'roll',return_value=10):out=self.e.resolve_event(authorized,self.event['id'],1)
+        self.assertLess(out['cash'],0);self.assertEqual(out['cash'],out['authorized_cash_floor'])
+        self.assertEqual(len(out['projects']),1)
+        with patch.object(self.e,'roll',side_effect=AssertionError('must not roll')):
+            with self.assertRaises(ValueError):self.e.resolve_event(authorized,self.event['id'],1,extra_budget=1)
+        limited=self.e.authorize_project_overdraft(published,{'event_id':self.event['id'],'choice':1,'cost_limit':1,'player_text':'한도1만'})
+        with patch.object(self.e,'roll',side_effect=AssertionError('must not roll')):
+            with self.assertRaises(ValueError):self.e.resolve_event(limited,self.event['id'],1)
+        with patch.object(self.e,'roll',return_value=1):failed=self.e.resolve_event(authorized,self.event['id'],1)
+        self.assertEqual(failed['cash'],0);self.assertEqual(failed['projects'],{})
+
+    def test_untyped_empty_draft_migration_preserves_original(self):
+        slot=self.s['schedule'][0];slot['kind']='special'
+        prior={'id':self.event['id'],'slot_id':slot['id'],'quarter':self.s['quarter_index'],'choices':[],'status':'awaiting_player_free_action','title':'기존 초안'}
+        self.s['event_drafts']=[prior]
+        draft=copy.deepcopy(self.event);draft.update(choices=[],replace_untyped_draft=True,migration_player_text='새 규정대로 기존 미확정 초안 판정 요청')
+        out=self.e.prepare_free_action(self.s,draft)
+        self.assertEqual(out['free_action_migrations'][0]['previous'],prior)
+        self.assertEqual(out['event_drafts'][0]['free_action_version'],2)
+        self.s['event_drafts'][0]['choices']=[{'number':1}]
+        with self.assertRaisesRegex(ValueError,'선택지 없는'):self.e.prepare_free_action(self.s,draft)
 
 if __name__=='__main__':unittest.main()

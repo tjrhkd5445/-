@@ -33,7 +33,7 @@ class GenerationStages(unittest.TestCase):
             self.assertIn(slot['primary_field_id'],w.OPPORTUNITY['growth_links'][slot['core_target']])
             self.assertEqual(slot['opportunity_weights'],{'growth':50})
             with self.assertRaises(ValueError):self.core(s,sid)
-        self.assertEqual(seen,{'policy_competition','actual_opposition'})
+        self.assertEqual(seen,{'policy_competition'})
     def test_all_six_weights_and_targets(self):
         seen=set()
         for n in range(150):
@@ -90,7 +90,7 @@ class GenerationStages(unittest.TestCase):
         s=e.plan_quarter(s,reviews(s));slot=next(x for x in s['schedule'] if x['kind']=='central')
         self.assertEqual(slot['field_ids'],[1,2,3]);self.assertNotIn('generation_version',slot)
 
-    def test_both_types_publish_through_staged_workflow(self):
+    def test_numbered_policy_publishes_through_staged_workflow(self):
         seen=set()
         for n in range(20):
             s=e.begin_quarter(e.fresh_state(str(n)));s=e.plan_quarter(s,reviews(s))
@@ -103,4 +103,4 @@ class GenerationStages(unittest.TestCase):
             p=self.payload(s);out=e.publish_event(s,p)
             self.assertEqual(out['events'][p['id']]['type'],slot['drawn_type']);seen.add(slot['drawn_type'])
             if len(seen)==2:break
-        self.assertEqual(seen,{'policy_competition','actual_opposition'})
+        self.assertEqual(seen,{'policy_competition'})

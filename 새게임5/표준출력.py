@@ -191,7 +191,7 @@ def event_block(s,event):
             if event.get('effect_selection_version'):
                 failure_notice+='<br>**파벌 이전:** 선택안 제안자↔상대 파벌 · 기본 성공1/대성공D2/초성공D3 · 정치 영향력 효과안은 2배로 대체 · 실패 역방향 · 같은 파벌 이동 없음'
             else:failure_notice+='<br>**파벌 이전:** 선택안 제안자↔상대 파벌 · 성공1/대성공D2/초성공D3, 실패 역방향 · 같은 파벌 이동 없음'
-        if o.get('faction_basis_reason'):
+        if not o.get('country') and o.get('faction') and o.get('faction_basis_reason'):
             failure_notice+='<br>**상대 파벌 연결:** '+esc(o['faction'])
         opponent=fill('actual_opponent',name=esc(o['name']),failure_notice=failure_notice,bonuses=bonus_text(b),bonus_values=str(b['total']),bonus_total=b['total'])
     return fill('event',title=esc(event['title']),speech=esc(event['speech']),actual_opponent=opponent,choices='<br><br>'.join(choices))
@@ -278,10 +278,22 @@ def render_report(s):
             content=event_block(s,draft)
             proposer=s['people'][draft['third_choice_proposer_id']] if not draft.get('free_action') else None
             if draft.get('free_action'):
-                content+='<br><br>**대신들과의 역할극 논의 대기 — 1번을 선택하거나 새로운 2번을 작성할 수 있습니다. 아직 판정하지 않습니다.**'
+                if draft.get('free_action_version')==2:
+                    content+='<br><br>**역할극 완성안 1번 · 사용자 추가 보정 확정 및 판정 지시 대기 · 아직 판정하지 않습니다.**'
+                else:
+                    content+='<br><br>**대신들과의 역할극 논의 대기 — 1번을 선택하거나 새로운 2번을 작성할 수 있습니다. 아직 판정하지 않습니다.**'
             else:content+='<br><br>**3. '+esc(proposer['name']+' '+proposer['office'])+'**<br>（내용 공란 — 사용자 담판·자유행동 대기）'
         else:
-            content='**'+esc(draft['title'])+'**<br><br>“'+esc(draft['speech'])+'”<br><br>**실제 상대:** '+esc(draft['opponent_name'])+'<br>**사용자 자유행동 대기 — 선택지는 제시하지 않습니다.**'
+            content='**'+esc(draft['title'])+'**<br><br>“'+esc(draft['speech'])+'”'
+            if draft.get('free_action') and draft.get('type')=='policy_competition':
+                content+='<br><br>**사건 유형:** 정책경쟁형 · 완성된 1번은 비대항 D10<br>**실제 상대:** 없음'
+            elif draft.get('free_action') and draft.get('type')=='actual_opposition':
+                opponent=draft['opponent']
+                content+='<br><br>**사건 유형:** 실제대항형 · 완성된 1번은 공개 상대와 D10 대항'
+                content+='<br>**실제 상대:** '+esc(opponent['name'])+'<br>**대응 행동:** '+esc(opponent['action'])+'<br>**상대 보정:** '+esc(opponent.get('bonus_text',opponent.get('bonus','사전 공개 보정 참조')))+'<br>**실패 피해:** '+esc(opponent['failure_effect'])
+            else:
+                content+='<br><br>**실제 상대:** '+esc(draft.get('opponent_name','미확정'))
+            content+='<br>**사용자 자유행동 대기 — 선택지는 제시하지 않습니다.**'
         content+='<br><br>**논의 중 · 자유행동을 채운 뒤 전체안을 확정하며 아직 판정하지 않습니다.**'
         rows.append(fill('row',reporter=report_person(s,draft['reporter_id']),content=content))
     events='\n\n'+fill('table',title='사건·선택지',rows='\n'.join(rows)) if rows else ''
@@ -324,7 +336,7 @@ def render_scoreboard(s):
     ref=s['finance_reference'];lines.append(markdown_table(['재정 참고 ('+str(ref['reference'])+')','금액'],[['총징세',g.format_score(ref['gross'])],*([['공공시설 순수익',g.format_score(ref['public_facility_income'])]] if 'public_facility_income' in ref else []),['평시비',g.format_score(ref['upkeep'])],['순수입',g.format_score(ref['net'])]]))
     lines.append('### 거점별 국정점수\n');lines.append(markdown_table(['거점','인구(명)']+list(g.RULE['fields']),[[n['name'],format(n['population'],',') if 'population' in n else '미등록']+[g.format_score(n['scores'][f]) for f in g.RULE['fields']] for n in nation['nodes'].values()]))
     if s.get('population_tracking'):
-        lines.append('조선 총인구: **'+format(sum(n['population'] for n in nation['nodes'].values()),',')+'명**. 1837년 자료 기반 게임용 추정값이며, 인구 성장·징세·동원 연계는 계수 미확정으로 미적용.\n')
+        lines.append('조선 총인구: **'+format(sum(n['population'] for n in nation['nodes'].values()),',')+'명**. 1837년 자료 기반 게임용 추정값이며, 인구 성장·징세·복무 상한은 승인 기본식과 유효한 정책을 적용.\n')
     lines.append('한성은 경기와 분리, 제주는 전라도에 포함. 국가 합계는 반올림 전 값 기준.\n')
     lines.append('### 거점별 국정점수 상승도\n\n현재 분기에 유효한 기본 성장률과 성과 보정을 합한 연간 성장률이다. 점수 반영은 매년 1분기 정산한다.\n')
     lines.append(render_node_growth(s))
@@ -447,9 +459,13 @@ def next_region_names(state):
 def deliver_report(state, folder, candidate_body=None):
     """원장에서 전달 본문을 생성한다. 보고서.md는 읽거나 쓰지 않는다."""
     verify_views(state, folder)
-    backup=BACKUP.verify(ROOT.parent)
+    try:
+        backup=BACKUP.verify(ROOT.parent)
+        backup_notice=fill('push_confirmation',branch=esc(backup['branch']),commit=esc(backup['commit']))
+    except BACKUP.BackupIncomplete as exc:
+        backup_notice='**원격 백업 미완료:** '+esc(str(exc))+' · 저장된 결과를 보고하며 판정을 재실행하지 않습니다.'
     next_regions=fill('next_regions_notice',regions=esc(' · '.join(next_region_names(state))))
-    original='<!-- 원장 revision: '+str(state['revision'])+' -->\n'+render_report(state)+'\n\n'+next_regions+'\n\n'+fill('push_confirmation',branch=esc(backup['branch']),commit=esc(backup['commit']))+'\n'
+    original='<!-- 원장 revision: '+str(state['revision'])+' -->\n'+render_report(state)+'\n\n'+next_regions+'\n\n'+backup_notice+'\n'
     if candidate_body is not None and candidate_body!=original:
         raise ValueError('전달 예정 본문이 검수 원문과 다름·요약/재작성/누락 전달 금지')
     return original

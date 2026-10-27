@@ -1,3 +1,6 @@
+import sys
+sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parents[2]/'tests'))
+import isolated_game_fixtures as isolated
 import copy
 import importlib.util
 from pathlib import Path
@@ -126,7 +129,7 @@ class EffectSelectionTests(unittest.TestCase):
         self.m.actual_faction_transfer(copy.deepcopy(s),same,c,'성공',changes);self.assertEqual(changes,[])
 
     def test_legacy_rules_hash_and_current_state_preserved(self):
-        current=self.m.read_state(ROOT/'실행원장.json');before=copy.deepcopy(current)
+        current,_=isolated.published(self.m);before=copy.deepcopy(current)
         old=copy.deepcopy(self.m.GROWTH.RULE)
         old['direct_change']='일반 개발은 성장률만;전쟁 파괴/영토 편입 등 기반 자체 변화는 직접 증감·동일 효과 이중 지급 금지'
         expected=self.m.digest([self.m.POLICY,old,self.m.LINKS.CATALOG,self.m.COST_POLICY,self.m.GROWTH.CENTRAL_RULE,self.m.load('외국중앙성장률.json')])
