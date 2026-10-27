@@ -25,6 +25,21 @@ def prepare(event):
         kinds={primary,*secondary}
         require(kinds<=COMMON or kinds=={'dedicated'},'지원되지 않는 효과 후보·정보/조건/긍정역량/외국태도는 공통 보상 후보 아님')
         review['version']=VERSION
+        if out.get('type')=='actual_opposition' and out.get('opponent',{}).get('country'):
+            choice['foreign_attitude_version']=2
+        if 'finance_rule' in kinds:
+            rows=choice.get('project_spec',{}).get('completion_effects_by_grade',{}) if choice.get('mode')=='project' else choice['effects_by_grade']
+            if any(e.get('parameter')=='civil_multiplier' for group in rows.values() for e in group):
+                require(all(any(e.get('parameter')=='civil_multiplier' for e in rows[g]) for g in ('성공','대성공','초성공')),'운영비 개선 성공계열 계수 필요')
+                choice['civil_savings_version']=1
+                for grade,group in rows.items():
+                    if grade not in ('성공','대성공','초성공'):
+                        rows[grade]=[e for e in group if e.get('parameter')!='civil_multiplier']
+                    else:
+                        for effect in group:
+                            if effect.get('parameter')=='civil_multiplier':
+                                effect['value']=str(Decimal(1)-Decimal('0.01')*grade_magnitude(grade))
+                                effect['reason']='등급별 관청 민간운영비 절감·다음 정산부터·동일 계수 중복 누적 없음'
         if 'negative_removal' in kinds:
             spec=choice.get('project_spec')
             require(isinstance(spec,dict) and all(k in spec for k in ('cash','duration','completion_condition','completion_dc','completion_effects_by_grade')),'부정치 해소는 비용·기간·완료조건·DC를 갖춘 장기 목표형 필요')
@@ -123,3 +138,16 @@ def completion_growth(choice,grade):
         if grade in ('성공','실패'):return '성공',0
         return '성공',1 if grade in ('대성공','초성공') else -1
     return grade,1
+
+
+def grade_magnitude(grade):
+    return 3 if grade.startswith('초') else 2 if grade.startswith('대') else 1
+
+
+def foreign_attitude_delta(action,grade,version=2):
+    if version<2:
+        return -1 if action=='강경' else 1 if action=='협상' and grade in ('성공','대성공','초성공') else 0
+    amount=grade_magnitude(grade)
+    if action=='회피':return 0
+    if action=='강경':return -amount
+    return amount if grade in ('성공','대성공','초성공') else -amount
