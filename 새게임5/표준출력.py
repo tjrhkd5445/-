@@ -278,10 +278,22 @@ def render_report(s):
             content=event_block(s,draft)
             proposer=s['people'][draft['third_choice_proposer_id']] if not draft.get('free_action') else None
             if draft.get('free_action'):
-                content+='<br><br>**대신들과의 역할극 논의 대기 — 1번을 선택하거나 새로운 2번을 작성할 수 있습니다. 아직 판정하지 않습니다.**'
+                if draft.get('free_action_version')==2:
+                    content+='<br><br>**역할극 완성안 1번 · 사용자 추가 보정 확정 및 판정 지시 대기 · 아직 판정하지 않습니다.**'
+                else:
+                    content+='<br><br>**대신들과의 역할극 논의 대기 — 1번을 선택하거나 새로운 2번을 작성할 수 있습니다. 아직 판정하지 않습니다.**'
             else:content+='<br><br>**3. '+esc(proposer['name']+' '+proposer['office'])+'**<br>（내용 공란 — 사용자 담판·자유행동 대기）'
         else:
-            content='**'+esc(draft['title'])+'**<br><br>“'+esc(draft['speech'])+'”<br><br>**실제 상대:** '+esc(draft['opponent_name'])+'<br>**사용자 자유행동 대기 — 선택지는 제시하지 않습니다.**'
+            content='**'+esc(draft['title'])+'**<br><br>“'+esc(draft['speech'])+'”'
+            if draft.get('free_action') and draft.get('type')=='policy_competition':
+                content+='<br><br>**사건 유형:** 정책경쟁형 · 완성된 1번은 비대항 D10<br>**실제 상대:** 없음'
+            elif draft.get('free_action') and draft.get('type')=='actual_opposition':
+                opponent=draft['opponent']
+                content+='<br><br>**사건 유형:** 실제대항형 · 완성된 1번은 공개 상대와 D10 대항'
+                content+='<br>**실제 상대:** '+esc(opponent['name'])+'<br>**대응 행동:** '+esc(opponent['action'])+'<br>**상대 보정:** '+esc(opponent.get('bonus_text',opponent.get('bonus','사전 공개 보정 참조')))+'<br>**실패 피해:** '+esc(opponent['failure_effect'])
+            else:
+                content+='<br><br>**실제 상대:** '+esc(draft.get('opponent_name','미확정'))
+            content+='<br>**사용자 자유행동 대기 — 선택지는 제시하지 않습니다.**'
         content+='<br><br>**논의 중 · 자유행동을 채운 뒤 전체안을 확정하며 아직 판정하지 않습니다.**'
         rows.append(fill('row',reporter=report_person(s,draft['reporter_id']),content=content))
     events='\n\n'+fill('table',title='사건·선택지',rows='\n'.join(rows)) if rows else ''

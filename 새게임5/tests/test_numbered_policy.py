@@ -110,4 +110,17 @@ class NumberedPolicyTests(unittest.TestCase):
         with patch.object(self.e,'roll',return_value=5):out=self.e.resolve_event(s,self.event['id'],1)
         self.assertEqual(len(out['results'][-1]['opponents']),2)
 
+    def test_free_action_empty_draft_discloses_original_type(self):
+        draft=copy.deepcopy(self.event)
+        draft.update(free_action=True,choices=[],status='awaiting_player_free_action',quarter=self.s['quarter_index'])
+        self.s['event_drafts']=[draft]
+        text=self.r.render_report(self.s)
+        self.assertIn('실제 상대:** 없음',text)
+        self.assertIn('완성된 1번은 비대항 D10',text)
+        draft['type']='actual_opposition'
+        draft['opponent']={'name':'공개 상대','action':'자료 인계 거부','bonus_text':'국정 +8','failure_effect':'착수 저지'}
+        text=self.r.render_report(self.s)
+        for value in ('공개 상대','자료 인계 거부','국정 +8','착수 저지','공개 상대와 D10 대항'):
+            self.assertIn(value,text)
+
 if __name__=='__main__':unittest.main()
