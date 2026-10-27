@@ -32,6 +32,7 @@ class DiplomacyTests(unittest.TestCase):
             elif row.get('withdrawal_outcome_rule'):
                 self.assertEqual(row['resolution_status'],'confirmed')
                 self.assertEqual(row['withdrawal_outcome_rule']['runtime_status'],'connected')
+            elif row.get('cooperation_lifecycle_rule'):self.assertEqual(row['resolution_status'],'confirmed')
             else:self.assertIsNone(row['state_effects'])
     def test_band_boundaries_and_unknown(self):
         for value,expected in [(None,'unregistered'),(0,'rupture'),(1,'hostile'),(19.5,'hostile'),(20,'tense'),(39.9,'tense'),(40,'neutral'),(59,'neutral'),(60,'friendly'),(79.9,'friendly'),(80,'close'),(100,'close')]:
@@ -117,7 +118,7 @@ class DiplomacyTests(unittest.TestCase):
         out=self.d.draw(self.s,{'slot_id':slot['id']},self.api)
         out2=self.d.draw(copy.deepcopy(self.s),{'slot_id':slot['id']},self.api)
         self.assertEqual(out['schedule'][0]['diplomacy_selection'],out2['schedule'][0]['diplomacy_selection'])
-        self.assertEqual(out['schedule'][0]['generation_stage'],'awaiting_player_decision')
+        self.assertEqual(out['schedule'][0]['generation_stage'],'awaiting_situation')
         with self.assertRaises(ValueError):self.d.draw(out,{'slot_id':slot['id']},self.api)
         with self.assertRaises(ValueError):self.d.draw(self.s,{'slot_id':slot['id'],'country':'일본'},self.api)
         view=self.e.dependency('운영조회').plan_view(out)['schedule'][0]['diplomacy_selection']

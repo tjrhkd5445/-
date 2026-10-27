@@ -79,7 +79,9 @@ def changes_text(record):
     lines=[]
     if 'cash_before' in record:lines.append('현금 '+g.format_score(record['cash_before'])+' → '+g.format_score(record['cash_after']))
     for c in record['changes']:
-        if c['label']=='외교 통보 집행':
+        if c['label']=='최초 외교태도 확정':line=c['country']+' 최초 대조선태도 '+str(c['value'])+' 확정'
+        elif c['label'] in ('외교 협력 성립','외교 협력 약속','외교 협력 미성립'):line=c['country']+' '+c['name']+' · '+c['label']
+        elif c['label']=='외교 통보 집행':
             fields={'representative_present':'대표 파견','relation':'외교 관계','trade_active':'교역','cooperations':'지정 협력'}
             values={True:'있음',False:'없음','traditional':'전통 관계','established':'공식 관계','severed':'단절','active':'유효','ended':'종료'}
             line=c['country']+' '+fields[c['field']]+' '+values[c['before']]+' → '+values[c['after']]

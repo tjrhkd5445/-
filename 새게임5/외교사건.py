@@ -71,6 +71,8 @@ def update(state,payload,e):
         allowed=FACTS|{'relation','treaties','cooperations','disputes','crises','capabilities'}
         require(bool(changes) and set(changes)<=allowed,'외교 사실 설정 항목 오류')
         before=copy.deepcopy(current);current.update(changes)
+        for key in ('treaties','cooperations','disputes','crises'):
+            if key in changes:current[key+'_complete']=changes[key] is not None
         data['history'].append({'kind':'profile_confirmation','country':country,'quarter':s['quarter_index'],
                                 'before':before,'facts':changes,'player_text':payload['player_text']})
     return e.atomic(state,'confirm-diplomacy-profile:'+payload['country'],action)
@@ -105,6 +107,7 @@ def condition(profile,rule):
     elif op=='nonempty':ok=isinstance(value,list) and any(row.get('status')=='active' for row in value)
     elif op=='any_true':ok=isinstance(value,dict) and any(value.get(key) is True for key in rule['value'])
     elif op in ('active_type','no_active_type'):
+        if op=='no_active_type' and profile.get(rule['path']+'_complete') is False:return False,'기존 약정 전체 목록 미확정'
         require(isinstance(value,list),'협정 목록 형식 오류')
         exists=any(row.get('type')==rule['value'] and row.get('status')=='active' for row in value)
         ok=exists if op=='active_type' else not exists
@@ -208,9 +211,12 @@ def validate_publication(state,event):
     require(signature(selected)==slot['diplomacy_selection_hash'],'외교 추첨 결과 변경 금지')
     require(event.get('diplomacy_selection')==selected,'외교 후보·상대국 스냅샷 누락/변경')
     require(selected['rule']['resolution_status']=='confirmed' and event['type']==selected['rule']['judgment_type'],'외교 후보 판정 규칙 확정 필요')
-    require(not any(c['mode']=='project' for c in event['choices']),'장기 외교 후보의 완료·관계 갱신 규칙 확정 전 공개 금지')
+    require(selected['rule'].get('cooperation_lifecycle_rule') or not any(c['mode']=='project' for c in event['choices']),'장기 외교 후보의 완료·관계 갱신 규칙 확정 전 공개 금지')
     if selected['rule'].get('withdrawal_outcome_rule'):
         prepare_withdrawal(state,event,selected)
+    elif selected['rule'].get('cooperation_lifecycle_rule'):
+        require(any(c.get('cooperation_spec') for c in event['choices']),'협력 후보의 구체 약정 내용 공개 필요')
+        require(all(c.get('cooperation_spec',{}).get('country',selected['country'])==selected['country'] for c in event['choices']),'추첨 협력 상대국 변경 금지')
     else:
         # 지원되지 않는 전쟁·조약 집행을 일반 정책의 성공으로 우회하지 않는다.
         require(selected['rule']['state_effects']=={},'관계·전쟁 전용 결과 경로 확정 및 구현 전 집행 금지')
@@ -276,7 +282,7 @@ def on_resolution(state,event,record):
     selected=event.get('diplomacy_selection')
     if not selected:return
     # 장기 협력의 완료·파기는 별도 결과 규칙이 필요하므로 미확정 경로를 우회하지 않는다.
-    require(not any(c['mode']=='project' for c in event['choices']),'장기 외교 후보의 완료·관계 갱신 규칙 확정 전 판정 금지')
+    require(selected['rule'].get('cooperation_lifecycle_rule') or not any(c['mode']=='project' for c in event['choices']),'장기 외교 후보의 완료·관계 갱신 규칙 확정 전 판정 금지')
     data=state['diplomacy_registry'];key=selected['country']+':'+selected['candidate_id']
     require(data['active'].get(key,{}).get('event_id')==event['id'],'외교 안건 등록 불일치')
     apply_withdrawal(state,event,record)

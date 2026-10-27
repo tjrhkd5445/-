@@ -585,6 +585,8 @@ def target(s,t):
 
 def validate_direct(s,e):
     require(text(e.get('reason')),'직접 효과 근거 누락')
+    if e['kind']=='register_attitude':
+        dependency('외교협력').validate_initial_attitude(s,e,SimpleNamespace(**globals()));return
     if e['kind']=='retire_negative_modifier':
         ident=e.get('modifier_id')
         item=next((m for m in s['modifiers'] if m['id']==ident),None)
@@ -621,6 +623,9 @@ def validate_direct(s,e):
 
 
 def validate_choice(s,c,event):
+    dependency('외교협력').prepare_choice(s,c,event,SimpleNamespace(**globals()))
+    initial_effects=[x for table in [c['effects_by_grade'],c.get('project_spec',{}).get('completion_effects_by_grade',{})] for rows in table.values() for x in rows if x.get('kind')=='register_attitude']
+    if initial_effects:require(any(slot['id']==event['slot_id'] and slot['kind']=='special' for slot in s['schedule']),'최초 외교태도는 특별사건에서만 확정')
     dependency('효과선정').validate_choice(c,event)
     dependency('군사자산').validate(s,c,SimpleNamespace(**globals()))
     p=person(s,c['proposer_id'])
@@ -643,7 +648,9 @@ def validate_choice(s,c,event):
     require(set(c['effects_by_grade'])==set(GRADES),'6등급 효과표 누락')
     for effects in c['effects_by_grade'].values():
         require(isinstance(effects,list),'등급별 효과는 목록')
-        for e in effects:validate_direct(s,e)
+        for e in effects:
+            if e['kind']=='register_attitude':require(any(slot['id']==event['slot_id'] and slot['kind']=='special' for slot in s['schedule']),'최초 외교태도는 특별사건에서만 확정')
+            validate_direct(s,e)
     require(set(c['execution_by_grade'])==set(GRADES),'등급별 집행 여부 누락')
     require(all(v in ('choice','none','winner') for v in c['execution_by_grade'].values()),'집행 방식 오류')
     if event['type']=='policy_competition':
@@ -665,7 +672,7 @@ def validate_choice(s,c,event):
             spec['public_facility'].setdefault('net_yield_rate',FINANCE.FACILITY.RULE['default_net_yield_rate'])
         require(spec.get('project_type') in PROJECT_TYPES,'장기는 construction(구축형)/objective(목표형)를 공개 전에 지정해야 함')
         if spec['project_type']=='construction':
-            require(all(e['kind'] not in ('cash','attitude') for e in spec['completion_effects_by_grade']['성공']),'구축형 준공 효과에 현금/태도 보상·추가비용 금지')
+            require(all(e['kind'] not in ('cash','attitude','register_attitude') for e in spec['completion_effects_by_grade']['성공']),'구축형 준공 효과에 현금/태도 보상·추가비용 금지')
         for k in ('cash','duration'):
             require(set(spec[k])=={'min','base','max'},'장기 최소/기본/최대 누락')
             lo,base,hi=[num(spec[k][x],True) for x in ('min','base','max')]
@@ -684,6 +691,7 @@ def validate_choice(s,c,event):
 
 
 def direct_description(s,e):
+    if e['kind']=='register_attitude':return dependency('외교협력').initial_disclosure(e)
     if e['kind']=='retire_negative_modifier':return '부정 역량 구성 해소: '+e['modifier_id']+' (성공 이상에만 제거·과거 판정 유지; '+e['reason']+')'
     if e['kind']=='dismissal':return s['people'][e['person_id']]['name']+' '+e['office']+' 파직·관인 회수·업무 인계'
     if e['kind']=='investigation_unit':return e['name']+' 설치 · '+e['mandate']
@@ -731,11 +739,15 @@ def disclose_choice(s,c):
             if c['project_spec'].get('project_type')=='construction' and outcome not in SUCCESS:direct=[]
         else:direct=c['effects_by_grade'][outcome]
         if c['execution_by_grade'][outcome]=='none':cost=Decimal(0);duration=0
-        rows.append({'grade':outcome,'growth':growth,'direct':[direct_description(s,e) for e in direct]+(['통보 집행 저지' if c['withdrawal_reward_profile']['grades'][outcome]['relation_result']=='prevent_notice' else '사전 공개한 통보대로 실행'] if c.get('withdrawal_reward_profile') else []),
-                     'start_direct':[direct_description(s,e) for e in c['effects_by_grade'][outcome]] if c['mode']=='project' else [],
+        if c.get('cooperation_frozen'):
+            title=c['cooperation_frozen']['record']['name']
+            relation_text=('완료 성공 이상이면 협력 성립: ' if outcome in SUCCESS else '완료 실패 시 협력 미성립: ')+title if c['mode']=='project' else '실제 집행안 기준 협력 성립: '+title
+        else:relation_text=None
+        rows.append({'grade':outcome,'growth':growth,'direct':[direct_description(s,e) for e in direct]+([relation_text] if relation_text else [])+(['통보 집행 저지' if c['withdrawal_reward_profile']['grades'][outcome]['relation_result']=='prevent_notice' else '사전 공개한 통보대로 실행'] if c.get('withdrawal_reward_profile') else []),
+                     'start_direct':[direct_description(s,e) for e in c['effects_by_grade'][outcome]]+(['협력 약속만 등록·완료 전 미성립'] if c.get('cooperation_frozen') else []) if c['mode']=='project' else [],
                      'execution':c['execution_by_grade'][outcome], 'cash':cost,'duration':duration})
     return {'participant_count':n,'rows':rows,'burden_reason':c['burden_reason']+' · 경제단계 비용/성공보상 ×'+str(economy_multiplier(c))+' · 판정추가예산 +1당 현금 '+str(economy_multiplier(c)),
-            'targets':[t['country']+' '+(s['countries'][t['country']]['nodes'][t['node_id']]['name'] if t['scope']=='node' else '중앙')+' '+t['score']+' ('+t['reason']+')' for t in c['growth_targets']]}
+            'targets':[t['country']+' '+(s['countries'][t['country']]['nodes'][t['node_id']]['name'] if t['scope']=='node' else '중앙')+' '+t['score']+' ('+t['reason']+')' for t in c['growth_targets']]+([dependency('외교협력').disclosure(c['cooperation_frozen'])] if c.get('cooperation_frozen') else [])}
 
 def prepare_free_action(state,event):
     """선택지 없는 최초 공개. 유형과 실제 상대를 고정한다."""
@@ -964,6 +976,8 @@ def project_terms(choice,result_grade):
 
 
 def change_direct(s,e,changes,deferred):
+    if e['kind']=='register_attitude':
+        dependency('외교협력').register_initial_attitude(s,e,changes,SimpleNamespace(**globals()));return
     if e['kind']=='retire_negative_modifier':
         item=next((m for m in s['modifiers'] if m['id']==e['modifier_id']),None)
         if item is None:
@@ -1224,6 +1238,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
                 'competition_capacity_rule':'baseline-source-v1' if numbered else 'selected-only-v1' if event['type']=='policy_competition' else None,
                 'cash_before':before_cash,'cash_after':s['cash'],'extra_budget':extra_budget,'extra_budget_cost':budget_cost,'changes':changes,'deferred':deferred}
         apply_royal_outcome(s,outcome,changes,opposed=not nonopposed)
+        dependency('외교협력').on_resolution(s,event,record,SimpleNamespace(**globals()))
         dependency('외교사건').on_resolution(s,event,record)
         event['status']='resolved';s['results'].append(record)
     return atomic(state,'resolve:'+event_id,action)
@@ -1410,6 +1425,7 @@ def complete_project(state,project_id,*,condition_met,reason):
             p['auto_complete_quarter']=s['quarter_index']+COMPLETION_DELAYS[outcome]
             changes.append({'label':'준공 지연·성장률 없음','due':p['auto_complete_quarter']})
         if p['status']=='completed':dependency('군사자산').deliver(s,p,outcome,changes)
+        dependency('외교협력').on_completion(s,p,outcome,changes,SimpleNamespace(**globals()))
         activate_facility_modifiers(s,project_id,changes)
         s['results'].append({'id':project_id,'kind':'completion','quarter':s['quarter_index'],'reporter_id':p['reporter_id'],'title':p['title'],
                              'speech':c['project_spec']['result_speech'][outcome],'grade':outcome,'die':d,'bonus':bonus,'dc':p['completion_dc'],

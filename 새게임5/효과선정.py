@@ -109,8 +109,8 @@ def validate_choice(choice,event):
         present.add('diplomatic_attitude')
     if kinds=={'dedicated'}:
         require(nonempty(review.get('dedicated_basis')),'전용 효과는 기존 처리 경로와 제한 근거 필요')
-        require(all(e['kind'] in ('dismissal','investigation_unit','score') for e in effects),'전용 경로로 공통 보상 검수를 우회할 수 없음')
-        require(any(e['kind'] in ('dismissal','investigation_unit','score') for e in all_effects) or 'public_facility' in choice.get('project_spec',{}),'전용 효과의 실제 지원 경로 필요')
+        require(all(e['kind'] in ('dismissal','investigation_unit','score','register_attitude') for e in effects),'전용 경로로 공통 보상 검수를 우회할 수 없음')
+        require(any(e['kind'] in ('dismissal','investigation_unit','score','register_attitude') for e in all_effects) or 'public_facility' in choice.get('project_spec',{}),'전용 효과의 실제 지원 경로 필요')
     else:
         require(kinds==present,'선정 효과와 실제 지급 경로 불일치·자동 효과를 별도 보상으로 중복 지정 금지')
         require(all(e['kind'] in ('cash','finance_rule','retire_negative_modifier','attitude') for e in effects),'전용 효과/외국태도는 공통 보상으로 추가 금지')
