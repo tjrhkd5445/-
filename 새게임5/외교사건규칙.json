@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "후보·필수조건·판정 유형·선택 자체 태도변화 제외·재발기간 확정. 기타 결과·전쟁 실행 연결 대기",
+  "status": "후보·필수조건·판정 유형·선택 자체 태도변화 제외·재발기간·철회류 6등급 성과 확정. 나머지 후보 결과·관계 및 전쟁 실행 연결 대기",
   "bands": [
     {
       "id": "rupture",
@@ -180,7 +180,14 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "withdrawal_outcome_rule": {
+        "status": "confirmed",
+        "success_result": "prevent_notice",
+        "failure_result": "execute_notice",
+        "reward_profile": "withdrawal_six_grades_v1",
+        "runtime_status": "pending_relationship_and_grade_effect_connection"
+      }
     },
     {
       "id": "sever_relations",
@@ -209,7 +216,14 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "withdrawal_outcome_rule": {
+        "status": "confirmed",
+        "success_result": "prevent_notice",
+        "failure_result": "execute_notice",
+        "reward_profile": "withdrawal_six_grades_v1",
+        "runtime_status": "pending_relationship_and_grade_effect_connection"
+      }
     },
     {
       "id": "trade_stop",
@@ -234,7 +248,14 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "withdrawal_outcome_rule": {
+        "status": "confirmed",
+        "success_result": "prevent_notice",
+        "failure_result": "execute_notice",
+        "reward_profile": "withdrawal_six_grades_v1",
+        "runtime_status": "pending_relationship_and_grade_effect_connection"
+      }
     },
     {
       "id": "withdraw_cooperation",
@@ -259,7 +280,14 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "withdrawal_outcome_rule": {
+        "status": "confirmed",
+        "success_result": "prevent_notice",
+        "failure_result": "execute_notice",
+        "reward_profile": "withdrawal_six_grades_v1",
+        "runtime_status": "pending_relationship_and_grade_effect_connection"
+      }
     },
     {
       "id": "explanation",
@@ -800,5 +828,54 @@
     "not_selected_delta": 0,
     "scope": "외국 대표안 선택·미선택 자체에 따른 자동 태도 변화 없음",
     "preserve": "기존 실제대항 강경·협상·회피와 공개한 별도 태도 효과는 유지"
+  },
+  "withdrawal_reward_profile": {
+    "id": "withdrawal_six_grades_v1",
+    "status": "confirmed",
+    "candidate_ids": [
+      "representative_recall",
+      "sever_relations",
+      "trade_stop",
+      "withdraw_cooperation"
+    ],
+    "growth_basis": "existing_success_grade",
+    "growth_target_count": 1,
+    "growth_target_timing": "fixed_before_publication",
+    "growth_amount_and_duration": "same_frozen_success_basis_for_reward_and_loss",
+    "growth_stacking": "replace_ordinary_grade_growth",
+    "experience_application": "existing_automatic_once_only",
+    "attitude_application": "preserve_existing_foreign_action_effects_without_duplicate_reward",
+    "grades": {
+      "초성공": {
+        "relation_result": "prevent_notice",
+        "growth_success_units": 1,
+        "source_experience_delta": 1
+      },
+      "대성공": {
+        "relation_result": "prevent_notice",
+        "growth_success_units": 1,
+        "source_experience_delta": 0
+      },
+      "성공": {
+        "relation_result": "prevent_notice",
+        "growth_success_units": 0,
+        "source_experience_delta": 0
+      },
+      "실패": {
+        "relation_result": "execute_notice",
+        "growth_success_units": 0,
+        "source_experience_delta": 0
+      },
+      "대실패": {
+        "relation_result": "execute_notice",
+        "growth_success_units": -1,
+        "source_experience_delta": 0
+      },
+      "초실패": {
+        "relation_result": "execute_notice",
+        "growth_success_units": -1,
+        "source_experience_delta": -1
+      }
+    }
   }
 }
