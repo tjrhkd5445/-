@@ -4,25 +4,54 @@ import random
 import json
 from pathlib import Path
 
-VERSION=1
-RULE=json.loads((Path(__file__).parent/'시작설정.json').read_text())['event_generation']['field_selection']
-GENERAL=tuple(RULE['regional_primary_ids'])
-CENTRAL=tuple(RULE['central_primary_ids'])
+VERSION=2
+OPPORTUNITY=json.loads(Path(__file__).with_name('핵심효과추첨.json').read_text())
+GENERAL=tuple(range(1,26))
+CENTRAL=tuple(range(26,33))
 
 
 def initial_slot(seed, quarter, slot_id, kind, aviation):
-    pool=GENERAL if kind=='regional' else tuple(i for i in CENTRAL if aviation or i!=31)
-    rng=random.Random(f'{seed}:generation-v1:{quarter}:{slot_id}')
-    field=rng.choice(pool)
-    event_type=('policy_competition','actual_opposition')[rng.randrange(2)]
-    return {'generation_version':VERSION,'primary_field_id':field,'field_ids':[field],
-            'drawn_type':event_type,'generation_stage':'awaiting_situation'}
+    return {'generation_version':VERSION,'generation_stage':'awaiting_opportunity','field_ids':[]}
+
+
+def draw_opportunity(state, payload, e):
+    def action(s):
+        slot=slot_for(s,payload['slot_id'],e)
+        e.require(slot['generation_version']==2 and slot['generation_stage']=='awaiting_opportunity','핵심효과 검토 후 최초1회 추첨')
+        reviews=payload['reviews'];weights=OPPORTUNITY['weights']
+        e.require(set(reviews)==set(weights),'6계열 실행가능성 검토 필요')
+        eligible={}
+        for kind in weights:
+            review=reviews[kind]
+            e.require(type(review.get('eligible')) is bool and bool(review.get('reason','').strip()),'계열별 가능 여부·근거 필요')
+            if not review['eligible']:continue
+            if kind!='growth':
+                e.require(bool(review.get('target','').strip()),'실행 가능한 구체 대상 필요')
+                fields=review.get('field_ids',[])
+                e.require(bool(fields) and len(fields)==len(set(fields)) and set(fields)<=set(OPPORTUNITY['effect_links'][kind]),'대상에 연결되는 최초 분야 후보 필요')
+                if kind=='diplomatic_attitude':
+                    e.require(review['target'] in s['attitudes'] and bool(review.get('contact_basis','').strip()),'등록 상대국·실제 접촉 경로 필요')
+            eligible[kind]=weights[kind]
+        e.require('growth' in eligible,'일반 국정 성장 후보 유지 필요')
+        rng=random.Random(f'{s["seed"]}:opportunity-v2:{s["quarter_index"]}:{slot["id"]}')
+        kinds=list(eligible);draw=rng.randrange(sum(eligible.values()))
+        for kind in kinds:
+            draw-=eligible[kind]
+            if draw<0:break
+        if kind=='growth':
+            scores=OPPORTUNITY['local_scores'] if slot['kind']=='regional' else [x for x in OPPORTUNITY['central_scores'] if x!='공군' or s['aviation_introduced']]
+            target=rng.choice(scores);fields=OPPORTUNITY['growth_links'][target]
+        else:target=reviews[kind]['target'];fields=reviews[kind]['field_ids']
+        field=rng.choice(fields)
+        slot.update(opportunity_review=copy.deepcopy(reviews),opportunity_weights=eligible,core_effect=kind,core_target=target,
+                    primary_field_id=field,field_ids=[field],drawn_type=('policy_competition','actual_opposition')[rng.randrange(2)],generation_stage='awaiting_situation')
+    return e.atomic(state,'draw-core-opportunity:'+payload['slot_id'],action)
 
 
 def slot_for(state, slot_id, e):
     e.require(state['phase']=='open','분기 열림 필요')
     slot=next((r for r in state['schedule'] if r['id']==slot_id),None)
-    e.require(slot is not None and slot.get('generation_version')==VERSION,'신규 일반 슬롯 필요')
+    e.require(slot is not None and slot.get('generation_version') in (1,2),'신규 일반 슬롯 필요')
     e.require(not any(v['slot_id']==slot_id and v['quarter']==state['quarter_index'] for v in state['events'].values()),'공개 사건 변경 금지')
     return slot
 
@@ -44,7 +73,8 @@ def draw_responses(state, payload, e):
         slot=slot_for(s,payload['slot_id'],e)
         e.require(slot['generation_stage']=='situation_fixed','상황 고정 후 추가분야 최초1회만 추출')
         rng=random.Random(f'{s["seed"]}:responses-v1:{s["quarter_index"]}:{slot["id"]}')
-        slot['field_ids']=[slot['primary_field_id']]+rng.sample([i for i in GENERAL if i!=slot['primary_field_id']],2)
+        pool=GENERAL if slot['generation_version']==2 else tuple(list(range(1,18))+list(range(22,26)))
+        slot['field_ids']=[slot['primary_field_id']]+rng.sample([i for i in pool if i!=slot['primary_field_id']],2)
         slot['generation_stage']='awaiting_responses'
     return e.atomic(state,'draw-response-fields:'+payload['slot_id'],action)
 
@@ -70,6 +100,17 @@ def hydrate(event, slot, e):
         out[key]=copy.deepcopy(value)
     e.require(len(out.get('choices',[]))==3,'신규 일반 사건은 추출분야별3안 필요')
     e.require([c['component_spec']['field_id'] for c in out['choices']]==slot['field_ids'],'최초/추가분야 순서대로 대응안 작성 필요')
+    if slot.get('generation_version')==2:
+        first=out['choices'][0]
+        e.require(first['effect_review']['primary']==slot['core_effect'],'1번은 추첨된 핵심 효과를 제공해야 함')
+        if slot['core_effect']=='growth':
+            e.require(any(t['score']==slot['core_target'] and (t.get('node_id')==slot['node_id'] if slot['kind']=='regional' else t['scope']=='central') for t in first.get('growth_targets',[])),'1번 핵심 국정 성장 기회 누락')
+        if slot['core_effect']=='diplomatic_attitude':
+            e.require(first['effect_review'].get('country')==slot['core_target'],'추첨된 상대국 변경 금지')
+        if slot['core_effect'] not in ('growth','diplomatic_attitude'):
+            e.require(first['effect_review'].get('target')==slot['core_target'],'추첨된 개선 대상 변경 금지')
+        out.update(generation_version=2,core_effect=slot['core_effect'],core_target=slot['core_target'])
+        e.require(all('negative_removal' not in {c['effect_review']['primary'],*c['effect_review'].get('secondary',[])} for c in out['choices']),'부정치 해소는 사용자 지정 특별사건만')
     if out['type']=='actual_opposition':
         opponent=out['opponent']
         actors=slot['situation']['stakeholders']

@@ -3,7 +3,7 @@ import copy
 from decimal import Decimal
 
 VERSION=1
-COMMON={'growth','cash','finance_rule','negative_removal','political_influence'}
+COMMON={'growth','cash','finance_rule','negative_removal','political_influence','facility','diplomatic_attitude'}
 
 
 def require(ok,message):
@@ -57,13 +57,35 @@ def validate_choice(choice,event):
     if 'political_influence' in kinds:
         require(event['type'] in ('policy_competition','actual_opposition') and not event.get('opponent',{}).get('country'),'정치 영향력 확대는 국내 D10 대항만 지원')
         present.add('political_influence')
+    if 'facility' in kinds:
+        spec=choice.get('project_spec',{});item=spec.get('facility_capacity',{})
+        require(choice['mode']=='project' and spec.get('project_type')=='construction','시설은 장기 구축형 필요')
+        require(bool(choice['growth_targets']) and len(choice['growth_targets'])==1,'시설은 직접 성장 대상 하나 필요')
+        require(item.get('kind')=='facility' and item.get('country')=='조선' and type(item.get('field_id')) is int and 1<=item['field_id']<=32 and type(item.get('modifier')) is int and item['modifier']>0 and nonempty(item.get('name')) and nonempty(item.get('field_name')),'시설 귀속 역량·양수 보정·이름 사전 공개 필요')
+        require(all(nonempty(spec.get(k)) for k in ('facility_location','facility_scale','facility_technology','facility_operation')),'시설 입지·규모·기술·운영비와 운영 조건 공개 필요')
+        require(not any(e['kind'] in ('cash','finance_rule') for e in effects) and 'public_facility' not in spec,'시설 기본 효과는 역량+성장이며 수익 중복 지급 금지')
+        present.discard('growth');present.add('facility')
+    if 'diplomatic_attitude' in kinds:
+        if event.get('opponent',{}).get('country'):
+            require(choice.get('foreign_action')=='협상' and event['opponent']['country']==review.get('country'),'태도 개선은 해당 상대국과의 협상만 허용')
+        require(nonempty(review.get('country')) and nonempty(review.get('contact_basis')),'상대국·실제 접촉 경로 필요')
+        require(any(e['kind']=='attitude' and Decimal(str(e['delta']))>0 for e in effects),'태도 개선 양수 효과 필요')
+        for rows in (immediate,completion):
+            for grade,group in rows.items():
+                for effect in group:
+                    if effect['kind']=='attitude':
+                        require(effect['country']==review['country'] and Decimal(str(effect['delta']))>=0,'선정 상대국 태도 개선만 허용')
+                        require(grade in ('성공','대성공','초성공') or Decimal(str(effect['delta']))==0,'실패 태도 개선 금지')
+        require(not choice['growth_targets'],'외교 태도에 국정 성장 자동 추가 금지')
+        present.add('diplomatic_attitude')
     if kinds=={'dedicated'}:
         require(nonempty(review.get('dedicated_basis')),'전용 효과는 기존 처리 경로와 제한 근거 필요')
         require(all(e['kind'] in ('dismissal','investigation_unit','score') for e in effects),'전용 경로로 공통 보상 검수를 우회할 수 없음')
         require(any(e['kind'] in ('dismissal','investigation_unit','score') for e in effects) or 'public_facility' in choice.get('project_spec',{}),'전용 효과의 실제 지원 경로 필요')
     else:
         require(kinds==present,'선정 효과와 실제 지급 경로 불일치·자동 효과를 별도 보상으로 중복 지정 금지')
-        require(all(e['kind'] in ('cash','finance_rule','retire_negative_modifier') for e in effects),'전용 효과/외국태도는 공통 보상으로 추가 금지')
+        require(all(e['kind'] in ('cash','finance_rule','retire_negative_modifier','attitude') for e in effects),'전용 효과/외국태도는 공통 보상으로 추가 금지')
+    require(not any(e['kind']=='attitude' for e in effects) or 'diplomatic_attitude' in kinds,'태도 개선 효과 선정 필요')
     if 'cash' in kinds:
         require(nonempty(review.get('cash_source')) and review.get('cash_not_already_counted') is True,'현금 재원·기존 현금/정산에 미포함 확인 필요')
         require(any(e['kind']=='cash' and Decimal(str(e['delta']))>0 for e in effects),'현금 보상은 양수 지급 효과 필요')

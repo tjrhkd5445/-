@@ -624,6 +624,10 @@ def validate_choice(s,c,event):
     for t in checked:target(s,t)
     if c['mode']=='project':
         spec=c['project_spec']
+        if 'facility_capacity' in spec:
+            item=spec['facility_capacity']
+            require(item['field_id']!=31 or s['aviation_introduced'],'도입 전 항공 시설 역량 금지')
+            require(item['field_name']==LINKS.FIELDS[item['field_id']]['name'],'시설 역량 분야명 불일치')
         if 'public_facility' in spec:
             require(spec.get('project_type')=='construction','목표형은 시설 수익 등록 불가')
             FINANCE.FACILITY.validate_spec(spec['public_facility'])
@@ -705,7 +709,7 @@ def publish_event(state,event):
     event=dependency('효과선정').prepare(event)
     if event.get('type')=='project_start':return dependency('장기착수').publish(state,event,SimpleNamespace(**globals()))
     slot=next((r for r in state['schedule'] if r['id']==event['slot_id']),None)
-    if slot and slot.get('generation_version')==1:
+    if slot and slot.get('generation_version') in (1,2):
         event=dependency('사건생성절차').hydrate(event,slot,SimpleNamespace(**globals()))
     def action(s):
         dialogue=dependency('대사검수');dialogue.validate_event(event)
@@ -737,6 +741,11 @@ def publish_event(state,event):
             if record['type']=='actual_opposition' and record['opponent'].get('country'):
                 country=record['opponent']['country'];kind=c['foreign_action']
                 c['disclosure']['attitude']=country+' 태도: '+('미수교·미등록 유지' if country not in s['attitudes'] else '성패와 무관 -1' if kind=='강경' else '성공 이상 +1 / 실패 이하 0' if kind=='협상' else '변화 없음')
+            if c.get('effect_review',{}).get('primary')=='diplomatic_attitude':
+                c['disclosure']['attitude']=c['effect_review']['country']+' 태도: 공개한 등급별 직접효과 적용'
+            if c.get('project_spec',{}).get('facility_capacity'):
+                spec=c['project_spec'];item=spec['facility_capacity']
+                c['disclosure']['targets'].append('준공·가동 후 시설 역량 '+item['field_name']+' +'+str(item['modifier'])+' · '+spec['facility_location']+' · '+spec['facility_scale']+' · '+spec['facility_technology']+' · 운영: '+spec['facility_operation'])
             record['bonuses'][str(c['number'])]=basis(s,c['basis'],record['field_ids'],person_id=c['proposer_id'],experience_field_ids=[c['component_spec']['field_id']])
             if c['mode']=='project':record['completion_bonuses'][str(c['number'])]=completion_basis(s,c)
             for t in c['growth_targets']:
@@ -989,6 +998,9 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             s['projects'][ident]={'id':ident,'source_event':event_id,'title':actual['title'],'choice':stored_choice,'reporter_id':actual['proposer_id'],
                 'started':s['quarter_index'],'due':s['quarter_index']+duration,'status':'active','paid':cost,'duration':duration,
                 'completion_dc':spec['completion_dc'],'completion_bonus':completion_bonus,'start_grade':outcome,'rules_hash':event['rules_hash']}
+            if spec.get('facility_capacity'):
+                item=copy.deepcopy(spec['facility_capacity']);item['id']=ident+':facility-capacity'
+                s.setdefault('facility_modifier_reservations',[]).append({'project_id':ident,'status':'pending','modifier':item})
             changes.append({'label':'장기 착수','project_id':ident,'paid':cost,'duration':duration,'due':s['quarter_index']+duration})
         else:
             cost=num(actual['cash_cost'])*participants(actual);s['cash']=num(s['cash'])-cost
@@ -1010,8 +1022,9 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
         if event['type']=='actual_opposition' and event['opponent'].get('country'):
             c=event['opponent']['country'];action_kind=original['foreign_action']
             delta=-1 if action_kind=='강경' else 1 if action_kind=='협상' and outcome in SUCCESS else 0
-            if c in s['attitudes']:change_direct(s,{'kind':'attitude','country':c,'delta':delta,'reason':'공개한 외교 행동 효과'},changes,deferred)
-            else:deferred.append({'kind':'외교태도','reason':'미수교·관계값 미등록 유지','country':c})
+            if original.get('effect_review',{}).get('primary')=='diplomatic_attitude' or 'diplomatic_attitude' in original.get('effect_review',{}).get('secondary',[]):delta=0
+            if c in s['attitudes'] and delta:change_direct(s,{'kind':'attitude','country':c,'delta':delta,'reason':'공개한 외교 행동 효과'},changes,deferred)
+            elif c not in s['attitudes']:deferred.append({'kind':'외교태도','reason':'미수교·관계값 미등록 유지','country':c})
         if num(s['cash'])<num(s.get('authorized_cash_floor',0)):
             require((allow_opponent_deficit and execution=='winner') or (allow_original_deficit and execution=='choice'),'사용자 승인 범위 이외 음수현금 금지')
             s['authorized_cash_floor']=num(s['cash'])
@@ -1272,7 +1285,7 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-central','activate-completion','compact-history','history-query','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','prepare-start','prepare-opposition','freeze-situation','draw-response-fields','block-generation'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-central','activate-completion','compact-history','history-query','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','prepare-start','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int);parser.add_argument('--country',default='조선')
     args=parser.parse_args();p=safe_path(args.state)
@@ -1306,8 +1319,8 @@ def main():
             elif args.command=='begin':state=begin_quarter(state)
             elif args.command=='plan':state=plan_quarter(state,payload)
             elif args.command=='publish':state=publish_event(state,payload)
-            elif args.command in ('freeze-situation','draw-response-fields','block-generation'):
-                method={'freeze-situation':'freeze','draw-response-fields':'draw_responses','block-generation':'block'}[args.command]
+            elif args.command in ('freeze-situation','draw-response-fields','block-generation','draw-core-opportunity'):
+                method={'draw-core-opportunity':'draw_opportunity','freeze-situation':'freeze','draw-response-fields':'draw_responses','block-generation':'block'}[args.command]
                 state=getattr(dependency('사건생성절차'),method)(state,payload,SimpleNamespace(**globals()))
             elif args.command=='prepare-start':state=dependency('장기착수').prepare(state,payload,SimpleNamespace(**globals()))
             elif args.command=='prepare-opposition':state=prepare_opposition(state,payload)

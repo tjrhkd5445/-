@@ -71,6 +71,41 @@ class EffectSelectionTests(unittest.TestCase):
             e,c=self.single(kind)
             with self.assertRaisesRegex(ValueError,'지원되지 않는 효과'):self.m.publish_event(self.s,e)
 
+    def test_facility_reserves_capacity_until_completion(self):
+        ev=fixture.event_payload(self.s,self.slot,project=True);ev['opponent'].update(self.event['opponent']);ev['choices']=ev['choices'][:1]
+        c=ev['choices'][0];c['effect_review']=review('facility')
+        c['project_spec'].update(project_type='construction',facility_location='한성',facility_scale='기존 기술 공방',facility_technology='목재 건물과 수공 도구',facility_operation='기존 운영 인력·운영비 범위',facility_capacity={'name':'시험 공방','country':'조선','field_id':16,'field_name':'산업·자원·에너지','kind':'facility','modifier':1})
+        s=self.m.publish_event(self.s,ev);s=self.m.resolve_event(s,ev['id'],1)
+        reservation=s['facility_modifier_reservations'][0];ident=reservation['modifier']['id']
+        self.assertEqual(reservation['status'],'pending');self.assertFalse(any(x['id']==ident for x in s['modifiers']))
+        project=next(iter(s['projects'].values()));s['quarter_index']=project['due']
+        self.m.roll=lambda state,key,sides:min(15,sides)
+        out=self.m.complete_project(s,project['id'],condition_met=True,reason='시설 인수 완료')
+        self.assertEqual(out['facility_modifier_reservations'][0]['status'],'activated')
+        self.assertEqual(sum(x['id']==ident for x in out['modifiers']),1);self.assertTrue(out['effects'])
+
+    def test_attitude_only_improves_registered_country_on_success(self):
+        ev,c=self.single('diplomatic_attitude');c['effect_review'].update(country='일본',contact_basis='기존 연락 경로')
+        for g in self.m.SUCCESS:c['effects_by_grade'][g]=[{'kind':'attitude','country':'일본','delta':1,'reason':'상대와의 교섭 성과'}]
+        s=self.m.publish_event(self.s,ev);out=self.m.resolve_event(s,ev['id'],1)
+        self.assertEqual(out['attitudes']['일본'],self.s['attitudes']['일본']+1);self.assertFalse(out['effects'])
+        bad=copy.deepcopy(ev);bad['choices'][0]['effects_by_grade']['실패']=[{'kind':'attitude','country':'일본','delta':1,'reason':'실패 개선'}]
+        with self.assertRaises(ValueError):self.m.publish_event(self.s,bad)
+
+    def test_foreign_negotiation_replaces_automatic_attitude(self):
+        ev=copy.deepcopy(self.event);ev['opponent'].update(country='일본',name='일본 연락 담당자')
+        ev['opponent'].pop('faction',None);ev['opponent'].pop('faction_basis_reason',None)
+        ev['opponent']['basis']['country']='일본'
+        ev['situation']['stakeholders'][0]['actor']=ev['opponent']['name']
+        ev.update(self.m.dependency('사건유형검수').prepare_situation(ev['situation']))
+        ev['stakeholder_review']=copy.deepcopy(ev['situation']['stakeholders'])
+        for c,action in zip(ev['choices'],['협상','강경','회피']):c['foreign_action']=action
+        c=ev['choices'][0];c['growth_targets']=[]
+        c['effect_review']=review('diplomatic_attitude',country='일본',contact_basis='기존 연락')
+        for g in self.m.SUCCESS:c['effects_by_grade'][g]=[{'kind':'attitude','country':'일본','delta':2,'reason':'교섭 성과'}]
+        s=self.m.publish_event(self.s,ev);out=self.m.resolve_event(s,ev['id'],1)
+        self.assertEqual(out['attitudes']['일본'],self.s['attitudes']['일본']+2)
+
     def test_double_transfer_all_grades_limits_and_legacy(self):
         e,c=self.single('political_influence');s=self.m.publish_event(self.s,e);event=s['events'][e['id']];c=event['choices'][0]
         for grade in self.m.GRADES:
