@@ -138,7 +138,7 @@ def candidates(state,country,core_effect=None):
         if history:
             last=max(x['quarter'] for x in history);cooldown=row['cooldown_quarters']
             if cooldown is None:reasons.append('재발기간 미확정')
-            elif q<last+cooldown:reasons.append('재발 대기기간')
+            elif q<=last+cooldown:reasons.append('재발 대기기간')
         if reasons:excluded.append({'id':row['id'],'name':row['name'],'reasons':reasons})
         else:eligible.append({'id':row['id'],'name':row['name'],'weight':row['weight'],'resolution_status':row['resolution_status']})
     return {'country':country,'attitude':state['attitudes'].get(country),'band':level,'eligible':eligible,'excluded':excluded}
