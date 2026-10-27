@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 272,
+  "revision": 273,
   "quarter_index": 12,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -21,7 +21,8 @@
             "교육": "36.06053500",
             "기술": "30.824871750",
             "보건": "20.606020"
-          }
+          },
+          "population": 250000
         },
         "joseon-node-02": {
           "id": "joseon-node-02",
@@ -37,7 +38,8 @@
             "교육": "20.606020",
             "기술": "20.606020",
             "보건": "10.3030100"
-          }
+          },
+          "population": 1640000
         },
         "joseon-node-03": {
           "id": "joseon-node-03",
@@ -53,7 +55,8 @@
             "교육": "20.606020",
             "기술": "14.6887731727500",
             "보건": "10.3030100"
-          }
+          },
+          "population": 2110000
         },
         "joseon-node-04": {
           "id": "joseon-node-04",
@@ -69,7 +72,8 @@
             "교육": "20.606020",
             "기술": "15.45451500",
             "보건": "10.59012485098437500"
-          }
+          },
+          "population": 2730000
         },
         "joseon-node-05": {
           "id": "joseon-node-05",
@@ -85,7 +89,8 @@
             "교육": "20.606020",
             "기술": "20.606020",
             "보건": "10.3030100"
-          }
+          },
+          "population": 3750000
         },
         "joseon-node-06": {
           "id": "joseon-node-06",
@@ -101,7 +106,8 @@
             "교육": "15.45451500",
             "기술": "15.45451500",
             "보건": "10.3030100"
-          }
+          },
+          "population": 790000
         },
         "joseon-node-07": {
           "id": "joseon-node-07",
@@ -117,7 +123,8 @@
             "교육": "20.606020",
             "기술": "15.45451500",
             "보건": "10.3030100"
-          }
+          },
+          "population": 1370000
         },
         "joseon-node-08": {
           "id": "joseon-node-08",
@@ -133,7 +140,8 @@
             "교육": "20.606020",
             "기술": "20.606020",
             "보건": "10.3030100"
-          }
+          },
+          "population": 2130000
         },
         "joseon-node-09": {
           "id": "joseon-node-09",
@@ -149,7 +157,8 @@
             "교육": "15.45451500",
             "기술": "15.45451500",
             "보건": "10.3030100"
-          }
+          },
+          "population": 1730000
         }
       },
       "central": {
@@ -6685,6 +6694,11 @@
       "id": "resolve:1839q1-event-4",
       "quarter": 12,
       "revision": 272
+    },
+    {
+      "id": "activate-population",
+      "quarter": 12,
+      "revision": 273
     }
   ],
   "settlements": [
@@ -25472,5 +25486,33 @@
     "1839q1-event-2",
     "1839q1-event-3",
     "1839q1-event-4"
-  ]
+  ],
+  "population_tracking": {
+    "version": 1,
+    "introduced_quarter": 12,
+    "estimate": {
+      "version": 1,
+      "unit": "명",
+      "total": 16500000,
+      "evidence_year": 1837,
+      "scenario_year": 1836,
+      "status": "사용자 승인 게임용 추정값·실측치 아님",
+      "method": "전국 약1650만명·한성25만명 가정. 나머지는1837년 팔도 호적 인구 비율로 배분·만명 단위 반올림·함경도에서 합계1만명 조정. 1836 초기값과 현재 게임 도입값으로 근사 사용하며 과거 자연증가를 역산하지 않음.",
+      "scope": "한성은 경기 제외·제주는 전라도 포함",
+      "sources": [
+        {
+          "title": "국사편찬위원회 인구의 증감·1837 추계1647.9만명",
+          "url": "https://db.history.go.kr/diachronic/level.do?levelId=nh_033_0020_0010_0010"
+        },
+        {
+          "title": "국사편찬위원회 인구의 분포·1837 도별 호적",
+          "url": "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_033_0020_0010_0020"
+        },
+        {
+          "title": "한국민족문화대백과사전 도시·한성 약20만명 참고",
+          "url": "https://encykorea.aks.ac.kr/Article/E0015742"
+        }
+      ]
+    }
+  }
 }

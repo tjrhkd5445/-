@@ -98,6 +98,7 @@ def fresh_state(seed=None):
             'draws':{},'transactions':[],'settlements':[],'results':[],
             'quarter_opening':None,'started':False,'active_wars':[],
             'completion_rule_version':1,'central_growth_version':1,'central_growth_start':0,'central_opening':None,'central_growth_accrual':{},'central_growth_audit':[]}
+    dependency('인구계산').initialize(state,domestic)
     refresh_views(state)
     return state
 
@@ -122,6 +123,7 @@ def refresh_views(s):
 
 
 def valid_state(s):
+    dependency('인구계산').validate(s)
     dependency('군사자산').validate_state(s)
     require(type(s['quarter_index']) is int and s['quarter_index']>=0,'분기 오류')
     FINANCE.FACILITY.validate_registry(s.get('public_facilities',{}))
@@ -1325,7 +1327,7 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-central','activate-completion','compact-history','history-query','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-population','activate-central','activate-completion','compact-history','history-query','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int);parser.add_argument('--country',default='조선')
     args=parser.parse_args();p=safe_path(args.state)
@@ -1351,6 +1353,7 @@ def main():
                 elif args.command=='inspect-result':view=query.result_view(state,args.event)
                 else:view=query.capacities_view(state,args.country)
                 print(json.dumps(view,ensure_ascii=False,indent=2,default=str));return
+            elif args.command=='activate-population':state=atomic(state,'activate-population',lambda s:dependency('인구계산').initialize(s,load('1836거점추정.json')))
             elif args.command=='activate-project-types':state=activate_project_types(state,**(payload or {}))
             elif args.command=='compact-history':state=atomic(state,'compact-history',lambda s:None)
             elif args.command=='activate-completion':state=activate_completion_rule(state)

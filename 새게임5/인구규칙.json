@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "unit": "명",
+  "separate_from_scores": true,
+  "growth_enabled": false,
+  "tax_enabled": false,
+  "mobilization_enabled": false,
+  "status": "인구값 저장·표시만 적용. 계수·상한·정산주기·출신거점별 기존 병력 배분 미확정.",
+  "proposed_relations": {
+    "natural_growth": "기준 성장률+a×농림수산점수+b×보건점수",
+    "tax": "인구×(c×농림수산점수+d×산업점수+e×상업점수)×징수율",
+    "collection": "기본 징수율+f×행정점수+g×재정점수",
+    "mobilization": "max(0, 인구×동원비율−해당 거점 출신 기존 복무 인원)"
+  },
+  "migration": "도입 분기의 새 추정 상태로 기록. 과거 성장·세입·병력·판정 소급 변경 없음."
+}
