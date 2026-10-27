@@ -184,6 +184,7 @@ def draw(state,payload,e):
         row=next(x for x in RULE['candidates'] if x['id']==selected['id'])
         snapshot={'country':country,'candidate_id':row['id'],'name':row['name'],'attitude':s['attitudes'].get(country),
                   'band':available[country]['band'],'rule':copy.deepcopy(row),'profile':copy.deepcopy(registry(s)['countries'][country])}
+        if row.get('withdrawal_outcome_rule'):snapshot['reward_profile']=copy.deepcopy(RULE['withdrawal_reward_profile'])
         slot['diplomacy_selection']=snapshot;slot['diplomacy_selection_hash']=signature(snapshot)
         if row['resolution_status']!='confirmed':
             slot['generation_stage']='awaiting_player_decision'
@@ -194,15 +195,67 @@ def draw(state,payload,e):
 
 def validate_publication(state,event):
     slot=next((x for x in state['schedule'] if x['id']==event['slot_id']),None)
-    if not slot or 'diplomacy_selection' not in slot:return
+    if not slot or 'diplomacy_selection' not in slot:
+        require(not event.get('diplomacy_selection') and not event.get('withdrawal_transition') and not any(c.get('withdrawal_reward_profile') for c in event.get('choices',[])),'추첨 슬롯 없이 외교 관계·성과표 주입 금지')
+        return
     selected=slot['diplomacy_selection']
     require(signature(selected)==slot['diplomacy_selection_hash'],'외교 추첨 결과 변경 금지')
     require(event.get('diplomacy_selection')==selected,'외교 후보·상대국 스냅샷 누락/변경')
     require(selected['rule']['resolution_status']=='confirmed' and event['type']==selected['rule']['judgment_type'],'외교 후보 판정 규칙 확정 필요')
     require(not any(c['mode']=='project' for c in event['choices']),'장기 외교 후보의 완료·관계 갱신 규칙 확정 전 공개 금지')
-    # 지원되지 않는 전쟁·조약 집행을 일반 정책의 성공으로 우회하지 않는다.
-    require(selected['rule']['state_effects']=={},'관계·전쟁 전용 결과 경로 확정 및 구현 전 집행 금지')
+    if selected['rule'].get('withdrawal_outcome_rule'):
+        prepare_withdrawal(state,event,selected)
+    else:
+        # 지원되지 않는 전쟁·조약 집행을 일반 정책의 성공으로 우회하지 않는다.
+        require(selected['rule']['state_effects']=={},'관계·전쟁 전용 결과 경로 확정 및 구현 전 집행 금지')
     require(selected['rule']['choice_attitude_effects']=={},'후보별 태도 효과 연결 확정 전 집행 금지')
+
+
+def prepare_withdrawal(state,event,selected):
+    """공개 전에 관계 변경의 정확한 대상·전후값과 성과표를 고정한다."""
+    require(registry(state)['enabled'],'명시 활성화 전 외교 자동 사건 공개 금지')
+    require(event['type']=='actual_opposition' and event['opponent'].get('country')==selected['country'],'철회류는 추첨 상대국 실제대항만 허용')
+    profile=selected.get('reward_profile')
+    require(isinstance(profile,dict) and profile['id']==selected['rule']['withdrawal_outcome_rule']['reward_profile'],'외교 성과표 스냅샷 필요')
+    require(selected['candidate_id'] in profile['candidate_ids'] and selected['rule']['withdrawal_outcome_rule']['runtime_status']=='connected','철회류 실행 연결 미완료')
+    for choice in event['choices']:
+        require(not choice.get('basis',{}).get('attitude_countries'),'새 외교 후보의 태도 판정보정 금지')
+        require(choice['mode']=='immediate' and len(choice.get('growth_targets',[]))==1,'철회류 성과는 즉시안·국정 한 분야 필요')
+        require(choice['effect_review']['primary']=='growth' and not choice['effect_review'].get('secondary'),'철회류 성장 성과에 다른 보상 중복 금지')
+        require(all(v=='choice' for v in choice['execution_by_grade'].values()),'철회류 6등급 성과 집행 누락 금지')
+        require(all(not effects for effects in choice['effects_by_grade'].values()),'철회류 성장·태도·경험 중복 직접효과 금지')
+        require('withdrawal_reward_profile' not in choice or choice['withdrawal_reward_profile']==profile,'외교 고정 성과표 변경 금지')
+        choice['withdrawal_reward_profile']=copy.deepcopy(profile)
+    country=selected['country'];current=registry(state)['countries'][country]
+    operation=selected['rule']['state_effects']['withdrawal'];field=operation['field']
+    if field=='cooperations':
+        ident=event.get('withdrawal_cooperation_id');require(isinstance(ident,str) and ident,'철회 대상 협력 ID 사전 지정 필요')
+        item=next((x for x in current.get('cooperations') or [] if x['id']==ident),None)
+        require(item is not None and item.get('status')=='active' and (item.get('end_quarter') is None or item['end_quarter']>=state['quarter_index']),'현재 유효한 철회 대상 협력 필요')
+        before=item['status']
+    else:
+        ident=None;before=current.get(field)
+        require(before in ('traditional','established') if field=='relation' else before is True,'철회할 현재 관계 사실 확인 필요')
+    transition={'country':country,'candidate_id':selected['candidate_id'],'field':field,'before':before,'after':operation['after'],'cooperation_id':ident}
+    require('withdrawal_transition' not in event or event['withdrawal_transition']==transition,'공개 관계 변경 대상/전후값 변경 금지')
+    event['withdrawal_transition']=transition
+
+
+def apply_withdrawal(state,event,record):
+    transition=event.get('withdrawal_transition')
+    if not transition:return
+    current=state['diplomacy_registry']['countries'][transition['country']]
+    if transition['field']=='cooperations':
+        item=next((x for x in current.get('cooperations') or [] if x['id']==transition['cooperation_id']),None)
+        require(item is not None and item.get('status')==transition['before'],'철회 대상 협력의 현재 상태 변경·재검수 필요')
+    else:
+        require(current.get(transition['field'])==transition['before'],'현재 외교 관계가 공개 조건과 다름·재검수 필요')
+    if record['grade'] in ('성공','대성공','초성공'):
+        record['changes'].append({'label':'외교 통보 집행 저지','country':transition['country'],'candidate_id':transition['candidate_id']})
+        return
+    if transition['field']=='cooperations':item['status']=transition['after']
+    else:current[transition['field']]=transition['after']
+    record['changes'].append({'label':'외교 통보 집행',**copy.deepcopy(transition)})
 
 
 def on_publish(state,event):
@@ -220,6 +273,7 @@ def on_resolution(state,event,record):
     require(not any(c['mode']=='project' for c in event['choices']),'장기 외교 후보의 완료·관계 갱신 규칙 확정 전 판정 금지')
     data=state['diplomacy_registry'];key=selected['country']+':'+selected['candidate_id']
     require(data['active'].get(key,{}).get('event_id')==event['id'],'외교 안건 등록 불일치')
+    apply_withdrawal(state,event,record)
     del data['active'][key]
     data['history'].append({'kind':'outcome','country':selected['country'],'candidate_id':selected['candidate_id'],
                             'event_id':event['id'],'quarter':state['quarter_index'],'grade':record['grade']})

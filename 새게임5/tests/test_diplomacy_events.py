@@ -29,6 +29,9 @@ class DiplomacyTests(unittest.TestCase):
                 self.assertEqual(transition['effect'],'automatic_war_start')
                 self.assertEqual(transition['on_success'],'no_automatic_war_start')
                 self.assertEqual(transition['runtime_status'],'pending_war_engine_connection')
+            elif row.get('withdrawal_outcome_rule'):
+                self.assertEqual(row['resolution_status'],'confirmed')
+                self.assertEqual(row['withdrawal_outcome_rule']['runtime_status'],'connected')
             else:self.assertIsNone(row['state_effects'])
     def test_band_boundaries_and_unknown(self):
         for value,expected in [(None,'unregistered'),(0,'rupture'),(1,'hostile'),(19.5,'hostile'),(20,'tense'),(39.9,'tense'),(40,'neutral'),(59,'neutral'),(60,'friendly'),(79.9,'friendly'),(80,'close'),(100,'close')]:
