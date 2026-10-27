@@ -138,7 +138,8 @@ def event_block(s,event):
         cost='현금 **'+g.format_score(c['cash_cost'])+'** × 참여거점 **'+str(c['disclosure']['participant_count'])+'개**'
         if c['mode']=='project':
             spec=c['project_spec'];cost+=' · 기간 **'+str(spec['duration']['base'])+'분기** × 참여거점수'
-            cost+=' · 완료: D20+착수 때 적용한 역량 합계 / DC **'+str(spec['completion_dc'])+'**'
+            cost+=' · 완료: D20+착수 때 적용한 역량 합계 / 완료 DC **'+str(spec['completion_dc'])+'**'
+            if event.get('numbered_policy'):cost+='<br>**완료조건:** '+esc(spec['completion_condition'])
         income=c.get('project_spec',{}).get('public_facility')
         if income:
             if 'base_construction_cost' in income:cost+=' · 민간분 포함 시설 기본 건설비 '+g.format_score(income['base_construction_cost'])
@@ -164,9 +165,20 @@ def event_block(s,event):
         component=c['component_spec']
         if 'success_category' in component or 'failure_category' in component:
             effect+='<br>등록 종류: 초성공 '+esc(generation_category.LABELS[component.get('success_category','experience')])+' / 초실패 '+esc(generation_category.LABELS[component.get('failure_category','experience')])
+        numbered=event.get('numbered_policy')
+        label={'policy_competition':'정책경쟁','actual_opposition':'실제대항','project_start':'합의 장기착수 D20'}[event['type']]
+        if numbered:
+            if c['number']==1:
+                label='비대항'
+                cost+='<br>**판정:** D10 + 보정 **'+str(event['bonuses']['1']['total'])+'** / 즉시·착수 DC **'+str(numbered['nonopposed_dc'][event['difficulty']])+'**'
+                effect+='<br>**실패:** 선택한 1번의 실패 효과 적용'+(' · 장기 착수 실패' if c['mode']=='project' else '')+' · 파벌 이전 없음'
+            else:
+                label='1번과 대항'
+                cost+='<br>**상대:** 1번 '+person_heading(s,event['reporter_id'])+' · 기본 보정 '+bonus_text(event['baseline_bonus'])
+                effect+='<br>**패배:** 1번 자동 집행 · 실패등급 효과 · 1번 비용 지출·현금 음수 허용'
         choices.append(fill('choice',number=c['number'],proposer=person_heading(s,c['proposer_id']),title=esc(c['title']),speech=esc(c['speech']),
-            field=esc(fields[c['component_spec']['field_id']]),mode=({'construction':'장기 구축형','objective':'장기 목표형'}.get(c['project_spec'].get('project_type'),'장기·유형 지정 필요') if c['mode']=='project' else '즉시형'),difficulty=esc(event['difficulty']),opposition={'policy_competition':'정책경쟁','actual_opposition':'실제대항','project_start':'합의 장기착수 D20'}[event['type']],
-            cost_period=cost+'<br>',basis=bonus_text(event['bonuses'][str(c['number'])],bold=True)+(' · 역량은 이 안 선택 시에만 경쟁 판정에 적용' if event['type']=='policy_competition' else ''),expected_effect=effect))
+            field=esc(fields[c['component_spec']['field_id']]),mode=({'construction':'장기 구축형','objective':'장기 목표형'}.get(c['project_spec'].get('project_type'),'장기·유형 지정 필요') if c['mode']=='project' else '즉시형'),difficulty=esc(event['difficulty']),opposition=label,
+            cost_period=cost+'<br>',basis=bonus_text(event['bonuses'][str(c['number'])],bold=True)+(' · 역량은 이 안 선택 시에만 경쟁 판정에 적용' if event['type']=='policy_competition' and not numbered else ''),expected_effect=effect))
     opponent=''
     if event['type']=='actual_opposition':
         o=event['opponent'];b=event['opponent_bonus']
@@ -201,7 +213,9 @@ def result_block(record, state):
             judgment+='<br>성장률 보상 없음 · '+quarter_label(record['auto_complete_quarter'])+' 자동 완공 예정'
         return fill('completion',project=esc(record['title']),grade=record['grade'],speech=esc(record['speech']),judgment=judgment,status=record['status'],changes=changes_text(record))
     other=record['opponent']
-    compare=fill('comparison_opposed',die_sides=10,player_die=record['player_die'],player_bonus=record['player_bonus'],adjustment=f'{record["adjustment"]:+d}',player_final=record['player_final'],
+    if record.get('judgment_mode')=='nonopposed':
+        compare=fill('comparison_nonopposed',die_sides=10,player_die=record['player_die'],player_bonus=record['player_bonus'],adjustment='',player_final=record['player_final'],dc=record['dc'],margin=record['margin'],grade=record['grade'])
+    else:compare=fill('comparison_opposed',die_sides=10,player_die=record['player_die'],player_bonus=record['player_bonus'],adjustment=f'{record["adjustment"]:+d}',player_final=record['player_final'],
                  opponent_name=esc(record['opponent_name']),opponent_die=other['die'],opponent_bonus=other['bonus'],opponent_final=other['final'],margin=record['margin'],grade=record['grade'])
     if record.get('adjudication_override'):
         compare='사용자 확정: '+str(record['choice'])+'번 안을 '+esc(record['grade'])+'으로 처리 · 기존 주사위는 변경 없이 이력에 보존'
@@ -212,7 +226,7 @@ def result_block(record, state):
         return f"{person['name']} {person['office']}의 {choice['number']}번 안 ‘{choice['title']}’"
     speech=record['speech']
     if record['adopted'] is None:
-        speech=choice_label(chosen)+'을 추진하였으나, '+record['opponent_name']+'의 반대에 막혀 집행하지 못하였사옵니다.'
+        speech=(choice_label(chosen)+'의 착수 여건을 갖추지 못하여 집행하지 못하였사옵니다.') if record.get('judgment_mode')=='nonopposed' else choice_label(chosen)+'을 추진하였으나, '+record['opponent_name']+'의 반대에 막혀 집행하지 못하였사옵니다.'
         adoption='<br>집행안: 없음'
     else:
         adopted=next(c for c in event['choices'] if c['number']==record['adopted'])
@@ -222,7 +236,10 @@ def result_block(record, state):
         elif '공개된 집행·성과 기준으로 처리' in speech:
             speech=label+'을 선택하여 집행하였사옵니다.'
         adoption='<br>집행안: '+esc(label)
-    bonuses='<br>우리 보정: '+bonus_text(record['bonuses'])+'<br>상대 보정: '+bonus_text(record['opponent_bonuses'])
+    bonuses='<br>우리 보정: '+bonus_text(record['bonuses'])
+    if record.get('opponent_bonuses') is not None:bonuses+='<br>상대 보정: '+bonus_text(record['opponent_bonuses'])
+    if record.get('judgment_mode') in ('nonopposed','baseline_opposed'):
+        compare='**선택안:** '+str(record['choice'])+'번 · '+esc(chosen['title'])+'<br>**판정 방식:** '+('비대항' if record['judgment_mode']=='nonopposed' else '1번과 대항')+'<br>'+compare
     # 모든 정책 대안의 저장 주사위를 노출해 최종 상대 선택을 검토할 수 있게 한다.
     if len(record['opponents'])>1:bonuses+='<br>다른 대안 판정: '+' / '.join(str(o['choice'])+'번 D10 '+str(o['die'])+'+보정'+str(o['bonus'])+'='+str(o['final']) for o in record['opponents'])
     components=[c for c in record['changes'] if c['label']=='등록 보정치']
@@ -259,8 +276,10 @@ def render_report(s):
             continue
         if draft.get('choices'):
             content=event_block(s,draft)
-            proposer=s['people'][draft['third_choice_proposer_id']]
-            content+='<br><br>**3. '+esc(proposer['name']+' '+proposer['office'])+'**<br>（내용 공란 — 사용자 담판·자유행동 대기）'
+            proposer=s['people'][draft['third_choice_proposer_id']] if not draft.get('free_action') else None
+            if draft.get('free_action'):
+                content+='<br><br>**대신들과의 역할극 논의 대기 — 1번을 선택하거나 새로운 2번을 작성할 수 있습니다. 아직 판정하지 않습니다.**'
+            else:content+='<br><br>**3. '+esc(proposer['name']+' '+proposer['office'])+'**<br>（내용 공란 — 사용자 담판·자유행동 대기）'
         else:
             content='**'+esc(draft['title'])+'**<br><br>“'+esc(draft['speech'])+'”<br><br>**실제 상대:** '+esc(draft['opponent_name'])+'<br>**사용자 자유행동 대기 — 선택지는 제시하지 않습니다.**'
         content+='<br><br>**논의 중 · 자유행동을 채운 뒤 전체안을 확정하며 아직 판정하지 않습니다.**'

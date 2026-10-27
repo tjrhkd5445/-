@@ -11,7 +11,7 @@ CENTRAL=tuple(range(26,33))
 
 
 def initial_slot(seed, quarter, slot_id, kind, aviation):
-    return {'generation_version':VERSION,'generation_stage':'awaiting_opportunity','field_ids':[]}
+    return {'numbered_policy_version':1,'generation_version':VERSION,'generation_stage':'awaiting_opportunity','field_ids':[]}
 
 
 def draw_opportunity(state, payload, e):
@@ -44,7 +44,7 @@ def draw_opportunity(state, payload, e):
         else:target=reviews[kind]['target'];fields=reviews[kind]['field_ids']
         field=rng.choice(fields)
         slot.update(opportunity_review=copy.deepcopy(reviews),opportunity_weights=eligible,core_effect=kind,core_target=target,
-                    primary_field_id=field,field_ids=[field],drawn_type=('policy_competition','actual_opposition')[rng.randrange(2)],generation_stage='awaiting_situation')
+                    primary_field_id=field,field_ids=[field],drawn_type='policy_competition' if slot.get('numbered_policy_version') else ('policy_competition','actual_opposition')[rng.randrange(2)],generation_stage='awaiting_situation')
     return e.atomic(state,'draw-core-opportunity:'+payload['slot_id'],action)
 
 
