@@ -54,7 +54,7 @@ class EffectSelectionTests(unittest.TestCase):
     def test_negative_routes_to_objective_completion_not_start(self):
         e=fixture.event_payload(self.s,self.slot,project=True)
         e['opponent'].update(self.event['opponent']);e['choices']=e['choices'][:1]
-        c=e['choices'][0];c.update(mode='immediate',growth_targets=[],effect_review=review('negative_removal'))
+        c=e['choices'][0];c.update(mode='immediate',effect_review=review('negative_removal'))
         ident='joseon1836-modifier-14'
         for g in self.m.SUCCESS:c['effects_by_grade'][g]=[{'kind':'retire_negative_modifier','modifier_id':ident,'delta':0,'reason':'경비 심사 정착'}]
         c['project_spec'].update(project_type='construction',completion_condition='연간 심사·납부·감사의 실제 정착 확인',completion_dc=11)
@@ -66,6 +66,29 @@ class EffectSelectionTests(unittest.TestCase):
         project=next(iter(out['projects'].values()))
         self.assertEqual(project['choice']['project_spec']['completion_effects_by_grade']['성공'][0]['modifier_id'],ident)
         self.assertFalse(out['effects'])
+
+    def test_negative_completion_growth_is_symmetric_and_legacy_is_preserved(self):
+        from decimal import Decimal
+        c=copy.deepcopy(self.event['choices'][0])
+        c.update(mode='project',reward_duration=4)
+        c['project_spec']={'duration':{'base':4},'negative_removal_reward_version':1}
+        self.m.roll=lambda *args: 2
+        values={}
+        for grade in self.m.GRADES:
+            state=copy.deepcopy(self.s);changes=[]
+            self.m.apply_growth(state,c,grade,'test:'+grade,changes,[])
+            values[grade]=sum((Decimal(e['annual_pp']) for e in state['effects']),Decimal(0))
+            for effect in state['effects']:
+                self.assertEqual(effect['end']-effect['start'],40)
+        self.assertEqual(values['성공'],0);self.assertEqual(values['실패'],0)
+        self.assertGreater(values['대성공'],0)
+        self.assertEqual(values['대성공'],values['초성공'])
+        self.assertEqual(values['대실패'],-values['대성공'])
+        self.assertEqual(values['초실패'],values['대실패'])
+        del c['project_spec']['negative_removal_reward_version']
+        state=copy.deepcopy(self.s)
+        self.m.apply_growth(state,c,'성공','legacy',[],[])
+        self.assertGreater(Decimal(state['effects'][0]['annual_pp']),0)
 
     def test_missing_terms_and_unsupported_candidates_rejected(self):
         e,c=self.single('negative_removal')
