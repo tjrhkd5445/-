@@ -47,6 +47,9 @@ class PersonFieldsTests(unittest.TestCase):
         self.assertTrue(all('regional' in self.m.FIELDS[fid]['slots'] for fid in s['schedule'][0]['field_ids']))
         self.assertEqual(len({self.m.FIELDS[fid]['person_id'] for fid in s['schedule'][0]['field_ids']}),3)
         self.assertFalse(self.m.available(s,self.m.FIELDS[142],'central'))
+        s['aviation_introduced']=True
+        self.assertTrue(self.m.available(s,self.m.FIELDS[142],'central'))
+        self.assertEqual(self.e.person(s,self.m.FIELDS[142]['person_id'])['office'],'공군국장')
     def policy(self,fields):
         s=self.e.begin_quarter(self.migrate());slot={'id':'new-policy','kind':'central','node_id':None,'field_ids':fields};s['schedule']=[slot]
         event=fixture.event_payload(s,slot);event['type']='policy_competition';event.pop('opponent');event['reporter_id']=self.m.FIELDS[fields[0]]['person_id']

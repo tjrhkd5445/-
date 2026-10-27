@@ -33,6 +33,7 @@ def available(state,field,kind):
     if kind not in field['slots']:return False
     if field.get('requires_aviation') and not state['aviation_introduced']:return False
     person=state['people'][field['person_id']]
+    if field.get('requires_aviation'):return bool(person.get('office')) and state['aviation_introduced']
     if field.get('country'):
         country=field['country'];profile=state.get('diplomacy_registry',{}).get('countries',{}).get(country)
         if profile is None:

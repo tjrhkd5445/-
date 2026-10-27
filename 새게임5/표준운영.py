@@ -466,7 +466,10 @@ def person(s,ident):
     if p['role']=='외국 인물':
         fields=dependency('인물분야');field=fields.BY_PERSON.get(ident)
         require(fields.active(s) and field is not None and fields.available(s,field,'central'),'비활성/접촉 미확정 외국 대표')
-    else:require(p['active_at_start'],'비활성 국내 인물')
+    else:
+        field=dependency('인물분야').BY_PERSON.get(ident,{})
+        aviation=field.get('requires_aviation') and s['aviation_introduced'] and bool(p.get('office'))
+        require(p['active_at_start'] or aviation,'비활성 국내 인물')
     return p
 
 
