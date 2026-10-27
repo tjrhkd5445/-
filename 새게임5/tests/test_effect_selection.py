@@ -90,6 +90,35 @@ class EffectSelectionTests(unittest.TestCase):
         self.m.apply_growth(state,c,'성공','legacy',[],[])
         self.assertGreater(Decimal(state['effects'][0]['annual_pp']),0)
 
+    def test_grade_royal_foreign_and_civil_savings(self):
+        from decimal import Decimal
+        engine=self.m.dependency('효과선정')
+        for grade in self.m.GRADES:
+            amount=3 if grade.startswith('초') else 2 if grade.startswith('대') else 1
+            success=grade in self.m.SUCCESS
+            state=copy.deepcopy(self.s);before=state['countries']['조선']['central']['왕권']
+            self.m.apply_royal_outcome(state,grade,[],opposed=True)
+            self.assertEqual(state['countries']['조선']['central']['왕권'],max(0,self.m.num(before)+(amount if success else -amount)))
+            state=copy.deepcopy(self.s)
+            self.m.apply_royal_outcome(state,grade,[],opposed=False)
+            self.assertEqual(state['countries']['조선']['central']['왕권'],self.m.num(before)+(amount if success else 0))
+            self.assertEqual(engine.foreign_attitude_delta('협상',grade),amount if success else -amount)
+            self.assertEqual(engine.foreign_attitude_delta('강경',grade),-amount)
+            self.assertEqual(engine.foreign_attitude_delta('회피',grade),0)
+            self.assertEqual(engine.foreign_attitude_delta('강경',grade,1),-1)
+        e,c=self.single('finance_rule')
+        for grade in self.m.GRADES:
+            c['effects_by_grade'][grade]=[dict(kind='finance_rule',parameter='civil_multiplier',value='0.99',delta=0,reason='중복 집행 절감')]
+        before=copy.deepcopy(e)
+        state=self.m.publish_event(self.s,e);stored=state['events'][e['id']]['choices'][0]
+        self.assertEqual(e,before)
+        for grade in self.m.GRADES:
+            rows=stored['effects_by_grade'][grade]
+            if grade in self.m.SUCCESS:
+                self.assertEqual(Decimal(rows[0]['value']),Decimal(1)-Decimal('0.01')*engine.grade_magnitude(grade))
+            else:self.assertEqual(rows,[])
+        self.assertEqual(c['effects_by_grade']['초성공'][0]['value'],'0.99')
+
     def test_missing_terms_and_unsupported_candidates_rejected(self):
         e,c=self.single('negative_removal')
         with self.assertRaisesRegex(ValueError,'장기 목표형'):self.m.publish_event(self.s,e)
@@ -155,7 +184,14 @@ class EffectSelectionTests(unittest.TestCase):
         current,_=isolated.published(self.m);before=copy.deepcopy(current)
         old=copy.deepcopy(self.m.GROWTH.RULE)
         old['direct_change']='일반 개발은 성장률만;전쟁 파괴/영토 편입 등 기반 자체 변화는 직접 증감·동일 효과 이중 지급 금지'
-        expected=self.m.digest([self.m.POLICY,old,self.m.LINKS.CATALOG,self.m.COST_POLICY,self.m.GROWTH.CENTRAL_RULE,self.m.load('외국중앙성장률.json')])
+        legacy_royal='직접 선택 최초판정 성공이상 왕권+1·D10 실제대항/정책대항 패배−1·비대항/D20착수 실패0·원점수 하한0·감쇠없음·장기착수포함·자동정산/자동착수/완료제외·소급없음'
+        old['other_benefits']['royal']=legacy_royal
+        old['other_benefits']['foreign_attitude']='협상성공이상+1·강경선택-1·회피0·미수교관계자동생성금지'
+        central=copy.deepcopy(self.m.GROWTH.CENTRAL_RULE)
+        central['royal_success_flat_bonus_rule']=legacy_royal
+        central['royal_outcome'].pop('success_by_grade',None)
+        central['royal_outcome'].pop('opposed_failure_by_grade',None)
+        expected=self.m.digest([self.m.POLICY,old,self.m.LINKS.CATALOG,self.m.COST_POLICY,central,self.m.load('외국중앙성장률.json')])
         self.assertEqual(self.m.rules_hash(),expected)
         for e in current['events'].values():
             if e['status']=='published':self.assertEqual(e['rules_hash'],expected)

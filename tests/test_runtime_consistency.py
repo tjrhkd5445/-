@@ -22,7 +22,8 @@ class RuntimeConsistencyTests(unittest.TestCase):
                         state=e.publish_event(state,raw);record=state['events'][raw['id']]
                     choice=1 if mode=='actual' else mode
                     with patch.object(e,'grade',return_value=grade):out=e.resolve_event(state,record['id'],choice)
-                    delta=1 if grade in e.SUCCESS else -1 if mode!='actual' and mode in (2,3) or mode=='actual' else 0
+                    amount={'성공':1,'대성공':2,'초성공':3,'실패':1,'대실패':2,'초실패':3}[grade]
+                    delta=amount if grade in e.SUCCESS else -amount if mode in ('actual',2,3) else 0
                     self.assertEqual(out['countries']['조선']['central']['왕권'],120+delta)
                     before=copy.deepcopy(out)
                     with self.assertRaises(ValueError):e.resolve_event(out,record['id'],choice)
@@ -39,12 +40,13 @@ class RuntimeConsistencyTests(unittest.TestCase):
                 raw.pop('opponent');raw['choices']=raw['choices'][:1]
                 state=e.publish_event(state,raw)
                 with patch.object(e,'grade',return_value=grade):out=e.resolve_event(state,raw['id'],1)
-                self.assertEqual(out['countries']['조선']['central']['왕권'],121 if grade in e.SUCCESS else 120)
+                expected=120+{'성공':1,'대성공':2,'초성공':3}.get(grade,0)
+                self.assertEqual(out['countries']['조선']['central']['왕권'],expected)
                 if grade in e.SUCCESS:
                     project=next(iter(out['projects'].values()));out['quarter_index']=project['due']
                     with patch.object(e,'grade',return_value='성공'):
                         completed=e.complete_project(out,project['id'],condition_met=True,reason='검증용 인수')
-                    self.assertEqual(completed['countries']['조선']['central']['왕권'],121)
+                    self.assertEqual(completed['countries']['조선']['central']['왕권'],expected)
                 else:
                     project=next(iter(out['projects'].values()));out['quarter_index']=project['auto_start_quarter'];out['phase']='ready'
                     started=e.begin_quarter(out)

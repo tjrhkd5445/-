@@ -831,7 +831,7 @@ def publish_event(state,event):
             c['disclosure']=disclose_choice(s,c)
             if record['type']=='actual_opposition' and record['opponent'].get('country'):
                 country=record['opponent']['country'];kind=c['foreign_action']
-                c['disclosure']['attitude']=country+' 태도: '+('미수교·미등록 유지' if country not in s['attitudes'] else '성패와 무관 -1' if kind=='강경' else '성공 이상 +1 / 실패 이하 0' if kind=='협상' else '변화 없음')
+                c['disclosure']['attitude']=country+' 태도: '+('미수교·미등록 유지' if country not in s['attitudes'] else '성공·실패 등급별 −1/−2/−3' if kind=='강경' else '성공계열 +1/+2/+3 · 실패계열 −1/−2/−3' if kind=='협상' else '변화 없음')
             if c.get('effect_review',{}).get('primary')=='diplomatic_attitude':
                 c['disclosure']['attitude']=c['effect_review']['country']+' 태도: 공개한 등급별 직접효과 적용'
             if c.get('project_spec',{}).get('facility_capacity'):
@@ -899,7 +899,14 @@ def rules_payload(policy):
     # 기공개 규칙 해시는 유지하고 새 효과 규칙은 사건별 버전/공개 해시로 고정한다.
     if growth['direct_change']=='국정점수의 일반 개발 성과는 성장률 보정으로 반영한다. 전쟁 파괴·영토 편입 등 기반 자체 변화는 국정점수를 직접 증감한다. 동일 효과를 중복 지급하지 않는다.':
         growth['direct_change']='일반 개발은 성장률만;전쟁 파괴/영토 편입 등 기반 자체 변화는 직접 증감·동일 효과 이중 지급 금지'
-    return [policy,growth,LINKS.CATALOG,COST_POLICY,GROWTH.CENTRAL_RULE,load('외국중앙성장률.json')]
+    growth['other_benefits']['foreign_attitude']='협상성공이상+1·강경선택-1·회피0·미수교관계자동생성금지'
+    legacy_royal='직접 선택 최초판정 성공이상 왕권+1·D10 실제대항/정책대항 패배−1·비대항/D20착수 실패0·원점수 하한0·감쇠없음·장기착수포함·자동정산/자동착수/완료제외·소급없음'
+    growth['other_benefits']['royal']=legacy_royal
+    central=copy.deepcopy(GROWTH.CENTRAL_RULE)
+    central['royal_success_flat_bonus_rule']=legacy_royal
+    central['royal_outcome'].pop('success_by_grade',None)
+    central['royal_outcome'].pop('opposed_failure_by_grade',None)
+    return [policy,growth,LINKS.CATALOG,COST_POLICY,central,load('외국중앙성장률.json')]
 
 
 def rules_hash():return digest(rules_payload(POLICY))
@@ -1166,7 +1173,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             actual_faction_transfer(s,event,original,outcome,changes)
         if event['type']=='actual_opposition' and event['opponent'].get('country'):
             c=event['opponent']['country'];action_kind=original['foreign_action']
-            delta=-1 if action_kind=='강경' else 1 if action_kind=='협상' and outcome in SUCCESS else 0
+            delta=dependency('효과선정').foreign_attitude_delta(action_kind,outcome,original.get('foreign_attitude_version',1))
             if original.get('effect_review',{}).get('primary')=='diplomatic_attitude' or 'diplomatic_attitude' in original.get('effect_review',{}).get('secondary',[]):delta=0
             if c in s['attitudes'] and delta:change_direct(s,{'kind':'attitude','country':c,'delta':delta,'reason':'공개한 외교 행동 효과'},changes,deferred)
             elif c not in s['attitudes']:deferred.append({'kind':'외교태도','reason':'미수교·관계값 미등록 유지','country':c})
@@ -1195,8 +1202,8 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
 def apply_royal_outcome(state,outcome,changes,*,opposed=False):
     """직접 선택 최초 판정의 왕권 효과. 완료·자동 처리에서는 호출하지 않는다."""
     rule=load('중앙성장규칙.json').get('royal_outcome',{})
-    if outcome in SUCCESS:delta=rule.get('success',1)
-    elif opposed:delta=rule.get('opposed_failure',-1)
+    if outcome in SUCCESS:delta=rule.get('success_by_grade',{}).get(outcome,rule.get('success',1))
+    elif opposed:delta=rule.get('opposed_failure_by_grade',{}).get(outcome,rule.get('opposed_failure',-1))
     else:delta=rule.get('nonopposed_failure',0)
     if not delta:return
     scores=state['countries']['조선']['central'];before=num(scores['왕권'])

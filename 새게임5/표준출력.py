@@ -119,6 +119,8 @@ def compact_effects(s,c):
         targets.append((location,t['score']))
     if c.get('project_spec',{}).get('negative_removal_reward_version')==1:
         return '완료: 성공은 부정치 제거. 대성공·초성공은 제거 + 지정 분야 성공 성장률 보상. 실패는 유지, 대실패·초실패는 유지 + 같은 크기의 음수 성장률 보정. 성장 대상: '+esc(' · '.join(location+' '+score for location,score in targets))
+    if c.get('civil_savings_version')==1:
+        return '성공/대성공/초성공: 다음 재정정산부터 관청 민간운영비 1%/2%/3% 절감(계수 0.99/0.98/0.97). 실패계열 현상 유지. 같은 계수 중복 누적 없음·즉시 현금 및 성장 보상 없음.'
     summary=c.get('expected_effect_short')
     if not isinstance(summary,str) or not summary.strip():
         summary=' · '.join(location+' '+score for location,score in targets)+' 기반 강화.' if targets else c['expected_effect'].split('。')[0].split('. ')[0]
