@@ -124,6 +124,9 @@ def candidates(state,country,core_effect=None):
     profile['joseon_disasters']=state.get('diplomacy_context',{}).get('joseon_disasters')
     profile['third_country_issues']=state.get('diplomacy_context',{}).get('third_country_issues')
     level=band(state['attitudes'].get(country));eligible=[];excluded=[]
+    if level=='unregistered':
+        return {'country':country,'attitude':None,'band':level,'eligible':[],'excluded':[],
+                'blocked_reason':'대조선태도 미등록: 최초 수교·개항·조약은 특별사건으로 처리하고 태도 확정 후 일반 후보 검토'}
     for row in RULE['candidates']:
         if level not in row['bands']:continue
         reasons=[]
@@ -131,7 +134,6 @@ def candidates(state,country,core_effect=None):
             ok,reason=condition(profile,check)
             if not ok:reasons.append(reason)
         if core_effect and core_effect not in row['core_effects']:reasons.append('핵심 효과와 연결 불가')
-        if level=='unregistered' and row['id']!='first_contact':reasons.append('미등록 태도 임의 생성 금지')
         key=country+':'+row['id']
         if key in data['active']:reasons.append('동일 국가·안건 진행 중')
         history=[x for x in data['history'] if x.get('country')==country and x.get('candidate_id')==row['id'] and x.get('kind')=='outcome']
