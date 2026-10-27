@@ -93,6 +93,8 @@ class RuntimeConsistencyTests(unittest.TestCase):
         self.assertTrue(e.compatible_rules_hash(e.rules_hash()))
         self.assertTrue(e.compatible_rules_hash(e.POLICY['compatible_published_hashes'][0]))
         self.assertFalse(e.compatible_rules_hash('unrelated-rule-change'))
+        with patch.dict(e.COST_POLICY['completion_dc'],{'보통':99}):
+            self.assertFalse(e.compatible_rules_hash(e.POLICY['compatible_published_hashes'][0]))
         state,event=isolated.published(e);event=state['events'][event['id']]
         event['rules_hash']=e.POLICY['compatible_published_hashes'][0]
         event['disclosure_hash']=e.digest({k:v for k,v in event.items() if k not in ('status','disclosure_hash')})

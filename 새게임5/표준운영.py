@@ -892,13 +892,21 @@ def prepare_opposition(state,event):
     return atomic(state,'prepare-opposition',action)
 
 
-def rules_hash():
+def rules_payload(policy):
     growth=copy.deepcopy(GROWTH.RULE)
     # 국정점수 직접효과 설명의 범위 명확화는 계산 변경이 아니다.
     # 기공개 규칙 해시는 유지하고 새 효과 규칙은 사건별 버전/공개 해시로 고정한다.
     if growth['direct_change']=='국정점수의 일반 개발 성과는 성장률 보정으로 반영한다. 전쟁 파괴·영토 편입 등 기반 자체 변화는 국정점수를 직접 증감한다. 동일 효과를 중복 지급하지 않는다.':
         growth['direct_change']='일반 개발은 성장률만;전쟁 파괴/영토 편입 등 기반 자체 변화는 직접 증감·동일 효과 이중 지급 금지'
-    return digest([POLICY,growth,LINKS.CATALOG,COST_POLICY,GROWTH.CENTRAL_RULE,load('외국중앙성장률.json')])
+    return [policy,growth,LINKS.CATALOG,COST_POLICY,GROWTH.CENTRAL_RULE,load('외국중앙성장률.json')]
+
+
+def rules_hash():return digest(rules_payload(POLICY))
+
+
+def compatibility_signature():
+    policy={k:v for k,v in POLICY.items() if k not in ('compatible_published_hashes','compatible_rule_signature','compatibility_reason')}
+    return digest(rules_payload(policy))
 
 
 def participants(choice):
@@ -1195,7 +1203,7 @@ def apply_royal_outcome(state,outcome,changes,*,opposed=False):
 
 def compatible_rules_hash(value):
     """명시된 개정 직전 공개본만 호환한다. 선택지 본문 해시는 별도로 검사한다."""
-    return value==rules_hash() or value in POLICY.get('compatible_published_hashes',[])
+    return value==rules_hash() or (value in POLICY.get('compatible_published_hashes',[]) and POLICY.get('compatible_rule_signature')==compatibility_signature())
 
 
 def freeze_start_capacities(bonus):
