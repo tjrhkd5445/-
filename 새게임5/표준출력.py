@@ -79,7 +79,12 @@ def changes_text(record):
     lines=[]
     if 'cash_before' in record:lines.append('현금 '+g.format_score(record['cash_before'])+' → '+g.format_score(record['cash_after']))
     for c in record['changes']:
-        if 'before' in c:line=c['label']+' '+g.format_score(c['before'])+' → '+g.format_score(c['after'])
+        if c['label']=='외교 통보 집행':
+            fields={'representative_present':'대표 파견','relation':'외교 관계','trade_active':'교역','cooperations':'지정 협력'}
+            values={True:'있음',False:'없음','traditional':'전통 관계','established':'공식 관계','severed':'단절','active':'유효','ended':'종료'}
+            line=c['country']+' '+fields[c['field']]+' '+values[c['before']]+' → '+values[c['after']]
+        elif c['label']=='외교 통보 집행 저지':line=c['country']+'의 통보 집행 저지 · 기존 관계 유지'
+        elif 'before' in c:line=c['label']+' '+g.format_score(c['before'])+' → '+g.format_score(c['after'])
         elif 'annual_pp' in c:
             line=c['label']+' '+g.format_score(c['annual_pp'],change=True)+'%p · '+quarter_label(c['start'])+'~'+quarter_label(c['end']-1)+' · 10년'
             if c.get('reward_die') is not None:line+=' · 보상 주사위 '+str(c['reward_die'])

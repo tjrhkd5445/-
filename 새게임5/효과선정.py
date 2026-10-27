@@ -63,6 +63,8 @@ def prepare(event):
 def validate_choice(choice,event):
     """수치 자체는 기존 검수에 맡기고 실제 지급 경로와 선정 기록을 대조한다."""
     if not event.get('effect_selection_version'):return
+    if choice.get('withdrawal_reward_profile'):
+        require(event.get('withdrawal_transition') and event.get('diplomacy_selection',{}).get('rule',{}).get('withdrawal_outcome_rule'),'철회류 성과표의 일반 사건 유용 금지')
     review=choice['effect_review'];kinds={review['primary'],*review.get('secondary',[])}
     immediate=choice['effects_by_grade']
     completion=choice.get('project_spec',{}).get('completion_effects_by_grade',{}) if choice['mode']=='project' else {}
@@ -134,6 +136,8 @@ def faction_multiplier(event,choice):
 
 def completion_growth(choice,grade):
     """신규 부정치 해소의 성장 기준등급·부호. 기존 공개본은 보존한다."""
+    if choice.get('withdrawal_reward_profile'):
+        return '성공',choice['withdrawal_reward_profile']['grades'][grade]['growth_success_units']
     if choice.get('project_spec',{}).get('negative_removal_reward_version')==1:
         if grade in ('성공','실패'):return '성공',0
         return '성공',1 if grade in ('대성공','초성공') else -1

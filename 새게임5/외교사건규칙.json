@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "후보·필수조건·판정 유형·선택 자체 태도변화 제외·재발기간·철회류 6등급 성과 확정. 나머지 후보 결과·관계 및 전쟁 실행 연결 대기",
+  "status": "철회류 네 후보의 관계·6등급 성장·경험 실행 연결 완료. 나머지25후보 및 전쟁 실행 연결 대기·현재 원장 자동활성 없음",
   "bands": [
     {
       "id": "rupture",
@@ -172,13 +172,17 @@
         }
       ],
       "core_effects": [
-        "growth",
-        "diplomatic_attitude"
+        "growth"
       ],
-      "resolution_status": "pending",
+      "resolution_status": "confirmed",
       "judgment_type": "actual_opposition",
-      "choice_attitude_effects": null,
-      "state_effects": null,
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "withdrawal": {
+          "field": "representative_present",
+          "after": false
+        }
+      },
       "cooldown_quarters": 4,
       "judgment_status": "confirmed",
       "withdrawal_outcome_rule": {
@@ -186,7 +190,7 @@
         "success_result": "prevent_notice",
         "failure_result": "execute_notice",
         "reward_profile": "withdrawal_six_grades_v1",
-        "runtime_status": "pending_relationship_and_grade_effect_connection"
+        "runtime_status": "connected"
       }
     },
     {
@@ -208,13 +212,17 @@
         }
       ],
       "core_effects": [
-        "growth",
-        "diplomatic_attitude"
+        "growth"
       ],
-      "resolution_status": "pending",
+      "resolution_status": "confirmed",
       "judgment_type": "actual_opposition",
-      "choice_attitude_effects": null,
-      "state_effects": null,
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "withdrawal": {
+          "field": "relation",
+          "after": "severed"
+        }
+      },
       "cooldown_quarters": 4,
       "judgment_status": "confirmed",
       "withdrawal_outcome_rule": {
@@ -222,7 +230,7 @@
         "success_result": "prevent_notice",
         "failure_result": "execute_notice",
         "reward_profile": "withdrawal_six_grades_v1",
-        "runtime_status": "pending_relationship_and_grade_effect_connection"
+        "runtime_status": "connected"
       }
     },
     {
@@ -240,13 +248,17 @@
         }
       ],
       "core_effects": [
-        "growth",
-        "diplomatic_attitude"
+        "growth"
       ],
-      "resolution_status": "pending",
+      "resolution_status": "confirmed",
       "judgment_type": "actual_opposition",
-      "choice_attitude_effects": null,
-      "state_effects": null,
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "withdrawal": {
+          "field": "trade_active",
+          "after": false
+        }
+      },
       "cooldown_quarters": 4,
       "judgment_status": "confirmed",
       "withdrawal_outcome_rule": {
@@ -254,7 +266,7 @@
         "success_result": "prevent_notice",
         "failure_result": "execute_notice",
         "reward_profile": "withdrawal_six_grades_v1",
-        "runtime_status": "pending_relationship_and_grade_effect_connection"
+        "runtime_status": "connected"
       }
     },
     {
@@ -272,13 +284,18 @@
         }
       ],
       "core_effects": [
-        "growth",
-        "diplomatic_attitude"
+        "growth"
       ],
-      "resolution_status": "pending",
+      "resolution_status": "confirmed",
       "judgment_type": "actual_opposition",
-      "choice_attitude_effects": null,
-      "state_effects": null,
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "withdrawal": {
+          "field": "cooperations",
+          "after": "ended",
+          "target": "explicit_cooperation_id"
+        }
+      },
       "cooldown_quarters": 4,
       "judgment_status": "confirmed",
       "withdrawal_outcome_rule": {
@@ -286,7 +303,7 @@
         "success_result": "prevent_notice",
         "failure_result": "execute_notice",
         "reward_profile": "withdrawal_six_grades_v1",
-        "runtime_status": "pending_relationship_and_grade_effect_connection"
+        "runtime_status": "connected"
       }
     },
     {
@@ -382,7 +399,8 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
     },
     {
       "id": "routine_talks",
@@ -402,7 +420,8 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
     },
     {
       "id": "trade_agreement",
@@ -422,7 +441,8 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
     },
     {
       "id": "legation_offer",
@@ -448,7 +468,8 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
     },
     {
       "id": "agreement_renewal",
@@ -473,7 +494,8 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
     },
     {
       "id": "dispute_mediation",
@@ -498,7 +520,8 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
     },
     {
       "id": "friendly_mission",
@@ -518,7 +541,8 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
     },
     {
       "id": "advisor_offer",
@@ -547,7 +571,8 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
     },
     {
       "id": "education_exchange",
@@ -572,7 +597,8 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
     },
     {
       "id": "investment",
@@ -599,7 +625,8 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
     },
     {
       "id": "disaster_relief",
@@ -629,7 +656,8 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
     },
     {
       "id": "alliance_offer",
@@ -655,7 +683,8 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
     },
     {
       "id": "nonaggression",
@@ -681,7 +710,8 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
     },
     {
       "id": "expand_cooperation",
@@ -706,7 +736,8 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
     },
     {
       "id": "joint_position",
@@ -731,7 +762,8 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
     },
     {
       "id": "allied_assistance",
@@ -761,7 +793,8 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
     },
     {
       "id": "first_contact",
@@ -791,7 +824,8 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
     },
     {
       "id": "reopen_talks",
@@ -819,7 +853,8 @@
       "choice_attitude_effects": null,
       "state_effects": null,
       "cooldown_quarters": 4,
-      "judgment_status": "confirmed"
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
     }
   ],
   "proposal_selection_attitude": {
@@ -877,5 +912,45 @@
         "source_experience_delta": -1
       }
     }
+  },
+  "cooperation_lifecycle": {
+    "id": "adopted_cooperation_lifecycle_v1",
+    "status": "confirmed",
+    "candidate_ids": [
+      "renegotiate",
+      "routine_talks",
+      "trade_agreement",
+      "legation_offer",
+      "agreement_renewal",
+      "dispute_mediation",
+      "friendly_mission",
+      "advisor_offer",
+      "education_exchange",
+      "investment",
+      "disaster_relief",
+      "alliance_offer",
+      "nonaggression",
+      "expand_cooperation",
+      "joint_position",
+      "allied_assistance",
+      "first_contact",
+      "reopen_talks"
+    ],
+    "formation_basis": "actual_executed_choice_after_resolution",
+    "project_start": "promise_only",
+    "project_success_grades": [
+      "성공",
+      "대성공",
+      "초성공"
+    ],
+    "project_failure_grades": [
+      "실패",
+      "대실패",
+      "초실패"
+    ],
+    "project_failure": "no_formation",
+    "automatic_delayed_completion": "no_formation_without_successful_completion_judgment",
+    "selection_alone": "no_formation_or_reward",
+    "runtime_status": "pending_candidate_specific_effects_and_project_hooks"
   }
 }

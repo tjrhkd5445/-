@@ -711,7 +711,7 @@ def disclose_choice(s,c):
             if c['project_spec'].get('project_type')=='construction' and outcome not in SUCCESS:direct=[]
         else:direct=c['effects_by_grade'][outcome]
         if c['execution_by_grade'][outcome]=='none':cost=Decimal(0);duration=0
-        rows.append({'grade':outcome,'growth':growth,'direct':[direct_description(s,e) for e in direct],
+        rows.append({'grade':outcome,'growth':growth,'direct':[direct_description(s,e) for e in direct]+(['통보 집행 저지' if c['withdrawal_reward_profile']['grades'][outcome]['relation_result']=='prevent_notice' else '사전 공개한 통보대로 실행'] if c.get('withdrawal_reward_profile') else []),
                      'start_direct':[direct_description(s,e) for e in c['effects_by_grade'][outcome]] if c['mode']=='project' else [],
                      'execution':c['execution_by_grade'][outcome], 'cash':cost,'duration':duration})
     return {'participant_count':n,'rows':rows,'burden_reason':c['burden_reason']+' · 경제단계 비용/성공보상 ×'+str(economy_multiplier(c))+' · 판정추가예산 +1당 현금 '+str(economy_multiplier(c)),
