@@ -28,7 +28,7 @@ def plan_view(state):
     nodes=list(state['countries']['조선']['nodes'].values())
     return dict(context(state),aviation_introduced=state['aviation_introduced'],
         next_regional_nodes=[nodes[(state['rotation']+i)%len(nodes)]['name'] for i in range(3)],
-        schedule=[pick(r,('id','kind','node_id','field_ids','history_id','requested_title','generation_version','primary_field_id','drawn_type','generation_stage','situation','situation_hash','reporter_id','generation_block','core_effect','core_target','opportunity_weights','opportunity_review')) for r in state['schedule']],
+        schedule=[dict(pick(r,('id','kind','node_id','field_ids','history_id','requested_title','generation_version','primary_field_id','drawn_type','generation_stage','situation','situation_hash','reporter_id','generation_block','core_effect','core_target','opportunity_weights','opportunity_review')),**({'diplomacy_selection':pick(r['diplomacy_selection'],('country','candidate_id','name','attitude','band'))} if 'diplomacy_selection' in r else {})) for r in state['schedule']],
         events=[pick(e,('id','title','type','status')) for e in state['events'].values()],
         projects=[dict(pick(p,('id','title','status','due','auto_complete_quarter','auto_start_quarter','duration','reserved_cash','completion_dc')),project_type=p['choice']['project_spec'].get('project_type')) for p in state['projects'].values() if p['status'] in ('active','delayed','awaiting_start')],
         followups=[pick(r,('id','kind','title','due','status','summary','source_event','source_action')) for r in state.get('followups',[]) if r.get('status')=='pending'],

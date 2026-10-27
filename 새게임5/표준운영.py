@@ -124,6 +124,7 @@ def refresh_views(s):
 
 
 def valid_state(s):
+    dependency('외교사건').validate(s)
     dependency('인구계산').validate(s)
     dependency('군사자산').validate_state(s)
     require(type(s['quarter_index']) is int and s['quarter_index']>=0,'분기 오류')
@@ -795,6 +796,10 @@ def publish_event(state,event):
     if slot and slot.get('generation_version') in (1,2):
         event=dependency('사건생성절차').hydrate(event,slot,SimpleNamespace(**globals()))
     event=copy.deepcopy(event)
+    dependency('외교사건').validate_publication(state,event)
+    if dependency('외교사건').registry(state)['enabled']:
+        bases=[c['basis'] for c in event['choices']]+([event['opponent']['basis']] if event.get('opponent') else [])
+        require(all(not b.get('attitude_countries') for b in bases),'신규 외교 체계는 태도를 판정보정으로 사용하지 않음')
     if event['type']=='policy_competition':
         event['numbered_policy']=load('번호판정규칙.json')
         for c in event['choices']:
@@ -866,6 +871,7 @@ def publish_event(state,event):
                 require({c['foreign_action'] for c in choices}=={'강경','협상','회피'},'외교대항은 강경/협상/회피 각1개')
         require(record['difficulty'] in POLICY['judgment']['difficulty'],'난이도 누락')
         record['disclosure_hash']=digest({k:v for k,v in record.items() if k not in ('status','disclosure_hash')})
+        dependency('외교사건').on_publish(s,record)
         s['events'][record['id']]=record
         s['event_drafts']=[d for d in s.get('event_drafts',[]) if d['slot_id']!=record['slot_id']]
     return atomic(state,'publish:'+event['id'],action)
@@ -1195,6 +1201,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
                 'competition_capacity_rule':'baseline-source-v1' if numbered else 'selected-only-v1' if event['type']=='policy_competition' else None,
                 'cash_before':before_cash,'cash_after':s['cash'],'extra_budget':extra_budget,'extra_budget_cost':budget_cost,'changes':changes,'deferred':deferred}
         apply_royal_outcome(s,outcome,changes,opposed=not nonopposed)
+        dependency('외교사건').on_resolution(s,event,record)
         event['status']='resolved';s['results'].append(record)
     return atomic(state,'resolve:'+event_id,action)
 
@@ -1460,7 +1467,7 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int);parser.add_argument('--country',default='조선')
     args=parser.parse_args();p=safe_path(args.state)
@@ -1484,8 +1491,12 @@ def main():
                 if args.command=='inspect-plan':view=query.plan_view(state)
                 elif args.command=='inspect-event':view=query.event_view(state,args.event,args.choice)
                 elif args.command=='inspect-result':view=query.result_view(state,args.event)
+                elif args.command=='inspect-diplomacy':view=dependency('외교사건').preview(state,None if args.country=='조선' else args.country)
                 else:view=query.capacities_view(state,args.country)
                 print(json.dumps(view,ensure_ascii=False,indent=2,default=str));return
+            elif args.command=='confirm-diplomacy-profile':state=dependency('외교사건').update(state,payload,SimpleNamespace(**globals()))
+            elif args.command=='activate-diplomacy-events':state=dependency('외교사건').activate(state,payload,SimpleNamespace(**globals()))
+            elif args.command=='draw-diplomatic-event':state=dependency('외교사건').draw(state,payload,SimpleNamespace(**globals()))
             elif args.command=='activate-population-calculation':state=atomic(state,args.command,lambda s:dependency('인구계산').activate(s))
             elif args.command=='end-population-policy':state=atomic(state,args.command,lambda s:dependency('인구계산').end_policy(s,payload['id']))
             elif args.command=='population-policy':state=atomic(state,args.command,lambda s:dependency('인구계산').add_policy(s,payload))

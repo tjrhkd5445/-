@@ -1,0 +1,225 @@
+"""태도 구간·명시 사실에 따른 외교 사건 후보 검사. 서술·관계·보상을 추론하지 않는다."""
+import copy
+import hashlib
+import json
+from decimal import Decimal
+from pathlib import Path
+import random
+
+ROOT=Path(__file__).resolve().parent
+RULE=json.loads((ROOT/'외교사건규칙.json').read_text())
+SETTINGS=json.loads((ROOT/'외교설정.json').read_text())
+RELATIONS={'traditional','established','unregistered','severed'}
+FACTS={'representative_present','legation_present','trade_active','contact','appeared'}
+
+
+def require(ok,message):
+    if not ok:raise ValueError(message)
+
+
+def signature(value):
+    return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'),default=str).encode()).hexdigest()
+
+
+def band(value):
+    if value is None:return 'unregistered'
+    require(not isinstance(value,bool),'태도는 0~100 숫자 필요')
+    n=Decimal(str(value));require(n.is_finite() and 0<=n<=100,'태도 범위 오류')
+    if n==0:return 'rupture'
+    return next(row['id'] for row in RULE['bands'][1:] if n<Decimal(str(row['max']))+1)
+
+
+def initial_registry(state):
+    """초기 정본과 현재 등록 태도만 사용한다. 미확정 사실은 채우지 않는다."""
+    return {'version':1,'activated_quarter':state['quarter_index'],'enabled':False,
+            'countries':copy.deepcopy(SETTINGS['countries']),'history':[],'active':{}}
+
+
+def registry(state):
+    return state.get('diplomacy_registry') or initial_registry(state)
+
+
+def validate(state):
+    data=state.get('diplomacy_registry')
+    if data is None:return
+    require(data.get('version')==1 and type(data.get('enabled')) is bool,'외교 등록부 버전/활성 오류')
+    require(set(data['countries'])==set(SETTINGS['countries']),'외교 국가 누락/임의 생성 금지')
+    for country,profile in data['countries'].items():
+        require(profile.get('relation') in RELATIONS or profile.get('relation') is None,'외교 관계 상태 오류')
+        for key in FACTS:require(profile.get(key) is None or type(profile[key]) is bool,'외교 사실은 true/false/null 필요')
+        require(profile.get('supporting_faction') in state['factions'],'외국 제안 국내 지지 파벌 미등록')
+        require(profile.get('representative_id') in state['people'],'외국 대표 미등록')
+        for key in ('treaties','cooperations','disputes','crises'):
+            rows=profile.get(key);require(rows is None or isinstance(rows,list),'약정·사건 목록은 목록 또는 미확정 필요')
+            if rows is not None:
+                require(all(isinstance(x,dict) and isinstance(x.get('id'),str) and x['id'] for x in rows),'외교 기록 ID 필요')
+                require(len({x['id'] for x in rows})==len(rows),'외교 기록 ID 중복')
+                require(all(x.get('status') in ('active','ended') for x in rows),'외교 기록의 현재 유효 상태 필요')
+                require(all(x.get('end_quarter') is None or type(x['end_quarter']) is int for x in rows),'외교 기록 만료 분기 오류')
+        require(set(profile['capabilities'])==set(SETTINGS['countries'][country]['capabilities']),'지원 능력 항목 누락/임의 생성 금지')
+        for value in profile['capabilities'].values():require(value is None or type(value) is bool,'지원 능력은 true/false/null 필요')
+
+
+def update(state,payload,e):
+    """명시된 확정 사실만 등록. 원점수·관계 변경 효과를 우회하지 않는다."""
+    def action(s):
+        require(isinstance(payload.get('player_text'),str) and payload['player_text'].strip(),'국가 설정 확정의 사용자 원문 필요')
+        country=payload['country'];require(country in SETTINGS['countries'],'등록 국가 필요')
+        data=s.setdefault('diplomacy_registry',initial_registry(s))
+        require(data['enabled'] is False,'활성 후 외교 사실은 사건 결과 경로로 변경해야 함')
+        current=data['countries'][country];changes=copy.deepcopy(payload['facts'])
+        allowed=FACTS|{'relation','treaties','cooperations','disputes','crises','capabilities'}
+        require(bool(changes) and set(changes)<=allowed,'외교 사실 설정 항목 오류')
+        before=copy.deepcopy(current);current.update(changes)
+        data['history'].append({'kind':'profile_confirmation','country':country,'quarter':s['quarter_index'],
+                                'before':before,'facts':changes,'player_text':payload['player_text']})
+    return e.atomic(state,'confirm-diplomacy-profile:'+payload['country'],action)
+
+
+def activate(state,payload,e):
+    def action(s):
+        require(isinstance(payload.get('player_text'),str) and payload['player_text'].strip(),'외교 자동 사건 활성화 사용자 원문 필요')
+        data=s.setdefault('diplomacy_registry',initial_registry(s))
+        require(not data['enabled'],'외교 자동 사건 이미 활성화')
+        pending=[c['id'] for c in RULE['candidates'] if c['resolution_status']!='confirmed' or c['judgment_type'] is None or c['choice_attitude_effects'] is None or c['state_effects'] is None or c['cooldown_quarters'] is None]
+        require(not pending,'외교 후보별 판정·태도·상태변경·재발기간 미확정: '+', '.join(pending))
+        data['enabled']=True
+        data['history'].append({'kind':'activation','quarter':s['quarter_index'],'player_text':payload['player_text']})
+    return e.atomic(state,'activate-diplomacy-events',action)
+
+
+def fact(profile,path):
+    value=profile
+    for key in path.split('.'):
+        if not isinstance(value,dict) or key not in value:return None
+        value=value[key]
+    return value
+
+
+def condition(profile,rule):
+    value=fact(profile,rule['path']);op=rule['op']
+    if value is None:return False,'미확정: '+rule['path']
+    if op=='true':ok=value is True
+    elif op=='eq':ok=value==rule['value'] and type(value)==type(rule['value'])
+    elif op=='in':ok=value in rule['value']
+    elif op=='nonempty':ok=isinstance(value,list) and any(row.get('status')=='active' for row in value)
+    elif op=='any_true':ok=isinstance(value,dict) and any(value.get(key) is True for key in rule['value'])
+    elif op in ('active_type','no_active_type'):
+        require(isinstance(value,list),'협정 목록 형식 오류')
+        exists=any(row.get('type')==rule['value'] and row.get('status')=='active' for row in value)
+        ok=exists if op=='active_type' else not exists
+    else:raise ValueError('미지원 외교 조건 연산: '+str(op))
+    return ok,'' if ok else '조건 불충족: '+rule['path']
+
+
+def candidates(state,country,core_effect=None):
+    require(country in SETTINGS['countries'],'등록 국가 필요')
+    data=registry(state);profile=copy.deepcopy(data['countries'][country]);q=state['quarter_index']
+    for key in ('treaties','cooperations','disputes','crises'):
+        for entry in profile.get(key) or []:
+            if type(entry.get('end_quarter')) is int and entry['end_quarter']<q:entry['status']='ended'
+    # 만료 대상과 국내 재난/제3국 쟁점도 명시 등록된 현재 기록만 사용한다.
+    treaties=profile.get('treaties')
+    profile['renewable_treaties']=None if treaties is None else [t for t in treaties if t.get('status')=='active' and type(t.get('end_quarter')) is int and q<=t['end_quarter']<=q+1]
+    profile['joseon_disasters']=state.get('diplomacy_context',{}).get('joseon_disasters')
+    profile['third_country_issues']=state.get('diplomacy_context',{}).get('third_country_issues')
+    level=band(state['attitudes'].get(country));eligible=[];excluded=[]
+    for row in RULE['candidates']:
+        if level not in row['bands']:continue
+        reasons=[]
+        for check in ({'path':'appeared','op':'true'},{'path':'contact','op':'true'},*row['requires']):
+            ok,reason=condition(profile,check)
+            if not ok:reasons.append(reason)
+        if core_effect and core_effect not in row['core_effects']:reasons.append('핵심 효과와 연결 불가')
+        if level=='unregistered' and row['id']!='first_contact':reasons.append('미등록 태도 임의 생성 금지')
+        key=country+':'+row['id']
+        if key in data['active']:reasons.append('동일 국가·안건 진행 중')
+        history=[x for x in data['history'] if x.get('country')==country and x.get('candidate_id')==row['id'] and x.get('kind')=='outcome']
+        if history:
+            last=max(x['quarter'] for x in history);cooldown=row['cooldown_quarters']
+            if cooldown is None:reasons.append('재발기간 미확정')
+            elif q<last+cooldown:reasons.append('재발 대기기간')
+        if reasons:excluded.append({'id':row['id'],'name':row['name'],'reasons':reasons})
+        else:eligible.append({'id':row['id'],'name':row['name'],'weight':row['weight'],'resolution_status':row['resolution_status']})
+    return {'country':country,'attitude':state['attitudes'].get(country),'band':level,'eligible':eligible,'excluded':excluded}
+
+
+def preview(state,country=None):
+    countries=[country] if country else list(SETTINGS['countries'])
+    data=registry(state)
+    return {'version':1,'activated':data['enabled'],'source':'현재 등록부' if 'diplomacy_registry' in state else '초기 정본 미리보기·현재 사실 이관 전',
+            'countries':[candidates(state,c) for c in countries],
+            'pending_candidates':[{'id':c['id'],'name':c['name']} for c in RULE['candidates'] if c['resolution_status']!='confirmed']}
+
+
+def is_diplomatic(slot):
+    field=slot.get('primary_field_id')
+    return field in RULE['legacy_diplomatic_field_ids'] or str(field) in RULE['new_country_field_ids']
+
+
+def prepare_slot(state,slot):
+    if registry(state)['enabled'] and is_diplomatic(slot):
+        require(slot['kind']=='central','자동 외교 사건은 중앙 최초 분야 전용')
+        slot['generation_stage']='awaiting_diplomacy'
+
+
+def draw(state,payload,e):
+    def action(s):
+        require(registry(s)['enabled'],'국가별 사실·후보별 결과 규칙 확정 후 외교 자동 사건 활성화 필요')
+        slot=e.dependency('사건생성절차').slot_for(s,payload['slot_id'],e)
+        require(slot['generation_stage']=='awaiting_diplomacy' and slot['kind']=='central' and is_diplomatic(slot),'최초 외교 분야 확정 후 한 번만 후보 추첨')
+        require(set(payload)=={'slot_id'},'상대국·후보 임의 지정/재추첨 금지')
+        fixed=RULE['new_country_field_ids'].get(str(slot['primary_field_id']))
+        if slot.get('core_effect')=='diplomatic_attitude':
+            require(fixed is None or fixed==slot['core_target'],'핵심 효과 상대국과 국가별 분야 불일치')
+            fixed=slot['core_target']
+        pool={c:candidates(s,c,slot.get('core_effect')) for c in ([fixed] if fixed else SETTINGS['countries'])}
+        available={c:r for c,r in pool.items() if r['eligible']}
+        slot['diplomacy_candidate_review']=copy.deepcopy(pool)
+        if not available:
+            slot.update(generation_stage='awaiting_player_decision',generation_block={'reason':'태도·명시 조건·핵심 효과를 모두 충족하는 외교 후보 없음','alternatives':'국가별 미확정 사실 또는 후보 결과 규칙을 사용자와 확인'})
+            return
+        rng=random.Random(f'{s["seed"]}:diplomacy-v1:{s["quarter_index"]}:{slot["id"]}')
+        country=rng.choice(list(available));selected=rng.choice(available[country]['eligible'])
+        row=next(x for x in RULE['candidates'] if x['id']==selected['id'])
+        snapshot={'country':country,'candidate_id':row['id'],'name':row['name'],'attitude':s['attitudes'].get(country),
+                  'band':available[country]['band'],'rule':copy.deepcopy(row),'profile':copy.deepcopy(registry(s)['countries'][country])}
+        slot['diplomacy_selection']=snapshot;slot['diplomacy_selection_hash']=signature(snapshot)
+        if row['resolution_status']!='confirmed':
+            slot['generation_stage']='awaiting_player_decision'
+            slot['generation_block']={'reason':'외교 후보 판정·태도·관계변경 규칙 미확정','alternatives':'후보별 규칙 확정 후 동일 추첨 결과로 진행'}
+        else:slot.update(drawn_type=row['judgment_type'],generation_stage='awaiting_situation')
+    return e.atomic(state,'draw-diplomatic-event:'+payload['slot_id'],action)
+
+
+def validate_publication(state,event):
+    slot=next((x for x in state['schedule'] if x['id']==event['slot_id']),None)
+    if not slot or 'diplomacy_selection' not in slot:return
+    selected=slot['diplomacy_selection']
+    require(signature(selected)==slot['diplomacy_selection_hash'],'외교 추첨 결과 변경 금지')
+    require(event.get('diplomacy_selection')==selected,'외교 후보·상대국 스냅샷 누락/변경')
+    require(selected['rule']['resolution_status']=='confirmed' and event['type']==selected['rule']['judgment_type'],'외교 후보 판정 규칙 확정 필요')
+    require(not any(c['mode']=='project' for c in event['choices']),'장기 외교 후보의 완료·관계 갱신 규칙 확정 전 공개 금지')
+    # 지원되지 않는 전쟁·조약 집행을 일반 정책의 성공으로 우회하지 않는다.
+    require(selected['rule']['state_effects']=={},'관계·전쟁 전용 결과 경로 확정 및 구현 전 집행 금지')
+    require(selected['rule']['choice_attitude_effects']=={},'후보별 태도 효과 연결 확정 전 집행 금지')
+
+
+def on_publish(state,event):
+    selected=event.get('diplomacy_selection')
+    if not selected:return
+    data=state['diplomacy_registry'];key=selected['country']+':'+selected['candidate_id']
+    require(key not in data['active'],'동일 국가·외교 안건 중복 공개 금지')
+    data['active'][key]={'event_id':event['id'],'quarter':state['quarter_index']}
+
+
+def on_resolution(state,event,record):
+    selected=event.get('diplomacy_selection')
+    if not selected:return
+    # 장기 협력의 완료·파기는 별도 결과 규칙이 필요하므로 미확정 경로를 우회하지 않는다.
+    require(not any(c['mode']=='project' for c in event['choices']),'장기 외교 후보의 완료·관계 갱신 규칙 확정 전 판정 금지')
+    data=state['diplomacy_registry'];key=selected['country']+':'+selected['candidate_id']
+    require(data['active'].get(key,{}).get('event_id')==event['id'],'외교 안건 등록 불일치')
+    del data['active'][key]
+    data['history'].append({'kind':'outcome','country':selected['country'],'candidate_id':selected['candidate_id'],
+                            'event_id':event['id'],'quarter':state['quarter_index'],'grade':record['grade']})
