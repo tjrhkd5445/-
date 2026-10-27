@@ -715,7 +715,74 @@ def disclose_choice(s,c):
     return {'participant_count':n,'rows':rows,'burden_reason':c['burden_reason']+' · 경제단계 비용/성공보상 ×'+str(economy_multiplier(c))+' · 판정추가예산 +1당 현금 '+str(economy_multiplier(c)),
             'targets':[t['country']+' '+(s['countries'][t['country']]['nodes'][t['node_id']]['name'] if t['scope']=='node' else '중앙')+' '+t['score']+' ('+t['reason']+')' for t in c['growth_targets']]}
 
+def prepare_free_action(state,event):
+    """선택지 없는 최초 공개. 유형과 실제 상대를 고정한다."""
+    def action(s):
+        require(s['phase']=='open','열린 분기에서만 초안 작성 가능')
+        require(event['id'] not in s['events'] and not any(d['id']==event['id'] for d in s.get('event_drafts',[])),'초안/사건ID 중복')
+        slot=next((r for r in s['schedule'] if r['id']==event['slot_id']),None)
+        require(slot is not None and slot.get('kind')=='special','자유행동 특별 슬롯 필요')
+        require(not any(d['slot_id']==slot['id'] for d in s.get('event_drafts',[])) and not any(e['slot_id']==slot['id'] for e in s['events'].values()),'기존 초안/사건 덮어쓰기 금지')
+        require(event.get('type') in ('policy_competition','actual_opposition'),'생성 유형 확정 필요')
+        require(event.get('choices',[])==[],'최초 공개는 선택지 없음')
+        require(event.get('field_ids')==slot['field_ids'],'슬롯 분야 불일치')
+        require(all(text(event.get(k)) for k in ('id','title','speech','type_reason')),'초안 제목·대사·유형 근거 필요')
+        person(s,event['reporter_id'])
+        dependency('사건유형검수').validate_event(event)
+        if event['type']=='actual_opposition':
+            require(text(event['opponent'].get('bonus_text')),'상대 보정 공개 문구 필요')
+            opponent=event['opponent']
+            require(opponent['basis']['country']==(opponent.get('country') or '조선'),'상대 국가 불일치')
+            if not opponent.get('country'):
+                require(opponent.get('faction') in s['factions'] and text(opponent.get('faction_basis_reason')),'상대 파벌과 근거 필요')
+            bonus=basis(s,opponent['basis'],event['field_ids'],faction_id=opponent.get('faction'),include_capacity=False)
+        else:require(not event.get('opponent'),'정책경쟁형에 실제 상대 금지')
+        draft=copy.deepcopy(event)
+        draft.update(quarter=s['quarter_index'],free_action=True,free_action_version=2,choices=[],status='awaiting_player_free_action')
+        draft['free_action_origin']={'type':draft['type'],'opponent':copy.deepcopy(draft.get('opponent'))}
+        if draft['type']=='actual_opposition':draft['free_action_origin']['opponent_bonus']=bonus
+        s.setdefault('event_drafts',[]).append(draft)
+    return atomic(state,'prepare-free-action:'+event['id'],action)
+
+
+def review_free_action_origin(state,event):
+    prior=next((d for d in state.get('event_drafts',[]) if d['slot_id']==event['slot_id'] and d.get('free_action_version')==2),None)
+    if not prior and event.get('free_action_version')!=2:return
+    require(prior is not None,'새 자유행동은 최초 초안 생성 필요')
+    require(event.get('free_action') is True and event.get('free_action_version')==2,'자유행동 버전 유지 필요')
+    origin=prior['free_action_origin']
+    require(event['type']==origin['type'] and event.get('opponent')==origin['opponent'],'생성 당시 유형·상대 변경 금지')
+    require([c['number'] for c in event['choices']]==[1],'새 자유행동은 완성된 단일1번 필요')
+    event['free_action_origin']=copy.deepcopy(origin)
+
+
+def defer_free_action(state,payload):
+    def action(s):
+        require(s['phase']=='open','열린 분기에서만 이월/취소 가능')
+        require(text(payload.get('player_text')),'보류·이월·취소 사용자 지시 원문 필요')
+        draft=next((d for d in s.get('event_drafts',[]) if d['id']==payload['id']),None)
+        require(draft is not None and draft['quarter']==s['quarter_index'],'현재 미등록 초안만 보류/취소 가능')
+        slot=next(r for r in s['schedule'] if r['id']==draft['slot_id'])
+        require(slot.get('kind')=='special','특별사건만 이월/취소 가능')
+        request=next(r for r in s['special_events'] if r['id']==slot['special_request_id'])
+        target=payload.get('target_quarter')
+        require(payload.get('action') in ('defer','cancel'),'이월(defer) 또는 취소(cancel) 필요')
+        if payload['action']=='defer':
+            require(type(target) is int and target>s['quarter_index'],'명시한 미래 이월 분기 필요')
+        s.setdefault('free_action_dispositions',[]).append({'quarter':s['quarter_index'],'draft':copy.deepcopy(draft),'request':copy.deepcopy(payload)})
+        slot['disposition']=payload['action']
+        if payload['action']=='defer':
+            request.update(quarter=target,status='queued')
+            draft.update(quarter=target,status='deferred',slot_id=f"q{target}-special-{request['id']}")
+        else:
+            request['status']='cancelled'
+            s['event_drafts'].remove(draft)
+    return atomic(state,'defer-free-action:'+payload['id'],action)
+
+
 def publish_event(state,event):
+    event=copy.deepcopy(event)
+    review_free_action_origin(state,event)
     event=dependency('효과선정').prepare(event)
     if event.get('type')=='project_start':return dependency('장기착수').publish(state,event,SimpleNamespace(**globals()))
     slot=next((r for r in state['schedule'] if r['id']==event['slot_id']),None)
@@ -739,7 +806,9 @@ def publish_event(state,event):
         require(all(text(event.get(k)) for k in ('title','speech')),'사건 제목/보고대사 누락')
         person(s,event['reporter_id'])
         choices=event['choices']
-        allowed=((1,2) if event.get('free_action') else (3,)) if event['type']=='policy_competition' else (3,) if event.get('opponent',{}).get('country') else (1,3)
+        if event.get('free_action_version')==2:allowed=(1,)
+        elif event['type']=='policy_competition':allowed=(1,2) if event.get('free_action') else (3,)
+        else:allowed=(3,) if event.get('opponent',{}).get('country') else (1,3)
         require(len(choices) in allowed and [c['number'] for c in choices]==list(range(1,len(choices)+1)),'정책경쟁/외국대항은3안·국내 실제대항은1또는3안·연속번호 필요')
         require(choices[0]['proposer_id']==event['reporter_id'],'1번은 보고자 본인 제안')
         require(event.get('free_action') or len({c['proposer_id'] for c in choices})==len(choices),'서로 다른 제안자 필요')
@@ -786,8 +855,8 @@ def publish_event(state,event):
             record['automatic_faction_transfer']=not bool(opponent.get('country'))
             if not opponent.get('country'):
                 require(opponent.get('faction') in s['factions'] and text(opponent.get('faction_basis_reason')),'국내 실제 상대의 지지기반 연결 파벌과 근거 필요')
-            record['opponent_bonus']=basis(s,opponent['basis'],record['field_ids'],faction_id=opponent.get('faction'),include_capacity=False)
-            if opponent.get('country'):
+            record['opponent_bonus']=copy.deepcopy(record['free_action_origin']['opponent_bonus']) if record.get('free_action_version')==2 else basis(s,opponent['basis'],record['field_ids'],faction_id=opponent.get('faction'),include_capacity=False)
+            if opponent.get('country') and event.get('free_action_version')!=2:
                 require({c['foreign_action'] for c in choices}=={'강경','협상','회피'},'외교대항은 강경/협상/회피 각1개')
         require(record['difficulty'] in POLICY['judgment']['difficulty'],'난이도 누락')
         record['disclosure_hash']=digest({k:v for k,v in record.items() if k not in ('status','disclosure_hash')})
@@ -811,7 +880,7 @@ def prepare_opposition(state,event):
     checked=publish_event(state,event)['events'][event['id']]
     def action(s):
         prior=[d for d in s.get('event_drafts',[]) if d['slot_id']==event['slot_id']]
-        s.setdefault('opposition_preparation_corrections',[]).append({'quarter':s['quarter_index'],'previous':copy.deepcopy(prior),'reason':'사용자 지시: 김서령 파직 단일안·풍양조씨 지지·추가 역량 대기'})
+        s.setdefault('opposition_preparation_corrections',[]).append({'quarter':s['quarter_index'],'previous':copy.deepcopy(prior),'reason':'실제대항 완성안 사전 검수·추가 보정 대기'})
         draft=copy.deepcopy(checked);draft['status']='awaiting_capacity_requests';draft['raw_input']=copy.deepcopy(event)
         s['event_drafts']=[d for d in s.get('event_drafts',[]) if d['slot_id']!=event['slot_id']]+[draft]
         s['report_result_ids']=[event['id']]
@@ -1264,6 +1333,7 @@ def close_quarter(state):
         require(s['phase']=='open','편성/분기 단계 오류')
         expected=SPECIAL.expected_slots(s)
         events=[e for e in s['events'].values() if e['quarter']==s['quarter_index']]
+        require(not any(d['quarter']==s['quarter_index'] for d in s.get('event_drafts',[])),'미완성 초안은 명시 이월/취소 후 종료')
         require(len(events)==expected and all(e['status']=='resolved' for e in events),'공개/판정 누락 사건')
         require(not any(p['status']=='active' and p['due']<=s['quarter_index'] for p in s['projects'].values()),'장기 완료검증 누락')
         require(not s['active_wars'],'전비/전쟁 처리 미연결 상태로 분기 종료 불가')
@@ -1331,7 +1401,7 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int);parser.add_argument('--country',default='조선')
     args=parser.parse_args();p=safe_path(args.state)
@@ -1373,6 +1443,8 @@ def main():
                 method={'draw-core-opportunity':'draw_opportunity','freeze-situation':'freeze','draw-response-fields':'draw_responses','block-generation':'block'}[args.command]
                 state=getattr(dependency('사건생성절차'),method)(state,payload,SimpleNamespace(**globals()))
             elif args.command=='prepare-start':state=dependency('장기착수').prepare(state,payload,SimpleNamespace(**globals()))
+            elif args.command=='prepare-free-action':state=prepare_free_action(state,payload)
+            elif args.command=='defer-free-action':state=defer_free_action(state,payload)
             elif args.command=='prepare-policy':state=prepare_policy(state,payload)
             elif args.command=='prepare-opposition':state=prepare_opposition(state,payload)
             elif args.command=='resolve':state=resolve_event(state,args.event,args.choice,extra_budget=args.extra_budget,royal=args.royal)

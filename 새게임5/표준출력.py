@@ -459,9 +459,13 @@ def next_region_names(state):
 def deliver_report(state, folder, candidate_body=None):
     """원장에서 전달 본문을 생성한다. 보고서.md는 읽거나 쓰지 않는다."""
     verify_views(state, folder)
-    backup=BACKUP.verify(ROOT.parent)
+    try:
+        backup=BACKUP.verify(ROOT.parent)
+        backup_notice=fill('push_confirmation',branch=esc(backup['branch']),commit=esc(backup['commit']))
+    except BACKUP.BackupIncomplete as exc:
+        backup_notice='**원격 백업 미완료:** '+esc(str(exc))+' · 저장된 결과를 보고하며 판정을 재실행하지 않습니다.'
     next_regions=fill('next_regions_notice',regions=esc(' · '.join(next_region_names(state))))
-    original='<!-- 원장 revision: '+str(state['revision'])+' -->\n'+render_report(state)+'\n\n'+next_regions+'\n\n'+fill('push_confirmation',branch=esc(backup['branch']),commit=esc(backup['commit']))+'\n'
+    original='<!-- 원장 revision: '+str(state['revision'])+' -->\n'+render_report(state)+'\n\n'+next_regions+'\n\n'+backup_notice+'\n'
     if candidate_body is not None and candidate_body!=original:
         raise ValueError('전달 예정 본문이 검수 원문과 다름·요약/재작성/누락 전달 금지')
     return original
