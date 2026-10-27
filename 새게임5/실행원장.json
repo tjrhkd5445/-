@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 267,
+  "revision": 272,
   "quarter_index": 12,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -1310,8 +1310,8 @@
     "청나라": 65
   },
   "factions": {
-    "왕권파": "44",
-    "안동김씨파": "32",
+    "왕권파": "43",
+    "안동김씨파": "33",
     "풍양조씨파": "24"
   },
   "people": {
@@ -2392,7 +2392,7 @@
     }
   ],
   "aviation_introduced": false,
-  "royal_used": false,
+  "royal_used": true,
   "effects": [
     {
       "source_id": "1836q1-한성-14-1",
@@ -2832,6 +2832,36 @@
       "annual_pp": "0.367500",
       "start": 12,
       "end": 52,
+      "country": "조선"
+    },
+    {
+      "source_id": "1839q1-event-1:choice2",
+      "node_id": "joseon-node-01",
+      "field": "행정",
+      "scope": "node",
+      "annual_pp": "0.292500",
+      "start": 13,
+      "end": 53,
+      "country": "조선"
+    },
+    {
+      "source_id": "1839q1-event-3:choice1",
+      "node_id": "joseon-node-03",
+      "field": "행정",
+      "scope": "node",
+      "annual_pp": "0.292500",
+      "start": 13,
+      "end": 53,
+      "country": "조선"
+    },
+    {
+      "source_id": "1839q1-event-4:choice1",
+      "node_id": "joseon-node-01",
+      "field": "기술",
+      "scope": "node",
+      "annual_pp": "1.642500",
+      "start": 13,
+      "end": 53,
       "country": "조선"
     }
   ],
@@ -3928,7 +3958,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "1839q1-event-1:choice2"
+            "policy_id": "1839q1-event-1:choice2",
+            "capacity_reviews": [
+              {
+                "field_id": 14,
+                "request_id": "1839q1-event-1:choice2:capacity14",
+                "applies": true,
+                "reason": "준비·정리 담당자의 생업 시간과 의견을 수렴하여 업무를 나눈다."
+              },
+              {
+                "field_id": 32,
+                "request_id": "1839q1-event-1:choice2:capacity32",
+                "applies": false,
+                "reason": "이번 안은 지역 공동행사의 준비·정리 노동 분담이다. 왕실 행사·궁정 의례·왕실 사무의 구체 조치는 제시되지 않아 처리 속도만으로 연결하지 않음."
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -4041,7 +4085,8 @@
             "targets": [
               "조선 한성 행정 (준비와 뒷정리를 맡은 이들의 일과 생업 시간을 확인하고, 특정 담당자에게 부담이 몰리지 않도록 인계할 일을 나누겠사옵니다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "한: 2 공공협의·의견수렴역량으로 할일 나누기. 궁정·의례·왕실사무역량으로 빠르게 일 처리."
         },
         {
           "number": 3,
@@ -4251,7 +4296,7 @@
         }
       ],
       "quarter": 12,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0efe8ee14e696f9d56c986dbeb95f1e1fb0bb3997a76ba3314dcbd314c63cb3f",
@@ -4277,15 +4322,19 @@
             "조선 행정": 5,
             "조선 민심": 4,
             "왕권파": 3,
-            "노동·고용 역량": 0
+            "노동·고용 역량": 0,
+            "공공협의·의견수렴 역량": 2
           },
-          "excluded": [],
-          "total": 12,
+          "excluded": [
+            "궁정·의례·왕실사무 역량: 이번 안은 지역 공동행사의 준비·정리 노동 분담이다. 왕실 행사·궁정 의례·왕실 사무의 구체 조치는 제시되지 않아 처리 속도만으로 연결하지 않음."
+          ],
+          "total": 14,
           "source_field_id": 5,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
-            5
+            5,
+            14
           ]
         },
         "3": {
@@ -4324,7 +4373,7 @@
         "applied_modifier_ids": [],
         "applied_capacity_field_ids": []
       },
-      "disclosure_hash": "82ad9d282e53d0a96653842185d1756bcfad950800584c44bc59ee9a7d83aaff"
+      "disclosure_hash": "2404b1a6adf5500682f47eea3f27f30ff18d93933fb008d28110aca4d5d6f20b"
     },
     "1839q1-event-2": {
       "id": "1839q1-event-2",
@@ -4355,7 +4404,15 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "1839q1-event-2:choice1"
+            "policy_id": "1839q1-event-2:choice1",
+            "capacity_reviews": [
+              {
+                "field_id": 14,
+                "request_id": "1839q1-event-2:choice1:capacity14",
+                "applies": true,
+                "reason": "현지 기록 담당자와 표본 범위 및 대조 일정을 협의하여 자료 제출과 설명을 받는다."
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -4468,7 +4525,8 @@
             "targets": [
               "조선 경기도 행정 (확인할 장부와 표본 범위를 먼저 밝히고, 본업을 피한 대조 일정을 협의하여 자료 제출과 현지 설명을 받겠사옵니다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "경: 1 공공협의·의견수렴역량으로 협의"
         },
         {
           "number": 2,
@@ -4816,7 +4874,7 @@
         }
       ],
       "quarter": 12,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0efe8ee14e696f9d56c986dbeb95f1e1fb0bb3997a76ba3314dcbd314c63cb3f",
@@ -4826,10 +4884,11 @@
             "조선 행정": 5,
             "조선 교육": 2,
             "왕권파": 3,
-            "통계·정책평가 역량": 0
+            "통계·정책평가 역량": 0,
+            "공공협의·의견수렴 역량": 2
           },
           "excluded": [],
-          "total": 10,
+          "total": 12,
           "source_field_id": 13,
           "automatic_modifier_ids": [
             "joseon1836-modifier-02",
@@ -4840,7 +4899,8 @@
             "joseon1836-modifier-11"
           ],
           "applied_capacity_field_ids": [
-            13
+            13,
+            14
           ]
         },
         "2": {
@@ -4895,7 +4955,7 @@
         "applied_modifier_ids": [],
         "applied_capacity_field_ids": []
       },
-      "disclosure_hash": "f513945ff8159acbfe3f1506b9b78fa1b41641343bc7235b2126ad7de4c1a73d"
+      "disclosure_hash": "08ac045a858f599e4aa2948c30cece9067b862f2d21c372066c919c6a9af88a8"
     },
     "1839q1-event-3": {
       "id": "1839q1-event-3",
@@ -4926,7 +4986,15 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "1839q1-event-3:choice1"
+            "policy_id": "1839q1-event-3:choice1",
+            "capacity_reviews": [
+              {
+                "field_id": 14,
+                "request_id": "1839q1-event-3:choice1:capacity14",
+                "applies": true,
+                "reason": "작업 참여자의 생업 시간과 참여 가능 일정을 수렴하여 작업 배정을 조정한다."
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -5039,7 +5107,8 @@
             "targets": [
               "조선 충청도 행정 (참여 가능한 시간과 맡길 일을 함께 확인하여 작업자를 겹쳐 부르는 일을 줄이고, 일정이 바뀌면 미리 알리겠사옵니다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "충: 1 공공협의·의견수렴역량으로 일정 나누기."
         },
         {
           "number": 2,
@@ -5371,7 +5440,7 @@
         }
       ],
       "quarter": 12,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0efe8ee14e696f9d56c986dbeb95f1e1fb0bb3997a76ba3314dcbd314c63cb3f",
@@ -5381,15 +5450,17 @@
             "조선 행정": 5,
             "조선 민심": 4,
             "왕권파": 3,
-            "노동·고용 역량": 0
+            "노동·고용 역량": 0,
+            "공공협의·의견수렴 역량": 2
           },
           "excluded": [],
-          "total": 12,
+          "total": 14,
           "source_field_id": 5,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
-            5
+            5,
+            14
           ]
         },
         "2": {
@@ -5426,7 +5497,7 @@
         }
       },
       "completion_bonuses": {},
-      "disclosure_hash": "c802aafebd781d9731d141ac15d41962f989866e4b10ddc218232c5677f2cfd2"
+      "disclosure_hash": "ed23b6b6bc8c525daab3cb0fd8e6a7df2cbf67fb9047b7701c661c477ef66bba"
     },
     "1839q1-event-4": {
       "id": "1839q1-event-4",
@@ -5457,7 +5528,27 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "1839q1-event-4:choice1"
+            "policy_id": "1839q1-event-4:choice1",
+            "capacity_reviews": [
+              {
+                "field_id": 16,
+                "request_id": "1839q1-event-4:choice1:capacity16",
+                "applies": true,
+                "reason": "기존 군수 수리의 자재·작업 과정을 확인하여 인수 후 수리 연속성을 확보한다."
+              },
+              {
+                "field_id": 14,
+                "request_id": "1839q1-event-4:choice1:capacity14",
+                "applies": true,
+                "reason": "보관 담당자와 수리 장인의 의견을 받아 인계 기록을 함께 대조한다."
+              },
+              {
+                "field_id": 7,
+                "request_id": "1839q1-event-4:choice1:capacity7",
+                "applies": true,
+                "reason": "담당자에게 자재 확인 및 인수 책임과 기록 방법을 교육한다."
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -5570,7 +5661,8 @@
             "targets": [
               "조선 한성 기술 (한성 기존 군수 수리업무의 자재 확인·인수 실무를 개선하여 기술 작업의 연속성과 정확성을 높인다. 새로운 자재·시설·무기·생산량을 생성하지 않는다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "중: 1 왕권보정 산업·자원·에너지역량으로 수리| 공공협의·의견수렴역량으로 기록 대조. 교육·인력양성으로 책임 교육."
         },
         {
           "number": 2,
@@ -5918,7 +6010,7 @@
         }
       ],
       "quarter": 12,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0efe8ee14e696f9d56c986dbeb95f1e1fb0bb3997a76ba3314dcbd314c63cb3f",
@@ -5928,10 +6020,13 @@
             "조선 기술": 2,
             "조선 산업": 3,
             "왕권파": 3,
-            "군수개발·지원 역량": -1
+            "군수개발·지원 역량": -1,
+            "산업·자원·에너지 역량": 2,
+            "공공협의·의견수렴 역량": 2,
+            "교육·인력양성 역량": 2
           },
           "excluded": [],
-          "total": 7,
+          "total": 13,
           "source_field_id": 28,
           "automatic_modifier_ids": [
             "1836q1-chungcheong-records:project:completion:component"
@@ -5940,6 +6035,9 @@
             "1836q1-chungcheong-records:project:completion:component"
           ],
           "applied_capacity_field_ids": [
+            7,
+            14,
+            16,
             28
           ]
         },
@@ -6001,7 +6099,7 @@
         "applied_modifier_ids": [],
         "applied_capacity_field_ids": []
       },
-      "disclosure_hash": "bf7fe0f008dd1ccf8f3e3780bd0406a0948c68140d1700c2cbf608e658474a90"
+      "disclosure_hash": "40658de8cfe041c74b41ddc01b2cddd265b97a74fcc11539751d46056293e62c"
     }
   },
   "schedule": [
@@ -6179,7 +6277,68 @@
   ],
   "growth_accrual": {},
   "growth_audit": [],
-  "opportunities": [],
+  "opportunities": [
+    {
+      "opportunity_id": "1839q1-event-1:immediate",
+      "quarter": 12,
+      "grade": "성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "행정",
+          "reason": "준비와 뒷정리를 맡은 이들의 일과 생업 시간을 확인하고, 특정 담당자에게 부담이 몰리지 않도록 인계할 일을 나누겠사옵니다.",
+          "node_id": "joseon-node-01"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "1839q1-event-2:immediate",
+      "quarter": 12,
+      "grade": "실패",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "행정",
+          "reason": "확인할 장부와 표본 범위를 먼저 밝히고, 본업을 피한 대조 일정을 협의하여 자료 제출과 현지 설명을 받겠사옵니다.",
+          "node_id": "joseon-node-02"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "1839q1-event-3:immediate",
+      "quarter": 12,
+      "grade": "성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "행정",
+          "reason": "참여 가능한 시간과 맡길 일을 함께 확인하여 작업자를 겹쳐 부르는 일을 줄이고, 일정이 바뀌면 미리 알리겠사옵니다.",
+          "node_id": "joseon-node-03"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "1839q1-event-4:immediate",
+      "quarter": 12,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "기술",
+          "reason": "한성 기존 군수 수리업무의 자재 확인·인수 실무를 개선하여 기술 작업의 연속성과 정확성을 높인다. 새로운 자재·시설·무기·생산량을 생성하지 않는다.",
+          "node_id": "joseon-node-01"
+        }
+      ]
+    }
+  ],
   "offered_opportunities": [
     {
       "event_id": "1839q1-event-1",
@@ -6302,7 +6461,64 @@
       "node_id": "joseon-node-01"
     }
   ],
-  "selected_opportunities": [],
+  "selected_opportunities": [
+    {
+      "event_id": "1839q1-event-1",
+      "quarter": 12,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "행정",
+          "reason": "준비와 뒷정리를 맡은 이들의 일과 생업 시간을 확인하고, 특정 담당자에게 부담이 몰리지 않도록 인계할 일을 나누겠사옵니다.",
+          "node_id": "joseon-node-01"
+        }
+      ]
+    },
+    {
+      "event_id": "1839q1-event-2",
+      "quarter": 12,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "행정",
+          "reason": "확인할 장부와 표본 범위를 먼저 밝히고, 본업을 피한 대조 일정을 협의하여 자료 제출과 현지 설명을 받겠사옵니다.",
+          "node_id": "joseon-node-02"
+        }
+      ]
+    },
+    {
+      "event_id": "1839q1-event-3",
+      "quarter": 12,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "행정",
+          "reason": "참여 가능한 시간과 맡길 일을 함께 확인하여 작업자를 겹쳐 부르는 일을 줄이고, 일정이 바뀌면 미리 알리겠사옵니다.",
+          "node_id": "joseon-node-03"
+        }
+      ]
+    },
+    {
+      "event_id": "1839q1-event-4",
+      "quarter": 12,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "기술",
+          "reason": "한성 기존 군수 수리업무의 자재 확인·인수 실무를 개선하여 기술 작업의 연속성과 정확성을 높인다. 새로운 자재·시설·무기·생산량을 생성하지 않는다.",
+          "node_id": "joseon-node-01"
+        }
+      ]
+    }
+  ],
   "draws": {
     "1836q1-chungcheong-records:project:completion": {
       "sides": 20,
@@ -6327,6 +6543,46 @@
     "1836q4-event-5:project:completion": {
       "sides": 20,
       "value": 7
+    },
+    "1839q1-event-1:choice:2": {
+      "sides": 10,
+      "value": 6
+    },
+    "1839q1-event-1:actual_opponent": {
+      "sides": 10,
+      "value": 6
+    },
+    "1839q1-event-2:choice:1": {
+      "sides": 10,
+      "value": 5
+    },
+    "1839q1-event-2:actual_opponent": {
+      "sides": 10,
+      "value": 6
+    },
+    "1839q1-event-2:faction": {
+      "sides": 1,
+      "value": 1
+    },
+    "1839q1-event-3:choice:1": {
+      "sides": 10,
+      "value": 4
+    },
+    "1839q1-event-3:choice:2": {
+      "sides": 10,
+      "value": 5
+    },
+    "1839q1-event-3:choice:3": {
+      "sides": 10,
+      "value": 9
+    },
+    "1839q1-event-4:choice:1": {
+      "sides": 10,
+      "value": 6
+    },
+    "1839q1-event-4:actual_opponent": {
+      "sides": 10,
+      "value": 1
     }
   },
   "transactions": [
@@ -6404,6 +6660,31 @@
       "id": "draft:ledger-reality-discrepancy",
       "quarter": 12,
       "revision": 267
+    },
+    {
+      "id": "capacity-review:1839q1-regular",
+      "quarter": 12,
+      "revision": 268
+    },
+    {
+      "id": "resolve:1839q1-event-1",
+      "quarter": 12,
+      "revision": 269
+    },
+    {
+      "id": "resolve:1839q1-event-2",
+      "quarter": 12,
+      "revision": 270
+    },
+    {
+      "id": "resolve:1839q1-event-3",
+      "quarter": 12,
+      "revision": 271
+    },
+    {
+      "id": "resolve:1839q1-event-4",
+      "quarter": 12,
+      "revision": 272
     }
   ],
   "settlements": [
@@ -13607,7 +13888,355 @@
       }
     }
   ],
-  "results": [],
+  "results": [
+    {
+      "id": "1839q1-event-1",
+      "kind": "event",
+      "quarter": 12,
+      "reporter_id": "person-41-princess-lee-myeongseo-42",
+      "title": "한성 · 공동행사 장소·시간 인계 거부 대응",
+      "speech": "정한 절차에 따라 맡은 업무를 정비하였사옵니다.",
+      "choice": 2,
+      "adopted": 2,
+      "grade": "성공",
+      "player_die": 6,
+      "player_bonus": 14,
+      "player_final": 20,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": 6,
+        "bonus": 12,
+        "final": 18
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": 6,
+          "bonus": 12,
+          "final": 18
+        }
+      ],
+      "opponent_name": "한성 기존 공동행사 담당자 모임",
+      "margin": 2,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 민심": 4,
+          "왕권파": 3,
+          "노동·고용 역량": 0,
+          "공공협의·의견수렴 역량": 2
+        },
+        "excluded": [
+          "궁정·의례·왕실사무 역량: 이번 안은 지역 공동행사의 준비·정리 노동 분담이다. 왕실 행사·궁정 의례·왕실 사무의 구체 조치는 제시되지 않아 처리 속도만으로 연결하지 않음."
+        ],
+        "total": 14,
+        "source_field_id": 5,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          5,
+          14
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 민심": 4,
+          "왕권파": 3
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "-0.46976663315625",
+      "cash_after": "-0.46976663315625",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 한성 행정 연성장 보정",
+          "annual_pp": "0.292500",
+          "start": 13,
+          "end": 53,
+          "reward_die": null
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1839q1-event-2",
+      "kind": "event",
+      "quarter": 12,
+      "reporter_id": "person-10-statistics-director-11",
+      "title": "경기도 · 장부 표본 대조 협조 거부 대응",
+      "speech": "뜻한 만큼 업무를 정비하지 못했사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "실패",
+      "player_die": 5,
+      "player_bonus": 12,
+      "player_final": 17,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": 6,
+        "bonus": 12,
+        "final": 18
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": 6,
+          "bonus": 12,
+          "final": 18
+        }
+      ],
+      "opponent_name": "경기도 현지 기록 담당자 모임",
+      "margin": -1,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 교육": 2,
+          "왕권파": 3,
+          "통계·정책평가 역량": 0,
+          "공공협의·의견수렴 역량": 2
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": 13,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-02",
+          "joseon1836-modifier-11"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-02",
+          "joseon1836-modifier-11"
+        ],
+        "applied_capacity_field_ids": [
+          13,
+          14
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 민심": 4,
+          "안동김씨파": 3
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "-0.46976663315625",
+      "cash_after": "-0.46976663315625",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "파벌 이전",
+          "from": "왕권파",
+          "to": "안동김씨파",
+          "amount": "1",
+          "faction_before": {
+            "왕권파": "44",
+            "안동김씨파": "32"
+          },
+          "faction_after": {
+            "왕권파": "43",
+            "안동김씨파": "33"
+          }
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1839q1-event-3",
+      "kind": "event",
+      "quarter": 12,
+      "reporter_id": "person-26-royal-consort-hong-yejin-30",
+      "title": "충청도 · 공동작업 인력 연락과 배정 정비",
+      "speech": "정한 절차에 따라 맡은 업무를 정비하였사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "성공",
+      "player_die": 4,
+      "player_bonus": 14,
+      "player_final": 18,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": 3,
+        "die": 9,
+        "bonus": 7,
+        "final": 16
+      },
+      "opponents": [
+        {
+          "choice": 2,
+          "die": 5,
+          "bonus": 8,
+          "final": 13
+        },
+        {
+          "choice": 3,
+          "die": 9,
+          "bonus": 7,
+          "final": 16
+        }
+      ],
+      "opponent_name": "권세린",
+      "margin": 2,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 민심": 4,
+          "왕권파": 3,
+          "노동·고용 역량": 0,
+          "공공협의·의견수렴 역량": 2
+        },
+        "excluded": [],
+        "total": 14,
+        "source_field_id": 5,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          5,
+          14
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 기술": 2,
+          "조선 교육": 2,
+          "왕권파": 3
+        },
+        "excluded": [],
+        "total": 7,
+        "source_field_id": 23,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [],
+        "capacity_application": "unselected-none"
+      },
+      "competition_capacity_rule": "selected-only-v1",
+      "cash_before": "-0.46976663315625",
+      "cash_after": "-0.46976663315625",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 충청도 행정 연성장 보정",
+          "annual_pp": "0.292500",
+          "start": 13,
+          "end": 53,
+          "reward_die": null
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1839q1-event-4",
+      "kind": "event",
+      "quarter": 12,
+      "reporter_id": "person-18-engineer-chief-22",
+      "title": "중앙 · 군수 수리 자재 인수 거부 대응",
+      "speech": "담당자들의 협조로 기대 이상의 성과를 거두었사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "대성공",
+      "player_die": 6,
+      "player_bonus": 14,
+      "player_final": 20,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": 1,
+        "bonus": 12,
+        "final": 13
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": 1,
+          "bonus": 12,
+          "final": 13
+        }
+      ],
+      "opponent_name": "군수 수리 자재 인수 장인 모임",
+      "margin": 7,
+      "bonuses": {
+        "parts": {
+          "조선 기술": 2,
+          "조선 산업": 3,
+          "왕권파": 3,
+          "군수개발·지원 역량": -1,
+          "산업·자원·에너지 역량": 2,
+          "공공협의·의견수렴 역량": 2,
+          "교육·인력양성 역량": 2,
+          "왕권보정": 1
+        },
+        "excluded": [],
+        "total": 14,
+        "source_field_id": 28,
+        "automatic_modifier_ids": [
+          "1836q1-chungcheong-records:project:completion:component"
+        ],
+        "applied_modifier_ids": [
+          "1836q1-chungcheong-records:project:completion:component"
+        ],
+        "applied_capacity_field_ids": [
+          7,
+          14,
+          16,
+          28
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 민심": 4,
+          "왕권파": 3
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "-0.46976663315625",
+      "cash_after": "-0.46976663315625",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 한성 기술 연성장 보정",
+          "annual_pp": "1.642500",
+          "start": 13,
+          "end": 53,
+          "reward_die": null
+        }
+      ],
+      "deferred": []
+    }
+  ],
   "quarter_opening": {
     "조선": {
       "joseon-node-01": {
@@ -15914,7 +16543,64 @@
     }
   },
   "held_events": [],
-  "capacity_requests": [],
+  "capacity_requests": [
+    {
+      "id": "1839q1-event-1:choice2:capacity14",
+      "policy_id": "1839q1-event-1:choice2",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "한: 2 공공협의·의견수렴역량으로 할일 나누기. 궁정·의례·왕실사무역량으로 빠르게 일 처리.",
+      "quarter": 12
+    },
+    {
+      "id": "1839q1-event-1:choice2:capacity32",
+      "policy_id": "1839q1-event-1:choice2",
+      "country": "조선",
+      "field_id": 32,
+      "player_text": "한: 2 공공협의·의견수렴역량으로 할일 나누기. 궁정·의례·왕실사무역량으로 빠르게 일 처리.",
+      "quarter": 12
+    },
+    {
+      "id": "1839q1-event-2:choice1:capacity14",
+      "policy_id": "1839q1-event-2:choice1",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "경: 1 공공협의·의견수렴역량으로 협의",
+      "quarter": 12
+    },
+    {
+      "id": "1839q1-event-3:choice1:capacity14",
+      "policy_id": "1839q1-event-3:choice1",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "충: 1 공공협의·의견수렴역량으로 일정 나누기.",
+      "quarter": 12
+    },
+    {
+      "id": "1839q1-event-4:choice1:capacity16",
+      "policy_id": "1839q1-event-4:choice1",
+      "country": "조선",
+      "field_id": 16,
+      "player_text": "중: 1 왕권보정 산업·자원·에너지역량으로 수리| 공공협의·의견수렴역량으로 기록 대조. 교육·인력양성으로 책임 교육.",
+      "quarter": 12
+    },
+    {
+      "id": "1839q1-event-4:choice1:capacity14",
+      "policy_id": "1839q1-event-4:choice1",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "중: 1 왕권보정 산업·자원·에너지역량으로 수리| 공공협의·의견수렴역량으로 기록 대조. 교육·인력양성으로 책임 교육.",
+      "quarter": 12
+    },
+    {
+      "id": "1839q1-event-4:choice1:capacity7",
+      "policy_id": "1839q1-event-4:choice1",
+      "country": "조선",
+      "field_id": 7,
+      "player_text": "중: 1 왕권보정 산업·자원·에너지역량으로 수리| 공공협의·의견수렴역량으로 기록 대조. 교육·인력양성으로 책임 교육.",
+      "quarter": 12
+    }
+  ],
   "opportunity_counts": {
     "joseon-node-01|민심": {
       "offered": 7,
@@ -16450,7 +17136,7 @@
     }
   },
   "completion_reports": [],
-  "report_phase": "turn_start",
+  "report_phase": "judgment",
   "completion_capacity_snapshot_version": 1,
   "preparatory_actions": [
     {
@@ -16599,6 +17285,12 @@
       "quarter": 11,
       "player_text": "만약 다른 선택지가 골라진다면 현금은 -로 처리하자",
       "source": "기존 사용자 지시. 상대안 채택비만 음수허용, 선택안 자체비용과 추가예산은 제외."
+    },
+    "1839q1-event-3": {
+      "choice": 1,
+      "quarter": 12,
+      "player_text": "만약 다른 선택지가 골라진다면 현금은 -로 처리하자",
+      "source": "기존 사용자 명시 지시. 상대안 비용만 음수 허용, 선택안 자체 비용·추가예산은 제외."
     }
   },
   "authorized_cash_floor": "-5.88226125",
@@ -24727,7 +25419,8 @@
     }
   ],
   "player_event_holds": {
-    "1838q3-event-5": "사용자: 특은 보류."
+    "1838q3-event-5": "사용자: 특은 보류.",
+    "1839q1-special-ledger-discussion": "사용자: 특별은 잠시 보류하고 출력하지 말 것."
   },
   "draft_replacements": [
     {
@@ -24773,5 +25466,11 @@
       "status": "awaiting_operating_evidence",
       "reason": "완료조건에 명시된 주민 직보·열람·정정 통지 운영 및 제보 원본·독립 진술 교차확인 처리기록의 실제 내용 미확인. 기간 경과만으로 충족 확정하지 않음."
     }
+  ],
+  "report_result_ids": [
+    "1839q1-event-1",
+    "1839q1-event-2",
+    "1839q1-event-3",
+    "1839q1-event-4"
   ]
 }

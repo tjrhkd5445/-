@@ -984,7 +984,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             required_cost=worst if numbered else own_cost
             require(allow_original_deficit or (required_cost==0 and budget_cost==0) or num(s['cash'])>=required_cost+budget_cost,'선택안 자체 비용·추가예산 현금 부족')
         else:
-            require((numbered and worst+budget_cost==0) or num(s['cash'])>=worst+budget_cost,'공개된 최대 집행비/실패 손실을 감당할 현금 부족')
+            require(worst+budget_cost==0 or num(s['cash'])>=worst+budget_cost,'공개된 최대 집행비/실패 손실을 감당할 현금 부족')
         before_cash=num(s['cash']);s['cash']=before_cash-budget_cost
         our_bonus=event['bonuses'][str(choice_number)]['total']+extra_budget
         if royal:our_bonus+=tier(s['countries']['조선']['central']['왕권']);s['royal_used']=True
