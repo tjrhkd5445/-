@@ -45,6 +45,7 @@ def draw_opportunity(state, payload, e):
         field=rng.choice(fields)
         slot.update(opportunity_review=copy.deepcopy(reviews),opportunity_weights=eligible,core_effect=kind,core_target=target,
                     primary_field_id=field,field_ids=[field],drawn_type='policy_competition' if slot.get('numbered_policy_version') else ('policy_competition','actual_opposition')[rng.randrange(2)],generation_stage='awaiting_situation')
+        e.dependency('외교사건').prepare_slot(s,slot)
     return e.atomic(state,'draw-core-opportunity:'+payload['slot_id'],action)
 
 
@@ -111,6 +112,9 @@ def hydrate(event, slot, e):
             e.require(first['effect_review'].get('target')==slot['core_target'],'추첨된 개선 대상 변경 금지')
         out.update(generation_version=2,core_effect=slot['core_effect'],core_target=slot['core_target'])
         e.require(all('negative_removal' not in {c['effect_review']['primary'],*c['effect_review'].get('secondary',[])} for c in out['choices']),'부정치 해소는 사용자 지정 특별사건만')
+    if slot.get('diplomacy_selection'):
+        e.require('diplomacy_selection' not in out or out['diplomacy_selection']==slot['diplomacy_selection'],'외교 후보·상대국 변경 금지')
+        out['diplomacy_selection']=copy.deepcopy(slot['diplomacy_selection'])
     if out['type']=='actual_opposition':
         opponent=out['opponent']
         actors=slot['situation']['stakeholders']

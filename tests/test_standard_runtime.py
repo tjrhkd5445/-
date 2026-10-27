@@ -287,11 +287,12 @@ class StandardRuntimeTests(unittest.TestCase):
         bad=copy.deepcopy(payload);bad['opponent']['name']='사후 교체한 상대'
         with self.assertRaises(ValueError):e.publish_event(state,bad)
         state=e.publish_event(state,payload)
-        self.assertIn('성패와 무관 -1',state['events'][payload['id']]['choices'][0]['disclosure']['attitude'])
+        self.assertIn('성공·실패 등급별 −1/−2/−3',state['events'][payload['id']]['choices'][0]['disclosure']['attitude'])
         self.assertIn('일본 교육',state['events'][payload['id']]['opponent_bonus']['parts'])
-        self.assertIn('성패와 무관 -1',r.render_report(state))
+        self.assertIn('성공·실패 등급별 −1/−2/−3',r.render_report(state))
         state=e.resolve_event(state,payload['id'],1)
-        self.assertEqual(state['attitudes']['일본'],54)
+        magnitude={'성공':1,'실패':1,'대성공':2,'대실패':2,'초성공':3,'초실패':3}[state['results'][-1]['grade']]
+        self.assertEqual(state['attitudes']['일본'],55-magnitude)
 
     def test_modifier_views_and_growth_lifecycle(self):
         s=e.fresh_state()
