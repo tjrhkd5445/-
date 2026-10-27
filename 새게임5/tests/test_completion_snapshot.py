@@ -1,3 +1,6 @@
+import sys
+sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parents[2]/'tests'))
+import isolated_game_fixtures as isolated
 import copy
 import importlib.util
 import json
@@ -18,8 +21,7 @@ class CompletionSnapshotTests(unittest.TestCase):
    b={'source_field_id':14,'parts':{'조선 행정':4,'왕권파':2,'구형 역량 [legacy]':value},'automatic_modifier_ids':['legacy']}
    self.assertEqual(m.freeze_start_capacities(b)['parts'],{'공공협의·의견수렴 역량':value})
  def test_project_stores_actual_winning_choices_capacities(self):
-  m=engine();fixture=m.read_state(ROOT/'실행원장.json')
-  if not fixture['events']:self.skipTest('초기 상태에 사건 없음')
+  m=engine();fixture,_=isolated.published(m)
   event=copy.deepcopy(next(iter(fixture['events'].values())))
   state=m.begin_quarter(m.fresh_state('snapshot-test'));state['cash']=100
   event.update(id='test-project',quarter=0,status='published',type='policy_competition',rules_hash=m.rules_hash())
@@ -41,9 +43,7 @@ class CompletionSnapshotTests(unittest.TestCase):
   self.assertEqual(snapshot['parts'],{name:2});self.assertEqual(snapshot['total'],2)
 
  def test_completion_uses_saved_values_even_if_current_capacity_changes(self):
-  m=engine();state=m.read_state(ROOT/'실행원장.json')
-  active=next((p for p in state['projects'].values() if p['status']=='active'),None)
-  if active is None:self.skipTest('초기 상태에 진행 사업 없음')
+  m=engine();state,active=isolated.active_project(m)
   state=copy.deepcopy(state);p=state['projects'][active['id']];p['due']=state['quarter_index'];p['rules_hash']=m.rules_hash()
   p['scope_confirmed']=True  # 이 테스트의 복사본에서만 완료 자격 충족; 실제 사업의 검증 게이트는 유지.
   p['completion_bonus']={'parts':{'교육·인력양성 역량':1},'total':1,'source_field_id':7,'rule':'start-capacities'}

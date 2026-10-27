@@ -1,3 +1,6 @@
+import sys
+sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parents[2]/'tests'))
+import isolated_game_fixtures as isolated
 import copy
 import importlib.util
 from pathlib import Path
@@ -10,7 +13,7 @@ class ActualFactionTransferTests(unittest.TestCase):
         spec = importlib.util.spec_from_file_location('transfer_engine', ROOT/'표준운영.py')
         m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m)
-        current = m.read_state(ROOT/'실행원장.json')
+        current,_ = isolated.published(m)
         for event in current['events'].values():
             if event['type'] != 'actual_opposition':
                 continue

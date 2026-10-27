@@ -15,6 +15,7 @@ class CoalitionDismissalTests(unittest.TestCase):
   e=fixture.event_payload(self.s,slot);e['choices']=e['choices'][:1]
   p={p['name']:p for p in self.s['people'].values()};reporter=p['최은재']['id'];self.target=p['김서령']['id'];self.han=p['한도연']['id']
   e.update(reporter_id=reporter);c=e['choices'][0];c.update(proposer_id=reporter,growth_targets=[])
+  c['effect_review'].update(primary='dedicated',dedicated_basis='기존 파직 전용 경로')
   c['basis']['fields']=['행정','민심'];c['basis']['policy_id']=c['policy_id']
   c['basis']['supporting_factions']=[{'faction':'풍양조씨파','supporter_id':self.han,'policy_id':c['policy_id'],'player_text':'풍양조씨 지지를 추가한다.','reason':'파직안 지지 약속'}]
   effect={'kind':'dismissal','person_id':self.target,'office':p['김서령']['office'],'delta':0,'reason':'왕명 파직과 업무 인계'}

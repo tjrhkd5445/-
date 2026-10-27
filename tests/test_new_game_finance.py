@@ -19,7 +19,7 @@ class FinanceTests(unittest.TestCase):
         return f.war_quarter(**args)
 
     def test_approved_starting_budget(self):
-        v = f.preview()
+        v = f.preview(population_calculation=False)
         self.assertEqual((v['opening_cash'], v['annual_gross_tax'], v['annual_upkeep'], v['annual_net_income']),
                          (20, D('13.95'), D('8.95'), D('5')))
         config = json.loads((ROOT/'새게임5/1836조선재정추정.json').read_text())

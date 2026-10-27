@@ -22,12 +22,14 @@ class ReportDeliveryTests(unittest.TestCase):
             e.main()
         return output.getvalue().encode()
 
-    def test_delivery_is_blocked_when_backup_fails(self):
+    def test_delivery_reports_results_when_only_backup_fails(self):
         s=e.fresh_state('backup-failure')
         with tempfile.TemporaryDirectory() as folder:
             r.write_views(s,folder)
             self.backup_mock.side_effect=r.BACKUP.BackupIncomplete('원격 백업 미완료')
-            with self.assertRaises(r.BACKUP.BackupIncomplete):r.deliver_report(s,folder)
+            body=r.deliver_report(s,folder)
+            self.assertIn('원격 백업 미완료',body)
+            self.assertNotIn('원격 push 확인',body)
 
     def test_verbatim_cli_and_no_mutation(self):
         s=open_planned(e.fresh_state('delivery'))

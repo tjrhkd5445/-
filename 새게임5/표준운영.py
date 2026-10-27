@@ -131,7 +131,7 @@ def valid_state(s):
     require(s['phase'] in ('ready','open'),'단계 오류')
     floor=num(s.get('authorized_cash_floor',0))
     require(floor<=0 and num(s['cash'])>=floor,'승인된 음수현금 한도 초과')
-    if floor<0:require(bool(s.get('policy_competition_overdrafts') or s.get('numbered_policy_overdrafts')),'음수현금 사용자 승인 누락')
+    if floor<0:require(bool(s.get('policy_competition_overdrafts') or s.get('numbered_policy_overdrafts') or s.get('original_project_overdrafts')),'음수현금 사용자 승인 누락')
     reserved=dependency('장기착수').reserved(s,SimpleNamespace(**globals()))
     if reserved>0:require(num(s['cash'])>=reserved,'착수 예약 재원 침해 금지')
     for country in s['countries'].values():
@@ -954,7 +954,7 @@ def change_direct(s,e,changes,deferred):
         return
     if e['kind']=='cash':
         before=num(s['cash']);after=before+delta
-        require(after>=0,'현금 부족·직접 거래 취소')
+        require(delta>=0 or after>=0,'현금 부족·직접 거래 취소')
         s['cash']=after;changes.append({'label':'현금','before':before,'after':after})
     elif e['kind']=='attitude':
         country=e['country'];before=num(s['attitudes'][country]);after=max(Decimal(0),min(Decimal(100),before+delta))
@@ -1049,7 +1049,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
         require(s['phase']=='open','열린 분기에서만 판정')
         event=s['events'][event_id]
         require(event['quarter']==s['quarter_index'] and event['status']=='published','사건 미공개/이미 판정/다른 분기')
-        require(event['rules_hash']==rules_hash(),'공개 후 적용 규정 변경·재검수 필요')
+        require(compatible_rules_hash(event['rules_hash']),'공개 후 적용 규정 변경·재검수 필요')
         require(digest({k:v for k,v in event.items() if k not in ('status','disclosure_hash')})==event['disclosure_hash'],'공개 후 선택지/보정 변경 감지')
         require(type(choice_number) is int and 1<=choice_number<=len(event['choices']),'선택 번호 오류')
         require(type(extra_budget) is int and 0<=extra_budget<=2 and type(royal) is bool,'추가예산/왕권 입력 오류')
@@ -1176,12 +1176,26 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
                 'bonuses':reported_bonus,'opponent_bonuses':opponent_bonus,
                 'competition_capacity_rule':'baseline-source-v1' if numbered else 'selected-only-v1' if event['type']=='policy_competition' else None,
                 'cash_before':before_cash,'cash_after':s['cash'],'extra_budget':extra_budget,'extra_budget_cost':budget_cost,'changes':changes,'deferred':deferred}
-        if outcome in SUCCESS and load('중앙성장규칙.json').get('royal_success_flat_bonus',False):
-            scores=s['countries']['조선']['central'];before=num(scores['왕권'])
-            scores['왕권']=before+1
-            changes.append({'label':'직접 선택안 성공 왕권','before':before,'after':scores['왕권']})
+        apply_royal_outcome(s,outcome,changes,opposed=not nonopposed)
         event['status']='resolved';s['results'].append(record)
     return atomic(state,'resolve:'+event_id,action)
+
+
+def apply_royal_outcome(state,outcome,changes,*,opposed=False):
+    """직접 선택 최초 판정의 왕권 효과. 완료·자동 처리에서는 호출하지 않는다."""
+    rule=load('중앙성장규칙.json').get('royal_outcome',{})
+    if outcome in SUCCESS:delta=rule.get('success',1)
+    elif opposed:delta=rule.get('opposed_failure',-1)
+    else:delta=rule.get('nonopposed_failure',0)
+    if not delta:return
+    scores=state['countries']['조선']['central'];before=num(scores['왕권'])
+    scores['왕권']=max(Decimal(0),before+num(delta))
+    changes.append({'label':'직접 선택안 '+('성공' if outcome in SUCCESS else '대항 패배')+' 왕권','before':before,'after':scores['왕권']})
+
+
+def compatible_rules_hash(value):
+    """명시된 개정 직전 공개본만 호환한다. 선택지 본문 해시는 별도로 검사한다."""
+    return value==rules_hash() or value in POLICY.get('compatible_published_hashes',[])
 
 
 def freeze_start_capacities(bonus):
@@ -1326,7 +1340,7 @@ def complete_project(state,project_id,*,condition_met,reason):
         p=s['projects'][project_id]
         require(p['status']=='active' and p['due']<=s['quarter_index'],'미완료시점/이미정산 사업')
         require(not p['choice']['project_spec'].get('scope_confirmation_required') or p.get('scope_confirmed') is True,'조사 후 범위·토지 비용 별도 확정 필요·완료 판정 보류')
-        require(p['rules_hash']==rules_hash(),'착수 이후 완료 규정 변경·저장조건 재검수 필요')
+        require(compatible_rules_hash(p['rules_hash']),'착수 이후 완료 규정 변경·저장조건 재검수 필요')
         bonus=copy.deepcopy(p['completion_bonus'])
         require(bonus.get('rule')=='start-capacities','착수 역량 스냅샷 이관 필요')
         require(bonus['total']==sum(bonus['parts'].values()),'착수 역량 합계 오류')
@@ -1485,6 +1499,8 @@ def main():
             elif args.command=='verify':
                 dependency('표준출력').verify_views(state,p.parent)
                 print('원장·국가합계·보고/점수표 버전 검수 통과');return
+            elif args.command=='status':
+                print(json.dumps({'quarter_index':state['quarter_index'],'period':period(state),'phase':state['phase'],'revision':state['revision'],'cash':state['cash']},ensure_ascii=False,default=str));return
             elif args.command=='refresh':
                 dependency('표준출력').write_views(state,p.parent);return
             elif args.command=='opportunities':print(json.dumps(opportunity_review(state),ensure_ascii=False,indent=2));return

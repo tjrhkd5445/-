@@ -1,3 +1,6 @@
+import sys
+sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parents[2]/'tests'))
+import isolated_game_fixtures as isolated
 import contextlib
 import copy
 import importlib.util
@@ -13,7 +16,7 @@ def load(name):
  sp=importlib.util.spec_from_file_location('scoped_'+name,ROOT/(name+'.py'));m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m);return m
 class ScopedQueryTests(unittest.TestCase):
  def setUp(self):
-  self.m=load('표준운영');self.q=load('운영조회');self.s=self.m.read_state(ROOT/'실행원장.json')
+  self.m=load('표준운영');self.q=load('운영조회');self.s,_=isolated.published(self.m)
   self.s['private_audit']={'state':{'secret':'DO_NOT_PRINT'}}
   self.s['dialogue']={'speech':'DO_NOT_PRINT'}
   for e in self.s['events'].values():e['case_context']={'secret':'DO_NOT_PRINT'}
@@ -46,11 +49,16 @@ class ScopedQueryTests(unittest.TestCase):
    self.assertFalse((Path(td)/'absent.json').exists())
    with self.assertRaises(ValueError):self.q.history_view([],None)
  def test_inspection_cli_is_read_only(self):
-  paths=[ROOT/'실행원장.json',ROOT/'출력검수.json',ROOT/'점수표.md',ROOT/'보정치.md']
-  before={p:p.read_bytes() for p in paths}
-  output=subprocess.check_output(['python',str(ROOT/'표준운영.py'),'inspect-plan'],text=True)
-  self.assertIn('schedule',json.loads(output))
-  self.assertEqual(before,{p:p.read_bytes() for p in paths})
+  with tempfile.TemporaryDirectory() as td:
+   path=Path(td)/'state.json';self.m.save_state(path,self.s)
+   renderer=self.m.dependency('표준출력');renderer.write_views(self.s,td)
+   paths=[path,*[Path(td)/name for name in ('출력검수.json','점수표.md','보정치.md')]]
+   before={p:p.read_bytes() for p in paths}
+   for command in ('inspect-plan','status'):
+    output=subprocess.check_output(['python',str(ROOT/'표준운영.py'),'--state',str(path),command],text=True)
+    self.assertIn('revision',json.loads(output))
+    self.assertEqual(before,{p:p.read_bytes() for p in paths})
+
  def test_backup_verification_does_not_load_game_state(self):
   with tempfile.TemporaryDirectory() as td:
    m=self.m;original=m.dependency

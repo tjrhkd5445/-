@@ -194,7 +194,7 @@ class NumberedPolicyTests(unittest.TestCase):
     def test_v2_foreign_opposition_allows_one_declared_negotiation(self):
         self.prepare_v2()
         event=fixture.event_payload(self.s,self.s['schedule'][0])
-        event['opponent'].update(country='일본',bonus_text='일본 국정 보정')
+        event['opponent'].update(country='일본',bonus_text='일본 국정 보정');event['opponent'].pop('faction',None)
         event['opponent']['basis']['country']='일본'
         for c in event['choices']:
             c['effect_review']=self.event['choices'][0]['effect_review']

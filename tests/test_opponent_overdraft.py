@@ -7,6 +7,10 @@ class OpponentOverdraft(unittest.TestCase):
   v['type']='policy_competition'
   for c in v['choices']:c['execution_by_grade']={g:'winner' if g in e.GRADES[:3] else 'choice' for g in e.GRADES}
   s=e.publish_event(s,v);s['cash']=e.num(0)
+  # 구형 최대상대 정책경쟁 공개본의 명시 적자 승인 회귀검증.
+  event=s['events'][v['id']];event.pop('numbered_policy');event.pop('baseline_bonus')
+  for c in event['choices']:c['execution_by_grade']={g:'winner' if g in e.GRADES[:3] else 'choice' for g in e.GRADES}
+  event['disclosure_hash']=e.digest({k:x for k,x in event.items() if k not in ('status','disclosure_hash')})
   return s,v
  def test_unapproved_blocks_without_drawing(self):
   s,v=self.prepared();before=dict(s['draws'])

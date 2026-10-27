@@ -49,7 +49,10 @@ def validate_choice(choice,event):
     review=choice['effect_review'];kinds={review['primary'],*review.get('secondary',[])}
     immediate=choice['effects_by_grade']
     completion=choice.get('project_spec',{}).get('completion_effects_by_grade',{}) if choice['mode']=='project' else {}
-    effects=[e for rows in (immediate,completion) for group in rows.values() for e in group]
+    all_effects=[e for rows in (immediate,completion) for group in rows.values() for e in group]
+    # 공개된 손실은 보상 후보가 아니다. 기존 직접효과 검수와 비용 사전검사는 유지한다.
+    costs=[e for e in all_effects if e['kind'] in ('cash','attitude','score') and Decimal(str(e['delta']))<0]
+    effects=[e for e in all_effects if e not in costs]
     present=set()
     if choice['growth_targets']:present.add('growth')
     for kind,label in [('cash','cash'),('finance_rule','finance_rule'),('retire_negative_modifier','negative_removal')]:
@@ -77,7 +80,7 @@ def validate_choice(choice,event):
         for rows in (immediate,completion):
             for grade,group in rows.items():
                 for effect in group:
-                    if effect['kind']=='attitude':
+                    if effect['kind']=='attitude' and Decimal(str(effect['delta']))>=0:
                         require(effect['country']==review['country'] and Decimal(str(effect['delta']))>=0,'선정 상대국 태도 개선만 허용')
                         require(grade in ('성공','대성공','초성공') or Decimal(str(effect['delta']))==0,'실패 태도 개선 금지')
         require(not choice['growth_targets'],'외교 태도에 국정 성장 자동 추가 금지')
@@ -85,7 +88,7 @@ def validate_choice(choice,event):
     if kinds=={'dedicated'}:
         require(nonempty(review.get('dedicated_basis')),'전용 효과는 기존 처리 경로와 제한 근거 필요')
         require(all(e['kind'] in ('dismissal','investigation_unit','score') for e in effects),'전용 경로로 공통 보상 검수를 우회할 수 없음')
-        require(any(e['kind'] in ('dismissal','investigation_unit','score') for e in effects) or 'public_facility' in choice.get('project_spec',{}),'전용 효과의 실제 지원 경로 필요')
+        require(any(e['kind'] in ('dismissal','investigation_unit','score') for e in all_effects) or 'public_facility' in choice.get('project_spec',{}),'전용 효과의 실제 지원 경로 필요')
     else:
         require(kinds==present,'선정 효과와 실제 지급 경로 불일치·자동 효과를 별도 보상으로 중복 지정 금지')
         require(all(e['kind'] in ('cash','finance_rule','retire_negative_modifier','attitude') for e in effects),'전용 효과/외국태도는 공통 보상으로 추가 금지')
