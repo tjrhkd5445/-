@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "후보·필수조건·판정 유형 확정. 전쟁 후보 실패 이하 자동개전 확정. 기타 결과·재발기간·전쟁 실행 연결 대기",
+  "status": "후보·필수조건·판정 유형·선택 자체 태도변화 제외·재발기간 확정. 기타 결과·전쟁 실행 연결 대기",
   "bands": [
     {
       "id": "rupture",
@@ -36,7 +36,7 @@
   "selection": "최초 외교 분야에서만 상대국→태도구간→명시조건→균등추첨. 추가 대응분야는 고정 상황 유지.",
   "country_selection": "조건을 충족하고 사건 후보가 있는 국가 중 균등추첨·국가별 교섭은 해당국 고정",
   "empty_pool": "보류·후보 제외 사유 보고·임의 재추첨/중립50/가상 약정 생성 금지",
-  "repeat": "진행 중 동일 국가·후보 중복 금지. 반복 가능한 후보의 구체 대기기간은 확정 전 재발 차단.",
+  "repeat": "동일 국가·후보 미결 사건 중복 금지. 종료 분기 뒤 4개 분기는 재등장 금지, 5번째 분기부터 사전조건 재검사 후 추첨 가능.",
   "attitude_usage": "관계 사건 후보 선정용·신규 판정에 attitude_countries 임의 지정 경로 사용 금지·기공개 보정 보존",
   "legacy_diplomatic_field_ids": [
     26
@@ -61,7 +61,7 @@
       "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -86,7 +86,7 @@
       "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -132,7 +132,7 @@
           "player_role": "defender"
         }
       },
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed",
       "state_effects_status": "confirmed",
       "runtime_block": "자동개전·전쟁 상태 등록·전투·전비의 전용 처리 연결 전 편성 활성화 금지"
@@ -154,7 +154,7 @@
       "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -179,7 +179,7 @@
       "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -208,7 +208,7 @@
       "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -233,7 +233,7 @@
       "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -258,7 +258,7 @@
       "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -278,7 +278,7 @@
       "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -303,7 +303,7 @@
       "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -328,7 +328,7 @@
       "judgment_type": "actual_opposition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -353,7 +353,7 @@
       "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -373,7 +373,7 @@
       "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -393,7 +393,7 @@
       "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -419,7 +419,7 @@
       "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -444,7 +444,7 @@
       "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -469,7 +469,7 @@
       "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -489,7 +489,7 @@
       "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -518,7 +518,7 @@
       "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -543,7 +543,7 @@
       "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -570,7 +570,7 @@
       "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -600,7 +600,7 @@
       "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -626,7 +626,7 @@
       "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -652,7 +652,7 @@
       "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -677,7 +677,7 @@
       "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -702,7 +702,7 @@
       "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -732,7 +732,7 @@
       "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -762,7 +762,7 @@
       "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     },
     {
@@ -790,7 +790,7 @@
       "judgment_type": "policy_competition",
       "choice_attitude_effects": null,
       "state_effects": null,
-      "cooldown_quarters": null,
+      "cooldown_quarters": 4,
       "judgment_status": "confirmed"
     }
   ],

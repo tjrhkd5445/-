@@ -62,6 +62,15 @@ class DiplomacyTests(unittest.TestCase):
         self.assertNotIn(ident,self.ids('일본'))
         data['active'].clear();data['history'].append({'kind':'outcome','country':'일본','candidate_id':ident,'quarter':0})
         self.assertNotIn(ident,self.ids('일본'))
+    def test_four_complete_following_quarters_block_same_country_candidate(self):
+        data=self.configured();ended=self.s['quarter_index'];ident='routine_talks'
+        self.assertTrue(all(c['cooldown_quarters']==4 for c in self.d.RULE['candidates']))
+        data['history'].append({'kind':'outcome','country':'일본','candidate_id':ident,'quarter':ended})
+        for offset in range(5):
+            self.s['quarter_index']=ended+offset
+            self.assertNotIn(ident,self.ids('일본'))
+        self.s['quarter_index']=ended+5
+        self.assertIn(ident,self.ids('일본'))
     def test_unconfirmed_activation_is_atomic(self):
         before=copy.deepcopy(self.s)
         with self.assertRaisesRegex(ValueError,'미확정'):
