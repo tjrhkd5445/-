@@ -19,6 +19,17 @@ class DiplomacyTests(unittest.TestCase):
     def configured(self):
         self.s['diplomacy_registry']=self.d.initial_registry(self.s)
         return self.s['diplomacy_registry']
+    def test_confirmed_types_and_war_trigger_are_limited_to_war_candidate(self):
+        for row in self.d.RULE['candidates']:
+            expected='actual_opposition' if row['kind'] in ('pressure','withdrawal','war') else 'policy_competition'
+            self.assertEqual(row['judgment_type'],expected)
+            if row['id']=='war_outbreak':
+                transition=row['state_effects']['war_transition']
+                self.assertEqual(transition['trigger_grades'],['실패','대실패','초실패'])
+                self.assertEqual(transition['effect'],'automatic_war_start')
+                self.assertEqual(transition['on_success'],'no_automatic_war_start')
+                self.assertEqual(transition['runtime_status'],'pending_war_engine_connection')
+            else:self.assertIsNone(row['state_effects'])
     def test_band_boundaries_and_unknown(self):
         for value,expected in [(None,'unregistered'),(0,'rupture'),(1,'hostile'),(19.5,'hostile'),(20,'tense'),(39.9,'tense'),(40,'neutral'),(59,'neutral'),(60,'friendly'),(79.9,'friendly'),(80,'close'),(100,'close')]:
             self.assertEqual(self.d.band(value),expected)
