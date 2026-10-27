@@ -798,9 +798,11 @@
     },
     {
       "id": "first_contact",
-      "name": "최초 접촉·수교 제안",
+      "name": "수교 제안",
       "bands": [
-        "unregistered"
+        "neutral",
+        "friendly",
+        "close"
       ],
       "weight": 1,
       "kind": "proposal",
@@ -825,7 +827,8 @@
       "state_effects": null,
       "cooldown_quarters": 4,
       "judgment_status": "confirmed",
-      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "entry_scope": "general_only_after_attitude_registered"
     },
     {
       "id": "reopen_talks",
@@ -952,5 +955,13 @@
     "automatic_delayed_completion": "no_formation_without_successful_completion_judgment",
     "selection_alone": "no_formation_or_reward",
     "runtime_status": "pending_candidate_specific_effects_and_project_hooks"
+  },
+  "entry_policy": {
+    "status": "confirmed",
+    "initial_diplomatic_agreements": "special_event_until_attitude_registered",
+    "general_candidates_require_registered_attitude": true,
+    "approved_initial_attitudes_are_registered": true,
+    "after_registration": "general_agreement_and_formal_relations_proposals_follow_band_and_prerequisites",
+    "automatic_relationship_formation": false
   }
 }

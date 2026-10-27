@@ -44,6 +44,26 @@ class DiplomacyTests(unittest.TestCase):
         self.assertEqual(before,self.s);self.assertTrue(view['pending_candidates'])
         self.assertFalse(self.ids('미국'))
         self.assertNotIn('legation_offer',self.ids('일본'))
+    def test_unregistered_attitude_requires_special_event_even_with_known_contact(self):
+        data=self.configured();p=data['countries']['미국'];p.update(appeared=True,contact=True,relation='unregistered')
+        before=copy.deepcopy(self.s);view=self.d.candidates(self.s,'미국')
+        self.assertEqual(view['eligible'],[]);self.assertIn('특별사건',view['blocked_reason'])
+        self.assertEqual(self.s,before);self.assertNotIn('미국',self.s['attitudes'])
+    def test_registered_attitude_opens_general_relations_candidate_without_forming_relations(self):
+        data=self.configured();p=data['countries']['미국'];p.update(appeared=True,contact=True,relation='unregistered')
+        for attitude in [40,55,65,90]:
+            self.s['attitudes']['미국']=attitude
+            self.assertIn('first_contact',self.ids('미국'))
+            self.assertEqual(p['relation'],'unregistered')
+        p['relation']='established'
+        self.assertNotIn('first_contact',self.ids('미국'))
+        p['relation']='severed'
+        self.assertNotIn('first_contact',self.ids('미국'))
+        self.assertIn('reopen_talks',self.ids('미국'))
+    def test_existing_initial_attitudes_do_not_require_fabricated_special_history(self):
+        self.assertIn('trade_agreement',self.ids('일본'))
+        self.s['attitudes']['일본']=0
+        self.assertNotIn('blocked_reason',self.d.candidates(self.s,'일본'))
     def test_explicit_absence_is_distinct_from_unknown(self):
         data=self.configured();data['countries']['일본']['legation_present']=False
         self.assertIn('legation_offer',self.ids('일본'))
