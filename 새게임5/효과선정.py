@@ -30,6 +30,8 @@ def prepare(event):
             require(isinstance(spec,dict) and all(k in spec for k in ('cash','duration','completion_condition','completion_dc','completion_effects_by_grade')),'부정치 해소는 비용·기간·완료조건·DC를 갖춘 장기 목표형 필요')
             choice.update(mode='project')
             spec['project_type']='objective'
+            require(len(choice.get('growth_targets',[]))==1,'부정치 해소 완료 보상용 국정 한 분야 사전 지정 필요')
+            spec['negative_removal_reward_version']=1
             # 착수 효과로 잘못 작성한 제거는 같은 등급의 완료 효과로 연결한다.
             for grade,effects in choice['effects_by_grade'].items():
                 removals=[e for e in effects if e['kind']=='retire_negative_modifier']
@@ -55,6 +57,9 @@ def validate_choice(choice,event):
     effects=[e for e in all_effects if e not in costs]
     present=set()
     if choice['growth_targets']:present.add('growth')
+    if choice.get('project_spec',{}).get('negative_removal_reward_version'):
+        require('negative_removal' in kinds and len(choice['growth_targets'])==1,'부정치 해소 완료 보상은 국정 한 분야만 지정')
+        present.discard('growth')
     for kind,label in [('cash','cash'),('finance_rule','finance_rule'),('retire_negative_modifier','negative_removal')]:
         if any(e['kind']==kind for e in effects):present.add(label)
     if 'political_influence' in kinds:
@@ -110,3 +115,11 @@ def faction_multiplier(event,choice):
     if not event.get('effect_selection_version'):return 1
     review=choice['effect_review']
     return 2 if 'political_influence' in {review['primary'],*review.get('secondary',[])} else 1
+
+
+def completion_growth(choice,grade):
+    """신규 부정치 해소의 성장 기준등급·부호. 기존 공개본은 보존한다."""
+    if choice.get('project_spec',{}).get('negative_removal_reward_version')==1:
+        if grade in ('성공','실패'):return '성공',0
+        return '성공',1 if grade in ('대성공','초성공') else -1
+    return grade,1

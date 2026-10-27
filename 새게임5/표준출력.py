@@ -117,6 +117,8 @@ def compact_effects(s,c):
     for t in c['growth_targets']:
         location=s['countries'][t['country']]['nodes'][t['node_id']]['name'] if t['scope']=='node' else '중앙'
         targets.append((location,t['score']))
+    if c.get('project_spec',{}).get('negative_removal_reward_version')==1:
+        return '완료: 성공은 부정치 제거. 대성공·초성공은 제거 + 지정 분야 성공 성장률 보상. 실패는 유지, 대실패·초실패는 유지 + 같은 크기의 음수 성장률 보정. 성장 대상: '+esc(' · '.join(location+' '+score for location,score in targets))
     summary=c.get('expected_effect_short')
     if not isinstance(summary,str) or not summary.strip():
         summary=' · '.join(location+' '+score for location,score in targets)+' 기반 강화.' if targets else c['expected_effect'].split('。')[0].split('. ')[0]
