@@ -10,8 +10,8 @@ def reserve(state,request):
     if request['node_id'] not in state['countries']['조선']['nodes']:raise ValueError('특별사건 거점 미등록')
     if not request['player_text'].strip() or not request['title'].strip():raise ValueError('실제 플레이어 요청과 제목 필요')
     ids=request['field_ids']
-    if len(ids)!=3 or len(set(ids))!=3 or any(type(i) is not int or not 1<=i<=32 for i in ids):raise ValueError('특별사건 관련3분야 필요')
-    if 31 in ids and not state['aviation_introduced']:raise ValueError('항공 도입 전 항공 특별사건 금지')
+    if len(ids)!=3 or len(set(ids))!=3 or any(type(i) is not int or not (1<=i<=32 or 101<=i<=143) for i in ids):raise ValueError('특별사건 관련3분야 필요')
+    if (31 in ids or 142 in ids) and not state['aviation_introduced']:raise ValueError('항공 도입 전 항공 특별사건 금지')
     queue=state.setdefault('special_events',[])
     if any(r['id']==request['id'] for r in queue):raise ValueError('특별사건 예약ID 중복')
     queue.append(dict(copy.deepcopy(request),status='queued',requested_at=state['quarter_index'],source='player_request'))
@@ -31,12 +31,14 @@ def attach_slots(state,slots):
 
 def expected_slots(state):
     slots=state['schedule'];ordinary=[r for r in slots if r['kind'] in ('regional','central')]
-    if len(ordinary)!=4 or sum(r['kind']=='regional' for r in ordinary)!=3 or sum(r['kind']=='central' for r in ordinary)!=1:
-        raise ValueError('일반3거점+1중앙 편성 불일치')
+    policy=state.get('schedule_policy',{'regional':3,'central':1})
+    total=policy['regional']+policy['central']
+    if len(ordinary)!=total or sum(r['kind']=='regional' for r in ordinary)!=policy['regional'] or sum(r['kind']=='central' for r in ordinary)!=policy['central']:
+        raise ValueError('저장된 일반 지역/중앙 편성 수와 불일치')
     extras=[r for r in slots if r['kind']=='special' and not r.get('disposition')]
     slots=[r for r in slots if not r.get('disposition')]
     requests={r['id']:r for r in state.get('special_events',[]) if r['quarter']==state['quarter_index'] and r['status']=='scheduled'}
-    if len(slots)!=4+len(extras) or len(extras)!=len(requests):raise ValueError('특별 슬롯/예약 불일치')
+    if len(slots)!=total+len(extras) or len(extras)!=len(requests):raise ValueError('특별 슬롯/예약 불일치')
     seen=set()
     for slot in extras:
         key=slot.get('special_request_id');request=requests.get(key)

@@ -156,13 +156,17 @@ def preview(state,country=None):
 
 def is_diplomatic(slot):
     field=slot.get('primary_field_id')
-    return field in RULE['legacy_diplomatic_field_ids'] or str(field) in RULE['new_country_field_ids']
+    return field in RULE['legacy_diplomatic_field_ids'] or field==104 or str(field) in RULE['new_country_field_ids']
 
 
 def prepare_slot(state,slot):
-    if registry(state)['enabled'] and is_diplomatic(slot):
+    if not is_diplomatic(slot):return
+    if registry(state)['enabled']:
         require(slot['kind']=='central','자동 외교 사건은 중앙 최초 분야 전용')
         slot['generation_stage']='awaiting_diplomacy'
+    elif slot.get('person_field_version')==2:
+        slot['generation_stage']='awaiting_player_decision'
+        slot['generation_block']={'reason':'최초 외교 분야는 태도별 후보의 미확정 결과·전용 실행 연결 검수 필요','alternatives':'확정되지 않은 후보나 관계를 임의 생성하지 않고 고정 추첨 상태로 대기'}
 
 
 def draw(state,payload,e):

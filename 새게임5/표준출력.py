@@ -50,7 +50,7 @@ def bonus_text(b, *, bold=False):
     automatic=set(b.get('automatic_modifier_ids',[]))
     keys=[k for k in parts if any(k.endswith(' ['+ident+']') for ident in automatic)]
     if keys and b.get('source_field_id') is not None:
-        fields={f['id']:f['name'] for f in json.loads((ROOT/'사건분야.json').read_text())['fields']}
+        fields={f['id']:f['name'] for file in ('구형사건분야.json','사건분야.json') for f in json.loads((ROOT/file).read_text())['fields']}
         aggregate=sum(parts.pop(k) for k in keys)
         name=fields[b['source_field_id']]+' 역량'
         parts[name]=parts.get(name,0)+aggregate
@@ -142,7 +142,7 @@ def event_block(s,event):
         validator=importlib.util.module_from_spec(spec);spec.loader.exec_module(validator)
         validator.validate_event(event)
     choices=[]
-    fields={f['id']:f['name'] for f in json.loads((ROOT/'사건분야.json').read_text())['fields']}
+    fields={f['id']:f['name'] for file in ('구형사건분야.json','사건분야.json') for f in json.loads((ROOT/file).read_text())['fields']}
     for c in event['choices']:
         cost='현금 **'+g.format_score(c['cash_cost'])+'** × 참여거점 **'+str(c['disclosure']['participant_count'])+'개**'
         if c['mode']=='project':
@@ -400,8 +400,9 @@ def render_growth_status(s):
 
 
 def render_modifiers(s):
-    fields=json.loads((ROOT/'사건분야.json').read_text())['fields']
-    lines=['# 역량 — 32개 분야 현재 집계\n','판정은 아래 32개 분야 역량 합계만 조회한다. 추가 요청도 역량 단위로 처리하며 기본 출처 역량과 중복 가산하지 않는다. 개별 구성 목록은 맨 아래 사용자 확인용으로만 제공한다.\n']
+    fields=json.loads((ROOT/('사건분야.json' if s.get('person_field_version')==2 else '구형사건분야.json')).read_text())['fields']
+    count=len(s['field_capacities']['조선'])
+    lines=[f'# 역량 — {count}개 분야 현재 집계\n',f'판정은 아래 {count}개 분야 역량 합계만 조회한다. 추가 요청도 역량 단위로 처리하며 기본 출처 역량과 중복 가산하지 않는다. 개별 구성 목록은 맨 아래 사용자 확인용으로만 제공한다.\n']
     rows=[]
     for row in s['field_capacities']['조선'].values():
         rows.append([row['name'],row['positive'],row['negative'],f"{row['total']:+d}"])
@@ -413,7 +414,7 @@ def render_modifiers(s):
             status={'pending':'완공 대기 · 미적용','activated':'활성화 완료','failed':'완공 실패 · 미적용'}[reservation['status']]
             lines.append('- '+esc(item['name'])+' · '+esc(item['field_name'])+f" +{item['modifier']} · "+status+'\n')
     lines.insert(2,'## 분야별 요약\n\n'+markdown_table(['분야','긍정 구성','부정 구성','최종 보정'],rows))
-    lines.append('## 개별 보정 목록 — 사용자 확인용\n\n아래 목록은 역량 합계의 구성 이력이다. 진행자는 사건 생성·판정 시 이 목록을 읽거나 항목별로 선별하지 않고 위의 32개 역량 합계만 사용한다. 시설 예약은 활성화된 뒤 이 목록에 포함된다.\n')
+    lines.append(f'## 개별 보정 목록 — 사용자 확인용\n\n아래 목록은 역량 합계의 구성 이력이다. 진행자는 사건 생성·판정 시 이 목록을 읽거나 항목별로 선별하지 않고 위의 {count}개 역량 합계만 사용한다. 시설 예약은 활성화된 뒤 이 목록에 포함된다.\n')
     grouped={field['id']:[] for field in fields}
     for item in s['modifiers']:
         kind=generation_category.label(item)

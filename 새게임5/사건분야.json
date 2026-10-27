@@ -1,10 +1,44 @@
 {
-  "schema_version": 2,
-  "status": "사용자 승인32개 사건 분야",
+  "schema_version": 3,
+  "status": "현재43명=43분야=43역량·101~143 사용·기공개1~32는 구형사건분야.json 호환전용",
   "fields": [
     {
-      "id": 1,
-      "name": "행정운영",
+      "id": 101,
+      "name": "국무조정",
+      "person_id": "person-00-prime-minister-1",
+      "person_name": "한도연",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 21,
+      "growth_recommendations": {
+        "primary": [
+          "행정"
+        ],
+        "related": [
+          "산업",
+          "교통·통신"
+        ],
+        "central": [
+          "왕권"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "finance_rule",
+        "facility"
+      ]
+    },
+    {
+      "id": 102,
+      "name": "내무행정",
+      "person_id": "person-01-interior-minister-2",
+      "person_name": "민서하",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 1,
       "growth_recommendations": {
         "primary": [
           "행정"
@@ -13,11 +47,117 @@
           "재정",
           "민심"
         ]
-      }
+      },
+      "effect_types": [
+        "growth",
+        "finance_rule",
+        "political_influence"
+      ]
     },
     {
-      "id": 2,
-      "name": "사법·권리구제",
+      "id": 103,
+      "name": "재정·조세",
+      "person_id": "person-02-finance-minister-3",
+      "person_name": "서윤경",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 20,
+      "growth_recommendations": {
+        "primary": [
+          "재정"
+        ],
+        "related": [
+          "행정",
+          "민심"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "cash",
+        "finance_rule"
+      ]
+    },
+    {
+      "id": 104,
+      "name": "외교총괄",
+      "person_id": "person-03-foreign-minister-4",
+      "person_name": "윤태희",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 26,
+      "growth_recommendations": {
+        "primary": [
+          "외교"
+        ],
+        "related": [
+          "상업",
+          "행정"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "diplomatic_attitude"
+      ]
+    },
+    {
+      "id": 105,
+      "name": "농상공정책",
+      "person_id": "person-04-agriculture-commerce-minister-5",
+      "person_name": "김서령",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 16,
+      "growth_recommendations": {
+        "primary": [
+          "산업"
+        ],
+        "related": [
+          "기술",
+          "상업"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "facility"
+      ]
+    },
+    {
+      "id": 106,
+      "name": "교육·인력양성",
+      "person_id": "person-05-education-minister-6",
+      "person_name": "박은채",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 7,
+      "growth_recommendations": {
+        "primary": [
+          "교육"
+        ],
+        "related": [
+          "기술",
+          "행정"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "facility"
+      ]
+    },
+    {
+      "id": 107,
+      "name": "법제·사법정책",
+      "person_id": "person-06-justice-minister-7",
+      "person_name": "이진아",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 2,
       "growth_recommendations": {
         "primary": [
           "행정",
@@ -26,24 +166,71 @@
         "related": [
           "교육"
         ]
-      }
+      },
+      "effect_types": [
+        "growth",
+        "political_influence"
+      ]
     },
     {
-      "id": 3,
-      "name": "공공감사·청렴",
+      "id": 108,
+      "name": "국방정책",
+      "person_id": "person-07-war-minister-8",
+      "person_name": "정유진",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 27,
       "growth_recommendations": {
         "primary": [
-          "행정",
-          "재정"
+          "육군"
         ],
         "related": [
+          "행정",
           "민심"
         ]
-      }
+      },
+      "effect_types": [
+        "growth"
+      ]
     },
     {
-      "id": 4,
+      "id": 109,
+      "name": "궁정·의례·왕실사무",
+      "person_id": "person-09-royal-household-minister-9",
+      "person_name": "배지윤",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 32,
+      "growth_recommendations": {
+        "primary": [
+          "왕권"
+        ],
+        "related": [
+          "행정",
+          "민심",
+          "교육"
+        ],
+        "central": [
+          "왕권"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "political_influence"
+      ]
+    },
+    {
+      "id": 110,
       "name": "치안·수사",
+      "person_id": "person-29-police-commissioner-10",
+      "person_name": "조현주",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 4,
       "growth_recommendations": {
         "primary": [
           "행정",
@@ -52,11 +239,476 @@
         "related": [
           "육군"
         ]
-      }
+      },
+      "effect_types": [
+        "growth"
+      ]
     },
     {
-      "id": 5,
+      "id": 111,
+      "name": "통계·정책평가",
+      "person_id": "person-10-statistics-director-11",
+      "person_name": "남기연",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 13,
+      "growth_recommendations": {
+        "primary": [
+          "행정"
+        ],
+        "related": [
+          "재정",
+          "교육"
+        ]
+      },
+      "effect_types": [
+        "growth"
+      ]
+    },
+    {
+      "id": 112,
+      "name": "중앙감사",
+      "person_id": "person-27-audit-chief-choi-eunjae-12",
+      "person_name": "최은재",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 3,
+      "growth_recommendations": {
+        "primary": [
+          "행정",
+          "재정"
+        ],
+        "related": [
+          "민심"
+        ],
+        "central": [
+          "왕권"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "cash",
+        "finance_rule"
+      ]
+    },
+    {
+      "id": 113,
+      "name": "재판·권리구제",
+      "person_id": "person-28-chief-justice-kang-hyewon-13",
+      "person_name": "강혜원",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 2,
+      "growth_recommendations": {
+        "primary": [
+          "행정",
+          "민심"
+        ],
+        "related": [
+          "교육"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "political_influence"
+      ]
+    },
+    {
+      "id": 114,
+      "name": "금융·통화",
+      "person_id": "person-13-industrial-bank-governor-14",
+      "person_name": "임수현",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 19,
+      "growth_recommendations": {
+        "primary": [
+          "재정",
+          "상업"
+        ],
+        "related": [
+          "산업"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "cash",
+        "finance_rule"
+      ]
+    },
+    {
+      "id": 115,
+      "name": "교통·물류",
+      "person_id": "person-11-railway-director-15",
+      "person_name": "차도희",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 17,
+      "growth_recommendations": {
+        "primary": [
+          "교통·통신"
+        ],
+        "related": [
+          "상업",
+          "농림수산"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "facility"
+      ]
+    },
+    {
+      "id": 116,
+      "name": "자원·동력",
+      "person_id": "person-12-electricity-director-16",
+      "person_name": "강인아",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 16,
+      "growth_recommendations": {
+        "primary": [
+          "산업"
+        ],
+        "related": [
+          "기술",
+          "상업"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "facility"
+      ]
+    },
+    {
+      "id": 117,
+      "name": "지방제도",
+      "person_id": "person-14-state-council-chair-17",
+      "person_name": "유정연",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 1,
+      "growth_recommendations": {
+        "primary": [
+          "행정"
+        ],
+        "related": [
+          "재정",
+          "민심"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "finance_rule",
+        "political_influence"
+      ]
+    },
+    {
+      "id": 118,
+      "name": "주민협의",
+      "person_id": "person-15-local-advisory-chair-18",
+      "person_name": "배상희",
+      "slots": [
+        "regional"
+      ],
+      "legacy_source_field_id": 14,
+      "growth_recommendations": {
+        "primary": [
+          "민심",
+          "행정"
+        ],
+        "related": [
+          "교육"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "political_influence"
+      ]
+    },
+    {
+      "id": 119,
+      "name": "통상·상공업",
+      "person_id": "person-16-chamber-commerce-chair-19",
+      "person_name": "박진아",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 18,
+      "growth_recommendations": {
+        "primary": [
+          "상업",
+          "외교"
+        ],
+        "related": [
+          "재정",
+          "기술"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "cash",
+        "diplomatic_attitude"
+      ]
+    },
+    {
+      "id": 120,
+      "name": "육군작전",
+      "person_id": "person-17-army-chief-20",
+      "person_name": "이태연",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 29,
+      "growth_recommendations": {
+        "primary": [
+          "육군"
+        ],
+        "related": [
+          "행정",
+          "교통·통신"
+        ]
+      },
+      "effect_types": [
+        "growth"
+      ]
+    },
+    {
+      "id": 121,
+      "name": "해군작전",
+      "person_id": "person-08-naval-chief-21",
+      "person_name": "홍세린",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 30,
+      "growth_recommendations": {
+        "primary": [
+          "해군"
+        ],
+        "related": [
+          "육군",
+          "교통·통신"
+        ]
+      },
+      "effect_types": [
+        "growth"
+      ]
+    },
+    {
+      "id": 122,
+      "name": "군수·공병",
+      "person_id": "person-18-engineer-chief-22",
+      "person_name": "김우린",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 28,
+      "growth_recommendations": {
+        "primary": [
+          "산업",
+          "기술"
+        ],
+        "related": [
+          "육군",
+          "해군"
+        ]
+      },
+      "effect_types": [
+        "growth"
+      ]
+    },
+    {
+      "id": 123,
+      "name": "미국교섭",
+      "person_id": "person-19-us-ambassador-23",
+      "person_name": "엘리너 H. 애덤스",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 26,
+      "growth_recommendations": {
+        "primary": [
+          "외교"
+        ],
+        "related": [
+          "상업",
+          "행정"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "country": "미국"
+    },
+    {
+      "id": 124,
+      "name": "영국교섭",
+      "person_id": "person-20-uk-minister-24",
+      "person_name": "샬럿 H. 윌콕스",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 26,
+      "growth_recommendations": {
+        "primary": [
+          "외교"
+        ],
+        "related": [
+          "상업",
+          "행정"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "country": "영국"
+    },
+    {
+      "id": 125,
+      "name": "러시아교섭",
+      "person_id": "person-21-russia-minister-25",
+      "person_name": "나탈리야 페트로브나 로마노바",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 26,
+      "growth_recommendations": {
+        "primary": [
+          "외교"
+        ],
+        "related": [
+          "상업",
+          "행정"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "country": "러시아"
+    },
+    {
+      "id": 126,
+      "name": "청나라교섭",
+      "person_id": "person-22-qing-minister-26",
+      "person_name": "리원징",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 26,
+      "growth_recommendations": {
+        "primary": [
+          "외교"
+        ],
+        "related": [
+          "상업",
+          "행정"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "country": "청나라"
+    },
+    {
+      "id": 127,
+      "name": "일본교섭",
+      "person_id": "person-23-japan-minister-27",
+      "person_name": "사토 아야코",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 26,
+      "growth_recommendations": {
+        "primary": [
+          "외교"
+        ],
+        "related": [
+          "상업",
+          "행정"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "country": "일본"
+    },
+    {
+      "id": 128,
+      "name": "프랑스교섭",
+      "person_id": "person-24-france-minister-28",
+      "person_name": "에밀리 뒤부아",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 26,
+      "growth_recommendations": {
+        "primary": [
+          "외교"
+        ],
+        "related": [
+          "상업",
+          "행정"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "country": "프랑스"
+    },
+    {
+      "id": 129,
+      "name": "독일교섭",
+      "person_id": "person-25-germany-minister-29",
+      "person_name": "클라라 폰 슈타인",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 26,
+      "growth_recommendations": {
+        "primary": [
+          "외교"
+        ],
+        "related": [
+          "상업",
+          "행정"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "country": "독일"
+    },
+    {
+      "id": 130,
       "name": "노동·고용",
+      "person_id": "person-26-royal-consort-hong-yejin-30",
+      "person_name": "홍예진",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 5,
       "growth_recommendations": {
         "primary": [
           "산업",
@@ -66,38 +718,44 @@
           "상업",
           "교육"
         ]
-      }
+      },
+      "effect_types": [
+        "growth"
+      ]
     },
     {
-      "id": 6,
-      "name": "구휼·사회보장",
+      "id": 131,
+      "name": "통신운영",
+      "person_id": "person-30-communications-director-jin-seowoo-31",
+      "person_name": "진서우",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 10,
       "growth_recommendations": {
         "primary": [
-          "민심",
-          "보건"
-        ],
-        "related": [
-          "농림수산",
-          "행정"
-        ]
-      }
-    },
-    {
-      "id": 7,
-      "name": "교육·인력양성",
-      "growth_recommendations": {
-        "primary": [
-          "교육"
+          "교통·통신"
         ],
         "related": [
           "기술",
           "행정"
         ]
-      }
+      },
+      "effect_types": [
+        "growth"
+      ]
     },
     {
-      "id": 8,
+      "id": 132,
       "name": "의료·보건",
+      "person_id": "person-31-hygiene-director-yu-harin-32",
+      "person_name": "유하린",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 8,
       "growth_recommendations": {
         "primary": [
           "보건"
@@ -106,11 +764,44 @@
           "민심",
           "교육"
         ]
-      }
+      },
+      "effect_types": [
+        "growth",
+        "facility"
+      ]
     },
     {
-      "id": 9,
+      "id": 133,
+      "name": "농업·식량",
+      "person_id": "person-32-farmers-coop-chair-seo-bokhee-33",
+      "person_name": "서복희",
+      "slots": [
+        "regional"
+      ],
+      "legacy_source_field_id": 15,
+      "growth_recommendations": {
+        "primary": [
+          "농림수산"
+        ],
+        "related": [
+          "민심",
+          "상업"
+        ]
+      },
+      "effect_types": [
+        "growth"
+      ]
+    },
+    {
+      "id": 134,
       "name": "공공정보·언론",
+      "person_id": "person-33-journalists-association-kim-hyojin-34",
+      "person_name": "김효진",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 9,
       "growth_recommendations": {
         "primary": [
           "행정",
@@ -120,24 +811,165 @@
           "교육",
           "교통·통신"
         ]
-      }
+      },
+      "effect_types": [
+        "growth"
+      ]
     },
     {
-      "id": 10,
-      "name": "통신운영",
+      "id": 135,
+      "name": "장시·소상공업",
+      "person_id": "person-35-merchants-union-chair-jeong-gieun-36",
+      "person_name": "정기은",
+      "slots": [
+        "regional"
+      ],
+      "legacy_source_field_id": 18,
       "growth_recommendations": {
         "primary": [
-          "교통·통신"
+          "상업",
+          "외교"
         ],
         "related": [
-          "기술",
-          "행정"
+          "재정",
+          "기술"
         ]
-      }
+      },
+      "effect_types": [
+        "growth",
+        "cash",
+        "diplomatic_attitude"
+      ]
     },
     {
-      "id": 11,
+      "id": 136,
+      "name": "지방감찰",
+      "person_id": "person-36-local-administration-inspector-ryu-jeongmin-37",
+      "person_name": "류정민",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 3,
+      "growth_recommendations": {
+        "primary": [
+          "행정",
+          "재정"
+        ],
+        "related": [
+          "민심"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "cash",
+        "finance_rule"
+      ]
+    },
+    {
+      "id": 137,
+      "name": "공업·기술",
+      "person_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+      "person_name": "권세린",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 22,
+      "growth_recommendations": {
+        "primary": [
+          "기술"
+        ],
+        "related": [
+          "교육",
+          "산업"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "facility"
+      ]
+    },
+    {
+      "id": 138,
+      "name": "오스만교섭",
+      "person_id": "person-38-ottoman-minister-leyla-kemal-39",
+      "person_name": "레일라 케말",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 26,
+      "growth_recommendations": {
+        "primary": [
+          "외교"
+        ],
+        "related": [
+          "상업",
+          "행정"
+        ]
+      },
+      "effect_types": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "country": "오스만"
+    },
+    {
+      "id": 139,
+      "name": "수산·연안생업",
+      "person_id": "person-39-fisheries-coop-chair-oh-haerin-40",
+      "person_name": "오해린",
+      "slots": [
+        "regional"
+      ],
+      "legacy_source_field_id": 15,
+      "growth_recommendations": {
+        "primary": [
+          "농림수산"
+        ],
+        "related": [
+          "민심",
+          "상업"
+        ]
+      },
+      "effect_types": [
+        "growth"
+      ]
+    },
+    {
+      "id": 140,
+      "name": "구휼·사회보장",
+      "person_id": "person-40-princess-lee-myeonghui-41",
+      "person_name": "이명희",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 6,
+      "growth_recommendations": {
+        "primary": [
+          "민심",
+          "보건"
+        ],
+        "related": [
+          "농림수산",
+          "행정"
+        ]
+      },
+      "effect_types": [
+        "growth"
+      ]
+    },
+    {
+      "id": 141,
       "name": "문화·종교",
+      "person_id": "person-41-princess-lee-myeongseo-42",
+      "person_name": "이명서",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 11,
       "growth_recommendations": {
         "primary": [
           "민심",
@@ -146,263 +978,20 @@
         "related": [
           "왕권"
         ]
-      }
+      },
+      "effect_types": [
+        "growth"
+      ]
     },
     {
-      "id": 12,
-      "name": "토지·주거",
-      "growth_recommendations": {
-        "primary": [
-          "농림수산",
-          "민심"
-        ],
-        "related": [
-          "행정",
-          "보건"
-        ]
-      }
-    },
-    {
-      "id": 13,
-      "name": "통계·정책평가",
-      "growth_recommendations": {
-        "primary": [
-          "행정"
-        ],
-        "related": [
-          "재정",
-          "교육"
-        ]
-      }
-    },
-    {
-      "id": 14,
-      "name": "공공협의·의견수렴",
-      "growth_recommendations": {
-        "primary": [
-          "민심",
-          "행정"
-        ],
-        "related": [
-          "교육"
-        ]
-      }
-    },
-    {
-      "id": 15,
-      "name": "농림수산·식량",
-      "growth_recommendations": {
-        "primary": [
-          "농림수산"
-        ],
-        "related": [
-          "민심",
-          "상업"
-        ]
-      }
-    },
-    {
-      "id": 16,
-      "name": "산업·자원·에너지",
-      "growth_recommendations": {
-        "primary": [
-          "산업"
-        ],
-        "related": [
-          "기술",
-          "상업"
-        ]
-      }
-    },
-    {
-      "id": 17,
-      "name": "교통·물류",
-      "growth_recommendations": {
-        "primary": [
-          "교통·통신"
-        ],
-        "related": [
-          "상업",
-          "농림수산"
-        ]
-      }
-    },
-    {
-      "id": 18,
-      "name": "통상·해외조달",
-      "growth_recommendations": {
-        "primary": [
-          "상업",
-          "외교"
-        ],
-        "related": [
-          "재정",
-          "기술"
-        ]
-      }
-    },
-    {
-      "id": 19,
-      "name": "금융·통화",
-      "growth_recommendations": {
-        "primary": [
-          "재정",
-          "상업"
-        ],
-        "related": [
-          "산업"
-        ]
-      }
-    },
-    {
-      "id": 20,
-      "name": "재정·조세",
-      "growth_recommendations": {
-        "primary": [
-          "재정"
-        ],
-        "related": [
-          "행정",
-          "민심"
-        ]
-      }
-    },
-    {
-      "id": 21,
-      "name": "국가사업 집행",
-      "growth_recommendations": {
-        "primary": [
-          "행정"
-        ],
-        "related": [
-          "산업",
-          "교통·통신"
-        ]
-      }
-    },
-    {
-      "id": 22,
-      "name": "연구·기술개발",
-      "growth_recommendations": {
-        "primary": [
-          "기술"
-        ],
-        "related": [
-          "교육",
-          "산업"
-        ]
-      }
-    },
-    {
-      "id": 23,
-      "name": "표준·품질관리",
-      "growth_recommendations": {
-        "primary": [
-          "기술",
-          "산업"
-        ],
-        "related": [
-          "상업",
-          "보건"
-        ]
-      }
-    },
-    {
-      "id": 24,
-      "name": "공정거래·소비자보호",
-      "growth_recommendations": {
-        "primary": [
-          "상업",
-          "민심"
-        ],
-        "related": [
-          "행정"
-        ]
-      }
-    },
-    {
-      "id": 25,
-      "name": "산업안전·재난대응",
-      "growth_recommendations": {
-        "primary": [
-          "보건",
-          "민심"
-        ],
-        "related": [
-          "산업",
-          "행정"
-        ]
-      }
-    },
-    {
-      "id": 26,
-      "name": "외교·조약·재외보호",
-      "growth_recommendations": {
-        "primary": [
-          "외교"
-        ],
-        "related": [
-          "상업",
-          "행정"
-        ]
-      }
-    },
-    {
-      "id": 27,
-      "name": "군정·인력동원",
-      "growth_recommendations": {
-        "primary": [
-          "육군"
-        ],
-        "related": [
-          "행정",
-          "민심"
-        ]
-      }
-    },
-    {
-      "id": 28,
-      "name": "군수개발·지원",
-      "growth_recommendations": {
-        "primary": [
-          "산업",
-          "기술"
-        ],
-        "related": [
-          "육군",
-          "해군"
-        ]
-      }
-    },
-    {
-      "id": 29,
-      "name": "육군 지상작전",
-      "growth_recommendations": {
-        "primary": [
-          "육군"
-        ],
-        "related": [
-          "행정",
-          "교통·통신"
-        ]
-      }
-    },
-    {
-      "id": 30,
-      "name": "해군·상륙작전",
-      "growth_recommendations": {
-        "primary": [
-          "해군"
-        ],
-        "related": [
-          "육군",
-          "교통·통신"
-        ]
-      }
-    },
-    {
-      "id": 31,
-      "name": "항공작전·운항",
+      "id": 142,
+      "name": "공군작전",
+      "person_id": "person-42-air-force-chief-seo-hajin-43",
+      "person_name": "서하진",
+      "slots": [
+        "central"
+      ],
+      "legacy_source_field_id": 31,
       "growth_recommendations": {
         "primary": [
           "공군"
@@ -411,28 +1000,38 @@
           "기술",
           "교육"
         ]
-      }
+      },
+      "effect_types": [
+        "growth"
+      ],
+      "requires_aviation": true
     },
     {
-      "id": 32,
-      "name": "궁정·의례·왕실사무",
+      "id": 143,
+      "name": "공정거래·소비자보호",
+      "person_id": "person-34-fair-trade-supervisor-choi-myeonghui-44",
+      "person_name": "신유정",
+      "slots": [
+        "regional",
+        "central"
+      ],
+      "legacy_source_field_id": 24,
       "growth_recommendations": {
         "primary": [
-          "왕권"
+          "상업",
+          "민심"
         ],
         "related": [
-          "행정",
-          "민심",
-          "교육"
+          "행정"
         ]
-      }
+      },
+      "effect_types": [
+        "growth"
+      ]
     }
   ],
-  "aviation_field_id": 31,
-  "palace_field_id": 32,
-  "initial_eligible_count": 31,
-  "aviation_gate_source": "시작설정.json:event_generation.aviation_field_gate",
-  "generation_judgment_growth_status": "32분야추천외보상허용·표준운영편성/검수/판정/성과·거점/중앙성장연결·현재진행상태는실행원장",
+  "aviation_field_id": 142,
+  "palace_field_id": 109,
   "growth_link_policy": {
     "kind": "추천목록·허용목록/의무보상아님",
     "allow_unlisted_scores": true,

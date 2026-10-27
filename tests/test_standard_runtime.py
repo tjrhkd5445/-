@@ -93,7 +93,8 @@ class StandardRuntimeTests(unittest.TestCase):
         s=e.plan_quarter(s,reviews(s))
         self.assertEqual(len(s['schedule']),4)
         nodes=[x['node_id'] for x in s['schedule'] if x['kind']=='regional']
-        self.assertEqual(len(set(nodes)),3)
+        self.assertEqual(len(set(nodes)),2)
+        self.assertEqual(sum(x['kind']=='central' for x in s['schedule']),2)
         self.assertTrue(all(x['field_ids']==[] and x['generation_stage']=='awaiting_opportunity' for x in s['schedule']))
         with self.assertRaises(ValueError):e.plan_quarter(s,reviews(s))
 

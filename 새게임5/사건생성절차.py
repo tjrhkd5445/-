@@ -28,7 +28,7 @@ def draw_opportunity(state, payload, e):
             if kind!='growth':
                 e.require(bool(review.get('target','').strip()),'실행 가능한 구체 대상 필요')
                 fields=review.get('field_ids',[])
-                e.require(bool(fields) and len(fields)==len(set(fields)) and set(fields)<=set(OPPORTUNITY['effect_links'][kind]),'대상에 연결되는 최초 분야 후보 필요')
+                e.require(bool(fields) and len(fields)==len(set(fields)) and set(fields)<=set(e.dependency('인물분야').FIELDS if slot.get('person_field_version')==2 else OPPORTUNITY['effect_links'][kind]),'대상에 연결되는 최초 분야 후보 필요')
                 if kind=='diplomatic_attitude':
                     e.require(review['target'] in s['attitudes'] and bool(review.get('contact_basis','').strip()),'등록 상대국·실제 접촉 경로 필요')
             eligible[kind]=weights[kind]
@@ -42,9 +42,18 @@ def draw_opportunity(state, payload, e):
             scores=OPPORTUNITY['local_scores'] if slot['kind']=='regional' else [x for x in OPPORTUNITY['central_scores'] if x!='공군' or s['aviation_introduced']]
             target=rng.choice(scores);fields=OPPORTUNITY['growth_links'][target]
         else:target=reviews[kind]['target'];fields=reviews[kind]['field_ids']
+        if slot.get('person_field_version')==2:
+            registry=e.dependency('인물분야');allowed=registry.pool(s,slot['kind'])
+            if kind=='growth':
+                fields=[fid for fid in allowed if target in {score for values in registry.FIELDS[fid]['growth_recommendations'].values() for score in values}]
+            else:
+                e.require(set(fields)<=set(registry.FIELDS),'새 인물분야 ID로 핵심 효과 연결 필요')
+                fields=[fid for fid in fields if fid in allowed and kind in registry.FIELDS[fid]['effect_types']]
+            e.require(bool(fields),'해당 효과·중앙/지역 범위에 활성 전담 인물 없음')
         field=rng.choice(fields)
         slot.update(opportunity_review=copy.deepcopy(reviews),opportunity_weights=eligible,core_effect=kind,core_target=target,
                     primary_field_id=field,field_ids=[field],drawn_type='policy_competition' if slot.get('numbered_policy_version') else ('policy_competition','actual_opposition')[rng.randrange(2)],generation_stage='awaiting_situation')
+        if slot.get('person_field_version')==2:slot['reporter_id']=e.dependency('인물분야').FIELDS[field]['person_id']
         e.dependency('외교사건').prepare_slot(s,slot)
     return e.atomic(state,'draw-core-opportunity:'+payload['slot_id'],action)
 
@@ -64,8 +73,10 @@ def freeze(state, payload, e):
         prepared=e.dependency('사건유형검수').prepare_situation(payload['situation'])
         # problem 원문이 공개 보고 대사다. 나머지는 짧은 내부 근거다.
         e.dependency('대사검수').validate_text(prepared['situation']['problem'])
-        e.person(s,payload['reporter_id'])
-        slot.update(prepared,reporter_id=payload['reporter_id'],generation_stage='situation_fixed')
+        reporter=slot.get('reporter_id') if slot.get('person_field_version')==2 else payload['reporter_id']
+        e.require('reporter_id' not in payload or payload['reporter_id']==reporter,'최초 분야 전담 보고자 변경 금지')
+        e.person(s,reporter)
+        slot.update(prepared,reporter_id=reporter,generation_stage='situation_fixed')
     return e.atomic(state,'freeze-situation:'+payload['slot_id'],action)
 
 
@@ -75,6 +86,7 @@ def draw_responses(state, payload, e):
         e.require(slot['generation_stage']=='situation_fixed','상황 고정 후 추가분야 최초1회만 추출')
         rng=random.Random(f'{s["seed"]}:responses-v1:{s["quarter_index"]}:{slot["id"]}')
         pool=GENERAL if slot['generation_version']==2 else tuple(list(range(1,18))+list(range(22,26)))
+        if slot.get('person_field_version')==2:pool=e.dependency('인물분야').pool(s,slot['kind'])
         slot['field_ids']=[slot['primary_field_id']]+rng.sample([i for i in pool if i!=slot['primary_field_id']],2)
         slot['generation_stage']='awaiting_responses'
     return e.atomic(state,'draw-response-fields:'+payload['slot_id'],action)
@@ -111,6 +123,7 @@ def hydrate(event, slot, e):
         if slot['core_effect'] not in ('growth','diplomatic_attitude'):
             e.require(first['effect_review'].get('target')==slot['core_target'],'추첨된 개선 대상 변경 금지')
         out.update(generation_version=2,core_effect=slot['core_effect'],core_target=slot['core_target'])
+        if slot.get('person_field_version')==2:out.update(person_field_version=2,person_field_catalog_hash=e.dependency('인물분야').signature())
         e.require(all('negative_removal' not in {c['effect_review']['primary'],*c['effect_review'].get('secondary',[])} for c in out['choices']),'부정치 해소는 사용자 지정 특별사건만')
     if slot.get('diplomacy_selection'):
         e.require('diplomacy_selection' not in out or out['diplomacy_selection']==slot['diplomacy_selection'],'외교 후보·상대국 변경 금지')

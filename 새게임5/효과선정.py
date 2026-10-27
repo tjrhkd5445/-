@@ -90,7 +90,7 @@ def validate_choice(choice,event):
         spec=choice.get('project_spec',{});item=spec.get('facility_capacity',{})
         require(choice['mode']=='project' and spec.get('project_type')=='construction','시설은 장기 구축형 필요')
         require(bool(choice['growth_targets']) and len(choice['growth_targets'])==1,'시설은 직접 성장 대상 하나 필요')
-        require(item.get('kind')=='facility' and item.get('country')=='조선' and type(item.get('field_id')) is int and 1<=item['field_id']<=32 and type(item.get('modifier')) is int and item['modifier']>0 and nonempty(item.get('name')) and nonempty(item.get('field_name')),'시설 귀속 역량·양수 보정·이름 사전 공개 필요')
+        require(item.get('kind')=='facility' and item.get('country')=='조선' and type(item.get('field_id')) is int and (1<=item['field_id']<=32 or 101<=item['field_id']<=143) and type(item.get('modifier')) is int and item['modifier']>0 and nonempty(item.get('name')) and nonempty(item.get('field_name')),'시설 귀속 역량·양수 보정·이름 사전 공개 필요')
         require(all(nonempty(spec.get(k)) for k in ('facility_location','facility_scale','facility_technology','facility_operation')),'시설 입지·규모·기술·운영비와 운영 조건 공개 필요')
         require(not any(e['kind'] in ('cash','finance_rule') for e in effects) and 'public_facility' not in spec,'시설 기본 효과는 역량+성장이며 수익 중복 지급 금지')
         present.discard('growth');present.add('facility')
