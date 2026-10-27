@@ -120,6 +120,7 @@ def resolve(state,event_id,choice_number,extra_budget,royal,e):
             'auto_start_quarter':s['quarter_index']+delay,'completion_dc':c['project_spec']['completion_dc'],
             'completion_bonus':capacity_bonus,'start_grade':grade,'rules_hash':event['rules_hash']}
         s['projects'][pid]=p;changes=[]
+        e.dependency('군사자산').reserve(s,p,e)
         if delay:changes.append({'label':'착수 지연·재판정 없음','due':p['auto_start_quarter']})
         else:start(s,p,e);changes.append({'label':'장기 착수','project_id':pid,'paid':p['paid'],'duration':p['duration'],'due':p['due']})
         e.register_component(s,c,grade,event_id,changes)

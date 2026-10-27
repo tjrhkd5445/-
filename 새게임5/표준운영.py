@@ -122,6 +122,7 @@ def refresh_views(s):
 
 
 def valid_state(s):
+    dependency('군사자산').validate_state(s)
     require(type(s['quarter_index']) is int and s['quarter_index']>=0,'분기 오류')
     FINANCE.FACILITY.validate_registry(s.get('public_facilities',{}))
     require(s['phase'] in ('ready','open'),'단계 오류')
@@ -366,6 +367,7 @@ def begin_quarter(state):
             fiscal=s.get('fiscal_policy',{})
             gross=FINANCE.annual_tax(nodes,capacity_multiplier=fiscal.get('capacity_multiplier',1),base_multiplier=fiscal.get('base_multiplier',1))
             cost=FINANCE.annual_upkeep(s['army']['personnel'],s['ships'],totals(s['countries']['조선'])['행정'],civil_multiplier=fiscal.get('civil_multiplier',1))
+            cost+=dependency('군사자산').aircraft_upkeep(s)
             facility=FINANCE.public_facility_settlement(s.get('public_facilities',{}),q)
             facility_income=facility['total'];net=gross+facility_income-cost
             before=num(s['cash']);after=before+net
@@ -594,6 +596,7 @@ def validate_direct(s,e):
 
 def validate_choice(s,c,event):
     dependency('효과선정').validate_choice(c,event)
+    dependency('군사자산').validate(s,c,SimpleNamespace(**globals()))
     p=person(s,c['proposer_id'])
     require(text(c.get('policy_id')),'정책/시설 고유ID 누락')
     comp=c['component_spec']
@@ -998,6 +1001,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             s['projects'][ident]={'id':ident,'source_event':event_id,'title':actual['title'],'choice':stored_choice,'reporter_id':actual['proposer_id'],
                 'started':s['quarter_index'],'due':s['quarter_index']+duration,'status':'active','paid':cost,'duration':duration,
                 'completion_dc':spec['completion_dc'],'completion_bonus':completion_bonus,'start_grade':outcome,'rules_hash':event['rules_hash']}
+            dependency('군사자산').reserve(s,s['projects'][ident],SimpleNamespace(**globals()))
             if spec.get('facility_capacity'):
                 item=copy.deepcopy(spec['facility_capacity']);item['id']=ident+':facility-capacity'
                 s.setdefault('facility_modifier_reservations',[]).append({'project_id':ident,'status':'pending','modifier':item})
@@ -1135,6 +1139,7 @@ def finish_delayed_projects(s):
             require(effect['kind'] not in ('cash','attitude'),'자동 준공 추가 비용/보상 금지')
             change_direct(s,effect,changes,deferred)
         p['status']='completed';p['completed_quarter']=s['quarter_index']
+        dependency('군사자산').deliver(s,p,p['completion_grade'],changes,automatic=True)
         activate_facility_modifiers(s,pid,changes)
         s['results'].append({'id':pid+':automatic','project_id':pid,'kind':'completion',
             'quarter':s['quarter_index'],'reporter_id':p['reporter_id'],'title':p['title'],
@@ -1207,6 +1212,7 @@ def complete_project(state,project_id,*,condition_met,reason):
             if c['growth_targets']:s['opportunities'].append({'opportunity_id':project_id+':completion','quarter':s['quarter_index'],'grade':outcome,'stage':'completion','targets':copy.deepcopy(c['growth_targets'])})
             p['auto_complete_quarter']=s['quarter_index']+COMPLETION_DELAYS[outcome]
             changes.append({'label':'준공 지연·성장률 없음','due':p['auto_complete_quarter']})
+        if p['status']=='completed':dependency('군사자산').deliver(s,p,outcome,changes)
         activate_facility_modifiers(s,project_id,changes)
         s['results'].append({'id':project_id,'kind':'completion','quarter':s['quarter_index'],'reporter_id':p['reporter_id'],'title':p['title'],
                              'speech':c['project_spec']['result_speech'][outcome],'grade':outcome,'die':d,'bonus':bonus,'dc':p['completion_dc'],
