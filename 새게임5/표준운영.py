@@ -693,14 +693,15 @@ def disclose_choice(s,c):
             low=num(reward['base'])+(num(reward['step']) if reward['die'] else 0)
             high=num(reward['base'])+num(reward['step'])*reward['die']
             bounds.append((low,high))
-        if outcome in SUCCESS:
+        growth_grade,growth_sign=dependency('효과선정').completion_growth(c,outcome)
+        if growth_grade in SUCCESS:
             lo=min(x for x,y in bounds)*num(c['extra_burden'])*economy_multiplier(c);hi=max(y for x,y in bounds)*num(c['extra_burden'])*economy_multiplier(c)
         else:lo=hi=Decimal(1)
         growth=[]
         for t in c['growth_targets']:
-            value=num(GROWTH.CENTRAL_RULE['grade_annual_pp'][outcome] if t['scope']=='central' else GROWTH.RULE['fields'][t['score']][outcome])
+            value=num(GROWTH.CENTRAL_RULE['grade_annual_pp'][growth_grade] if t['scope']=='central' else GROWTH.RULE['fields'][t['score']][growth_grade])
             if c['mode']=='project' and c['project_spec'].get('project_type')=='construction' and outcome not in SUCCESS:value=Decimal(0)
-            low,high=value*lo,value*hi
+            low,high=sorted((value*lo*growth_sign,value*hi*growth_sign))
             node='중앙' if t['scope']=='central' else s['countries'][t['country']]['nodes'][t['node_id']]['name']
             growth.append(t['country']+' '+node+' '+t['score']+' '+GROWTH.format_score(low,change=True)+(('~'+GROWTH.format_score(high,change=True)) if low!=high else '')+'%p')
         if c['mode']=='project':
@@ -980,21 +981,23 @@ def change_direct(s,e,changes,deferred):
 
 def apply_growth(s,choice,result_grade,key,changes,deferred):
     targets=choice['growth_targets']
-    applicable=targets
+    growth_grade,growth_sign=dependency('효과선정').completion_growth(choice,result_grade)
+    applicable=targets if growth_sign else []
     if choice['mode']=='project':
         duration=int(choice.get('reward_duration',num(choice['project_spec']['duration']['base'])))
         kind='장기1~3' if duration<=3 else '장기4~6' if duration<=6 else '장기7이상'
     else:kind=choice['reward_kind']
     die=None
-    if applicable and result_grade in SUCCESS:
+    if applicable and growth_grade in SUCCESS:
         sides=GROWTH.RULE['reward_multipliers'][kind]['die']
         if sides:die=roll(s,key+':reward',sides)
     for t in applicable:
         target(s,t)
-        effect=GROWTH.make_effect(choice['policy_id'],t.get('node_id'),t['score'],result_grade,s['quarter_index'],
+        effect=GROWTH.make_effect(choice['policy_id'],t.get('node_id'),t['score'],growth_grade,s['quarter_index'],
                                   reward_kind=kind,die_result=die,extra_burden=choice['extra_burden'])
-        if result_grade in SUCCESS:
+        if growth_grade in SUCCESS:
             effect['annual_pp']=str(num(effect['annual_pp'])*economy_multiplier(choice))
+        effect['annual_pp']=str(num(effect['annual_pp'])*growth_sign)
         effect['country']=t['country']
         if num(effect['annual_pp'])!=0:
             existing=[e for e in s['effects'] if (e['country'],e['node_id'],e['field'],e['source_id'])==(t['country'],t.get('node_id'),t['score'],choice['policy_id']) and e['end']>effect['start']]
