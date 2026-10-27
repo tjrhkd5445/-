@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 274,
+  "revision": 283,
   "quarter_index": 12,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -6109,6 +6109,363 @@
         "applied_capacity_field_ids": []
       },
       "disclosure_hash": "40658de8cfe041c74b41ddc01b2cddd265b97a74fcc11539751d46056293e62c"
+    },
+    "1839q1-special-ledger-discussion": {
+      "id": "1839q1-special-ledger-discussion",
+      "slot_id": "q12-special-ledger-reality-discrepancy-discussion",
+      "title": "특별 · 장부의 누락·현실 불일치 해소 논의",
+      "speech": "장부에 빠진 대목이나 오래된 기재가 있으면 실제 사정과 맞지 않아 징세와 업무 배정에 혼선이 생기옵니다. 기존 장부를 무엇과 대조하고, 주민의 설명과 정정 내용을 어떻게 확인하여 반영할지 대신들과 의논해 주시옵소서.",
+      "field_ids": [
+        13,
+        1,
+        14
+      ],
+      "type": "policy_competition",
+      "type_reason": "장부 대조·정정 방법을 논의하는 정책사건이며 사전 확정된 실제 저지 세력은 없다.",
+      "stakeholder_review": [
+        {
+          "actor": "통계국·내무부·재정부·감사원",
+          "interest": "장부 정확성과 본업의 지속",
+          "demand": "대조 기준과 업무·경비 분담을 명확히 할 것",
+          "action": "총리대신의 조율 아래 공동 조사와 정정 절차를 논의한다"
+        }
+      ],
+      "reporter_id": "person-00-prime-minister-1",
+      "free_action": true,
+      "free_action_version": 2,
+      "difficulty": "다소어려움",
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-00-prime-minister-1",
+          "title": "부처 공동 장부 대조·정정과 독립 감사",
+          "speech": "신이 각 부의 일정을 조율하고 통계국이 대조 기준을 맡겠사옵니다. 현지 자료와 주민의 설명, 납부 증빙을 함께 살피고 정정 근거를 남기며 중앙 관청도 감사에서 제외하지 않겠사옵니다.",
+          "expected_effect": "완료 성공 이상에 장부의 누락·현실 불일치 −1 제거. 착수만으로 제거하지 않음.",
+          "response": {
+            "action": "일부 고을·항목에서 장부를 실물·납부 증빙·주민 설명과 대조하고 정정 전후와 근거를 보존하며 독립 감사한다",
+            "burden": "총리대신이 부처 일정·업무·경비를 조율하고 각 부가 담당자와 자료를 분담한다",
+            "observable_result": "시범 대조·정정 기록, 미확인 사항 목록과 독립 재확인 결과"
+          },
+          "policy_id": "1839q1-special-ledger-discussion-integrated-1",
+          "mode": "project",
+          "cash_cost": "4.00",
+          "cost_profile": "통합사업",
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "관련 기관의 시범 장부 정비를 통합하며 별도 시설·신규 채용 없이 조사·정정 업무의 집행비를 부담. 같은 목표의 성장 보상은 지급하지 않음.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "교육"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "capacity_reviews": [
+              {
+                "field_id": 14,
+                "request_id": "1839q1-special-ledger-discussion-integrated-1-capacity-14",
+                "applies": true,
+                "reason": "주민과 현지 담당자의 설명·이의를 수렴한다"
+              },
+              {
+                "field_id": 7,
+                "request_id": "1839q1-special-ledger-discussion-integrated-1-capacity-7",
+                "applies": true,
+                "reason": "대조·정정 기준과 담당 책임을 교육한다"
+              },
+              {
+                "field_id": 3,
+                "request_id": "1839q1-special-ledger-discussion-integrated-1-capacity-3",
+                "applies": true,
+                "reason": "중앙·지방 기록과 확인 책임을 독립 점검한다"
+              }
+            ],
+            "policy_id": "1839q1-special-ledger-discussion-integrated-1"
+          },
+          "growth_targets": [],
+          "execution_by_grade": {
+            "초실패": "none",
+            "대실패": "none",
+            "실패": "none",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 13,
+            "success_name": "공동 장부 대조·정정 경험",
+            "failure_name": "공동 장부 대조·정정의 혼선",
+            "success_category": "experience",
+            "failure_category": "experience"
+          },
+          "effect_review": {
+            "primary": "negative_removal",
+            "direct_result": "장부 누락·실제 사정 불일치의 검증된 해소",
+            "reason": "자료 대조·정정과 독립 재검증을 통해 지정 부정 구성 해소",
+            "nonduplication": "기존 지역 정보 독점·재정 분산 해소 사업과 목표를 구분하고 성장·파벌 보상을 추가하지 않음",
+            "version": 1
+          },
+          "project_spec": {
+            "project_type": "objective",
+            "cash": {
+              "min": "3.00",
+              "base": "4.00",
+              "max": "6.00"
+            },
+            "duration": {
+              "min": 3,
+              "base": 4,
+              "max": 6
+            },
+            "completion_dc": 13,
+            "completion_difficulty": "다소어려움",
+            "completion_condition": "시범 범위의 장부와 실물·납부 증빙·주민 설명을 대조하고 정정 전후·근거·미확인 사항을 남기며 독립 재확인으로 누락·현실 불일치 해소를 검증한다. 정정과 형사 책임 판단은 분리한다.",
+            "completion_field_ids": [
+              13
+            ],
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-11",
+                  "delta": 0,
+                  "reason": "시범 장부의 대조·정정 기록과 독립 재검증으로 누락·현실 불일치가 해소되었음을 완료 때 확인"
+                }
+              ],
+              "대성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-11",
+                  "delta": 0,
+                  "reason": "시범 장부의 대조·정정 기록과 독립 재검증으로 누락·현실 불일치가 해소되었음을 완료 때 확인"
+                }
+              ],
+              "초성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-11",
+                  "delta": 0,
+                  "reason": "시범 장부의 대조·정정 기록과 독립 재검증으로 누락·현실 불일치가 해소되었음을 완료 때 확인"
+                }
+              ]
+            },
+            "result_speech": {
+              "초실패": "시범 장부의 정정과 독립 재확인 결과를 보고하옵니다.",
+              "대실패": "시범 장부의 정정과 독립 재확인 결과를 보고하옵니다.",
+              "실패": "시범 장부의 정정과 독립 재확인 결과를 보고하옵니다.",
+              "성공": "시범 장부의 정정과 독립 재확인 결과를 보고하옵니다.",
+              "대성공": "시범 장부의 정정과 독립 재확인 결과를 보고하옵니다.",
+              "초성공": "시범 장부의 정정과 독립 재확인 결과를 보고하옵니다."
+            }
+          },
+          "effect_selection_version": 1,
+          "economy_multiplier": "1.00",
+          "base_cash_cost": 4,
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-11 (성공 이상에만 제거·과거 판정 유지; 시범 장부의 대조·정정 기록과 독립 재검증으로 누락·현실 불일치가 해소되었음을 완료 때 확인)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "4.00",
+                "duration": 4
+              },
+              {
+                "grade": "대성공",
+                "growth": [],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-11 (성공 이상에만 제거·과거 판정 유지; 시범 장부의 대조·정정 기록과 독립 재검증으로 누락·현실 불일치가 해소되었음을 완료 때 확인)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "4.00",
+                "duration": 3
+              },
+              {
+                "grade": "초성공",
+                "growth": [],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-11 (성공 이상에만 제거·과거 판정 유지; 시범 장부의 대조·정정 기록과 독립 재검증으로 누락·현실 불일치가 해소되었음을 완료 때 확인)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "3.00",
+                "duration": 3
+              }
+            ],
+            "burden_reason": "관련 기관의 시범 장부 정비를 통합하며 별도 시설·신규 채용 없이 조사·정정 업무의 집행비를 부담. 같은 목표의 성장 보상은 지급하지 않음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": []
+          }
+        }
+      ],
+      "result_speech": {
+        "초실패": "장부 정비의 준비를 마치지 못하여 이번에는 착수하지 못하였사옵니다.",
+        "대실패": "장부 정비의 준비를 마치지 못하여 이번에는 착수하지 못하였사옵니다.",
+        "실패": "장부 정비의 준비를 마치지 못하여 이번에는 착수하지 못하였사옵니다.",
+        "성공": "각 부의 업무와 대조 기준을 정하여 장부 정비에 착수하였사옵니다.",
+        "대성공": "각 부의 업무와 대조 기준을 정하여 장부 정비에 착수하였사옵니다.",
+        "초성공": "각 부의 업무와 대조 기준을 정하여 장부 정비에 착수하였사옵니다."
+      },
+      "situation": {
+        "problem": "장부에 빠진 대목이나 오래된 기재가 있으면 실제 사정과 맞지 않아 징세와 업무 배정에 혼선이 생기옵니다. 기존 장부를 무엇과 대조하고, 주민의 설명과 정정 내용을 어떻게 확인하여 반영할지 대신들과 의논해 주시옵소서.",
+        "context_basis": "사용자 요청 장부 불일치 해소 논의와 역할극에서 합의한 부처 분담",
+        "fact_status": "구체 위법·유죄를 전제하지 않는 정비안",
+        "stakes": "자료 정확성·주민 소명·징수와 출납의 지속",
+        "stakeholders": [
+          {
+            "actor": "통계국·내무부·재정부·감사원",
+            "interest": "장부 정확성과 본업의 지속",
+            "demand": "대조 기준과 업무·경비 분담을 명확히 할 것",
+            "action": "총리대신의 조율 아래 공동 조사와 정정 절차를 논의한다"
+          }
+        ]
+      },
+      "situation_hash": "b3bf23dfa5e7b4600a11b6f477ad43915bca9d867bb69f77e6e26944b03858ae",
+      "free_action_origin": {
+        "type": "policy_competition",
+        "opponent": null
+      },
+      "effect_selection_version": 1,
+      "numbered_policy": {
+        "version": 1,
+        "nonopposed_dc": {
+          "매우쉬움": 13,
+          "쉬움": 15,
+          "보통": 17,
+          "다소어려움": 18,
+          "어려움": 19,
+          "매우어려움": 20,
+          "극한": 21
+        },
+        "selection": "1번 비대항, 2·3번은 1번과 대항",
+        "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+        "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+        "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
+      },
+      "quarter": 12,
+      "status": "resolved",
+      "type_validation_version": 2,
+      "dialogue_validation_version": 1,
+      "rules_hash": "2e2c5bcc0e3e67d40eb9a060e0a906ea4352e384d0c512bd1caf98d105a9a5f6",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "조선 행정": 5,
+            "조선 교육": 2,
+            "풍양조씨파": 2,
+            "통계·정책평가 역량": 0,
+            "공공협의·의견수렴 역량": 2,
+            "교육·인력양성 역량": 2,
+            "공공감사·청렴 역량": -1
+          },
+          "excluded": [],
+          "total": 12,
+          "source_field_id": 13,
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-02",
+            "joseon1836-modifier-11"
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-02",
+            "joseon1836-modifier-11"
+          ],
+          "applied_capacity_field_ids": [
+            3,
+            7,
+            13,
+            14
+          ]
+        }
+      },
+      "completion_bonuses": {
+        "1": {
+          "parts": {
+            "통계·정책평가 역량": 0,
+            "공공협의·의견수렴 역량": 2,
+            "교육·인력양성 역량": 2,
+            "공공감사·청렴 역량": -1
+          },
+          "excluded": [],
+          "total": 3,
+          "source_field_id": 13,
+          "applied_capacity_field_ids": [
+            3,
+            7,
+            13,
+            14
+          ],
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "start-capacities"
+        }
+      },
+      "baseline_bonus": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 교육": 2,
+          "풍양조씨파": 2,
+          "통계·정책평가 역량": 0
+        },
+        "excluded": [],
+        "total": 9,
+        "source_field_id": 13,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-02",
+          "joseon1836-modifier-11"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-02",
+          "joseon1836-modifier-11"
+        ],
+        "applied_capacity_field_ids": [
+          13
+        ]
+      },
+      "disclosure_hash": "8c4e8f64bdd6da1ed7ca909797703b592f0de1e5c3132dbc8de860d104f66eb3"
     }
   },
   "schedule": [
@@ -6526,6 +6883,12 @@
           "node_id": "joseon-node-01"
         }
       ]
+    },
+    {
+      "event_id": "1839q1-special-ledger-discussion",
+      "quarter": 12,
+      "stage": "start",
+      "targets": []
     }
   ],
   "draws": {
@@ -6592,6 +6955,10 @@
     "1839q1-event-4:actual_opponent": {
       "sides": 10,
       "value": 1
+    },
+    "1839q1-special-ledger-discussion:choice:1": {
+      "sides": 10,
+      "value": 3
     }
   },
   "transactions": [
@@ -6704,6 +7071,51 @@
       "id": "activate-population-calculation",
       "quarter": 12,
       "revision": 274
+    },
+    {
+      "id": "prepare-free-action:1839q1-special-ledger-discussion",
+      "quarter": 12,
+      "revision": 275
+    },
+    {
+      "id": "player-capacity-request:1839q1-special-ledger-discussion-integrated-1-capacity-14",
+      "quarter": 12,
+      "revision": 276
+    },
+    {
+      "id": "player-capacity-request:1839q1-special-ledger-discussion-integrated-1-capacity-7",
+      "quarter": 12,
+      "revision": 277
+    },
+    {
+      "id": "player-capacity-request:1839q1-special-ledger-discussion-integrated-1-capacity-3",
+      "quarter": 12,
+      "revision": 278
+    },
+    {
+      "id": "prepare-policy:1839q1-special-ledger-discussion",
+      "quarter": 12,
+      "revision": 279
+    },
+    {
+      "id": "publish:1839q1-special-ledger-discussion",
+      "quarter": 12,
+      "revision": 280
+    },
+    {
+      "id": "authorize-project-overdraft:1839q1-special-ledger-discussion",
+      "quarter": 12,
+      "revision": 281
+    },
+    {
+      "id": "resolve:1839q1-special-ledger-discussion",
+      "quarter": 12,
+      "revision": 282
+    },
+    {
+      "id": "report-selection:ledger-special",
+      "quarter": 12,
+      "revision": 283
     }
   ],
   "settlements": [
@@ -14254,6 +14666,68 @@
         }
       ],
       "deferred": []
+    },
+    {
+      "id": "1839q1-special-ledger-discussion",
+      "kind": "event",
+      "quarter": 12,
+      "reporter_id": "person-00-prime-minister-1",
+      "title": "특별 · 장부의 누락·현실 불일치 해소 논의",
+      "speech": "장부 정비의 준비를 마치지 못하여 이번에는 착수하지 못하였사옵니다.",
+      "choice": 1,
+      "adopted": null,
+      "grade": "실패",
+      "player_die": 3,
+      "player_bonus": 12,
+      "player_final": 15,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": 18,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": -3,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 교육": 2,
+          "풍양조씨파": 2,
+          "통계·정책평가 역량": 0,
+          "공공협의·의견수렴 역량": 2,
+          "교육·인력양성 역량": 2,
+          "공공감사·청렴 역량": -1
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": 13,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-02",
+          "joseon1836-modifier-11"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-02",
+          "joseon1836-modifier-11"
+        ],
+        "applied_capacity_field_ids": [
+          3,
+          7,
+          13,
+          14
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-0.46976663315625",
+      "cash_after": "-0.46976663315625",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [],
+      "deferred": [
+        {
+          "kind": "사업집행",
+          "reason": "공개한 미착수/미집행 조건"
+        }
+      ]
     }
   ],
   "quarter_opening": {
@@ -16618,6 +17092,30 @@
       "field_id": 7,
       "player_text": "중: 1 왕권보정 산업·자원·에너지역량으로 수리| 공공협의·의견수렴역량으로 기록 대조. 교육·인력양성으로 책임 교육.",
       "quarter": 12
+    },
+    {
+      "id": "1839q1-special-ledger-discussion-integrated-1-capacity-14",
+      "policy_id": "1839q1-special-ledger-discussion-integrated-1",
+      "country": "조선",
+      "field_id": 14,
+      "player_text": "좋아 이걸 선택지로 만들어주고 보정치들도 추가해줘. — 공개 초안의 교육·협의·감사 역량 반영",
+      "quarter": 12
+    },
+    {
+      "id": "1839q1-special-ledger-discussion-integrated-1-capacity-7",
+      "policy_id": "1839q1-special-ledger-discussion-integrated-1",
+      "country": "조선",
+      "field_id": 7,
+      "player_text": "좋아 이걸 선택지로 만들어주고 보정치들도 추가해줘. — 공개 초안의 교육·협의·감사 역량 반영",
+      "quarter": 12
+    },
+    {
+      "id": "1839q1-special-ledger-discussion-integrated-1-capacity-3",
+      "policy_id": "1839q1-special-ledger-discussion-integrated-1",
+      "country": "조선",
+      "field_id": 3,
+      "player_text": "좋아 이걸 선택지로 만들어주고 보정치들도 추가해줘. — 공개 초안의 교육·협의·감사 역량 반영",
+      "quarter": 12
     }
   ],
   "opportunity_counts": {
@@ -17345,30 +17843,7 @@
       "quarter": 6
     }
   ],
-  "event_drafts": [
-    {
-      "id": "1839q1-special-ledger-discussion",
-      "quarter": 12,
-      "slot_id": "q12-special-ledger-reality-discrepancy-discussion",
-      "title": "특별 · 장부의 누락·현실 불일치 해소 논의",
-      "reporter_id": "person-10-statistics-director-11",
-      "status": "awaiting_player_free_action",
-      "choices": [],
-      "speech": "장부에 빠진 대목이나 오래된 기재가 있으면 실제 사정과 맞지 않아 징세와 업무 배정에 혼선이 생기옵니다. 기존 장부를 무엇과 대조하고, 주민의 설명과 정정 내용을 어떻게 확인하여 반영할지 대신들과 의논해 주시옵소서.",
-      "opponent_name": "미확정 — 대신들과 논의 후 실제 이해관계와 대응 행동을 확인",
-      "field_ids": [
-        13,
-        1,
-        14
-      ],
-      "target_modifier_id": "joseon1836-modifier-11",
-      "player_text": "다음턴 특별 사건으로 장부의 누락·현실 불일치를 제거하는 논의. 이전 요청에 따라 선택지 없이 역할극 대기.",
-      "discussion_constraints": [
-        "선택지·집행안·비용·기간·보정·유형·상대 행동은 논의 전 미확정",
-        "장부의 누락·현실 불일치 −1은 실제 해소 전 유지. 징수 제약·다른 장부 보정과 같은 문제의 중복 계산 금지"
-      ]
-    }
-  ],
+  "event_drafts": [],
   "project_types_version": 1,
   "public_facilities": {
     "facility:한성대공방": {
@@ -25487,10 +25962,7 @@
     }
   ],
   "report_result_ids": [
-    "1839q1-event-1",
-    "1839q1-event-2",
-    "1839q1-event-3",
-    "1839q1-event-4"
+    "1839q1-special-ledger-discussion"
   ],
   "population_tracking": {
     "version": 1,
@@ -25528,5 +26000,40 @@
     "settled_years": [],
     "service_by_node": {},
     "reservations": {}
+  },
+  "free_action_migrations": [
+    {
+      "previous": {
+        "id": "1839q1-special-ledger-discussion",
+        "quarter": 12,
+        "slot_id": "q12-special-ledger-reality-discrepancy-discussion",
+        "title": "특별 · 장부의 누락·현실 불일치 해소 논의",
+        "reporter_id": "person-10-statistics-director-11",
+        "status": "awaiting_player_free_action",
+        "choices": [],
+        "speech": "장부에 빠진 대목이나 오래된 기재가 있으면 실제 사정과 맞지 않아 징세와 업무 배정에 혼선이 생기옵니다. 기존 장부를 무엇과 대조하고, 주민의 설명과 정정 내용을 어떻게 확인하여 반영할지 대신들과 의논해 주시옵소서.",
+        "opponent_name": "미확정 — 대신들과 논의 후 실제 이해관계와 대응 행동을 확인",
+        "field_ids": [
+          13,
+          1,
+          14
+        ],
+        "target_modifier_id": "joseon1836-modifier-11",
+        "player_text": "다음턴 특별 사건으로 장부의 누락·현실 불일치를 제거하는 논의. 이전 요청에 따라 선택지 없이 역할극 대기.",
+        "discussion_constraints": [
+          "선택지·집행안·비용·기간·보정·유형·상대 행동은 논의 전 미확정",
+          "장부의 누락·현실 불일치 −1은 실제 해소 전 유지. 징수 제약·다른 장부 보정과 같은 문제의 중복 계산 금지"
+        ]
+      },
+      "player_text": "특별 사건 판정해 줄래. 자동으로 선택지 1 선택이겠지? / 선택지 없이 시작한 자유행동 완성안은 1번이며 정책경쟁형은 비대항으로 처리한다는 사용자 확정에 따라 기존 미확정 초안을 정리한다.",
+      "type": "policy_competition"
+    }
+  ],
+  "original_project_overdrafts": {
+    "1839q1-special-ledger-discussion": {
+      "choice": 1,
+      "cost_limit": "4",
+      "player_text": "사업비 4도 현금이 음수가 되도록 지출해서 진행할까? — 사용자: 그래"
+    }
   }
 }

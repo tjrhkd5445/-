@@ -719,6 +719,11 @@ def prepare_free_action(state,event):
     """선택지 없는 최초 공개. 유형과 실제 상대를 고정한다."""
     def action(s):
         require(s['phase']=='open','열린 분기에서만 초안 작성 가능')
+        if event.get('replace_untyped_draft'):
+            prior=next((d for d in s.get('event_drafts',[]) if d['id']==event['id']),None)
+            require(prior is not None and not prior.get('type') and not prior.get('choices') and prior['slot_id']==event['slot_id'] and text(event.get('migration_player_text')),'유형 미확정·선택지 없는 기존 초안과 명시 요청만 이관 가능')
+            s.setdefault('free_action_migrations',[]).append({'previous':copy.deepcopy(prior),'player_text':event['migration_player_text'],'type':event['type']})
+            s['event_drafts'].remove(prior)
         require(event['id'] not in s['events'] and not any(d['id']==event['id'] for d in s.get('event_drafts',[])),'초안/사건ID 중복')
         slot=next((r for r in s['schedule'] if r['id']==event['slot_id']),None)
         require(slot is not None and slot.get('kind')=='special','자유행동 특별 슬롯 필요')
@@ -1025,6 +1030,19 @@ def unselected_competition_bonus(bonus):
     return result
 
 
+def authorize_project_overdraft(state,payload):
+    """사용자가 특정 선택 장기사업에 명시한 사업비 한도만 허용한다."""
+    def action(s):
+        event=s['events'][payload['event_id']]
+        require(s['phase']=='open' and event['status']=='published','미판정 공개 사건만 승인 가능')
+        choice=next(c for c in event['choices'] if c['number']==payload['choice'])
+        require(choice['mode']=='project' and text(payload.get('player_text')),'장기사업과 사용자 명시 승인 원문 필요')
+        limit=num(payload['cost_limit'],True)
+        require(limit>0,'적자 허용 사업비 한도는 양수')
+        s.setdefault('original_project_overdrafts',{})[event['id']]={'choice':choice['number'],'cost_limit':limit,'player_text':payload['player_text']}
+    return atomic(state,'authorize-project-overdraft:'+payload['event_id'],action)
+
+
 def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
     if state['events'].get(event_id,{}).get('type')=='project_start':return dependency('장기착수').resolve(state,event_id,choice_number,extra_budget,royal,SimpleNamespace(**globals()))
     def action(s):
@@ -1051,8 +1069,13 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
         authorization=s.get('policy_competition_overdrafts',{}).get(event_id)
         allow_opponent_deficit=bool(authorization and event['type']=='policy_competition' and authorization.get('choice')==choice_number and text(authorization.get('player_text')))
         if numbered and not nonopposed:allow_opponent_deficit=True
-        allow_original_deficit=False
-        if allow_opponent_deficit:
+        project_auth=s.get('original_project_overdrafts',{}).get(event_id)
+        allowed_project_cost=max((project_terms(original,g)[0] for g in GRADES if original['execution_by_grade'][g]=='choice'),default=Decimal(0)) if original['mode']=='project' else Decimal(0)
+        allow_project_deficit=bool(project_auth and project_auth.get('choice')==choice_number and text(project_auth.get('player_text')) and original['mode']=='project' and extra_budget==0 and allowed_project_cost<=num(project_auth['cost_limit']))
+        allow_original_deficit=allow_project_deficit
+        if allow_project_deficit:
+            require(not any(e['kind']=='cash' and num(e['delta'])<0 for effects in original['effects_by_grade'].values() for e in effects),'승인 사업비 외 현금 손실 별도 승인 필요')
+        elif allow_opponent_deficit:
             own_cost=max(project_terms(original,g)[0] for g in GRADES) if original['mode']=='project' else num(original['cash_cost'])*participants(original)
             allow_original_deficit=bool((authorization or {}).get('allow_original_cost') is True and original['mode']=='immediate' and budget_cost==0 and num(authorization.get('original_cost_limit',0),True)>=own_cost)
             required_cost=worst if numbered else own_cost
@@ -1098,7 +1121,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
         elif actual['mode']=='project':
             cost,duration=project_terms(actual,outcome)
             s['cash']=num(s['cash'])-cost
-            require(num(s['cash'])>=0 or (allow_opponent_deficit and execution=='winner'),'장기 착수비 부족')
+            require(num(s['cash'])>=0 or (allow_opponent_deficit and execution=='winner') or (allow_project_deficit and execution=='choice' and cost<=num(project_auth['cost_limit'])),'장기 착수비 부족')
             for e in actual['effects_by_grade'][outcome]:change_direct(s,e,changes,deferred)
             spec=actual['project_spec']
             require(spec.get('project_type') in PROJECT_TYPES,'장기사업 유형 지정·재공개 필요')
@@ -1401,7 +1424,7 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int);parser.add_argument('--country',default='조선')
     args=parser.parse_args();p=safe_path(args.state)
@@ -1447,6 +1470,7 @@ def main():
             elif args.command=='defer-free-action':state=defer_free_action(state,payload)
             elif args.command=='prepare-policy':state=prepare_policy(state,payload)
             elif args.command=='prepare-opposition':state=prepare_opposition(state,payload)
+            elif args.command=='authorize-project-overdraft':state=authorize_project_overdraft(state,payload)
             elif args.command=='resolve':state=resolve_event(state,args.event,args.choice,extra_budget=args.extra_budget,royal=args.royal)
             elif args.command=='complete':state=complete_project(state,args.project,**payload)
             elif args.command=='close':state=close_quarter(state)

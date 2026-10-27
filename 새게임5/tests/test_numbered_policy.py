@@ -33,6 +33,8 @@ class NumberedPolicyTests(unittest.TestCase):
         r=out['results'][-1]
         self.assertEqual(len(calls),1);self.assertEqual(r['dc'],17)
         self.assertIsNone(r['opponent']);self.assertEqual(r['opponents'],[])
+        inspected=self.e.dependency('운영조회').result_view(out,self.event['id'])
+        self.assertIsNone(inspected['result']['opponent_bonuses'])
         self.assertEqual(out['factions'],s['factions'])
         self.assertIn('DC 17',self.r.result_block(r,out))
         self.assertNotIn('상대 보정:',self.r.result_block(r,out))
@@ -209,5 +211,35 @@ class NumberedPolicyTests(unittest.TestCase):
         out=self.e.defer_free_action(state,{'id':self.event['id'],'action':'cancel','player_text':'특별사건 취소'})
         out['schedule'] += [{'id':'ordinary-'+str(i),'kind':'regional' if i<3 else 'central'} for i in range(4)]
         self.assertEqual(self.e.SPECIAL.expected_slots(out),4)
+
+    def test_explicit_project_overdraft_is_scoped_and_failure_spends_nothing(self):
+        choice=fixture.event_payload(self.s,self.s['schedule'][0],project=True,cost=4)['choices'][0]
+        choice['effect_review']=self.event['choices'][0]['effect_review']
+        self.event.update(free_action=True,choices=[choice],difficulty='보통')
+        self.s['cash']=0;published=self.publish()
+        with patch.object(self.e,'roll',side_effect=AssertionError('must not roll')):
+            with self.assertRaises(ValueError):self.e.resolve_event(published,self.event['id'],1)
+        authorized=self.e.authorize_project_overdraft(published,{'event_id':self.event['id'],'choice':1,'cost_limit':4,'player_text':'이번 장기사업비 4 적자 허용'})
+        with patch.object(self.e,'roll',return_value=10):out=self.e.resolve_event(authorized,self.event['id'],1)
+        self.assertLess(out['cash'],0);self.assertEqual(out['cash'],out['authorized_cash_floor'])
+        self.assertEqual(len(out['projects']),1)
+        with patch.object(self.e,'roll',side_effect=AssertionError('must not roll')):
+            with self.assertRaises(ValueError):self.e.resolve_event(authorized,self.event['id'],1,extra_budget=1)
+        limited=self.e.authorize_project_overdraft(published,{'event_id':self.event['id'],'choice':1,'cost_limit':1,'player_text':'한도1만'})
+        with patch.object(self.e,'roll',side_effect=AssertionError('must not roll')):
+            with self.assertRaises(ValueError):self.e.resolve_event(limited,self.event['id'],1)
+        with patch.object(self.e,'roll',return_value=1):failed=self.e.resolve_event(authorized,self.event['id'],1)
+        self.assertEqual(failed['cash'],0);self.assertEqual(failed['projects'],{})
+
+    def test_untyped_empty_draft_migration_preserves_original(self):
+        slot=self.s['schedule'][0];slot['kind']='special'
+        prior={'id':self.event['id'],'slot_id':slot['id'],'quarter':self.s['quarter_index'],'choices':[],'status':'awaiting_player_free_action','title':'기존 초안'}
+        self.s['event_drafts']=[prior]
+        draft=copy.deepcopy(self.event);draft.update(choices=[],replace_untyped_draft=True,migration_player_text='새 규정대로 기존 미확정 초안 판정 요청')
+        out=self.e.prepare_free_action(self.s,draft)
+        self.assertEqual(out['free_action_migrations'][0]['previous'],prior)
+        self.assertEqual(out['event_drafts'][0]['free_action_version'],2)
+        self.s['event_drafts'][0]['choices']=[{'number':1}]
+        with self.assertRaisesRegex(ValueError,'선택지 없는'):self.e.prepare_free_action(self.s,draft)
 
 if __name__=='__main__':unittest.main()
