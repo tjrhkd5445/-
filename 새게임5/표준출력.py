@@ -151,6 +151,8 @@ def event_block(s,event):
             spec=c['project_spec'];cost+=' · 기간 **'+str(spec['duration']['base'])+'분기** × 참여거점수'
             cost+=' · 완료: D20+착수 때 적용한 역량 합계 / 완료 DC **'+str(spec['completion_dc'])+'**'
             if event.get('numbered_policy'):cost+='<br>**완료조건:** '+esc(spec['completion_condition'])
+            for item in spec.get('completion_checklist',{}).get('items',[]):
+                cost+='<br>**완료 확인 '+esc(item['id'])+':** '+esc(item['condition'])+' · 필요 근거: '+esc(item['evidence_expected'])
         income=c.get('project_spec',{}).get('public_facility')
         if income:
             if 'base_construction_cost' in income:cost+=' · 민간분 포함 시설 기본 건설비 '+g.format_score(income['base_construction_cost'])
