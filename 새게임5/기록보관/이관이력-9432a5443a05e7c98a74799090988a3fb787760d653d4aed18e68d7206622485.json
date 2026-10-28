@@ -1,0 +1,696 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            106
+          ],
+          "applied_modifier_ids": [
+            "facility:한성대학당",
+            "joseon1836-modifier-03"
+          ],
+          "automatic_modifier_ids": [
+            "facility:한성대학당",
+            "joseon1836-modifier-03"
+          ],
+          "excluded": [],
+          "parts": {
+            "교육·인력양성 역량": 2,
+            "조선 교육": 2,
+            "조선 행정": 5,
+            "풍양조씨파": 2
+          },
+          "source_field_id": 106,
+          "total": 11
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              106
+            ],
+            "applied_modifier_ids": [
+              "facility:한성대학당",
+              "joseon1836-modifier-03"
+            ],
+            "automatic_modifier_ids": [
+              "facility:한성대학당",
+              "joseon1836-modifier-03"
+            ],
+            "excluded": [],
+            "parts": {
+              "교육·인력양성 역량": 2,
+              "조선 교육": 2,
+              "조선 행정": 5,
+              "풍양조씨파": 2
+            },
+            "source_field_id": 106,
+            "total": 11
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              101
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "국무조정 역량": 0,
+              "조선 민심": 4,
+              "조선 행정": 5,
+              "풍양조씨파": 2
+            },
+            "source_field_id": 101,
+            "total": 11
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              109
+            ],
+            "applied_modifier_ids": [
+              "1837q4-event-4:component"
+            ],
+            "automatic_modifier_ids": [
+              "1837q4-event-4:component"
+            ],
+            "excluded": [],
+            "parts": {
+              "궁정·의례·왕실사무 역량": 1,
+              "왕권파": 3,
+              "조선 교육": 2,
+              "조선 왕권": 1
+            },
+            "source_field_id": 109,
+            "total": 7
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "3",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "교육",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q14-slot-4-event-1"
+            },
+            "burden_reason": "공개한 사업비 이외 추가 희생 없음. 기존 인력·현재 기술 범위에서 실행.",
+            "cash_cost": "3.00",
+            "component_spec": {
+              "failure_name": "관청 실무교육 보조공간 조성의 혼선",
+              "field_id": 106,
+              "success_name": "관청 실무교육 보조공간 조성 경험"
+            },
+            "disclosure": {
+              "burden_reason": "공개한 사업비 이외 추가 희생 없음. 기존 인력·현재 기술 범위에서 실행. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 교육 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 교육 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 교육 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "3.00",
+                  "direct": [],
+                  "duration": 3,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 교육 +0.53~+0.60%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "3.00",
+                  "direct": [],
+                  "duration": 2,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 교육 +2.09~+2.39%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "2.00",
+                  "direct": [],
+                  "duration": 2,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 교육 +3.65~+4.18%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 교육 (한성 관청의 문서 실무교육을 위한 독립 보조공간 조성으로 교습 여건을 개선한다. 부지·공간관할 확인, 기존 대학당과의 시설 및 기능 중복 배제, 사용가능 검수를 장기 완료조건으로 삼으며 신규 교관이나 임용 확보를 성과로 인정하지 않는다.)",
+                "준공·가동 후 시설 역량 교육·인력양성 +1 · 한성의 관청 실무교육을 위한 소규모 부지·공간. 사용 관할과 기존 대학당 비중복은 착수 후 검증하며 특정 부지 소유권은 미확정. · 현재 담당자와 학습 인원이 함께 이용할 소규모 교습공간·기초 집기. 신규 교관 확보나 학교 정원 증설은 포함하지 않음. · 현재 가능한 목재·기와 등 소규모 건축과 문서 실무용 책상·보관집기. 미래 기술 도입 없음. · 운영: 기존 학부·관청 담당자가 사용 시각과 집기 관리를 맡는다. 운영비는 기존 관청 운영 범위의 분담으로 검증하며 별도 수익·국가 현금 지급을 가정하지 않음."
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "소규모 공공 교습공간 확충을 장기 구축하여 한성 교육 성장과 교육시설 역량 1을 제공한다.",
+              "nonduplication": "완공 대학당과 별개의 관청 실무교육 보조공간으로 관할·부지·사용 범위를 확인하고, 기존 대학당 시설 성과나 신규 인력 확보를 중복 계상하지 않는다.",
+              "primary": "facility",
+              "reason": "수업에 실제 사용할 별도 공간의 확보와 설비가 직접 산출물이므로 시설 확충이 핵심이며, 교육 개선은 완공 후 교습 여건에서 발생한다.",
+              "target": "소규모 공공 교습공간 확충",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "none",
+              "성공": "choice",
+              "실패": "none",
+              "초성공": "choice",
+              "초실패": "none"
+            },
+            "expected_effect": "한성 관청의 문서 실무교육을 위한 독립 보조공간 조성으로 교습 여건을 개선한다. 부지·공간관할 확인, 기존 대학당과의 시설 및 기능 중복 배제, 사용가능 검수를 장기 완료조건으로 삼으며 신규 교관이나 임용 확보를 성과로 인정하지 않는다.",
+            "expected_effect_short": "실제 준공 후 한성 교육 성장과 교육·인력양성 시설 역량 +1. 기존 대학당과 별개이며 새 교관·수료·임용·시설수익은 자동 생성하지 않음.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "한성 관청의 문서 실무교육을 위한 독립 보조공간 조성으로 교습 여건을 개선한다. 부지·공간관할 확인, 기존 대학당과의 시설 및 기능 중복 배제, 사용가능 검수를 장기 완료조건으로 삼으며 신규 교관이나 임용 확보를 성과로 인정하지 않는다.",
+                "scope": "node",
+                "score": "교육"
+              }
+            ],
+            "mode": "project",
+            "number": 1,
+            "policy_id": "q14-slot-4-event-1",
+            "project_spec": {
+              "cash": {
+                "base": "3.00",
+                "max": "4.00",
+                "min": "2.00"
+              },
+              "completion_checklist": {
+                "items": [
+                  {
+                    "condition": "부지·공간 사용 관할과 기존 대학당 비중복 확인",
+                    "evidence_expected": "관청의 공간 사용 승인·관할 확인과 기존 시설 대조 기록",
+                    "id": "jurisdiction"
+                  },
+                  {
+                    "condition": "소규모 교습공간과 기초 집기 마련·안전한 사용 가능 상태 인수",
+                    "evidence_expected": "현장 인수검수 기록과 사용 가능 상태 확인",
+                    "id": "usable-space"
+                  },
+                  {
+                    "condition": "기존 업무·교습의 사용시간과 집기 관리·운영 책임 확인",
+                    "evidence_expected": "관청·학부의 사용 일정 및 운영 분담 기록",
+                    "id": "operation"
+                  }
+                ],
+                "version": 1
+              },
+              "completion_condition": "한성 관청 실무교육 보조공간의 부지·사용 관할 및 기존 대학당과의 비중복을 확인하고, 현재 기술의 소규모 건축·집기와 안전한 교육 사용 가능 상태를 인수 검수한다. 교관·수료자·임용자의 확보는 포함하지 않는다.",
+              "completion_dc": 11,
+              "completion_difficulty": "보통",
+              "completion_effects_by_grade": {
+                "대성공": [],
+                "대실패": [],
+                "성공": [],
+                "실패": [],
+                "초성공": [],
+                "초실패": []
+              },
+              "completion_field_ids": [
+                106
+              ],
+              "duration": {
+                "base": 3,
+                "max": 5,
+                "min": 2
+              },
+              "facility_capacity": {
+                "country": "조선",
+                "field_id": 106,
+                "field_name": "교육·인력양성",
+                "kind": "facility",
+                "modifier": 1,
+                "name": "한성 관청 실무교육 보조공간"
+              },
+              "facility_location": "한성의 관청 실무교육을 위한 소규모 부지·공간. 사용 관할과 기존 대학당 비중복은 착수 후 검증하며 특정 부지 소유권은 미확정.",
+              "facility_operation": "기존 학부·관청 담당자가 사용 시각과 집기 관리를 맡는다. 운영비는 기존 관청 운영 범위의 분담으로 검증하며 별도 수익·국가 현금 지급을 가정하지 않음.",
+              "facility_scale": "현재 담당자와 학습 인원이 함께 이용할 소규모 교습공간·기초 집기. 신규 교관 확보나 학교 정원 증설은 포함하지 않음.",
+              "facility_technology": "현재 가능한 목재·기와 등 소규모 건축과 문서 실무용 책상·보관집기. 미래 기술 도입 없음.",
+              "project_type": "construction",
+              "result_speech": {
+                "대성공": "담당자들의 협조로 기대 이상의 성과를 거두었사옵니다.",
+                "대실패": "업무 조정에 큰 차질이 생겼사옵니다.",
+                "성공": "정한 절차에 따라 맡은 업무를 추진하였사옵니다.",
+                "실패": "준비와 협조가 부족하여 뜻한 성과를 거두지 못했사옵니다.",
+                "초성공": "현장과 관청의 협조가 두드러져 큰 성과를 거두었사옵니다.",
+                "초실패": "집행에 심각한 혼선이 생겨 뜻한 개선을 이루지 못했사옵니다."
+              }
+            },
+            "proposer_id": "person-05-education-minister-6",
+            "response": {
+              "action": "전하, 학부가 관청과 함께 사용할 수 있는 공간의 관할과 부지를 먼저 확인하고, 기존 대학당과 겹치지 않는 소규모 교습공간을 마련하겠사옵니다. 일상 업무와 분리하여 문서 실무를 익힐 자리를 갖추되, 공사와 설비에 재원과 시일이 들 것이옵니다. 공간의 사용 권한을 분명히 하고 실제 수업에 쓸 수 있는지 살핀 뒤 완공으로 삼겠사옵니다. 교관을 새로 얻었다고 여기지 않고 현재 담당자와 학습 인원이 쓸 수 있는 보조공간의 마련에 범위를 두겠사옵니다.",
+              "burden": "소규모 공간 조성비와 사용 관할 확인·인수 검수, 기존 대학당과 중복 배제",
+              "observable_result": "소규모 공공 교습공간 확충을 장기 구축하여 한성 교육 성장과 교육시설 역량 1을 제공한다."
+            },
+            "reward_kind": "유료즉시",
+            "speech": "전하, 학부가 관청과 함께 사용할 수 있는 공간의 관할과 부지를 먼저 확인하고, 기존 대학당과 겹치지 않는 소규모 교습공간을 마련하겠사옵니다. 일상 업무와 분리하여 문서 실무를 익힐 자리를 갖추되, 공사와 설비에 재원과 시일이 들 것이옵니다. 공간의 사용 권한을 분명히 하고 실제 수업에 쓸 수 있는지 살핀 뒤 완공으로 삼겠사옵니다. 교관을 새로 얻었다고 여기지 않고 현재 담당자와 학습 인원이 쓸 수 있는 보조공간의 마련에 범위를 두겠사옵니다.",
+            "title": "관청 실무교육 보조공간 조성"
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "행정",
+                "민심"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q14-slot-4-event-2"
+            },
+            "burden_reason": "공개한 사업비 이외 추가 희생 없음. 기존 인력·현재 기술 범위에서 실행.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "관청 업무와 교습의 공동 시간표 조정의 혼선",
+              "field_id": 101,
+              "success_name": "관청 업무와 교습의 공동 시간표 조정 경험"
+            },
+            "disclosure": {
+              "burden_reason": "공개한 사업비 이외 추가 희생 없음. 기존 인력·현재 기술 범위에서 실행. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 행정 −1.58%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 행정 −0.39%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 행정 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 행정 +0.29%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 행정 +1.19%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 행정 +2.07%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 행정 (국무조정으로 기존 관청 공간의 이용 시간과 인계를 정리하여 한성의 일상 업무 처리 혼선을 줄인다. 기존 인력·시설로 시행하는 무료 즉시안이며 조정과 준수에 드는 업무 부담을 인정한다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "한성 관청의 업무·교습 장소 사용 충돌을 줄여 행정 효율을 개선한다.",
+              "nonduplication": "시설 신설·교육시설 역량·신규 인력 확보·재정구조 개선을 부여하지 않고 한성 행정 성장만 선정한다.",
+              "primary": "growth",
+              "reason": "관청 간 사용 시간과 인계 조정의 직접 성과는 기존 행정 업무의 연속성이므로 한성 행정 성장에 연결한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "국무조정으로 기존 관청 공간의 이용 시간과 인계를 정리하여 한성의 일상 업무 처리 혼선을 줄인다. 기존 인력·시설로 시행하는 무료 즉시안이며 조정과 준수에 드는 업무 부담을 인정한다.",
+            "expected_effect_short": "한성 행정 기반 강화.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "국무조정으로 기존 관청 공간의 이용 시간과 인계를 정리하여 한성의 일상 업무 처리 혼선을 줄인다. 기존 인력·시설로 시행하는 무료 즉시안이며 조정과 준수에 드는 업무 부담을 인정한다.",
+                "scope": "node",
+                "score": "행정"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q14-slot-4-event-2",
+            "proposer_id": "person-00-prime-minister-1",
+            "response": {
+              "action": "전하, 총리부에서 관청과 학부의 업무 시간과 수업 시간을 함께 맞추겠사옵니다. 지금 쓰는 공간 안에서 문서 처리와 교습이 한때에 몰리지 않도록 사용 시각과 인계 순서를 정하고, 급한 업무가 생길 때 바꿀 차례도 미리 알리겠사옵니다. 별도 공사비 없이 기존 담당자가 조정 업무를 맡되, 각 관청이 약속한 시간과 자리 인계를 지켜야 하옵니다. 업무가 교육 때문에 멎거나 교습 중에 자리를 다시 비우는 혼선을 줄이겠사옵니다.",
+              "burden": "기존 담당자의 협의·분류·안내 부담을 조정하며 별도 사업비는 쓰지 않음",
+              "observable_result": "한성 관청의 업무·교습 장소 사용 충돌을 줄여 행정 효율을 개선한다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 총리부에서 관청과 학부의 업무 시간과 수업 시간을 함께 맞추겠사옵니다. 지금 쓰는 공간 안에서 문서 처리와 교습이 한때에 몰리지 않도록 사용 시각과 인계 순서를 정하고, 급한 업무가 생길 때 바꿀 차례도 미리 알리겠사옵니다. 별도 공사비 없이 기존 담당자가 조정 업무를 맡되, 각 관청이 약속한 시간과 자리 인계를 지켜야 하옵니다. 업무가 교육 때문에 멎거나 교습 중에 자리를 다시 비우는 혼선을 줄이겠사옵니다.",
+            "title": "관청 업무와 교습의 공동 시간표 조정"
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "왕권",
+                "교육"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q14-slot-4-event-3"
+            },
+            "burden_reason": "공개한 사업비 이외 추가 희생 없음. 기존 인력·현재 기술 범위에서 실행.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "공적 의례 요청과 관청 교습 일정의 사전 대조의 혼선",
+              "field_id": 109,
+              "success_name": "공적 의례 요청과 관청 교습 일정의 사전 대조 경험"
+            },
+            "disclosure": {
+              "burden_reason": "공개한 사업비 이외 추가 희생 없음. 기존 인력·현재 기술 범위에서 실행. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 왕권 −2.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 왕권 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 왕권 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 왕권 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 왕권 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 왕권 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 왕권 (궁내부의 공적 행사·의례 협조 요청과 학부의 교습 일정을 사전에 대조해 공적 지시의 충돌을 예방하고 중앙 명령의 일관된 이행을 돕는다. 한성 전반의 민심을 직접 개선한다고 확대하지 않고 중앙 왕권 성장에 한정한다. 기존 담당자의 무료 즉시 조정이며 사적 왕실 재산·왕실 현금을 전제하지 않는다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "궁내부의 공적 의례 요청이 학부 교습 일정과 충돌하지 않게 통지·조율하여 중앙의 지시 이행 일관성을 높인다.",
+              "nonduplication": "왕실 현금이나 사적 재산을 사용하지 않으며 시설·교육 역량·정치 영향력·별도 민심 효과를 함께 부여하지 않는다.",
+              "primary": "growth",
+              "reason": "궁정 의례 업무의 관청 요청 절차를 정비하여 공적 명령의 혼선과 재지시를 줄이는 것이 왕권 성장의 직접 지원 경로다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "궁내부의 공적 행사·의례 협조 요청과 학부의 교습 일정을 사전에 대조해 공적 지시의 충돌을 예방하고 중앙 명령의 일관된 이행을 돕는다. 한성 전반의 민심을 직접 개선한다고 확대하지 않고 중앙 왕권 성장에 한정한다. 기존 담당자의 무료 즉시 조정이며 사적 왕실 재산·왕실 현금을 전제하지 않는다.",
+            "expected_effect_short": "조선 중앙 왕권 기반 강화.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "reason": "궁내부의 공적 행사·의례 협조 요청과 학부의 교습 일정을 사전에 대조해 공적 지시의 충돌을 예방하고 중앙 명령의 일관된 이행을 돕는다. 한성 전반의 민심을 직접 개선한다고 확대하지 않고 중앙 왕권 성장에 한정한다. 기존 담당자의 무료 즉시 조정이며 사적 왕실 재산·왕실 현금을 전제하지 않는다.",
+                "scope": "central",
+                "score": "왕권"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q14-slot-4-event-3",
+            "proposer_id": "person-09-royal-household-minister-9",
+            "response": {
+              "action": "전하, 궁내부가 관청에 공적 행사와 의례의 협조를 요청할 때 학부의 교습 일정과 먼저 대조하겠사옵니다. 같은 공간이 필요한 시각을 미리 알리고, 겹치는 때에는 행사 준비와 교습의 사용 시각을 관청과 맞춘 뒤 요청을 전달하겠사옵니다. 별도 지출 없이 기존 담당자가 통지와 조율을 맡되, 급한 변경이 생겨도 관계 관청과 학부에 함께 알려야 하옵니다. 공적인 명이 서로 어긋나 관청을 거듭 움직이는 일을 줄여, 궁정의 지시를 일관되게 받들 수 있도록 하겠사옵니다.",
+              "burden": "기존 담당자의 협의·분류·안내 부담을 조정하며 별도 사업비는 쓰지 않음",
+              "observable_result": "궁내부의 공적 의례 요청이 학부 교습 일정과 충돌하지 않게 통지·조율하여 중앙의 지시 이행 일관성을 높인다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 궁내부가 관청에 공적 행사와 의례의 협조를 요청할 때 학부의 교습 일정과 먼저 대조하겠사옵니다. 같은 공간이 필요한 시각을 미리 알리고, 겹치는 때에는 행사 준비와 교습의 사용 시각을 관청과 맞춘 뒤 요청을 전달하겠사옵니다. 별도 지출 없이 기존 담당자가 통지와 조율을 맡되, 급한 변경이 생겨도 관계 관청과 학부에 함께 알려야 하옵니다. 공적인 명이 서로 어긋나 관청을 거듭 움직이는 일을 줄여, 궁정의 지시를 일관되게 받들 수 있도록 하겠사옵니다.",
+            "title": "공적 의례 요청과 관청 교습 일정의 사전 대조"
+          }
+        ],
+        "completion_bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              106
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "교육·인력양성 역량": 2
+            },
+            "rule": "start-capacities",
+            "source_field_id": 106,
+            "total": 2
+          }
+        },
+        "core_effect": "facility",
+        "core_target": "소규모 공공 교습공간 확충",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "adde112bafbf6a66c5e21aa1e921557c3d6263800479917320764f08c6cb66aa",
+        "effect_selection_version": 1,
+        "field_ids": [
+          106,
+          101,
+          109
+        ],
+        "generation_version": 2,
+        "id": "q14-slot-4-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "4e073dc800c63ad06e77a40b9215d053387d22bab950edbfbf6c974bd07777d2",
+        "person_field_version": 2,
+        "quarter": 14,
+        "reporter_id": "person-05-education-minister-6",
+        "result_speech": {
+          "대성공": "담당자들의 협조로 기대 이상의 성과를 거두었사옵니다.",
+          "대실패": "업무 조정에 큰 차질이 생겼사옵니다.",
+          "성공": "정한 절차에 따라 맡은 업무를 추진하였사옵니다.",
+          "실패": "준비와 협조가 부족하여 뜻한 성과를 거두지 못했사옵니다.",
+          "초성공": "현장과 관청의 협조가 두드러져 큰 성과를 거두었사옵니다.",
+          "초실패": "집행에 심각한 혼선이 생겨 뜻한 개선을 이루지 못했사옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "한성 관청의 일상 업무 장소와 실무교육 장소가 겹치는 현안. 핵심 시설 대상은 소규모 공공 교습공간 확충이며 완공 대학당과 별개인 관청 실무교육 보조공간에 한정한다.",
+          "fact_status": "장소 중첩과 현금 부족을 주어진 현황으로 삼는다. 구체 부지·실측·시설 규모·신규 교관·임용 확보는 확정하지 않는다.",
+          "problem": "전하, 한성의 관청 실무교육이 평소 업무를 보는 자리와 겹쳐, 일을 처리할 공간과 가르칠 공간을 함께 마련해야 하는 형편이옵니다. 이미 완공한 대학당과는 별개로, 관청에서 쓰는 문서와 실무를 소규모로 익힐 보조 교습공간을 확보할 필요가 있사옵니다. 관청은 일상 업무에 지장이 없어야 하고, 배우는 이들은 정해진 자리에서 수업을 이어갈 수 있어야 하옵니다. 다만 쓸 수 있는 현금이 넉넉하지 않고, 어느 공간을 어떤 규모로 마련할지도 아직 정하지 않았사오니, 기존 업무와 교육이 함께 지속될 수 있도록 이 문제를 살펴주시옵소서.",
+          "stakeholders": [
+            {
+              "action": "일상 업무 장소와 교습 장소의 중첩 문제를 보고한다.",
+              "actor": "학부와 관청 실무교육 담당자",
+              "demand": "관청 실무교육에 쓸 보조공간 확보 검토",
+              "interest": "관학 교육의 질과 안정적인 교습 여건"
+            },
+            {
+              "action": "기존 관청 공간에서 일상 업무와 실무교육을 함께 이어가고 있다.",
+              "actor": "교육 장소를 함께 사용하는 한성 관청의 실무자",
+              "demand": "교습공간 마련 시 업무 공간과 업무 수행 여건 고려",
+              "interest": "일상 업무를 처리할 장소의 지속적인 이용"
+            }
+          ],
+          "stakes": "관청 업무 공간과 안정적인 실무교육 장소의 양립, 한정된 현금으로 부담할 시설 확보 범위."
+        },
+        "situation_hash": "703371cf3410c63fd3bb3820489ad5af1bcfc36caf8455785badcb5421cbfb9a",
+        "slot_id": "q14-slot-4",
+        "speech": "전하, 한성의 관청 실무교육이 평소 업무를 보는 자리와 겹쳐, 일을 처리할 공간과 가르칠 공간을 함께 마련해야 하는 형편이옵니다. 이미 완공한 대학당과는 별개로, 관청에서 쓰는 문서와 실무를 소규모로 익힐 보조 교습공간을 확보할 필요가 있사옵니다. 관청은 일상 업무에 지장이 없어야 하고, 배우는 이들은 정해진 자리에서 수업을 이어갈 수 있어야 하옵니다. 다만 쓸 수 있는 현금이 넉넉하지 않고, 어느 공간을 어떤 규모로 마련할지도 아직 정하지 않았사오니, 기존 업무와 교육이 함께 지속될 수 있도록 이 문제를 살펴주시옵소서.",
+        "stakeholder_review": [
+          {
+            "action": "일상 업무 장소와 교습 장소의 중첩 문제를 보고한다.",
+            "actor": "학부와 관청 실무교육 담당자",
+            "demand": "관청 실무교육에 쓸 보조공간 확보 검토",
+            "interest": "관학 교육의 질과 안정적인 교습 여건"
+          },
+          {
+            "action": "기존 관청 공간에서 일상 업무와 실무교육을 함께 이어가고 있다.",
+            "actor": "교육 장소를 함께 사용하는 한성 관청의 실무자",
+            "demand": "교습공간 마련 시 업무 공간과 업무 수행 여건 고려",
+            "interest": "일상 업무를 처리할 장소의 지속적인 이용"
+          }
+        ],
+        "status": "published",
+        "title": "중앙 · 관청 실무교육 보조공간 확보",
+        "type": "policy_competition",
+        "type_reason": "현행 번호별 정책사건. 고정된 현안에 대해 전담 분야별 접근과 직접 성과가 다른 세 방안을 비교한다.",
+        "type_validation_version": 2
+      },
+      "event_id": "q14-slot-4-event",
+      "player_text": "중2: 2",
+      "quarter": 14,
+      "reason": "사용자가 선택안과 추가 역량을 명시하여 선택안만 재검수"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 339,
+  "revision": 347,
   "quarter_index": 14,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "123.636120",
         "외교": "164.848160",
         "공군": "0",
-        "왕권": "128.636120"
+        "왕권": "130.636120"
       }
     },
     "일본": {
@@ -1320,8 +1320,8 @@
   },
   "factions": {
     "왕권파": "43",
-    "안동김씨파": "33",
-    "풍양조씨파": "24"
+    "안동김씨파": "32",
+    "풍양조씨파": "25"
   },
   "people": {
     "person-00-prime-minister-1": {
@@ -2413,7 +2413,7 @@
     }
   ],
   "aviation_introduced": false,
-  "royal_used": false,
+  "royal_used": true,
   "effects": [
     {
       "source_id": "1836q1-한성-14-1",
@@ -2893,6 +2893,46 @@
       "annual_pp": "1.642500",
       "start": 14,
       "end": 54,
+      "country": "조선"
+    },
+    {
+      "source_id": "q14-slot-1-event-1",
+      "node_id": "joseon-node-07",
+      "field": "민심",
+      "scope": "node",
+      "annual_pp": "-0.36",
+      "start": 15,
+      "end": 55,
+      "country": "조선"
+    },
+    {
+      "source_id": "q14-slot-2-event-2",
+      "node_id": "joseon-node-08",
+      "field": "행정",
+      "scope": "node",
+      "annual_pp": "0.292500",
+      "start": 15,
+      "end": 55,
+      "country": "조선"
+    },
+    {
+      "source_id": "q14-slot-3-event-1",
+      "node_id": null,
+      "field": "외교",
+      "scope": "central",
+      "annual_pp": "0.375000",
+      "start": 15,
+      "end": 55,
+      "country": "조선"
+    },
+    {
+      "source_id": "q14-slot-4-event-2",
+      "node_id": "joseon-node-01",
+      "field": "행정",
+      "scope": "node",
+      "annual_pp": "1.185000",
+      "start": 15,
+      "end": 55,
       "country": "조선"
     }
   ],
@@ -3815,7 +3855,15 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q14-slot-1-event-2"
+            "policy_id": "q14-slot-1-event-2",
+            "capacity_reviews": [
+              {
+                "field_id": 118,
+                "request_id": "q14-slot-1-event-choice-2-capacity-118",
+                "applies": true,
+                "reason": "주민에게 소관과 문의 경로를 안내하고 의견을 연결하는 주민 소통 업무에 해당한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -3932,7 +3980,8 @@
             "targets": [
               "조선 황해도 상업 (고정 현안 가운데 교역 관련 문의에 적용할 분류·연결 안내를 제시한다. 새 상인 집단이나 피해를 확정하지 않고 기존 절차를 추가 지출 없이 즉시 운영하여 교역업무의 불확실성을 줄인다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "황: 2 주민협의 역량을 통해 백성들에게 안내한다."
         },
         {
           "number": 3,
@@ -4145,7 +4194,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 14,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -4175,10 +4224,11 @@
             "조선 상업": 4,
             "조선 재정": 3,
             "왕권파": 3,
-            "통상·상공업 역량": 1
+            "통상·상공업 역량": 1,
+            "주민협의 역량": 2
           },
           "excluded": [],
-          "total": 11,
+          "total": 13,
           "source_field_id": 119,
           "automatic_modifier_ids": [
             "joseon1836-modifier-04"
@@ -4187,6 +4237,7 @@
             "joseon1836-modifier-04"
           ],
           "applied_capacity_field_ids": [
+            118,
             119
           ]
         },
@@ -4228,7 +4279,7 @@
           117
         ]
       },
-      "disclosure_hash": "32462b696e7e21e17166d381cbcc43eca1433dda9508110acdae4c3b8d505e1e"
+      "disclosure_hash": "0d62506b7c57866c70bed368510fa5f919e03ac2ed720ed4ba4ca9fbf8315f83"
     },
     "q14-slot-2-event": {
       "id": "q14-slot-2-event",
@@ -4414,7 +4465,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q14-slot-2-event-2"
+            "policy_id": "q14-slot-2-event-2",
+            "capacity_reviews": [
+              {
+                "field_id": 118,
+                "request_id": "q14-slot-2-event-choice-2-capacity-118",
+                "applies": true,
+                "reason": "선택안의 주민 의견 접수 및 일정 반영 결과 안내를 주민과 조율한다."
+              },
+              {
+                "field_id": 106,
+                "request_id": "q14-slot-2-event-choice-2-capacity-106",
+                "applies": true,
+                "reason": "선택안의 접수 절차와 결과 안내를 주민이 이해하도록 설명하는 교육 기능을 지원한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -4531,7 +4596,8 @@
             "targets": [
               "조선 평안도 행정 (공공정보·언론의 설명과 전달을 통해 의견 접수 및 일정 처리 결과를 주민이 확인할 수 있게 한다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "평: 2 주민협의역량 교육·인력양성역량"
         },
         {
           "number": 3,
@@ -4756,7 +4822,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 14,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -4788,14 +4854,18 @@
             "조선 교육": 2,
             "조선 행정": 5,
             "왕권파": 3,
-            "공공정보·언론 역량": 0
+            "공공정보·언론 역량": 0,
+            "주민협의 역량": 2,
+            "교육·인력양성 역량": 2
           },
           "excluded": [],
-          "total": 10,
+          "total": 14,
           "source_field_id": 134,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
+            106,
+            118,
             134
           ]
         },
@@ -4843,7 +4913,7 @@
           118
         ]
       },
-      "disclosure_hash": "19a51d2a039b73e14f5372d56a824ca83e610007f3aa8915a7454a889729381a"
+      "disclosure_hash": "cfb6b73b483be880d5130619df622773ce9a691f4ce34a85b9daaca0888035fe"
     },
     "q14-slot-3-event": {
       "id": "q14-slot-3-event",
@@ -4885,7 +4955,27 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q14-slot-3-event-1"
+            "policy_id": "q14-slot-3-event-1",
+            "capacity_reviews": [
+              {
+                "field_id": 126,
+                "request_id": "q14-slot-3-event-choice-1-capacity-126",
+                "applies": true,
+                "reason": "기존 청나라 공인 문서와 교역 문의의 대조 및 회답을 지원한다."
+              },
+              {
+                "field_id": 118,
+                "request_id": "q14-slot-3-event-choice-1-capacity-118",
+                "applies": true,
+                "reason": "상인 문의를 수렴하고 확인된 회답을 전달하는 소통을 지원한다."
+              },
+              {
+                "field_id": 119,
+                "request_id": "q14-slot-3-event-choice-1-capacity-119",
+                "applies": true,
+                "reason": "선택안의 기본 출처 역량과 같으므로 기본 적용을 유지하고 중복 가산하지 않는다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -5001,7 +5091,8 @@
             "targets": [
               "조선 중앙 외교 (통상·상공업의 상인 이해 대표라는 고유 소관을 유지하면서 상인 문의와 기존 대외 공인 문서의 확인·회답 경로를 잇는 중앙외교 대응이다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "중1: 1 왕권보정 청나라교섭역량 주민협의역량 통상·상공업역량"
         },
         {
           "number": 2,
@@ -5370,7 +5461,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 14,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -5380,10 +5471,12 @@
             "조선 외교": 2,
             "조선 상업": 4,
             "왕권파": 3,
-            "통상·상공업 역량": 1
+            "통상·상공업 역량": 1,
+            "청나라교섭 역량": 1,
+            "주민협의 역량": 2
           },
           "excluded": [],
-          "total": 10,
+          "total": 13,
           "source_field_id": 119,
           "automatic_modifier_ids": [
             "joseon1836-modifier-04"
@@ -5392,7 +5485,9 @@
             "joseon1836-modifier-04"
           ],
           "applied_capacity_field_ids": [
-            119
+            118,
+            119,
+            126
           ]
         },
         "2": {
@@ -5449,7 +5544,7 @@
           119
         ]
       },
-      "disclosure_hash": "9e3b5eef0285c3b936e1cbc47f5a7fe8c0fe8283e35ef903cb956f73ffb37035"
+      "disclosure_hash": "c3f25a3982e7ef5ebb71a53048e0edec9d222dff7e524f400930ad86cdc64f45"
     },
     "q14-slot-4-event": {
       "id": "q14-slot-4-event",
@@ -5821,7 +5916,8 @@
             "targets": [
               "조선 한성 행정 (국무조정으로 기존 관청 공간의 이용 시간과 인계를 정리하여 한성의 일상 업무 처리 혼선을 줄인다. 기존 인력·시설로 시행하는 무료 즉시안이며 조정과 준수에 드는 업무 부담을 인정한다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "중2: 2"
         },
         {
           "number": 3,
@@ -6033,7 +6129,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 14,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -6135,7 +6231,7 @@
           106
         ]
       },
-      "disclosure_hash": "adde112bafbf6a66c5e21aa1e921557c3d6263800479917320764f08c6cb66aa"
+      "disclosure_hash": "f2a6b6f5ea066391fc4c50586648befdee2c80c47fb4aa758fa40b2529268c66"
     }
   },
   "schedule": [
@@ -11920,7 +12016,67 @@
     }
   },
   "growth_audit": [],
-  "opportunities": [],
+  "opportunities": [
+    {
+      "opportunity_id": "q14-slot-1-event:immediate",
+      "quarter": 14,
+      "grade": "대실패",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "민심",
+          "reason": "지방제도의 사무 분장과 공동 소관 연락을 기존 접수 절차 안에서 조정한다. 추가 지출 없이 즉시 운영하며, 직접 성과는 황해도 백성의 처리 경로에 대한 신뢰다.",
+          "node_id": "joseon-node-07"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q14-slot-2-event:immediate",
+      "quarter": 14,
+      "grade": "성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "행정",
+          "reason": "공공정보·언론의 설명과 전달을 통해 의견 접수 및 일정 처리 결과를 주민이 확인할 수 있게 한다.",
+          "node_id": "joseon-node-08"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q14-slot-3-event:immediate",
+      "quarter": 14,
+      "grade": "성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "score": "외교",
+          "reason": "통상·상공업의 상인 이해 대표라는 고유 소관을 유지하면서 상인 문의와 기존 대외 공인 문서의 확인·회답 경로를 잇는 중앙외교 대응이다."
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q14-slot-4-event:immediate",
+      "quarter": 14,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "행정",
+          "reason": "국무조정으로 기존 관청 공간의 이용 시간과 인계를 정리하여 한성의 일상 업무 처리 혼선을 줄인다. 기존 인력·시설로 시행하는 무료 즉시안이며 조정과 준수에 드는 업무 부담을 인정한다.",
+          "node_id": "joseon-node-01"
+        }
+      ]
+    }
+  ],
   "offered_opportunities": [
     {
       "event_id": "q14-slot-1-event",
@@ -12041,7 +12197,63 @@
       "reason": "궁내부의 공적 행사·의례 협조 요청과 학부의 교습 일정을 사전에 대조해 공적 지시의 충돌을 예방하고 중앙 명령의 일관된 이행을 돕는다. 한성 전반의 민심을 직접 개선한다고 확대하지 않고 중앙 왕권 성장에 한정한다. 기존 담당자의 무료 즉시 조정이며 사적 왕실 재산·왕실 현금을 전제하지 않는다."
     }
   ],
-  "selected_opportunities": [],
+  "selected_opportunities": [
+    {
+      "event_id": "q14-slot-1-event",
+      "quarter": 14,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "상업",
+          "reason": "고정 현안 가운데 교역 관련 문의에 적용할 분류·연결 안내를 제시한다. 새 상인 집단이나 피해를 확정하지 않고 기존 절차를 추가 지출 없이 즉시 운영하여 교역업무의 불확실성을 줄인다.",
+          "node_id": "joseon-node-07"
+        }
+      ]
+    },
+    {
+      "event_id": "q14-slot-2-event",
+      "quarter": 14,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "행정",
+          "reason": "공공정보·언론의 설명과 전달을 통해 의견 접수 및 일정 처리 결과를 주민이 확인할 수 있게 한다.",
+          "node_id": "joseon-node-08"
+        }
+      ]
+    },
+    {
+      "event_id": "q14-slot-3-event",
+      "quarter": 14,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "score": "외교",
+          "reason": "통상·상공업의 상인 이해 대표라는 고유 소관을 유지하면서 상인 문의와 기존 대외 공인 문서의 확인·회답 경로를 잇는 중앙외교 대응이다."
+        }
+      ]
+    },
+    {
+      "event_id": "q14-slot-4-event",
+      "quarter": 14,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "행정",
+          "reason": "국무조정으로 기존 관청 공간의 이용 시간과 인계를 정리하여 한성의 일상 업무 처리 혼선을 줄인다. 기존 인력·시설로 시행하는 무료 즉시안이며 조정과 준수에 드는 업무 부담을 인정한다.",
+          "node_id": "joseon-node-01"
+        }
+      ]
+    }
+  ],
   "draws": {
     "1836q1-chungcheong-records:project:completion": {
       "sides": 20,
@@ -12074,6 +12286,42 @@
     "1838q3-event-5:project:completion": {
       "sides": 20,
       "value": 9
+    },
+    "q14-slot-1-event:choice:2": {
+      "sides": 10,
+      "value": 1
+    },
+    "q14-slot-1-event:choice:1": {
+      "sides": 10,
+      "value": 8
+    },
+    "q14-slot-1-event:faction": {
+      "sides": 2,
+      "value": 1
+    },
+    "q14-slot-2-event:choice:2": {
+      "sides": 10,
+      "value": 7
+    },
+    "q14-slot-2-event:choice:1": {
+      "sides": 10,
+      "value": 4
+    },
+    "q14-slot-2-event:faction": {
+      "sides": 1,
+      "value": 1
+    },
+    "q14-slot-3-event:choice:1": {
+      "sides": 10,
+      "value": 4
+    },
+    "q14-slot-4-event:choice:2": {
+      "sides": 10,
+      "value": 7
+    },
+    "q14-slot-4-event:choice:1": {
+      "sides": 10,
+      "value": 3
     }
   },
   "transactions": [
@@ -12166,10 +12414,427 @@
       "id": "publish:q14-slot-4-event",
       "quarter": 14,
       "revision": 339
+    },
+    {
+      "id": "revalidate-capacity:q14-slot-1-event",
+      "quarter": 14,
+      "revision": 340
+    },
+    {
+      "id": "resolve:q14-slot-1-event",
+      "quarter": 14,
+      "revision": 341
+    },
+    {
+      "id": "revalidate-capacity:q14-slot-2-event",
+      "quarter": 14,
+      "revision": 342
+    },
+    {
+      "id": "resolve:q14-slot-2-event",
+      "quarter": 14,
+      "revision": 343
+    },
+    {
+      "id": "revalidate-capacity:q14-slot-3-event",
+      "quarter": 14,
+      "revision": 344
+    },
+    {
+      "id": "resolve:q14-slot-3-event",
+      "quarter": 14,
+      "revision": 345
+    },
+    {
+      "id": "revalidate-capacity:q14-slot-4-event",
+      "quarter": 14,
+      "revision": 346
+    },
+    {
+      "id": "resolve:q14-slot-4-event",
+      "quarter": 14,
+      "revision": 347
     }
   ],
   "settlements": [],
-  "results": [],
+  "results": [
+    {
+      "id": "q14-slot-1-event",
+      "kind": "event",
+      "quarter": 14,
+      "reporter_id": "person-14-state-council-chair-17",
+      "title": "황해도 · 공동 소관 업무의 접수·답변 안내",
+      "speech": "업무 조정에 큰 차질이 생겼사옵니다.",
+      "choice": 2,
+      "adopted": 1,
+      "grade": "대실패",
+      "player_die": 1,
+      "player_bonus": 13,
+      "player_final": 14,
+      "adjustment": 0,
+      "judgment_mode": "baseline_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": 1,
+        "die": 8,
+        "bonus": 10,
+        "final": 18
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": 8,
+          "bonus": 10,
+          "final": 18
+        }
+      ],
+      "opponent_name": "유정연",
+      "margin": -4,
+      "bonuses": {
+        "parts": {
+          "조선 상업": 4,
+          "조선 재정": 3,
+          "왕권파": 3,
+          "통상·상공업 역량": 1,
+          "주민협의 역량": 2
+        },
+        "excluded": [],
+        "total": 13,
+        "source_field_id": 119,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-04"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-04"
+        ],
+        "applied_capacity_field_ids": [
+          118,
+          119
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 민심": 4,
+          "풍양조씨파": 2,
+          "지방제도 역량": -1
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": 117,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-15"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-15"
+        ],
+        "applied_capacity_field_ids": [
+          117
+        ]
+      },
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-0.11442778943391630092925816657208251953",
+      "cash_after": "-0.11442778943391630092925816657208251953",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 황해도 민심 연성장 보정",
+          "annual_pp": "-0.36",
+          "start": 15,
+          "end": 55,
+          "reward_die": null
+        },
+        {
+          "label": "파벌 이전",
+          "from": "왕권파",
+          "to": "풍양조씨파",
+          "amount": "1",
+          "faction_before": {
+            "왕권파": "43",
+            "풍양조씨파": "24"
+          },
+          "faction_after": {
+            "왕권파": "42",
+            "풍양조씨파": "25"
+          }
+        },
+        {
+          "label": "직접 선택안 대항 패배 왕권",
+          "before": "128.636120",
+          "after": "126.636120"
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "q14-slot-2-event",
+      "kind": "event",
+      "quarter": 14,
+      "reporter_id": "person-15-local-advisory-chair-18",
+      "title": "평안도 · 주민 사정을 반영할 공동업무 일정",
+      "speech": "정한 절차에 따라 맡은 업무를 추진하였사옵니다.",
+      "choice": 2,
+      "adopted": 2,
+      "grade": "성공",
+      "player_die": 7,
+      "player_bonus": 14,
+      "player_final": 21,
+      "adjustment": 0,
+      "judgment_mode": "baseline_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": 1,
+        "die": 4,
+        "bonus": 14,
+        "final": 18
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": 4,
+          "bonus": 14,
+          "final": 18
+        }
+      ],
+      "opponent_name": "배상희",
+      "margin": 3,
+      "bonuses": {
+        "parts": {
+          "조선 교육": 2,
+          "조선 행정": 5,
+          "왕권파": 3,
+          "공공정보·언론 역량": 0,
+          "주민협의 역량": 2,
+          "교육·인력양성 역량": 2
+        },
+        "excluded": [],
+        "total": 14,
+        "source_field_id": 134,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          106,
+          118,
+          134
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 민심": 4,
+          "조선 행정": 5,
+          "안동김씨파": 3,
+          "주민협의 역량": 2
+        },
+        "excluded": [],
+        "total": 14,
+        "source_field_id": 118,
+        "automatic_modifier_ids": [
+          "1837q4-special-1-start:component",
+          "joseon1836-modifier-06"
+        ],
+        "applied_modifier_ids": [
+          "1837q4-special-1-start:component",
+          "joseon1836-modifier-06"
+        ],
+        "applied_capacity_field_ids": [
+          118
+        ]
+      },
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-0.11442778943391630092925816657208251953",
+      "cash_after": "-0.11442778943391630092925816657208251953",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 평안도 행정 연성장 보정",
+          "annual_pp": "0.292500",
+          "start": 15,
+          "end": 55,
+          "reward_die": null
+        },
+        {
+          "label": "파벌 이전",
+          "from": "안동김씨파",
+          "to": "왕권파",
+          "amount": "1",
+          "faction_before": {
+            "안동김씨파": "33",
+            "왕권파": "42"
+          },
+          "faction_after": {
+            "안동김씨파": "32",
+            "왕권파": "43"
+          }
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "126.636120",
+          "after": "127.636120"
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "q14-slot-3-event",
+      "kind": "event",
+      "quarter": 14,
+      "reporter_id": "person-16-chamber-commerce-chair-19",
+      "title": "중앙 · 대청 교역 문의와 공인 문서 회답의 연결",
+      "speech": "정한 절차에 따라 맡은 업무를 추진하였사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "성공",
+      "player_die": 4,
+      "player_bonus": 14,
+      "player_final": 18,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": 17,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 1,
+      "bonuses": {
+        "parts": {
+          "조선 외교": 2,
+          "조선 상업": 4,
+          "왕권파": 3,
+          "통상·상공업 역량": 1,
+          "청나라교섭 역량": 1,
+          "주민협의 역량": 2,
+          "왕권보정": 1
+        },
+        "excluded": [],
+        "total": 14,
+        "source_field_id": 119,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-04"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-04"
+        ],
+        "applied_capacity_field_ids": [
+          118,
+          119,
+          126
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-0.11442778943391630092925816657208251953",
+      "cash_after": "-0.11442778943391630092925816657208251953",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 중앙 외교 연성장 보정",
+          "annual_pp": "0.375000",
+          "start": 15,
+          "end": 55,
+          "reward_die": null
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "127.636120",
+          "after": "128.636120"
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "q14-slot-4-event",
+      "kind": "event",
+      "quarter": 14,
+      "reporter_id": "person-05-education-minister-6",
+      "title": "중앙 · 관청 실무교육 보조공간 확보",
+      "speech": "담당자들의 협조로 기대 이상의 성과를 거두었사옵니다.",
+      "choice": 2,
+      "adopted": 2,
+      "grade": "대성공",
+      "player_die": 7,
+      "player_bonus": 11,
+      "player_final": 18,
+      "adjustment": 0,
+      "judgment_mode": "baseline_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": 1,
+        "die": 3,
+        "bonus": 11,
+        "final": 14
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": 3,
+          "bonus": 11,
+          "final": 14
+        }
+      ],
+      "opponent_name": "박은채",
+      "margin": 4,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 민심": 4,
+          "풍양조씨파": 2,
+          "국무조정 역량": 0
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": 101,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          101
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 교육": 2,
+          "조선 행정": 5,
+          "풍양조씨파": 2,
+          "교육·인력양성 역량": 2
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": 106,
+        "automatic_modifier_ids": [
+          "facility:한성대학당",
+          "joseon1836-modifier-03"
+        ],
+        "applied_modifier_ids": [
+          "facility:한성대학당",
+          "joseon1836-modifier-03"
+        ],
+        "applied_capacity_field_ids": [
+          106
+        ]
+      },
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-0.11442778943391630092925816657208251953",
+      "cash_after": "-0.11442778943391630092925816657208251953",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 한성 행정 연성장 보정",
+          "annual_pp": "1.185000",
+          "start": 15,
+          "end": 55,
+          "reward_die": null
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "128.636120",
+          "after": "130.636120"
+        }
+      ],
+      "deferred": []
+    }
+  ],
   "quarter_opening": {
     "조선": {
       "joseon-node-01": {
@@ -14992,7 +15657,56 @@
     }
   },
   "held_events": [],
-  "capacity_requests": [],
+  "capacity_requests": [
+    {
+      "id": "q14-slot-1-event-choice-2-capacity-118",
+      "policy_id": "q14-slot-1-event-2",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "황: 2 주민협의 역량을 통해 백성들에게 안내한다.",
+      "quarter": 14
+    },
+    {
+      "id": "q14-slot-2-event-choice-2-capacity-118",
+      "policy_id": "q14-slot-2-event-2",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "평: 2 주민협의역량 교육·인력양성역량",
+      "quarter": 14
+    },
+    {
+      "id": "q14-slot-2-event-choice-2-capacity-106",
+      "policy_id": "q14-slot-2-event-2",
+      "country": "조선",
+      "field_id": 106,
+      "player_text": "평: 2 주민협의역량 교육·인력양성역량",
+      "quarter": 14
+    },
+    {
+      "id": "q14-slot-3-event-choice-1-capacity-126",
+      "policy_id": "q14-slot-3-event-1",
+      "country": "조선",
+      "field_id": 126,
+      "player_text": "중1: 1 왕권보정 청나라교섭역량 주민협의역량 통상·상공업역량",
+      "quarter": 14
+    },
+    {
+      "id": "q14-slot-3-event-choice-1-capacity-118",
+      "policy_id": "q14-slot-3-event-1",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "중1: 1 왕권보정 청나라교섭역량 주민협의역량 통상·상공업역량",
+      "quarter": 14
+    },
+    {
+      "id": "q14-slot-3-event-choice-1-capacity-119",
+      "policy_id": "q14-slot-3-event-1",
+      "country": "조선",
+      "field_id": 119,
+      "player_text": "중1: 1 왕권보정 청나라교섭역량 주민협의역량 통상·상공업역량",
+      "quarter": 14
+    }
+  ],
   "opportunity_counts": {
     "joseon-node-01|민심": {
       "offered": 9,
@@ -15590,7 +16304,7 @@
       "report_through_quarter": 14
     }
   ],
-  "report_phase": "turn_start",
+  "report_phase": "judgment",
   "completion_capacity_snapshot_version": 1,
   "preparatory_actions": [
     {
@@ -25562,5 +26276,11 @@
     "central": 2,
     "apply_to": "new_quarter_plans_only",
     "preserve_existing_schedules": true
-  }
+  },
+  "report_result_ids": [
+    "q14-slot-1-event",
+    "q14-slot-2-event",
+    "q14-slot-3-event",
+    "q14-slot-4-event"
+  ]
 }

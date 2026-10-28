@@ -1,0 +1,609 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            117
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-15"
+          ],
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-15"
+          ],
+          "excluded": [],
+          "parts": {
+            "조선 민심": 4,
+            "조선 행정": 5,
+            "지방제도 역량": -1,
+            "풍양조씨파": 2
+          },
+          "source_field_id": 117,
+          "total": 10
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              117
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-15"
+            ],
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-15"
+            ],
+            "excluded": [],
+            "parts": {
+              "조선 민심": 4,
+              "조선 행정": 5,
+              "지방제도 역량": -1,
+              "풍양조씨파": 2
+            },
+            "source_field_id": 117,
+            "total": 10
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              119
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-04"
+            ],
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-04"
+            ],
+            "excluded": [],
+            "parts": {
+              "왕권파": 3,
+              "조선 상업": 4,
+              "조선 재정": 3,
+              "통상·상공업 역량": 1
+            },
+            "source_field_id": 119,
+            "total": 11
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              113
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "재판·권리구제 역량": 0,
+              "조선 교육": 2,
+              "조선 행정": 5,
+              "풍양조씨파": 2
+            },
+            "source_field_id": 113,
+            "total": 9
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "행정",
+                "민심"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q14-slot-1-event-1"
+            },
+            "burden_reason": "공개한 사업비 이외 추가 희생 없음. 기존 인력·현재 기술 범위에서 실행.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "공동 소관의 접수와 답변 안내 일치의 혼선",
+              "field_id": 117,
+              "success_name": "공동 소관의 접수와 답변 안내 일치 경험"
+            },
+            "disclosure": {
+              "burden_reason": "공개한 사업비 이외 추가 희생 없음. 기존 인력·현재 기술 범위에서 실행. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 황해도 민심 −1.45%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 황해도 민심 −0.36%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 황해도 민심 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 황해도 민심 +0.27%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 황해도 민심 +1.09%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 황해도 민심 +1.90%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 황해도 민심 (지방제도의 사무 분장과 공동 소관 연락을 기존 접수 절차 안에서 조정한다. 추가 지출 없이 즉시 운영하며, 직접 성과는 황해도 백성의 처리 경로에 대한 신뢰다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "황해도에서 청의 담당과 답변 경로에 대한 안내가 일치하여 지방행정에 대한 신뢰가 높아진다.",
+              "nonduplication": "황해도 민심 성장만 선정하며 안내 정비를 별도 행정 성장·재정 절감·시설 보상으로 중복 계산하지 않는다.",
+              "primary": "growth",
+              "reason": "새 권한을 만들지 않고 관아 사이의 접수·답변 책임을 기존 소관에 맞추므로 지방제도에 해당하며, 백성의 불확실성 완화가 민심 성장으로 직접 이어진다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "지방제도의 사무 분장과 공동 소관 연락을 기존 접수 절차 안에서 조정한다. 추가 지출 없이 즉시 운영하며, 직접 성과는 황해도 백성의 처리 경로에 대한 신뢰다.",
+            "expected_effect_short": "황해도 민심 기반 강화.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-07",
+                "reason": "지방제도의 사무 분장과 공동 소관 연락을 기존 접수 절차 안에서 조정한다. 추가 지출 없이 즉시 운영하며, 직접 성과는 황해도 백성의 처리 경로에 대한 신뢰다.",
+                "scope": "node",
+                "score": "민심"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q14-slot-1-event-1",
+            "proposer_id": "person-14-state-council-chair-17",
+            "response": {
+              "action": "전하, 각 관아가 이미 맡은 사무를 함께 대조하여, 청을 받는 곳과 답을 전할 곳의 안내부터 맞추겠사옵니다. 함께 살필 청은 처음 받은 관아가 소관 확인의 경과와 답을 들을 곳을 백성에게 알려, 같은 물음을 되풀이하지 않게 하겠사옵니다. 새 관아를 두거나 권한을 옮기지 않고 지금의 사무 안에서 곧 시행하되, 관아에는 안내를 서로 확인하는 수고가 들 것이옵니다. 백성이 제 청의 향방을 알고 관아의 말을 믿을 수 있게 하는 것이 이 조치의 뜻이옵니다.",
+              "burden": "기존 담당자의 협의·분류·안내 부담을 조정하며 별도 사업비는 쓰지 않음",
+              "observable_result": "황해도에서 청의 담당과 답변 경로에 대한 안내가 일치하여 지방행정에 대한 신뢰가 높아진다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 각 관아가 이미 맡은 사무를 함께 대조하여, 청을 받는 곳과 답을 전할 곳의 안내부터 맞추겠사옵니다. 함께 살필 청은 처음 받은 관아가 소관 확인의 경과와 답을 들을 곳을 백성에게 알려, 같은 물음을 되풀이하지 않게 하겠사옵니다. 새 관아를 두거나 권한을 옮기지 않고 지금의 사무 안에서 곧 시행하되, 관아에는 안내를 서로 확인하는 수고가 들 것이옵니다. 백성이 제 청의 향방을 알고 관아의 말을 믿을 수 있게 하는 것이 이 조치의 뜻이옵니다.",
+            "title": "공동 소관의 접수와 답변 안내 일치"
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "상업",
+                "재정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q14-slot-1-event-2"
+            },
+            "burden_reason": "공개한 사업비 이외 추가 희생 없음. 기존 인력·현재 기술 범위에서 실행.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "교역 문의의 소관 분류와 연결 안내의 혼선",
+              "field_id": 119,
+              "success_name": "교역 문의의 소관 분류와 연결 안내 경험"
+            },
+            "disclosure": {
+              "burden_reason": "공개한 사업비 이외 추가 희생 없음. 기존 인력·현재 기술 범위에서 실행. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 황해도 상업 −1.97%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 황해도 상업 −0.49%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 황해도 상업 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 황해도 상업 +0.37%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 황해도 상업 +1.48%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 황해도 상업 +2.59%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 황해도 상업 (고정 현안 가운데 교역 관련 문의에 적용할 분류·연결 안내를 제시한다. 새 상인 집단이나 피해를 확정하지 않고 기존 절차를 추가 지출 없이 즉시 운영하여 교역업무의 불확실성을 줄인다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "황해도의 교역 관련 문의에서 소관 확인과 답변 연결이 명료해져 거래 준비의 불확실성이 줄어든다.",
+              "nonduplication": "황해도 상업 성장만 선정한다. 세입 증가나 현금 수입을 확정하지 않으며 민심·행정 성장도 덧붙이지 않는다.",
+              "primary": "growth",
+              "reason": "문의 내용을 교역업무에 맞게 구분하고 해당 관아의 안내로 연결하는 통상·상공업의 실무 조치이므로 직접 성과는 상업 성장이다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "고정 현안 가운데 교역 관련 문의에 적용할 분류·연결 안내를 제시한다. 새 상인 집단이나 피해를 확정하지 않고 기존 절차를 추가 지출 없이 즉시 운영하여 교역업무의 불확실성을 줄인다.",
+            "expected_effect_short": "황해도 상업 기반 강화.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-07",
+                "reason": "고정 현안 가운데 교역 관련 문의에 적용할 분류·연결 안내를 제시한다. 새 상인 집단이나 피해를 확정하지 않고 기존 절차를 추가 지출 없이 즉시 운영하여 교역업무의 불확실성을 줄인다.",
+                "scope": "node",
+                "score": "상업"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q14-slot-1-event-2",
+            "proposer_id": "person-16-chamber-commerce-chair-19",
+            "response": {
+              "action": "전하, 물품을 사고파는 일로 청을 내는 이가 있다면 무엇을 묻는지 먼저 가려, 한 관아에서 답할 일과 여러 관아가 함께 살필 일을 나누어 안내하겠사옵니다. 교역에 관한 문의를 받을 때 거래에 관한 물음과 재정 사무에 관한 물음을 뒤섞지 않고, 함께 살펴야 할 대목은 맡은 관아에 확인하여 답을 들을 곳을 알리겠사옵니다. 지금의 접수와 연락으로 곧 시작할 수 있사오나, 처음에 문의 내용을 자세히 가리는 수고는 필요하옵니다. 상인이 관아의 소관을 다시 알아보느라 거래를 미루는 일을 덜도록 하겠사옵니다.",
+              "burden": "기존 담당자의 협의·분류·안내 부담을 조정하며 별도 사업비는 쓰지 않음",
+              "observable_result": "황해도의 교역 관련 문의에서 소관 확인과 답변 연결이 명료해져 거래 준비의 불확실성이 줄어든다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 물품을 사고파는 일로 청을 내는 이가 있다면 무엇을 묻는지 먼저 가려, 한 관아에서 답할 일과 여러 관아가 함께 살필 일을 나누어 안내하겠사옵니다. 교역에 관한 문의를 받을 때 거래에 관한 물음과 재정 사무에 관한 물음을 뒤섞지 않고, 함께 살펴야 할 대목은 맡은 관아에 확인하여 답을 들을 곳을 알리겠사옵니다. 지금의 접수와 연락으로 곧 시작할 수 있사오나, 처음에 문의 내용을 자세히 가리는 수고는 필요하옵니다. 상인이 관아의 소관을 다시 알아보느라 거래를 미루는 일을 덜도록 하겠사옵니다.",
+            "title": "교역 문의의 소관 분류와 연결 안내"
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "행정",
+                "교육"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q14-slot-1-event-3"
+            },
+            "burden_reason": "공개한 사업비 이외 추가 희생 없음. 기존 인력·현재 기술 범위에서 실행.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "소관 이의의 전달과 권리구제 안내의 혼선",
+              "field_id": 113,
+              "success_name": "소관 이의의 전달과 권리구제 안내 경험"
+            },
+            "disclosure": {
+              "burden_reason": "공개한 사업비 이외 추가 희생 없음. 기존 인력·현재 기술 범위에서 실행. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 황해도 행정 −1.58%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 황해도 행정 −0.39%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 황해도 행정 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 황해도 행정 +0.29%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 황해도 행정 +1.19%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 황해도 행정 +2.07%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 황해도 행정 (소관 안내에 대한 이의와 권리구제 요청을 기존 접수·전달 절차로 다룬다. 행정상 전달 책임과 청원 절차의 설명을 결합하며 추가 지출 없이 즉시 운영한다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "황해도 관아가 소관에 관한 이의와 권리구제 청의 취지를 구분하여 적절한 기존 절차로 전달한다.",
+              "nonduplication": "황해도 행정 성장만 선정한다. 절차 설명은 지원 수단이며 교육 성장이나 정치 영향력 확대를 따로 보상하지 않는다.",
+              "primary": "growth",
+              "reason": "관할 혼선 속에서 권리구제의 요청을 듣고 전달하는 경로를 분명히 하는 조치로 재판·권리구제의 의미를 지키며, 직접 성과는 지방행정의 처리 정확성이다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "소관 안내에 대한 이의와 권리구제 요청을 기존 접수·전달 절차로 다룬다. 행정상 전달 책임과 청원 절차의 설명을 결합하며 추가 지출 없이 즉시 운영한다.",
+            "expected_effect_short": "황해도 행정 기반 강화.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-07",
+                "reason": "소관 안내에 대한 이의와 권리구제 요청을 기존 접수·전달 절차로 다룬다. 행정상 전달 책임과 청원 절차의 설명을 결합하며 추가 지출 없이 즉시 운영한다.",
+                "scope": "node",
+                "score": "행정"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q14-slot-1-event-3",
+            "proposer_id": "person-28-chief-justice-kang-hyewon-13",
+            "response": {
+              "action": "전하, 어느 관아가 맡는지를 두고 안내가 엇갈리거나 그 안내에 이의가 있을 때, 백성이 그 까닭을 밝힐 길을 분명히 하겠사옵니다. 기존의 청을 받는 자리에서 이의의 내용을 가려 듣고, 현행 절차에 따라 살필 관아와 다시 답을 들을 곳을 설명하겠사옵니다. 단순한 문의와 권리구제를 구하는 청의 차이도 함께 일러, 백성이 무엇을 청하는지 제대로 전하게 하겠사옵니다. 새 재판 권한이나 별도 기구 없이 곧 시행하되, 관아가 이의의 취지를 확인하고 전달하는 수고를 맡아야 하옵니다. 관할이 불분명하다는 이유로 청의 취지가 흐려지지 않게 하겠사옵니다.",
+              "burden": "기존 담당자의 협의·분류·안내 부담을 조정하며 별도 사업비는 쓰지 않음",
+              "observable_result": "황해도 관아가 소관에 관한 이의와 권리구제 청의 취지를 구분하여 적절한 기존 절차로 전달한다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 어느 관아가 맡는지를 두고 안내가 엇갈리거나 그 안내에 이의가 있을 때, 백성이 그 까닭을 밝힐 길을 분명히 하겠사옵니다. 기존의 청을 받는 자리에서 이의의 내용을 가려 듣고, 현행 절차에 따라 살필 관아와 다시 답을 들을 곳을 설명하겠사옵니다. 단순한 문의와 권리구제를 구하는 청의 차이도 함께 일러, 백성이 무엇을 청하는지 제대로 전하게 하겠사옵니다. 새 재판 권한이나 별도 기구 없이 곧 시행하되, 관아가 이의의 취지를 확인하고 전달하는 수고를 맡아야 하옵니다. 관할이 불분명하다는 이유로 청의 취지가 흐려지지 않게 하겠사옵니다.",
+            "title": "소관 이의의 전달과 권리구제 안내"
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_target": "민심",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "32462b696e7e21e17166d381cbcc43eca1433dda9508110acdae4c3b8d505e1e",
+        "effect_selection_version": 1,
+        "field_ids": [
+          117,
+          119,
+          113
+        ],
+        "generation_version": 2,
+        "id": "q14-slot-1-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "4e073dc800c63ad06e77a40b9215d053387d22bab950edbfbf6c974bd07777d2",
+        "person_field_version": 2,
+        "quarter": 14,
+        "reporter_id": "person-14-state-council-chair-17",
+        "result_speech": {
+          "대성공": "담당자들의 협조로 기대 이상의 성과를 거두었사옵니다.",
+          "대실패": "업무 조정에 큰 차질이 생겼사옵니다.",
+          "성공": "정한 절차에 따라 맡은 업무를 추진하였사옵니다.",
+          "실패": "준비와 협조가 부족하여 뜻한 성과를 거두지 못했사옵니다.",
+          "초성공": "현장과 관청의 협조가 두드러져 큰 성과를 거두었사옵니다.",
+          "초실패": "집행에 심각한 혼선이 생겨 뜻한 개선을 이루지 못했사옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "황해도 민심 성장 기회에 연결된 최초 분야 지방제도에 따라, 기존 지방업무의 접수·관할 안내와 공동업무의 답변 책임이 어긋나는 현안으로 구성했다.",
+          "fact_status": "이번 상황초안에서 제시하는 지방업무 안내 혼선이다. 과거 사건의 확정 결과나 조직적 저항을 전제하지 않으며, 피해 규모·관련 인원·신규 시설·기술을 확정하지 않는다.",
+          "problem": "전하, 황해도에서 백성의 청을 받는 일과 그 소관을 가리는 일의 안내가 서로 맞지 않아, 백성이 어느 관아에 뜻을 전해야 할지 다시 묻게 되는 일이 있사옵니다. 한 관아에서 받은 청도 다른 관아와 함께 살펴야 하는 대목에 이르면, 누가 답을 전할지 분명하지 않사옵니다. 관아마다 맡은 일을 설명하고는 있으나 백성이 들은 안내와 다음에 듣는 안내가 이어지지 않는 것이 문제이옵니다. 청을 낸 백성은 제 뜻이 맡을 곳에 제대로 닿았는지 알고자 하고, 이를 받는 관아는 소관을 벗어난 답을 내었다가 일을 그르칠까 염려하옵니다. 함께 맡는 일의 경계를 백성에게 어떻게 알릴지 정하지 않으면, 관아를 찾아도 답을 얻기 어렵다는 불신이 남을 수 있사옵니다.",
+          "stakeholders": [
+            {
+              "action": "안내받은 소관과 답변을 받을 곳을 관아에 다시 묻는다.",
+              "actor": "황해도에서 청을 내는 백성",
+              "demand": "어느 관아가 맡으며 어디에서 답을 듣는지 일관된 안내",
+              "interest": "자신의 청이 소관 관아에 전달되고 처리 경로를 알 수 있음"
+            },
+            {
+              "action": "맡은 업무를 안내하며 공동 소관에 해당하는 청의 담당 범위를 확인한다.",
+              "actor": "황해도 지방업무를 맡은 관아",
+              "demand": "함께 맡는 일에서 각 관아의 소관과 답변 책임을 명확히 함",
+              "interest": "소관을 벗어난 답변을 피하면서 접수한 청을 처리함"
+            }
+          ],
+          "stakes": "백성이 청의 처리 경로를 알 수 있는가, 관아가 공동 소관 업무에 대해 책임 있는 답을 전할 수 있는가에 따라 지방행정에 대한 신뢰가 달라진다."
+        },
+        "situation_hash": "8a4adf8e77ceca34945f2a36ecaeaa0fa15dd78b64306a4768857bee893dffe7",
+        "slot_id": "q14-slot-1",
+        "speech": "전하, 황해도에서 백성의 청을 받는 일과 그 소관을 가리는 일의 안내가 서로 맞지 않아, 백성이 어느 관아에 뜻을 전해야 할지 다시 묻게 되는 일이 있사옵니다. 한 관아에서 받은 청도 다른 관아와 함께 살펴야 하는 대목에 이르면, 누가 답을 전할지 분명하지 않사옵니다. 관아마다 맡은 일을 설명하고는 있으나 백성이 들은 안내와 다음에 듣는 안내가 이어지지 않는 것이 문제이옵니다. 청을 낸 백성은 제 뜻이 맡을 곳에 제대로 닿았는지 알고자 하고, 이를 받는 관아는 소관을 벗어난 답을 내었다가 일을 그르칠까 염려하옵니다. 함께 맡는 일의 경계를 백성에게 어떻게 알릴지 정하지 않으면, 관아를 찾아도 답을 얻기 어렵다는 불신이 남을 수 있사옵니다.",
+        "stakeholder_review": [
+          {
+            "action": "안내받은 소관과 답변을 받을 곳을 관아에 다시 묻는다.",
+            "actor": "황해도에서 청을 내는 백성",
+            "demand": "어느 관아가 맡으며 어디에서 답을 듣는지 일관된 안내",
+            "interest": "자신의 청이 소관 관아에 전달되고 처리 경로를 알 수 있음"
+          },
+          {
+            "action": "맡은 업무를 안내하며 공동 소관에 해당하는 청의 담당 범위를 확인한다.",
+            "actor": "황해도 지방업무를 맡은 관아",
+            "demand": "함께 맡는 일에서 각 관아의 소관과 답변 책임을 명확히 함",
+            "interest": "소관을 벗어난 답변을 피하면서 접수한 청을 처리함"
+          }
+        ],
+        "status": "published",
+        "title": "황해도 · 공동 소관 업무의 접수·답변 안내",
+        "type": "policy_competition",
+        "type_reason": "현행 번호별 정책사건. 고정된 현안에 대해 전담 분야별 접근과 직접 성과가 다른 세 방안을 비교한다.",
+        "type_validation_version": 2
+      },
+      "event_id": "q14-slot-1-event",
+      "player_text": "황: 2 주민협의 역량을 통해 백성들에게 안내한다.",
+      "quarter": 14,
+      "reason": "사용자가 선택안과 추가 역량을 명시하여 선택안만 재검수"
+    }
+  ]
+}

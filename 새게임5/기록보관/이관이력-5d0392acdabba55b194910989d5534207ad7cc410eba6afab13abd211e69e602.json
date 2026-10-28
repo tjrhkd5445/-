@@ -1,0 +1,616 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            119
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-04"
+          ],
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-04"
+          ],
+          "excluded": [],
+          "parts": {
+            "왕권파": 3,
+            "조선 상업": 4,
+            "조선 외교": 2,
+            "통상·상공업 역량": 1
+          },
+          "source_field_id": 119,
+          "total": 10
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              119
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-04"
+            ],
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-04"
+            ],
+            "excluded": [],
+            "parts": {
+              "왕권파": 3,
+              "조선 상업": 4,
+              "조선 외교": 2,
+              "통상·상공업 역량": 1
+            },
+            "source_field_id": 119,
+            "total": 10
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              132
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "왕권파": 3,
+              "의료·보건 역량": 0,
+              "조선 보건": 1,
+              "조선 행정": 5
+            },
+            "source_field_id": 132,
+            "total": 9
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              107
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "법제·사법정책 역량": 0,
+              "안동김씨파": 3,
+              "조선 민심": 4,
+              "조선 행정": 5
+            },
+            "source_field_id": 107,
+            "total": 12
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "외교",
+                "상업"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q14-slot-3-event-1"
+            },
+            "burden_reason": "공개한 사업비 이외 추가 희생 없음. 기존 인력·현재 기술 범위에서 실행.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "상인 문의를 공인 문서 회답에 잇다의 혼선",
+              "field_id": 119,
+              "success_name": "상인 문의를 공인 문서 회답에 잇다 경험"
+            },
+            "disclosure": {
+              "burden_reason": "공개한 사업비 이외 추가 희생 없음. 기존 인력·현재 기술 범위에서 실행. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 외교 −2.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 외교 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 외교 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 외교 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 외교 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 외교 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 외교 (통상·상공업의 상인 이해 대표라는 고유 소관을 유지하면서 상인 문의와 기존 대외 공인 문서의 확인·회답 경로를 잇는 중앙외교 대응이다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "상인 문의를 기존 대외 공인 문서에 대조하고 확인된 회답을 전달하는 중앙외교 실무 역량의 변화",
+              "nonduplication": "상업 성장·재정 수입·국가 태도를 별도 효과로 중복 산정하지 않는다. 새 수교·개항·협정이나 실제 대외 관계 변경은 발생하지 않는다.",
+              "primary": "growth",
+              "reason": "상인 접수 자체보다 기존 대외 문서 왕래를 국내 문의·회답과 정확히 연결하는 능력이 직접 결과이므로 중앙 외교 성장으로 본다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "통상·상공업의 상인 이해 대표라는 고유 소관을 유지하면서 상인 문의와 기존 대외 공인 문서의 확인·회답 경로를 잇는 중앙외교 대응이다.",
+            "expected_effect_short": "조선 중앙 외교 기반 강화.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "reason": "통상·상공업의 상인 이해 대표라는 고유 소관을 유지하면서 상인 문의와 기존 대외 공인 문서의 확인·회답 경로를 잇는 중앙외교 대응이다.",
+                "scope": "central",
+                "score": "외교"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q14-slot-3-event-1",
+            "proposer_id": "person-16-chamber-commerce-chair-19",
+            "response": {
+              "action": "전하, 신 박진아는 상인의 교역 문의를 한 장부로 모으고, 기존 공인 문서에서 확인할 항목을 정리하여 문서 왕래 담당자에게 넘기겠사옵니다. 확인된 회답은 근거 문서와 함께 같은 취합 경로로 돌려보내 상인마다 다른 설명을 듣는 일을 줄이겠사옵니다. 기존 인력과 문서로 즉시 시행하므로 별도 비용은 없으나, 문의 대조와 회답 정리에 실무가 더 들고 확인을 기다리는 문의는 늦어질 수 있사옵니다. 청과의 기존 왕래를 뒷받침할 국내 전달의 정확성을 먼저 세우고자 하옵니다.",
+              "burden": "기존 담당자의 협의·분류·안내 부담을 조정하며 별도 사업비는 쓰지 않음",
+              "observable_result": "상인 문의를 기존 대외 공인 문서에 대조하고 확인된 회답을 전달하는 중앙외교 실무 역량의 변화"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 신 박진아는 상인의 교역 문의를 한 장부로 모으고, 기존 공인 문서에서 확인할 항목을 정리하여 문서 왕래 담당자에게 넘기겠사옵니다. 확인된 회답은 근거 문서와 함께 같은 취합 경로로 돌려보내 상인마다 다른 설명을 듣는 일을 줄이겠사옵니다. 기존 인력과 문서로 즉시 시행하므로 별도 비용은 없으나, 문의 대조와 회답 정리에 실무가 더 들고 확인을 기다리는 문의는 늦어질 수 있사옵니다. 청과의 기존 왕래를 뒷받침할 국내 전달의 정확성을 먼저 세우고자 하옵니다.",
+            "title": "상인 문의를 공인 문서 회답에 잇다"
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "보건",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q14-slot-3-event-2"
+            },
+            "burden_reason": "공개한 사업비 이외 추가 희생 없음. 기존 인력·현재 기술 범위에서 실행.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "왕래 상인의 의료·위생 문의를 국내에서 확인하다의 혼선",
+              "field_id": 132,
+              "success_name": "왕래 상인의 의료·위생 문의를 국내에서 확인하다 경험"
+            },
+            "disclosure": {
+              "burden_reason": "공개한 사업비 이외 추가 희생 없음. 기존 인력·현재 기술 범위에서 실행. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 보건 −2.13%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 보건 −0.53%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 보건 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 보건 +0.40%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 보건 +1.60%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 보건 +2.80%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 보건 (의료·보건의 고유 소관에 따라 동일한 상인 문의 문제에서 의료·위생 정보의 국내 확인과 안내를 우선하며 효과 범위는 한성이다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "한성 의료·보건 담당자의 상인 의료·위생 문의 확인 및 안내 역량의 변화",
+              "nonduplication": "행정 성장·의료시설·방역 성과를 별도로 중복 산정하지 않는다. 특정 질병 발생이나 외국의 방역 통보를 새 사실로 만들지 않으며 실제 대외 관계를 변경하지 않는다.",
+              "primary": "growth",
+              "reason": "교역 일반의 문서 회답보다 의료·위생 정보의 국내 검토와 안내가 직접 결과이므로 한성 보건 성장으로 본다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "의료·보건의 고유 소관에 따라 동일한 상인 문의 문제에서 의료·위생 정보의 국내 확인과 안내를 우선하며 효과 범위는 한성이다.",
+            "expected_effect_short": "한성 보건 기반 강화.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "의료·보건의 고유 소관에 따라 동일한 상인 문의 문제에서 의료·위생 정보의 국내 확인과 안내를 우선하며 효과 범위는 한성이다.",
+                "scope": "node",
+                "score": "보건"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q14-slot-3-event-2",
+            "proposer_id": "person-31-hygiene-director-yu-harin-32",
+            "response": {
+              "action": "전하, 신 유하린은 기존 왕래에 참여하는 상인의 문의 가운데 의료와 위생에 관한 것부터 가려 한성의 의료·보건 담당자가 국내에서 확인할 수 있는 설명을 마련하게 하겠사옵니다. 확인하지 못한 내용은 확인 전이라 밝혀 전하고, 검토된 안내는 문의 취합 담당자를 거쳐 상인에게 돌려보내겠사옵니다. 기존 인력으로 즉시 시행하여 별도 비용은 없사오나, 의료 실무자의 설명 검토가 늘고 다른 교역 문의의 회답 정비는 뒤로 밀릴 수 있사옵니다. 특정 질병이나 방역 통보를 전제하지 않고 국내의 보건 안내 경로를 먼저 다듬자는 뜻이옵니다.",
+              "burden": "기존 담당자의 협의·분류·안내 부담을 조정하며 별도 사업비는 쓰지 않음",
+              "observable_result": "한성 의료·보건 담당자의 상인 의료·위생 문의 확인 및 안내 역량의 변화"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 신 유하린은 기존 왕래에 참여하는 상인의 문의 가운데 의료와 위생에 관한 것부터 가려 한성의 의료·보건 담당자가 국내에서 확인할 수 있는 설명을 마련하게 하겠사옵니다. 확인하지 못한 내용은 확인 전이라 밝혀 전하고, 검토된 안내는 문의 취합 담당자를 거쳐 상인에게 돌려보내겠사옵니다. 기존 인력으로 즉시 시행하여 별도 비용은 없사오나, 의료 실무자의 설명 검토가 늘고 다른 교역 문의의 회답 정비는 뒤로 밀릴 수 있사옵니다. 특정 질병이나 방역 통보를 전제하지 않고 국내의 보건 안내 경로를 먼저 다듬자는 뜻이옵니다.",
+            "title": "왕래 상인의 의료·위생 문의를 국내에서 확인하다"
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "행정",
+                "민심"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q14-slot-3-event-3"
+            },
+            "burden_reason": "공개한 사업비 이외 추가 희생 없음. 기존 인력·현재 기술 범위에서 실행.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "문의 소관과 설명의 법적 범위를 가르다의 혼선",
+              "field_id": 107,
+              "success_name": "문의 소관과 설명의 법적 범위를 가르다 경험"
+            },
+            "disclosure": {
+              "burden_reason": "공개한 사업비 이외 추가 희생 없음. 기존 인력·현재 기술 범위에서 실행. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 행정 −1.58%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 행정 −0.39%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 행정 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 행정 +0.29%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 행정 +1.19%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 행정 +2.07%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 행정 (법제·사법정책의 법과 행정 절차 정비 소관을 살려 국내 상인 문의의 담당 소관과 설명 권한을 분류하며 효과 범위는 한성이다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "한성 담당 관원의 문의 소관 배분과 법적 설명 범위 분류 역량의 변화",
+              "nonduplication": "민심·정치 영향력·중앙 외교 성장을 별도로 중복 산정하지 않는다. 상인의 권리나 대외 합의 내용을 새로 확정하지 않으며 실제 대외 관계를 변경하지 않는다.",
+              "primary": "growth",
+              "reason": "새 법령이나 대외 규정을 만드는 것이 아니라 현행 근거에 따른 국내 회신 책임과 처리 절차를 정리하므로 한성 행정 성장으로 본다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "법제·사법정책의 법과 행정 절차 정비 소관을 살려 국내 상인 문의의 담당 소관과 설명 권한을 분류하며 효과 범위는 한성이다.",
+            "expected_effect_short": "한성 행정 기반 강화.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "법제·사법정책의 법과 행정 절차 정비 소관을 살려 국내 상인 문의의 담당 소관과 설명 권한을 분류하며 효과 범위는 한성이다.",
+                "scope": "node",
+                "score": "행정"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q14-slot-3-event-3",
+            "proposer_id": "person-06-justice-minister-7",
+            "response": {
+              "action": "전하, 신 이진아는 상인의 국내 문의를 먼저 소관별로 나누고, 한성의 담당 관원이 기존 법과 공인 문서에 따라 설명할 수 있는 범위와 별도 확인을 기다릴 범위를 적게 하겠사옵니다. 접수한 문의에는 담당처와 회신 근거를 함께 기록하여 권한 밖의 설명이 확정된 답처럼 전해지지 않게 하겠사옵니다. 기존 장부와 인력으로 즉시 시행하므로 별도 비용은 없으나, 소관 분류에 손이 들고 상인이 답을 받기까지 절차가 늘 수 있사옵니다. 문의를 폭넓게 모으기보다 국내 회신의 책임과 법적 범위를 먼저 분명히 하자는 뜻이옵니다.",
+              "burden": "기존 담당자의 협의·분류·안내 부담을 조정하며 별도 사업비는 쓰지 않음",
+              "observable_result": "한성 담당 관원의 문의 소관 배분과 법적 설명 범위 분류 역량의 변화"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 신 이진아는 상인의 국내 문의를 먼저 소관별로 나누고, 한성의 담당 관원이 기존 법과 공인 문서에 따라 설명할 수 있는 범위와 별도 확인을 기다릴 범위를 적게 하겠사옵니다. 접수한 문의에는 담당처와 회신 근거를 함께 기록하여 권한 밖의 설명이 확정된 답처럼 전해지지 않게 하겠사옵니다. 기존 장부와 인력으로 즉시 시행하므로 별도 비용은 없으나, 소관 분류에 손이 들고 상인이 답을 받기까지 절차가 늘 수 있사옵니다. 문의를 폭넓게 모으기보다 국내 회신의 책임과 법적 범위를 먼저 분명히 하자는 뜻이옵니다.",
+            "title": "문의 소관과 설명의 법적 범위를 가르다"
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_target": "외교",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "9e3b5eef0285c3b936e1cbc47f5a7fe8c0fe8283e35ef903cb956f73ffb37035",
+        "effect_selection_version": 1,
+        "field_ids": [
+          119,
+          132,
+          107
+        ],
+        "generation_version": 2,
+        "id": "q14-slot-3-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "4e073dc800c63ad06e77a40b9215d053387d22bab950edbfbf6c974bd07777d2",
+        "person_field_version": 2,
+        "quarter": 14,
+        "reporter_id": "person-16-chamber-commerce-chair-19",
+        "result_speech": {
+          "대성공": "담당자들의 협조로 기대 이상의 성과를 거두었사옵니다.",
+          "대실패": "업무 조정에 큰 차질이 생겼사옵니다.",
+          "성공": "정한 절차에 따라 맡은 업무를 추진하였사옵니다.",
+          "실패": "준비와 협조가 부족하여 뜻한 성과를 거두지 못했사옵니다.",
+          "초성공": "현장과 관청의 협조가 두드러져 큰 성과를 거두었사옵니다.",
+          "초실패": "집행에 심각한 혼선이 생겨 뜻한 개선을 이루지 못했사옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "1839년 3분기 중앙외교 현안. 기존 청과의 공인 교역 및 문서 왕래를 지원하기 위한 국내 상인 문의취합·정확한 정보전달 경로 정비에 한정한다. 최초 119 통상상공업 전담 박진아의 소관에서 다룬다.",
+          "fact_status": "기존 청과의 공인 교역과 문서 왕래를 전제로 한 상황초안이다. 문의와 회답 경로의 정비 필요성을 제기하며 실제 오보·거래손실의 발생이나 새 대외 합의·태도는 확정하지 않는다.",
+          "problem": "전하, 청과의 공인 교역과 문서 왕래를 두고 국내 상인들이 묻는 내용을 한데 모아 확인하고, 확인된 답을 다시 전할 경로를 정해야 하옵니다. 상인마다 따로 물어 얻은 말을 돌리게 두면 확인되지 않은 설명이 거래의 근거가 될 수 있사옵니다. 상공업을 맡은 박진아가 문의를 취합하되, 국내에서 답할 수 있는 사안과 청과의 문서 확인이 필요한 사안을 가르는 기준, 확인을 맡을 곳, 회답을 상인들에게 알릴 절차가 필요하옵니다. 문의를 널리 받으면 상인들의 사정을 더 살필 수 있으나 확인할 문서도 늘고, 접수와 회답을 엄격히 묶으면 전달은 일정해져도 급한 문의가 늦어질 우려가 있사옵니다. 기존 왕래를 뒷받침할 국내 전달 경로를 어떻게 정비할지 살펴 주시옵소서.",
+          "stakeholders": [
+            {
+              "action": "국내 상인 문의의 취합과 확인·전달 경로 정비를 조정에 건의한다.",
+              "actor": "박진아(통상상공업 전담)",
+              "demand": "문의 접수와 분류, 관계 담당자에 대한 확인 요청, 회답 전달의 책임과 절차를 정할 것",
+              "interest": "상인의 문의를 국내에서 취합하고 확인된 정보를 일관되게 전달하는 것"
+            },
+            {
+              "action": "거래와 문서 왕래에 관한 문의를 국내 취합 담당자에게 제기하는 당사자다.",
+              "actor": "청과의 기존 공인 교역에 참여하는 국내 상인",
+              "demand": "문의할 곳과 확인된 회답을 받을 경로를 분명히 할 것",
+              "interest": "거래 준비에 필요한 정확한 설명을 제때 받는 것"
+            },
+            {
+              "action": "소관 문서로 확인 가능한 사안에 대한 검토와 회답을 맡을 관계 당사자다.",
+              "actor": "청과의 문서 왕래를 담당하는 관원",
+              "demand": "국내에서 처리할 문의와 문서 확인이 필요한 문의를 구분해 전달할 것",
+              "interest": "공인 문서에 근거한 설명을 유지하고 확인 요청을 처리 가능한 범위로 정리하는 것"
+            }
+          ],
+          "stakes": "상인 문의의 접근성, 문서 확인의 정확성, 회답 속도와 담당자의 처리 부담을 함께 조정해야 한다. 확인된 설명이 안정적으로 전달되지 않으면 상인의 거래 판단이 흔들릴 수 있고, 확인 절차가 지나치게 길어지면 기존 왕래를 지원하는 데 차질이 생길 수 있다."
+        },
+        "situation_hash": "2177b871db8454c9d21b3d0fb3a6b387275047acaa3300a360d872050450bec0",
+        "slot_id": "q14-slot-3",
+        "speech": "전하, 청과의 공인 교역과 문서 왕래를 두고 국내 상인들이 묻는 내용을 한데 모아 확인하고, 확인된 답을 다시 전할 경로를 정해야 하옵니다. 상인마다 따로 물어 얻은 말을 돌리게 두면 확인되지 않은 설명이 거래의 근거가 될 수 있사옵니다. 상공업을 맡은 박진아가 문의를 취합하되, 국내에서 답할 수 있는 사안과 청과의 문서 확인이 필요한 사안을 가르는 기준, 확인을 맡을 곳, 회답을 상인들에게 알릴 절차가 필요하옵니다. 문의를 널리 받으면 상인들의 사정을 더 살필 수 있으나 확인할 문서도 늘고, 접수와 회답을 엄격히 묶으면 전달은 일정해져도 급한 문의가 늦어질 우려가 있사옵니다. 기존 왕래를 뒷받침할 국내 전달 경로를 어떻게 정비할지 살펴 주시옵소서.",
+        "stakeholder_review": [
+          {
+            "action": "국내 상인 문의의 취합과 확인·전달 경로 정비를 조정에 건의한다.",
+            "actor": "박진아(통상상공업 전담)",
+            "demand": "문의 접수와 분류, 관계 담당자에 대한 확인 요청, 회답 전달의 책임과 절차를 정할 것",
+            "interest": "상인의 문의를 국내에서 취합하고 확인된 정보를 일관되게 전달하는 것"
+          },
+          {
+            "action": "거래와 문서 왕래에 관한 문의를 국내 취합 담당자에게 제기하는 당사자다.",
+            "actor": "청과의 기존 공인 교역에 참여하는 국내 상인",
+            "demand": "문의할 곳과 확인된 회답을 받을 경로를 분명히 할 것",
+            "interest": "거래 준비에 필요한 정확한 설명을 제때 받는 것"
+          },
+          {
+            "action": "소관 문서로 확인 가능한 사안에 대한 검토와 회답을 맡을 관계 당사자다.",
+            "actor": "청과의 문서 왕래를 담당하는 관원",
+            "demand": "국내에서 처리할 문의와 문서 확인이 필요한 문의를 구분해 전달할 것",
+            "interest": "공인 문서에 근거한 설명을 유지하고 확인 요청을 처리 가능한 범위로 정리하는 것"
+          }
+        ],
+        "status": "published",
+        "title": "중앙 · 대청 교역 문의와 공인 문서 회답의 연결",
+        "type": "policy_competition",
+        "type_reason": "현행 번호별 정책사건. 고정된 현안에 대해 전담 분야별 접근과 직접 성과가 다른 세 방안을 비교한다.",
+        "type_validation_version": 2
+      },
+      "event_id": "q14-slot-3-event",
+      "player_text": "중1: 1 왕권보정 청나라교섭역량 주민협의역량 통상·상공업역량",
+      "quarter": 14,
+      "reason": "사용자가 선택안과 추가 역량을 명시하여 선택안만 재검수"
+    }
+  ]
+}
