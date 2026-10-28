@@ -824,7 +824,11 @@ def defer_free_action(state,payload):
 
 
 def publish_event(state,event):
-    event=dependency('표준성과표').expand(event,SimpleNamespace(**globals()),state)
+    # 입력틀은 unwrap에서 성과표까지 검수한다. 원시 입력만 여기서 펼친다.
+    if 'draft_version' in event:
+        event=dependency('사건입력틀').unwrap(state,event,'publish',SimpleNamespace(**globals()))
+    else:
+        event=dependency('표준성과표').expand(event,SimpleNamespace(**globals()),state)
     event=copy.deepcopy(event)
     review_free_action_origin(state,event)
     event=dependency('효과선정').prepare(event)
@@ -1560,12 +1564,14 @@ def main():
                     view=drafting.build(state,args.event,api)
                 else:
                     require(payload is not None,'--input 입력틀 파일 필요')
-                    command=payload['command'];prepared=drafting.unwrap(state,payload,command,api)
-                    if command=='publish':publish_event(copy.deepcopy(state),prepared)
-                    else:dependency('사건생성절차').freeze(copy.deepcopy(state),prepared,api)
+                    command=payload['command']
+                    if command=='publish':publish_event(state,payload)
+                    else:
+                        prepared=drafting.unwrap(state,payload,command,api)
+                        dependency('사건생성절차').freeze(state,prepared,api)
                     view={'valid':True,'command':command,'state_changed':False}
                 print(json.dumps(view,ensure_ascii=False,indent=2,default=str));return
-            if payload and args.command in ('publish','freeze-situation'):
+            if payload and args.command=='freeze-situation':
                 payload=dependency('사건입력틀').unwrap(state,payload,args.command,SimpleNamespace(**globals()))
             if args.command.startswith('inspect-'):
                 query=dependency('운영조회')

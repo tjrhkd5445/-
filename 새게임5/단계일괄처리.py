@@ -23,7 +23,7 @@ def run(state,payload,e):
         sid=(item.get('payload',{}) if 'draft_version' in item else item)['slot_id']
         try:
             prepared=copy.deepcopy(item)
-            if command in ('freeze-situation','publish'):
+            if command=='freeze-situation':
                 prepared=e.dependency('사건입력틀').unwrap(result,prepared,command,e)
             if command=='publish':result=e.publish_event(result,prepared)
             else:
