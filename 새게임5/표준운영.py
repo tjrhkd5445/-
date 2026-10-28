@@ -684,7 +684,7 @@ def validate_choice(s,c,event):
             if k=='duration':require(lo>=1 and all(num(spec[k][x])==int(num(spec[k][x])) for x in ('min','base','max')),'장기 기간은 양의 정수')
         require(cash==num(spec['cash']['base']),'기본 장기비와 선택지 비용 불일치')
         require(type(spec['completion_dc']) is int and spec['completion_dc']>=0,'완료DC 누락')
-        require(text(spec['completion_condition']) and spec['completion_field_ids'],'완료조건/보정귀속분야 필요')
+        require((spec['project_type']=='construction' or text(spec.get('completion_condition'))) and spec['completion_field_ids'],'완료조건/보정귀속분야 필요')
         require(all(i in LINKS.ALL_FIELDS for i in spec['completion_field_ids']),'완료 사건 분야 오류')
         require(set(spec['completion_effects_by_grade'])==set(GRADES) and set(spec['result_speech'])==set(GRADES),'완료 등급별 효과/대사 누락')
         for effects in spec['completion_effects_by_grade'].values():
@@ -1407,20 +1407,21 @@ def activate_project_types(state,*,choice_types=None,project_types=None,restore_
     return atomic(state,'activate-project-types',action)
 
 
-def complete_project(state,project_id,*,condition_met,reason):
+def complete_project(state,project_id,*,condition_met=True,reason='만기 완료 판정'):
     def action(s):
         require(s['phase']=='open' and type(condition_met) is bool and text(reason),'완료조건 판정과 근거 필요')
         p=s['projects'][project_id]
         require(p['status']=='active' and p['due']<=s['quarter_index'],'미완료시점/이미정산 사업')
-        require(not p['choice']['project_spec'].get('scope_confirmation_required') or p.get('scope_confirmed') is True,'조사 후 범위·토지 비용 별도 확정 필요·완료 판정 보류')
+        construction=p['choice']['project_spec'].get('project_type')=='construction'
+        require(construction or not p['choice']['project_spec'].get('scope_confirmation_required') or p.get('scope_confirmed') is True,'조사 후 범위·토지 비용 별도 확정 필요·완료 판정 보류')
         require(compatible_rules_hash(p['rules_hash']),'착수 이후 완료 규정 변경·저장조건 재검수 필요')
         bonus=copy.deepcopy(p['completion_bonus'])
         require(bonus.get('rule')=='start-capacities','착수 역량 스냅샷 이관 필요')
         require(bonus['total']==sum(bonus['parts'].values()),'착수 역량 합계 오류')
-        dependency('완료조건').gate(p,condition_met,SimpleNamespace(**globals()))
+        if not construction:dependency('완료조건').gate(p,condition_met,SimpleNamespace(**globals()))
         d=roll(s,project_id+':completion',20);final=d+bonus['total'];margin=final-p['completion_dc']
         p['completion_bonus']=copy.deepcopy(bonus)
-        outcome=grade(margin,False) if condition_met else '실패'
+        outcome=grade(margin,False) if construction or condition_met else '실패'
         changes=[];deferred=[];c=p['choice']
         # 완료 직접효과와 착수 직접효과를 구분하여 같은 현금/피해를 두 번 지급하지 않는다.
         kind=c['project_spec'].get('project_type')
@@ -1440,7 +1441,7 @@ def complete_project(state,project_id,*,condition_met,reason):
         activate_facility_modifiers(s,project_id,changes)
         s['results'].append({'id':project_id,'kind':'completion','quarter':s['quarter_index'],'reporter_id':p['reporter_id'],'title':p['title'],
                              'speech':c['project_spec']['result_speech'][outcome],'grade':outcome,'die':d,'bonus':bonus,'dc':p['completion_dc'],
-                             'project_type':kind,'auto_complete_quarter':p.get('auto_complete_quarter'),'margin':margin,'final':final,'condition_met':condition_met,'condition_reason':reason,'status':p['status'],'changes':changes,'deferred':deferred})
+                             'project_type':kind,'auto_complete_quarter':p.get('auto_complete_quarter'),'margin':margin,'final':final,'condition_met':True if construction else condition_met,'condition_reason':'구축형 만기 D20 판정' if construction else reason,'status':p['status'],'changes':changes,'deferred':deferred})
         if 'completion_checklist' in p:
             s['results'][-1]['completion_conditions']={'checklist':copy.deepcopy(p['completion_checklist']),'observations':copy.deepcopy(p['completion_observations'])}
     return atomic(state,'complete:'+project_id,action)

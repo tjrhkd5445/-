@@ -36,6 +36,24 @@ class CompletionConditions(unittest.TestCase):
         with patch.object(e,'roll',side_effect=AssertionError('미확인 주사위 금지')):
             with self.assertRaisesRegex(ValueError,'미확인'):e.complete_project(s,ident,condition_met=True,reason='기간 경과')
         self.assertEqual(s,before)
+    def test_construction_ignores_unverified_and_unmet_conditions(self):
+        for status in ('unverified','unmet'):
+            s,ident=self.project()
+            if status=='unmet':s=self.record(s,ident,'unmet')
+            s['projects'][ident]['choice']['project_spec']['project_type']='construction'
+            s['projects'][ident]['choice']['project_spec']['scope_confirmation_required']=True
+            with patch.object(e,'roll',return_value=1):
+                out=e.complete_project(s,ident,condition_met=False,reason='조건 확인 생략')
+            self.assertEqual(out['projects'][ident]['status'],'completed')
+            self.assertTrue(out['results'][-1]['condition_met'])
+    def test_construction_failure_keeps_delay(self):
+        s,ident=self.project()
+        s['projects'][ident]['choice']['project_spec']['project_type']='construction'
+        s['projects'][ident]['completion_dc']=10
+        with patch.object(e,'roll',return_value=9):out=e.complete_project(s,ident)
+        self.assertEqual(out['projects'][ident]['status'],'delayed')
+        self.assertEqual(out['projects'][ident]['auto_complete_quarter'],s['quarter_index']+1)
+
     def test_records_preserve_bonus_terms_and_history(self):
         s,ident=self.project();before=copy.deepcopy(s['projects'][ident]);draws=copy.deepcopy(s['draws'])
         out=self.record(s,ident);p=out['projects'][ident]
