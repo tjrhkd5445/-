@@ -27,12 +27,19 @@ class ScopedQueryTests(unittest.TestCase):
   for r in self.s['results']:views.append(self.q.result_view(self.s,r['id']))
   self.assertNotIn('DO_NOT_PRINT',json.dumps(views))
   self.assertEqual(before,self.s)
- def test_no_individual_modifier_reads_and_32_capacity_rows(self):
+ def test_current_and_legacy_capacity_views_use_aggregates_without_modifier_reads(self):
   class NoRead(list):
    def __iter__(self):raise AssertionError('개별 보정 읽기 금지')
-  self.s['modifiers']=NoRead()
-  self.assertEqual(len(self.q.capacities_view(self.s)['capacities']),32)
-  for eid in self.s['events']:self.q.event_view(self.s,eid)
+  current=self.m.dependency('인물분야').activate(self.s,{'player_text':'43분야 조회 검증'},self.m.SimpleNamespace(**vars(self.m)))
+  for state,count in ((self.s,32),(current,43)):
+   with self.subTest(fields=count):
+    before=copy.deepcopy(state)
+    state['modifiers']=NoRead(state['modifiers'])
+    view=self.q.capacities_view(state)
+    self.assertEqual(len(view['capacities']),count)
+    for eid in state['events']:self.q.event_view(state,eid)
+    state['modifiers']=before['modifiers']
+    self.assertEqual(state,before)
  def test_missing_ids_and_invalid_choice_fail_closed(self):
   for eid in (None,'absent'):
    with self.assertRaises(ValueError):self.q.event_view(self.s,eid)

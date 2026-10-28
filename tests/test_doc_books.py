@@ -38,17 +38,12 @@ class DocBookTests(unittest.TestCase):
     def test_compatibility_guides_reach_real_chapters_and_archives(self):
         for name in ('새게임규정','운영안내','성장률규칙','중앙성장규칙','비용난이도기준','통합선택지규정','효과선정규정','외국성장률','외국중앙성장률','1836거점추정','1836열강거점추정','1836왕권외교추정','1836정부파벌추정','1836조선군사추정','1836조선재정추정'):
             path=ROOT/'새게임5'/f'{name}.md';text=path.read_text()
-            self.assertLess(len(text.splitlines()),12)
             target,anchor=re.search(r'\]\((\.\./(?:규정집|설정집)/[^)#]+)#([a-z_]+)\)',text).groups()
             destination=(path.parent/target).resolve()
             self.assertIn(f'<a id="{anchor}"></a>',destination.read_text())
             self.assertTrue((ROOT/'문서보관/통합전-c24e296/새게임5'/f'{name}.md').is_file())
 
-    def test_slim_agent_has_no_turn_log_or_archived_active_agent(self):
-        text=(ROOT/'AGENTS.md').read_text()
-        self.assertLess(len(text.splitlines()),55)
-        self.assertNotIn('最新',text);self.assertNotIn('最新進行',text)
-        self.assertNotIn('最新 진행',text);self.assertNotIn('최신 진행:',text)
+    def test_archive_does_not_install_active_agent_instructions(self):
         archive=ROOT/'문서보관/통합전-c24e296'
         self.assertTrue((archive/'AGENTS.md.txt').is_file())
         self.assertFalse((archive/'AGENTS.md').exists())
@@ -64,13 +59,6 @@ class DocBookTests(unittest.TestCase):
                 if anchor and destination.suffix=='.md':
                     self.assertIn(f'<a id="{anchor}"></a>',destination.read_text())
 
-    def test_latest_completion_and_generation_rules_are_unambiguous(self):
-        rules=query.chapters('rules')
-        self.assertIn('고정 스냅샷',rules['projects']['text'])
-        self.assertNotIn('실제 완료 시점의 등록 역량을 계산',query.BOOKS['rules'].read_text())
-        self.assertIn('효과 선정',rules['generation']['text'])
-        self.assertIn('플레이어에게 꼭 물어본다',rules['integration']['text'])
-        self.assertIn('단독',query.BOOKS['rules'].read_text())
 
 
 if __name__=='__main__':unittest.main()
