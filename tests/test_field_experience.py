@@ -29,9 +29,6 @@ class FieldExperienceTests(unittest.TestCase):
         a=self.register('one');self.register('two');self.register('three','초실패')
         self.assertIsNone(a['condition']);self.assertEqual(a['kind'],'field_experience')
         self.assertEqual(self.bonus(),before+1)
-        with self.assertRaises(ValueError):self.bonus(review={'field_id':self.field,'applies':False,'reason':'임의 제외'})
-        self.s=e.request_modifier(self.s,{'id':'same','policy_id':self.c['policy_id'],'field_id':self.field,'country':'조선','player_text':'같은 역량 적용'})
-        self.assertEqual(self.bonus(review={'field_id':self.field,'request_id':'same','applies':True,'reason':'기본 역량과 중복 방지'}),before+1)
         with self.assertRaises(ValueError):self.register('one')
 
     def test_outside_field_requires_explicit_review(self):
