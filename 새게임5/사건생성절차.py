@@ -11,7 +11,7 @@ CENTRAL=tuple(range(26,33))
 
 
 def initial_slot(seed, quarter, slot_id, kind, aviation):
-    return {'numbered_policy_version':1,'generation_version':VERSION,'generation_stage':'awaiting_opportunity','field_ids':[]}
+    return {'numbered_policy_version':1,'generation_version':VERSION,'generation_stage':'awaiting_opportunity','field_ids':[],'response_allocation_version':1}
 
 
 def draw_opportunity(state, payload, e):
@@ -80,6 +80,29 @@ def freeze(state, payload, e):
     return e.atomic(state,'freeze-situation:'+payload['slot_id'],action)
 
 
+def allocate_responses(state, slot, registry, rng, e):
+    """효과 대상의 최소 배정 횟수 우선, 이후 연결 분야 균등 추첨."""
+    kind=slot['kind']
+    scores=OPPORTUNITY['local_scores'] if kind=='regional' else [x for x in OPPORTUNITY['central_scores'] if x!='공군' or state['aviation_introduced']]
+    counts=state.setdefault('response_growth_allocations',{}).setdefault(kind,{})
+    pool=registry.pool(state,kind)
+    fields=[slot['primary_field_id']];targets=[];audit=[]
+    for number in (2,3):
+        candidates={score:[fid for fid in pool if fid not in fields and score in {x for values in registry.FIELDS[fid]['growth_recommendations'].values() for x in values}]
+                    for score in scores}
+        candidates={score:fids for score,fids in candidates.items() if fids and score not in targets}
+        e.require(bool(candidates),'균등 배정 가능한 서로 다른 국정·전담 분야 부족·플레이어 결정 필요')
+        # 같은 사건의 1번·2번 대상과의 중복은 가능한 경우 피한다.
+        distinct={score:fids for score,fids in candidates.items() if slot.get('core_effect')!='growth' or score!=slot.get('core_target')}
+        candidates=distinct or candidates
+        lowest=min(counts.get(score,0) for score in candidates)
+        least=[score for score in candidates if counts.get(score,0)==lowest]
+        score=rng.choice(least);fid=rng.choice(candidates[score])
+        audit.append({'number':number,'eligible_scores':list(candidates),'least_used_scores':least,'count_before':counts.get(score,0),'score':score,'field_id':fid})
+        counts[score]=counts.get(score,0)+1;targets.append(score);fields.append(fid)
+    slot.update(field_ids=fields,response_growth_targets=targets,response_allocation_audit=audit)
+
+
 def draw_responses(state, payload, e):
     def action(s):
         slot=slot_for(s,payload['slot_id'],e)
@@ -87,7 +110,10 @@ def draw_responses(state, payload, e):
         rng=random.Random(f'{s["seed"]}:responses-v1:{s["quarter_index"]}:{slot["id"]}')
         pool=GENERAL if slot['generation_version']==2 else tuple(list(range(1,18))+list(range(22,26)))
         if slot.get('person_field_version')==2:pool=e.dependency('인물분야').pool(s,slot['kind'])
-        slot['field_ids']=[slot['primary_field_id']]+rng.sample([i for i in pool if i!=slot['primary_field_id']],2)
+        if slot.get('response_allocation_version')==1 and slot.get('person_field_version')==2:
+            allocate_responses(s,slot,e.dependency('인물분야'),rng,e)
+        else:
+            slot['field_ids']=[slot['primary_field_id']]+rng.sample([i for i in pool if i!=slot['primary_field_id']],2)
         slot['generation_stage']='awaiting_responses'
     return e.atomic(state,'draw-response-fields:'+payload['slot_id'],action)
 
@@ -125,6 +151,12 @@ def hydrate(event, slot, e):
         out.update(generation_version=2,core_effect=slot['core_effect'],core_target=slot['core_target'])
         if slot.get('person_field_version')==2:out.update(person_field_version=2,person_field_catalog_hash=e.dependency('인물분야').signature())
         e.require(all('negative_removal' not in {c['effect_review']['primary'],*c['effect_review'].get('secondary',[])} for c in out['choices']),'부정치 해소는 사용자 지정 특별사건만')
+    if slot.get('response_growth_targets'):
+        for choice,score in zip(out['choices'][1:],slot['response_growth_targets']):
+            e.require(choice['effect_review']['primary']=='growth','2·3번 균등 배정 성장 효과 변경 금지')
+            targets=choice.get('growth_targets',[])
+            e.require(len(targets)==1 and targets[0]['score']==score and (targets[0].get('node_id')==slot['node_id'] if slot['kind']=='regional' else targets[0]['scope']=='central'),'2·3번 배정 국정·거점 변경 금지')
+        out.update(response_allocation_version=1,response_growth_targets=copy.deepcopy(slot['response_growth_targets']),response_allocation_audit=copy.deepcopy(slot['response_allocation_audit']))
     if slot.get('diplomacy_selection'):
         e.require('diplomacy_selection' not in out or out['diplomacy_selection']==slot['diplomacy_selection'],'외교 후보·상대국 변경 금지')
         out['diplomacy_selection']=copy.deepcopy(slot['diplomacy_selection'])

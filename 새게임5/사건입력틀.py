@@ -37,11 +37,13 @@ def build(state,slot_id,e):
                 'growth_recommendations':field['growth_recommendations'],'effect_types':field['effect_types']})
             review={'primary':slot['core_effect'] if n==1 else None,'direct_result':None,'reason':None,'nonduplication':None}
             if n==1 and slot['core_effect']!='growth':review['country' if slot['core_effect']=='diplomatic_attitude' else 'target']=slot['core_target']
+            assigned=slot.get('response_growth_targets',[])[n-2] if n>1 and slot.get('response_growth_targets') else None
+            if assigned:review['primary']='growth'
             payload['choices'].append({'number':n,'proposer_id':pid,'policy_id':payload['id']+'-'+str(n),
                 'title':None,'speech':None,'expected_effect':None,'response':{k:None for k in ('action','burden','observable_result')},
                 'mode':None,'cash_cost':None,'reward_kind':None,'extra_burden':None,'burden_reason':None,
                 'basis':{'country':'조선','fields':[None,None],'attitude_countries':[],'modifier_reviews':[]},
-                'effect_review':review,'growth_targets':[],
+                'effect_review':review,'growth_targets':([{'country':'조선','reason':None,'scope':'node' if slot['kind']=='regional' else 'central','node_id':slot['node_id'] if slot['kind']=='regional' else None,'score':assigned}] if assigned else []),
                 'effects_by_grade':{g:[] for g in e.GRADES},
                 'execution_by_grade':{g:'choice' if n==1 or g not in e.GRADES[:3] else 'winner' for g in e.GRADES},
                 'component_spec':{'field_id':fid,'success_name':None,'failure_name':None}})
