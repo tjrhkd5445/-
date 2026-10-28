@@ -374,7 +374,53 @@ def render_scoreboard(s):
     people=[p for p in s['people'].values() if p.get('role')!='외국 인물']
     lines.append('## 정치파벌\n'+markdown_table(['이름','직책','파벌'],[[p['name'],p['office'],p['faction']] for p in people]))
     lines.append(render_growth_status(s))
+    lines.append(render_diplomacy_status(s))
     return '\n'.join(lines)
+
+
+def render_diplomacy_status(s):
+    """현재 외교 등록부를 표시하고 미등록 항목만 초기 사실로 안내한다."""
+    data=s.get('diplomacy_registry')
+    if data is None:
+        profiles=json.loads((ROOT/'외교설정.json').read_text())['countries']
+    else:profiles=data['countries']
+    relations={'unregistered':'미수교','traditional':'전통 관계','established':'수교','severed':'단교'}
+    bands=[(0,'결렬'),(19,'적대'),(39,'긴장'),(59,'중립'),(79,'우호'),(100,'긴밀')]
+    rows=[];details=[];unknown=[];q=s['quarter_index']
+    def flag(value,yes,no):return yes if value is True else no if value is False else '미확정'
+    def current(item):
+        return item.get('status')=='active' and (item.get('end_quarter') is None or item['end_quarter']>=q)
+    def deadline(item):
+        end=item.get('end_quarter')
+        return quarter_label(end)+'까지' if end is not None else '종료 분기 미지정'
+    for country,profile in profiles.items():
+        attitude=s['attitudes'].get(country)
+        level='미등록' if attitude is None else g.format_score(attitude)+' · '+next(label for upper,label in bands if float(attitude)<=upper)
+        treaties=profile.get('treaties');active=[x for x in treaties or [] if current(x)]
+        names=' · '.join(x.get('name',x['id']) for x in active) or ('미확정' if treaties is None else '없음')
+        if treaties is not None and profile.get('treaties_complete') is False:names+=' · 전체 목록 미확정'
+        # 전쟁 실행 스키마는 미연결이다. 빈 등록부를 평화 확정으로 바꾸지 않는다.
+        war='진행 전쟁 등록 없음' if s.get('active_wars')==[] else '전쟁 기록 확인 필요'
+        rows.append([country,level,relations.get(profile.get('relation'),'미확정'),war,names,
+            flag(profile.get('trade_active'),'진행 중','중단·없음'),
+            '대표: '+flag(profile.get('representative_present'),'주재','없음')+' / 공관: '+flag(profile.get('legation_present'),'있음','없음')])
+        for collection in ('treaties','cooperations'):
+            records=profile.get(collection)
+            for item in records or []:
+                if current(item):details.append([country,item.get('name',item['id']),'유효',deadline(item),item.get('terms','미확정')])
+            if records is None or profile.get(collection+'_complete') is False:
+                unknown.append(country+' '+('조약' if collection=='treaties' else '협력'))
+    for promise in (data or {}).get('promises',{}).values():
+        if promise.get('status')=='promised':
+            spec=promise['spec'];item=spec['record']
+            details.append([spec['country'],item['name'],'합의·완료 대기',deadline(item),item['terms']])
+    source='현재 외교 등록부 기준.' if data is not None else '외교 등록부 미생성: 관계·교역·조약은 승인 초기 설정 기준이며, 태도는 현재 원장 기준.'
+    text='## 대외 관계 현황\n\n'+source+' 미확정과 없음은 구분한다.\n\n'
+    text+=markdown_table(['국가','대조선 태도','외교 관계','전쟁 상태','주요 조약','교역','대표·공관'],rows)
+    text+='\n### 유효 협력·약정 및 대기 합의\n\n'
+    text+=markdown_table(['상대국','협력·약정','현재 단계','기한','합의 내용·의무'],details) if details else '확인된 유효 협력·약정 및 대기 합의 없음.\n'
+    if unknown:text+='\n목록 미확정: '+esc(' · '.join(unknown))+'.\n'
+    return text
 
 
 def render_node_growth(s):
