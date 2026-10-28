@@ -405,9 +405,18 @@ def render_modifiers(s):
     fields=json.loads((ROOT/('사건분야.json' if s.get('person_field_version')==2 else '구형사건분야.json')).read_text())['fields']
     count=len(s['field_capacities']['조선'])
     lines=[f'# 역량 — {count}개 분야 현재 집계\n',f'판정은 아래 {count}개 분야 역량 합계만 조회한다. 추가 요청도 역량 단위로 처리하며 기본 출처 역량과 중복 가산하지 않는다. 개별 구성 목록은 맨 아래 사용자 확인용으로만 제공한다.\n']
-    rows=[]
-    for row in s['field_capacities']['조선'].values():
-        rows.append([row['name'],row['positive'],row['negative'],f"{row['total']:+d}"])
+    # 표시 순서만 변경한다. 판정·역량 합계와 분야 ID는 보존한다.
+    score_order=['행정','재정','상업','산업','기술','교통·통신','농림수산','교육','민심','보건','외교','왕권','육군','해군','공군']
+    def targets(field):return field.get('growth_recommendations',{}).get('primary',[]) or ['기타']
+    fields=sorted(fields,key=lambda field:score_order.index(targets(field)[0]) if targets(field)[0] in score_order else len(score_order))
+    summary=[]
+    for score in dict.fromkeys(targets(field)[0] for field in fields):
+        rows=[]
+        for field in fields:
+            if targets(field)[0]!=score:continue
+            row=s['field_capacities']['조선'][str(field['id'])]
+            rows.append([row['name'],' · '.join(targets(field)),row['positive'],row['negative'],f"{row['total']:+d}"])
+        summary.append('### '+score+'\n\n'+markdown_table(['분야','주 대상 국정점수','긍정 구성','부정 구성','최종 보정'],rows))
     reservations=s.get('facility_modifier_reservations',[])
     if reservations:
         lines.append('## 시설 보정 예약\n\n완공 성공 후 해당 분야 판정에 자동 적용한다. 건설 중에는 합산하지 않는다.\n')
@@ -415,7 +424,7 @@ def render_modifiers(s):
             item=reservation['modifier']
             status={'pending':'완공 대기 · 미적용','activated':'활성화 완료','failed':'완공 실패 · 미적용'}[reservation['status']]
             lines.append('- '+esc(item['name'])+' · '+esc(item['field_name'])+f" +{item['modifier']} · "+status+'\n')
-    lines.insert(2,'## 분야별 요약\n\n'+markdown_table(['분야','긍정 구성','부정 구성','최종 보정'],rows))
+    lines.insert(2,'## 분야별 요약\n\n주 대상 국정점수별로 묶으며, 복수 대상은 첫 번째 점수를 기준으로 배치한다. 실제 효과는 선택안에 따른다.\n\n'+'\n'.join(summary))
     lines.append(f'## 개별 보정 목록 — 사용자 확인용\n\n아래 목록은 역량 합계의 구성 이력이다. 진행자는 사건 생성·판정 시 이 목록을 읽거나 항목별로 선별하지 않고 위의 {count}개 역량 합계만 사용한다. 시설 예약은 활성화된 뒤 이 목록에 포함된다.\n')
     grouped={field['id']:[] for field in fields}
     for item in s['modifiers']:
@@ -423,7 +432,7 @@ def render_modifiers(s):
         grouped[item['field_id']].append([item.get('country','조선'),item['name'],f"{item['modifier']:+d}",kind])
     for field in fields:
         items=grouped[field['id']]
-        if items:lines.append('### '+esc(field['name'])+'\n\n'+markdown_table(['국가','개별 보정','값','구분'],items))
+        lines.append('### '+esc(field['name'])+'\n\n주 대상 국정점수: '+' · '.join(targets(field))+'\n\n'+(markdown_table(['국가','개별 보정','값','구분'],items) if items else '등록된 개별 보정 없음.\n'))
     if not any(grouped.values()):lines.append('등록된 개별 보정 없음.\n')
     return '\n'.join(lines)
 
