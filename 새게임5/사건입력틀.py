@@ -67,6 +67,7 @@ def unwrap(state,draft,command,e):
             for i,v in enumerate(template):check(v,value[i],path+f'[{i}]')
         else:e.require(template==value,'자동 입력 변경 금지: '+path)
     check(current['payload'],payload,'payload')
+    if command=='publish':payload=e.dependency('표준성과표').expand(payload,e,state)
     gaps=missing(payload)
     e.require(not gaps,'미작성 항목: '+', '.join(gaps))
     return payload

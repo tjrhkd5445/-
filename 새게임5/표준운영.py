@@ -823,6 +823,7 @@ def defer_free_action(state,payload):
 
 
 def publish_event(state,event):
+    event=dependency('표준성과표').expand(event,SimpleNamespace(**globals()),state)
     event=copy.deepcopy(event)
     review_free_action_origin(state,event)
     event=dependency('효과선정').prepare(event)
@@ -1509,7 +1510,7 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','draft-event','check-event-draft','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','draft-event','check-event-draft','generate-outcomes','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int);parser.add_argument('--country',default='조선')
     args=parser.parse_args();p=safe_path(args.state)
@@ -1532,6 +1533,17 @@ def main():
             if args.command=='begin' and not state['started'] and not dependency('인물분야').active(state):
                 state=dependency('인물분야').activate(state,{'player_text':'확정된43분야로 새 게임 첫 분기 준비'},SimpleNamespace(**globals()))
             payload=json.loads(safe_path(args.input).read_text()) if args.input else None
+            if args.command=='generate-outcomes':
+                require(payload is not None,'--input 사건 또는 입력틀 파일 필요')
+                generated=copy.deepcopy(payload)
+                wrapped='draft_version' in generated
+                body=generated['payload'] if wrapped else generated
+                expanded=dependency('표준성과표').expand(body,SimpleNamespace(**globals()),state)
+                if wrapped:
+                    generated['payload']=expanded
+                    generated['missing']=dependency('사건입력틀').missing(expanded)
+                else:generated=expanded
+                print(json.dumps(generated,ensure_ascii=False,indent=2,default=str));return
             if args.command in ('draft-event','check-event-draft'):
                 drafting=dependency('사건입력틀');api=SimpleNamespace(**globals())
                 if args.command=='draft-event':
