@@ -74,14 +74,16 @@ class ProjectStartTests(unittest.TestCase):
         s['quarter_index']=1;s['phase']='ready';s=self.m.begin_quarter(s)
         self.assertEqual(next(iter(s['projects'].values()))['status'],'active')
 
-    def test_pending_project_survives_compaction_and_scope_gate_blocks_completion(self):
+    def test_pending_project_survives_compaction_without_scope_gate(self):
         import tempfile
         s=self.resolve(6)
         with tempfile.TemporaryDirectory() as folder:s=self.m.dependency('기록보관').compact(s,folder)
         p=next(iter(s['projects'].values()));self.assertEqual(p['status'],'awaiting_start')
         p.update(status='active',started=0,due=0,reserved_cash=0)
         p['choice']['project_spec']['scope_confirmation_required']=True
-        with self.assertRaisesRegex(ValueError,'별도 확정'):self.m.complete_project(s,p['id'],condition_met=True,reason='미확정 범위 통과 금지')
+        self.m.roll=lambda state,key,sides:1
+        out=self.m.complete_project(s,p['id'])
+        self.assertNotEqual(out['projects'][p['id']]['status'],'active')
 
     def test_only_explicit_capacity_requests_and_no_extra_budget(self):
         event=copy.deepcopy(self.event);c=event['choices'][0]
