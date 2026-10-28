@@ -102,7 +102,6 @@ class StandardOutcomes(unittest.TestCase):
    got=json.loads(out);self.assertEqual(got['choices'][0]['effects_by_grade']['초성공'][0]['value'],'0.97')
    self.assertEqual(state.read_bytes(),before)
 
- @unittest.skipUnless((ROOT/'새게임5/사건입력틀.py').is_file(),'1번 입력틀 기능은 미반영·이번 작업에서는 추가하지 않음')
  def test_draft_wrapper_generated_tables_reach_existing_publish_validation(self):
   from test_event_drafts import EventDrafts
   fixture=EventDrafts();fixture.setUp();state=fixture.frozen()

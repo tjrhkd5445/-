@@ -1510,7 +1510,7 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','generate-outcomes','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','draft-event','check-event-draft','generate-outcomes','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int);parser.add_argument('--country',default='조선')
     args=parser.parse_args();p=safe_path(args.state)
@@ -1540,11 +1540,23 @@ def main():
                 body=generated['payload'] if wrapped else generated
                 expanded=dependency('표준성과표').expand(body,SimpleNamespace(**globals()),state)
                 if wrapped:
-                    require((ROOT/'사건입력틀.py').is_file(),'이 브랜치에는 1번 입력틀 기능이 없습니다. 원시 사건 JSON을 사용하세요.')
                     generated['payload']=expanded
                     generated['missing']=dependency('사건입력틀').missing(expanded)
                 else:generated=expanded
                 print(json.dumps(generated,ensure_ascii=False,indent=2,default=str));return
+            if args.command in ('draft-event','check-event-draft'):
+                drafting=dependency('사건입력틀');api=SimpleNamespace(**globals())
+                if args.command=='draft-event':
+                    view=drafting.build(state,args.event,api)
+                else:
+                    require(payload is not None,'--input 입력틀 파일 필요')
+                    command=payload['command'];prepared=drafting.unwrap(state,payload,command,api)
+                    if command=='publish':publish_event(copy.deepcopy(state),prepared)
+                    else:dependency('사건생성절차').freeze(copy.deepcopy(state),prepared,api)
+                    view={'valid':True,'command':command,'state_changed':False}
+                print(json.dumps(view,ensure_ascii=False,indent=2,default=str));return
+            if payload and args.command in ('publish','freeze-situation'):
+                payload=dependency('사건입력틀').unwrap(state,payload,args.command,SimpleNamespace(**globals()))
             if args.command.startswith('inspect-'):
                 query=dependency('운영조회')
                 if args.command=='inspect-plan':view=query.plan_view(state)
