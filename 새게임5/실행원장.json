@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 313,
+  "revision": 318,
   "quarter_index": 13,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "123.636120",
         "외교": "164.848160",
         "공군": "0",
-        "왕권": "125.636120"
+        "왕권": "128.636120"
       }
     },
     "일본": {
@@ -2426,7 +2426,7 @@
     }
   ],
   "aviation_introduced": false,
-  "royal_used": false,
+  "royal_used": true,
   "effects": [
     {
       "source_id": "1836q1-한성-14-1",
@@ -2896,6 +2896,16 @@
       "annual_pp": "1.642500",
       "start": 13,
       "end": 53,
+      "country": "조선"
+    },
+    {
+      "source_id": "1839q2-event-1:choice1",
+      "node_id": "joseon-node-04",
+      "field": "기술",
+      "scope": "node",
+      "annual_pp": "1.642500",
+      "start": 14,
+      "end": 54,
       "country": "조선"
     }
   ],
@@ -3887,7 +3897,33 @@
             ],
             "policy_id": "1839q2-event-1:choice1",
             "attitude_countries": [],
-            "modifier_reviews": []
+            "modifier_reviews": [],
+            "capacity_reviews": [
+              {
+                "field_id": 137,
+                "request_id": "1839q2-event-1:choice1:capacity137",
+                "applies": true,
+                "reason": "이전 산업·자원·에너지 분야의 공업·기술 귀속. 기존 수리품 작업과 도구 사용의 산업 실무를 바탕으로 검사 기준을 마련한다."
+              },
+              {
+                "field_id": 118,
+                "request_id": "1839q2-event-1:choice1:capacity118",
+                "applies": true,
+                "reason": "장인과 거래 당사자의 의견을 수렴하여 품목별 검사 기준을 마련한다."
+              },
+              {
+                "field_id": 106,
+                "request_id": "1839q2-event-1:choice1:capacity106",
+                "applies": true,
+                "reason": "장인에게 기존 자·저울 적용과 품목별 검사 요령을 교육한다."
+              },
+              {
+                "field_id": 143,
+                "request_id": "1839q2-event-1:choice1:capacity143",
+                "applies": true,
+                "reason": "검사 결과와 인수 확인을 통해 손님의 수리품 품질 확인과 거래상 권익을 보호한다."
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -4008,7 +4044,8 @@
             "targets": [
               "조선 전라도 기술 (기존 도구의 적용 지점과 품목별 검사 순서를 장인들이 공동으로 정리·수정하여 측정과 검사 숙련을 개선한다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "전: 1 산업·자원·에너지, 공공협의·의견수렴 역량으로 기준 마련. 교육·인력양성역량으로 장인들 교육. 공정거래·소비자보호역량으로 손님들 보호."
         },
         {
           "number": 2,
@@ -4400,7 +4437,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 13,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "2e2c5bcc0e3e67d40eb9a060e0a906ea4352e384d0c512bd1caf98d105a9a5f6",
@@ -4410,15 +4447,23 @@
             "조선 기술": 2,
             "조선 산업": 3,
             "왕권파": 3,
-            "표준·품질관리 역량": 0
+            "표준·품질관리 역량": 0,
+            "공업·기술 역량": 2,
+            "주민협의 역량": 2,
+            "교육·인력양성 역량": 2,
+            "공정거래·소비자보호 역량": 1
           },
           "excluded": [],
-          "total": 8,
+          "total": 15,
           "source_field_id": 23,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
-            23
+            23,
+            106,
+            118,
+            137,
+            143
           ]
         },
         "2": {
@@ -4481,7 +4526,7 @@
           23
         ]
       },
-      "disclosure_hash": "774324c50bd383f7895fd10790f59cbd6ae05572ca29c131e52fc27d9cfbde0a"
+      "disclosure_hash": "fd4bb330e2876ca1041a0ecf524ac6bf4ec3a5c4d746fce2882b8ff018dbcb6c"
     },
     "1839q2-event-2": {
       "id": "1839q2-event-2",
@@ -4512,7 +4557,21 @@
             ],
             "policy_id": "1839q2-event-2:choice1",
             "attitude_countries": [],
-            "modifier_reviews": []
+            "modifier_reviews": [],
+            "capacity_reviews": [
+              {
+                "field_id": 118,
+                "request_id": "1839q2-event-2:choice1:capacity118",
+                "applies": true,
+                "reason": "감영과 고을 담당자의 설명·의견을 받아 중복 자료 요청과 전달 절차를 대조한다."
+              },
+              {
+                "field_id": 106,
+                "request_id": "1839q2-event-2:choice1:capacity106",
+                "applies": true,
+                "reason": "관료에게 자료 재사용 및 필요한 보고를 남기는 공통 절차를 교육한다."
+              }
+            ]
           },
           "growth_targets": [],
           "effects_by_grade": {
@@ -4642,7 +4701,8 @@
             ],
             "burden_reason": "기존 담당자·자료·도구 범위의 정비. 별도 사업비와 추가 희생 없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
             "targets": []
-          }
+          },
+          "player_execution_instructions": "경: 1 공공협의·의견수렴역량으로 대조. 교육·인력양성역량으로 관료들 교육."
         },
         {
           "number": 2,
@@ -5022,7 +5082,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 13,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "2e2c5bcc0e3e67d40eb9a060e0a906ea4352e384d0c512bd1caf98d105a9a5f6",
@@ -5032,10 +5092,12 @@
             "조선 재정": 3,
             "조선 행정": 5,
             "안동김씨파": 3,
-            "행정운영 역량": 0
+            "행정운영 역량": 0,
+            "주민협의 역량": 2,
+            "교육·인력양성 역량": 2
           },
           "excluded": [],
-          "total": 11,
+          "total": 15,
           "source_field_id": 1,
           "automatic_modifier_ids": [
             "joseon1836-modifier-01",
@@ -5046,7 +5108,9 @@
             "joseon1836-modifier-09"
           ],
           "applied_capacity_field_ids": [
-            1
+            1,
+            106,
+            118
           ]
         },
         "2": {
@@ -5109,7 +5173,7 @@
           1
         ]
       },
-      "disclosure_hash": "b6002ac4b322273a225185c7d15bc3908f84a3b46d08630ba76eb60b23d41b25"
+      "disclosure_hash": "726bc3af83aaf7040858e852edfe5aa7d0829e57da1f861975d2d2542e7b1a14"
     },
     "1839q2-event-3": {
       "id": "1839q2-event-3",
@@ -5140,7 +5204,15 @@
             ],
             "policy_id": "1839q2-event-3:choice1",
             "attitude_countries": [],
-            "modifier_reviews": []
+            "modifier_reviews": [],
+            "capacity_reviews": [
+              {
+                "field_id": 118,
+                "request_id": "1839q2-event-3:choice1:capacity118",
+                "applies": true,
+                "reason": "청구·수령 담당자와 각 고을의 설명 및 의견을 받아 사용처·수령 시기의 차이를 기록과 대조한다."
+              }
+            ]
           },
           "growth_targets": [],
           "effects_by_grade": {
@@ -5270,7 +5342,8 @@
             ],
             "burden_reason": "기존 담당자·자료·도구 범위의 정비. 별도 사업비와 추가 희생 없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
             "targets": []
-          }
+          },
+          "player_execution_instructions": "강: 1 공공협의·의견수렴역량으로 기록 살피기"
         },
         {
           "number": 2,
@@ -5650,7 +5723,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 13,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "2e2c5bcc0e3e67d40eb9a060e0a906ea4352e384d0c512bd1caf98d105a9a5f6",
@@ -5660,10 +5733,11 @@
             "조선 재정": 3,
             "조선 행정": 5,
             "안동김씨파": 3,
-            "재정·조세 역량": -1
+            "재정·조세 역량": -1,
+            "주민협의 역량": 2
           },
           "excluded": [],
-          "total": 10,
+          "total": 12,
           "source_field_id": 20,
           "automatic_modifier_ids": [
             "joseon1836-modifier-14"
@@ -5672,7 +5746,8 @@
             "joseon1836-modifier-14"
           ],
           "applied_capacity_field_ids": [
-            20
+            20,
+            118
           ]
         },
         "2": {
@@ -5729,7 +5804,7 @@
           20
         ]
       },
-      "disclosure_hash": "08f8b014a744eef36a2250a7b42a3a76468eecbc2d5720c1ded112418c010d84"
+      "disclosure_hash": "01de69fafda197a55d3485e492c1805b5bb5a09d2fffe8576a5f6aef7a5c0878"
     },
     "1839q2-event-4": {
       "id": "1839q2-event-4",
@@ -5760,7 +5835,21 @@
             ],
             "policy_id": "1839q2-event-4:choice1",
             "attitude_countries": [],
-            "modifier_reviews": []
+            "modifier_reviews": [],
+            "capacity_reviews": [
+              {
+                "field_id": 118,
+                "request_id": "1839q2-event-4:choice1:capacity118",
+                "applies": true,
+                "reason": "각 영의 형편과 훈련·교대 일정을 수렴하여 겹치는 일정을 조정한다."
+              },
+              {
+                "field_id": 106,
+                "request_id": "1839q2-event-4:choice1:capacity106",
+                "applies": true,
+                "reason": "각 영 담당자가 훈련·교대 일정 통지와 쌍방 인수 확인을 맞추는 절차를 연습한다."
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -5880,7 +5969,8 @@
             "targets": [
               "조선 중앙 육군 (기존 중앙 육군의 훈련과 교대 일정을 연결하고 쌍방 확인 책임을 정하여 같은 병력의 운용과 숙련을 개선한다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "중: 1 왕권보정 공공협의·의견수렴역량 겹치는 일정 조정 교육·인력양성역량으로 각 영에서 맞추는 연습을 한다."
         },
         {
           "number": 2,
@@ -6272,7 +6362,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 13,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "2e2c5bcc0e3e67d40eb9a060e0a906ea4352e384d0c512bd1caf98d105a9a5f6",
@@ -6282,15 +6372,19 @@
             "조선 육군": 2,
             "조선 행정": 5,
             "풍양조씨파": 2,
-            "육군 지상작전 역량": 0
+            "육군 지상작전 역량": 0,
+            "주민협의 역량": 2,
+            "교육·인력양성 역량": 2
           },
           "excluded": [],
-          "total": 9,
+          "total": 13,
           "source_field_id": 29,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
-            29
+            29,
+            106,
+            118
           ]
         },
         "2": {
@@ -6347,7 +6441,7 @@
           29
         ]
       },
-      "disclosure_hash": "259cc520b98fb30d894f7a0a36f2d0679dadcdb9184bb25bb4876debb0669a47"
+      "disclosure_hash": "4760225fddc4145790ec757f6d07a82263d7d0cf1e0d208697394b3444b10537"
     },
     "1839q2-special-clan-personnel-joint-opposition": {
       "id": "1839q2-special-clan-personnel-joint-opposition",
@@ -11776,7 +11870,37 @@
     }
   },
   "growth_audit": [],
-  "opportunities": [],
+  "opportunities": [
+    {
+      "opportunity_id": "1839q2-event-1:immediate",
+      "quarter": 13,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "기술",
+          "reason": "기존 도구의 적용 지점과 품목별 검사 순서를 장인들이 공동으로 정리·수정하여 측정과 검사 숙련을 개선한다.",
+          "node_id": "joseon-node-04"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "1839q2-event-4:immediate",
+      "quarter": 13,
+      "grade": "실패",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "score": "육군",
+          "reason": "기존 중앙 육군의 훈련과 교대 일정을 연결하고 쌍방 확인 책임을 정하여 같은 병력의 운용과 숙련을 개선한다."
+        }
+      ]
+    }
+  ],
   "offered_opportunities": [
     {
       "event_id": "1839q2-event-1",
@@ -11902,6 +12026,45 @@
           "reason": "중앙에서 공통 선발·심사·배치 절차를 운영하는 행정 능력 개선; 전국 거점 성장 중복 지급 없음"
         }
       ]
+    },
+    {
+      "event_id": "1839q2-event-1",
+      "quarter": 13,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "score": "기술",
+          "reason": "기존 도구의 적용 지점과 품목별 검사 순서를 장인들이 공동으로 정리·수정하여 측정과 검사 숙련을 개선한다.",
+          "node_id": "joseon-node-04"
+        }
+      ]
+    },
+    {
+      "event_id": "1839q2-event-2",
+      "quarter": 13,
+      "stage": "immediate",
+      "targets": []
+    },
+    {
+      "event_id": "1839q2-event-3",
+      "quarter": 13,
+      "stage": "immediate",
+      "targets": []
+    },
+    {
+      "event_id": "1839q2-event-4",
+      "quarter": 13,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "score": "육군",
+          "reason": "기존 중앙 육군의 훈련과 교대 일정을 연결하고 쌍방 확인 책임을 정하여 같은 병력의 운용과 숙련을 개선한다."
+        }
+      ]
     }
   ],
   "draws": {
@@ -11936,6 +12099,22 @@
     "1839q2-special-clan-personnel-joint-opposition:choice:1": {
       "sides": 10,
       "value": 10
+    },
+    "1839q2-event-1:choice:1": {
+      "sides": 10,
+      "value": 8
+    },
+    "1839q2-event-2:choice:1": {
+      "sides": 10,
+      "value": 2
+    },
+    "1839q2-event-3:choice:1": {
+      "sides": 10,
+      "value": 3
+    },
+    "1839q2-event-4:choice:1": {
+      "sides": 10,
+      "value": 1
     }
   },
   "transactions": [
@@ -12068,6 +12247,31 @@
       "id": "activate-person-fields",
       "quarter": 13,
       "revision": 313
+    },
+    {
+      "id": "capacity-review:1839q2-regular-player",
+      "quarter": 13,
+      "revision": 314
+    },
+    {
+      "id": "resolve:1839q2-event-1",
+      "quarter": 13,
+      "revision": 315
+    },
+    {
+      "id": "resolve:1839q2-event-2",
+      "quarter": 13,
+      "revision": 316
+    },
+    {
+      "id": "resolve:1839q2-event-3",
+      "quarter": 13,
+      "revision": 317
+    },
+    {
+      "id": "resolve:1839q2-event-4",
+      "quarter": 13,
+      "revision": 318
     }
   ],
   "settlements": [
@@ -12180,6 +12384,239 @@
           "after": "125.636120"
         }
       ],
+      "deferred": []
+    },
+    {
+      "id": "1839q2-event-1",
+      "kind": "event",
+      "quarter": 13,
+      "reporter_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+      "title": "전라도 · 수리품 검사 기준과 판정 절차",
+      "speech": "담당자들의 협조로 기대 이상의 성과를 거두었사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "대성공",
+      "player_die": 8,
+      "player_bonus": 15,
+      "player_final": 23,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": 17,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 6,
+      "bonuses": {
+        "parts": {
+          "조선 기술": 2,
+          "조선 산업": 3,
+          "왕권파": 3,
+          "표준·품질관리 역량": 0,
+          "공업·기술 역량": 2,
+          "주민협의 역량": 2,
+          "교육·인력양성 역량": 2,
+          "공정거래·소비자보호 역량": 1
+        },
+        "excluded": [],
+        "total": 15,
+        "source_field_id": 23,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          23,
+          106,
+          118,
+          137,
+          143
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-0.11442778943391630092925816657208251953",
+      "cash_after": "-0.11442778943391630092925816657208251953",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 전라도 기술 연성장 보정",
+          "annual_pp": "1.642500",
+          "start": 14,
+          "end": 54,
+          "reward_die": null
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "125.636120",
+          "after": "127.636120"
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1839q2-event-2",
+      "kind": "event",
+      "quarter": 13,
+      "reporter_id": "person-01-interior-minister-2",
+      "title": "경상도 · 반복 문서·자료 요청과 관청 운영비 정비",
+      "speech": "정한 절차에 따라 맡은 업무를 정비하였사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "성공",
+      "player_die": 2,
+      "player_bonus": 15,
+      "player_final": 17,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": 17,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 0,
+      "bonuses": {
+        "parts": {
+          "조선 재정": 3,
+          "조선 행정": 5,
+          "안동김씨파": 3,
+          "행정운영 역량": 0,
+          "주민협의 역량": 2,
+          "교육·인력양성 역량": 2
+        },
+        "excluded": [],
+        "total": 15,
+        "source_field_id": 1,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-01",
+          "joseon1836-modifier-09"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-01",
+          "joseon1836-modifier-09"
+        ],
+        "applied_capacity_field_ids": [
+          1,
+          106,
+          118
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-0.11442778943391630092925816657208251953",
+      "cash_after": "-0.11442778943391630092925816657208251953",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "재정식 civil_multiplier (다음Q2정산부터·동일계수중복누적없음)",
+          "before": "1",
+          "after": "0.99"
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "127.636120",
+          "after": "128.636120"
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "1839q2-event-3",
+      "kind": "event",
+      "quarter": 13,
+      "reporter_id": "person-02-finance-minister-3",
+      "title": "강원도 · 지출증빙과 소모품 청구·수령 정비",
+      "speech": "준비와 협조가 충분하지 않아 뜻한 성과를 거두지 못했사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "실패",
+      "player_die": 3,
+      "player_bonus": 12,
+      "player_final": 15,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": 17,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": -2,
+      "bonuses": {
+        "parts": {
+          "조선 재정": 3,
+          "조선 행정": 5,
+          "안동김씨파": 3,
+          "재정·조세 역량": -1,
+          "주민협의 역량": 2
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": 20,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-14"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-14"
+        ],
+        "applied_capacity_field_ids": [
+          20,
+          118
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-0.11442778943391630092925816657208251953",
+      "cash_after": "-0.11442778943391630092925816657208251953",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [],
+      "deferred": []
+    },
+    {
+      "id": "1839q2-event-4",
+      "kind": "event",
+      "quarter": 13,
+      "reporter_id": "person-17-army-chief-20",
+      "title": "중앙 · 주둔군 훈련과 교대 연락 정비",
+      "speech": "준비와 협조가 충분하지 않아 뜻한 성과를 거두지 못했사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "실패",
+      "player_die": 1,
+      "player_bonus": 14,
+      "player_final": 15,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": 17,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": -2,
+      "bonuses": {
+        "parts": {
+          "조선 육군": 2,
+          "조선 행정": 5,
+          "풍양조씨파": 2,
+          "육군 지상작전 역량": 0,
+          "주민협의 역량": 2,
+          "교육·인력양성 역량": 2,
+          "왕권보정": 1
+        },
+        "excluded": [],
+        "total": 14,
+        "source_field_id": 29,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          29,
+          106,
+          118
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-0.11442778943391630092925816657208251953",
+      "cash_after": "-0.11442778943391630092925816657208251953",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [],
       "deferred": []
     }
   ],
@@ -15023,6 +15460,78 @@
       "country": "조선",
       "field_id": 14,
       "player_text": "판정하고 교육·인력양성, 공공협의·의견수렴역량으로 보정",
+      "quarter": 13
+    },
+    {
+      "id": "1839q2-event-1:choice1:capacity137",
+      "policy_id": "1839q2-event-1:choice1",
+      "country": "조선",
+      "field_id": 137,
+      "player_text": "전: 1 산업·자원·에너지, 공공협의·의견수렴 역량으로 기준 마련. 교육·인력양성역량으로 장인들 교육. 공정거래·소비자보호역량으로 손님들 보호.",
+      "quarter": 13
+    },
+    {
+      "id": "1839q2-event-1:choice1:capacity118",
+      "policy_id": "1839q2-event-1:choice1",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "전: 1 산업·자원·에너지, 공공협의·의견수렴 역량으로 기준 마련. 교육·인력양성역량으로 장인들 교육. 공정거래·소비자보호역량으로 손님들 보호.",
+      "quarter": 13
+    },
+    {
+      "id": "1839q2-event-1:choice1:capacity106",
+      "policy_id": "1839q2-event-1:choice1",
+      "country": "조선",
+      "field_id": 106,
+      "player_text": "전: 1 산업·자원·에너지, 공공협의·의견수렴 역량으로 기준 마련. 교육·인력양성역량으로 장인들 교육. 공정거래·소비자보호역량으로 손님들 보호.",
+      "quarter": 13
+    },
+    {
+      "id": "1839q2-event-1:choice1:capacity143",
+      "policy_id": "1839q2-event-1:choice1",
+      "country": "조선",
+      "field_id": 143,
+      "player_text": "전: 1 산업·자원·에너지, 공공협의·의견수렴 역량으로 기준 마련. 교육·인력양성역량으로 장인들 교육. 공정거래·소비자보호역량으로 손님들 보호.",
+      "quarter": 13
+    },
+    {
+      "id": "1839q2-event-2:choice1:capacity118",
+      "policy_id": "1839q2-event-2:choice1",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "경: 1 공공협의·의견수렴역량으로 대조. 교육·인력양성역량으로 관료들 교육.",
+      "quarter": 13
+    },
+    {
+      "id": "1839q2-event-2:choice1:capacity106",
+      "policy_id": "1839q2-event-2:choice1",
+      "country": "조선",
+      "field_id": 106,
+      "player_text": "경: 1 공공협의·의견수렴역량으로 대조. 교육·인력양성역량으로 관료들 교육.",
+      "quarter": 13
+    },
+    {
+      "id": "1839q2-event-3:choice1:capacity118",
+      "policy_id": "1839q2-event-3:choice1",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "강: 1 공공협의·의견수렴역량으로 기록 살피기",
+      "quarter": 13
+    },
+    {
+      "id": "1839q2-event-4:choice1:capacity118",
+      "policy_id": "1839q2-event-4:choice1",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "중: 1 왕권보정 공공협의·의견수렴역량 겹치는 일정 조정 교육·인력양성역량으로 각 영에서 맞추는 연습을 한다.",
+      "quarter": 13
+    },
+    {
+      "id": "1839q2-event-4:choice1:capacity106",
+      "policy_id": "1839q2-event-4:choice1",
+      "country": "조선",
+      "field_id": 106,
+      "player_text": "중: 1 왕권보정 공공협의·의견수렴역량 겹치는 일정 조정 교육·인력양성역량으로 각 영에서 맞추는 연습을 한다.",
       "quarter": 13
     }
   ],
@@ -25519,5 +26028,14 @@
       }
     ],
     "player_text": "사용자 확정: 인물1명=분야1개=역량1개, 43개 체계. 기존 보정은 개별 보정별로 새 역량 하나에만 이관하며 복제하지 않는다."
+  },
+  "report_result_ids": [
+    "1839q2-event-1",
+    "1839q2-event-2",
+    "1839q2-event-3",
+    "1839q2-event-4"
+  ],
+  "fiscal_policy": {
+    "civil_multiplier": "0.99"
   }
 }
