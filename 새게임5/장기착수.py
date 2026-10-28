@@ -119,6 +119,7 @@ def resolve(state,event_id,choice_number,extra_budget,royal,e):
             'started':None,'due':None,'status':'awaiting_start','paid':0,'reserved_cash':state_cash,'duration':duration,'total_project_cost':cost,
             'auto_start_quarter':s['quarter_index']+delay,'completion_dc':c['project_spec']['completion_dc'],
             'completion_bonus':capacity_bonus,'start_grade':grade,'rules_hash':event['rules_hash']}
+        e.dependency('완료조건').initialize(p,e)
         s['projects'][pid]=p;changes=[]
         e.dependency('군사자산').reserve(s,p,e)
         if delay:changes.append({'label':'착수 지연·재판정 없음','due':p['auto_start_quarter']})
