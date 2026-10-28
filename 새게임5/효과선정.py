@@ -42,7 +42,7 @@ def prepare(event):
                                 effect['reason']='등급별 관청 민간운영비 절감·다음 정산부터·동일 계수 중복 누적 없음'
         if 'negative_removal' in kinds:
             spec=choice.get('project_spec')
-            require(isinstance(spec,dict) and all(k in spec for k in ('cash','duration','completion_condition','completion_dc','completion_effects_by_grade')),'부정치 해소는 비용·기간·완료조건·DC를 갖춘 장기 목표형 필요')
+            require(isinstance(spec,dict) and all(k in spec for k in ('cash','duration','completion_dc','completion_effects_by_grade')),'부정치 해소는 비용·기간·DC를 갖춘 장기 목표형 필요')
             choice.update(mode='project')
             spec['project_type']='objective'
             require(len(choice.get('growth_targets',[]))==1,'부정치 해소 완료 보상용 국정 한 분야 사전 지정 필요')

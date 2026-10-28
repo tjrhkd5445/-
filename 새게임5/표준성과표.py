@@ -58,7 +58,7 @@ def expand(event,e,state=None):
             require(review.get('primary')=='negative_removal','부정치 제거 효과 선정 불일치')
             require(c.get('mode') in (None,'project'),'부정치 제거는 장기 목표형만 지원')
             spec=c.get('project_spec')
-            require(isinstance(spec,dict) and all(k in spec and spec[k] is not None for k in ('cash','duration','completion_dc','completion_condition','result_speech')),'부정치 제거의 비용·기간·완료조건·DC·완료 대사를 먼저 작성해야 함')
+            require(isinstance(spec,dict) and all(k in spec and spec[k] is not None for k in ('cash','duration','completion_dc','result_speech')),'부정치 제거의 비용·기간·DC·완료 대사를 먼저 작성해야 함')
             require(spec.get('project_type') in (None,'objective'),'부정치 제거는 장기 목표형만 지원')
             require(len(c.get('growth_targets',[]))==1,'완료 보상용 국정 한 분야 필요')
             c['mode']='project';spec['project_type']='objective'

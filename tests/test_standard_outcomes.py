@@ -18,6 +18,11 @@ class StandardOutcomes(unittest.TestCase):
   c=v['choices'][0];c['effect_review'].update(primary='negative_removal')
   c['outcome_profile']={'type':'negative_removal','version':1,'target':'joseon1836-modifier-09'}
   return v
+ def test_negative_profile_without_completion_conditions(self):
+  v=self.negative();v['choices'][0]['project_spec'].pop('completion_condition')
+  out=e.publish_event(self.s,v)
+  self.assertIn(v['id'],out['events'])
+
  def manual(self,v):
   result=copy.deepcopy(v);c=result['choices'][0];p=c.pop('outcome_profile')
   rows={g:[] for g in e.GRADES}
@@ -84,7 +89,7 @@ class StandardOutcomes(unittest.TestCase):
    v=self.negative();v['choices'][0]['outcome_profile']['target']=target
    with self.assertRaises(ValueError):self.m.expand(v,self.api,self.s)
  def test_missing_human_conditions_and_wrong_project_type_rejected(self):
-  for key in ['cash','duration','completion_condition','completion_dc','result_speech']:
+  for key in ['cash','duration','completion_dc','result_speech']:
    v=self.negative();del v['choices'][0]['project_spec'][key]
    with self.assertRaises(ValueError):self.m.expand(v,self.api,self.s)
   v=self.negative();v['choices'][0]['project_spec']['project_type']='construction'

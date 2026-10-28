@@ -150,9 +150,6 @@ def event_block(s,event):
         if c['mode']=='project':
             spec=c['project_spec'];cost+=' · 기간 **'+str(spec['duration']['base'])+'분기** × 참여거점수'
             cost+=' · 완료: D20+착수 때 적용한 역량 합계 / 완료 DC **'+str(spec['completion_dc'])+'**'
-            if spec.get('project_type')!='construction' and event.get('numbered_policy'):cost+='<br>**완료조건:** '+esc(spec['completion_condition'])
-            for item in (spec.get('completion_checklist',{}).get('items',[]) if spec.get('project_type')!='construction' else []):
-                cost+='<br>**완료 확인 '+esc(item['id'])+':** '+esc(item['condition'])+' · 필요 근거: '+esc(item['evidence_expected'])
         income=c.get('project_spec',{}).get('public_facility')
         if income:
             if 'base_construction_cost' in income:cost+=' · 민간분 포함 시설 기본 건설비 '+g.format_score(income['base_construction_cost'])
@@ -220,7 +217,6 @@ def result_block(record, state):
             return '**'+esc(record['title'])+' — 지연 후 자동 완공**<br>“'+esc(record['speech'])+'”<br>최초 완료 판정: '+esc(record['grade'])+' 유지 · 성장률 보상 없음 · 재판정·추가 비용 없음<br>'+changes_text(record)
         judgment=fill('comparison_nonopposed',die_sides=20,player_die=record['die'],player_bonus=record['bonus']['total'],adjustment='',player_final=record['final'],dc=record['dc'],margin=record['margin'],grade=record['grade'])
         judgment+='<br>완료 보정: '+bonus_text(record['bonus'])
-        if not record['condition_met']:judgment+='<br>완료조건 불성립으로 실패 확정·위 주사위는 참고값'
         if record.get('auto_complete_quarter') is not None:
             judgment+='<br>성장률 보상 없음 · '+quarter_label(record['auto_complete_quarter'])+' 자동 완공 예정'
         return fill('completion',project=esc(record['title']),grade=record['grade'],speech=esc(record['speech']),judgment=judgment,status=record['status'],changes=changes_text(record))
