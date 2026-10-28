@@ -121,6 +121,19 @@ class StandardOutcomes(unittest.TestCase):
   prepared=drafting.unwrap(state,draft,'publish',fixture.api)
   self.assertEqual(prepared['choices'][1]['effects_by_grade']['성공'][0]['value'],'0.99')
   # check-event-draft와 같은 사본 검수 경로. 실제 원장은 바뀌지 않는다.
-  result=e.publish_event(copy.deepcopy(state),prepared)
+  from unittest.mock import patch
+  original_dependency=e.dependency;outcomes=original_dependency('표준성과표')
+  dependency=lambda name:outcomes if name=='표준성과표' else original_dependency(name)
+  with patch.object(e,'dependency',side_effect=dependency),patch.object(outcomes,'expand',wraps=outcomes.expand) as expand:
+   result=e.publish_event(state,draft)
+  self.assertEqual(expand.call_count,1)
   self.assertEqual(state,before)
   self.assertEqual(result['events'][body['id']]['choices'][1]['civil_savings_version'],1)
+  with patch.object(e,'dependency',side_effect=dependency),patch.object(outcomes,'expand',wraps=outcomes.expand) as expand:
+   batch=e.dependency('단계일괄처리').run(state,{'command':'publish','expected_revision':state['revision'],'items':[draft]},fixture.api)
+  self.assertEqual(expand.call_count,1);self.assertEqual(batch,result)
+  bad=copy.deepcopy(draft);bad['payload']['choices'][1]['proposer_id']='changed'
+  with self.assertRaisesRegex(ValueError,'자동 입력'):e.publish_event(state,bad)
+  bad=copy.deepcopy(draft);bad['payload']['choices'][1]['outcome_profile']['version']=99
+  with self.assertRaisesRegex(ValueError,'성과표 버전'):e.publish_event(state,bad)
+  self.assertEqual(state,before)
