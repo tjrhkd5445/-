@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 421,
+  "revision": 422,
   "quarter_index": 16,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -6186,6 +6186,11 @@
       "id": "hold:q16-slot-4",
       "quarter": 16,
       "revision": 421
+    },
+    {
+      "id": "activate-diplomacy-events",
+      "quarter": 16,
+      "revision": 422
     }
   ],
   "settlements": [
@@ -27874,7 +27879,7 @@
   "diplomacy_registry": {
     "version": 1,
     "activated_quarter": 14,
-    "enabled": false,
+    "enabled": true,
     "countries": {
       "청나라": {
         "representative_id": "person-22-qing-minister-26",
@@ -28197,6 +28202,45 @@
           "contact": true
         },
         "player_text": "자유행동2 사건도 하자. 러시아공사, 외무대신, 내무대신, 총리대신은 필참이야. 이후 대면 교섭과 최종합의를 진행함."
+      },
+      {
+        "kind": "activation",
+        "quarter": 16,
+        "player_text": "그래 적용해줘. 규정관련만 시작설정 브랜치에도 푸시하고 — 구현 완료 외교 후보만 편성하도록 활성화, 현재 청나라 추첨과 사용자 잠시 보류는 유지.",
+        "selection_policy": "implemented-candidates-v1",
+        "ready_candidates": [
+          "representative_recall",
+          "sever_relations",
+          "trade_stop",
+          "withdraw_cooperation",
+          "renegotiate",
+          "routine_talks",
+          "trade_agreement",
+          "legation_offer",
+          "agreement_renewal",
+          "dispute_mediation",
+          "friendly_mission",
+          "advisor_offer",
+          "education_exchange",
+          "investment",
+          "disaster_relief",
+          "alliance_offer",
+          "nonaggression",
+          "expand_cooperation",
+          "joint_position",
+          "allied_assistance",
+          "first_contact",
+          "reopen_talks"
+        ],
+        "excluded_candidates": [
+          "ultimatum",
+          "force_demonstration",
+          "war_outbreak",
+          "formal_protest",
+          "explanation",
+          "compensation",
+          "trade_restriction"
+        ]
       }
     ],
     "active": {},
@@ -28226,7 +28270,8 @@
         },
         "quarter": 15
       }
-    }
+    },
+    "selection_policy": "implemented-candidates-v1"
   },
   "free_action_dispositions": [
     {
