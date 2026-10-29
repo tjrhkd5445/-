@@ -95,11 +95,23 @@ class DiplomacyTests(unittest.TestCase):
             self.assertNotIn(ident,self.ids('일본'))
         self.s['quarter_index']=ended+5
         self.assertIn(ident,self.ids('일본'))
-    def test_unconfirmed_activation_is_atomic(self):
+    def test_activation_uses_only_implemented_candidates_without_mutating_input(self):
         before=copy.deepcopy(self.s)
-        with self.assertRaisesRegex(ValueError,'미확정'):
-            self.d.activate(self.s,{'player_text':'확정된 조건만 활성화'},self.api)
+        out=self.d.activate(self.s,{'player_text':'구현 완료 후보만 활성화'},self.api)
         self.assertEqual(before,self.s)
+        self.assertTrue(out['diplomacy_registry']['enabled'])
+        record=out['diplomacy_registry']['history'][-1]
+        ready={c['id'] for c in self.d.RULE['candidates'] if not self.d.runtime_reasons(c)}
+        pending={c['id'] for c in self.d.RULE['candidates'] if self.d.runtime_reasons(c)}
+        self.assertTrue(ready);self.assertTrue(pending)
+        self.assertEqual(set(record['ready_candidates']),ready)
+        self.assertEqual(set(record['excluded_candidates']),pending)
+        for country in out['diplomacy_registry']['countries']:
+            eligible={c['id'] for c in self.d.candidates(out,country)['eligible']}
+            self.assertLessEqual(eligible,ready)
+            self.assertFalse(eligible & pending)
+        for key in ('cash','attitudes','quarter_index','results','draws','projects'):
+            self.assertEqual(out[key],before[key])
     def test_confirmation_validates_and_keeps_game_values(self):
         out=self.d.update(self.s,{'country':'일본','facts':{'legation_present':False},'player_text':'일본 공관 없음 확정'},self.api)
         self.assertFalse(out['diplomacy_registry']['countries']['일본']['legation_present'])

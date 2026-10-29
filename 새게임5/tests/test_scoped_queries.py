@@ -79,5 +79,7 @@ class ScopedQueryTests(unittest.TestCase):
     sys.argv=['표준운영.py','--state',str(Path(td)/'absent.json'),'backup-verify']
     with contextlib.redirect_stdout(io.StringIO()) as out:m.main()
     self.assertEqual(json.loads(out.getvalue())['commit'],'test')
+    self.assertFalse((Path(td)/'absent.json').exists())
+    self.assertFalse((Path(td)/'absent.json.lock').exists())
    finally:sys.argv=previous
 if __name__=='__main__':unittest.main()

@@ -49,11 +49,18 @@ class DeferredOutput(unittest.TestCase):
         self.assertEqual(self.path.read_bytes(),before)
         with patch.object(e,'roll',side_effect=AssertionError('재판정 금지')):self.invoke('finalize-output')
         self.assertEqual(self.path.read_bytes(),before)
-    def test_stale_deliver_and_backup_block_before_remote(self):
+    def test_stale_deliver_and_verify_block_before_remote(self):
         self.publish()
         with patch.object(r.BACKUP,'verify',side_effect=AssertionError('오래된 출력은 원격 확인 전에 차단')):
-            for command in ('deliver','backup-verify','verify'):
+            for command in ('deliver','verify'):
                 with self.subTest(command=command),self.assertRaisesRegex(ValueError,'버전 불일치'):self.invoke(command)
+    def test_git_backup_ignores_stale_outputs_and_does_not_read_state(self):
+        self.publish();saved=self.path.read_bytes();views=self.snapshots();original=e.dependency
+        checker=type('Backup',(),{'verify':staticmethod(lambda repo:{'commit':'test','remote_head_matches':True})})
+        with patch.object(e,'dependency',side_effect=lambda name:checker if name=='백업검수' else original(name)),patch.object(e,'read_state',side_effect=AssertionError('Git 검수에서 원장 조회 금지')),patch.object(r,'verify_views',side_effect=AssertionError('Git 검수에서 출력 검수 금지')):
+            result=json.loads(self.invoke('backup-verify'))
+        self.assertEqual(result['commit'],'test')
+        self.assertEqual(self.path.read_bytes(),saved);self.assertEqual(self.snapshots(),views)
     def test_default_still_updates_outputs(self):
         with patch.object(r,'write_views',wraps=r.write_views) as output:self.publish(False);self.assertEqual(output.call_count,1)
         self.assertTrue(r.verify_views(e.read_state(self.path),self.folder))

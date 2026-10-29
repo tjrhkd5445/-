@@ -1560,13 +1560,13 @@ def main():
     args=parser.parse_args();p=safe_path(args.state)
     deferred_commands={'init','begin','plan','publish','resolve','complete','close','request-modifier','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','batch-stage','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields'}
     require(not args.defer_output or args.command in deferred_commands,'--defer-output은 원장 변경 명령에서만 사용 가능')
+    if args.command=='backup-verify':
+        # Git 백업 확인은 원장/출력 조회·원장 잠금 없이 수행한다.
+        print(json.dumps(dependency('백업검수').verify(ROOT.parent),ensure_ascii=False));return
     import fcntl
     lock=p.with_suffix(p.suffix+'.lock')
     with lock.open('a') as handle:
         fcntl.flock(handle,fcntl.LOCK_EX)
-        if args.command=='backup-verify':
-            dependency('표준출력').verify_views(read_state(p),p.parent)
-            print(json.dumps(dependency('백업검수').verify(ROOT.parent),ensure_ascii=False));return
         if args.command=='history-query':
             require(args.event is not None,'history-query에는 --event 필요·분기 전체 출력 금지')
             segments=dependency('기록보관').read_quarter(p.parent,args.year,args.quarter)
