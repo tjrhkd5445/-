@@ -175,12 +175,15 @@ def event_block(s,event):
         component=c['component_spec']
         if 'success_category' in component or 'failure_category' in component:
             effect+='<br>등록 종류: 초성공 '+esc(generation_category.LABELS[component.get('success_category','experience')])+' / 초실패 '+esc(generation_category.LABELS[component.get('failure_category','experience')])
+        roleplay=s.get('roleplay_dc_reviews',{}).get(event['id'])
         numbered=event.get('numbered_policy')
         label={'policy_competition':'정책경쟁','actual_opposition':'실제대항','project_start':'합의 장기착수 D20'}[event['type']]
         if numbered:
             if c['number']==1:
                 label='비대항'
                 cost+='<br>**판정:** D10 + 보정 **'+str(event['bonuses']['1']['total'])+'** / 즉시·착수 DC **'+str(numbered['nonopposed_dc'][event['difficulty']])+'**'
+                if roleplay:
+                    cost+='<br>역할극 기준 DC '+str(roleplay['base_dc'])+' · '+('검토 중·판정 대기' if roleplay['status']=='open' else '조정 '+format(roleplay['delta'],'+d')+' → 최종 DC **'+str(roleplay['final_dc'])+'** · '+esc(roleplay['reason']))
                 effect+='<br>**실패:** 선택한 1번의 실패 효과 적용'+(' · 장기 착수 실패' if c['mode']=='project' else '')+' · 파벌 이전 없음'
             else:
                 label='1번과 대항'
@@ -225,6 +228,9 @@ def result_block(record, state):
         compare=fill('comparison_nonopposed',die_sides=10,player_die=record['player_die'],player_bonus=record['player_bonus'],adjustment='',player_final=record['player_final'],dc=record['dc'],margin=record['margin'],grade=record['grade'])
     else:compare=fill('comparison_opposed',die_sides=10,player_die=record['player_die'],player_bonus=record['player_bonus'],adjustment=f'{record["adjustment"]:+d}',player_final=record['player_final'],
                  opponent_name=esc(record['opponent_name']),opponent_die=other['die'],opponent_bonus=other['bonus'],opponent_final=other['final'],margin=record['margin'],grade=record['grade'])
+    if record.get('roleplay_dc_review'):
+        review=record['roleplay_dc_review']
+        compare+='<br>역할극 기준 DC '+str(review['base_dc'])+' · 조정 '+format(review['delta'],'+d')+' → '+str(review['final_dc'])+' · '+esc(review['reason'])
     if record.get('adjudication_override'):
         compare='사용자 확정: '+str(record['choice'])+'번 안을 '+esc(record['grade'])+'으로 처리 · 기존 주사위는 변경 없이 이력에 보존'
     event=state['events'][record['id']]

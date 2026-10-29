@@ -57,6 +57,7 @@ def event_view(state,event_id,choice_number=None):
     if choice_number is not None and choice_number not in [c['number'] for c in event['choices']]:raise ValueError('선택 번호 오류')
     selected=[c for c in event['choices'] if choice_number is None or c['number']==choice_number]
     out=dict(context(state),event=pick(event,('id','title','type','status','difficulty','field_ids','type_reason','start_dc','agreed_project')),choices=[choice_view(state,event,c) for c in selected])
+    if event_id in state.get('roleplay_dc_reviews',{}):out['roleplay_dc_review']=state['roleplay_dc_reviews'][event_id]
     if 'stakeholder_review' in event:
         out['stakeholder_review']=[pick(r,('actor','interest','demand','action')) for r in event['stakeholder_review']]
     if choice_number is not None:
