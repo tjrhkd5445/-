@@ -1,0 +1,647 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            110
+          ],
+          "applied_modifier_ids": [],
+          "automatic_modifier_ids": [],
+          "excluded": [],
+          "parts": {
+            "조선 육군": 2,
+            "조선 행정": 5,
+            "치안·수사 역량": 0,
+            "풍양조씨파": 2
+          },
+          "source_field_id": 110,
+          "total": 9
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              110
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "조선 육군": 2,
+              "조선 행정": 5,
+              "치안·수사 역량": 0,
+              "풍양조씨파": 2
+            },
+            "source_field_id": 110,
+            "total": 9
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              141
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "문화·종교 역량": 0,
+              "왕권파": 3,
+              "조선 교육": 2,
+              "조선 왕권": 1
+            },
+            "source_field_id": 141,
+            "total": 6
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              122
+            ],
+            "applied_modifier_ids": [
+              "1836q1-chungcheong-records:project:completion:component"
+            ],
+            "automatic_modifier_ids": [
+              "1836q1-chungcheong-records:project:completion:component"
+            ],
+            "excluded": [],
+            "parts": {
+              "군수·공병 역량": -1,
+              "왕권파": 3,
+              "조선 해군": 1,
+              "조선 행정": 5
+            },
+            "source_field_id": 122,
+            "total": 8
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "행정",
+                "육군"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q16-slot-3-event-1"
+            },
+            "burden_reason": "기존 담당자가 진술·물건의 확보 경위를 대조하고 인수 확인을 남기는 데 업무 시간을 들인다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "육군 인수 책임 정리 미흡",
+              "field_id": 110,
+              "success_name": "육군 사건 인수 책임 정착"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자가 진술·물건의 확보 경위를 대조하고 인수 확인을 남기는 데 업무 시간을 들인다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 육군 −2.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 육군 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 육군 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 육군 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 육군 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 육군 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 육군 (민간 증거를 보존한 채 육군이 자기 소관 사건을 인수·보고·관리하는 수행 능력을 높인다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "민간 증거를 보존한 채 육군이 자기 소관 사건을 인수·보고·관리하는 수행 능력을 높인다.",
+              "nonduplication": "증거 기록은 성장의 수단이며 행정 성장·현금 회수·새 조사권이나 별도 조직을 보상으로 더하지 않는다.",
+              "primary": "growth",
+              "reason": "치안수사의 확보 경위 대조와 인수 확인을 통해 육군 내부의 사건 처리 책임을 명료하게 하는 직접 경로다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "민간 증거를 보존한 채 육군이 자기 소관 사건을 인수·보고·관리하는 수행 능력을 높인다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": null,
+                "reason": "민간 증거를 보존한 채 육군이 자기 소관 사건을 인수·보고·관리하는 수행 능력을 높인다.",
+                "scope": "central",
+                "score": "육군"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q16-slot-3-event-1",
+            "proposer_id": "person-29-police-commissioner-10",
+            "response": {
+              "action": "기존 치안관서와 육군 담당자가 접수·보관·인수 기록의 항목을 맞추고, 군 내부의 담당·보고 순서를 정리한다.",
+              "burden": "기존 담당자가 진술·물건의 확보 경위를 대조하고 인수 확인을 남기는 데 업무 시간을 들인다.",
+              "observable_result": "치안관서의 접수 기록과 육군 인수 내역이 연결되고, 육군 내부에서 인수 사건의 담당과 보고 경로를 확인할 수 있다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 치안관서가 접수 경위와 증거 보관을 먼저 기록하고, 육군은 맡아 받은 부분의 담당과 인수 시점을 밝혀야 하옵니다. 민간 조사와 군기 관리를 갈라 적어 군이 제 책임을 익히게 하겠사옵니다.",
+            "title": "증거 인수 확인과 육군의 책임선 정리"
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "왕권",
+                "교육"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q16-slot-3-event-2"
+            },
+            "burden_reason": "기존 문화 실무자가 관할과 무죄 추정에 어긋나지 않게 표현을 맞추고 설명하는 시간을 부담한다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "감독 원칙의 공적 설명 미흡",
+              "field_id": 141,
+              "success_name": "왕의 공정한 감독 원칙 공유"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 문화 실무자가 관할과 무죄 추정에 어긋나지 않게 표현을 맞추고 설명하는 시간을 부담한다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 왕권 −2.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 왕권 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 왕권 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 왕권 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 왕권 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 왕권 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 왕권 (민군 어느 쪽도 신분만으로 절차를 벗어나지 않게 살피는 왕의 공적 감독 명분과 통솔 기반을 강화한다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "민군 어느 쪽도 신분만으로 절차를 벗어나지 않게 살피는 왕의 공적 감독 명분과 통솔 기반을 강화한다.",
+              "nonduplication": "새 종교 기관·검열·범죄 확정·인사권 이전을 만들지 않으며 민심이나 교육 성장을 별도로 중복 지급하지 않는다.",
+              "primary": "growth",
+              "reason": "문화·종교 분야의 공적 윤리 설명을 통해 정당한 왕의 감독 원칙을 공유하므로 왕권 성장에 직접 연결된다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "민군 어느 쪽도 신분만으로 절차를 벗어나지 않게 살피는 왕의 공적 감독 명분과 통솔 기반을 강화한다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": null,
+                "reason": "민군 어느 쪽도 신분만으로 절차를 벗어나지 않게 살피는 왕의 공적 감독 명분과 통솔 기반을 강화한다.",
+                "scope": "central",
+                "score": "왕권"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q16-slot-3-event-2",
+            "proposer_id": "person-41-princess-lee-myeongseo-42",
+            "response": {
+              "action": "기존 문화·교화의 전달 경로에서 민군의 책임 경계와 왕의 공정한 감독을 설명할 짧은 문안을 다듬고 낭독·풀이한다.",
+              "burden": "기존 문화 실무자가 관할과 무죄 추정에 어긋나지 않게 표현을 맞추고 설명하는 시간을 부담한다.",
+              "observable_result": "민간 접수와 군 내부 관리의 구분, 기존 재판에 결론을 맡기는 원칙, 이를 함께 감독하는 왕의 책임을 같은 문안으로 설명한다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 백성에게는 군복을 입었다 하여 신고가 사라지지 않으며, 군에도 정한 관할을 지킨다는 뜻을 밝혀야 하옵니다. 기존 교화와 의례의 자리에서, 임금께서 양쪽의 책임을 함께 살피시되 유죄를 미리 정하지 않으신다는 공정의 도리를 풀어 전하겠사옵니다.",
+            "title": "왕의 공정한 감독 원칙을 공적으로 설명"
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "해군",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q16-slot-3-event-3"
+            },
+            "burden_reason": "기존 해군 군수 담당과 공병 실무자가 장부의 명칭·수량·보관 사유를 맞추고 반환 권한을 확인하는 업무를 맡는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "해군 물자 인계 장부 정리 미흡",
+              "field_id": 122,
+              "success_name": "해군 물자 보관·반환 책임 정착"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 해군 군수 담당과 공병 실무자가 장부의 명칭·수량·보관 사유를 맞추고 반환 권한을 확인하는 업무를 맡는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 해군 −2.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 해군 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 해군 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 해군 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 해군 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 해군 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 해군 (해군이 사건 관련 장비·자재의 보관 상태와 적법한 반환을 추적하여 물자 운용의 책임과 지속성을 높인다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "해군이 사건 관련 장비·자재의 보관 상태와 적법한 반환을 추적하여 물자 운용의 책임과 지속성을 높인다.",
+              "nonduplication": "물자 신규 지급·함선 증설·자산 보상이나 수익을 만들지 않고 기술·산업 성장과 증거 인계 성과를 중복 보상하지 않는다.",
+              "primary": "growth",
+              "reason": "군수·공병의 물품 식별과 보관·반환 장부 대조는 해군의 기존 장비 관리 능력을 직접 개선한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "해군이 사건 관련 장비·자재의 보관 상태와 적법한 반환을 추적하여 물자 운용의 책임과 지속성을 높인다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": null,
+                "reason": "해군이 사건 관련 장비·자재의 보관 상태와 적법한 반환을 추적하여 물자 운용의 책임과 지속성을 높인다.",
+                "scope": "central",
+                "score": "해군"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q16-slot-3-event-3",
+            "proposer_id": "person-18-engineer-chief-22",
+            "response": {
+              "action": "같은 민군 인계 원칙을 해군 관련 사건의 기존 장비·자재에 적용하여 증거 보관 내역과 군수 장부를 구별하고, 보관·반환 시 물건 표지와 인수 기록을 대조한다.",
+              "burden": "기존 해군 군수 담당과 공병 실무자가 장부의 명칭·수량·보관 사유를 맞추고 반환 권한을 확인하는 업무를 맡는다.",
+              "observable_result": "해군 물자의 사건상 보관 여부와 군수상 책임자가 구분되고, 기존 절차에 따른 반환 때 인수·장부 반영의 경위를 확인할 수 있다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 해군 인원이 관계된 신고에서 군용 물건이 자료로 맡겨질 때에도 군의 재산 기록과 사건 증거를 혼동해서는 아니 되옵니다. 기존 군수 담당이 물건의 표지와 보관 사유를 가려 적고, 적법한 반환 때 인수 내역을 맞추게 하여 수군의 물자 관리 책임을 익히게 하겠사옵니다.",
+            "title": "해군 관련 물자의 보관·반환 인계 정리"
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_target": "육군",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "45c9a3b67ced30d899f685918755fb6ab06f912b0bdcdd1221894134c67ad522",
+        "effect_selection_version": 1,
+        "field_ids": [
+          110,
+          141,
+          122
+        ],
+        "generation_version": 2,
+        "id": "q16-slot-3-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "4e073dc800c63ad06e77a40b9215d053387d22bab950edbfbf6c974bd07777d2",
+        "person_field_version": 2,
+        "quarter": 16,
+        "reporter_id": "person-29-police-commissioner-10",
+        "response_allocation_audit": [
+          {
+            "count_before": 0,
+            "eligible_scores": [
+              "왕권",
+              "외교",
+              "해군"
+            ],
+            "field_id": 141,
+            "least_used_scores": [
+              "왕권"
+            ],
+            "number": 2,
+            "score": "왕권"
+          },
+          {
+            "count_before": 1,
+            "eligible_scores": [
+              "외교",
+              "해군"
+            ],
+            "field_id": 122,
+            "least_used_scores": [
+              "해군"
+            ],
+            "number": 3,
+            "score": "해군"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "왕권",
+          "해군"
+        ],
+        "result_speech": {
+          "대성공": "전하, 책임의 경계를 밝히고 인계 경위를 함께 설명하여 담당자들의 처리와 보고가 한결 충실해졌사옵니다.",
+          "대실패": "전하, 담당과 인계 경위를 설명하는 데 빈틈이 커서 기대한 정비에 이르지 못하였사옵니다.",
+          "성공": "전하, 맡을 일과 넘길 일을 분명히 하는 방도가 자리 잡아 해당 업무의 처리 능력을 높였사옵니다.",
+          "실패": "전하, 제안한 방도가 충분한 설득과 실무 정리에 이르지 못하였사옵니다. 기존의 신고 접수와 재판 절차를 지키겠사옵니다.",
+          "초성공": "전하, 권한과 책임을 함께 밝히는 방도가 널리 숙달되어 인계 실무와 이를 이끄는 역량에 뚜렷한 진전이 있었사옵니다.",
+          "초실패": "전하, 택한 방도의 책임 설명이 크게 어긋나 인계 실무의 혼선까지 더하였사옵니다. 확인되지 않은 혐의를 정하지 않고 기존 관할에 따라 바로잡겠사옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "1840년 1분기 중앙의 치안수사 소관에서, 기존 민간 치안관서와 육군 사이의 군인 관련 신고·초동 조사·사건 인계 절차를 정책 논의의 대상으로 삼는다. 육군의 조직적 성장과 연결되는 쟁점은 군 내부의 인수 담당과 기록 처리 능력이며, 민간 치안의 현장 조사 책임과 육군의 군기·복무 관리 책임을 구별한다. 인계는 기존 관할과 재판 절차에 앞선 사건·증거의 전달 문제로 한정한다.",
+          "fact_status": "현재 확정된 범죄나 가해자·피해자, 증거 유실 또는 인계 거부 사건이 있다는 보고는 아니다. 군인이 관련되었다는 사정만으로 혐의를 확정하거나 민간인에 대한 군의 조사권을 인정하지 않는다. 논의 대상은 기존 인력과 관할 아래에서 접수 기록, 증거의 보관·인수 내역, 담당자의 책임을 어떻게 정할지이며, 유무죄와 처벌은 기존 심리·재판 절차에 남긴다.",
+          "problem": "전하, 군인이 연루되었다는 신고를 민간 치안관서가 접수할 때, 처음 확보한 진술과 물건을 누가 기록하고 어느 절차로 군에 넘길지부터 분명해야 하옵니다. 육군은 군율과 병력 운용의 책임을 지켜야 하고, 치안관서는 민간인의 신고와 현장 증거를 책임져야 하옵니다. 이 경계를 정하지 않은 채 군의 사건 처리 능력만 넓히면, 같은 일을 거듭 조사하거나 서로 인계를 미룰 우려가 있사옵니다.",
+          "stakeholders": [
+            {
+              "action": "접수부터 인계까지의 담당 범위를 구분하여 아뢰고, 인수 확인 없는 비공식 전달에는 책임 소재를 먼저 밝힐 것을 요구한다.",
+              "actor": "조현주와 민간 치안관서",
+              "demand": "인계 전에 확보 경위와 보관 내역을 기록하고 인수 담당을 명시하며, 군인 관련 신고라는 이유만으로 민간 조사 책임을 없애지 않을 것",
+              "interest": "민간 신고의 접수·초동 조사와 증거 보관에 대한 집행권 및 책임을 명확히 하는 일"
+            },
+            {
+              "action": "군 내부에서 사건을 인수하고 보고할 책임선을 제시하며, 민간 현장 조사와 군 내부 관리가 겹치는 지점을 검토한다.",
+              "actor": "육군의 기존 지휘관과 사건 인수 담당 인력",
+              "demand": "치안관서가 확보한 사실과 증거의 출처를 확인할 수 있게 인계하고, 군 내부의 복무 관리와 사실 확인을 맡을 담당 범위를 분명히 할 것",
+              "interest": "군기·복무 관리의 지휘 책임을 지키고 접수된 사건을 처리할 조직 능력을 갖추는 일"
+            },
+            {
+              "action": "기존 치안 접수 경로를 통해 진술과 자료를 제출하고 담당 관서 및 인계 여부의 확인을 구한다.",
+              "actor": "민간 신고인과 관련 주민",
+              "demand": "사건을 다른 관서에 넘겼다는 이유로 신고가 사라지거나 같은 진술을 불필요하게 반복하지 않도록 담당 관서를 밝혀 줄 것",
+              "interest": "상대의 군인 신분과 관계없이 신고가 기록되고 제출한 증거의 행방을 확인하는 일"
+            }
+          ],
+          "stakes": "접수와 인계의 책임이 분명해지면 육군은 군인 관련 사건을 받아 군 내부의 사실 확인과 복무 관리에 연결할 역량을 갖출 수 있다. 반대로 군인 신분만 보고 사건 전부를 넘기거나 치안관서가 군의 내부 업무까지 떠맡으면 민간 증거의 연속성과 군의 지휘 책임이 함께 흐려질 수 있다. 치안 집행권을 지키면서 육군의 처리 능력을 키울 범위를 둘러싼 정책상의 이해가 맞선다."
+        },
+        "situation_hash": "eb800547a7a27dd2e057a110d2001bbc695989601eb449df349962e37cdcbad3",
+        "slot_id": "q16-slot-3",
+        "speech": "전하, 군인이 연루되었다는 신고를 민간 치안관서가 접수할 때, 처음 확보한 진술과 물건을 누가 기록하고 어느 절차로 군에 넘길지부터 분명해야 하옵니다. 육군은 군율과 병력 운용의 책임을 지켜야 하고, 치안관서는 민간인의 신고와 현장 증거를 책임져야 하옵니다. 이 경계를 정하지 않은 채 군의 사건 처리 능력만 넓히면, 같은 일을 거듭 조사하거나 서로 인계를 미룰 우려가 있사옵니다.",
+        "stakeholder_review": [
+          {
+            "action": "접수부터 인계까지의 담당 범위를 구분하여 아뢰고, 인수 확인 없는 비공식 전달에는 책임 소재를 먼저 밝힐 것을 요구한다.",
+            "actor": "조현주와 민간 치안관서",
+            "demand": "인계 전에 확보 경위와 보관 내역을 기록하고 인수 담당을 명시하며, 군인 관련 신고라는 이유만으로 민간 조사 책임을 없애지 않을 것",
+            "interest": "민간 신고의 접수·초동 조사와 증거 보관에 대한 집행권 및 책임을 명확히 하는 일"
+          },
+          {
+            "action": "군 내부에서 사건을 인수하고 보고할 책임선을 제시하며, 민간 현장 조사와 군 내부 관리가 겹치는 지점을 검토한다.",
+            "actor": "육군의 기존 지휘관과 사건 인수 담당 인력",
+            "demand": "치안관서가 확보한 사실과 증거의 출처를 확인할 수 있게 인계하고, 군 내부의 복무 관리와 사실 확인을 맡을 담당 범위를 분명히 할 것",
+            "interest": "군기·복무 관리의 지휘 책임을 지키고 접수된 사건을 처리할 조직 능력을 갖추는 일"
+          },
+          {
+            "action": "기존 치안 접수 경로를 통해 진술과 자료를 제출하고 담당 관서 및 인계 여부의 확인을 구한다.",
+            "actor": "민간 신고인과 관련 주민",
+            "demand": "사건을 다른 관서에 넘겼다는 이유로 신고가 사라지거나 같은 진술을 불필요하게 반복하지 않도록 담당 관서를 밝혀 줄 것",
+            "interest": "상대의 군인 신분과 관계없이 신고가 기록되고 제출한 증거의 행방을 확인하는 일"
+          }
+        ],
+        "status": "published",
+        "title": "중앙 · 민군 사건 인계의 책임을 가르는 방도",
+        "type": "policy_competition",
+        "type_reason": "같은 민군 사건 인계 문제를 두고 치안 기록, 왕의 공적 책임 설명, 군수품 인수 관리 중 어디에 힘을 둘지 겨루는 정책경쟁이다. 별도 범죄나 집행 저항은 설정하지 않는다.",
+        "type_validation_version": 2
+      },
+      "event_id": "q16-slot-3-event",
+      "player_text": "중1: 1 궁정·의례·왕실사무역량 주민협의역량",
+      "quarter": 16,
+      "reason": "사용자 명시 추가 역량과 선택안의 실제 조치 관련성 검토"
+    }
+  ]
+}

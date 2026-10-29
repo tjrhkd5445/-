@@ -1,0 +1,668 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            119
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-04"
+          ],
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-04"
+          ],
+          "excluded": [],
+          "parts": {
+            "왕권파": 3,
+            "조선 상업": 4,
+            "조선 재정": 3,
+            "통상·상공업 역량": 1
+          },
+          "source_field_id": 119,
+          "total": 11
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              119
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-04"
+            ],
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-04"
+            ],
+            "excluded": [],
+            "parts": {
+              "왕권파": 3,
+              "조선 상업": 4,
+              "조선 재정": 3,
+              "통상·상공업 역량": 1
+            },
+            "source_field_id": 119,
+            "total": 11
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              140
+            ],
+            "applied_modifier_ids": [
+              "1836q4-event-2:component"
+            ],
+            "automatic_modifier_ids": [
+              "1836q4-event-2:component"
+            ],
+            "excluded": [],
+            "parts": {
+              "구휼·사회보장 역량": 1,
+              "왕권파": 3,
+              "조선 농림수산": 5,
+              "조선 민심": 4
+            },
+            "source_field_id": 140,
+            "total": 13
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              117
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-15"
+            ],
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-15"
+            ],
+            "excluded": [],
+            "parts": {
+              "조선 민심": 4,
+              "조선 행정": 5,
+              "지방제도 역량": -1,
+              "풍양조씨파": 2
+            },
+            "source_field_id": 117,
+            "total": 10
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "상업",
+                "재정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q16-slot-1-event-1"
+            },
+            "burden_reason": "장부를 대조하고 산정 근거를 적는 기존 담당자의 업무가 늘어난다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "거래평가 기준 혼선",
+              "field_id": 119,
+              "success_name": "거래평가 근거 정합"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "장부를 대조하고 산정 근거를 적는 기존 담당자의 업무가 늘어난다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 경기도 재정 −1.85%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 경기도 재정 −0.46%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 경기도 재정 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 경기도 재정 +0.35%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 경기도 재정 +1.39%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 경기도 재정 +2.42%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 경기도 재정 (경기 재정의 기존 세입 산정 기반 개선)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "경기 재정의 기존 세입 산정 기반 개선",
+              "nonduplication": "즉시 현금이나 세율 변경을 지급하지 않으며, 효과는 경기 재정 성장으로만 판정한다.",
+              "primary": "growth",
+              "reason": "평가가격의 근거를 명시하면 같은 거래 조건의 세액 산정이 일관되어 재정 운용의 예측 가능성이 높아진다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "기존 과세가격의 근거가 명확해져 경기 재정의 산정 기반이 개선된다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-02",
+                "reason": "경기 재정의 기존 세입 산정 기반 개선",
+                "scope": "node",
+                "score": "재정"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q16-slot-1-event-1",
+            "proposer_id": "person-16-chamber-commerce-chair-19",
+            "response": {
+              "action": "기존 거래 장부를 대조하여 물목·품질·수량·거래 시점을 평가 근거에 병기한다.",
+              "burden": "장부를 대조하고 산정 근거를 적는 기존 담당자의 업무가 늘어난다.",
+              "observable_result": "평가서에서 참조한 거래값과 품질·수량의 구분을 확인할 수 있다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 박진아가 아뢰옵니다. 기존 장부의 물목별로 인정할 거래가격의 시점과 품질·수량의 구분을 밝혀 관아가 평가 근거를 함께 적게 하소서. 기존 인력으로 기록을 대조하되 새 세금이나 추가 징수액을 정하지 않고, 기존 세입 산정의 일관성을 먼저 높이겠사옵니다.",
+            "title": "거래가격과 품질·수량의 평가 근거 명시"
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "민심",
+                "농림수산"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q16-slot-1-event-2"
+            },
+            "burden_reason": "기존 창구가 생산 시기와 품질 차이를 확인하는 업무를 더 맡는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "생산물 평가 경직",
+              "field_id": 140,
+              "success_name": "계절생업 평가 보호"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 창구가 생산 시기와 품질 차이를 확인하는 업무를 더 맡는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 경기도 농림수산 −1.75%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 경기도 농림수산 −0.44%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 경기도 농림수산 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 경기도 농림수산 +0.33%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 경기도 농림수산 +1.31%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 경기도 농림수산 +2.30%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 경기도 농림수산 (실제 생산물의 사정을 반영하는 평가는 소규모 농어가의 불확실한 부담을 줄여 농사와 어로의 지속을 돕는다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "경기 농림수산의 생업 지속 기반 개선",
+              "nonduplication": "구휼금·현금 지급 없이 평가의 공정성으로 생업을 보호하며, 재정 효과를 중복 지급하지 않는다.",
+              "primary": "growth",
+              "reason": "실제 생산물의 사정을 반영하는 평가는 소규모 농어가의 불확실한 부담을 줄여 농사와 어로의 지속을 돕는다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "계절과 품질에 맞는 공정한 평가가 소규모 농어가의 생업 지속을 돕는다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-02",
+                "reason": "실제 생산물의 사정을 반영하는 평가는 소규모 농어가의 불확실한 부담을 줄여 농사와 어로의 지속을 돕는다.",
+                "scope": "node",
+                "score": "농림수산"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q16-slot-1-event-2",
+            "proposer_id": "person-40-princess-lee-myeonghui-41",
+            "response": {
+              "action": "기존 거래 기록으로 소규모 생산물의 계절·품질 차이를 확인하고 부당한 일괄 평가의 소명을 처리한다.",
+              "burden": "기존 창구가 생산 시기와 품질 차이를 확인하는 업무를 더 맡는다.",
+              "observable_result": "소명 기록에 생산 시기·품질별 거래값과 평가를 유지하거나 정정한 근거가 남는다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 이명희가 아뢰옵니다. 소규모 농어가가 장시에 내놓은 생산물은 계절과 품질에 따라 거래값이 다르옵니다. 기존 기록으로 그 차이를 소명하게 하고 과도하게 한 값으로 묶인 평가를 바로잡아, 생업을 접거나 농사와 어로를 멈추는 일이 줄도록 하소서. 별도 구휼금 없이 기존 창구에서 사정을 살피겠사옵니다.",
+            "title": "계절 생산물의 사정 반영과 소명"
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "행정",
+                "민심"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q16-slot-1-event-3"
+            },
+            "burden_reason": "기존 관원이 협의와 이의 접수·설명 업무를 추가로 맡는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "평가이의 불신",
+              "field_id": 117,
+              "success_name": "평가협의 공신"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 관원이 협의와 이의 접수·설명 업무를 추가로 맡는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 경기도 민심 −1.45%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 경기도 민심 −0.36%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 경기도 민심 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 경기도 민심 +0.27%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 경기도 민심 +1.09%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 경기도 민심 +1.90%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 경기도 민심 (지역 관계자의 의견을 듣고 판단 이유를 밝히면 평가의 자의성에 대한 의심을 줄여 관정에 대한 신뢰를 높인다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "경기 민심의 지방 평가 절차 신뢰 개선",
+              "nonduplication": "세율·현금·정치 세력 수치를 바꾸지 않고 경기 민심 성장만 판정한다.",
+              "primary": "growth",
+              "reason": "지역 관계자의 의견을 듣고 판단 이유를 밝히면 평가의 자의성에 대한 의심을 줄여 관정에 대한 신뢰를 높인다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "지방 평가에 대한 설명과 이의 처리의 신뢰가 경기 민심을 개선한다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-02",
+                "reason": "지역 관계자의 의견을 듣고 판단 이유를 밝히면 평가의 자의성에 대한 의심을 줄여 관정에 대한 신뢰를 높인다.",
+                "scope": "node",
+                "score": "민심"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q16-slot-1-event-3",
+            "proposer_id": "person-14-state-council-chair-17",
+            "response": {
+              "action": "관아와 장시 관계자가 기존 평가 사례를 협의하고 이의 처리의 근거를 알린다.",
+              "burden": "기존 관원이 협의와 이의 접수·설명 업무를 추가로 맡는다.",
+              "observable_result": "평가 사례별 협의 내용과 이의 채택·기각 이유를 납세자가 확인할 수 있다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 유정연이 아뢰옵니다. 관아와 장시 관계자가 기존 평가 사례를 함께 살피고, 납세자의 이의를 들은 뒤 채택하거나 물리친 까닭을 알리게 하소서. 기존 관아의 협의와 접수 절차를 쓰되 평가 근거를 백성이 알아볼 수 있게 하여 지방 관정에 대한 믿음을 높이겠사옵니다.",
+            "title": "지방 평가 협의와 이의 사유 공개"
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_target": "재정",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "df0293bb28a606b4c26571767a4b6873e33cadbae74a739827f4aa08115e822c",
+        "effect_selection_version": 1,
+        "field_ids": [
+          119,
+          140,
+          117
+        ],
+        "generation_version": 2,
+        "id": "q16-slot-1-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "4e073dc800c63ad06e77a40b9215d053387d22bab950edbfbf6c974bd07777d2",
+        "person_field_version": 2,
+        "quarter": 16,
+        "reporter_id": "person-16-chamber-commerce-chair-19",
+        "response_allocation_audit": [
+          {
+            "count_before": 0,
+            "eligible_scores": [
+              "행정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건"
+            ],
+            "field_id": 140,
+            "least_used_scores": [
+              "민심",
+              "농림수산",
+              "산업",
+              "교통·통신",
+              "교육",
+              "보건"
+            ],
+            "number": 2,
+            "score": "농림수산"
+          },
+          {
+            "count_before": 0,
+            "eligible_scores": [
+              "행정",
+              "민심",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건"
+            ],
+            "field_id": 117,
+            "least_used_scores": [
+              "민심",
+              "산업",
+              "교통·통신",
+              "교육",
+              "보건"
+            ],
+            "number": 3,
+            "score": "민심"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "농림수산",
+          "민심"
+        ],
+        "result_speech": {
+          "대성공": "전하, 선택한 방안이 거래 실정과 평가 근거를 잘 이어 해당 기반이 크게 나아졌사옵니다.",
+          "대실패": "전하, 선택한 방안의 근거와 적용이 어긋나 평가에 대한 다툼이 늘었사옵니다. 기대한 기반은 도리어 약해졌사옵니다.",
+          "성공": "전하, 선택한 방안에 따라 기존 거래 기록의 평가 문제를 풀어 해당 기반이 나아졌사옵니다.",
+          "실패": "전하, 선택한 방안을 시행하였으나 평가의 불명확함을 충분히 풀지 못하여 해당 기반에 부담이 남았사옵니다.",
+          "초성공": "전하, 선택한 방안의 취지가 현장에서 널리 실현되어 평가의 혼선이 크게 줄고 해당 기반도 두드러지게 나아졌사옵니다.",
+          "초실패": "전하, 선택한 평가 정비가 기존 기록의 차이를 잘못 다루어 혼선이 크게 번졌사옵니다. 당초 살피려던 기반도 크게 약해졌사옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "전하, 1840년 제1분기 경기의 장시 거래 기록과 기존 과세 실무를 논의의 바탕으로 삼았사옵니다. 거래 장부에 적힌 값은 물목의 품질·수량·거래 시기에 따라 달라질 수 있으므로, 장부의 어떤 항목을 기존 세금의 평가 근거로 삼는지 밝혀야 한다는 형편이옵니다.",
+          "fact_status": "전하, 이번 보고는 기존 시장 거래 기록과 통상적인 과세가격·평가 기준의 명료화를 둘러싼 정책 경쟁이옵니다. 거래 기록만으로 은닉 세원이나 불법 거래가 새로 확인되었다고 단정할 수 없사오며, 평가 기준을 정비했을 때 실제 세입과 납세 부담이 얼마나 달라질지도 아직 검증되지 않았사옵니다.",
+          "problem": "전하, 경기 장시의 기존 거래 장부를 과세에 참고할 때, 같은 물목이라도 어느 거래값을 시가로 보고 어느 품질과 수량을 기준으로 잡을지 분명하지 않아 세액 산정의 예측 가능성을 높일 방도를 두고 의견이 갈리옵니다. 통상상공업을 맡은 박진아가 아뢰옵건대, 새 세목을 만드는 일이 아니라 이미 부담하는 세금의 가격·평가 기준을 밝히는 일이 쟁점이옵니다.",
+          "stakeholders": [
+            {
+              "action": "기존 거래 장부의 물목·수량·가격 표기를 대조하여 평가 근거로 삼을 수 있는 항목과 설명이 필요한 차이를 정리하려 하옵니다.",
+              "actor": "경기 상인 대표 박진아와 장시 상인들",
+              "demand": "장부에서 인정하는 거래값의 범위와 품질·수량·시기에 따른 평가 근거를 공개하고, 실거래와 어긋나는 평가에는 소명할 길을 밝혀 달라 청하옵니다.",
+              "interest": "기존 세금의 산정 근거를 미리 알고 거래와 자금 운용의 불확실성을 줄이려 하옵니다."
+            },
+            {
+              "action": "기존 과세 장부와 거래 기록의 항목을 맞추어 보며 통일된 산정 기준과 예외 기록 방식을 주장하옵니다.",
+              "actor": "경기 관아의 징세 실무자들",
+              "demand": "관아가 함께 쓸 평가 항목과 기준 시점을 정하고, 예외를 인정할 때 필요한 근거도 명시해 달라 청하옵니다.",
+              "interest": "기존 세금의 산정 근거를 일관되게 남겨 징수 업무와 세입 전망의 흔들림을 줄이려 하옵니다."
+            }
+          ],
+          "stakes": "전하, 기준이 분명해지면 납세자가 부담을 미리 헤아리고 관아도 기존 세입을 안정적으로 산정할 여지가 있사옵니다. 다만 서로 다른 품질과 시기의 거래를 한 값으로 묶으면 실정에 맞지 않는 평가가 생기고, 예외를 넓게 두면 자의적인 산정이 남을 수 있사옵니다. 기준의 통일성과 실제 거래 사정의 반영 사이에서 재정의 신뢰와 상업의 활력을 함께 살펴야 하옵니다."
+        },
+        "situation_hash": "907acd3ff781a6887edb66e8a94133df76576bb04aad6a37b8f154b873a45827",
+        "slot_id": "q16-slot-1",
+        "speech": "전하, 경기 장시의 기존 거래 장부를 과세에 참고할 때, 같은 물목이라도 어느 거래값을 시가로 보고 어느 품질과 수량을 기준으로 잡을지 분명하지 않아 세액 산정의 예측 가능성을 높일 방도를 두고 의견이 갈리옵니다. 통상상공업을 맡은 박진아가 아뢰옵건대, 새 세목을 만드는 일이 아니라 이미 부담하는 세금의 가격·평가 기준을 밝히는 일이 쟁점이옵니다.",
+        "stakeholder_review": [
+          {
+            "action": "기존 거래 장부의 물목·수량·가격 표기를 대조하여 평가 근거로 삼을 수 있는 항목과 설명이 필요한 차이를 정리하려 하옵니다.",
+            "actor": "경기 상인 대표 박진아와 장시 상인들",
+            "demand": "장부에서 인정하는 거래값의 범위와 품질·수량·시기에 따른 평가 근거를 공개하고, 실거래와 어긋나는 평가에는 소명할 길을 밝혀 달라 청하옵니다.",
+            "interest": "기존 세금의 산정 근거를 미리 알고 거래와 자금 운용의 불확실성을 줄이려 하옵니다."
+          },
+          {
+            "action": "기존 과세 장부와 거래 기록의 항목을 맞추어 보며 통일된 산정 기준과 예외 기록 방식을 주장하옵니다.",
+            "actor": "경기 관아의 징세 실무자들",
+            "demand": "관아가 함께 쓸 평가 항목과 기준 시점을 정하고, 예외를 인정할 때 필요한 근거도 명시해 달라 청하옵니다.",
+            "interest": "기존 세금의 산정 근거를 일관되게 남겨 징수 업무와 세입 전망의 흔들림을 줄이려 하옵니다."
+          }
+        ],
+        "status": "published",
+        "title": "경기도 · 경기 장시 과세가격의 기준을 밝히는 세 방안",
+        "type": "policy_competition",
+        "type_reason": "같은 기존 거래 기록의 평가 문제를 두고 상업 기준 정리, 생업 보호, 지방 협의라는 서로 다른 우선순위가 경쟁한다.",
+        "type_validation_version": 2
+      },
+      "event_id": "q16-slot-1-event",
+      "player_text": "경: 2 구휼·사회보장 공정거래·소비자보호역량",
+      "quarter": 16,
+      "reason": "사용자 명시 추가 역량과 선택안의 실제 조치 관련성 검토"
+    }
+  ]
+}
