@@ -872,6 +872,7 @@ def publish_event(state,event):
         record['bonuses']={};record['completion_bonuses']={}
         for c in record['choices']:
             apply_cost_profile(c)
+            dependency('사건생성절차').validate_deficit_choice(s,c,slot,SimpleNamespace(**globals()))
             validate_choice(s,c,record)
             price_choice(s,c)
             c['disclosure']=disclose_choice(s,c)
@@ -1194,7 +1195,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
         elif actual['mode']=='project':
             cost,duration=project_terms(actual,outcome)
             s['cash']=num(s['cash'])-cost
-            require(num(s['cash'])>=0 or (allow_opponent_deficit and execution=='winner') or (allow_project_deficit and execution=='choice' and cost<=num(project_auth['cost_limit'])),'장기 착수비 부족')
+            require(cost==0 or num(s['cash'])>=0 or (allow_opponent_deficit and execution=='winner') or (allow_project_deficit and execution=='choice' and cost<=num(project_auth['cost_limit'])),'장기 착수비 부족')
             for e in actual['effects_by_grade'][outcome]:change_direct(s,e,changes,deferred)
             spec=actual['project_spec']
             require(spec.get('project_type') in PROJECT_TYPES,'장기사업 유형 지정·재공개 필요')

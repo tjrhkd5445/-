@@ -18,7 +18,9 @@ def draw_opportunity(state, payload, e):
     def action(s):
         slot=slot_for(s,payload['slot_id'],e)
         e.require(slot['generation_version']==2 and slot['generation_stage']=='awaiting_opportunity','핵심효과 검토 후 최초1회 추첨')
-        reviews=payload['reviews'];weights=OPPORTUNITY['weights']
+        reviews=copy.deepcopy(payload['reviews']);weights=OPPORTUNITY['weights']
+        if e.num(s['cash'])<0:
+            reviews['facility']={'eligible':False,'reason':'현금 음수: 신규 일반 사건은 무료안만 허용하며 시설 확충은 재원 확보 후 제시'}
         e.require(set(reviews)==set(weights),'6계열 실행가능성 검토 필요')
         eligible={}
         for kind in weights:
@@ -168,3 +170,16 @@ def hydrate(event, slot, e):
         e.require('action' not in opponent or opponent['action']==actor['action'],'고정 상대 행동 변경 금지')
         opponent['action']=actor['action']
     return out
+
+
+def validate_deficit_choice(state, choice, slot, e):
+    """신규 일반 사건 공개에만 적용. 기공개 판정과 자유행동은 변경하지 않는다."""
+    if e.num(state['cash'])>=0 or slot.get('kind') not in ('regional','central'):
+        return
+    e.require(e.num(choice['cash_cost'])==0,'현금 음수: 일반 사건의 모든 선택지는 무료안이어야 함')
+    spec=choice.get('project_spec',{}) if choice.get('mode')=='project' else {}
+    e.require(not spec or all(e.num(v)==0 for v in spec.get('cash',{}).values()),'현금 음수: 장기사업의 등급별 유료 비용 금지')
+    e.require(spec.get('project_type')!='construction' and not spec.get('facility_capacity') and not spec.get('public_facility'),'현금 음수: 신규 시설 구축안은 재원 확보 후 제시')
+    for table in (choice.get('effects_by_grade',{}),spec.get('completion_effects_by_grade',{})):
+        for effects in table.values():
+            e.require(not any(x.get('kind')=='cash' and e.num(x.get('delta',0))<0 for x in effects),'현금 음수: 무료안의 직접 현금 지출 금지')
