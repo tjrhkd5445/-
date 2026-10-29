@@ -1154,10 +1154,14 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
         before_cash=num(s['cash']);s['cash']=before_cash-budget_cost
         our_bonus=event['bonuses'][str(choice_number)]['total']+extra_budget
         if royal:our_bonus+=tier(s['countries']['조선']['central']['왕권']);s['royal_used']=True
+        roleplay_dc=dependency('역할극난이도').adjustment(s,event,choice_number,SimpleNamespace(**globals()))
         pd=roll(s,event_id+':choice:'+str(choice_number),10)
         adjustment=0 if nonopposed else POLICY['judgment']['difficulty'][event['difficulty']]
         player_final=pd+our_bonus+adjustment
         dc=event['numbered_policy']['nonopposed_dc'][event['difficulty']] if nonopposed else None
+        if roleplay_dc is not None:
+            require(nonopposed,'역할극DC는 비대항만 적용')
+            dc=roleplay_dc['final_dc']
         if nonopposed:
             opponent=None;opponents=[];opponent_name='';opponent_bonus=None
         elif numbered:
@@ -1245,6 +1249,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
                 'bonuses':reported_bonus,'opponent_bonuses':opponent_bonus,
                 'competition_capacity_rule':'baseline-source-v1' if numbered else 'selected-only-v1' if event['type']=='policy_competition' else None,
                 'cash_before':before_cash,'cash_after':s['cash'],'extra_budget':extra_budget,'extra_budget_cost':budget_cost,'changes':changes,'deferred':deferred}
+        if roleplay_dc is not None:record['roleplay_dc_review']=roleplay_dc
         apply_royal_outcome(s,outcome,changes,opposed=not nonopposed)
         dependency('외교협력').on_resolution(s,event,record,SimpleNamespace(**globals()))
         dependency('외교사건').on_resolution(s,event,record)
@@ -1514,12 +1519,12 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','finalize-output','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','draft-capacity-review','check-capacity-review','batch-stage','draft-event','check-event-draft','generate-outcomes','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','finalize-output','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','draft-capacity-review','check-capacity-review','batch-stage','draft-event','check-event-draft','generate-outcomes','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int);parser.add_argument('--country',default='조선')
     parser.add_argument('--defer-output',action='store_true',help='원장 저장·검수는 유지하고 출력 파일 갱신만 작업 끝으로 미룸')
     args=parser.parse_args();p=safe_path(args.state)
-    deferred_commands={'init','begin','plan','publish','resolve','complete','close','request-modifier','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','batch-stage','activate-project-types','authorize-project-overdraft','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields'}
+    deferred_commands={'init','begin','plan','publish','resolve','complete','close','request-modifier','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','batch-stage','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields'}
     require(not args.defer_output or args.command in deferred_commands,'--defer-output은 원장 변경 명령에서만 사용 가능')
     import fcntl
     lock=p.with_suffix(p.suffix+'.lock')
@@ -1578,6 +1583,10 @@ def main():
                 elif args.command=='inspect-diplomacy':view=dependency('외교사건').preview(state,None if args.country=='조선' else args.country)
                 else:view=query.capacities_view(state,args.country)
                 print(json.dumps(view,ensure_ascii=False,indent=2,default=str));return
+            elif args.command in ('begin-roleplay-dc','finalize-roleplay-dc'):
+                require(payload is not None,'--input 역할극 쟁점 검토 필요')
+                state=dependency('역할극난이도').review(state,payload,SimpleNamespace(**globals()),final=args.command=='finalize-roleplay-dc')
+                print(json.dumps(state['roleplay_dc_reviews'][payload['event_id']],ensure_ascii=False,indent=2))
             elif args.command=='confirm-diplomacy-profile':state=dependency('외교사건').update(state,payload,SimpleNamespace(**globals()))
             elif args.command=='activate-diplomacy-events':state=dependency('외교사건').activate(state,payload,SimpleNamespace(**globals()))
             elif args.command=='draw-diplomatic-event':state=dependency('외교사건').draw(state,payload,SimpleNamespace(**globals()))
