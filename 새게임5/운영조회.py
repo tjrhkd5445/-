@@ -43,6 +43,7 @@ def choice_view(state,event,choice):
     out=dict(pick(choice,('number','title','mode','cash_cost','expected_effect_short','effect_review','effect_selection_version')),
         proposer=pick(person,('id','name','office','faction')),field_id=choice['component_spec']['field_id'],
         national_fields=choice['basis']['fields'],bonus=bonus_view(state,event['bonuses'][str(choice['number'])]),outcomes=rows)
+    if choice.get('growth_distribution'):out['growth_distribution']=choice['growth_distribution']
     if choice['mode']=='project':out['completion']=pick(choice['project_spec'],('project_type','cash','duration','completion_dc','completion_field_ids'))
     if event['type']=='project_start':
         out.pop('national_fields',None)
