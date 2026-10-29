@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "43분야·철회4후보·협력18후보·최초 특별외교 태도 등록 실행 연결. 압박6후보 결과 및 전쟁 실행 경로 대기",
+  "status": "43분야·철회4후보·협력18후보 실행 연결. 구현 완료 후보만 자동편성하며 압박6후보·전쟁1후보는 개별 제외.",
   "bands": [
     {
       "id": "rupture",
@@ -1008,5 +1008,15 @@
     "approved_initial_attitudes_are_registered": true,
     "after_registration": "general_agreement_and_formal_relations_proposals_follow_band_and_prerequisites",
     "automatic_relationship_formation": false
+  },
+  "runtime_selection": {
+    "version": 1,
+    "mode": "implemented_candidates_only",
+    "activation": "명시 활성화 시 구현 완료 후보가 하나 이상이면 허용",
+    "eligibility": "결과규칙·판정유형·태도효과·상태변경 실행연결·재발기간을 후보별 검사",
+    "pending": "미완성 후보는 개별 제외·추첨 후 보류하지 않음",
+    "empty": "적격 후보가 없을 때만 해당 슬롯 보류·고정 국가/핵심효과/분야 재추첨 금지",
+    "player_hold": "사용자 명시 보류는 별도 해제 전 유지",
+    "published": "기공개 규칙·사실·주사위·결과 스냅샷 보존"
   }
 }
