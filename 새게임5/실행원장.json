@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 392,
+  "revision": 393,
   "quarter_index": 15,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -7009,7 +7009,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 15,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -13978,6 +13978,20 @@
           "reason": "조약의 비준·시행 문안과 교섭 절차 정비"
         }
       ]
+    },
+    {
+      "event_id": "russia-treaty-ratification",
+      "quarter": 15,
+      "stage": "start",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "node_id": null,
+          "score": "외교",
+          "reason": "조약의 비준·시행 문안과 교섭 절차 정비"
+        }
+      ]
     }
   ],
   "draws": {
@@ -14024,6 +14038,10 @@
     "uk-treaty-ratification-reconsideration:choice:1": {
       "sides": 10,
       "value": 10
+    },
+    "russia-treaty-ratification:choice:1": {
+      "sides": 10,
+      "value": 6
     }
   },
   "transactions": [
@@ -14171,6 +14189,11 @@
       "id": "final-publication-narrative:russia-treaty-ratification",
       "quarter": 15,
       "revision": 392
+    },
+    {
+      "id": "resolve:russia-treaty-ratification",
+      "quarter": 15,
+      "revision": 393
     }
   ],
   "settlements": [],
@@ -14288,6 +14311,109 @@
         "reason": "실질 권한·이익·시행 조건의 쟁점3개를 해소하고 영국공사의 최종 동의를 확보. 추가 역량 활용과 중복하지 않음.",
         "capacity_field_ids": [],
         "registration_timing": "역할극 후 사용자 승인으로 사후 평가 등록. 기준18과 총조정−2는 주사위 전에 확정."
+      }
+    },
+    {
+      "id": "russia-treaty-ratification",
+      "kind": "event",
+      "quarter": 15,
+      "reporter_id": "person-03-foreign-minister-4",
+      "title": "자유행동 · 러시아와 수교·통상조약 비준 논의",
+      "speech": "조러 조약 비준과 시행 절차 정비의 착수 결과를 아뢰옵니다.",
+      "choice": 1,
+      "adopted": null,
+      "grade": "실패",
+      "player_die": 6,
+      "player_bonus": 9,
+      "player_final": 15,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": 16,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": -1,
+      "bonuses": {
+        "parts": {
+          "조선 외교": 2,
+          "조선 행정": 5,
+          "풍양조씨파": 2,
+          "외교총괄 역량": 0
+        },
+        "excluded": [],
+        "total": 9,
+        "source_field_id": 104,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          104
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-0.11442778943391630092925816657208251953",
+      "cash_after": "-0.11442778943391630092925816657208251953",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [],
+      "deferred": [
+        {
+          "kind": "사업집행",
+          "reason": "공개한 미착수/미집행 조건"
+        }
+      ],
+      "roleplay_dc_review": {
+        "version": 1,
+        "status": "final",
+        "event_hash": "d07e1f1ad43681e8f24dbfe06ac269847ef2b092bb597b0131f345869b69301a",
+        "base_dc": 18,
+        "issues": [
+          {
+            "id": "port",
+            "actor": "러시아공사·총리대신·외무대신",
+            "obstacle": "지속 가능한 교역항·시행 시점·상호 대우를 정하지 못함",
+            "major": true
+          },
+          {
+            "id": "jurisdiction",
+            "actor": "내무대신·러시아공사",
+            "obstacle": "거류·임대·재판·호위의 권한과 범위 조정 필요",
+            "major": true
+          },
+          {
+            "id": "refuge",
+            "actor": "러시아공사·내무대신·외무대신",
+            "obstacle": "통상항 밖 조난 피항과 체류·항해 불능 확인의 경계",
+            "major": true
+          }
+        ],
+        "delta": -2,
+        "final_dc": 16,
+        "findings": [
+          {
+            "id": "port",
+            "status": "resolved",
+            "evidence": "사용자가 제물포와 영국과 동일한 기본 조건을 제안하고 공사가 수락, 조러 비준 완료 후 시행하며 조영 완료에 종속하지 않기로 정리했다.",
+            "capacity_field_ids": []
+          },
+          {
+            "id": "jurisdiction",
+            "status": "resolved",
+            "evidence": "조선 관할·제한 거류·개별 임대와 일반 최혜국 통상 혜택을 구분하는 문안을 대조한 뒤 피항 외 이견이 없음을 공사가 밝혔다.",
+            "capacity_field_ids": []
+          },
+          {
+            "id": "refuge",
+            "status": "resolved",
+            "evidence": "사용자가 조난 피항 요구를 수락하고 공동 상태 확인·정기 재확인·구호 및 수리 한정·항해 불능 중 기한만의 퇴거 강요 금지를 대신과 공사가 수락한 뒤 최종합의했다.",
+            "capacity_field_ids": []
+          }
+        ],
+        "new_obstacles": [],
+        "reason": "제물포 통상·관할과 거류·조난 피항의 핵심 쟁점3개 해소, 대신과 러시아공사의 최종 동의 확보. 영국과의 향후 논의는 별건.",
+        "capacity_field_ids": [],
+        "registration_timing": "역할극 종료 후 사용자 승인 사후 평가. 기준DC18·총조정−2를 주사위 전에 확정·공개.",
+        "previous_narrative_hash": "4cdea0ea39a3a3dd1356d54b1d1c124564cc02ccb439fb86f76f747b0a984bf4"
       }
     }
   ],
