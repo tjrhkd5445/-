@@ -109,7 +109,20 @@ class StandardOutcomes(unittest.TestCase):
 
  def test_draft_wrapper_generated_tables_reach_existing_publish_validation(self):
   from test_event_drafts import EventDrafts
-  fixture=EventDrafts();fixture.setUp();state=fixture.frozen()
+  fixture=EventDrafts();fixture.setUp()
+  # 현행 2·3번 성장 배정을 보존하고, 운영비 개선은 허용된 1번 핵심 효과로 생성한다.
+  from test_standard_runtime import reviews
+  state=e.dependency('인물분야').activate(e.fresh_state('civil-draft'),{'player_text':'입력틀 검증'},fixture.api)
+  state=e.plan_quarter(e.begin_quarter(state),reviews(state));fixture.sid=state['schedule'][0]['id']
+  registry=e.dependency('인물분야')
+  fields=[fid for fid in registry.pool(state,'regional') if 'finance_rule' in registry.FIELDS[fid]['effect_types']]
+  rows={k:{'eligible':k in ('growth','finance_rule'),'reason':'검증용 실행 가능성'} for k in fixture.g.OPPORTUNITY['weights']}
+  rows['finance_rule'].update(target='civil_multiplier',field_ids=fields)
+  with patch.object(fixture.g.random,'Random') as rng:
+   rng.return_value.randrange.return_value=fixture.g.OPPORTUNITY['weights']['growth']
+   rng.return_value.choice.side_effect=lambda values:values[0]
+   fixture.s=fixture.g.draw_opportunity(state,{'slot_id':fixture.sid,'reviews':rows},fixture.api)
+  state=fixture.frozen()
   state=fixture.g.draw_responses(state,{'slot_id':fixture.sid},fixture.api)
   drafting=e.dependency('사건입력틀');draft=drafting.build(state,fixture.sid,fixture.api)
   body=draft['payload'];body.update(title='기존 업무 개선',difficulty='보통',type_reason='기존 절차 개선안의 비교',result_speech={g:'업무 추진 결과를 보고합니다.' for g in e.GRADES})
@@ -118,27 +131,26 @@ class StandardOutcomes(unittest.TestCase):
    c.update(title='기존 업무 정비 '+str(index+1),speech='기존 담당자와 업무를 정비하겠습니다.',expected_effect='기존 업무의 정확성 개선',mode='immediate',cash_cost='0',reward_kind='무료즉시',extra_burden='1',burden_reason='기존 인력으로 정비')
    c['response']={'action':'기존 업무 조정 '+str(index+1),'burden':'담당자 협의 시간','observable_result':'업무 기록 확인'}
    c['basis']['fields']=[['행정','민심'],['행정','재정'],['교육','기술']][index]
-   c['effect_review'].update(primary='finance_rule' if index==1 else 'growth',direct_result='기존 업무 개선',reason='업무 순서 정비',nonduplication='각 담당 업무 개선에 한정')
+   c['effect_review'].update(primary='finance_rule' if index==0 else 'growth',direct_result='기존 업무 개선',reason='업무 순서 정비',nonduplication='각 담당 업무 개선에 한정')
    c['component_spec'].update(success_name='업무 정비 경험',failure_name='업무 정비 혼선')
-   if index==1:c['outcome_profile']={'type':'civil_operating_cost','version':1}
-   else:c['growth_targets']=[{'country':'조선','scope':'node','node_id':node,'score':slot['core_target'] if index==0 else '교육','reason':'기존 업무 개선'}]
+   if index==0:c['outcome_profile']={'type':'civil_operating_cost','version':1}
+   else:c['growth_targets'][0]['reason']='사전 배정한 국정 분야의 직접 업무 개선'
   before=copy.deepcopy(state)
   prepared=drafting.unwrap(state,draft,'publish',fixture.api)
-  self.assertEqual(prepared['choices'][1]['effects_by_grade']['성공'][0]['value'],'0.99')
+  self.assertEqual(prepared['choices'][0]['effects_by_grade']['성공'][0]['value'],'0.99')
   # check-event-draft와 같은 사본 검수 경로. 실제 원장은 바뀌지 않는다.
-  from unittest.mock import patch
   original_dependency=e.dependency;outcomes=original_dependency('표준성과표')
   dependency=lambda name:outcomes if name=='표준성과표' else original_dependency(name)
   with patch.object(e,'dependency',side_effect=dependency),patch.object(outcomes,'expand',wraps=outcomes.expand) as expand:
    result=e.publish_event(state,draft)
   self.assertEqual(expand.call_count,1)
   self.assertEqual(state,before)
-  self.assertEqual(result['events'][body['id']]['choices'][1]['civil_savings_version'],1)
+  self.assertEqual(result['events'][body['id']]['choices'][0]['civil_savings_version'],1)
   with patch.object(e,'dependency',side_effect=dependency),patch.object(outcomes,'expand',wraps=outcomes.expand) as expand:
    batch=e.dependency('단계일괄처리').run(state,{'command':'publish','expected_revision':state['revision'],'items':[draft]},fixture.api)
   self.assertEqual(expand.call_count,1);self.assertEqual(batch,result)
   bad=copy.deepcopy(draft);bad['payload']['choices'][1]['proposer_id']='changed'
   with self.assertRaisesRegex(ValueError,'자동 입력'):e.publish_event(state,bad)
-  bad=copy.deepcopy(draft);bad['payload']['choices'][1]['outcome_profile']['version']=99
+  bad=copy.deepcopy(draft);bad['payload']['choices'][0]['outcome_profile']['version']=99
   with self.assertRaisesRegex(ValueError,'성과표 버전'):e.publish_event(state,bad)
   self.assertEqual(state,before)

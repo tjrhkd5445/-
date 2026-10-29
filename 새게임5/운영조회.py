@@ -44,10 +44,11 @@ def choice_view(state,event,choice):
         proposer=pick(person,('id','name','office','faction')),field_id=choice['component_spec']['field_id'],
         national_fields=choice['basis']['fields'],bonus=bonus_view(state,event['bonuses'][str(choice['number'])]),outcomes=rows)
     if choice.get('growth_distribution'):out['growth_distribution']=choice['growth_distribution']
-    if choice['mode']=='project':out['completion']=pick(choice['project_spec'],('project_type','cash','duration','completion_dc','completion_field_ids'))
+    if choice['mode']=='project':out['completion']=pick(choice['project_spec'],('project_type','cash','duration','completion_dc','completion_field_ids','completion_requirement','completion_level'))
     if event['type']=='project_start':
         out.pop('national_fields',None)
         out['funding']=pick(choice['project_spec'].get('funding',{}),('state_cash_share','private_cash_share'))
+    if event.get('relative_rule'):out.update(relative_forecast=choice['relative_forecast'],requirement=choice['requirement'])
     return out
 
 
@@ -70,6 +71,7 @@ def event_view(state,event_id,choice_number=None):
 
 def result_record(state,record):
     out=pick(record,('id','title','kind','quarter','choice','adopted','grade','player_die','player_bonus','player_final','adjustment','opponent','opponents','opponent_name','margin','cash_before','cash_after','die','final','dc','status','condition_met','auto_start_quarter','total_project_cost','duration','automatic','project_id','project_type','auto_complete_quarter'))
+    if record.get('relative_result'):out['relative_result']=record['relative_result']
     out['changes']=changes_view(record.get('changes',[]))
     out['deferred']=[pick(r,('kind','reason')) for r in record.get('deferred',[])]
     for key in ('bonuses','opponent_bonuses','bonus'):

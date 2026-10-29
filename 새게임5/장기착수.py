@@ -42,7 +42,7 @@ def publish(state,event,e):
         e.require(event['id'] not in s['events'] and not any(x['slot_id']==slot['id'] for x in s['events'].values() if x['quarter']==s['quarter_index']),'중복 공개 슬롯')
         e.require('opponent' not in event and 'faction_transfer' not in event,'합의 착수에 가상 상대·파벌 이전 금지')
         e.require(len(event['choices'])==1 and event['choices'][0]['number']==1,'합의 착수는 단일 1안')
-        e.require(type(event.get('start_dc')) is int and event['start_dc']==e.COST_POLICY['completion_dc'].get(event['difficulty']),'착수 난이도와 사전 공개 DC 불일치')
+        if not e.dependency('상대판정').active(s):e.require(type(event.get('start_dc')) is int and event['start_dc']==e.COST_POLICY['completion_dc'].get(event['difficulty']),'착수 난이도와 사전 공개 DC 불일치')
         e.require(all(e.text(event.get(k)) for k in ('title','speech')),'착수안 제목·대사 필요')
         record=copy.deepcopy(event);c=record['choices'][0]
         e.require(c['mode']=='project' and c['proposer_id']==event['reporter_id'],'장기사업·보고자 제안 필요')
@@ -57,6 +57,7 @@ def publish(state,event,e):
             cost,duration,paid=terms(c,row['grade'],e)
             row.update(cash=paid,total_project_cost=cost,duration=duration,start_delay=e.COMPLETION_DELAYS.get(row['grade'],0))
         b=bonus(s,c,e);record.update(quarter=s['quarter_index'],status='published',rules_hash=e.rules_hash(),bonuses={'1':b},completion_bonuses={'1':copy.deepcopy(b)},type_validation_version=1,dialogue_validation_version=1)
+        e.dependency('상대판정').publication(s,record,slot,e)
         record['disclosure_hash']=e.digest({k:v for k,v in record.items() if k not in ('status','disclosure_hash')})
         s['events'][record['id']]=record
         s['event_drafts']=[d for d in s.get('event_drafts',[]) if d['slot_id']!=record['slot_id']]
@@ -108,17 +109,26 @@ def resolve(state,event_id,choice_number,extra_budget,royal,e):
         c=event['choices'][0];max_cash=max(terms(c,g,e)[2] for g in e.GRADES)
         e.require(e.num(s['cash'])-reserved(s,e)>=max_cash,'기본 착수비 예약 재원 부족')
         e.require(not royal or not s['royal_used'],'왕권 턴당1회')
-        capacity_bonus=copy.deepcopy(event['bonuses']['1']);b=copy.deepcopy(capacity_bonus)
+        capacity_bonus=bonus(s,c,e) if event.get('relative_rule') else copy.deepcopy(event['bonuses']['1']);b=copy.deepcopy(capacity_bonus)
         if royal:
             royal_bonus=e.tier(s['countries']['조선']['central']['왕권'])
             b['parts']['왕권보정']=royal_bonus;b['total']+=royal_bonus;s['royal_used']=True
-        die=e.roll(s,event_id+':start',20);final=die+b['total'];margin=final-event['start_dc'];grade=e.grade(margin,False)
+        relative_result=None
+        if event.get('relative_rule'):
+            rel=e.dependency('상대판정');e.require(event['relative_rule']==rel.RULE,'공개 상대판정 버전 변경')
+            cpower=rel.power(s,c['basis'],capacity_bonus,event['relative_node_id'],e,royal=e.tier(s['countries']['조선']['central']['왕권']) if royal else 0,capacity_only=False)
+            preview=rel.forecast(event,c,cpower)
+            relative_result=rel.sample(preview['log_ratio'],e.roll(s,event_id+':relative-start',rel.RULE['draw_sides']));relative_result.update(preview)
+            die=relative_result['draw'];final=margin=relative_result['z'];grade=relative_result['grade']
+        else:
+            die=e.roll(s,event_id+':start',20);final=die+b['total'];margin=final-event['start_dc'];grade=e.grade(margin,False)
         cost,duration,state_cash=terms(c,grade,e);delay=e.COMPLETION_DELAYS.get(grade,0);pid=event_id+':project'
         stored=copy.deepcopy(c);stored['reward_duration']=duration//e.participants(c)
         p={'id':pid,'source_event':event_id,'title':c['title'],'choice':stored,'reporter_id':event['reporter_id'],
             'started':None,'due':None,'status':'awaiting_start','paid':0,'reserved_cash':state_cash,'duration':duration,'total_project_cost':cost,
             'auto_start_quarter':s['quarter_index']+delay,'completion_dc':c['project_spec']['completion_dc'],
             'completion_bonus':capacity_bonus,'start_grade':grade,'rules_hash':event['rules_hash']}
+        if event.get('relative_rule'):p['relative_rule']=copy.deepcopy(event['relative_rule'])
         s['projects'][pid]=p;changes=[]
         e.dependency('군사자산').reserve(s,p,e)
         if delay:changes.append({'label':'착수 지연·재판정 없음','due':p['auto_start_quarter']})
@@ -127,7 +137,8 @@ def resolve(state,event_id,choice_number,extra_budget,royal,e):
         e.apply_royal_outcome(s,grade,changes)
         s['selected_opportunities'].append({'event_id':event_id,'quarter':s['quarter_index'],'stage':'start','targets':copy.deepcopy(c['growth_targets'])})
         s['results'].append({'id':event_id,'kind':'project_start','quarter':s['quarter_index'],'title':event['title'],
-            'reporter_id':event['reporter_id'],'speech':event['result_speech'][grade],'grade':grade,'die':die,'bonus':b,'final':final,'dc':event['start_dc'],'margin':margin,
+            'reporter_id':event['reporter_id'],'speech':event['result_speech'][grade],'grade':grade,'die':die,'bonus':b,'final':final,'dc':event.get('start_dc'),'margin':margin,
             'status':p['status'],'auto_start_quarter':p['auto_start_quarter'],'total_project_cost':cost,'duration':duration,'changes':changes,'deferred':[]})
+        if relative_result is not None:s['results'][-1]['relative_result']=relative_result
         event['status']='resolved'
     return e.atomic(state,'resolve:'+event_id,action)

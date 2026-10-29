@@ -103,10 +103,22 @@ class WithdrawalRuntimeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'중복'):self.e.publish_event(s,event)
         s,event=self.prepared();s['schedule'][0].pop('diplomacy_selection')
         with self.assertRaisesRegex(ValueError,'주입'):self.e.publish_event(s,event)
-    def test_all_candidates_activation_still_waits_for_unconfirmed_rules(self):
+    def test_withdrawal_candidates_activate_while_unfinished_candidates_stay_excluded(self):
         s,event=self.prepared();s['diplomacy_registry']['enabled']=False;before=copy.deepcopy(s)
-        with self.assertRaisesRegex(ValueError,'미확정'):
-            self.d.activate(s,{'player_text':'확정 후보만 검수'},self.e.SimpleNamespace(**self.e.__dict__))
+        out=self.d.activate(s,{'player_text':'구현 완료 후보만 활성화'},self.e.SimpleNamespace(**self.e.__dict__))
         self.assertEqual(s,before)
+        self.assertTrue(out['diplomacy_registry']['enabled'])
+        record=out['diplomacy_registry']['history'][-1]
+        withdrawals={c['id'] for c in self.d.RULE['candidates'] if c['kind']=='withdrawal'}
+        self.assertTrue(withdrawals)
+        self.assertLessEqual(withdrawals,set(record['ready_candidates']))
+        pending={c['id'] for c in self.d.RULE['candidates'] if self.d.runtime_reasons(c)}
+        self.assertTrue(pending)
+        self.assertEqual(set(record['excluded_candidates']),pending)
+        eligible={c['id'] for c in self.d.candidates(out,'일본')['eligible']}
+        self.assertIn('sever_relations',eligible)
+        self.assertFalse(eligible & pending)
+        for key in ('cash','attitudes','results','draws','projects','schedule'):
+            self.assertEqual(out[key],before[key])
 
 if __name__=='__main__':unittest.main()
