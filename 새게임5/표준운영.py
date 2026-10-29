@@ -683,7 +683,8 @@ def validate_choice(s,c,event):
             require(lo<=base<=hi,'장기 비용/기간 범위 오류')
             if k=='duration':require(lo>=1 and all(num(spec[k][x])==int(num(spec[k][x])) for x in ('min','base','max')),'장기 기간은 양의 정수')
         require(cash==num(spec['cash']['base']),'기본 장기비와 선택지 비용 불일치')
-        require(type(spec['completion_dc']) is int and spec['completion_dc']>=0,'완료DC 누락')
+        if not dependency('상대판정').active(s):require(type(spec['completion_dc']) is int and spec['completion_dc']>=0,'완료DC 누락')
+        else:spec.setdefault('completion_dc',0)  # 구형 비용/저장 스키마 호환값; 판정에는 사용하지 않음
         require(spec['completion_field_ids'],'완료 보정귀속분야 필요')
         require(all(i in LINKS.ALL_FIELDS for i in spec['completion_field_ids']),'완료 사건 분야 오류')
         require(set(spec['completion_effects_by_grade'])==set(GRADES) and set(spec['result_speech'])==set(GRADES),'완료 등급별 효과/대사 누락')
@@ -915,6 +916,7 @@ def publish_event(state,event):
             record['opponent_bonus']=copy.deepcopy(record['free_action_origin']['opponent_bonus']) if record.get('free_action_version')==2 else basis(s,opponent['basis'],record['field_ids'],faction_id=opponent.get('faction'),include_capacity=False)
             if opponent.get('country') and event.get('free_action_version')!=2:
                 require({c['foreign_action'] for c in choices}=={'강경','협상','회피'},'외교대항은 강경/협상/회피 각1개')
+        dependency('상대판정').publication(s,record,slot,SimpleNamespace(**globals()))
         require(record['difficulty'] in POLICY['judgment']['difficulty'],'난이도 누락')
         record['disclosure_hash']=digest({k:v for k,v in record.items() if k not in ('status','disclosure_hash')})
         dependency('외교사건').on_publish(s,record)
@@ -1163,36 +1165,50 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
         before_cash=num(s['cash']);s['cash']=before_cash-budget_cost
         our_bonus=event['bonuses'][str(choice_number)]['total']+extra_budget
         if royal:our_bonus+=tier(s['countries']['조선']['central']['왕권']);s['royal_used']=True
-        roleplay_dc=dependency('역할극난이도').adjustment(s,event,choice_number,SimpleNamespace(**globals()))
-        pd=roll(s,event_id+':choice:'+str(choice_number),10)
-        adjustment=0 if nonopposed else POLICY['judgment']['difficulty'][event['difficulty']]
-        player_final=pd+our_bonus+adjustment
-        dc=event['numbered_policy']['nonopposed_dc'][event['difficulty']] if nonopposed else None
-        if roleplay_dc is not None:
-            require(nonopposed,'역할극DC는 비대항만 적용')
-            dc=roleplay_dc['final_dc']
-        if nonopposed:
-            opponent=None;opponents=[];opponent_name='';opponent_bonus=None
-        elif numbered:
-            die=roll(s,event_id+':choice:1',10)
-            opponent_bonus=event['baseline_bonus']
-            opponent={'choice':1,'die':die,'bonus':opponent_bonus['total'],'final':die+opponent_bonus['total']}
-            opponents=[opponent];opponent_name=s['people'][event['reporter_id']]['name']
-        elif event['type']=='policy_competition':
-            opponents=[]
-            for c in event['choices']:
-                if c['number']==choice_number:continue
-                die=roll(s,event_id+':choice:'+str(c['number']),10)
-                competing_bonus=unselected_competition_bonus(event['bonuses'][str(c['number'])])
-                opponents.append({'choice':c['number'],'die':die,'bonus':competing_bonus['total'],'final':die+competing_bonus['total']})
-            opponent=max(opponents,key=lambda r:(r['final'],-r['choice']))
-            opponent_name=s['people'][event['choices'][opponent['choice']-1]['proposer_id']]['name']
+        relative_result=None
+        if event.get('relative_rule'):
+            royal_value=tier(s['countries']['조선']['central']['왕권']) if royal else 0
+            relative_result,current_bonus=dependency('상대판정').resolve(s,event,original,SimpleNamespace(**globals()),royal=royal_value,budget=extra_budget)
+            our_bonus=current_bonus['total']+extra_budget+royal_value
+            pd=relative_result['draw'];margin=relative_result['z'];player_final=margin
+            outcome=relative_result['grade'];adjustment=0;dc=None;roleplay_dc=None
+            opponent_bonus=None;opponent=None;opponents=[];opponent_name=''
+            if not nonopposed:
+                opponent_bonus=event['baseline_bonus'] if numbered else event['opponent_bonus']
+                opponent={'choice':1 if numbered else None,'die':None,'bonus':opponent_bonus['total'],'final':None}
+                opponents=[opponent]
+                opponent_name=s['people'][event['reporter_id']]['name'] if numbered else event['opponent']['name']
         else:
-            die=roll(s,event_id+':actual_opponent',10)
-            opponent={'choice':None,'die':die,'bonus':event['opponent_bonus']['total'],'final':die+event['opponent_bonus']['total']}
-            opponents=[opponent];opponent_name=event['opponent']['name']
-        if not numbered:opponent_bonus=unselected_competition_bonus(event['bonuses'][str(opponent['choice'])]) if opponent['choice'] else event['opponent_bonus']
-        margin=player_final-(dc if nonopposed else opponent['final']);outcome=grade(margin)
+            roleplay_dc=dependency('역할극난이도').adjustment(s,event,choice_number,SimpleNamespace(**globals()))
+            pd=roll(s,event_id+':choice:'+str(choice_number),10)
+            adjustment=0 if nonopposed else POLICY['judgment']['difficulty'][event['difficulty']]
+            player_final=pd+our_bonus+adjustment
+            dc=event['numbered_policy']['nonopposed_dc'][event['difficulty']] if nonopposed else None
+            if roleplay_dc is not None:
+                require(nonopposed,'역할극DC는 비대항만 적용')
+                dc=roleplay_dc['final_dc']
+            if nonopposed:
+                opponent=None;opponents=[];opponent_name='';opponent_bonus=None
+            elif numbered:
+                die=roll(s,event_id+':choice:1',10)
+                opponent_bonus=event['baseline_bonus']
+                opponent={'choice':1,'die':die,'bonus':opponent_bonus['total'],'final':die+opponent_bonus['total']}
+                opponents=[opponent];opponent_name=s['people'][event['reporter_id']]['name']
+            elif event['type']=='policy_competition':
+                opponents=[]
+                for c in event['choices']:
+                    if c['number']==choice_number:continue
+                    die=roll(s,event_id+':choice:'+str(c['number']),10)
+                    competing_bonus=unselected_competition_bonus(event['bonuses'][str(c['number'])])
+                    opponents.append({'choice':c['number'],'die':die,'bonus':competing_bonus['total'],'final':die+competing_bonus['total']})
+                opponent=max(opponents,key=lambda r:(r['final'],-r['choice']))
+                opponent_name=s['people'][event['choices'][opponent['choice']-1]['proposer_id']]['name']
+            else:
+                die=roll(s,event_id+':actual_opponent',10)
+                opponent={'choice':None,'die':die,'bonus':event['opponent_bonus']['total'],'final':die+event['opponent_bonus']['total']}
+                opponents=[opponent];opponent_name=event['opponent']['name']
+            if not numbered:opponent_bonus=unselected_competition_bonus(event['bonuses'][str(opponent['choice'])]) if opponent['choice'] else event['opponent_bonus']
+            margin=player_final-(dc if nonopposed else opponent['final']);outcome=grade(margin)
         execution=original['execution_by_grade'][outcome]
         actual=event['choices'][opponent['choice']-1] if execution=='winner' else original
         changes=[];deferred=[]
@@ -1213,6 +1229,9 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             s['projects'][ident]={'id':ident,'source_event':event_id,'title':actual['title'],'choice':stored_choice,'reporter_id':actual['proposer_id'],
                 'started':s['quarter_index'],'due':s['quarter_index']+duration,'status':'active','paid':cost,'duration':duration,
                 'completion_dc':spec['completion_dc'],'completion_bonus':completion_bonus,'start_grade':outcome,'rules_hash':event['rules_hash']}
+            if event.get('relative_rule'):
+                s['projects'][ident]['relative_rule']=copy.deepcopy(event['relative_rule'])
+                s['projects'][ident]['completion_bonus']=freeze_start_capacities(event['baseline_bonus'] if execution=='winner' else current_bonus)
             dependency('군사자산').reserve(s,s['projects'][ident],SimpleNamespace(**globals()))
             if spec.get('facility_capacity'):
                 item=copy.deepcopy(spec['facility_capacity']);item['id']=ident+':facility-capacity'
@@ -1247,7 +1266,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             s['authorized_cash_floor']=num(s['cash'])
             changes.append({'label':'사용자 승인 선택안 집행 적자' if execution=='choice' else '사용자 승인 상대안 집행 적자','before':before_cash,'after':num(s['cash'])})
         register_component(s,actual,outcome,event_id,changes)
-        reported_bonus=copy.deepcopy(event['bonuses'][str(choice_number)])
+        reported_bonus=copy.deepcopy(current_bonus if relative_result else event['bonuses'][str(choice_number)])
         if extra_budget:reported_bonus['parts']['추가예산']=extra_budget
         if royal:reported_bonus['parts']['왕권보정']=tier(s['countries']['조선']['central']['왕권'])
         reported_bonus['total']=our_bonus
@@ -1258,6 +1277,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
                 'bonuses':reported_bonus,'opponent_bonuses':opponent_bonus,
                 'competition_capacity_rule':'baseline-source-v1' if numbered else 'selected-only-v1' if event['type']=='policy_competition' else None,
                 'cash_before':before_cash,'cash_after':s['cash'],'extra_budget':extra_budget,'extra_budget_cost':budget_cost,'changes':changes,'deferred':deferred}
+        if relative_result is not None:record['relative_result']=relative_result
         if roleplay_dc is not None:record['roleplay_dc_review']=roleplay_dc
         apply_royal_outcome(s,outcome,changes,opposed=not nonopposed)
         dependency('외교협력').on_resolution(s,event,record,SimpleNamespace(**globals()))
@@ -1429,9 +1449,13 @@ def complete_project(state,project_id,*,condition_met=True,reason='만기 완료
         bonus=copy.deepcopy(p['completion_bonus'])
         require(bonus.get('rule')=='start-capacities','착수 역량 스냅샷 이관 필요')
         require(bonus['total']==sum(bonus['parts'].values()),'착수 역량 합계 오류')
-        d=roll(s,project_id+':completion',20);final=d+bonus['total'];margin=final-p['completion_dc']
+        relative_result=None
+        if p.get('relative_rule'):
+            relative_result=dependency('상대판정').complete(s,p,SimpleNamespace(**globals()))
+            d=relative_result['draw'];final=margin=relative_result['z'];outcome=relative_result['grade']
+        else:
+            d=roll(s,project_id+':completion',20);final=d+bonus['total'];margin=final-p['completion_dc'];outcome=grade(margin,False)
         p['completion_bonus']=copy.deepcopy(bonus)
-        outcome=grade(margin,False)
         changes=[];deferred=[];c=p['choice']
         # 완료 직접효과와 착수 직접효과를 구분하여 같은 현금/피해를 두 번 지급하지 않는다.
         kind=c['project_spec'].get('project_type')
@@ -1452,6 +1476,7 @@ def complete_project(state,project_id,*,condition_met=True,reason='만기 완료
         s['results'].append({'id':project_id,'kind':'completion','quarter':s['quarter_index'],'reporter_id':p['reporter_id'],'title':p['title'],
                              'speech':c['project_spec']['result_speech'][outcome],'grade':outcome,'die':d,'bonus':bonus,'dc':p['completion_dc'],
                              'project_type':kind,'auto_complete_quarter':p.get('auto_complete_quarter'),'margin':margin,'final':final,'status':p['status'],'changes':changes,'deferred':deferred})
+        if relative_result is not None:s['results'][-1]['relative_result']=relative_result
     return atomic(state,'complete:'+project_id,action)
 
 

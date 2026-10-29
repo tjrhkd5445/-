@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "source": "규정집/이전게임참고/문서/현재 사용 폴더/출력틀.json:version15",
+  "reuse": "공통보고형식만재사용·과거상태/군사/역량압축규칙승계금지",
+  "rules": [
+    "원격 백업만 실패하면 저장 결과와 미완료 사유를 보고하며 push 완료 문구는 표시하지 않는다. 원장/출력 검수 오류는 전달을 차단하며 판정 재실행은 금지한다.",
+    "최종 게임보고는 표준운영.py deliver가 검수해 반환한 저장 원문 전체를 최종답변에 그대로 복사한다. 요약/축약/재작성/표분리/재배열/앞뒤설명추가 금지. 이미지는 생성시 절대경로로 출력. 오류는 입력/공통출력부 수정 후 refresh와deliver를 다시 거친다.",
+    "정산/추첨/저장은출력전에완료",
+    "저장된보고데이터만치환·출력중상태변경금지",
+    "미해당항목은내부결과에이유를기록하고보고블록은생략",
+    "실행불가/미정값은0이나가상값으로대체하지않음",
+    "선택지 예상효과·성장대상·등급효과에서 실제 성장대상의 지역+국정분야 및 분야명을 굵게 표시한다. 원장의 구조화된 실제 대상을 사용하며 서술 중 임의의 단어를 추정해 강조하지 않는다.",
+    "초성공/초실패 경험은 선택지 출처 분야의 역량+1/−1로 표시한다. 후속 적용 조건을 출력하지 않으며 해당 분야 전체에 조건 없이 자동 적용됨을 명시한다. 기존 상황 보정은 조건부 유지.",
+    "선택지 본문은 제안자·대사·분야/유형/난이도·비용/기간·보정기준·핵심예상효과·초성공/초실패 경험명만 표시한다. 배율/상세근거/6등급효과/경험조건은 본문에 반복 출력하지 않는다. 검수·저장용 상세효과는 유지한다. 예상효과는 expected_effect_short 우선, 없으면 구조화된 성장대상으로 간결히 표시한다.",
+    "판정성과 본문에서 파벌 이전은 각 파벌의 전후 점수(예: 풍양조씨파 35→34 안동김씨파 45→46)로 표시. 미적용 요청 역량은 사용자가 요청한 역량명만 표시하고 제외 사유는 내부 기록 유지.",
+    "보정 기준의 항목명 뒤에 붙는 [joseon1836-modifier-07] 등 내부 식별자는 표시하지 않는다. ID와 고유 parts 키는 원장에 보존하고 중복 방지·검수에 사용한다.",
+    "장기 완료는 D20+착수 당시 고정한 적용 역량 합계 대 고정DC이며 실제 적용 역량을 보고한다. 국정/파벌/태도/기타 보정은 완료식에 표시·가산하지 않는다.",
+    "원격 백업만 실패하면 저장 결과와 미완료 사유를 보고하며 push 완료 문구는 표시하지 않는다. 원장/출력 검수 오류는 전달을 차단하며 판정 재실행은 금지한다.",
+    "인물 대사에는 그 인물이 당시 알 수 있는 사실·소식·정황만 쓴다. 사전 역사후보·슬롯·실행원장·게임 규칙·국정점수·D10/D20/DC 등 내부 편성/판정 용어와 미래 지식은 대사에 넣지 않는다. 이 규칙은 사건·선택지·결과·장기완료 대사 및 독대/청문 역할극에 적용한다. 표의 주사위·보정·DC·비용·판정 설명과 내부 검수용 정보는 대상이 아니다. 새 사건은 publish 시 대사검수.py로 대사 필드만 검사하고 위반하면 공개를 중단해 작성자가 수정한다. 신규 검수 표식이 있는 사건은 출력 때도 재검사한다. 코드의 용어 검사와 별개로 인물의 인지 가능성·시대 적합성은 작성자가 검토한다. 기존 대사와 과거 기록은 소급 수정하거나 차단하지 않는다.",
+    "번호판정규칙 적용 사건은 1번 비대항(D10+보정 대 즉시·착수 DC), 2·3번은 1번과 대항으로 선택지마다 표시한다. 1번의 기본 상대 보정은 국정·파벌·출처 역량이며 사용자 추가 보정을 제외한다. 실패 시 집행안·비용·음수 허용과 장기 완료 DC를 구분해 표시한다.",
+    "번호판정 결과는 선택안·판정 방식·주사위 비교·집행안·우리 보정·대항 시 상대 보정을 표시한다. 비대항은 상대와 다른 대안 판정을 표시하지 않는다. 과거 결과는 저장된 판정 구조대로 출력한다.",
+    "자유행동사건은 선택지 없이 유형과 역할극 대기를 공개하고, 논의 후 완성된 단일1번의 비용·기간·분야·보정·효과를 확정 공개한다. 기존 기공개1·2안은 보존한다."
+  ],
+  "templates": {
+    "table": "| 보고자 | $title |\n|---|---|\n$rows",
+    "row": "| $reporter | $content |",
+    "event": "**$title**<br><br>“$speech”$actual_opponent<br><br>$choices",
+    "choice": "**$number. $proposer — $title**<br>“$speech”<br>**[$field / $mode / $difficulty / $opposition]**<br>$cost_period**보정 기준:** $basis<br>**예상효과:** $expected_effect",
+    "actual_opponent": "<br><br>**실제 상대:** $name$failure_notice<br>**상대 보정 기준:** $bonuses → $bonus_values = $bonus_total",
+    "result": "**$heading**<br><br>$speech$comparison$adoption$bonuses<br><br>**미적용 요청 역량**<br>$excluded$operation$registration<br><br>**수치·상태 결과**<br>$changes",
+    "completion": "**$project — 완료판정 $grade**<br><br>“$speech”<br><br>$judgment<br><br>**완료 상태** $status<br>**수치·상태 결과**<br>$changes",
+    "project_table": "| 사업 | 상태 | 다음 검증·정산 |\n|---|---|---|\n$rows",
+    "periodic_table": "| 보고자 | 정기정산 |\n|---|---|\n$rows",
+    "periodic": "“$speech”<br>$changes",
+    "start": "**$turn턴 · $year년 $quarter분기**\n\n현금 **$cash** · 비상준비금 **$reserve**$projects$completions$periodic$events",
+    "notice": "**$title**\n\n$message",
+    "comparison_opposed": "우리 D$die_sides $player_die+보정$player_bonus$adjustment=$player_final / $opponent_name D10 $opponent_die+보정$opponent_bonus=$opponent_final · 차이$margin → $grade",
+    "comparison_nonopposed": "우리 D$die_sides $player_die+보정$player_bonus$adjustment=$player_final / DC $dc · 차이$margin → $grade",
+    "component_registration": "<br><br>**등록 보정치**<br>$polarity — **$component**<br>귀속 역량: $capacity · 구성 1개 추가<br>역량 보정: **$before → $after**",
+    "no_component_registration": "<br><br>**등록 보정치**<br>추가 등록 없음(저장된 구성 기록 없음)",
+    "foreign_growth": "“$speech”<br>$changes",
+    "score_table": "| 항목 | 현재 |\n|---|---:|\n$rows",
+    "growth_target": "**$location $score**",
+    "critical_experience": "초성공/초실패시 **$success**/**$failure**",
+    "faction_change": "$faction $before→$after",
+    "push_confirmation": "원격 push 확인: **$branch** · 커밋 `$commit`",
+    "next_regions_notice": "다음 턴 일반 지역 사건 예정: **$regions** (거점 순환 기준)"
+  },
+  "hidden_operating_notes": [
+    "공개한 실패등급 효과만 반영하며 범죄·몰수·파벌 이전을 자동 생성하지 않음."
+  ],
+  "public_failure_effect_policy": "실제 미집행·손실·비용·기간·파벌 변화는 표시한다. 공개한 효과만 적용/범죄·몰수 등을 자동생성하지 않는다는 내부 운영 설명은 공개 본문에 쓰지 않는다. 기존 원장은 hidden_operating_notes의 지정 문구만 표시에서 제외하고 수치·판정은 유지한다."
+}

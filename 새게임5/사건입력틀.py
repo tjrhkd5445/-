@@ -47,6 +47,10 @@ def build(state,slot_id,e):
                 'effects_by_grade':{g:[] for g in e.GRADES},
                 'execution_by_grade':{g:'choice' if n==1 or g not in e.GRADES[:3] else 'winner' for g in e.GRADES},
                 'component_spec':{'field_id':fid,'success_name':None,'failure_name':None}})
+        if e.dependency('상대판정').active(state):
+            context['relative_rule_version']='relative-v1'
+            for choice in payload['choices']:
+                choice['requirement']={key:None for key in ('level','scale','complexity','reason')}
         command='publish'
     return {'draft_version':VERSION,'command':command,'context':context,'payload':payload,
             'missing':missing(payload)}

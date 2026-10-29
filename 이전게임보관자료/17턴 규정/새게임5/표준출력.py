@@ -1,0 +1,545 @@
+"""기존 고정 출력틀 재사용. 저장 보고값/원장 스냅샷만 표시하며 추첨/정산하지 않는다."""
+import html
+import copy
+import importlib.util
+import json
+import re
+from pathlib import Path
+from string import Template
+
+ROOT=Path(__file__).resolve().parent
+TEMPLATES=json.loads((ROOT/'출력틀.json').read_text())['templates']
+spec=importlib.util.spec_from_file_location('display_numbers',ROOT/'성장률계산.py')
+g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)
+spec_backup=importlib.util.spec_from_file_location('new5_backup',ROOT/'백업검수.py')
+BACKUP=importlib.util.module_from_spec(spec_backup);spec_backup.loader.exec_module(BACKUP)
+spec_category=importlib.util.spec_from_file_location('modifier_category',ROOT/'보정분류.py')
+generation_category=importlib.util.module_from_spec(spec_category);spec_category.loader.exec_module(generation_category)
+
+
+def esc(value):return html.escape(str(value),quote=False).replace('|','&#124;').replace('\n','<br>')
+
+def fill(template_name,**values):return Template(TEMPLATES[template_name]).substitute(values)
+
+
+def report_person(s,ident):
+    p=s['people'][ident]
+    image=p.get('report_thumbnail')
+    picture=f'![{esc(p["name"])}]({ROOT.parent/image})<br>' if image else ''
+    return picture+esc(p['name'])+'<br>'+esc(p['office'])+'<br>'+esc(p.get('faction') or '')
+
+
+def person_heading(s,ident):
+    p=s['people'][ident]
+    return esc(p['name']+' '+p['office']+'·'+(p.get('faction') or ''))
+
+
+def bonus_text(b, *, bold=False):
+    """이름만 표시하고 중복방지용 parts 키/적용ID는 내부에 보존한다."""
+    ids=set(b.get('applied_modifier_ids',[]))|set(b.get('automatic_modifier_ids',[]))
+    def label(key):
+        for ident in ids:
+            suffix=' ['+ident+']'
+            if key.endswith(suffix):return key[:-len(suffix)]
+        # 이전 원장 중 적용ID 목록이 없는 보정 키도 호환한다.
+        return re.sub(r' \[(?:joseon[0-9]+-modifier-[0-9]+|[^\[\]\r\n]*:component)\]$','',key)
+    def value(v):return '**'+f'{int(v):+d}'+'**' if bold else f'{int(v):+d}'
+    total='**'+f'{b["total"]:+d}'+'**' if bold else str(b['total'])
+    parts=dict(b['parts'])
+    # 과거 저장값도 합계는 유지하고 출처 분야 역량 하나로 표시한다.
+    automatic=set(b.get('automatic_modifier_ids',[]))
+    keys=[k for k in parts if any(k.endswith(' ['+ident+']') for ident in automatic)]
+    if keys and b.get('source_field_id') is not None:
+        fields={f['id']:f['name'] for file in ('구형사건분야.json','사건분야.json') for f in json.loads((ROOT/file).read_text())['fields']}
+        aggregate=sum(parts.pop(k) for k in keys)
+        name=fields[b['source_field_id']]+' 역량'
+        parts[name]=parts.get(name,0)+aggregate
+    return ' + '.join(esc(label(k))+' '+value(v) for k,v in parts.items())+' = '+total
+
+
+def project_due(p):
+    return p['auto_start_quarter']+p['duration'] if p['status']=='awaiting_start' else p.get('auto_complete_quarter',p['due'])
+
+
+def quarter_label(index):return str(1836+index//4)+'년 '+str(index%4+1)+'분기'
+
+
+def faction_score(value):
+    value=g.number(value)
+    return f'{int(value):,}' if value==value.to_integral_value() else g.format_score(value)
+
+
+def report_results(s):
+    """이번 보고 분기의 저장 결과만 사용한다. 과거 역산·복사·보관 조회 없음."""
+    q=s['quarter_index'] if s['phase']=='open' or not s['started'] else s['quarter_index']-1
+    return [r for r in s['results'] if r['quarter']==q]
+
+
+def changes_text(record):
+    lines=[]
+    if 'cash_before' in record:lines.append('현금 '+g.format_score(record['cash_before'])+' → '+g.format_score(record['cash_after']))
+    for c in record['changes']:
+        if c['label']=='최초 외교태도 확정':line=c['country']+' 최초 대조선태도 '+str(c['value'])+' 확정'
+        elif c['label'] in ('외교 협력 성립','외교 협력 약속','외교 협력 미성립'):line=c['country']+' '+c['name']+' · '+c['label']
+        elif c['label']=='외교 통보 집행':
+            fields={'representative_present':'대표 파견','relation':'외교 관계','trade_active':'교역','cooperations':'지정 협력'}
+            values={True:'있음',False:'없음','traditional':'전통 관계','established':'공식 관계','severed':'단절','active':'유효','ended':'종료'}
+            line=c['country']+' '+fields[c['field']]+' '+values[c['before']]+' → '+values[c['after']]
+        elif c['label']=='외교 통보 집행 저지':line=c['country']+'의 통보 집행 저지 · 기존 관계 유지'
+        elif 'before' in c:line=c['label']+' '+g.format_score(c['before'])+' → '+g.format_score(c['after'])
+        elif 'annual_pp' in c:
+            line=c['label']+' '+g.format_score(c['annual_pp'],change=True)+'%p · '+quarter_label(c['start'])+'~'+quarter_label(c['end']-1)+' · 10년'
+            if c.get('reward_die') is not None:line+=' · 보상 주사위 '+str(c['reward_die'])
+        elif c['label']=='파벌 이전':
+            line=' '.join(fill('faction_change',faction=esc(name),before=faction_score(c['faction_before'][name]),after=faction_score(c['faction_after'][name])) for name in (c['from'],c['to']))
+        elif c['label']=='관직 파직':line=c['name']+' '+c['office']+' 파직 · 후임 미정'
+        elif c['label']=='특별조사단 설치':line=c['name']+' 설치'
+        elif c['label']=='군사 자산 인수':line='군사 자산 '+c['name']+' '+str(c['amount'])+' 인수 · 계획량 ×'+str(c['multiplier'])+' · 연간 유지비 '+g.format_score(c['annual_upkeep'])+' · '+('운용 가능' if c['service_ready'] else '운용 인력·여건 확보 대기')
+        elif c['label']=='장기 착수':line='장기 착수 · 현금 '+g.format_score(c['paid'])+' · '+str(c['duration'])+'분기'
+        elif c['label']=='시설 보정치 등록':line='시설 보정치 '+c['name']+' · '+c['field_name']+' '+f'{c["modifier"]:+d}'
+        elif c['label']=='착수 지연·재판정 없음':line=quarter_label(c['due'])+' 자동 착수 예정 · 성장률 보상 없음'
+        elif c['label']=='준공 지연·성장률 없음':line='성장률 보상 없음 · '+quarter_label(c['due'])+' 자동 완공 예정'
+        elif c['label']=='등록 보정치':line='등록 보정치 '+c['name']+' '+f'{c["modifier"]:+d}'
+        else:raise ValueError('미지원 결과 표시·누락 금지')
+        lines.append(esc(line))
+    for d in record['deferred']:
+        if d['kind'] in ('중앙점수 성장','중앙성장','중앙점수 직접증감'):continue
+        lines.append(esc(d['kind']+': '+d['reason']))
+    return '<br>'.join(lines) or '수치 변화 없음'
+
+
+def effect_text(value, targets):
+    """실제 대상만 강조. 먼저 이스케이프하고 긴 지역/분야명부터 치환한다."""
+    text=esc(value)
+    terms=set()
+    for location,score in targets:
+        terms.update((esc(location+' '+score),esc(score)))
+    if not terms:return text
+    pattern='|'.join(re.escape(t) for t in sorted(terms,key=lambda t:(-len(t),t)))
+    return re.sub(pattern,lambda m:'**'+m.group(0)+'**',text)
+
+
+def compact_effects(s,c):
+    targets=[]
+    for t in c['growth_targets']:
+        location=s['countries'][t['country']]['nodes'][t['node_id']]['name'] if t['scope']=='node' else '중앙'
+        targets.append((location,t['score']))
+    if c.get('growth_distribution'):
+        distribution=c['growth_distribution'];base=c['growth_targets'][0]
+        area='전국' if distribution['coverage']=='nationwide' else '적용 지역'
+        return '완료 성공은 부정치 제거만. 대성공·초성공은 제거와 '+base['country']+' '+area+' '+base['score']+' 성장 보상 총량 A를 '+str(len(distribution['node_ids']))+'개 지역에 균등 배분. 실패는 유지, 대실패·초실패는 같은 총량 −A 배분. 초등급 역량은 기존 규칙에 따라1회.'
+    if c.get('project_spec',{}).get('negative_removal_reward_version')==1:
+        return '완료: 성공은 부정치 제거. 대성공·초성공은 제거 + 지정 분야 성공 성장률 보상. 실패는 유지, 대실패·초실패는 유지 + 같은 크기의 음수 성장률 보정. 성장 대상: '+esc(' · '.join(location+' '+score for location,score in targets))
+    if c.get('civil_savings_version')==1:
+        return '성공/대성공/초성공: 다음 재정정산부터 관청 민간운영비 1%/2%/3% 절감(계수 0.99/0.98/0.97). 실패계열 현상 유지. 같은 계수 중복 누적 없음·즉시 현금 및 성장 보상 없음.'
+    summary=c.get('expected_effect_short')
+    if not isinstance(summary,str) or not summary.strip():
+        summary=' · '.join(location+' '+score for location,score in targets)+' 기반 강화.' if targets else c['expected_effect'].split('。')[0].split('. ')[0]
+    return effect_text(summary,targets)
+
+
+def event_block(s,event):
+    if event.get('type_validation_version'):
+        spec=importlib.util.spec_from_file_location('event_type_validator',ROOT/'사건유형검수.py')
+        validator=importlib.util.module_from_spec(spec);spec.loader.exec_module(validator)
+        validator.validate_event(event)
+    if event.get('dialogue_validation_version'):
+        spec=importlib.util.spec_from_file_location('dialogue_validator',ROOT/'대사검수.py')
+        validator=importlib.util.module_from_spec(spec);spec.loader.exec_module(validator)
+        validator.validate_event(event)
+    choices=[]
+    fields={f['id']:f['name'] for file in ('구형사건분야.json','사건분야.json') for f in json.loads((ROOT/file).read_text())['fields']}
+    for c in event['choices']:
+        cost='현금 **'+g.format_score(c['cash_cost'])+'** × 참여거점 **'+str(c['disclosure']['participant_count'])+'개**'
+        if c['mode']=='project':
+            spec=c['project_spec'];cost+=' · 기간 **'+str(spec['duration']['base'])+'분기** × 참여거점수'
+            cost+=' · 완료: D20+착수 때 적용한 역량 합계 / 완료 DC **'+str(spec['completion_dc'])+'**'
+        income=c.get('project_spec',{}).get('public_facility')
+        if income:
+            if 'base_construction_cost' in income:cost+=' · 민간분 포함 시설 기본 건설비 '+g.format_score(income['base_construction_cost'])
+            cost+=' · 시설 순수익 연 '+g.format_score(g.number(income.get('net_yield_rate','0.05'))*100)+'% × 국가 몫 '+g.format_score(g.number(income['state_share'])*100)+'%'
+            if 'concession_quarters' in income:cost+=' · '+str(income['concession_quarters'])+'분기 후 국가 몫 '+g.format_score(g.number(income['state_share_after'])*100)+'%'
+        if event['type']=='project_start':
+            funding=c['project_spec'].get('funding',{'state_cash_share':1})
+            cost+=' · 착수 D20+역량 대 DC **'+str(event['start_dc'])+'** · 국가 현금 부담 '+g.format_score(g.number(c['project_spec']['cash']['base'])*g.number(funding['state_cash_share']))
+        effect=compact_effects(s,c)
+        if event.get('effect_selection_version'):
+            review=c['effect_review']
+            if 'political_influence' in {review['primary'],*review.get('secondary',[])}:
+                effect+=' · 파벌 이전 성공2/대성공2×D2/초성공2×D3, 실패 역방향·기본 이전 대체'
+        if c['disclosure'].get('attitude'):effect+=' · '+esc(c['disclosure']['attitude'])
+        effect+='<br>'+fill('critical_experience',success=esc(c['component_spec']['success_name']),failure=esc(c['component_spec']['failure_name']))
+        military=c.get('project_spec',{}).get('military_asset')
+        if military:
+            effect+='<br>계획 수량 '+str(military['quantity'])+' · 완료 성공 ×1 / 대성공·초성공 ×2 · 실패 1/2/3분기 지연 후 기본량 인수 · 초성공 출처 역량 +1'
+            effect+='<br>병종·선형·기종: '+esc(military['model'])+' · 대당/인당 연간 유지비 '+g.format_score(military['unit_annual_upkeep'])
+            effect+='<br>기술: '+esc(military['technology_basis'])+' · 최대 2배 예산: '+esc(military['budget_basis'])+' · 운용: '+esc(military['service_basis'])
+            for resource in military['resources']:
+                effect+='<br>자원 '+esc(resource['id'])+' · 가용 '+str(resource['capacity'])+' · 단위 소요 '+str(resource['per_unit'])+' · '+esc(resource['basis'])
+        component=c['component_spec']
+        if 'success_category' in component or 'failure_category' in component:
+            effect+='<br>등록 종류: 초성공 '+esc(generation_category.LABELS[component.get('success_category','experience')])+' / 초실패 '+esc(generation_category.LABELS[component.get('failure_category','experience')])
+        roleplay=s.get('roleplay_dc_reviews',{}).get(event['id'])
+        numbered=event.get('numbered_policy')
+        label={'policy_competition':'정책경쟁','actual_opposition':'실제대항','project_start':'합의 장기착수 D20'}[event['type']]
+        if numbered:
+            if c['number']==1:
+                label='비대항'
+                cost+='<br>**판정:** D10 + 보정 **'+str(event['bonuses']['1']['total'])+'** / 즉시·착수 DC **'+str(numbered['nonopposed_dc'][event['difficulty']])+'**'
+                if roleplay:
+                    cost+='<br>역할극 기준 DC '+str(roleplay['base_dc'])+' · '+('검토 중·판정 대기' if roleplay['status']=='open' else '조정 '+format(roleplay['delta'],'+d')+' → 최종 DC **'+str(roleplay['final_dc'])+'** · '+esc(roleplay['reason']))
+                effect+='<br>**실패:** 선택한 1번의 실패 효과 적용'+(' · 장기 착수 실패' if c['mode']=='project' else '')+' · 파벌 이전 없음'
+            else:
+                label='1번과 대항'
+                effect+='<br>**패배:** 1번 자동 집행 · 실패등급 효과 · 1번 비용 지출·현금 음수 허용'
+        choices.append(fill('choice',number=c['number'],proposer=person_heading(s,c['proposer_id']),title=esc(c['title']),speech=esc(c['speech']),
+            field=esc(fields[c['component_spec']['field_id']]),mode=({'construction':'장기 구축형','objective':'장기 목표형'}.get(c['project_spec'].get('project_type'),'장기·유형 지정 필요') if c['mode']=='project' else '즉시형'),difficulty=esc(event['difficulty']),opposition=label,
+            cost_period=cost+'<br>',basis=bonus_text(event['bonuses'][str(c['number'])],bold=True)+(' · 역량은 이 안 선택 시에만 경쟁 판정에 적용' if event['type']=='policy_competition' and not numbered else ''),expected_effect=effect))
+    opponent=''
+    if event['type']=='actual_opposition':
+        o=event['opponent'];b=event['opponent_bonus']
+        failure=o['failure_effect']
+        notes=json.loads((ROOT/'출력틀.json').read_text()).get('hidden_operating_notes',[])
+        for note in notes:failure=failure.replace(note,'')
+        failure=failure.strip()
+        failure_notice='<br>**실패 피해:** '+esc(failure) if failure else ''
+        if event.get('automatic_faction_transfer'):
+            if event.get('effect_selection_version'):
+                failure_notice+='<br>**파벌 이전:** 선택안 제안자↔상대 파벌 · 기본 성공1/대성공D2/초성공D3 · 정치 영향력 효과안은 2배로 대체 · 실패 역방향 · 같은 파벌 이동 없음'
+            else:failure_notice+='<br>**파벌 이전:** 선택안 제안자↔상대 파벌 · 성공1/대성공D2/초성공D3, 실패 역방향 · 같은 파벌 이동 없음'
+        if not o.get('country') and o.get('faction') and o.get('faction_basis_reason'):
+            failure_notice+='<br>**상대 파벌 연결:** '+esc(o['faction'])
+        opponent=fill('actual_opponent',name=esc(o['name']),failure_notice=failure_notice,bonuses=bonus_text(b),bonus_values=str(b['total']),bonus_total=b['total'])
+    return fill('event',title=esc(event['title']),speech=esc(event['speech']),actual_opponent=opponent,choices='<br><br>'.join(choices))
+
+
+def result_block(record, state):
+    if record['kind']=='project_start':
+        if record.get('automatic'):
+            return '**'+esc(record['title'])+' — 지연 후 자동 착수**<br>“'+esc(record['speech'])+'”<br>'+changes_text(record)
+        comparison=fill('comparison_nonopposed',die_sides=20,player_die=record['die'],player_bonus=record['bonus']['total'],adjustment='',player_final=record['final'],dc=record['dc'],margin=record['margin'],grade=record['grade'])
+        return '**'+esc(record['title'])+' — '+esc(record['grade'])+'**<br>“'+esc(record['speech'])+'”<br>'+comparison+'<br>착수 보정: '+bonus_text(record['bonus'])+'<br>'+changes_text(record)
+    if record['kind']=='completion':
+        if record.get('automatic'):
+            return '**'+esc(record['title'])+' — 지연 후 자동 완공**<br>“'+esc(record['speech'])+'”<br>최초 완료 판정: '+esc(record['grade'])+' 유지 · 성장률 보상 없음 · 재판정·추가 비용 없음<br>'+changes_text(record)
+        judgment=fill('comparison_nonopposed',die_sides=20,player_die=record['die'],player_bonus=record['bonus']['total'],adjustment='',player_final=record['final'],dc=record['dc'],margin=record['margin'],grade=record['grade'])
+        judgment+='<br>완료 보정: '+bonus_text(record['bonus'])
+        if record.get('auto_complete_quarter') is not None:
+            judgment+='<br>성장률 보상 없음 · '+quarter_label(record['auto_complete_quarter'])+' 자동 완공 예정'
+        return fill('completion',project=esc(record['title']),grade=record['grade'],speech=esc(record['speech']),judgment=judgment,status=record['status'],changes=changes_text(record))
+    other=record['opponent']
+    if record.get('judgment_mode')=='nonopposed':
+        compare=fill('comparison_nonopposed',die_sides=10,player_die=record['player_die'],player_bonus=record['player_bonus'],adjustment='',player_final=record['player_final'],dc=record['dc'],margin=record['margin'],grade=record['grade'])
+    else:compare=fill('comparison_opposed',die_sides=10,player_die=record['player_die'],player_bonus=record['player_bonus'],adjustment=f'{record["adjustment"]:+d}',player_final=record['player_final'],
+                 opponent_name=esc(record['opponent_name']),opponent_die=other['die'],opponent_bonus=other['bonus'],opponent_final=other['final'],margin=record['margin'],grade=record['grade'])
+    if record.get('roleplay_dc_review'):
+        review=record['roleplay_dc_review']
+        compare+='<br>역할극 기준 DC '+str(review['base_dc'])+' · 조정 '+format(review['delta'],'+d')+' → '+str(review['final_dc'])+' · '+esc(review['reason'])
+    if record.get('adjudication_override'):
+        compare='사용자 확정: '+str(record['choice'])+'번 안을 '+esc(record['grade'])+'으로 처리 · 기존 주사위는 변경 없이 이력에 보존'
+    event=state['events'][record['id']]
+    chosen=next(c for c in event['choices'] if c['number']==record['choice'])
+    def choice_label(choice):
+        person=state['people'][choice['proposer_id']]
+        return f"{person['name']} {person['office']}의 {choice['number']}번 안 ‘{choice['title']}’"
+    speech=record['speech']
+    if record['adopted'] is None:
+        speech=(choice_label(chosen)+'의 착수 여건을 갖추지 못하여 집행하지 못하였사옵니다.') if record.get('judgment_mode')=='nonopposed' else choice_label(chosen)+'을 추진하였으나, '+record['opponent_name']+'의 반대에 막혀 집행하지 못하였사옵니다.'
+        adoption='<br>집행안: 없음'
+    else:
+        adopted=next(c for c in event['choices'] if c['number']==record['adopted'])
+        label=choice_label(adopted)
+        if record['choice']!=record['adopted']:
+            speech=choice_label(chosen)+'을 선택하셨으나 정책경쟁에서 패하여, '+label+'을 집행하였사옵니다.'
+        elif '공개된 집행·성과 기준으로 처리' in speech:
+            speech=label+'을 선택하여 집행하였사옵니다.'
+        adoption='<br>집행안: '+esc(label)
+    bonuses='<br>우리 보정: '+bonus_text(record['bonuses'])
+    if record.get('opponent_bonuses') is not None:bonuses+='<br>상대 보정: '+bonus_text(record['opponent_bonuses'])
+    if record.get('judgment_mode') in ('nonopposed','baseline_opposed'):
+        compare='**선택안:** '+str(record['choice'])+'번 · '+esc(chosen['title'])+'<br>**판정 방식:** '+('비대항' if record['judgment_mode']=='nonopposed' else '1번과 대항')+'<br>'+compare
+    # 모든 정책 대안의 저장 주사위를 노출해 최종 상대 선택을 검토할 수 있게 한다.
+    if len(record['opponents'])>1:bonuses+='<br>다른 대안 판정: '+' / '.join(str(o['choice'])+'번 D10 '+str(o['die'])+'+보정'+str(o['bonus'])+'='+str(o['final']) for o in record['opponents'])
+    components=[c for c in record['changes'] if c['label']=='등록 보정치']
+    registration=''.join(fill('component_registration',polarity='긍정' if c['modifier']>0 else '부정',component=esc(c['name']),capacity=esc(c['field_name']),before=c['before_summary'],after=c['after_summary']) for c in components)
+    if registration:registration+='<br>해당 분야 역량 누적값이며 이후 그 분야 판정에 조건 없이 자동 적용'
+    return fill('result',heading=esc(record['title'])+' — '+record['grade'],speech=esc(speech),comparison='<br>'+compare,adoption=adoption,bonuses=bonuses,
+                excluded='<br>'.join(esc(x.split(':',1)[0]) for x in record['bonuses']['excluded']) or '없음',operation='',registration=registration,changes=changes_text(record))
+
+
+def render_report(s):
+    q=s['quarter_index'] if s['phase']=='open' or not s['started'] else s['quarter_index']-1
+    year,quarter=1836+q//4,q%4+1
+    fallback='judgment' if any(r['kind']=='event' for r in report_results(s)) else 'turn_start'
+    show_turn_start=s.get('report_phase',fallback)=='turn_start'
+    periodic=[]
+    for r in (s['settlements'] if show_turn_start else []):
+        if r['quarter']!=q:continue
+        if r['kind']=='finance':content=fill('periodic',speech='올해 세입과 평시 운영비를 정산했습니다.',changes='총징세 '+g.format_score(r['gross'])+' · 공공시설 순수익 '+g.format_score(r.get('public_facility_income',0))+' · 운영비 '+g.format_score(r['upkeep'])+' · 현금 '+g.format_score(r['before'])+' → '+g.format_score(r['after']))
+        else:
+            content='“직전 연도의 조선과 외국 국정 점수 정기정산을 마쳤사옵니다.”'
+        periodic.append(fill('row',reporter='정기정산',content=content))
+    periodic_text='\n\n'+fill('periodic_table',rows='\n'.join(periodic)) if periodic else ''
+    result_rows=[fill('row',reporter=report_person(s,r['reporter_id']),content=result_block(r,s)) for r in report_results(s) if r['quarter']==q and r['kind']!='completion' and (not s.get('report_result_ids') or r['id'] in s['report_result_ids'])]
+    completion_text='\n\n'+fill('table',title='판정·성과',rows='\n'.join(result_rows)) if result_rows else ''
+    rows=[fill('row',reporter=report_person(s,e['reporter_id']),content=event_block(s,e)) for e in s['events'].values() if e['quarter']==q and e['status']=='published']
+    for draft in s.get('event_drafts',[]):
+        if s.get('report_result_ids') and draft['id'] not in s['report_result_ids']:continue
+        if draft['quarter']!=q or draft['status'] not in ('awaiting_player_free_action','awaiting_start_modifiers','awaiting_capacity_requests'):continue
+        if draft['status']=='awaiting_capacity_requests':
+            rows.append(fill('row',reporter=report_person(s,draft['reporter_id']),content=event_block(s,draft)+'<br><br>**사전공개 · 사용자 추가 역량 제안 대기 · 미판정**'))
+            continue
+        if draft['status']=='awaiting_start_modifiers':
+            rows.append(fill('row',reporter=report_person(s,draft['reporter_id']),content=event_block(s,draft)+'<br><br>**착수 사전공개 · 사용자 추가 역량 제안 대기 · 아직 주사위를 굴리지 않았습니다.**'))
+            continue
+        if draft.get('choices'):
+            content=event_block(s,draft)
+            proposer=s['people'][draft['third_choice_proposer_id']] if not draft.get('free_action') else None
+            if draft.get('free_action'):
+                if draft.get('free_action_version')==2:
+                    content+='<br><br>**역할극 완성안 1번 · 사용자 추가 보정 확정 및 판정 지시 대기 · 아직 판정하지 않습니다.**'
+                else:
+                    content+='<br><br>**대신들과의 역할극 논의 대기 — 1번을 선택하거나 새로운 2번을 작성할 수 있습니다. 아직 판정하지 않습니다.**'
+            else:content+='<br><br>**3. '+esc(proposer['name']+' '+proposer['office'])+'**<br>（내용 공란 — 사용자 담판·자유행동 대기）'
+        else:
+            content='**'+esc(draft['title'])+'**<br><br>“'+esc(draft['speech'])+'”'
+            if draft.get('free_action') and draft.get('type')=='policy_competition':
+                content+='<br><br>**사건 유형:** 정책경쟁형 · 완성된 1번은 비대항 D10<br>**실제 상대:** 없음'
+            elif draft.get('free_action') and draft.get('type')=='actual_opposition':
+                opponent=draft['opponent']
+                content+='<br><br>**사건 유형:** 실제대항형 · 완성된 1번은 공개 상대와 D10 대항'
+                content+='<br>**실제 상대:** '+esc(opponent['name'])+'<br>**대응 행동:** '+esc(opponent['action'])+'<br>**상대 보정:** '+esc(opponent.get('bonus_text',opponent.get('bonus','사전 공개 보정 참조')))+'<br>**실패 피해:** '+esc(opponent['failure_effect'])
+            else:
+                content+='<br><br>**실제 상대:** '+esc(draft.get('opponent_name','미확정'))
+            content+='<br>**사용자 자유행동 대기 — 선택지는 제시하지 않습니다.**'
+        content+='<br><br>**논의 중 · 자유행동을 채운 뒤 전체안을 확정하며 아직 판정하지 않습니다.**'
+        rows.append(fill('row',reporter=report_person(s,draft['reporter_id']),content=content))
+    events='\n\n'+fill('table',title='사건·선택지',rows='\n'.join(rows)) if rows else ''
+    projects=[p for p in s['projects'].values() if p['status'] in ('active','delayed','awaiting_start')]
+    project_text='\n\n'+fill('project_table',rows='\n'.join('| '+esc(p['title'])+' | '+('착수 대기 ('+quarter_label(p['auto_start_quarter'])+')' if p['status']=='awaiting_start' else '준공 지연' if p['status']=='delayed' else '진행 중')+' | '+str(1836+project_due(p)//4)+'년 '+str(project_due(p)%4+1)+'분기 |' for p in projects)) if projects else ''
+    completed={r['id']:r for r in report_results(s) if show_turn_start and r['kind']=='completion'}
+    for notice in (s.get('completion_reports',[]) if show_turn_start else []):
+        record=notice['record']
+        if record['quarter']<=q<=notice['report_through_quarter']:
+            completed.setdefault(record['id'],record)
+    if completed:
+        if not project_text:project_text='\n\n'+fill('project_table',rows='| 진행 사업 없음 | — | — |')
+        completed_rows=[fill('row',reporter=report_person(s,r['reporter_id']),content='**판정 시점: '+quarter_label(r['quarter'])+'**<br>'+result_block(r,s)) for r in completed.values()]
+        project_text+='\n\n'+fill('table',title='사업 완료 보고',rows='\n'.join(completed_rows))
+    report=fill('start',turn=q+1,year=year,quarter=quarter,cash=g.format_score(s['cash']),reserve='미정' if s['reserve'] is None else g.format_score(s['reserve']),projects=project_text,completions=completion_text,periodic=periodic_text,events=events)
+    if not s['started']:report+='\n\n준비 원장입니다. 첫 분기를 개시하거나 사건을 편성하지 않았습니다.'
+    pending=[r for r in s.get('special_events',[]) if r['status']=='queued' and r['quarter']==q+1]
+    if pending:
+        message='<br>'.join('**'+esc(quarter_label(r['quarter']))+' · '+esc(r['title'])+'** — 건설 방안과 비용·기간을 선택할 특별사건으로 편성합니다.' for r in pending)
+        report+='\n\n'+fill('notice',title='다음 분기 특별사건',message=message)
+    blocked=[r for r in s.get('pending_player_choices',[]) if r.get('status')=='blocked_cash_before_roll' and s['events'].get(r['event_id'],{}).get('quarter')==q and s['events'][r['event_id']]['status']=='published']
+    if blocked:
+        message='<br>'.join('**'+esc(s['events'][r['event_id']]['title'])+' · '+str(r['choice'])+'번 선택 대기** — 공개된 최대 집행비를 감당할 현금이 부족하여 주사위를 굴리지 않았습니다. 선택과 추가 역량 요청은 저장되어 있습니다.' for r in blocked)
+        report+='\n\n'+fill('notice',title='자금 부족으로 판정 보류',message=message)
+    return report
+
+
+def markdown_table(headers,rows):
+    return '| '+' | '.join(headers)+' |\n|'+'---|'*len(headers)+'\n'+'\n'.join('| '+' | '.join(esc(v) for v in row)+' |' for row in rows)+'\n'
+
+
+def render_scoreboard(s):
+    """정산 완료 원장의 저장합계만 사용. 불명인 편제/수치는 미정 유지."""
+    q=s['quarter_index'];year,quarter=1836+q//4,q%4+1
+    status='진행 중' if s['phase']=='open' else '시작 전' if not s['started'] else '다음 분기 개시 전'
+    lines=[f'# 점수표 — {year}년 {quarter}분기 조선',f'\n{q+1}턴 {status}.\n','## 조선 국정표\n']
+    nation=s['countries']['조선'];local=s['national_totals']['조선'];central=nation['central']
+    pairs=[['현금',g.format_score(s['cash'])],['왕권',g.format_score(central['왕권'])]]+[[f,g.format_score(local[f])] for f in g.RULE['fields']]+[[f,g.format_score(central[f])] for f in ['외교','육군','해군','공군']]
+    lines.append(markdown_table(['항목','현재'],pairs));lines.append('비상준비금: '+('미정' if s['reserve'] is None else g.format_score(s['reserve']))+'\n')
+    ref=s['finance_reference'];lines.append(markdown_table(['재정 참고 ('+str(ref['reference'])+')','금액'],[['총징세',g.format_score(ref['gross'])],*([['공공시설 순수익',g.format_score(ref['public_facility_income'])]] if 'public_facility_income' in ref else []),['평시비',g.format_score(ref['upkeep'])],['순수입',g.format_score(ref['net'])]]))
+    lines.append('### 거점별 국정점수\n');lines.append(markdown_table(['거점','인구(명)']+list(g.RULE['fields']),[[n['name'],format(n['population'],',') if 'population' in n else '미등록']+[g.format_score(n['scores'][f]) for f in g.RULE['fields']] for n in nation['nodes'].values()]))
+    if s.get('population_tracking'):
+        lines.append('조선 총인구: **'+format(sum(n['population'] for n in nation['nodes'].values()),',')+'명**. 1837년 자료 기반 게임용 추정값이며, 인구 성장·징세·복무 상한은 승인 기본식과 유효한 정책을 적용.\n')
+    lines.append('한성은 경기와 분리, 제주는 전라도에 포함. 국가 합계는 반올림 전 값 기준.\n')
+    lines.append('### 거점별 국정점수 상승도\n\n현재 분기에 유효한 기본 성장률과 성과 보정을 합한 연간 성장률이다. 점수 반영은 매년 1분기 정산한다.\n')
+    lines.append(render_node_growth(s))
+    leaders=json.loads((ROOT/'정치파벌.json').read_text())['leaders']
+    def leader_name(faction):
+        leader=leaders[faction]
+        if 'person_id' not in leader:return leader['name']
+        person=s['people'][leader['person_id']]
+        return person['name']+' '+person['office']
+    lines.append('## 정치세력\n'+markdown_table(['파벌','수장','세력'],[[p,leader_name(p),g.format_score(v)] for p,v in s['factions'].items()]))
+    fields=list(g.RULE['fields'])+['육군','해군','공군','외교'];rows=[]
+    for name,country in s['countries'].items():
+        if name=='조선':continue
+        rows.append([name]+[g.format_score(s['national_totals'][name][f] if f in g.RULE['fields'] else country['central'][f]) for f in fields])
+    lines.append('## 외국 국정 — 초기 추정 및 실제 정산\n'+markdown_table(['국가']+fields,rows))
+    lines.append('### 외교·국가 상태\n'+markdown_table(['국가','왕권/중앙 통제','외교 역량','민심','대조선 태도'],[[c,'미정',g.format_score(v['central']['외교']),g.format_score(s['national_totals'][c]['민심']),g.format_score(s['attitudes'][c]) if c in s['attitudes'] else '미등록'] for c,v in s['countries'].items() if c!='조선']))
+    lines.append('## 육군 상비·예비 편제 — 승인 추정\n'+markdown_table(['구분','사단','병력','상태'],[['전국 운용 병력',str(s['army']['division_equivalents'])+'개 환산',f'{s["army"]["personnel"]:,}명','상비/예비·배치 미정'],['추가 예비','미정','미정','별도 추정 전']]))
+    lines.append('### 전차\n'+markdown_table(['구분','편제','수량','상태'],[['전차','미편성','0대','기술/도입 전']]))
+    lines.append('## 해병 — 승인 추정\n'+markdown_table(['구분','사단','병력','상태'],[['독립 해병','미정','미정','별도 초기 추정 없음']]))
+    lines.append('## 해군 편제 — 승인 추정\n'+markdown_table(['함종','보유','가용(보유에 포함)'],[[kind,str(count)+'척',str(s['deployable_ships'][kind])+'척'] for kind,count in s['ships'].items()]))
+    lines.append('조선 전통 군선의 슬루프 분류는 서양 슬루프 동등 성능을 뜻하지 않는다. 함대/배속/성능 보정 미정.\n')
+    lines.append('## 공군 편제\n'+markdown_table(['기종','보유','작전편제','잉여'],[[name,'0대','미편성','—'] for name in ['전투기','폭격기','훈련기']]))
+    people=[p for p in s['people'].values() if p.get('role')!='외국 인물']
+    lines.append('## 정치파벌\n'+markdown_table(['이름','직책','파벌'],[[p['name'],p['office'],p['faction']] for p in people]))
+    lines.append(render_growth_status(s))
+    lines.append(render_diplomacy_status(s))
+    return '\n'.join(lines)
+
+
+def render_diplomacy_status(s):
+    """현재 외교 등록부를 표시하고 미등록 항목만 초기 사실로 안내한다."""
+    data=s.get('diplomacy_registry')
+    if data is None:
+        profiles=json.loads((ROOT/'외교설정.json').read_text())['countries']
+    else:profiles=data['countries']
+    relations={'unregistered':'미수교','traditional':'전통 관계','established':'수교','severed':'단교'}
+    bands=[(0,'결렬'),(19,'적대'),(39,'긴장'),(59,'중립'),(79,'우호'),(100,'긴밀')]
+    rows=[];details=[];unknown=[];q=s['quarter_index']
+    def flag(value,yes,no):return yes if value is True else no if value is False else '미확정'
+    def current(item):
+        return item.get('status')=='active' and (item.get('end_quarter') is None or item['end_quarter']>=q)
+    def deadline(item):
+        end=item.get('end_quarter')
+        return quarter_label(end)+'까지' if end is not None else '종료 분기 미지정'
+    for country,profile in profiles.items():
+        attitude=s['attitudes'].get(country)
+        level='미등록' if attitude is None else g.format_score(attitude)+' · '+next(label for upper,label in bands if float(attitude)<=upper)
+        treaties=profile.get('treaties');active=[x for x in treaties or [] if current(x)]
+        names=' · '.join(x.get('name',x['id']) for x in active) or ('미확정' if treaties is None else '없음')
+        if treaties is not None and profile.get('treaties_complete') is False:names+=' · 전체 목록 미확정'
+        # 전쟁 실행 스키마는 미연결이다. 빈 등록부를 평화 확정으로 바꾸지 않는다.
+        war='진행 전쟁 등록 없음' if s.get('active_wars')==[] else '전쟁 기록 확인 필요'
+        rows.append([country,level,relations.get(profile.get('relation'),'미확정'),war,names,
+            flag(profile.get('trade_active'),'진행 중','중단·없음'),
+            '대표: '+flag(profile.get('representative_present'),'주재','없음')+' / 공관: '+flag(profile.get('legation_present'),'있음','없음')])
+        for collection in ('treaties','cooperations'):
+            records=profile.get(collection)
+            for item in records or []:
+                if current(item):details.append([country,item.get('name',item['id']),'유효',deadline(item),item.get('terms','미확정')])
+            if records is None or profile.get(collection+'_complete') is False:
+                unknown.append(country+' '+('조약' if collection=='treaties' else '협력'))
+    for promise in (data or {}).get('promises',{}).values():
+        if promise.get('status')=='promised':
+            spec=promise['spec'];item=spec['record']
+            details.append([spec['country'],item['name'],'합의·완료 대기',deadline(item),item['terms']])
+    source='현재 외교 등록부 기준.' if data is not None else '외교 등록부 미생성: 관계·교역·조약은 승인 초기 설정 기준이며, 태도는 현재 원장 기준.'
+    text='## 대외 관계 현황\n\n'+source+' 미확정과 없음은 구분한다.\n\n'
+    text+=markdown_table(['국가','대조선 태도','외교 관계','전쟁 상태','주요 조약','교역','대표·공관'],rows)
+    text+='\n### 유효 협력·약정 및 대기 합의\n\n'
+    text+=markdown_table(['상대국','협력·약정','현재 단계','기한','합의 내용·의무'],details) if details else '확인된 유효 협력·약정 및 대기 합의 없음.\n'
+    if unknown:text+='\n목록 미확정: '+esc(' · '.join(unknown))+'.\n'
+    return text
+
+
+def render_node_growth(s):
+    from decimal import Decimal as D
+    q=s['quarter_index'];rows=[]
+    country='조선';c=s['countries'][country]
+    for node_id,node in c['nodes'].items():
+        values=[]
+        for field in g.RULE['fields']:
+            rate=D(str(g.RULE['base_annual_rate']))
+            rate+=sum((D(str(e['annual_pp']))/100 for e in s['effects'] if e.get('scope')!='central' and (e['country'],e.get('node_id'),e['field'])==(country,node_id,field) and e['start']<=q<e['end']),D(0))
+            values.append(g.format_score(rate*100)+'%')
+        rows.append([country,node['name']]+values)
+    return markdown_table(['국가','거점']+list(g.RULE['fields']),rows)
+
+
+def render_growth_status(s):
+    from decimal import Decimal as D
+    q=s['quarter_index'];country='조선';c=s['countries'][country]
+    central_rows=[]
+    for field in c['central']:
+        base=D(0) if field=='공군' and not s['aviation_introduced'] else D(g.CENTRAL_RULE['domestic_base_annual_rate'])
+        bonus=sum((D(str(e['annual_pp']))/100 for e in s['effects'] if e.get('scope')=='central' and (e['country'],e['field'])==(country,field) and e['start']<=q<e['end']),D(0))
+        central_rows.append([country,field,g.format_score(base*100)+'%',g.format_score(bonus*100,change=True)+'%p',g.format_score((base+bonus)*100)+'%'])
+    central_table='\n### 중앙 점수 연간 성장률\n\n'+markdown_table(['국가','점수','기본','성과 보정','현재 연간 성장률'],central_rows)
+    return '## 현재 연간 성장률\n\n거점별 연간 성장률은 위의 거점별 국정점수 상승도 표에 표시한다. 중앙 점수도 매년 1분기에 직전 연도 유효기간을 정산한다.\n'+central_table
+
+
+def render_modifiers(s):
+    fields=json.loads((ROOT/('사건분야.json' if s.get('person_field_version')==2 else '구형사건분야.json')).read_text())['fields']
+    count=len(s['field_capacities']['조선'])
+    lines=[f'# 역량 — {count}개 분야 현재 집계\n',f'판정은 아래 {count}개 분야 역량 합계만 조회한다. 추가 요청도 역량 단위로 처리하며 기본 출처 역량과 중복 가산하지 않는다. 개별 구성 목록은 맨 아래 사용자 확인용으로만 제공한다.\n']
+    # 표시 순서만 변경한다. 판정·역량 합계와 분야 ID는 보존한다.
+    score_order=['행정','재정','상업','산업','기술','교통·통신','농림수산','교육','민심','보건','외교','왕권','육군','해군','공군']
+    def targets(field):return field.get('growth_recommendations',{}).get('primary',[]) or ['기타']
+    fields=sorted(fields,key=lambda field:score_order.index(targets(field)[0]) if targets(field)[0] in score_order else len(score_order))
+    summary=[]
+    for score in dict.fromkeys(targets(field)[0] for field in fields):
+        rows=[]
+        for field in fields:
+            if targets(field)[0]!=score:continue
+            row=s['field_capacities']['조선'][str(field['id'])]
+            rows.append([row['name'],' · '.join(targets(field)),row['positive'],row['negative'],f"{row['total']:+d}"])
+        summary.append('### '+score+'\n\n'+markdown_table(['분야','주 대상 국정점수','긍정 구성','부정 구성','최종 보정'],rows))
+    reservations=s.get('facility_modifier_reservations',[])
+    if reservations:
+        lines.append('## 시설 보정 예약\n\n완공 성공 후 해당 분야 판정에 자동 적용한다. 건설 중에는 합산하지 않는다.\n')
+        for reservation in reservations:
+            item=reservation['modifier']
+            status={'pending':'완공 대기 · 미적용','activated':'활성화 완료','failed':'완공 실패 · 미적용'}[reservation['status']]
+            lines.append('- '+esc(item['name'])+' · '+esc(item['field_name'])+f" +{item['modifier']} · "+status+'\n')
+    lines.insert(2,'## 분야별 요약\n\n주 대상 국정점수별로 묶으며, 복수 대상은 첫 번째 점수를 기준으로 배치한다. 실제 효과는 선택안에 따른다.\n\n'+'\n'.join(summary))
+    lines.append(f'## 개별 보정 목록 — 사용자 확인용\n\n아래 목록은 역량 합계의 구성 이력이다. 진행자는 사건 생성·판정 시 이 목록을 읽거나 항목별로 선별하지 않고 위의 {count}개 역량 합계만 사용한다. 시설 예약은 활성화된 뒤 이 목록에 포함된다.\n')
+    grouped={field['id']:[] for field in fields}
+    for item in s['modifiers']:
+        kind=generation_category.label(item)
+        grouped[item['field_id']].append([item.get('country','조선'),item['name'],f"{item['modifier']:+d}",kind])
+    for field in fields:
+        items=grouped[field['id']]
+        lines.append('### '+esc(field['name'])+'\n\n주 대상 국정점수: '+' · '.join(targets(field))+'\n\n'+(markdown_table(['국가','개별 보정','값','구분'],items) if items else '등록된 개별 보정 없음.\n'))
+    if not any(grouped.values()):lines.append('등록된 개별 보정 없음.\n')
+    return '\n'.join(lines)
+
+
+def write_views(state,folder):
+    """커밋된 원장으로부터 뷰 생성. 실패하면 원장 revision으로 재생성할 수 있다."""
+    import hashlib
+    import os
+    import tempfile
+    folder=Path(folder)
+    scoreboard=render_scoreboard(state)
+    stamp='<!-- 원장 revision: '+str(state['revision'])+' -->\n'
+    texts={'점수표.md':stamp+scoreboard,'보정치.md':stamp+render_modifiers(state)}
+    manifest={'revision':state['revision'],'files':{name:hashlib.sha256(value.encode()).hexdigest() for name,value in texts.items()}}
+    texts['출력검수.json']=json.dumps(manifest,ensure_ascii=False,indent=2)+'\n'
+    for name,value in texts.items():
+        with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',dir=folder,delete=False) as f:
+            temp=Path(f.name)
+            try:f.write(value);f.flush();os.fsync(f.fileno())
+            except BaseException:temp.unlink(missing_ok=True);raise
+        os.replace(temp,folder/name)
+    return manifest
+
+
+def verify_views(state,folder):
+    import hashlib
+    folder=Path(folder)
+    manifest=json.loads((folder/'출력검수.json').read_text())
+    if manifest['revision']!=state['revision']:raise ValueError('원장/출력 버전 불일치·refresh 필요')
+    for name in ('점수표.md','보정치.md'):
+        value=(folder/name).read_bytes()
+        if hashlib.sha256(value).hexdigest()!=manifest['files'].get(name):raise ValueError('출력 변경 감지·refresh 필요')
+    return True
+
+
+def next_region_names(state):
+    """순환 순서만 미리 표시한다. 편성·추첨·턴 진행은 하지 않는다."""
+    nodes=list(state['countries']['조선']['nodes'].values())
+    if len(nodes)<3:raise ValueError('지역 사건 예정 거점 부족')
+    start=state['rotation']
+    return [nodes[(start+i)%len(nodes)]['name'] for i in range(3)]
+
+
+def deliver_report(state, folder, candidate_body=None):
+    """원장에서 전달 본문을 생성한다. 보고서.md는 읽거나 쓰지 않는다."""
+    verify_views(state, folder)
+    try:
+        backup=BACKUP.verify(ROOT.parent)
+        backup_notice=fill('push_confirmation',branch=esc(backup['branch']),commit=esc(backup['commit']))
+    except BACKUP.BackupIncomplete as exc:
+        backup_notice='**원격 백업 미완료:** '+esc(str(exc))+' · 저장된 결과를 보고하며 판정을 재실행하지 않습니다.'
+    next_regions=fill('next_regions_notice',regions=esc(' · '.join(next_region_names(state))))
+    original='<!-- 원장 revision: '+str(state['revision'])+' -->\n'+render_report(state)+'\n\n'+next_regions+'\n\n'+backup_notice+'\n'
+    if candidate_body is not None and candidate_body!=original:
+        raise ValueError('전달 예정 본문이 검수 원문과 다름·요약/재작성/누락 전달 금지')
+    return original

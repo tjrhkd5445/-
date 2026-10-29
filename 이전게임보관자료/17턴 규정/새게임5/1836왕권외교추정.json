@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "reference_period": "1836Q1",
+  "status": "사용자 승인 초기 설정·역사적 수치는 설계 추정·실제 턴 미실행",
+  "runtime_applied": false,
+  "royal_authority": {
+    "country": "조선",
+    "score": 120,
+    "min": 0,
+    "max": null,
+    "score_approved": true,
+    "definition": "국왕이 인사·정책·관료·군영에 자신의 의사를 관철할 수 있는 중앙 정치 기반. 국가 행정 총점이나 군사력·주민 협조 기반과 별도.",
+    "aggregation": "거점 합산 대상이 아닌 중앙 별도 추정값",
+    "method": "기존 조선 거점 숫자를 고정한 같은 게임 점수 체계 안에서 직접 추정. 행정 합계390은 국가 조직의 규모이고 국왕의 독자 통제력은 아니므로 곱셈·합산으로 환산하지 않음. 법적 권위와 기존 명령체계는 있으나 인사·군영에 대한 세도 가문의 영향으로 독자 집행력이 제한된 상태를100~149의+1 구간으로 평가하고 대표값120을 선택.120 자체는 역사자료의 관측치가 아닌 설계 판단.",
+    "rationale": [
+      "왕조·국왕의 정통성과 관료제의 명령 체계는 존속하므로 왕권 부재로 보지 않는다.",
+      "세도 가문의 인사·군영 영향력으로 왕이 국가 조직 전체를 독자적으로 지휘하는 것으로 보지 않는다.",
+      "가상 국왕의 나이·성격·개인 인맥·즉위 경위·섭정 여부는 미정이므로 관련 가감은 넣지 않는다. 헌종의 미성년·수렴청정을 자동 승계하지 않는다.",
+      "무제한 수명은 정치적 지지나 현재 지휘 기반을 자동으로 늘리지 않는다."
+    ],
+    "review_range": {
+      "low": 80,
+      "high": 160,
+      "kind": "정치 초기 설정에 따라 재검토할 설계 범위·통계적 신뢰구간 아님",
+      "bonus_range": [
+        0,
+        2
+      ]
+    },
+    "source_ids": [
+      "sedo",
+      "sedo-aks"
+    ],
+    "legacy_bonus": {
+      "source_code": "../규정집/이전게임참고/실행코드/판정지원.py:tier",
+      "source_rules": "../규정집/이전게임참고/이전게임규칙.json:rules.국정 구간 및 황권 추가",
+      "formula": "score<100:0; score<150:1; score<200:2; 그 외 floor(score/100)+1",
+      "initial_bands": [
+        {
+          "min": 0,
+          "max": 99,
+          "bonus": 0
+        },
+        {
+          "min": 100,
+          "max": 149,
+          "bonus": 1
+        },
+        {
+          "min": 150,
+          "max": 199,
+          "bonus": 2
+        },
+        {
+          "min": 200,
+          "max": 299,
+          "bonus": 3
+        }
+      ],
+      "beyond": "300~399:+4,400~499:+5,이후100점마다+1. 원점수 상한 없음.",
+      "estimated_bonus": 1,
+      "activation": "사용자가 왕권 사용을 명시한 선택안에 추가하는 기존 방식(턴당1회, 상대 선택안으로 이전하지 않음, 전쟁 선택지 제외)을 설계 기준으로 유지. 기존 다른 규칙·자동 증감·성장감쇠를 통째로 가져오지는 않음.",
+      "engine_status": "새 게임 엔진 미구축. 이 파일 저장만으로 과거 엔진이나 원장에 연결되지 않음."
+    }
+  },
+  "diplomacy_policy": {
+    "attitude_min": 0,
+    "attitude_max": 100,
+    "attitude_definition": "상대 정부가 조선과의 관계·협력·현상 유지에 보이는 호의·신뢰·반감의 관계 지표. 국가 역량·동맹·모든 요구 수락 확률이 아님.",
+    "direction": "상대국 → 조선. 조선의 상대국 태도나 왕권과 합산하지 않음.",
+    "initial_registered_countries": [
+      "일본",
+      "청나라"
+    ],
+    "existing_relations": "두 나라는 근대적 대사관·상주공사·평등조약이 없어도1836년 전통적 외교관계가 존재하므로 초기 관계를 등록한다.",
+    "unestablished_relations": {
+      "create_on": "게임 내 수교 성립 시점",
+      "before_establishment": {
+        "registered": false,
+        "attitude": null
+      },
+      "initial_attitude_on_establishment": "수교 경위·상호 이익·갈등을 기준으로 그때 추정.50이나0을 자동 부여하지 않음.",
+      "country_scores_do_not_create_relations": true,
+      "historical_contact_or_conflict": "미수교국과도 접촉·통상 요구·충돌 등 역사 후보는 성립 가능. 사건 발생만으로 관계값 생성이나 수교를 자동 처리하지 않음."
+    },
+    "attitude_bonus": "이번 요청은 원점수 추정과100상한 확정. 태도의 판정 보정·증감·감쇠 규칙은 별도이며 과거 규칙 전체를 자동 승계하지 않음."
+  },
+  "attitudes": [
+    {
+      "country": "일본",
+      "counterpart": "도쿠가와 막부(쓰시마 매개)",
+      "toward": "조선",
+      "score": 55,
+      "score_approved": true,
+      "relation": "기존 교린·왜관 교역",
+      "interpretation": "중립보다 약간 우호적. 기존 교역·관계의 유지에는 이익이 있으나 적극적인 전략 협력국은 아님.",
+      "rationale": [
+        "왜관·쓰시마를 통한 교섭·교역이 지속되는 기존 관계다.",
+        "1811년 통신사 이후 대규모 사행이 뜸해진 상태를 고려해 높은 친밀도로 잡지 않는다.",
+        "메이지 정부·정한론·후대 침략을1836년 막부의 태도로 소급하지 않는다."
+      ],
+      "review_range": {
+        "low": 45,
+        "high": 65,
+        "kind": "설계 검토 폭·통계적 신뢰구간 아님"
+      },
+      "source_ids": [
+        "relations"
+      ]
+    },
+    {
+      "country": "청나라",
+      "counterpart": "청 조정",
+      "toward": "조선",
+      "score": 65,
+      "score_approved": true,
+      "relation": "기존 조공·책봉·사행 관계",
+      "interpretation": "기존 질서를 유지하는 조선에 비교적 우호적. 위계적 관계의 안정 선호이며 대등한 동맹·무조건적 지원 약속은 아님.",
+      "rationale": [
+        "조공·책봉·사행의 지속과 안정적인 인접 질서 유지에 대한 이해를 반영한다.",
+        "조선이 기존 질서를 이탈하는 정책까지 지지한다는 의미는 아니므로 높은 동맹 수준으로 추정하지 않는다.",
+        "1880년대의 개입 방식이나 청일전쟁을1836년에 소급하지 않는다."
+      ],
+      "review_range": {
+        "low": 55,
+        "high": 75,
+        "kind": "설계 검토 폭·통계적 신뢰구간 아님"
+      },
+      "source_ids": [
+        "relations"
+      ]
+    }
+  ],
+  "evidence_limit": "왕권120·태도55/65와 검토 폭은 역사적 구조를 해석한 낮은 확신도의 설계 추정값. 역사자료가 이 숫자나 국가별 서열을 직접 제공하지 않는다.",
+  "sources": [
+    {
+      "id": "sedo",
+      "title": "우리역사넷: 세도정치 용어해설",
+      "url": "https://contents.history.go.kr/front/tg/view.do?ganada=%EC%82%AC&levelId=tg_003_2610&pageUnit=10&treeId=0105",
+      "supports": "19세기 전반 세도 가문 권력 집중과 국왕의 형식적 지위·실질적 권한의 차이"
+    },
+    {
+      "id": "sedo-aks",
+      "title": "한국민족문화대백과사전: 세도정치",
+      "url": "https://encykorea.aks.ac.kr/Article/E0029786",
+      "supports": "왕권 약화와 권세가의 인사·군영 기반. 특정 선대 인물의 직책을1836년 현직으로 복사하지 않음"
+    },
+    {
+      "id": "relations",
+      "title": "우리역사넷: 조선 후기 사대·교린 관계",
+      "url": "https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i303000",
+      "supports": "청과의 사대·일본과의 교린.1811년 이후에도 왜관·문위행·차왜를 통한 관계 지속"
+    }
+  ],
+  "approved_for_initialization": true,
+  "national_diplomacy": {
+    "score": 160,
+    "source_file": "1836외교군종추정.json",
+    "definition": "외교문서·통역/협상인력·대외정보수집·연락/공관·사행·교섭을지속수행하는국가중앙역량.상대국호감도/수교국수/군사력과별도.",
+    "aggregation": "중앙별도·태도와구분·거점10분야불변",
+    "runtime_applied": false
+  }
+}

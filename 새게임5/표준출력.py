@@ -17,6 +17,10 @@ spec_category=importlib.util.spec_from_file_location('modifier_category',ROOT/'�
 generation_category=importlib.util.module_from_spec(spec_category);spec_category.loader.exec_module(generation_category)
 
 
+spec_relative=importlib.util.spec_from_file_location('relative_display',ROOT/'상대판정.py')
+relative=importlib.util.module_from_spec(spec_relative);spec_relative.loader.exec_module(relative)
+
+
 def esc(value):return html.escape(str(value),quote=False).replace('|','&#124;').replace('\n','<br>')
 
 def fill(template_name,**values):return Template(TEMPLATES[template_name]).substitute(values)
@@ -153,13 +157,15 @@ def event_block(s,event):
         cost='현금 **'+g.format_score(c['cash_cost'])+'** × 참여거점 **'+str(c['disclosure']['participant_count'])+'개**'
         if c['mode']=='project':
             spec=c['project_spec'];cost+=' · 기간 **'+str(spec['duration']['base'])+'분기** × 참여거점수'
-            cost+=' · 완료: D20+착수 때 적용한 역량 합계 / 완료 DC **'+str(spec['completion_dc'])+'**'
+            if event.get('relative_rule'):
+                cost+=' · 완료 요구 수준 **'+str(spec['completion_requirement'])+'** · 着수 전문 역량 고정'.replace('着수','착수')
+            else:cost+=' · 완료: D20+착수 때 적용한 역량 합계 / 완료 DC **'+str(spec['completion_dc'])+'**'
         income=c.get('project_spec',{}).get('public_facility')
         if income:
             if 'base_construction_cost' in income:cost+=' · 민간분 포함 시설 기본 건설비 '+g.format_score(income['base_construction_cost'])
             cost+=' · 시설 순수익 연 '+g.format_score(g.number(income.get('net_yield_rate','0.05'))*100)+'% × 국가 몫 '+g.format_score(g.number(income['state_share'])*100)+'%'
             if 'concession_quarters' in income:cost+=' · '+str(income['concession_quarters'])+'분기 후 국가 몫 '+g.format_score(g.number(income['state_share_after'])*100)+'%'
-        if event['type']=='project_start':
+        if event['type']=='project_start' and not event.get('relative_rule'):
             funding=c['project_spec'].get('funding',{'state_cash_share':1})
             cost+=' · 착수 D20+역량 대 DC **'+str(event['start_dc'])+'** · 국가 현금 부담 '+g.format_score(g.number(c['project_spec']['cash']['base'])*g.number(funding['state_cash_share']))
         effect=compact_effects(s,c)
@@ -182,7 +188,22 @@ def event_block(s,event):
         roleplay=s.get('roleplay_dc_reviews',{}).get(event['id'])
         numbered=event.get('numbered_policy')
         label={'policy_competition':'정책경쟁','actual_opposition':'실제대항','project_start':'합의 장기착수 D20'}[event['type']]
-        if numbered:
+        if event.get('relative_rule'):
+            forecast=copy.deepcopy(c['relative_forecast'])
+            review=s.get('roleplay_dc_reviews',{}).get(event['id']) if c['number']==1 else None
+            if review and review.get('status')=='final':
+                forecast['log_ratio']-=review['delta']/12
+                forecast['probabilities']=relative.probabilities(forecast['log_ratio'])
+            cost+='<br>**要求 수준:** '.replace('要求','요구')+str(c['requirement_value'])+' · '+esc(c['requirement']['reason'])
+            cost+='<br>'+relative.summary(forecast)
+            power=c['relative_power']
+            cost+='<br>국정 원점수: '+esc(power['national_scores'])+' · 전문성 '+str(power['expert'])+' · 집행 지원 '+str(power['political'])
+            if review:
+                cost+='<br>역할극 요구 수준: '+str(review.get('base_requirement',review['base_dc']))+' → '+str(review.get('final_requirement',review['final_dc'])) if review['status']=='final' else '<br>역할극 요구 수준 검토 중·판정 대기'
+            label='비대항' if numbered and c['number']==1 else '1번과 정책경쟁' if numbered else '실제대항' if event['type']=='actual_opposition' else '합의 장기착수'
+            if numbered:
+                effect+='<br>**실패:** 선택한 1번의 실패 효과 적용 · 파벌 이전 없음' if c['number']==1 else '<br>**패배:** 1번 자동 집행 · 실패등급 효과 · 1번 비용 음수 허용'
+        elif numbered:
             if c['number']==1:
                 label='비대항'
                 cost+='<br>**판정:** D10 + 보정 **'+str(event['bonuses']['1']['total'])+'** / 즉시·착수 DC **'+str(numbered['nonopposed_dc'][event['difficulty']])+'**'
@@ -194,7 +215,7 @@ def event_block(s,event):
                 effect+='<br>**패배:** 1번 자동 집행 · 실패등급 효과 · 1번 비용 지출·현금 음수 허용'
         choices.append(fill('choice',number=c['number'],proposer=person_heading(s,c['proposer_id']),title=esc(c['title']),speech=esc(c['speech']),
             field=esc(fields[c['component_spec']['field_id']]),mode=({'construction':'장기 구축형','objective':'장기 목표형'}.get(c['project_spec'].get('project_type'),'장기·유형 지정 필요') if c['mode']=='project' else '즉시형'),difficulty=esc(event['difficulty']),opposition=label,
-            cost_period=cost+'<br>',basis=bonus_text(event['bonuses'][str(c['number'])],bold=True)+(' · 역량은 이 안 선택 시에만 경쟁 판정에 적용' if event['type']=='policy_competition' and not numbered else ''),expected_effect=effect))
+            cost_period=cost+'<br>',basis=(('전문 역량·지원은 위 수행력에 반영 · '+esc(str(event['bonuses'][str(c['number'])]['parts']))) if event.get('relative_rule') else bonus_text(event['bonuses'][str(c['number'])],bold=True))+(' · 역량은 이 안 선택 시에만 경쟁 판정에 적용' if event['type']=='policy_competition' and not numbered else ''),expected_effect=effect))
     opponent=''
     if event['type']=='actual_opposition':
         o=event['opponent'];b=event['opponent_bonus']
@@ -209,11 +230,35 @@ def event_block(s,event):
             else:failure_notice+='<br>**파벌 이전:** 선택안 제안자↔상대 파벌 · 성공1/대성공D2/초성공D3, 실패 역방향 · 같은 파벌 이동 없음'
         if not o.get('country') and o.get('faction') and o.get('faction_basis_reason'):
             failure_notice+='<br>**상대 파벌 연결:** '+esc(o['faction'])
-        opponent=fill('actual_opponent',name=esc(o['name']),failure_notice=failure_notice,bonuses=bonus_text(b),bonus_values=str(b['total']),bonus_total=b['total'])
+        if event.get('relative_rule'):
+            power=o['relative_power']
+            opponent='**실제 상대:** '+esc(o['name'])+'<br>**대응 행동:** '+esc(o['action'])+'<br>**상대 요구 수준:** '+str(o['requirement_value'])+' · '+esc(o['requirement']['reason'])+'<br>국정 원점수: '+esc(power['national_scores'])+' · 전문성 '+str(power['expert'])+' · 집행 지원 '+str(power['political'])+failure_notice
+        else:opponent=fill('actual_opponent',name=esc(o['name']),failure_notice=failure_notice,bonuses=bonus_text(b),bonus_values=str(b['total']),bonus_total=b['total'])
     return fill('event',title=esc(event['title']),speech=esc(event['speech']),actual_opponent=opponent,choices='<br><br>'.join(choices))
 
 
 def result_block(record, state):
+    if record.get('relative_result'):
+        rr=record['relative_result']
+        stage='완료판정 ' if record['kind']=='completion' else '착수판정 ' if record['kind']=='project_start' else ''
+        content='**'+esc(record['title'])+' — '+stage+esc(record['grade'])+'**<br>“'+esc(record['speech'])+'”<br>'+relative.summary(rr)
+        content+='<br>공동 추첨 '+str(rr['draw'])+'/'+str(rr['sides'])+' · 판정점수 '+format(rr['z'],'.4f')
+        if rr.get('roleplay_review'):
+            review=rr['roleplay_review'];content+='<br>역할극 요구 수준 '+str(review['base_requirement'])+' → '+str(review['final_requirement'])+' · '+esc(review['reason'])
+        if record['kind']=='event':
+            event=state['events'][record['id']]
+            chosen=next(c for c in event['choices'] if c['number']==record['choice'])
+            adopted=next((c for c in event['choices'] if c['number']==record['adopted']),None)
+            content+='<br>선택안 '+str(record['choice'])+'번 · '+esc(chosen['title'])+'<br>집행안: '+(str(adopted['number'])+'번 · '+esc(adopted['title']) if adopted else '없음')
+            if adopted and adopted['number']!=record['choice']:content+='<br>정책경쟁 패배로 1번의 해당 실패등급 효과 적용'
+            content+='<br>국정 원점수: '+esc(rr['ours']['national_scores'])
+            content+='<br>적용 전문성 '+str(rr['ours']['expert'])+' · 집행 지원 '+str(rr['ours']['political'])+' · 왕권 '+str(rr['ours']['royal'])
+            content+='<br>적용 역량·지원: '+bonus_text(record['bonuses'])
+            if rr.get('opponent'):content+='<br>상대 국정 원점수: '+esc(rr['opponent']['national_scores'])+' · 전문성 '+str(rr['opponent']['expert'])+' · 집행 지원 '+str(rr['opponent']['political'])
+            content+='<br>미적용 요청 역량: '+(' · '.join(esc(x) for x in record['bonuses']['excluded']) or '없음')
+        if record.get('status'):content+='<br>상태: '+esc(record['status'])
+        if record.get('auto_complete_quarter') is not None:content+='<br>성장률 보상 없음 · '+quarter_label(record['auto_complete_quarter'])+' 자동 완공 예정'
+        return content+'<br>'+changes_text(record)
     if record['kind']=='project_start':
         if record.get('automatic'):
             return '**'+esc(record['title'])+' — 지연 후 자동 착수**<br>“'+esc(record['speech'])+'”<br>'+changes_text(record)
@@ -304,10 +349,10 @@ def render_report(s):
         else:
             content='**'+esc(draft['title'])+'**<br><br>“'+esc(draft['speech'])+'”'
             if draft.get('free_action') and draft.get('type')=='policy_competition':
-                content+='<br><br>**사건 유형:** 정책경쟁형 · 완성된 1번은 비대항 D10<br>**실제 상대:** 없음'
+                content+='<br><br>**사건 유형:** 정책경쟁형 · 완성된 1번은 비대항'+(' 상대 수행력 판정' if draft.get('quarter',s['quarter_index'])>=relative.RULE['activation_quarter'] else ' D10')+'<br>**실제 상대:** 없음'
             elif draft.get('free_action') and draft.get('type')=='actual_opposition':
                 opponent=draft['opponent']
-                content+='<br><br>**사건 유형:** 실제대항형 · 완성된 1번은 공개 상대와 D10 대항'
+                content+='<br><br>**사건 유형:** 실제대항형 · 완성된 1번은 공개 상대와 '+('상대 수행력 대항' if draft.get('quarter',s['quarter_index'])>=relative.RULE['activation_quarter'] else 'D10 대항')
                 content+='<br>**실제 상대:** '+esc(opponent['name'])+'<br>**대응 행동:** '+esc(opponent['action'])+'<br>**상대 보정:** '+esc(opponent.get('bonus_text',opponent.get('bonus','사전 공개 보정 참조')))+'<br>**실패 피해:** '+esc(opponent['failure_effect'])
             else:
                 content+='<br><br>**실제 상대:** '+esc(draft.get('opponent_name','미확정'))

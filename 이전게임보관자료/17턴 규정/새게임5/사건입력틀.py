@@ -1,0 +1,75 @@
+"""읽기 전용 사건 작성 초안. 추첨·공개·판정은 기존 명령만 수행한다."""
+import copy
+
+VERSION=1
+
+
+def missing(value,path='payload'):
+    if value is None or isinstance(value,str) and not value.strip():return [path]
+    if isinstance(value,dict):return [p for k,v in value.items() for p in missing(v,path+'.'+str(k))]
+    if isinstance(value,list):return [p for i,v in enumerate(value) for p in missing(v,f'{path}[{i}]')]
+    return []
+
+
+def build(state,slot_id,e):
+    slot=e.dependency('사건생성절차').slot_for(state,slot_id,e)
+    e.require(slot.get('person_field_version')==2,'입력틀은 신규43분야 일반 슬롯 지원·기존/지정 사건은 기존 입력 사용')
+    stage=slot['generation_stage']
+    e.require(stage in ('awaiting_situation','awaiting_responses'),'핵심효과 추첨 후 상황 또는 추가분야 추출 후 대응안 작성 단계 필요')
+    context={k:copy.deepcopy(slot[k]) for k in ('id','kind','node_id','core_effect','core_target','primary_field_id','reporter_id','drawn_type')}
+    context['bonus_notice']='작성 시점 참고값·실제 판정은 기존 등록/판정 규칙으로 계산'
+    if stage=='awaiting_situation':
+        payload={'slot_id':slot_id,'reporter_id':slot['reporter_id'],'situation':{k:None for k in ('problem','context_basis','fact_status','stakes')}}
+        payload['situation']['stakeholders']=[{k:None for k in ('actor','interest','demand','action')}]
+        command='freeze-situation'
+    else:
+        payload={'id':slot_id+'-event','slot_id':slot_id,'title':None,'difficulty':None,'type_reason':None,
+                 'result_speech':{g:None for g in e.GRADES},'choices':[]}
+        for k,v in {'type':slot['drawn_type'],'field_ids':slot['field_ids'],'reporter_id':slot['reporter_id'],
+                    'situation':slot['situation'],'situation_hash':slot['situation_hash'],
+                    'speech':slot['situation']['problem'],'stakeholder_review':slot['situation']['stakeholders']}.items():payload[k]=copy.deepcopy(v)
+        context['choices']=[]
+        registry=e.dependency('인물분야')
+        for n,fid in enumerate(slot['field_ids'],1):
+            field=registry.FIELDS[fid];pid=field['person_id']
+            context['choices'].append({'number':n,'field_id':fid,'field_name':field['name'],'person':copy.deepcopy(e.person(state,pid)),
+                'faction':registry.proposer_faction(state,pid),'capacity':copy.deepcopy(registry.capacity(state,'조선',fid)),
+                'growth_recommendations':field['growth_recommendations'],'effect_types':field['effect_types']})
+            review={'primary':slot['core_effect'] if n==1 else None,'direct_result':None,'reason':None,'nonduplication':None}
+            if n==1 and slot['core_effect']!='growth':review['country' if slot['core_effect']=='diplomatic_attitude' else 'target']=slot['core_target']
+            assigned=slot.get('response_growth_targets',[])[n-2] if n>1 and slot.get('response_growth_targets') else None
+            if assigned:review['primary']='growth'
+            payload['choices'].append({'number':n,'proposer_id':pid,'policy_id':payload['id']+'-'+str(n),
+                'title':None,'speech':None,'expected_effect':None,'response':{k:None for k in ('action','burden','observable_result')},
+                'mode':None,'cash_cost':None,'reward_kind':None,'extra_burden':None,'burden_reason':None,
+                'basis':{'country':'조선','fields':[None,None],'attitude_countries':[],'modifier_reviews':[]},
+                'effect_review':review,'growth_targets':([{'country':'조선','reason':None,'scope':'node' if slot['kind']=='regional' else 'central','node_id':slot['node_id'] if slot['kind']=='regional' else None,'score':assigned}] if assigned else []),
+                'effects_by_grade':{g:[] for g in e.GRADES},
+                'execution_by_grade':{g:'choice' if n==1 or g not in e.GRADES[:3] else 'winner' for g in e.GRADES},
+                'component_spec':{'field_id':fid,'success_name':None,'failure_name':None}})
+        command='publish'
+    return {'draft_version':VERSION,'command':command,'context':context,'payload':payload,
+            'missing':missing(payload)}
+
+
+def unwrap(state,draft,command,e):
+    if 'draft_version' not in draft:return draft
+    e.require(draft['draft_version']==VERSION and draft['command']==command,'입력틀 버전/단계 불일치')
+    payload=copy.deepcopy(draft['payload']);current=build(state,payload['slot_id'],e)
+    e.require(current['command']==command,'슬롯 작성 단계 변경·입력틀 다시 생성 필요')
+    # null은 작성란, 나머지 고정 자동값은 현재 원장과 대조한다.
+    def check(template,value,path):
+        if template is None:return
+        if isinstance(template,dict):
+            e.require(isinstance(value,dict) and set(template)<=set(value),'입력 항목 누락: '+path)
+            for k,v in template.items():check(v,value[k],path+'.'+k)
+        elif isinstance(template,list):
+            if not template:return
+            e.require(isinstance(value,list) and (len(value)>=1 if path=='payload.situation.stakeholders' and command=='freeze-situation' else len(template)==len(value)),'입력 목록 변경: '+path)
+            for i,v in enumerate(template):check(v,value[i],path+f'[{i}]')
+        else:e.require(template==value,'자동 입력 변경 금지: '+path)
+    check(current['payload'],payload,'payload')
+    if command=='publish':payload=e.dependency('표준성과표').expand(payload,e,state)
+    gaps=missing(payload)
+    e.require(not gaps,'미작성 항목: '+', '.join(gaps))
+    return payload
