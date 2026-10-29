@@ -124,6 +124,10 @@ def compact_effects(s,c):
     for t in c['growth_targets']:
         location=s['countries'][t['country']]['nodes'][t['node_id']]['name'] if t['scope']=='node' else '중앙'
         targets.append((location,t['score']))
+    if c.get('growth_distribution'):
+        distribution=c['growth_distribution'];base=c['growth_targets'][0]
+        area='전국' if distribution['coverage']=='nationwide' else '적용 지역'
+        return '완료 성공은 부정치 제거만. 대성공·초성공은 제거와 '+base['country']+' '+area+' '+base['score']+' 성장 보상 총량 A를 '+str(len(distribution['node_ids']))+'개 지역에 균등 배분. 실패는 유지, 대실패·초실패는 같은 총량 −A 배분. 초등급 역량은 기존 규칙에 따라1회.'
     if c.get('project_spec',{}).get('negative_removal_reward_version')==1:
         return '완료: 성공은 부정치 제거. 대성공·초성공은 제거 + 지정 분야 성공 성장률 보상. 실패는 유지, 대실패·초실패는 유지 + 같은 크기의 음수 성장률 보정. 성장 대상: '+esc(' · '.join(location+' '+score for location,score in targets))
     if c.get('civil_savings_version')==1:

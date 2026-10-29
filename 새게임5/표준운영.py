@@ -661,6 +661,7 @@ def validate_choice(s,c,event):
             require('winner' not in c['execution_by_grade'].values(),'비대항은 상대안 집행 없음')
         else:require(all(c['execution_by_grade'][g]=='winner' for g in GRADES[:3]),'대항 패배는 1번 안 집행')
     else:require('winner' not in c['execution_by_grade'].values(),'실제대항은 국내 상대안 자동 채택 없음')
+    dependency('성장보상배분').validate(s,c,publication=True)
     checked=LINKS.validate_growth_targets(event['field_ids'],c['growth_targets'],aviation_introduced=s['aviation_introduced'])
     for t in checked:target(s,t)
     if c['mode']=='project':
@@ -730,10 +731,13 @@ def disclose_choice(s,c):
             lo=min(x for x,y in bounds)*num(c['extra_burden'])*economy_multiplier(c);hi=max(y for x,y in bounds)*num(c['extra_burden'])*economy_multiplier(c)
         else:lo=hi=Decimal(1)
         growth=[]
-        for t in c['growth_targets']:
+        allocated_targets=dependency('성장보상배분').targets(s,c)
+        for target_index,t in enumerate(allocated_targets):
             value=num(GROWTH.CENTRAL_RULE['grade_annual_pp'][growth_grade] if t['scope']=='central' else GROWTH.RULE['fields'][t['score']][growth_grade])
             if c['mode']=='project' and c['project_spec'].get('project_type')=='construction' and outcome not in SUCCESS:value=Decimal(0)
             low,high=sorted((value*lo*growth_sign,value*hi*growth_sign))
+            if c.get('growth_distribution'):
+                low,high=sorted((dependency('성장보상배분').amounts(low,len(allocated_targets))[target_index],dependency('성장보상배분').amounts(high,len(allocated_targets))[target_index]))
             node='중앙' if t['scope']=='central' else s['countries'][t['country']]['nodes'][t['node_id']]['name']
             growth.append(t['country']+' '+node+' '+t['score']+' '+GROWTH.format_score(low,change=True)+(('~'+GROWTH.format_score(high,change=True)) if low!=high else '')+'%p')
         if c['mode']=='project':
@@ -1037,7 +1041,7 @@ def change_direct(s,e,changes,deferred):
 
 
 def apply_growth(s,choice,result_grade,key,changes,deferred):
-    targets=choice['growth_targets']
+    targets=dependency('성장보상배분').targets(s,choice)
     growth_grade,growth_sign=dependency('효과선정').completion_growth(choice,result_grade)
     applicable=targets if growth_sign else []
     if choice['mode']=='project':
@@ -1048,13 +1052,17 @@ def apply_growth(s,choice,result_grade,key,changes,deferred):
     if applicable and growth_grade in SUCCESS:
         sides=GROWTH.RULE['reward_multipliers'][kind]['die']
         if sides:die=roll(s,key+':reward',sides)
-    for t in applicable:
+    for target_index,t in enumerate(applicable):
         target(s,t)
         effect=GROWTH.make_effect(choice['policy_id'],t.get('node_id'),t['score'],growth_grade,s['quarter_index'],
                                   reward_kind=kind,die_result=die,extra_burden=choice['extra_burden'])
         if growth_grade in SUCCESS:
             effect['annual_pp']=str(num(effect['annual_pp'])*economy_multiplier(choice))
         effect['annual_pp']=str(num(effect['annual_pp'])*growth_sign)
+        if choice.get('growth_distribution'):
+            pool=num(effect['annual_pp'])
+            effect['annual_pp']=str(dependency('성장보상배분').amounts(pool,len(applicable))[target_index])
+            effect['growth_distribution']={'version':1,'method':'equal','count':len(applicable),'total_annual_pp':str(pool)}
         effect['country']=t['country']
         if num(effect['annual_pp'])!=0:
             existing=[e for e in s['effects'] if (e['country'],e['node_id'],e['field'],e['source_id'])==(t['country'],t.get('node_id'),t['score'],choice['policy_id']) and e['end']>effect['start']]
