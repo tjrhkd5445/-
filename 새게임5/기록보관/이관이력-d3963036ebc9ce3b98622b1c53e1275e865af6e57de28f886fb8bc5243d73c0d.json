@@ -1,0 +1,636 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            101
+          ],
+          "applied_modifier_ids": [],
+          "automatic_modifier_ids": [],
+          "excluded": [],
+          "parts": {
+            "국무조정 역량": 0,
+            "조선 왕권": 1,
+            "조선 행정": 5,
+            "풍양조씨파": 2
+          },
+          "source_field_id": 101,
+          "total": 8
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              101
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "국무조정 역량": 0,
+              "조선 왕권": 1,
+              "조선 행정": 5,
+              "풍양조씨파": 2
+            },
+            "source_field_id": 101,
+            "total": 8
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              120
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "육군작전 역량": 0,
+              "조선 육군": 2,
+              "조선 행정": 5,
+              "풍양조씨파": 2
+            },
+            "source_field_id": 120,
+            "total": 9
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              119
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-04"
+            ],
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-04"
+            ],
+            "excluded": [],
+            "parts": {
+              "왕권파": 3,
+              "조선 상업": 4,
+              "조선 외교": 2,
+              "통상·상공업 역량": 1
+            },
+            "source_field_id": 119,
+            "total": 10
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "행정",
+                "왕권"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q15-slot-4-event-1"
+            },
+            "burden_reason": "총리와 각 부 담당자가 기존 보고 업무에서 지시 대조와 쟁점 정리에 시간을 더 들인다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "왕명 집행·상신 조정의 혼선",
+              "field_id": 101,
+              "success_name": "왕명 집행·상신 조정의 정착"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "총리와 각 부 담당자가 기존 보고 업무에서 지시 대조와 쟁점 정리에 시간을 더 들인다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 왕권 −2.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 왕권 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 왕권 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 왕권 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 왕권 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 왕권 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 왕권 (정책 방향과 재가의 효력을 실제 국무 처리에 연결하므로 중앙 왕권의 지속적 수행 능력을 높인다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "공적 정책 지시가 각 부 집행으로 이어지고 미결 국무가 국왕의 최종 판단으로 돌아오는 통치 수행 능력의 향상",
+              "nonduplication": "지시 전달과 상신 절차의 개선만 성장으로 반영한다. 인사 개입 해소 사업의 성과나 별도 정치 영향력·재정 절감은 중복 계상하지 않는다.",
+              "primary": "growth",
+              "reason": "정책 방향과 재가의 효력을 실제 국무 처리에 연결하므로 중앙 왕권의 지속적 수행 능력을 높인다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "공적 정책 지시가 각 부 집행으로 이어지고 미결 국무가 국왕의 최종 판단으로 돌아오는 통치 수행 능력의 향상",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": null,
+                "reason": "정책 방향과 재가의 효력을 실제 국무 처리에 연결하므로 중앙 왕권의 지속적 수행 능력을 높인다.",
+                "scope": "central",
+                "score": "왕권"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q15-slot-4-event-1",
+            "proposer_id": "person-00-prime-minister-1",
+            "response": {
+              "action": "국왕의 공적 정책 지시별 담당 부처와 협의 범위를 정리하고, 총리 조정으로 풀리지 않은 쟁점을 각 부 의견과 함께 재가받도록 기존 국무 보고 경로를 통일한다.",
+              "burden": "총리와 각 부 담당자가 기존 보고 업무에서 지시 대조와 쟁점 정리에 시간을 더 들인다.",
+              "observable_result": "지시별 담당 범위와 집행 사항이 구분되고, 대신 협의에서 해결되지 않은 쟁점이 국왕의 판단 대상으로 모인다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 각 부에 내리신 공적 정책 지시의 뜻과 담당 범위를 제가 모아 확인하겠습니다. 대신들의 협의로 정할 집행 사항은 맡겨 두되, 지시의 뜻이 갈리거나 부처의 권한이 겹쳐 결론을 내리지 못한 사안은 서로의 의견을 함께 갖추어 전하께 올리게 하시옵소서.",
+            "title": "왕명과 미결 쟁점을 총리 경유로 정리"
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "육군",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q15-slot-4-event-2"
+            },
+            "burden_reason": "육군 지휘 담당자가 기존 군무 보고에 명령 범위 대조와 미결 쟁점 구분 업무를 더 맡는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "군령 범위·미결 보고의 혼선",
+              "field_id": 120,
+              "success_name": "군령 범위·미결 보고의 정착"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "육군 지휘 담당자가 기존 군무 보고에 명령 범위 대조와 미결 쟁점 구분 업무를 더 맡는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 육군 −2.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 육군 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 육군 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 육군 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 육군 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 육군 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 육군 (현장 지휘의 전문적 판단 범위를 보존하면서 재가가 필요한 쟁점만 상신하므로 육군의 명령 집행 능력에 직접 기여한다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "군무 지시의 해석과 집행 책임, 미결 명령의 보고가 연결되어 육군의 지휘 수행 능력이 향상됨",
+              "nonduplication": "군령 처리 능력의 성장만 반영하며 병력·무기 확보, 신규 작전, 왕권 성장이나 인사 개입 해소 성과를 함께 지급하지 않는다.",
+              "primary": "growth",
+              "reason": "현장 지휘의 전문적 판단 범위를 보존하면서 재가가 필요한 쟁점만 상신하므로 육군의 명령 집행 능력에 직접 기여한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "군무 지시의 해석과 집행 책임, 미결 명령의 보고가 연결되어 육군의 지휘 수행 능력이 향상됨",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": null,
+                "reason": "현장 지휘의 전문적 판단 범위를 보존하면서 재가가 필요한 쟁점만 상신하므로 육군의 명령 집행 능력에 직접 기여한다.",
+                "scope": "central",
+                "score": "육군"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q15-slot-4-event-2",
+            "proposer_id": "person-17-army-chief-20",
+            "response": {
+              "action": "공적 정책 지시 중 군무 사항은 기존 지휘 계통에서 명령의 목적과 집행 범위를 대조하고, 범위 초과 또는 부처 간 미결 쟁점은 군부대신을 거쳐 총리에게 모아 국왕에게 보고한다.",
+              "burden": "육군 지휘 담당자가 기존 군무 보고에 명령 범위 대조와 미결 쟁점 구분 업무를 더 맡는다.",
+              "observable_result": "현장 지휘자가 처리할 군무와 상급 재가가 필요한 명령 쟁점이 나뉘어, 기존 지휘 계통의 보고와 집행이 이어진다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 군사에 관한 지시는 군부의 지휘 계통을 따라 뜻과 집행 범위를 확인하게 하시옵소서. 정해진 범위의 배치와 지휘는 군무 담당자가 책임지고, 명령의 범위를 넘거나 다른 부와 엇갈리는 사안은 군부대신을 거쳐 총리에게 쟁점을 모아 재가를 청하게 하겠습니다.",
+            "title": "군령의 집행 범위와 상신 경계를 우선 명시"
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "상업",
+                "외교"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q15-slot-4-event-3"
+            },
+            "burden_reason": "상공회의소와 외무부 담당자가 기존 업무에 통상 질의의 사실관계 확인과 답변 범위 정리를 더 맡는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "통상 질의·외교 상신의 혼선",
+              "field_id": 119,
+              "success_name": "통상 질의·외교 상신의 정착"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "상공회의소와 외무부 담당자가 기존 업무에 통상 질의의 사실관계 확인과 답변 범위 정리를 더 맡는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 외교 −2.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 외교 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 외교 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 외교 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 외교 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 외교 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 외교 (상인의 거래 정보를 근거로 대외 답변의 소관과 상신 범위를 가려 외교 당국의 일관된 판단 능력을 높인다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "상업 현장의 대외 질의를 외교 담당자의 판단과 국왕 재가에 연결하는 외교 업무 수행 능력의 향상",
+              "nonduplication": "기존 국내 보고 경로의 외교 처리 능력만 성장으로 반영한다. 새로운 외국 접촉·수교·조약·교역 허가·외국 태도 개선이나 현금 수입을 생성하지 않는다.",
+              "primary": "growth",
+              "reason": "상인의 거래 정보를 근거로 대외 답변의 소관과 상신 범위를 가려 외교 당국의 일관된 판단 능력을 높인다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "상업 현장의 대외 질의를 외교 담당자의 판단과 국왕 재가에 연결하는 외교 업무 수행 능력의 향상",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": null,
+                "reason": "상인의 거래 정보를 근거로 대외 답변의 소관과 상신 범위를 가려 외교 당국의 일관된 판단 능력을 높인다.",
+                "scope": "central",
+                "score": "외교"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q15-slot-4-event-3",
+            "proposer_id": "person-16-chamber-commerce-chair-19",
+            "response": {
+              "action": "상공회의소가 상인들의 대외 거래 관련 질의와 현장 사정을 취합하여 기존 외무부 보고 경로로 보내고, 외무부 소관의 답변 범위와 부처 간 미결 사안을 구분하여 총리 경유로 재가를 청한다.",
+              "burden": "상공회의소와 외무부 담당자가 기존 업무에 통상 질의의 사실관계 확인과 답변 범위 정리를 더 맡는다.",
+              "observable_result": "상인의 거래상 질의가 외무부의 담당 사안으로 정리되고, 권한을 넘는 대외 답변과 미결 쟁점이 지정된 경로로 국왕에게 보고된다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 대외 거래에 얽힌 물음은 상인들의 실제 사정을 먼저 모아 외무부가 답할 일과 재가를 청할 일을 가르게 하시옵소서. 상공회의소가 거래상의 쟁점을 정리하여 외무대신께 보내고, 다른 부와 뜻을 모으지 못한 대외 답변은 총리의 조정을 거쳐 전하께 올리도록 하겠습니다.",
+            "title": "상인의 통상 질의를 외교 보고로 연결"
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_target": "왕권",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "beeb92716289f2eb7f8b32872dca7ce903e842feb68dd4726017c80f6739234d",
+        "effect_selection_version": 1,
+        "field_ids": [
+          101,
+          120,
+          119
+        ],
+        "generation_version": 2,
+        "id": "q15-slot-4-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "4e073dc800c63ad06e77a40b9215d053387d22bab950edbfbf6c974bd07777d2",
+        "person_field_version": 2,
+        "quarter": 15,
+        "reporter_id": "person-00-prime-minister-1",
+        "response_allocation_audit": [
+          {
+            "count_before": 0,
+            "eligible_scores": [
+              "외교",
+              "육군",
+              "해군"
+            ],
+            "field_id": 120,
+            "least_used_scores": [
+              "육군"
+            ],
+            "number": 2,
+            "score": "육군"
+          },
+          {
+            "count_before": 1,
+            "eligible_scores": [
+              "외교",
+              "해군"
+            ],
+            "field_id": 119,
+            "least_used_scores": [
+              "외교",
+              "해군"
+            ],
+            "number": 3,
+            "score": "외교"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "육군",
+          "외교"
+        ],
+        "result_speech": {
+          "대성공": "전하, 지시의 전달과 쟁점의 상신이 이어지고 담당자의 책임도 분명해져 국무 처리가 한결 충실해졌습니다.",
+          "대실패": "전하, 협의와 보고의 경계를 제대로 정리하지 못하여 담당자들이 판단을 미루는 부담이 커졌습니다.",
+          "성공": "전하, 담당자가 처리할 일과 다시 재가를 청할 일을 구분하여 정책 지시를 이어 갈 길을 마련하였습니다.",
+          "실패": "전하, 보고 경로를 손보았으나 미결 사안을 가르는 기준이 충분히 자리 잡지 못하였습니다.",
+          "초성공": "전하, 정책의 뜻과 담당 범위, 미결 쟁점의 보고가 서로 맞물려 후속 사안에도 적용할 처리 경험을 쌓았습니다.",
+          "초실패": "전하, 지시의 뜻과 재가를 청할 범위를 가르는 데 크게 어긋나 국무 처리에 혼선을 더하였습니다. 맡은 업무의 책임부터 다시 바로잡아야 하겠습니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "국왕 아래 총리대신과 8부가 있는 현행 정부의 공적 국무 처리에 관한 사안이다. 총리는 부처 간 협의를 조정하고 각 부 대신은 소관 정책을 집행하는 기존 직책을 바탕으로, 국왕의 정책 지시가 담당 부처에 전달되는 경로와 대신 협의로 해결되지 않은 쟁점의 상신 경계를 구체화하려 한다. 한도연은 총리의 조정권과 대신들의 국정 참여를 중시한다.",
+          "fact_status": "확인된 기반은 현행 정부 편제와 한도연의 국무 조정 역할이다. 이번 보고는 공적 정책 지시와 미결 국무의 처리 절차를 명료하게 정해 달라는 요청이며, 특정 대신의 고의 지연이나 지시 위반이 적발되었다는 보고는 아니다. 부처별 이견이나 실제 처리 지연의 규모는 확정하지 않는다.",
+          "problem": "전하께서 내리시는 공적 정책 지시를 각 부의 집행으로 잇고, 대신 사이에서 결론을 내리지 못한 사안을 다시 전하께 올리는 길을 분명히 정할 때입니다. 총리가 협의할 범위와 재가를 청할 시점이 흐리면, 같은 지시를 두고도 대신들이 서로 다른 범위까지 결정하려 할 수 있습니다. 전하의 뜻을 분명히 받들면서도 각 부가 책임 있게 의견을 낼 수 있도록 국무의 보고·조정 절차를 정해 주시옵소서.",
+          "stakeholders": [
+            {
+              "action": "기존 총리 직무에 근거하여 지시 전달과 미결 국무 보고 절차를 정할 필요를 국왕에게 보고한다.",
+              "actor": "한도연 총리대신",
+              "demand": "국왕의 공적 정책 지시를 받아 부처 간 협의를 주재할 범위와 합의되지 않은 사안을 상신할 시점을 명시해 달라는 요구",
+              "interest": "총리의 국무 조정권과 대신들의 실질적인 정책 참여를 지키면서 국왕의 재가를 일관되게 집행하는 것"
+            },
+            {
+              "action": "총리의 국무 조정 과정에서 소관 범위와 부처 간 협의가 필요한 쟁점을 제시한다.",
+              "actor": "각 부 대신",
+              "demand": "정책 지시의 소관 부처와 협의 대상, 대신 협의에서 해결되지 않을 때 재가를 청하는 경로를 밝혀 달라는 실무상 요구",
+              "interest": "소관 업무의 책임과 전문적 의견을 유지하며 다른 부처와 연관된 지시의 집행 범위를 분명히 아는 것"
+            }
+          ],
+          "stakes": "국왕이 주요 정책의 방향과 최종 판단을 실제 국무에 관철할 수 있는지, 총리의 협의·조정이 어떤 지점에서 국왕의 결정을 구하는지에 관한 문제다. 지시의 전달과 미결 사안의 상신 범위가 분명해지면 재가의 효력과 집행 책임을 함께 세울 수 있으나, 절차를 정하는 방식에 따라 총리와 각 부 대신의 정책 참여 범위도 달라진다."
+        },
+        "situation_hash": "376b780160f7b7bc2b6e2ea8abc2b6002f497a594178104d6389fbb8949be066",
+        "slot_id": "q15-slot-4",
+        "speech": "전하께서 내리시는 공적 정책 지시를 각 부의 집행으로 잇고, 대신 사이에서 결론을 내리지 못한 사안을 다시 전하께 올리는 길을 분명히 정할 때입니다. 총리가 협의할 범위와 재가를 청할 시점이 흐리면, 같은 지시를 두고도 대신들이 서로 다른 범위까지 결정하려 할 수 있습니다. 전하의 뜻을 분명히 받들면서도 각 부가 책임 있게 의견을 낼 수 있도록 국무의 보고·조정 절차를 정해 주시옵소서.",
+        "stakeholder_review": [
+          {
+            "action": "기존 총리 직무에 근거하여 지시 전달과 미결 국무 보고 절차를 정할 필요를 국왕에게 보고한다.",
+            "actor": "한도연 총리대신",
+            "demand": "국왕의 공적 정책 지시를 받아 부처 간 협의를 주재할 범위와 합의되지 않은 사안을 상신할 시점을 명시해 달라는 요구",
+            "interest": "총리의 국무 조정권과 대신들의 실질적인 정책 참여를 지키면서 국왕의 재가를 일관되게 집행하는 것"
+          },
+          {
+            "action": "총리의 국무 조정 과정에서 소관 범위와 부처 간 협의가 필요한 쟁점을 제시한다.",
+            "actor": "각 부 대신",
+            "demand": "정책 지시의 소관 부처와 협의 대상, 대신 협의에서 해결되지 않을 때 재가를 청하는 경로를 밝혀 달라는 실무상 요구",
+            "interest": "소관 업무의 책임과 전문적 의견을 유지하며 다른 부처와 연관된 지시의 집행 범위를 분명히 아는 것"
+          }
+        ],
+        "status": "published",
+        "title": "중앙 · 왕명 전달과 미결 국무의 상신 경로",
+        "type": "policy_competition",
+        "type_reason": "같은 공적 정책 지시·미결 사안 처리 문제에 대하여 총리의 통합 조정, 군령의 전문 처리, 통상 질의의 외교 보고를 우선하는 세 정책이 경쟁한다. 고의적인 방해자나 외부 대항자는 설정하지 않는다.",
+        "type_validation_version": 2
+      },
+      "event_id": "q15-slot-4-event",
+      "player_text": "중2: 1 왕권보정 궁정·의례·왕실사무역량.",
+      "quarter": 15,
+      "reason": "명시 요청한 선택안·추가 역량을 검토"
+    }
+  ]
+}

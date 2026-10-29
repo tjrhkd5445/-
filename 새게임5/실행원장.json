@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 393,
+  "revision": 402,
   "quarter_index": 15,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "123.636120",
         "외교": "164.848160",
         "공군": "0",
-        "왕권": "131.636120"
+        "왕권": "134.636120"
       }
     },
     "일본": {
@@ -2413,7 +2413,7 @@
     }
   ],
   "aviation_introduced": false,
-  "royal_used": false,
+  "royal_used": true,
   "effects": [
     {
       "source_id": "1836q1-한성-14-1",
@@ -2943,6 +2943,36 @@
       "annual_pp": "0.857500",
       "start": 15,
       "end": 55,
+      "country": "조선"
+    },
+    {
+      "source_id": "q15-slot-1-event-3",
+      "node_id": "joseon-node-09",
+      "field": "기술",
+      "scope": "node",
+      "annual_pp": "1.642500",
+      "start": 16,
+      "end": 56,
+      "country": "조선"
+    },
+    {
+      "source_id": "q15-slot-3-event-1",
+      "node_id": "joseon-node-01",
+      "field": "교육",
+      "scope": "node",
+      "annual_pp": "0.375000",
+      "start": 16,
+      "end": 56,
+      "country": "조선"
+    },
+    {
+      "source_id": "q15-slot-4-event-1",
+      "node_id": null,
+      "field": "왕권",
+      "scope": "central",
+      "annual_pp": "0.375000",
+      "start": 16,
+      "end": 56,
       "country": "조선"
     }
   ],
@@ -4029,7 +4059,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q15-slot-1-event-3"
+            "policy_id": "q15-slot-1-event-3",
+            "capacity_reviews": [
+              {
+                "field_id": 106,
+                "request_id": "q15-slot-1-event-choice-3-capacity-106",
+                "applies": true,
+                "reason": "연락 담당자에게 포장·대조 요령을 교육하고 교대 실습으로 익히게 한다."
+              },
+              {
+                "field_id": 140,
+                "request_id": "q15-slot-1-event-choice-3-capacity-140",
+                "applies": true,
+                "reason": "구휼 요청을 접수·연결할 대상과 인계 내용을 구휼 실무에 맞게 확인한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -4146,7 +4190,8 @@
             "targets": [
               "조선 함경도 기술 (기존 문서 재료의 포장·취급과 상호 대조 기술을 직접 익혀 반복 활용하는 능력이 높아진다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "함: 3 교육·인력양성역량으로 교육 구휼·사회보장역량."
         }
       ],
       "type": "policy_competition",
@@ -4276,7 +4321,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 15,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -4322,15 +4367,19 @@
             "조선 기술": 2,
             "조선 교통·통신": 4,
             "왕권파": 3,
-            "통신운영 역량": 0
+            "통신운영 역량": 0,
+            "교육·인력양성 역량": 2,
+            "구휼·사회보장 역량": 1
           },
           "excluded": [],
-          "total": 9,
+          "total": 12,
           "source_field_id": 131,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
-            131
+            106,
+            131,
+            140
           ]
         }
       },
@@ -4355,7 +4404,7 @@
           140
         ]
       },
-      "disclosure_hash": "8c6953bd185cf30658b39aaf2e661f5f29b58bf1a9d2619f6b1121fb6e3bf5ff"
+      "disclosure_hash": "5256eabf7eacb10b795bf42916fdc36afa3a4b6056e89c32ffe3a84eec1a21e3"
     },
     "q15-slot-2-event": {
       "id": "q15-slot-2-event",
@@ -4541,7 +4590,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q15-slot-2-event-2"
+            "policy_id": "q15-slot-2-event-2",
+            "capacity_reviews": [
+              {
+                "field_id": 118,
+                "request_id": "q15-slot-2-event-choice-2-capacity-118",
+                "applies": true,
+                "reason": "상점과 거래 당사자의 의견과 설명을 받아 주문값·지급액 기록을 대조한다."
+              },
+              {
+                "field_id": 119,
+                "request_id": "q15-slot-2-event-choice-2-capacity-119",
+                "applies": true,
+                "reason": "주문 조건과 거래 가격의 근거를 통상·상공업 실무에 맞게 대조한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -4658,7 +4721,8 @@
             "targets": [
               "조선 한성 재정 (주문값과 지급액을 구별해 기존 부과 기준을 정확히 적용하는 재정 관리의 개선이 직접 결과다. 세율이나 부과 대상을 새로 만들지 않는다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "한: 2 주민협의역량으로 대조. 통상·상공업역량."
         },
         {
           "number": 3,
@@ -4930,7 +4994,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 15,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -4960,14 +5024,18 @@
             "조선 상업": 4,
             "조선 재정": 3,
             "왕권파": 3,
-            "장시·소상공업 역량": 0
+            "장시·소상공업 역량": 0,
+            "주민협의 역량": 2,
+            "통상·상공업 역량": 1
           },
           "excluded": [],
-          "total": 10,
+          "total": 13,
           "source_field_id": 135,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
+            118,
+            119,
             135
           ]
         },
@@ -5009,7 +5077,7 @@
           119
         ]
       },
-      "disclosure_hash": "42d24dc9423f2050d764655c4f01419375f2ab75cbfbff639cf3b84d107e36a5"
+      "disclosure_hash": "9ec04ef76e56622f76a7ba26221a1ca91f3f614f7a49ba7cf478df67db5abca3"
     },
     "q15-slot-3-event": {
       "id": "q15-slot-3-event",
@@ -5168,7 +5236,8 @@
             ]
           },
           "economy_multiplier": "1.00",
-          "base_cash_cost": "0"
+          "base_cash_cost": "0",
+          "player_execution_instructions": "중1: 1"
         },
         {
           "number": 2,
@@ -5554,7 +5623,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 15,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -5637,7 +5706,7 @@
           106
         ]
       },
-      "disclosure_hash": "f1096782cebcb6c5751f5f9c26c4199b0df053522b15763cdbd33772e5023911",
+      "disclosure_hash": "7da7ee30f6a66c4ad1ec374afa4fb2bf35e4837bbda7f999dce0eb70d7af2489",
       "player_approved_deficit_revision": true,
       "core_effect_override_reason": "사용자 명시 승인: 적자 상태 유료 시설안을 무료 기존 교육 개선안으로 교체. 재추첨 없음."
     },
@@ -5681,7 +5750,15 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q15-slot-4-event-1"
+            "policy_id": "q15-slot-4-event-1",
+            "capacity_reviews": [
+              {
+                "field_id": 109,
+                "request_id": "q15-slot-4-event-choice-1-capacity-109",
+                "applies": true,
+                "reason": "국왕의 공적 정책 지시 전달과 미결 국무의 재가 상신 절차를 지원한다. 사적 왕실 재정이나 보호파일을 참조하지 않는다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -5798,7 +5875,8 @@
             "targets": [
               "조선 중앙 왕권 (정책 방향과 재가의 효력을 실제 국무 처리에 연결하므로 중앙 왕권의 지속적 수행 능력을 높인다.)"
             ]
-          }
+          },
+          "player_execution_instructions": "중2: 1 왕권보정 궁정·의례·왕실사무역량."
         },
         {
           "number": 2,
@@ -6190,7 +6268,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 15,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -6200,15 +6278,17 @@
             "조선 행정": 5,
             "조선 왕권": 1,
             "풍양조씨파": 2,
-            "국무조정 역량": 0
+            "국무조정 역량": 0,
+            "궁정·의례·왕실사무 역량": 1
           },
           "excluded": [],
-          "total": 8,
+          "total": 9,
           "source_field_id": 101,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
-            101
+            101,
+            109
           ]
         },
         "2": {
@@ -6265,7 +6345,7 @@
           101
         ]
       },
-      "disclosure_hash": "beeb92716289f2eb7f8b32872dca7ce903e842feb68dd4726017c80f6739234d"
+      "disclosure_hash": "18b3e263d317e53f7f33e9987037d60ec186b583a3b0ee9749e59f3ecb66d4b9"
     },
     "uk-treaty-ratification-reconsideration": {
       "id": "uk-treaty-ratification-reconsideration",
@@ -13821,7 +13901,68 @@
     }
   },
   "growth_audit": [],
-  "opportunities": [],
+  "opportunities": [
+    {
+      "opportunity_id": "q15-slot-1-event:immediate",
+      "quarter": 15,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "reason": "기존 문서 재료의 포장·취급과 상호 대조 기술을 직접 익혀 반복 활용하는 능력이 높아진다.",
+          "scope": "node",
+          "node_id": "joseon-node-09",
+          "score": "기술"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q15-slot-2-event:immediate",
+      "quarter": 15,
+      "grade": "실패",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-01",
+          "score": "상업",
+          "reason": "직접 바뀌는 것은 한성 시장의 주문 수락과 인도·지급 약정 운영으로, 상업 성장에 해당한다."
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q15-slot-3-event:immediate",
+      "quarter": 15,
+      "grade": "성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-01",
+          "score": "교육",
+          "reason": "기존 교재·실습 사례의 대조와 교습 내용 보완"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q15-slot-4-event:immediate",
+      "quarter": 15,
+      "grade": "성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "reason": "정책 방향과 재가의 효력을 실제 국무 처리에 연결하므로 중앙 왕권의 지속적 수행 능력을 높인다.",
+          "scope": "central",
+          "node_id": null,
+          "score": "왕권"
+        }
+      ]
+    }
+  ],
   "offered_opportunities": [
     {
       "event_id": "q15-slot-1-event",
@@ -13992,6 +14133,62 @@
           "reason": "조약의 비준·시행 문안과 교섭 절차 정비"
         }
       ]
+    },
+    {
+      "event_id": "q15-slot-1-event",
+      "quarter": 15,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "reason": "기존 문서 재료의 포장·취급과 상호 대조 기술을 직접 익혀 반복 활용하는 능력이 높아진다.",
+          "scope": "node",
+          "node_id": "joseon-node-09",
+          "score": "기술"
+        }
+      ]
+    },
+    {
+      "event_id": "q15-slot-2-event",
+      "quarter": 15,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "reason": "주문값과 지급액을 구별해 기존 부과 기준을 정확히 적용하는 재정 관리의 개선이 직접 결과다. 세율이나 부과 대상을 새로 만들지 않는다.",
+          "scope": "node",
+          "node_id": "joseon-node-01",
+          "score": "재정"
+        }
+      ]
+    },
+    {
+      "event_id": "q15-slot-3-event",
+      "quarter": 15,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-01",
+          "score": "교육",
+          "reason": "기존 교재·실습 사례의 대조와 교습 내용 보완"
+        }
+      ]
+    },
+    {
+      "event_id": "q15-slot-4-event",
+      "quarter": 15,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "reason": "정책 방향과 재가의 효력을 실제 국무 처리에 연결하므로 중앙 왕권의 지속적 수행 능력을 높인다.",
+          "scope": "central",
+          "node_id": null,
+          "score": "왕권"
+        }
+      ]
     }
   ],
   "draws": {
@@ -14042,6 +14239,30 @@
     "russia-treaty-ratification:choice:1": {
       "sides": 10,
       "value": 6
+    },
+    "q15-slot-1-event:choice:3": {
+      "sides": 10,
+      "value": 9
+    },
+    "q15-slot-1-event:choice:1": {
+      "sides": 10,
+      "value": 5
+    },
+    "q15-slot-2-event:choice:2": {
+      "sides": 10,
+      "value": 8
+    },
+    "q15-slot-2-event:choice:1": {
+      "sides": 10,
+      "value": 9
+    },
+    "q15-slot-3-event:choice:1": {
+      "sides": 10,
+      "value": 9
+    },
+    "q15-slot-4-event:choice:1": {
+      "sides": 10,
+      "value": 7
     }
   },
   "transactions": [
@@ -14194,6 +14415,51 @@
       "id": "resolve:russia-treaty-ratification",
       "quarter": 15,
       "revision": 393
+    },
+    {
+      "id": "revalidate-capacity:q15-slot-1-event",
+      "quarter": 15,
+      "revision": 394
+    },
+    {
+      "id": "resolve:q15-slot-1-event",
+      "quarter": 15,
+      "revision": 395
+    },
+    {
+      "id": "revalidate-capacity:q15-slot-2-event",
+      "quarter": 15,
+      "revision": 396
+    },
+    {
+      "id": "resolve:q15-slot-2-event",
+      "quarter": 15,
+      "revision": 397
+    },
+    {
+      "id": "revalidate-capacity:q15-slot-3-event",
+      "quarter": 15,
+      "revision": 398
+    },
+    {
+      "id": "resolve:q15-slot-3-event",
+      "quarter": 15,
+      "revision": 399
+    },
+    {
+      "id": "revalidate-capacity:q15-slot-4-event",
+      "quarter": 15,
+      "revision": 400
+    },
+    {
+      "id": "resolve:q15-slot-4-event",
+      "quarter": 15,
+      "revision": 401
+    },
+    {
+      "id": "reserve:russia-treaty-ratification-reconsideration",
+      "quarter": 15,
+      "revision": 402
     }
   ],
   "settlements": [],
@@ -14415,6 +14681,310 @@
         "registration_timing": "역할극 종료 후 사용자 승인 사후 평가. 기준DC18·총조정−2를 주사위 전에 확정·공개.",
         "previous_narrative_hash": "4cdea0ea39a3a3dd1356d54b1d1c124564cc02ccb439fb86f76f747b0a984bf4"
       }
+    },
+    {
+      "id": "q15-slot-1-event",
+      "kind": "event",
+      "quarter": 15,
+      "reporter_id": "person-40-princess-lee-myeonghui-41",
+      "title": "함경도 · 함경도 겨울 구휼의 손길",
+      "speech": "전하, 현지의 호응으로 방책이 여러 마을에서 안정되게 쓰이고 있사옵니다.",
+      "choice": 3,
+      "adopted": 3,
+      "grade": "대성공",
+      "player_die": 9,
+      "player_bonus": 12,
+      "player_final": 21,
+      "adjustment": 0,
+      "judgment_mode": "baseline_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": 1,
+        "die": 5,
+        "bonus": 10,
+        "final": 15
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": 5,
+          "bonus": 10,
+          "final": 15
+        }
+      ],
+      "opponent_name": "이명희",
+      "margin": 6,
+      "bonuses": {
+        "parts": {
+          "조선 기술": 2,
+          "조선 교통·통신": 4,
+          "왕권파": 3,
+          "통신운영 역량": 0,
+          "교육·인력양성 역량": 2,
+          "구휼·사회보장 역량": 1
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": 131,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          106,
+          131,
+          140
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 보건": 1,
+          "조선 행정": 5,
+          "왕권파": 3,
+          "구휼·사회보장 역량": 1
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": 140,
+        "automatic_modifier_ids": [
+          "1836q4-event-2:component"
+        ],
+        "applied_modifier_ids": [
+          "1836q4-event-2:component"
+        ],
+        "applied_capacity_field_ids": [
+          140
+        ]
+      },
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-0.11442778943391630092925816657208251953",
+      "cash_after": "-0.11442778943391630092925816657208251953",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 함경도 기술 연성장 보정",
+          "annual_pp": "1.642500",
+          "start": 16,
+          "end": 56,
+          "reward_die": null
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "131.636120",
+          "after": "133.636120"
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "q15-slot-2-event",
+      "kind": "event",
+      "quarter": 15,
+      "reporter_id": "person-16-chamber-commerce-chair-19",
+      "title": "한성 · 한성 국내 주문의 인도와 판매 조건",
+      "speech": "전하, 일부에서 조건을 확인하였으나 기존 관행과 맞추지 못하여 정한 방식이 충분히 자리 잡지 못하였사옵니다.",
+      "choice": 2,
+      "adopted": 1,
+      "grade": "실패",
+      "player_die": 8,
+      "player_bonus": 13,
+      "player_final": 21,
+      "adjustment": 0,
+      "judgment_mode": "baseline_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": 1,
+        "die": 9,
+        "bonus": 13,
+        "final": 22
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": 9,
+          "bonus": 13,
+          "final": 22
+        }
+      ],
+      "opponent_name": "박진아",
+      "margin": -1,
+      "bonuses": {
+        "parts": {
+          "조선 상업": 4,
+          "조선 재정": 3,
+          "왕권파": 3,
+          "장시·소상공업 역량": 0,
+          "주민협의 역량": 2,
+          "통상·상공업 역량": 1
+        },
+        "excluded": [],
+        "total": 13,
+        "source_field_id": 135,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          118,
+          119,
+          135
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 상업": 4,
+          "조선 행정": 5,
+          "왕권파": 3,
+          "통상·상공업 역량": 1
+        },
+        "excluded": [],
+        "total": 13,
+        "source_field_id": 119,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-04"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-04"
+        ],
+        "applied_capacity_field_ids": [
+          119
+        ]
+      },
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-0.11442778943391630092925816657208251953",
+      "cash_after": "-0.11442778943391630092925816657208251953",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "직접 선택안 대항 패배 왕권",
+          "before": "133.636120",
+          "after": "132.636120"
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "q15-slot-3-event",
+      "kind": "event",
+      "quarter": 15,
+      "reporter_id": "person-05-education-minister-6",
+      "title": "중앙 · 한성대학당의 기존 교재·실습 사례 활용",
+      "speech": "전하, 정한 범위 안에서 교습 여건을 개선하는 일을 추진하였사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "성공",
+      "player_die": 9,
+      "player_bonus": 11,
+      "player_final": 20,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": 17,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 3,
+      "bonuses": {
+        "parts": {
+          "조선 교육": 2,
+          "조선 행정": 5,
+          "풍양조씨파": 2,
+          "교육·인력양성 역량": 2
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": 106,
+        "automatic_modifier_ids": [
+          "facility:한성대학당",
+          "joseon1836-modifier-03"
+        ],
+        "applied_modifier_ids": [
+          "facility:한성대학당",
+          "joseon1836-modifier-03"
+        ],
+        "applied_capacity_field_ids": [
+          106
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-0.11442778943391630092925816657208251953",
+      "cash_after": "-0.11442778943391630092925816657208251953",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 한성 교육 연성장 보정",
+          "annual_pp": "0.375000",
+          "start": 16,
+          "end": 56,
+          "reward_die": null
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "132.636120",
+          "after": "133.636120"
+        }
+      ],
+      "deferred": []
+    },
+    {
+      "id": "q15-slot-4-event",
+      "kind": "event",
+      "quarter": 15,
+      "reporter_id": "person-00-prime-minister-1",
+      "title": "중앙 · 왕명 전달과 미결 국무의 상신 경로",
+      "speech": "전하, 담당자가 처리할 일과 다시 재가를 청할 일을 구분하여 정책 지시를 이어 갈 길을 마련하였습니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "성공",
+      "player_die": 7,
+      "player_bonus": 10,
+      "player_final": 17,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": 17,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 0,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 왕권": 1,
+          "풍양조씨파": 2,
+          "국무조정 역량": 0,
+          "궁정·의례·왕실사무 역량": 1,
+          "왕권보정": 1
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": 101,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          101,
+          109
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-0.11442778943391630092925816657208251953",
+      "cash_after": "-0.11442778943391630092925816657208251953",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 중앙 왕권 연성장 보정",
+          "annual_pp": "0.375000",
+          "start": 16,
+          "end": 56,
+          "reward_die": null
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "133.636120",
+          "after": "134.636120"
+        }
+      ],
+      "deferred": []
     }
   ],
   "quarter_opening": {
@@ -15660,6 +16230,23 @@
       "status": "scheduled",
       "requested_at": 14,
       "source": "player_request"
+    },
+    {
+      "id": "russia-treaty-ratification-reconsideration",
+      "quarter": 16,
+      "node_id": null,
+      "title": "자유행동 · 러시아와 수교·통상조약 비준 재논의",
+      "field_ids": [
+        104,
+        125,
+        119
+      ],
+      "player_text": "다음 자유행동 사건에 러시아와 수교통상조약 비준 재논의를 자유행동사건으로 추가해줘",
+      "status": "queued",
+      "requested_at": 15,
+      "source": "player_request",
+      "free_action": true,
+      "choices": []
     }
   ],
   "completion_rule_version": 1,
@@ -17291,7 +17878,48 @@
     }
   },
   "held_events": [],
-  "capacity_requests": [],
+  "capacity_requests": [
+    {
+      "id": "q15-slot-1-event-choice-3-capacity-106",
+      "policy_id": "q15-slot-1-event-3",
+      "country": "조선",
+      "field_id": 106,
+      "player_text": "함: 3 교육·인력양성역량으로 교육 구휼·사회보장역량.",
+      "quarter": 15
+    },
+    {
+      "id": "q15-slot-1-event-choice-3-capacity-140",
+      "policy_id": "q15-slot-1-event-3",
+      "country": "조선",
+      "field_id": 140,
+      "player_text": "함: 3 교육·인력양성역량으로 교육 구휼·사회보장역량.",
+      "quarter": 15
+    },
+    {
+      "id": "q15-slot-2-event-choice-2-capacity-118",
+      "policy_id": "q15-slot-2-event-2",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "한: 2 주민협의역량으로 대조. 통상·상공업역량.",
+      "quarter": 15
+    },
+    {
+      "id": "q15-slot-2-event-choice-2-capacity-119",
+      "policy_id": "q15-slot-2-event-2",
+      "country": "조선",
+      "field_id": 119,
+      "player_text": "한: 2 주민협의역량으로 대조. 통상·상공업역량.",
+      "quarter": 15
+    },
+    {
+      "id": "q15-slot-4-event-choice-1-capacity-109",
+      "policy_id": "q15-slot-4-event-1",
+      "country": "조선",
+      "field_id": 109,
+      "player_text": "중2: 1 왕권보정 궁정·의례·왕실사무역량.",
+      "quarter": 15
+    }
+  ],
   "opportunity_counts": {
     "joseon-node-01|민심": {
       "offered": 9,
@@ -30201,5 +30829,11 @@
       "registration_timing": "역할극 종료 후 사용자 승인 사후 평가. 기준DC18·총조정−2를 주사위 전에 확정·공개.",
       "previous_narrative_hash": "4cdea0ea39a3a3dd1356d54b1d1c124564cc02ccb439fb86f76f747b0a984bf4"
     }
-  }
+  },
+  "report_result_ids": [
+    "q15-slot-1-event",
+    "q15-slot-2-event",
+    "q15-slot-3-event",
+    "q15-slot-4-event"
+  ]
 }

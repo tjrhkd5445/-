@@ -1,0 +1,664 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            119
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-04"
+          ],
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-04"
+          ],
+          "excluded": [],
+          "parts": {
+            "왕권파": 3,
+            "조선 상업": 4,
+            "조선 행정": 5,
+            "통상·상공업 역량": 1
+          },
+          "source_field_id": 119,
+          "total": 13
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              119
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-04"
+            ],
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-04"
+            ],
+            "excluded": [],
+            "parts": {
+              "왕권파": 3,
+              "조선 상업": 4,
+              "조선 행정": 5,
+              "통상·상공업 역량": 1
+            },
+            "source_field_id": 119,
+            "total": 13
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              135
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "왕권파": 3,
+              "장시·소상공업 역량": 0,
+              "조선 상업": 4,
+              "조선 재정": 3
+            },
+            "source_field_id": 135,
+            "total": 10
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              113
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "재판·권리구제 역량": 0,
+              "조선 민심": 4,
+              "조선 행정": 5,
+              "풍양조씨파": 2
+            },
+            "source_field_id": 113,
+            "total": 11
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "상업",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q15-slot-2-event-1"
+            },
+            "burden_reason": "상인과 구매자가 주문마다 조건을 맞추고 변경 사항을 재확인하는 수고를 부담한다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "주문조건 확인 혼선",
+              "field_id": 119,
+              "success_name": "주문조건 합의 정착"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "상인과 구매자가 주문마다 조건을 맞추고 변경 사항을 재확인하는 수고를 부담한다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 상업 −1.97%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 상업 −0.49%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 상업 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 상업 +0.37%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 상업 +1.48%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 상업 +2.59%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 상업 (직접 바뀌는 것은 한성 시장의 주문 수락과 인도·지급 약정 운영으로, 상업 성장에 해당한다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "한성의 국내 주문 조건 확인과 거래 합의의 일관성 향상",
+              "nonduplication": "재정 수입이나 분쟁 접수 성과를 별도 보상으로 중복 계산하지 않는다.",
+              "primary": "growth",
+              "reason": "직접 바뀌는 것은 한성 시장의 주문 수락과 인도·지급 약정 운영으로, 상업 성장에 해당한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "한성 국내 주문의 조건 비교와 거래 합의가 수월해져 상업 운영의 신뢰성을 높인다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "직접 바뀌는 것은 한성 시장의 주문 수락과 인도·지급 약정 운영으로, 상업 성장에 해당한다.",
+                "scope": "node",
+                "score": "상업"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q15-slot-2-event-1",
+            "proposer_id": "person-16-chamber-commerce-chair-19",
+            "response": {
+              "action": "기존 상인들이 주문을 받을 때 인도·판매 조건을 항목별로 함께 확인하고, 기존 거래 기록에 합의 내용과 변경 내용을 남긴다.",
+              "burden": "상인과 구매자가 주문마다 조건을 맞추고 변경 사항을 재확인하는 수고를 부담한다.",
+              "observable_result": "거래 기록에서 품목·값·인도 시기와 장소·품질 확인·지급 시점 및 변경 합의를 함께 확인할 수 있다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 주문을 받을 때 품목과 값, 인도할 때와 곳, 품질을 살필 방법, 대금 치를 때를 양쪽이 함께 확인하게 하시옵소서. 운송 사정에 따른 변경은 다시 합의하여 남기도록 하겠사옵니다.",
+            "title": "주문 때 인도·지급 조건을 함께 확인"
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "상업",
+                "재정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q15-slot-2-event-2"
+            },
+            "burden_reason": "상점은 가격과 지급 내역을 구별해 설명하고 기존 담당자는 산정 근거를 대조하는 수고를 부담한다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "주문값 대조 혼선",
+              "field_id": 135,
+              "success_name": "주문값 부과근거 정리"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "상점은 가격과 지급 내역을 구별해 설명하고 기존 담당자는 산정 근거를 대조하는 수고를 부담한다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 재정 −1.85%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 재정 −0.46%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 재정 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 재정 +0.35%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 재정 +1.39%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 재정 +2.42%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 재정 (주문값과 지급액을 구별해 기존 부과 기준을 정확히 적용하는 재정 관리의 개선이 직접 결과다. 세율이나 부과 대상을 새로 만들지 않는다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "한성의 기존 시장 부담·세금 산정에 쓰는 거래가격 근거의 신뢰성 향상",
+              "nonduplication": "현금 수입 증가를 확정하거나 현금 보상을 부여하지 않으며 상업 성장과 별도 중복 계산하지 않는다.",
+              "primary": "growth",
+              "reason": "주문값과 지급액을 구별해 기존 부과 기준을 정확히 적용하는 재정 관리의 개선이 직접 결과다. 세율이나 부과 대상을 새로 만들지 않는다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "한성의 기존 시장 부담과 세금 산정에서 주문값을 확인하는 근거의 신뢰성을 높인다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "주문값과 지급액을 구별해 기존 부과 기준을 정확히 적용하는 재정 관리의 개선이 직접 결과다. 세율이나 부과 대상을 새로 만들지 않는다.",
+                "scope": "node",
+                "score": "재정"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q15-slot-2-event-2",
+            "proposer_id": "person-35-merchants-union-chair-jeong-gieun-36",
+            "response": {
+              "action": "기존 주문 기록에 총 주문값과 분할 지급액, 합의된 변경값을 구별하고 기존 부과 담당자가 적용 대상 거래의 가격 근거를 대조한다.",
+              "burden": "상점은 가격과 지급 내역을 구별해 설명하고 기존 담당자는 산정 근거를 대조하는 수고를 부담한다.",
+              "observable_result": "기존 부과 기록에 대조한 주문값의 근거가 드러나고, 같은 거래의 분할 지급을 별개의 주문값으로 보았는지 확인할 수 있다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 작은 상점도 주문한 값과 나누어 치르는 값을 구별해 밝히게 하시옵소서. 기존 시장의 세금과 부담을 살피는 때 그 기록을 대조하면 같은 주문의 값을 달리 헤아리는 일을 줄일 수 있사옵니다.",
+            "title": "기존 부과에 쓸 주문값의 근거를 맞추다"
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "행정",
+                "민심"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q15-slot-2-event-3"
+            },
+            "burden_reason": "신청 당사자는 항목별로 주장을 설명하고 기존 담당자는 양측 진술을 맞추어 기록하는 수고를 부담한다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "주문분쟁 접수 혼선",
+              "field_id": 113,
+              "success_name": "주문분쟁 접수 질서"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "신청 당사자는 항목별로 주장을 설명하고 기존 담당자는 양측 진술을 맞추어 기록하는 수고를 부담한다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 행정 −1.58%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 행정 −0.39%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 행정 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 행정 +0.29%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 행정 +1.19%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 행정 +2.07%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 행정 (직접 결과는 기존 담당자의 접수·진술 확인·처리 순서 정비로 행정 운영 역량에 해당한다. 승소나 배상을 미리 보장하지 않는다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "한성의 주문 조건 관련 권리구제 접수와 쟁점 정리 절차 개선",
+              "nonduplication": "민심 증가나 상업 이익을 별도 효과로 중복 계산하지 않는다.",
+              "primary": "growth",
+              "reason": "직접 결과는 기존 담당자의 접수·진술 확인·처리 순서 정비로 행정 운영 역량에 해당한다. 승소나 배상을 미리 보장하지 않는다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "한성의 주문 조건 관련 권리구제 접수와 확인 순서가 일관되게 운영된다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "직접 결과는 기존 담당자의 접수·진술 확인·처리 순서 정비로 행정 운영 역량에 해당한다. 승소나 배상을 미리 보장하지 않는다.",
+                "scope": "node",
+                "score": "행정"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q15-slot-2-event-3",
+            "proposer_id": "person-28-chief-justice-kang-hyewon-13",
+            "response": {
+              "action": "기존 권리구제 담당자가 주문 조건에 관한 신청을 받으면 인도·품질 확인·지급 항목별로 쌍방 진술과 제시 기록을 정리하고 기존 절차에 따라 확인 순서를 안내한다.",
+              "burden": "신청 당사자는 항목별로 주장을 설명하고 기존 담당자는 양측 진술을 맞추어 기록하는 수고를 부담한다.",
+              "observable_result": "접수 기록에서 양측 주장, 제시 근거, 확인할 쟁점과 처리 순서를 구별해 볼 수 있다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 주문 조건을 두고 말이 다른 때에는 기존 구제 절차에서 인도와 지급에 관한 주장을 항목별로 받게 하시옵소서. 양쪽의 말을 함께 듣고 확인할 순서를 정하면 접수와 처리의 앞뒤가 분명해질 것이옵니다.",
+            "title": "조건 다툼의 접수와 양측 진술을 정리"
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_target": "상업",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "42d24dc9423f2050d764655c4f01419375f2ab75cbfbff639cf3b84d107e36a5",
+        "effect_selection_version": 1,
+        "field_ids": [
+          119,
+          135,
+          113
+        ],
+        "generation_version": 2,
+        "id": "q15-slot-2-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "4e073dc800c63ad06e77a40b9215d053387d22bab950edbfbf6c974bd07777d2",
+        "person_field_version": 2,
+        "quarter": 15,
+        "reporter_id": "person-16-chamber-commerce-chair-19",
+        "response_allocation_audit": [
+          {
+            "count_before": 0,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건"
+            ],
+            "field_id": 135,
+            "least_used_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "교통·통신",
+              "교육",
+              "보건"
+            ],
+            "number": 2,
+            "score": "재정"
+          },
+          {
+            "count_before": 0,
+            "eligible_scores": [
+              "행정",
+              "민심",
+              "농림수산",
+              "산업",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건"
+            ],
+            "field_id": 113,
+            "least_used_scores": [
+              "행정",
+              "민심",
+              "농림수산",
+              "산업",
+              "교통·통신",
+              "교육",
+              "보건"
+            ],
+            "number": 3,
+            "score": "행정"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "재정",
+          "행정"
+        ],
+        "result_speech": {
+          "대성공": "전하, 상인과 구매자의 설명이 같은 항목으로 정리되어 주문 조건을 확인하고 처리하는 일이 한결 수월해졌사옵니다.",
+          "대실패": "전하, 시행 과정에서 확인 순서가 엇갈려 상인과 구매자가 같은 조건을 거듭 설명하게 되었사옵니다.",
+          "성공": "전하, 기존 시장의 담당자들이 정한 확인 절차를 적용하여 국내 주문의 조건을 전보다 분명하게 다루게 되었사옵니다.",
+          "실패": "전하, 일부에서 조건을 확인하였으나 기존 관행과 맞추지 못하여 정한 방식이 충분히 자리 잡지 못하였사옵니다.",
+          "초성공": "전하, 정한 방식이 기존 시장의 거래와 처리 절차에 널리 자리 잡아 서로 합의한 주문 조건을 일관되게 확인하게 되었사옵니다.",
+          "초실패": "전하, 정한 절차가 현장에 제대로 전달되지 않아 확인 항목이 서로 어긋났습니다. 주문 조건을 묻는 일이 오히려 번거로워졌사옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "1839년 4분기 한성의 국내 상거래를 대상으로 한다. 기존 시장과 상인 사이의 주문·인도·대금 지급 관행을 바탕으로, 주문을 받을 때 거래 조건을 분명하게 알리는 방식을 둘러싼 정책 경쟁이다. 새 시장 기관이나 대외 조약을 전제로 하지 않는다.",
+          "fact_status": "국내 주문의 인도·판매 조건을 명확히 하는 정책 의제로 구성한 상황이다. 특정 상인의 사기, 실제 미납·지연 사건, 확정된 손실이나 수익 증가가 발생했다고 단정하지 않는다.",
+          "problem": "전하, 한성 상인들이 국내에서 물건을 주문받을 때 인도 날짜와 장소, 품질을 확인할 때, 값을 치를 때를 미리 밝혀 두자는 논의가 일고 있습니다. 주문을 받는 상인들은 물길과 운송 사정에 따라 날짜를 달리 정할 여지를 바라며, 물건을 사는 이들은 언제 무엇을 받고 얼마를 치르는지 분명히 알기를 바랍니다. 기존 시장의 거래 관행 안에서 이 조건을 어떻게 밝혀 둘지 정하여 주시옵소서.",
+          "stakeholders": [
+            {
+              "action": "기존 시장에서 쓰는 거래 관행을 바탕으로 주문을 받을 때 확인할 조건을 추려 논의한다.",
+              "actor": "박진아와 한성의 국내 주문을 받는 상인들",
+              "demand": "인도 장소·시기, 품질 확인, 대금 지급 조건은 미리 밝히되 개별 거래에서 상호 협의할 수 있도록 해 달라는 요구",
+              "interest": "거래 상대의 신뢰를 얻으면서 품목과 운송 사정에 맞게 주문을 수락할 여지를 확보하는 일"
+            },
+            {
+              "action": "주문 과정에서 인도 날짜와 장소, 품질 확인 방법 및 대금 지급 시점을 상인에게 확인한다.",
+              "actor": "한성 시장에서 국내 물품을 주문하는 구매자들",
+              "demand": "주문을 확정하기 전에 인도와 판매 조건을 알아볼 수 있게 해 달라는 요구",
+              "interest": "주문한 물건의 상태와 받을 때, 실제로 치를 값을 예측하여 구매를 결정하는 일"
+            }
+          ],
+          "stakes": "조건을 분명히 적거나 확인하면 구매자가 주문 내용을 비교하고 인도와 지급을 준비하기 쉬워질 수 있다. 반면 거래마다 조건을 정하고 확인하는 수고가 늘 수 있으며, 운송 사정에 맞춘 협의의 여지를 얼마나 남길지도 상업 활동에 영향을 준다."
+        },
+        "situation_hash": "bc1245d737300db8908d3842d82333e0bdc8044d7d3bd7a8c0b70718bdd8bb55",
+        "slot_id": "q15-slot-2",
+        "speech": "전하, 한성 상인들이 국내에서 물건을 주문받을 때 인도 날짜와 장소, 품질을 확인할 때, 값을 치를 때를 미리 밝혀 두자는 논의가 일고 있습니다. 주문을 받는 상인들은 물길과 운송 사정에 따라 날짜를 달리 정할 여지를 바라며, 물건을 사는 이들은 언제 무엇을 받고 얼마를 치르는지 분명히 알기를 바랍니다. 기존 시장의 거래 관행 안에서 이 조건을 어떻게 밝혀 둘지 정하여 주시옵소서.",
+        "stakeholder_review": [
+          {
+            "action": "기존 시장에서 쓰는 거래 관행을 바탕으로 주문을 받을 때 확인할 조건을 추려 논의한다.",
+            "actor": "박진아와 한성의 국내 주문을 받는 상인들",
+            "demand": "인도 장소·시기, 품질 확인, 대금 지급 조건은 미리 밝히되 개별 거래에서 상호 협의할 수 있도록 해 달라는 요구",
+            "interest": "거래 상대의 신뢰를 얻으면서 품목과 운송 사정에 맞게 주문을 수락할 여지를 확보하는 일"
+          },
+          {
+            "action": "주문 과정에서 인도 날짜와 장소, 품질 확인 방법 및 대금 지급 시점을 상인에게 확인한다.",
+            "actor": "한성 시장에서 국내 물품을 주문하는 구매자들",
+            "demand": "주문을 확정하기 전에 인도와 판매 조건을 알아볼 수 있게 해 달라는 요구",
+            "interest": "주문한 물건의 상태와 받을 때, 실제로 치를 값을 예측하여 구매를 결정하는 일"
+          }
+        ],
+        "status": "published",
+        "title": "한성 · 한성 국내 주문의 인도와 판매 조건",
+        "type": "policy_competition",
+        "type_reason": "같은 국내 주문의 조건 명확화 의제에 대해 거래 합의, 기존 부과 근거 확인, 권리구제 접수 정비라는 서로 다른 방식을 겨루는 정책 경쟁이다.",
+        "type_validation_version": 2
+      },
+      "event_id": "q15-slot-2-event",
+      "player_text": "한: 2 주민협의역량으로 대조. 통상·상공업역량.",
+      "quarter": 15,
+      "reason": "명시 요청한 선택안·추가 역량을 검토"
+    }
+  ]
+}

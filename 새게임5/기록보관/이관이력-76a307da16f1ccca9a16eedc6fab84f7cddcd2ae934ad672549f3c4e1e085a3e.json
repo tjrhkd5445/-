@@ -1,0 +1,666 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            140
+          ],
+          "applied_modifier_ids": [
+            "1836q4-event-2:component"
+          ],
+          "automatic_modifier_ids": [
+            "1836q4-event-2:component"
+          ],
+          "excluded": [],
+          "parts": {
+            "구휼·사회보장 역량": 1,
+            "왕권파": 3,
+            "조선 보건": 1,
+            "조선 행정": 5
+          },
+          "source_field_id": 140,
+          "total": 10
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              140
+            ],
+            "applied_modifier_ids": [
+              "1836q4-event-2:component"
+            ],
+            "automatic_modifier_ids": [
+              "1836q4-event-2:component"
+            ],
+            "excluded": [],
+            "parts": {
+              "구휼·사회보장 역량": 1,
+              "왕권파": 3,
+              "조선 보건": 1,
+              "조선 행정": 5
+            },
+            "source_field_id": 140,
+            "total": 10
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              135
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "왕권파": 3,
+              "장시·소상공업 역량": 0,
+              "조선 상업": 4,
+              "조선 행정": 5
+            },
+            "source_field_id": 135,
+            "total": 12
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              131
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "왕권파": 3,
+              "조선 교통·통신": 4,
+              "조선 기술": 2,
+              "통신운영 역량": 0
+            },
+            "source_field_id": 131,
+            "total": 9
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "보건",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q15-slot-1-event-1"
+            },
+            "burden_reason": "기존 담당자가 대상 확인과 전달 인계에 시간을 더 쓴다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "구휼 인계 누락",
+              "field_id": 140,
+              "success_name": "거동 곤란 구휼 연계"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자가 대상 확인과 전달 인계에 시간을 더 쓴다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 함경도 보건 −2.13%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 함경도 보건 −0.53%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 함경도 보건 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 함경도 보건 +0.40%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 함경도 보건 +1.60%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 함경도 보건 +2.80%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 함경도 보건 (구휼 접근성 개선과 식사 곤란 조기 확인으로 취약 주민의 건강 보호가 나아진다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "구휼 접근성 개선과 식사 곤란 조기 확인으로 취약 주민의 건강 보호가 나아진다.",
+              "nonduplication": "직접 성과는 함경도 보건 성장 한 항목으로만 반영하며 현금·시설·다른 점수 보상을 겹쳐 계상하지 않는다.",
+              "primary": "growth",
+              "reason": "구휼·사회보장의 지원 연결을 직접 실행하며 기록은 누락을 줄이는 수단이다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "기존 구휼의 접근성을 높여 취약 주민의 영양과 건강 보호를 개선한다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-09",
+                "reason": "구휼 접근성 개선과 식사 곤란 조기 확인으로 취약 주민의 건강 보호가 나아진다.",
+                "scope": "node",
+                "score": "보건"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q15-slot-1-event-1",
+            "proposer_id": "person-40-princess-lee-myeonghui-41",
+            "response": {
+              "action": "기존 구휼 확인에 거동·식사 곤란 확인을 결합하고, 대리 연락·수령 절차와 재확인 담당을 연결한다.",
+              "burden": "기존 담당자가 대상 확인과 전달 인계에 시간을 더 쓴다.",
+              "observable_result": "거동 곤란 가구의 지원 요청이 전달되고, 허용된 구휼의 수령·식사 곤란 재확인이 이어진다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 기존 구휼 대상 확인 때 거동과 식사 곤란 여부를 함께 살피고, 당사자가 나오기 어려우면 가족이나 마을 담당자를 통해 사정을 전하게 하겠사옵니다. 이미 허용된 구휼 범위 안에서 전달할 사람과 다시 살필 날을 정하여, 곡식을 받은 뒤에도 식사를 잇지 못하는 이가 없는지 확인하겠사옵니다. 담당자에게 확인과 인계의 수고가 더해지나 새 시설을 세울 일은 아니옵니다.",
+            "title": "거동이 어려운 주민의 구휼 연계"
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "상업",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q15-slot-1-event-2"
+            },
+            "burden_reason": "마을 연락 담당과 소상인이 주문 취합·대금 대조에 시간을 더 쓴다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "주문·대금 대조 혼선",
+              "field_id": 135,
+              "success_name": "장날 주문·수령 조정"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "마을 연락 담당과 소상인이 주문 취합·대금 대조에 시간을 더 쓴다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 함경도 상업 −1.97%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 함경도 상업 −0.49%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 함경도 상업 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 함경도 상업 +0.37%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 함경도 상업 +1.48%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 함경도 상업 +2.59%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 함경도 상업 (취약 가구의 생필품 수요와 기존 소상인의 공급을 연결하여 실제 소매 거래의 이행을 개선한다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "취약 가구의 생필품 수요와 기존 소상인의 공급을 연결하여 실제 소매 거래의 이행을 개선한다.",
+              "nonduplication": "직접 성과는 함경도 상업 성장 한 항목으로만 반영하며 현금·시설·다른 점수 보상을 겹쳐 계상하지 않는다.",
+              "primary": "growth",
+              "reason": "구휼 현안에 동반되는 시장 구매의 거래비용을 낮추는 장시·소상공업의 직접 성과다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "겨울 구휼 가구 주변의 생필품 주문·수령 거래를 원활하게 해 지역 상업을 개선한다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-09",
+                "reason": "취약 가구의 생필품 수요와 기존 소상인의 공급을 연결하여 실제 소매 거래의 이행을 개선한다.",
+                "scope": "node",
+                "score": "상업"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q15-slot-1-event-2",
+            "proposer_id": "person-35-merchants-union-chair-jeong-gieun-36",
+            "response": {
+              "action": "기존 장날에 맞춰 동의받은 생필품 주문을 모으고 소상인과 가격·수량·대리 수령 약속을 대조한다.",
+              "burden": "마을 연락 담당과 소상인이 주문 취합·대금 대조에 시간을 더 쓴다.",
+              "observable_result": "사전 주문과 실제 인도 내역이 맞고, 중복 주문·헛걸음·거래 취소가 줄어든다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 구휼 물품을 받는 일과 장에서 따로 사야 하는 생필품을 구별하되, 마을의 주문을 장날 전에 모아 기존 소상인에게 품목과 수량을 알리게 하겠사옵니다. 값과 수령 약속을 미리 맞추고, 당사자가 나오기 어려운 집은 뜻을 위임받은 사람이 물건과 대금을 함께 대조하게 하겠사옵니다. 상인에게 기부를 요구하지 않고 실제 거래의 헛걸음과 취소를 줄이겠사옵니다.",
+            "title": "장날 주문과 수령 묶기"
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "기술",
+                "교통·통신"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q15-slot-1-event-3"
+            },
+            "burden_reason": "기존 연락 담당자가 시범·재실습과 인계 대조에 시간을 더 쓴다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "문서 포장·대조 미숙",
+              "field_id": 131,
+              "success_name": "구휼 연락 취급 숙련"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 연락 담당자가 시범·재실습과 인계 대조에 시간을 더 쓴다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 함경도 기술 −2.19%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 함경도 기술 −0.55%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 함경도 기술 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 함경도 기술 +0.41%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 함경도 기술 +1.64%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 함경도 기술 +2.88%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 함경도 기술 (기존 문서 재료의 포장·취급과 상호 대조 기술을 직접 익혀 반복 활용하는 능력이 높아진다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "기존 문서 재료의 포장·취급과 상호 대조 기술을 직접 익혀 반복 활용하는 능력이 높아진다.",
+              "nonduplication": "직접 성과는 함경도 기술 성장 한 항목으로만 반영하며 현금·시설·다른 점수 보상을 겹쳐 계상하지 않는다.",
+              "primary": "growth",
+              "reason": "통신운영 현장에서 손으로 수행하는 취급·인계 기술의 숙련이 직접 성과이며 단순 공문 배포에 그치지 않는다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "기존 재료를 다루는 포장·수량 대조·인계 기술을 숙련해 구휼 연락의 정확성을 높인다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-09",
+                "reason": "기존 문서 재료의 포장·취급과 상호 대조 기술을 직접 익혀 반복 활용하는 능력이 높아진다.",
+                "scope": "node",
+                "score": "기술"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q15-slot-1-event-3",
+            "proposer_id": "person-30-communications-director-jin-seowoo-31",
+            "response": {
+              "action": "기존 종이·끈으로 문서를 접고 겉싸개를 묶는 포장법과 수신처·문서 수 상호 대조를 교대 실습하고 같은 요령을 다음 연락에 재사용한다.",
+              "burden": "기존 연락 담당자가 시범·재실습과 인계 대조에 시간을 더 쓴다.",
+              "observable_result": "담당자가 시범 없이 같은 포장·대조 절차를 재현하고 다음 구휼 연락에서도 묶음의 수신처와 문서 수를 일치시킨다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 구휼 요청이 잘못 전해지지 않도록 기존 연락 담당자들이 종이를 접어 글면을 안으로 넣고 겉종이로 한 번 더 싸서 끈으로 묶는 법, 묶음마다 수신 고을과 문서 수를 적고 넘겨받을 때 함께 세어 보는 법을 직접 익히게 하겠사옵니다. 한 사람이 시범을 보인 뒤 다음 사람이 같은 꾸러미를 다시 싸고 인계하여 빠진 점을 바로잡겠습니다. 새 기물을 들이지 않고 이 손기술을 다음 연락에도 되풀이해 쓰게 하겠사옵니다.",
+            "title": "구휼 연락의 포장·대조 요령 실습"
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_target": "보건",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "8c6953bd185cf30658b39aaf2e661f5f29b58bf1a9d2619f6b1121fb6e3bf5ff",
+        "effect_selection_version": 1,
+        "field_ids": [
+          140,
+          135,
+          131
+        ],
+        "generation_version": 2,
+        "id": "q15-slot-1-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "4e073dc800c63ad06e77a40b9215d053387d22bab950edbfbf6c974bd07777d2",
+        "person_field_version": 2,
+        "quarter": 15,
+        "reporter_id": "person-40-princess-lee-myeonghui-41",
+        "response_allocation_audit": [
+          {
+            "count_before": 0,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술"
+            ],
+            "field_id": 135,
+            "least_used_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술"
+            ],
+            "number": 2,
+            "score": "상업"
+          },
+          {
+            "count_before": 0,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "교통·통신",
+              "교육",
+              "기술"
+            ],
+            "field_id": 131,
+            "least_used_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "교통·통신",
+              "교육",
+              "기술"
+            ],
+            "number": 3,
+            "score": "기술"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "상업",
+          "기술"
+        ],
+        "result_speech": {
+          "대성공": "전하, 현지의 호응으로 방책이 여러 마을에서 안정되게 쓰이고 있사옵니다.",
+          "대실패": "전하, 담당자 사이의 인계가 엇갈려 구휼을 돕는 일이 상당히 지체되었사옵니다.",
+          "성공": "전하, 선택하신 방책이 현장에서 쓰이면서 겨울 구휼을 뒷받침할 길이 마련되었사옵니다.",
+          "실패": "전하, 일부 절차를 맞추었으나 현지에서 고르게 활용하지 못했사옵니다.",
+          "초성공": "전하, 실무자들이 방책을 익혀 이웃 고을에도 그 요령을 전할 만큼 성과를 거두었사옵니다.",
+          "초실패": "전하, 지원 요청을 잇는 일이 크게 어긋나 현지의 부담이 늘었사옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "1839년 4분기 함경도 겨울 구휼을 소재로, 기존 구휼 절차와 취약 주민의 건강 보호를 연결하는 예방적 현안이다.",
+          "fact_status": "구체적인 질병 유행·피해 인원·시설 및 인력 신설은 설정하지 않았다. 도움이 필요한 가구의 범위와 현지 집행 여건은 확인 대상이며, 보고는 지원 지연 가능성에 관한 정책적 우려다.",
+          "problem": "전하, 함경도의 겨울 구휼은 굶주림을 덜어 주는 데서 그치지 않고, 기력이 쇠한 백성이 병을 얻기 전에 살피는 일까지 함께 헤아려야 하옵니다. 기존의 구휼 절차로 곡식을 나누더라도 거동이 어려운 이가 직접 나와야만 사정을 알릴 수 있다면 도움이 늦어질 염려가 있사옵니다. 다만 아직 어느 고을에 얼마나 손길이 필요한지 확인되지 않았으므로, 병이 돌거나 피해가 생겼다고 단정할 수는 없사옵니다. 수령들은 지급 기준과 맡을 일을 분명히 해 달라 하고, 마을에서 돌봄을 맡는 이들은 곡식을 받는 일과 몸을 돌보는 일이 따로 움직이지 않기를 바라옵니다. 겨울 구휼에서 누구를 먼저 살피고 도움을 어떻게 이어 줄지 정할 필요가 있사옵니다.",
+          "stakeholders": [
+            {
+              "action": "기존 구휼 절차를 유지하면서 겨울철 추가 지원의 기준을 요청한다.",
+              "actor": "함경도 각 고을 수령과 구휼 실무 담당자",
+              "demand": "먼저 살필 대상과 구휼·돌봄의 담당 범위를 정해 줄 것",
+              "interest": "기존 구휼 절차 안에서 지원 대상과 업무 부담을 명확히 하는 것"
+            },
+            {
+              "action": "돌봄과 구휼을 따로 요청해야 하는 부담을 줄여 달라는 의견을 낸다.",
+              "actor": "거동이 어려운 주민을 돌보는 가족과 마을의 돌봄 담당자",
+              "demand": "직접 관아에 나오기 어려운 이의 사정을 알리고 도움을 이어 받을 길을 마련할 것",
+              "interest": "도움이 필요한 사람이 곡식과 돌봄에서 누락되지 않는 것"
+            }
+          ],
+          "stakes": "구휼 접근이 어려운 주민의 영양과 건강을 지키는 한편, 확인되지 않은 수요를 근거로 일선에 감당하기 어려운 일을 지우지 않아야 한다."
+        },
+        "situation_hash": "eefa64b3dec5106aa3640bb1f4fee310f8bdc64d784e8a3c196c528418a298a7",
+        "slot_id": "q15-slot-1",
+        "speech": "전하, 함경도의 겨울 구휼은 굶주림을 덜어 주는 데서 그치지 않고, 기력이 쇠한 백성이 병을 얻기 전에 살피는 일까지 함께 헤아려야 하옵니다. 기존의 구휼 절차로 곡식을 나누더라도 거동이 어려운 이가 직접 나와야만 사정을 알릴 수 있다면 도움이 늦어질 염려가 있사옵니다. 다만 아직 어느 고을에 얼마나 손길이 필요한지 확인되지 않았으므로, 병이 돌거나 피해가 생겼다고 단정할 수는 없사옵니다. 수령들은 지급 기준과 맡을 일을 분명히 해 달라 하고, 마을에서 돌봄을 맡는 이들은 곡식을 받는 일과 몸을 돌보는 일이 따로 움직이지 않기를 바라옵니다. 겨울 구휼에서 누구를 먼저 살피고 도움을 어떻게 이어 줄지 정할 필요가 있사옵니다.",
+        "stakeholder_review": [
+          {
+            "action": "기존 구휼 절차를 유지하면서 겨울철 추가 지원의 기준을 요청한다.",
+            "actor": "함경도 각 고을 수령과 구휼 실무 담당자",
+            "demand": "먼저 살필 대상과 구휼·돌봄의 담당 범위를 정해 줄 것",
+            "interest": "기존 구휼 절차 안에서 지원 대상과 업무 부담을 명확히 하는 것"
+          },
+          {
+            "action": "돌봄과 구휼을 따로 요청해야 하는 부담을 줄여 달라는 의견을 낸다.",
+            "actor": "거동이 어려운 주민을 돌보는 가족과 마을의 돌봄 담당자",
+            "demand": "직접 관아에 나오기 어려운 이의 사정을 알리고 도움을 이어 받을 길을 마련할 것",
+            "interest": "도움이 필요한 사람이 곡식과 돌봄에서 누락되지 않는 것"
+          }
+        ],
+        "status": "published",
+        "title": "함경도 · 함경도 겨울 구휼의 손길",
+        "type": "policy_competition",
+        "type_reason": "동일한 겨울 구휼 현안에 보건 중심 지원, 장시 거래 조정, 전달 기술 숙련이라는 집행 방법을 비교하며 집행을 저지하는 외부 상대는 없다.",
+        "type_validation_version": 2
+      },
+      "event_id": "q15-slot-1-event",
+      "player_text": "함: 3 교육·인력양성역량으로 교육 구휼·사회보장역량.",
+      "quarter": 15,
+      "reason": "명시 요청한 선택안·추가 역량을 검토"
+    }
+  ]
+}

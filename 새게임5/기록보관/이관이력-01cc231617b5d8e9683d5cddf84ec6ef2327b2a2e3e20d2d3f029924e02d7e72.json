@@ -1,0 +1,640 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            106
+          ],
+          "applied_modifier_ids": [
+            "facility:한성대학당",
+            "joseon1836-modifier-03"
+          ],
+          "automatic_modifier_ids": [
+            "facility:한성대학당",
+            "joseon1836-modifier-03"
+          ],
+          "excluded": [],
+          "parts": {
+            "교육·인력양성 역량": 2,
+            "조선 교육": 2,
+            "조선 행정": 5,
+            "풍양조씨파": 2
+          },
+          "source_field_id": 106,
+          "total": 11
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              106
+            ],
+            "applied_modifier_ids": [
+              "facility:한성대학당",
+              "joseon1836-modifier-03"
+            ],
+            "automatic_modifier_ids": [
+              "facility:한성대학당",
+              "joseon1836-modifier-03"
+            ],
+            "excluded": [],
+            "parts": {
+              "교육·인력양성 역량": 2,
+              "조선 교육": 2,
+              "조선 행정": 5,
+              "풍양조씨파": 2
+            },
+            "source_field_id": 106,
+            "total": 11
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              104
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "외교총괄 역량": 0,
+              "조선 교육": 2,
+              "조선 외교": 2,
+              "풍양조씨파": 2
+            },
+            "source_field_id": 104,
+            "total": 6
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              121
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "안동김씨파": 3,
+              "조선 교육": 2,
+              "조선 해군": 1,
+              "해군작전 역량": 0
+            },
+            "source_field_id": 121,
+            "total": 6
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "교육",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q15-slot-3-event-1"
+            },
+            "burden_reason": "기존 공간·재료·인력을 활용한 교재와 사례 대조. 신규 공사·물품 구입·외부 고용 없음.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "교재·실습 사례 대조 혼선",
+              "field_id": 106,
+              "success_name": "교재·실습 사례 대조 경험"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 공간·재료·인력을 활용한 교재와 사례 대조. 신규 공사·물품 구입·외부 고용 없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 교육 −1.99%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 교육 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 교육 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 교육 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 교육 +1.49%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 교육 +2.61%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 교육 (기존 교재·실습 사례의 대조와 교습 내용 보완)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "교재와 실습 사례 대조를 통한 교습 내용의 정확성 개선",
+              "nonduplication": "완료된 실무인력 양성이나 지난 시간표 조정의 성과를 재지급하지 않고 새로 대조·보완한 내용에 한정한다. 시설 역량 없음.",
+              "primary": "growth",
+              "reason": "직접 성과는 기존 교육의 내용 개선이므로 한성 교육 성장으로 연결한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "기존 교재와 실습 사례의 오류·설명 차이를 바로잡아 한성 교육 기반을 개선한다. 시설·인력·수료자·임용은 추가하지 않는다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "기존 교재·실습 사례의 대조와 교습 내용 보완",
+                "scope": "node",
+                "score": "교육"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q15-slot-3-event-1",
+            "proposer_id": "person-05-education-minister-6",
+            "response": {
+              "action": "기존 교재와 실습 사례를 대조하여 교습 설명을 보완한다.",
+              "burden": "기존 담당자의 사례 대조와 설명 보완 시간",
+              "observable_result": "대조한 사례와 교재 정정·설명 보완 내용"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 이미 쓰는 교재와 실습 사례를 기존 담당자들이 대조하여 설명이 엇갈리거나 실제 작업과 맞지 않는 대목을 가려 고치겠사옵니다. 확인한 내용을 현재 교습에 반영하되, 기존 공간과 재료만 쓰고 공사나 집기 구입은 하지 않겠사옵니다. 담당자의 사례 대조와 설명 보완 시간이 필요하옵니다.",
+            "title": "기존 교재·실습 사례의 대조와 교습 보완"
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "외교",
+                "교육"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q15-slot-3-event-2"
+            },
+            "burden_reason": "기존 담당자의 사례 선별·번역 대조와 교습 준비 시간이 필요하다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "외교 문서 사례 교습 혼선",
+              "field_id": 104,
+              "success_name": "외교 문서 사례 교습 경험"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자의 사례 선별·번역 대조와 교습 준비 시간이 필요하다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 외교 −2.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 외교 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 외교 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 외교 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 외교 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 외교 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 외교 (기존 외국 문서·번역 사례의 대조 교습으로 중앙 외교 실무의 준비와 문서 처리 능력을 개선한다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "기존 외국 문서·번역 사례의 대조 교습으로 중앙 외교 실무의 준비와 문서 처리 능력을 개선한다.",
+              "nonduplication": "시설 증설이나 시간표 조정 성과를 더하지 않으며 신규 임용·조약·외교 태도 변화는 자동 발생하지 않는다.",
+              "primary": "growth",
+              "reason": "외교 문서 판단과 처리의 연습이 직접 결과이므로 중앙 외교 성장이다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "기존 외국 문서·번역 사례의 대조 교습으로 중앙 외교 실무의 준비와 문서 처리 능력을 개선한다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": null,
+                "reason": "기존 외국 문서·번역 사례의 대조 교습으로 중앙 외교 실무의 준비와 문서 처리 능력을 개선한다.",
+                "scope": "central",
+                "score": "외교"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q15-slot-3-event-2",
+            "proposer_id": "person-03-foreign-minister-4",
+            "response": {
+              "action": "전하, 이미 다룬 외국 문서와 번역 사례를 골라 한성대학당의 기존 교습 자리에서 문안 대조와 전달 절차를 익히게 하겠사옵니다. 외교 문서 실무를 맡을 준비를 돕되 임용이나 조약 성립을 성과로 앞세우지 않겠사옵니다. 기존 담당자가 자료를 정리하고 교습을 맡는 부담은 있사옵니다.",
+              "burden": "기존 담당자의 사례 선별·번역 대조와 교습 준비 시간이 필요하다.",
+              "observable_result": "문안 대조 결과와 문서 전달 절차의 연습 기록을 확인한다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 이미 다룬 외국 문서와 번역 사례를 골라 한성대학당의 기존 교습 자리에서 문안 대조와 전달 절차를 익히게 하겠사옵니다. 외교 문서 실무를 맡을 준비를 돕되 임용이나 조약 성립을 성과로 앞세우지 않겠사옵니다. 기존 담당자가 자료를 정리하고 교습을 맡는 부담은 있사옵니다.",
+            "title": "외교 문서·번역 사례의 실무 교습"
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "해군",
+                "교육"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q15-slot-3-event-3"
+            },
+            "burden_reason": "기존 담당자의 보고·해도 사례 정리와 연습 지도 시간이 필요하다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "해군 작전 사례 교습 혼선",
+              "field_id": 121,
+              "success_name": "해군 작전 사례 교습 경험"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자의 보고·해도 사례 정리와 연습 지도 시간이 필요하다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 해군 −2.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 해군 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 해군 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 해군 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 해군 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 해군 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 해군 (기존 보고·해도 사례와 익숙한 도상 연습으로 중앙 해군의 작전 계획 능력을 개선한다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "기존 보고·해도 사례와 익숙한 도상 연습으로 중앙 해군의 작전 계획 능력을 개선한다.",
+              "nonduplication": "시설·함선·신기술을 추가하지 않으며 기존 시간표 조정 성과를 중복 계상하지 않는다.",
+              "primary": "growth",
+              "reason": "해군 보고 해석과 작전 계획 비교가 직접 결과이므로 중앙 해군 성장이다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "기존 보고·해도 사례와 익숙한 도상 연습으로 중앙 해군의 작전 계획 능력을 개선한다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": null,
+                "reason": "기존 보고·해도 사례와 익숙한 도상 연습으로 중앙 해군의 작전 계획 능력을 개선한다.",
+                "scope": "central",
+                "score": "해군"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q15-slot-3-event-3",
+            "proposer_id": "person-08-naval-chief-21",
+            "response": {
+              "action": "전하, 기존 해군 작전 보고와 해도 사례를 교습 자리에 펼쳐 익숙한 보고·배치 연습에 쓰겠사옵니다. 항로와 보급 사정을 읽고 작전 계획을 비교하는 힘을 기르되, 새 함선이나 기술을 얻은 것으로 여기지 않겠사옵니다. 기존 담당자의 자료 정리와 연습 지도 시간이 필요하옵니다.",
+              "burden": "기존 담당자의 보고·해도 사례 정리와 연습 지도 시간이 필요하다.",
+              "observable_result": "사례별 항로·보급 검토와 작전 계획 비교 기록을 확인한다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 기존 해군 작전 보고와 해도 사례를 교습 자리에 펼쳐 익숙한 보고·배치 연습에 쓰겠사옵니다. 항로와 보급 사정을 읽고 작전 계획을 비교하는 힘을 기르되, 새 함선이나 기술을 얻은 것으로 여기지 않겠사옵니다. 기존 담당자의 자료 정리와 연습 지도 시간이 필요하옵니다.",
+            "title": "해군 보고·해도 사례의 계획 연습"
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_effect_override_reason": "사용자 명시 승인: 적자 상태 유료 시설안을 무료 기존 교육 개선안으로 교체. 재추첨 없음.",
+        "core_target": "교육",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "f1096782cebcb6c5751f5f9c26c4199b0df053522b15763cdbd33772e5023911",
+        "effect_selection_version": 1,
+        "field_ids": [
+          106,
+          104,
+          121
+        ],
+        "generation_version": 2,
+        "id": "q15-slot-3-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "4e073dc800c63ad06e77a40b9215d053387d22bab950edbfbf6c974bd07777d2",
+        "person_field_version": 2,
+        "player_approved_deficit_revision": true,
+        "quarter": 15,
+        "reporter_id": "person-05-education-minister-6",
+        "response_allocation_audit": [
+          {
+            "count_before": 0,
+            "eligible_scores": [
+              "왕권",
+              "외교",
+              "육군",
+              "해군"
+            ],
+            "field_id": 104,
+            "least_used_scores": [
+              "왕권",
+              "외교",
+              "육군",
+              "해군"
+            ],
+            "number": 2,
+            "score": "외교"
+          },
+          {
+            "count_before": 0,
+            "eligible_scores": [
+              "왕권",
+              "육군",
+              "해군"
+            ],
+            "field_id": 121,
+            "least_used_scores": [
+              "왕권",
+              "육군",
+              "해군"
+            ],
+            "number": 3,
+            "score": "해군"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "외교",
+          "해군"
+        ],
+        "result_speech": {
+          "대성공": "전하, 자료와 현장 담당자의 협조가 잘 맞아 교습 개선에 좋은 성과를 거두었사옵니다.",
+          "대실패": "전하, 자료 대조와 설명 준비가 엇갈려 교습 보완에 큰 차질이 생겼사옵니다.",
+          "성공": "전하, 정한 범위 안에서 교습 여건을 개선하는 일을 추진하였사옵니다.",
+          "실패": "전하, 준비와 협조가 부족하여 뜻한 교습 개선을 이루지 못했사옵니다.",
+          "초성공": "전하, 교습과 실무의 연결이 순조로워 기대를 크게 웃도는 성과를 거두었사옵니다.",
+          "초실패": "전하, 준비의 큰 혼선으로 교습 개선에 심각한 차질을 빚었사옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "기존 대학당·실무인력 양성·시간표 조정 성과를 전제로 사용자 승인에 따라 시설안을 무료 교습 개선안으로 교체한다.",
+          "fact_status": "기존 시설을 활용하며 새로운 방·집기·인력·수료자 확보를 사실로 가정하지 않는다.",
+          "problem": "전하, 이미 완공된 한성대학당의 교재와 실습 사례를 기존 교습에 어떻게 활용할지 살펴야 하옵니다. 지난 시간표 조정과 인력 양성의 성과를 되풀이하기보다, 지금 쓰는 자료의 설명을 대조하고 교육이나 외교·해군 실무에 도움이 되도록 보완할 방도를 정해 주시옵소서. 현금이 부족하므로 공사와 새 물품 구입 없이 기존 공간·재료·담당자로 처리할 범위에 한정하겠사옵니다.",
+          "stakeholders": [
+            {
+              "action": "교재·실습 사례 활용과 실무 교습 방안을 보고한다.",
+              "actor": "박은채와 중앙 교육 담당 부서",
+              "demand": "기존 자원으로 가능한 대조와 교습 보완의 범위를 정할 것",
+              "interest": "기존 교습 자료의 정확성과 담당자의 준비 부담"
+            }
+          ],
+          "stakes": "기존 담당자의 제한된 준비 시간을 어떤 교습 내용의 보완에 쓸지 결정한다."
+        },
+        "situation_hash": "aa4a574a9258d6c27b123f26b0799e5a405275c30c71875839ad9507d9d44d87",
+        "slot_id": "q15-slot-3",
+        "speech": "전하, 이미 완공된 한성대학당의 교재와 실습 사례를 기존 교습에 어떻게 활용할지 살펴야 하옵니다. 지난 시간표 조정과 인력 양성의 성과를 되풀이하기보다, 지금 쓰는 자료의 설명을 대조하고 교육이나 외교·해군 실무에 도움이 되도록 보완할 방도를 정해 주시옵소서. 현금이 부족하므로 공사와 새 물품 구입 없이 기존 공간·재료·담당자로 처리할 범위에 한정하겠사옵니다.",
+        "stakeholder_review": [
+          {
+            "action": "교재·실습 사례 활용과 실무 교습 방안을 보고한다.",
+            "actor": "박은채와 중앙 교육 담당 부서",
+            "demand": "기존 자원으로 가능한 대조와 교습 보완의 범위를 정할 것",
+            "interest": "기존 교습 자료의 정확성과 담당자의 준비 부담"
+          }
+        ],
+        "status": "published",
+        "title": "중앙 · 한성대학당의 기존 교재·실습 사례 활용",
+        "type": "policy_competition",
+        "type_reason": "사용자 승인으로 유료 시설안을 무료 교습 개선안으로 교체. 기존 교육·외교·해군 사례를 어느 용도로 보완할지 비교한다.",
+        "type_validation_version": 2
+      },
+      "event_id": "q15-slot-3-event",
+      "player_text": "중1: 1",
+      "quarter": 15,
+      "reason": "명시 요청한 선택안·추가 역량을 검토"
+    }
+  ]
+}
