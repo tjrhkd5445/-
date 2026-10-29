@@ -99,7 +99,15 @@ def validate_event(state,event,slot):
     require(all(fid in FIELDS for fid in event['field_ids']),'구형·신규 분야 혼합 금지')
     kind=slot.get('kind','central')
     if kind=='special':kind='central' if slot.get('node_id') is None else 'regional'
-    require(all(available(state,FIELDS[fid],kind) for fid in event['field_ids']),'중앙/지역 범위·활성 인물·외교 접촉 조건 불충족')
+    def publication_available(fid):
+        field=FIELDS[fid]
+        if available(state,field,kind):return True
+        # 최초 수교 특별사건은 태도 점수를 만들지 않고 접촉한 국가의 분야를 보존한다.
+        country=field.get('country')
+        profile=state.get('diplomacy_registry',{}).get('countries',{}).get(country,{})
+        initial=any(c.get('cooperation_spec',{}).get('initial_relation') is True and c['cooperation_spec'].get('country')==country and c.get('mode')=='project' and c.get('project_spec',{}).get('project_type')=='objective' for c in event['choices'])
+        return slot.get('kind')=='special' and kind in field['slots'] and bool(country) and initial and profile.get('appeared') is True and profile.get('contact') is True
+    require(all(publication_available(fid) for fid in event['field_ids']),'중앙/지역 범위·활성 인물·외교 접촉 조건 불충족')
     require(event['reporter_id']==FIELDS[event['field_ids'][0]]['person_id'],'최초 분야 전담자가 보고자·1번 제안자')
     for choice in event['choices']:
         fid=choice['component_spec']['field_id']
