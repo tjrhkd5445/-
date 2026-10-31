@@ -731,7 +731,7 @@ def disclose_choice(s,c):
         growth_grade,growth_sign=dependency('효과선정').completion_growth(c,outcome)
         if growth_grade in SUCCESS:
             lo=min(x for x,y in bounds)*num(c['extra_burden'])*economy_multiplier(c);hi=max(y for x,y in bounds)*num(c['extra_burden'])*economy_multiplier(c)
-        else:lo=hi=Decimal(1)
+        else:lo=hi=GROWTH.reward_multiplier(growth_grade,kind)
         growth=[]
         allocated_targets=dependency('성장보상배분').targets(s,c)
         for target_index,t in enumerate(allocated_targets):

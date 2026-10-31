@@ -43,7 +43,7 @@ def build(state,slot_id,e):
                 'title':None,'speech':None,'expected_effect':None,'response':{k:None for k in ('action','burden','observable_result')},
                 'mode':None,'cash_cost':None,'reward_kind':None,'extra_burden':None,'burden_reason':None,
                 'basis':{'country':'조선','fields':[None,None],'attitude_countries':[],'modifier_reviews':[]},
-                'effect_review':review,'growth_targets':([{'country':'조선','reason':None,'scope':'node' if slot['kind']=='regional' else 'central','node_id':slot['node_id'] if slot['kind']=='regional' else None,'score':assigned}] if assigned else []),
+                'effect_review':review,'growth_targets':([{'country':'조선','reason':None,'scope':'node' if assigned in e.dependency('사건생성절차').OPPORTUNITY['local_scores'] else 'central','node_id':slot['node_id'] if slot['kind']=='regional' else None,'score':assigned}] if assigned else []),
                 'effects_by_grade':{g:[] for g in e.GRADES},
                 'execution_by_grade':{g:'choice' if slot['drawn_type']=='actual_opposition' or n==1 or g not in e.GRADES[:3] else 'winner' for g in e.GRADES},
                 'component_spec':{'field_id':fid,'success_name':None,'failure_name':None}})

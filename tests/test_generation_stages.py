@@ -72,7 +72,10 @@ class GenerationStages(unittest.TestCase):
             c['effect_review']={'primary':'growth','direct_result':'시험 성과','reason':'직접 개선','nonduplication':'중복 없음'}
         p['choices'][0]['proposer_id']=slot['reporter_id']
         target=p['choices'][0]['growth_targets'][0];target['score']=slot['core_target']
-        if slot['kind']=='central':target.update(scope='central',node_id=None)
+        if slot['kind']=='central':
+            if slot['core_target'] in w.OPPORTUNITY['local_scores']:
+                target.update(scope='node',node_id=next(iter(s['countries']['조선']['nodes'])))
+            else:target.update(scope='central',node_id=None)
         p['opponent'].update(faction='왕권파',faction_basis_reason='시험 기반')
         p['opponent']['name']=slot['situation']['stakeholders'][0]['actor'];p['opponent'].pop('action')
         if slot['drawn_type']=='policy_competition':
