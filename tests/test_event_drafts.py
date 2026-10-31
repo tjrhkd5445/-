@@ -15,6 +15,18 @@ class EventDrafts(unittest.TestCase):
         draft['payload']['situation']={'problem':'기존 업무 개선을 의논합니다.','context_basis':'기존 업무','fact_status':'검증용 가상 상황','stakes':'업무 개선','stakeholders':[{'actor':'담당자','interest':'업무 부담','demand':'개선','action':'의견 제출'}]}
         p=self.m.unwrap(self.s,draft,'freeze-situation',self.api)
         return self.g.freeze(self.s,p,self.api)
+    def test_actual_opposition_draft_requires_opponent_and_no_baseline_execution(self):
+        self.s['quarter_index']=17
+        self.s['schedule'][0]['drawn_type']='actual_opposition'
+        s=self.frozen();s=self.g.draw_responses(s,{'slot_id':self.sid},self.api)
+        before=copy.deepcopy(s);d=self.m.build(s,self.sid,self.api)
+        self.assertEqual(s,before)
+        self.assertIn('payload.opponent.failure_effect',d['missing'])
+        self.assertIn('payload.opponent.requirement.level',d['missing'])
+        for choice in d['payload']['choices']:
+            self.assertNotIn('winner',choice['execution_by_grade'].values())
+        with self.assertRaisesRegex(ValueError,'미작성'):self.m.unwrap(s,d,'publish',self.api)
+
     def test_situation_is_read_only_and_does_not_reveal_responses(self):
         before=copy.deepcopy(self.s);d=self.m.build(self.s,self.sid,self.api)
         self.assertEqual(self.s,before);self.assertNotIn('choices',d['context']);self.assertNotIn('field_ids',d['context'])
