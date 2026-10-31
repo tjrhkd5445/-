@@ -1,0 +1,1059 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            139
+          ],
+          "applied_modifier_ids": [],
+          "automatic_modifier_ids": [],
+          "excluded": [],
+          "parts": {
+            "수산·연안생업 역량": 0,
+            "안동김씨파": 3,
+            "조선 교통·통신": 4,
+            "조선 상업": 4
+          },
+          "source_field_id": 139,
+          "total": 11
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              139
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "수산·연안생업 역량": 0,
+              "안동김씨파": 3,
+              "조선 교통·통신": 4,
+              "조선 상업": 4
+            },
+            "source_field_id": 139,
+            "total": 11
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              116
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "왕권파": 3,
+              "자원·동력 역량": 0,
+              "조선 기술": 2,
+              "조선 산업": 3
+            },
+            "source_field_id": 116,
+            "total": 8
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              140
+            ],
+            "applied_modifier_ids": [
+              "1836q4-event-2:component"
+            ],
+            "automatic_modifier_ids": [
+              "1836q4-event-2:component"
+            ],
+            "excluded": [],
+            "parts": {
+              "구휼·사회보장 역량": 1,
+              "왕권파": 3,
+              "조선 민심": 4,
+              "조선 보건": 1
+            },
+            "source_field_id": 140,
+            "total": 9
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "상업",
+                "교통·통신"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q17-slot-1-event-1"
+            },
+            "burden_reason": "참여자가 차례를 맞추는 동안 협의와 대기 조정의 수고를 부담한다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "포구·장시 차례 엇갈림",
+              "field_id": 139,
+              "success_name": "포구·장시 인수 연계"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "참여자가 차례를 맞추는 동안 협의와 대기 조정의 수고를 부담한다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 전라도 상업 −1.97%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 전라도 상업 −0.49%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 전라도 상업 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 전라도 상업 +0.37%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 전라도 상업 +1.48%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 전라도 상업 +2.59%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 전라도 상업 (생선 인수와 판매의 연결이 개선되어 전라도의 기존 수산물 거래가 원활해진다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "생선 인수와 판매의 연결이 개선되어 전라도의 기존 수산물 거래가 원활해진다.",
+              "nonduplication": "기존 거래의 운영을 조정하는 단일 상업 성장안으로, 시설 신설이나 별도 산업·보건 성장을 중복 산정하지 않는다.",
+              "primary": "growth",
+              "reason": "도착·인수·판매 순서의 조정은 거래 기회를 늘리는 상업 성장의 직접 수단이다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "기존 포구의 양륙과 객주 인수, 장시 판매 순서를 연결하여 전라도 상업의 성장을 돕는다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-04",
+                "reason": "생선 인수와 판매의 연결이 개선되어 전라도의 기존 수산물 거래가 원활해진다.",
+                "scope": "node",
+                "score": "상업"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q17-slot-1-event-1",
+            "proposer_id": "person-39-fisheries-coop-chair-oh-haerin-40",
+            "relative_forecast": {
+              "log_ratio": -0.0869773967630767,
+              "opponent": null,
+              "ours": {
+                "base": 37.80493176486229,
+                "budget": 0,
+                "expert": 0.0,
+                "log_power": 5.390502545434265,
+                "national_scores": {
+                  "교통·통신": 38.95728241089485,
+                  "상업": 36.68666748033219
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "probabilities": {
+                "대성공": 0.11421602496335537,
+                "대실패": 0.19209965601995221,
+                "성공": 0.2638387941877035,
+                "실패": 0.3246487945402332,
+                "초성공": 0.03583461324408688,
+                "초실패": 0.06936211704466884
+              },
+              "requirement": 44.55390384655953
+            },
+            "relative_power": {
+              "base": 37.80493176486229,
+              "budget": 0,
+              "expert": 0.0,
+              "log_power": 5.390502545434265,
+              "national_scores": {
+                "교통·통신": 38.95728241089485,
+                "상업": 36.68666748033219
+              },
+              "political": 3.0,
+              "royal": 0
+            },
+            "requirement": {
+              "complexity": "familiar",
+              "level": 2,
+              "reason": "여러 기존 포구·장시 담당자 순서조정",
+              "scale": "regional"
+            },
+            "requirement_value": 44.55390384655953,
+            "response": {
+              "action": "여러 기존 포구의 어민·객주와 장시 상인이 도착 및 판매 시각을 대조하고 인수·인도 순서를 합의한다.",
+              "burden": "참여자가 차례를 맞추는 동안 협의와 대기 조정의 수고를 부담한다.",
+              "observable_result": "포구에서 인수한 생선이 약속한 장시 판매 시각에 맞추어 넘어가며 거래 대기가 줄어드는지 확인한다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 신 오해린은 어민의 도착 형편과 장시에서 팔 시각을 함께 적어 기존 포구의 인수 순서를 맞추고자 하옵니다. 객주와 소매상이 서로 받을 차례를 약속하고 늦게 닿는 어민의 차례도 다시 협의하게 하시면, 생선이 거래를 기다리는 시간을 줄여 전라도 상업을 키울 수 있사옵니다.",
+            "title": "장시 판매에 맞춘 생선 인수 순서",
+            "workload_reference": {
+              "base": "37.12825320546627553890229626733809833928",
+              "fields": {
+                "교통·통신": {
+                  "growth_multiplier": "4.218149825540125771072653289743359027424",
+                  "initial": "35",
+                  "trend_field": "교통·통신",
+                  "value": "37.20794884462300983596625301313446490594"
+                },
+                "상업": {
+                  "growth_multiplier": "3.813293650793650793650793650793650793651",
+                  "initial": "35",
+                  "trend_field": "상업",
+                  "value": "37.04872826625667144363866643015717143466"
+                }
+              },
+              "node_id": "joseon-node-04",
+              "quarter": 17,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "산업",
+                "기술"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q17-slot-1-event-2"
+            },
+            "burden_reason": "작업 담당자가 자리와 일손의 겹침을 확인하고 기존 작업 차례를 조정하는 수고를 부담한다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "수산가공 작업 겹침",
+              "field_id": 116,
+              "success_name": "기존 수산가공 작업 배치"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "작업 담당자가 자리와 일손의 겹침을 확인하고 기존 작업 차례를 조정하는 수고를 부담한다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 전라도 산업 −2.96%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 전라도 산업 −0.74%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 전라도 산업 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 전라도 산업 +0.56%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 전라도 산업 +2.22%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 전라도 산업 +3.89%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 전라도 산업 (현재 쓰는 작업 자리와 노동력의 배치가 개선되어 전라도 수산물 가공의 작업 흐름이 나아진다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "현재 쓰는 작업 자리와 노동력의 배치가 개선되어 전라도 수산물 가공의 작업 흐름이 나아진다.",
+              "nonduplication": "기존 작업 자원의 배치에 한정한 단일 산업 성장안이다. 새 연료·기술·기계·시설의 확보나 별도 상업 성장을 산정하지 않는다.",
+              "primary": "growth",
+              "reason": "자원·동력 분야의 기존 노동력과 작업 장소 배치를 조정하여 가공 생산의 운영을 개선하므로 산업 성장이다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "현재 이용 가능한 건조·손질 작업 자리와 노동력의 이용 순서를 정리하여 전라도 산업의 성장을 돕는다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-04",
+                "reason": "현재 쓰는 작업 자리와 노동력의 배치가 개선되어 전라도 수산물 가공의 작업 흐름이 나아진다.",
+                "scope": "node",
+                "score": "산업"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q17-slot-1-event-2",
+            "proposer_id": "person-12-electricity-director-16",
+            "relative_forecast": {
+              "log_ratio": -0.06454913860175271,
+              "opponent": {
+                "base": 37.80493176486229,
+                "budget": 0,
+                "expert": 0.0,
+                "log_power": 5.390502545434265,
+                "national_scores": {
+                  "교통·통신": 38.95728241089485,
+                  "상업": 36.68666748033219
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "ours": {
+                "base": 20.232970776747596,
+                "budget": 0,
+                "expert": 0.0,
+                "log_power": 4.488636259084991,
+                "national_scores": {
+                  "기술": 15.7359803544375,
+                  "산업": 26.01510025
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "probabilities": {
+                "대성공": 0.12278824550513046,
+                "대실패": 0.180722258180292,
+                "성공": 0.2739521777524645,
+                "실패": 0.3196805986144561,
+                "초성공": 0.039066663375641686,
+                "초실패": 0.06379005657201531
+              },
+              "requirement": 24.93608019049009
+            },
+            "relative_power": {
+              "base": 20.232970776747596,
+              "budget": 0,
+              "expert": 0.0,
+              "log_power": 4.488636259084991,
+              "national_scores": {
+                "기술": 15.7359803544375,
+                "산업": 26.01510025
+              },
+              "political": 3.0,
+              "royal": 0
+            },
+            "requirement": {
+              "complexity": "familiar",
+              "level": 2,
+              "reason": "여러 기존 포구·장시 담당자 순서조정",
+              "scale": "regional"
+            },
+            "requirement_value": 24.93608019049009,
+            "response": {
+              "action": "여러 기존 포구의 작업 담당자와 장시 인수자가 현재의 건조·손질 자리, 일손, 인도 시각을 대조하여 작업 순서를 나눈다.",
+              "burden": "작업 담당자가 자리와 일손의 겹침을 확인하고 기존 작업 차례를 조정하는 수고를 부담한다.",
+              "observable_result": "같은 작업 자리에 물량과 일손이 몰리는 일이 줄고 손질·건조를 마친 물건이 인도 순서에 맞게 나오는지 확인한다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 신 강인아는 포구에서 물건을 넘기는 순서와 함께 이미 쓰는 건조·손질 자리와 일손의 차례를 맞추기를 청하옵니다. 현재 쓸 수 있는 작업 자리와 사람의 힘을 확인하여 한때 몰리지 않게 배치하고 장시로 보낼 순서를 잇게 하시면, 새 기계나 연료를 들이지 않고도 전라도의 수산물 가공 작업을 개선할 수 있사옵니다.",
+            "title": "기존 건조·손질 작업의 자원 배치",
+            "workload_reference": {
+              "base": "20.78006682540841003967970827885828727096",
+              "fields": {
+                "기술": {
+                  "growth_multiplier": "4.634979480164158686730506155950752393981",
+                  "initial": "15",
+                  "trend_field": "기술",
+                  "value": "16.01025655266100878917656437713438937741"
+                },
+                "산업": {
+                  "growth_multiplier": "5.962459016393442622950819672131147540985",
+                  "initial": "25",
+                  "trend_field": "산업",
+                  "value": "26.97090929480885362656396812374538670032"
+                }
+              },
+              "node_id": "joseon-node-04",
+              "quarter": 17,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "보건",
+                "민심"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q17-slot-1-event-3"
+            },
+            "burden_reason": "담당자와 동료들이 취약 일꾼의 휴식 때 작업을 나누고 인수 차례를 조정하는 수고를 부담한다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "연안 취약 일꾼 휴식 차질",
+              "field_id": 140,
+              "success_name": "연안 취약 일꾼 건강 보호"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "담당자와 동료들이 취약 일꾼의 휴식 때 작업을 나누고 인수 차례를 조정하는 수고를 부담한다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 전라도 보건 −2.13%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 전라도 보건 −0.53%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 전라도 보건 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 전라도 보건 +0.40%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 전라도 보건 +1.60%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 전라도 보건 +2.80%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 전라도 보건 (기존 생선 인수·판매 작업에서 취약 일꾼의 휴식·음수·식사 기회가 안정되어 건강 보호가 나아진다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "기존 생선 인수·판매 작업에서 취약 일꾼의 휴식·음수·식사 기회가 안정되어 건강 보호가 나아진다.",
+              "nonduplication": "기존 조건에서 건강 보호 시간을 조정하는 단일 보건 성장안으로, 현금 구휼·급식 신설·시설 건설이나 별도 상업 성장을 산정하지 않는다.",
+              "primary": "growth",
+              "reason": "구휼·사회보장 분야가 취약 일꾼의 작업 중 건강 보호를 조정하는 정책이므로 직접 성과는 보건 성장이다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "생선 인수·판매에 종사하는 취약 일꾼의 휴식·음수·식사 시간을 기존 작업 순서에 반영하여 전라도 보건의 성장을 돕는다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-04",
+                "reason": "기존 생선 인수·판매 작업에서 취약 일꾼의 휴식·음수·식사 기회가 안정되어 건강 보호가 나아진다.",
+                "scope": "node",
+                "score": "보건"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q17-slot-1-event-3",
+            "proposer_id": "person-40-princess-lee-myeonghui-41",
+            "relative_forecast": {
+              "log_ratio": 0.05086090586692382,
+              "opponent": {
+                "base": 37.80493176486229,
+                "budget": 0,
+                "expert": 0.0,
+                "log_power": 5.390502545434265,
+                "national_scores": {
+                  "교통·통신": 38.95728241089485,
+                  "상업": 36.68666748033219
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "ours": {
+                "base": 21.409228059239535,
+                "budget": 0,
+                "expert": 1.0,
+                "log_power": 4.653494206420329,
+                "national_scores": {
+                  "민심": 42.185592996390625,
+                  "보건": 10.865203343988695
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "probabilities": {
+                "대성공": 0.17394279550571823,
+                "대실패": 0.12824597318892791,
+                "성공": 0.3161461908851961,
+                "실패": 0.2798930320381622,
+                "초성공": 0.060597217711036655,
+                "초실패": 0.041174790670958916
+              },
+              "requirement": 25.805571875276623
+            },
+            "relative_power": {
+              "base": 21.409228059239535,
+              "budget": 0,
+              "expert": 1.0,
+              "log_power": 4.653494206420329,
+              "national_scores": {
+                "민심": 42.185592996390625,
+                "보건": 10.865203343988695
+              },
+              "political": 3.0,
+              "royal": 0
+            },
+            "requirement": {
+              "complexity": "familiar",
+              "level": 2,
+              "reason": "여러 기존 포구·장시 담당자 순서조정",
+              "scale": "regional"
+            },
+            "requirement_value": 25.805571875276623,
+            "response": {
+              "action": "여러 기존 포구와 장시 담당자가 취약 일꾼의 작업 차례를 대조하고 현재 이용 가능한 안전한 쉼자리·마실 물·식사 형편에 맞춰 교대 시각을 합의한다.",
+              "burden": "담당자와 동료들이 취약 일꾼의 휴식 때 작업을 나누고 인수 차례를 조정하는 수고를 부담한다.",
+              "observable_result": "취약 일꾼이 작업 사이에 약속한 휴식·음수·식사 시간을 실제로 확보하는지 확인한다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 신 이명희는 생선을 기다리고 나르는 일꾼 가운데 기력이 약한 이들의 쉬는 차례를 인수 약속에 함께 넣기를 청하옵니다. 기존에 이용할 수 있는 안전한 쉼자리와 마실 물, 각자 마련하던 식사의 형편을 확인하여 휴식·음수·식사 시각을 번갈아 정하면, 새 구휼금을 들이지 않고도 전라도 일꾼의 건강을 지킬 수 있사옵니다.",
+            "title": "취약 일꾼의 휴식·음수·식사 차례",
+            "workload_reference": {
+              "base": "21.50464322939718534626952052549215077586",
+              "fields": {
+                "민심": {
+                  "growth_multiplier": "4.278301886792452830188679245283018867924",
+                  "initial": "40",
+                  "trend_field": "민심",
+                  "value": "42.54896760276500617739022251978662627748"
+                },
+                "보건": {
+                  "growth_multiplier": "7.09883720930232558139534883720930232558",
+                  "initial": "10",
+                  "trend_field": "보건",
+                  "value": "10.86864632630020218266574061380882163406"
+                }
+              },
+              "node_id": "joseon-node-04",
+              "quarter": 17,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_target": "상업",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "18896372fa0b79df95edd42c14184855bc3f83bf31500e070d76bf4508d96790",
+        "effect_selection_version": 1,
+        "field_ids": [
+          139,
+          116,
+          140
+        ],
+        "generation_version": 2,
+        "id": "q17-slot-1-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "4e073dc800c63ad06e77a40b9215d053387d22bab950edbfbf6c974bd07777d2",
+        "person_field_version": 2,
+        "quarter": 17,
+        "relative_baseline_power": {
+          "base": 37.80493176486229,
+          "budget": 0,
+          "expert": 0.0,
+          "log_power": 5.390502545434265,
+          "national_scores": {
+            "교통·통신": 38.95728241089485,
+            "상업": 36.68666748033219
+          },
+          "political": 3.0,
+          "royal": 0
+        },
+        "relative_node_id": "joseon-node-04",
+        "relative_rule": {
+          "activation_quarter": 17,
+          "completion_base": 100,
+          "completion_conditions": false,
+          "completion_levels": {
+            "다소단순": 90,
+            "단순": 75,
+            "매우어려움": 135,
+            "보통": 100,
+            "어려움": 115
+          },
+          "complexity_factors": {
+            "complex": 1.35,
+            "familiar": 1,
+            "new": 1.15
+          },
+          "draw_sides": 9007199254740992,
+          "expert_divisor": 12,
+          "grade_edges": [
+            -2.9444389791664403,
+            -1.3862943611198906,
+            0,
+            1.3862943611198906,
+            2.9444389791664403
+          ],
+          "log_ratio_scale": 4,
+          "national_floor": 1,
+          "royal_diminishes": false,
+          "scale_factors": {
+            "national": 1.75,
+            "regional": 1.2,
+            "single": 1,
+            "wide": 1.45
+          },
+          "support_divisor": 20,
+          "support_knee": 5,
+          "task_levels": {
+            "1": 20,
+            "2": 30,
+            "3": 45,
+            "4": 65,
+            "5": 90
+          },
+          "version": "relative-v1"
+        },
+        "reporter_id": "person-39-fisheries-coop-chair-oh-haerin-40",
+        "response_allocation_audit": [
+          {
+            "count_before": 0,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건"
+            ],
+            "field_id": 116,
+            "least_used_scores": [
+              "산업",
+              "보건"
+            ],
+            "number": 2,
+            "score": "산업"
+          },
+          {
+            "count_before": 0,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건"
+            ],
+            "field_id": 140,
+            "least_used_scores": [
+              "보건"
+            ],
+            "number": 3,
+            "score": "보건"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "산업",
+          "보건"
+        ],
+        "result_speech": {
+          "대성공": "전하, 담당자들의 협의가 여러 포구와 장시에 고르게 이어져 선택하신 방침의 개선이 뚜렷해졌사옵니다.",
+          "대실패": "전하, 담당자들이 정한 차례를 함께 지키지 못하여 기다림과 작업 부담이 크게 남았사옵니다. 참여자의 시간과 부담을 다시 맞추어야 하옵니다.",
+          "성공": "전하, 기존 포구와 장시 담당자들이 정한 순서를 함께 지켜 선택하신 방침의 개선을 이루었사옵니다.",
+          "실패": "전하, 조정을 시도하였으나 현장의 차이를 충분히 반영하지 못하여 기대한 개선에 이르지 못하였사옵니다.",
+          "초성공": "전하, 각 포구와 장시가 형편에 맞게 순서를 조정하면서도 약속을 함께 지켜 선택하신 방침의 개선이 널리 자리 잡았사옵니다.",
+          "초실패": "전하, 조정 약속이 서로 어긋나 기존 차례까지 흔들렸사옵니다. 현장에서 지키기 어려운 순서를 거두고 각 포구와 장시의 형편을 다시 대조해야 하옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "1840년 2분기 전라도의 수산·연안생업을 맡아 아뢰옵니다. 본 안은 이미 있는 어업과 연안 장시를 바탕으로 생선의 양륙, 인수, 장시 판매를 잇는 상업상의 조정에 한정하옵니다. 새 항만·선박·기술의 도입을 전제하지 않사옵니다.",
+          "fact_status": "기존 어업과 연안 장시를 정책의 기반으로 삼았사오며, 특정 포구에서 실제로 거래가 지체되었다거나 누가 값을 억누르고 부정을 저질렀다는 사실을 확인하여 아뢰는 것은 아니옵니다. 양륙·인수·판매 시각이 어긋날 때 생길 손실과 각 거래 주체의 부담을 미리 다루는 정책 경쟁의 사안이옵니다.",
+          "problem": "전하, 전라도의 기존 포구와 가까운 장시에서 생선을 받는 때와 내다 파는 때가 서로 맞지 않으면, 어민은 물건을 오래 붙들고 객주는 한꺼번에 몰린 물건을 받아야 하옵니다. 새 포구나 배를 늘리지 않고도 양륙과 매매의 순서를 맞출 여지가 있사오나, 어민의 도착 형편을 먼저 살필지, 객주의 인수 차례를 먼저 정할지, 장시의 거래 시각에 맞출지를 두고 이해가 갈릴 수 있사옵니다. 신 오해린은 기존 포구와 장시를 잇는 생선 인수·판매의 조정 기준을 정하여 주시기를 청하옵니다.",
+          "stakeholders": [
+            {
+              "action": "평소 닿는 시각과 매매에 걸리는 시간을 모아 제시하고, 무리 없이 지킬 수 있는 인수 순서를 협의하려 하옵니다.",
+              "actor": "전라도 기존 포구의 어민",
+              "demand": "바다 형편에 따라 도착이 달라지는 사정을 양륙·인수 순서에 반영하여 주기를 바라옵니다.",
+              "interest": "잡아 온 생선을 오래 기다리지 않고 팔아 수입을 확보하는 데 있사옵니다."
+            },
+            {
+              "action": "기존 거래에서 감당할 수 있는 인수 시각과 물량을 제시하고 어민 및 장시 상인과 차례를 맞추려 하옵니다.",
+              "actor": "포구에서 생선을 인수하는 객주",
+              "demand": "어민의 양륙 차례와 장시로 넘길 시각을 함께 정하여 인수 물량을 가늠하게 해 주기를 바라옵니다.",
+              "interest": "들어오는 물량과 장시 판매 시각을 맞추어 인수와 거래의 부담을 줄이는 데 있사옵니다."
+            },
+            {
+              "action": "장시에서 물건이 필요한 시각과 받아 팔 수 있는 물량을 알려 포구 쪽 인수 약속과 맞추려 하옵니다.",
+              "actor": "인근 장시의 생선 소매상",
+              "demand": "포구의 인수 약속에 장시의 거래 시각도 반영하여 주기를 바라옵니다.",
+              "interest": "장시가 열릴 때 팔 물건을 확보하고 늦게 받은 생선의 판매 부담을 줄이는 데 있사옵니다."
+            },
+            {
+              "action": "각 주체가 제시하는 도착·인수·판매 시각과 부담을 대조하여 기존 포구와 장시에서 적용할 조정안을 마련하려 하옵니다.",
+              "actor": "수산·연안생업 담당 오해린",
+              "demand": "양륙·인수·장시 판매 가운데 무엇을 공통 조정의 기준으로 삼을지 조정의 뜻을 내려 주시기를 청하옵니다.",
+              "interest": "어민과 중간 거래자, 장시 상인의 조정을 통해 기존 수산물 거래의 성장을 돕는 데 있사옵니다."
+            }
+          ],
+          "stakes": "생선이 팔리기까지 걸리는 시간을 줄이면 어민의 판매 기회와 장시의 물량 확보를 함께 도울 수 있사옵니다. 다만 차례를 일률로 정하면 늦게 닿는 어민이 불리해질 수 있고, 인수 시간을 객주에게 맞추면 어민의 기다림이 늘 수 있으며, 장시 시각을 앞세우면 객주와 소매상의 운반·인수 부담이 커질 수 있사옵니다. 어느 쪽의 시간과 부담을 기준으로 삼느냐가 전라도 수산물 상업의 성장을 좌우하옵니다."
+        },
+        "situation_hash": "6f4de4bc71e12d02acce935e90bd1968b6d51f5ddbfb292056deff498599ed16",
+        "slot_id": "q17-slot-1",
+        "speech": "전하, 전라도의 기존 포구와 가까운 장시에서 생선을 받는 때와 내다 파는 때가 서로 맞지 않으면, 어민은 물건을 오래 붙들고 객주는 한꺼번에 몰린 물건을 받아야 하옵니다. 새 포구나 배를 늘리지 않고도 양륙과 매매의 순서를 맞출 여지가 있사오나, 어민의 도착 형편을 먼저 살필지, 객주의 인수 차례를 먼저 정할지, 장시의 거래 시각에 맞출지를 두고 이해가 갈릴 수 있사옵니다. 신 오해린은 기존 포구와 장시를 잇는 생선 인수·판매의 조정 기준을 정하여 주시기를 청하옵니다.",
+        "stakeholder_review": [
+          {
+            "action": "평소 닿는 시각과 매매에 걸리는 시간을 모아 제시하고, 무리 없이 지킬 수 있는 인수 순서를 협의하려 하옵니다.",
+            "actor": "전라도 기존 포구의 어민",
+            "demand": "바다 형편에 따라 도착이 달라지는 사정을 양륙·인수 순서에 반영하여 주기를 바라옵니다.",
+            "interest": "잡아 온 생선을 오래 기다리지 않고 팔아 수입을 확보하는 데 있사옵니다."
+          },
+          {
+            "action": "기존 거래에서 감당할 수 있는 인수 시각과 물량을 제시하고 어민 및 장시 상인과 차례를 맞추려 하옵니다.",
+            "actor": "포구에서 생선을 인수하는 객주",
+            "demand": "어민의 양륙 차례와 장시로 넘길 시각을 함께 정하여 인수 물량을 가늠하게 해 주기를 바라옵니다.",
+            "interest": "들어오는 물량과 장시 판매 시각을 맞추어 인수와 거래의 부담을 줄이는 데 있사옵니다."
+          },
+          {
+            "action": "장시에서 물건이 필요한 시각과 받아 팔 수 있는 물량을 알려 포구 쪽 인수 약속과 맞추려 하옵니다.",
+            "actor": "인근 장시의 생선 소매상",
+            "demand": "포구의 인수 약속에 장시의 거래 시각도 반영하여 주기를 바라옵니다.",
+            "interest": "장시가 열릴 때 팔 물건을 확보하고 늦게 받은 생선의 판매 부담을 줄이는 데 있사옵니다."
+          },
+          {
+            "action": "각 주체가 제시하는 도착·인수·판매 시각과 부담을 대조하여 기존 포구와 장시에서 적용할 조정안을 마련하려 하옵니다.",
+            "actor": "수산·연안생업 담당 오해린",
+            "demand": "양륙·인수·장시 판매 가운데 무엇을 공통 조정의 기준으로 삼을지 조정의 뜻을 내려 주시기를 청하옵니다.",
+            "interest": "어민과 중간 거래자, 장시 상인의 조정을 통해 기존 수산물 거래의 성장을 돕는 데 있사옵니다."
+          }
+        ],
+        "status": "published",
+        "title": "전라도 · 전라도 생선 인수와 장시 판매의 순서",
+        "type": "policy_competition",
+        "type_reason": "같은 양륙·인수·판매 조정 문제에 대하여 거래 순서, 기존 작업 자원 배치, 취약 일꾼의 건강 보호 가운데 우선할 기준을 고르는 정책 경쟁이다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "ceiling",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "event_id": "q17-slot-1-event",
+      "player_text": "전: 1 공정거래·소비자보호역량. 통상·상공업역량 주민협의 역량",
+      "quarter": 17,
+      "reason": "사용자 명시 행동과 추가 역량의 독립 기여를 검토. 공개 과업·기준과 경쟁 상대 스냅샷 보존"
+    }
+  ]
+}

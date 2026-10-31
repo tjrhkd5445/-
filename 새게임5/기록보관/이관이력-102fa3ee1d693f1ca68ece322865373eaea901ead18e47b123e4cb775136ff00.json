@@ -1,0 +1,1075 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            140
+          ],
+          "applied_modifier_ids": [
+            "1836q4-event-2:component"
+          ],
+          "automatic_modifier_ids": [
+            "1836q4-event-2:component"
+          ],
+          "excluded": [],
+          "parts": {
+            "구휼·사회보장 역량": 1,
+            "왕권파": 3,
+            "조선 보건": 1,
+            "조선 행정": 5
+          },
+          "source_field_id": 140,
+          "total": 10
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              140
+            ],
+            "applied_modifier_ids": [
+              "1836q4-event-2:component"
+            ],
+            "automatic_modifier_ids": [
+              "1836q4-event-2:component"
+            ],
+            "excluded": [],
+            "parts": {
+              "구휼·사회보장 역량": 1,
+              "왕권파": 3,
+              "조선 보건": 1,
+              "조선 행정": 5
+            },
+            "source_field_id": 140,
+            "total": 10
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              137
+            ],
+            "applied_modifier_ids": [
+              "facility:평안도대공방",
+              "facility:한성대공방"
+            ],
+            "automatic_modifier_ids": [
+              "facility:평안도대공방",
+              "facility:한성대공방"
+            ],
+            "excluded": [],
+            "parts": {
+              "공업·기술 역량": 2,
+              "왕권파": 3,
+              "조선 기술": 2,
+              "조선 산업": 3
+            },
+            "source_field_id": 137,
+            "total": 10
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              133
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-13"
+            ],
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-13"
+            ],
+            "excluded": [],
+            "parts": {
+              "농업·식량 역량": -1,
+              "안동김씨파": 3,
+              "조선 농림수산": 5,
+              "조선 민심": 4
+            },
+            "source_field_id": 133,
+            "total": 11
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "보건",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q17-slot-2-event-1"
+            },
+            "burden_reason": "기존 담당자가 시간 안내·대기 순서·대리 수령 인계 확인을 나누어 맡는 추가 운영 부담이 있다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "초여름 구휼 수령 보호 혼선",
+              "field_id": 140,
+              "success_name": "초여름 구휼 수령 보호 정착"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자가 시간 안내·대기 순서·대리 수령 인계 확인을 나누어 맡는 추가 운영 부담이 있다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 경상도 보건 −2.13%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 경상도 보건 −0.53%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 경상도 보건 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 경상도 보건 +0.40%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 경상도 보건 +1.60%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 경상도 보건 +2.80%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 경상도 보건 (수령 시간·휴식·음수·대리 인계를 실제로 운영하여 취약 주민의 몸 상태를 보호한다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "구휼 수령 중 무리한 대기를 줄이고 쇠약한 주민의 끼니 접근을 안정시키는 보건 수행 능력 개선",
+              "nonduplication": "지정 지역의 보건 성장만 주효과로 삼는다. 현금·시설·별도 절감 보상이나 다른 국정 성장을 중복 지급하지 않는다.",
+              "primary": "growth",
+              "reason": "수령 시간·휴식·음수·대리 인계를 실제로 운영하여 취약 주민의 몸 상태를 보호한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "구휼 수령 중 무리한 대기를 줄이고 쇠약한 주민의 끼니 접근을 안정시키는 보건 수행 능력 개선",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-05",
+                "reason": "수령 시간·휴식·음수·대리 인계를 실제로 운영하여 취약 주민의 몸 상태를 보호한다.",
+                "scope": "node",
+                "score": "보건"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q17-slot-2-event-1",
+            "proposer_id": "person-40-princess-lee-myeonghui-41",
+            "relative_forecast": {
+              "log_ratio": -0.07424077661465045,
+              "opponent": null,
+              "ours": {
+                "base": 22.07454456002741,
+                "budget": 0,
+                "expert": 1.0,
+                "log_power": 4.697645100850131,
+                "national_scores": {
+                  "보건": 10.4060401,
+                  "행정": 46.82718045
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "probabilities": {
+                "대성공": 0.11902753484184414,
+                "대실패": 0.1855994751682292,
+                "성공": 0.26963543621999453,
+                "실패": 0.32195572722386706,
+                "초성공": 0.03763707329748733,
+                "초실패": 0.06614475324857774
+              },
+              "requirement": 27.320005661140193
+            },
+            "relative_power": {
+              "base": 22.07454456002741,
+              "budget": 0,
+              "expert": 1.0,
+              "log_power": 4.697645100850131,
+              "national_scores": {
+                "보건": 10.4060401,
+                "행정": 46.82718045
+              },
+              "political": 3.0,
+              "royal": 0
+            },
+            "requirement": {
+              "complexity": "familiar",
+              "level": 2,
+              "reason": "경상 여러 기존 구휼 창구와 그 수령·전달 범위 안에서 익숙한 지급 업무의 시간과 작업 순서를 조정한다. 새 기관·시설·인력 없이 창구 간 조율을 수행하는 지역 단위 업무다.",
+              "scale": "regional"
+            },
+            "requirement_value": 27.320005661140193,
+            "response": {
+              "action": "경상 기존 구휼 창구들의 수령 시간을 나누어 안내하고 쇠약한 주민의 대기 순서를 조정한다. 기존 그늘·자리·사용 가능한 물과 그릇 범위에서 휴식과 음수를 제공하며, 기존 대리 수령 경로의 인계 여부를 담당자가 지급 때 확인한다.",
+              "burden": "기존 담당자가 시간 안내·대기 순서·대리 수령 인계 확인을 나누어 맡는 추가 운영 부담이 있다.",
+              "observable_result": "쇠약한 주민이 안내받은 시간에 쉬며 수령하고, 직접 오지 못한 대상의 인계 여부가 기존 지급 장부에서 구별된다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 기존 창구에서 받을 때를 나누어 알리고 기력이 약한 분부터 오래 서 있지 않도록 순서를 잡겠사옵니다. 지금 쓸 수 있는 그늘과 자리, 깨끗한 물과 그릇을 먼저 살피고 그 범위에서 쉬며 기다리게 하겠사옵니다. 직접 오지 못하는 분은 기존에 대신 받아 가는 길을 이용하되 받을 사람과 전할 사람을 함께 적어 끼니가 닿았는지 살피겠사옵니다. 새 일손을 청하지 않는 만큼 담당자들의 시간 조정은 필요하옵니다.",
+            "title": "나누어 받는 때와 쉬어 갈 자리",
+            "workload_reference": {
+              "base": "22.76667138428349390006941462156096638229",
+              "fields": {
+                "보건": {
+                  "growth_multiplier": "7.09883720930232558139534883720930232558",
+                  "initial": "10",
+                  "trend_field": "보건",
+                  "value": "10.86864632630020218266574061380882163406"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "45",
+                  "trend_field": "행정",
+                  "value": "47.68959356656099366954913755089841235718"
+                }
+              },
+              "node_id": "joseon-node-05",
+              "quarter": 17,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "산업",
+                "기술"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q17-slot-2-event-2"
+            },
+            "burden_reason": "기존 일손이 용기 선별·세척·회수와 꾸림 순서 변경을 맡아 작업 배치를 다시 맞춰야 한다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "꾸림 작업과 용기 회수 혼선",
+              "field_id": 137,
+              "success_name": "기존 용기 활용 꾸림 작업 정착"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 일손이 용기 선별·세척·회수와 꾸림 순서 변경을 맡아 작업 배치를 다시 맞춰야 한다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 경상도 산업 −2.96%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 경상도 산업 −0.74%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 경상도 산업 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 경상도 산업 +0.56%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 경상도 산업 +2.22%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 경상도 산업 +3.89%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 경상도 산업 (꾸림과 용기 재사용의 실제 작업 흐름을 개선해 현지 수공업적 처리 능력을 높인다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "기존 도구와 자재를 활용한 구휼 식품 꾸림·인계 작업의 생산 운용 능력 개선",
+              "nonduplication": "지정 지역의 산업 성장만 주효과로 삼는다. 현금·시설·별도 절감 보상이나 다른 국정 성장을 중복 지급하지 않는다.",
+              "primary": "growth",
+              "reason": "꾸림과 용기 재사용의 실제 작업 흐름을 개선해 현지 수공업적 처리 능력을 높인다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "기존 도구와 자재를 활용한 구휼 식품 꾸림·인계 작업의 생산 운용 능력 개선",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-05",
+                "reason": "꾸림과 용기 재사용의 실제 작업 흐름을 개선해 현지 수공업적 처리 능력을 높인다.",
+                "scope": "node",
+                "score": "산업"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q17-slot-2-event-2",
+            "proposer_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+            "relative_forecast": {
+              "log_ratio": 0.0835392134313988,
+              "opponent": {
+                "base": 22.07454456002741,
+                "budget": 0,
+                "expert": 1.0,
+                "log_power": 4.697645100850131,
+                "national_scores": {
+                  "보건": 10.4060401,
+                  "행정": 46.82718045
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "ours": {
+                "base": 23.268613040188708,
+                "budget": 0,
+                "expert": 2.0,
+                "log_power": 4.856979980905991,
+                "national_scores": {
+                  "기술": 20.8120802,
+                  "산업": 26.01510025
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "probabilities": {
+                "대성공": 0.1903352473126373,
+                "대실패": 0.1155002313646818,
+                "성공": 0.32395560628076625,
+                "실패": 0.26541648823226516,
+                "초성공": 0.06847960470944103,
+                "초실패": 0.036312822100208496
+              },
+              "requirement": 28.7937052210271
+            },
+            "relative_power": {
+              "base": 23.268613040188708,
+              "budget": 0,
+              "expert": 2.0,
+              "log_power": 4.856979980905991,
+              "national_scores": {
+                "기술": 20.8120802,
+                "산업": 26.01510025
+              },
+              "political": 3.0,
+              "royal": 0
+            },
+            "requirement": {
+              "complexity": "familiar",
+              "level": 2,
+              "reason": "경상 여러 기존 구휼 창구와 그 수령·전달 범위 안에서 익숙한 지급 업무의 시간과 작업 순서를 조정한다. 새 기관·시설·인력 없이 창구 간 조율을 수행하는 지역 단위 업무다.",
+              "scale": "regional"
+            },
+            "requirement_value": 28.7937052210271,
+            "response": {
+              "action": "같은 범위의 경상 기존 구휼 창구에서 사용 가능한 기존 용기·포장 재료를 선별하고 기존 연장으로 분량 나누기·담기·묶기·인계 순서를 정돈한다. 씻고 말릴 수 있는 용기의 회수·재사용을 기존 전달 편에 맞추고 실제 꾸릴 수 있는 분량만 지급 준비한다.",
+              "burden": "기존 일손이 용기 선별·세척·회수와 꾸림 순서 변경을 맡아 작업 배치를 다시 맞춰야 한다.",
+              "observable_result": "기존 용기와 연장으로 꾸려 인계하는 작업이 이어지고 미처 담지 못한 물량과 반환 용기의 처리 순서가 분명해진다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 창구마다 이미 쓸 수 있는 용기와 포장 재료의 상태를 살피고 끼니를 담는 일, 묶는 일, 넘기는 일을 차례로 나누겠사옵니다. 깨끗이 씻어 말릴 수 있는 것은 돌려 쓰되 상한 재료는 쓰지 않겠사옵니다. 담을 수 있는 분량만 준비하여 기다리는 음식이 쌓이지 않게 하고 기존 전달 길에 맞춰 내어주겠사옵니다. 기존 연장과 일손으로 꾸리는 솜씨를 높이는 일이니 일의 순서와 용기 회수에는 수고가 더 들겠사옵니다.",
+            "title": "있는 용기로 나눠 꾸리고 되돌려 쓰기",
+            "workload_reference": {
+              "base": "23.99475435085591525918130059469153722351",
+              "fields": {
+                "기술": {
+                  "growth_multiplier": "4.634979480164158686730506155950752393981",
+                  "initial": "20",
+                  "trend_field": "기술",
+                  "value": "21.34700873688134505223541916951251916988"
+                },
+                "산업": {
+                  "growth_multiplier": "5.962459016393442622950819672131147540985",
+                  "initial": "25",
+                  "trend_field": "산업",
+                  "value": "26.97090929480885362656396812374538670032"
+                }
+              },
+              "node_id": "joseon-node-05",
+              "quarter": 17,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "농림수산",
+                "민심"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q17-slot-2-event-3"
+            },
+            "burden_reason": "기존 담당자와 수령·전달자가 농사 일과와 식량 지급 가능량을 맞추는 일정 조정 부담을 나누어 진다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "농사 일과와 식량 지급의 엇갈림",
+              "field_id": 133,
+              "success_name": "농사 일과에 맞춘 식량 인계 정착"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자와 수령·전달자가 농사 일과와 식량 지급 가능량을 맞추는 일정 조정 부담을 나누어 진다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 경상도 농림수산 −1.75%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 경상도 농림수산 −0.44%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 경상도 농림수산 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 경상도 농림수산 +0.33%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 경상도 농림수산 +1.31%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 경상도 농림수산 +2.30%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 경상도 농림수산 (지급 가능한 현물과 농번기 일과를 맞추는 실제 운용으로 농가의 작업 중단을 줄인다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "식량 지급과 농사 일과의 충돌을 줄여 농가의 농작업 지속과 식량 운용 능력 개선",
+              "nonduplication": "지정 지역의 농림수산 성장만 주효과로 삼는다. 현금·시설·별도 절감 보상이나 다른 국정 성장을 중복 지급하지 않는다.",
+              "primary": "growth",
+              "reason": "지급 가능한 현물과 농번기 일과를 맞추는 실제 운용으로 농가의 작업 중단을 줄인다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "식량 지급과 농사 일과의 충돌을 줄여 농가의 농작업 지속과 식량 운용 능력 개선",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-05",
+                "reason": "지급 가능한 현물과 농번기 일과를 맞추는 실제 운용으로 농가의 작업 중단을 줄인다.",
+                "scope": "node",
+                "score": "농림수산"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q17-slot-2-event-3",
+            "proposer_id": "person-32-farmers-coop-chair-seo-bokhee-33",
+            "relative_forecast": {
+              "log_ratio": -0.13807635989413658,
+              "opponent": {
+                "base": 22.07454456002741,
+                "budget": 0,
+                "expert": 1.0,
+                "log_power": 4.697645100850131,
+                "national_scores": {
+                  "보건": 10.4060401,
+                  "행정": 46.82718045
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "ours": {
+                "base": 48.808654482394594,
+                "budget": 0,
+                "expert": -1.0,
+                "log_power": 5.675731742780959,
+                "national_scores": {
+                  "농림수산": 57.23322055,
+                  "민심": 41.6241604
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "probabilities": {
+                "대성공": 0.096396759757858,
+                "대실패": 0.21902777122180855,
+                "성공": 0.2395279312583558,
+                "실패": 0.3318680101130161,
+                "초성공": 0.029405003962833853,
+                "초실패": 0.08377452368612771
+              },
+              "requirement": 59.22148981659866
+            },
+            "relative_power": {
+              "base": 48.808654482394594,
+              "budget": 0,
+              "expert": -1.0,
+              "log_power": 5.675731742780959,
+              "national_scores": {
+                "농림수산": 57.23322055,
+                "민심": 41.6241604
+              },
+              "political": 3.0,
+              "royal": 0
+            },
+            "requirement": {
+              "complexity": "familiar",
+              "level": 2,
+              "reason": "경상 여러 기존 구휼 창구와 그 수령·전달 범위 안에서 익숙한 지급 업무의 시간과 작업 순서를 조정한다. 새 기관·시설·인력 없이 창구 간 조율을 수행하는 지역 단위 업무다.",
+              "scale": "regional"
+            },
+            "requirement_value": 59.22148981659866,
+            "response": {
+              "action": "같은 범위의 경상 기존 구휼 창구에서 현재 지급 가능한 식량을 기준으로 지급 분량과 때를 정한다. 마을의 초여름 농사 일과를 고려해 기존 수령·전달 시간을 묶고 기존 전달 경로에 인계를 맞춰 농가가 농사 도중 반복해서 오가거나 기다리는 부담을 줄인다.",
+              "burden": "기존 담당자와 수령·전달자가 농사 일과와 식량 지급 가능량을 맞추는 일정 조정 부담을 나누어 진다.",
+              "observable_result": "현재 식량 범위에서 정한 끼니가 농사 일과를 피한 때에 수령·인계되고 농가의 반복 대기가 줄어든다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 농사에 손이 급한 때에 식량을 받거나 대신 전하느라 일을 놓치지 않게 하겠사옵니다. 창구의 수령과 전달 때를 마을의 농사 일과에 맞추고 지금 내어줄 수 있는 식량의 분량에 따라 나누어 준비하겠사옵니다. 이미 다니는 전달 길과 기존 수령자를 활용하되 일을 멈추고 기다려야 하는 때를 줄이겠사옵니다. 새 식량을 사들이는 대신 현물의 쓰임과 농사 시간을 함께 맞추는 수고를 맡겠사옵니다.",
+            "title": "농사 때를 살려 끼니를 잇기",
+            "workload_reference": {
+              "base": "49.35124151383222144035907777806111955849",
+              "fields": {
+                "농림수산": {
+                  "growth_multiplier": "2.559202637889688249400479616306954436450",
+                  "initial": "55",
+                  "trend_field": "농림수산",
+                  "value": "57.24099023258851432549369555107605893297"
+                },
+                "민심": {
+                  "growth_multiplier": "4.278301886792452830188679245283018867924",
+                  "initial": "40",
+                  "trend_field": "민심",
+                  "value": "42.54896760276500617739022251978662627748"
+                }
+              },
+              "node_id": "joseon-node-05",
+              "quarter": 17,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_target": "보건",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "7cca2e589b0371eae9166dd8767faaf13338e45285d2a2acc4755eb65a402d6d",
+        "effect_selection_version": 1,
+        "field_ids": [
+          140,
+          137,
+          133
+        ],
+        "generation_version": 2,
+        "id": "q17-slot-2-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "4e073dc800c63ad06e77a40b9215d053387d22bab950edbfbf6c974bd07777d2",
+        "person_field_version": 2,
+        "quarter": 17,
+        "relative_baseline_power": {
+          "base": 22.07454456002741,
+          "budget": 0,
+          "expert": 1.0,
+          "log_power": 4.697645100850131,
+          "national_scores": {
+            "보건": 10.4060401,
+            "행정": 46.82718045
+          },
+          "political": 3.0,
+          "royal": 0
+        },
+        "relative_node_id": "joseon-node-05",
+        "relative_rule": {
+          "activation_quarter": 17,
+          "completion_base": 100,
+          "completion_conditions": false,
+          "completion_levels": {
+            "다소단순": 90,
+            "단순": 75,
+            "매우어려움": 135,
+            "보통": 100,
+            "어려움": 115
+          },
+          "complexity_factors": {
+            "complex": 1.35,
+            "familiar": 1,
+            "new": 1.15
+          },
+          "draw_sides": 9007199254740992,
+          "expert_divisor": 12,
+          "grade_edges": [
+            -2.9444389791664403,
+            -1.3862943611198906,
+            0,
+            1.3862943611198906,
+            2.9444389791664403
+          ],
+          "log_ratio_scale": 4,
+          "national_floor": 1,
+          "royal_diminishes": false,
+          "scale_factors": {
+            "national": 1.75,
+            "regional": 1.2,
+            "single": 1,
+            "wide": 1.45
+          },
+          "support_divisor": 20,
+          "support_knee": 5,
+          "task_levels": {
+            "1": 20,
+            "2": 30,
+            "3": 45,
+            "4": 65,
+            "5": 90
+          },
+          "version": "relative-v1"
+        },
+        "reporter_id": "person-40-princess-lee-myeonghui-41",
+        "response_allocation_audit": [
+          {
+            "count_before": 1,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술"
+            ],
+            "field_id": 137,
+            "least_used_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술"
+            ],
+            "number": 2,
+            "score": "산업"
+          },
+          {
+            "count_before": 1,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술"
+            ],
+            "field_id": 133,
+            "least_used_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술"
+            ],
+            "number": 3,
+            "score": "농림수산"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "산업",
+          "농림수산"
+        ],
+        "result_speech": {
+          "대성공": "전하, 창구마다 수령과 전달의 때를 맞추는 일이 수월해졌사옵니다. 일손이 한때 몰리는 부담도 줄어든 만큼 쓰임을 잘 이어가겠사옵니다.",
+          "대실패": "전하, 수령과 전달을 맞추려던 조정이 어긋나 기존 담당자들의 부담이 커졌사옵니다. 실행한 범위를 거두어 창구의 기본 지급을 먼저 돌보겠사옵니다.",
+          "성공": "전하, 채택한 방식으로 기존 창구의 수령과 전달이 전보다 안정되었사옵니다. 맡은 일의 범위를 지키며 이 방식을 이어가겠사옵니다.",
+          "실패": "전하, 정한 방식이 창구마다 자리 잡지 못하여 바라던 개선을 이루지 못했사옵니다. 어느 대목에서 수령과 전달이 이어지지 않았는지 살피겠사옵니다.",
+          "초성공": "전하, 채택한 방식이 여러 창구에 고르게 자리 잡고 담당자들도 현장 사정에 맞게 운용하게 되었사옵니다. 이번에 익힌 방법을 잃지 않고 이어가겠사옵니다.",
+          "초실패": "전하, 채택한 방식이 창구의 실제 일손과 맞지 않아 수령과 전달에 혼선이 크게 남았사옵니다. 맡은 일을 줄여 기존 지급부터 추슬러야 하옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "1840년 2분기 경상 지역의 기존 구휼 창구를 바탕으로, 초여름 쇠약한 주민의 끼니 접근과 대기·전달 과정의 건강 보호를 다룬다. 구휼·사회보장 분야의 지원 도달성을 보건 개선으로 연결한다.",
+          "fact_status": "기존 구휼 창구의 존재만 전제한다. 장시간 대기, 물·휴식 부족, 끼니 전달 누락은 운영상 살펴야 할 위험이며 발생 확정 사실이 아니다. 질병 유행·실제 피해자·추가 인력·신규 재원을 전제하지 않는다.",
+          "problem": "전하, 경상의 기존 구휼 창구를 초여름에도 기력이 약한 이들이 무리 없이 이용할 수 있도록 살필 때이옵니다. 곡식이나 끼니를 받을 길이 열려 있어도, 볕 아래 오래 기다려야 하거나 직접 오지 못하면 그 도움이 몸에 닿기 어렵사옵니다. 다녀올 기운이 있는 이에게는 기다리는 동안 쉴 자리와 마실 물이 필요하고, 거동이 어려운 이에게는 먹을 것을 대신 받아 전할 길이 필요하옵니다. 다만 대신 받는 사람이 있더라도 정작 당사자에게 끼니가 닿는지 살피지 않으면 창구에서 내준 것으로 일을 마치게 되옵니다. 기존 구휼을 맡은 이들이 감당할 수 있는 범위 안에서, 어느 때 찾아오면 받을 수 있는지와 오지 못하는 이를 어떻게 살필지를 정해 주시옵소서. 저는 창구에 올 수 있는 사람만 남고 쇠약한 이가 빠지는 일이 없도록, 기다림과 전달의 사정을 함께 살펴주시기를 청하옵니다.",
+          "stakeholders": [
+            {
+              "action": "기존 구휼 창구를 이용하거나 거동 사정에 따라 직접 수령할 수 있는지를 판단해야 한다.",
+              "actor": "경상의 기력이 약한 구휼 대상 주민",
+              "demand": "받을 수 있는 때를 알 수 있고 대기 중 쉬며 물을 마실 수 있으며 거동이 어려우면 전달받을 수 있는 경로",
+              "interest": "몸에 무리가 적은 방식으로 끼니와 구휼을 받는 일"
+            },
+            {
+              "action": "기존 창구의 구휼 접수와 지급을 맡고 있다.",
+              "actor": "경상 지역 기존 구휼 창구 담당자",
+              "demand": "직접 수령과 대신 수령의 처리 기준 및 창구 이용 시간에 관한 일관된 방침",
+              "interest": "기존 운영 범위 안에서 수령 순서와 전달 책임을 감당하는 일"
+            },
+            {
+              "action": "기존 구휼 창구의 초여름 이용·전달 방식을 조정할 필요를 조정에 아뢴다.",
+              "actor": "사회복지위원장 이명희",
+              "demand": "대기 중 건강 보호와 직접 오지 못하는 주민의 수령 경로를 함께 살피는 방침",
+              "interest": "지원이 쇠약한 주민에게 실제로 닿고 창구 접근의 어려움 때문에 배제되지 않는 일"
+            }
+          ],
+          "stakes": "구휼의 수령 절차와 이용 가능한 때가 쇠약한 주민의 몸 상태에 맞지 않으면 끼니를 얻으려는 이동과 대기 자체가 부담이 된다. 창구 운영 부담과 가정까지의 실제 도달성을 함께 다루어야 한다."
+        },
+        "situation_hash": "afe54106334730084bd754bdfa215594b915cf1a05478b4d009945a0fd3f587b",
+        "slot_id": "q17-slot-2",
+        "speech": "전하, 경상의 기존 구휼 창구를 초여름에도 기력이 약한 이들이 무리 없이 이용할 수 있도록 살필 때이옵니다. 곡식이나 끼니를 받을 길이 열려 있어도, 볕 아래 오래 기다려야 하거나 직접 오지 못하면 그 도움이 몸에 닿기 어렵사옵니다. 다녀올 기운이 있는 이에게는 기다리는 동안 쉴 자리와 마실 물이 필요하고, 거동이 어려운 이에게는 먹을 것을 대신 받아 전할 길이 필요하옵니다. 다만 대신 받는 사람이 있더라도 정작 당사자에게 끼니가 닿는지 살피지 않으면 창구에서 내준 것으로 일을 마치게 되옵니다. 기존 구휼을 맡은 이들이 감당할 수 있는 범위 안에서, 어느 때 찾아오면 받을 수 있는지와 오지 못하는 이를 어떻게 살필지를 정해 주시옵소서. 저는 창구에 올 수 있는 사람만 남고 쇠약한 이가 빠지는 일이 없도록, 기다림과 전달의 사정을 함께 살펴주시기를 청하옵니다.",
+        "stakeholder_review": [
+          {
+            "action": "기존 구휼 창구를 이용하거나 거동 사정에 따라 직접 수령할 수 있는지를 판단해야 한다.",
+            "actor": "경상의 기력이 약한 구휼 대상 주민",
+            "demand": "받을 수 있는 때를 알 수 있고 대기 중 쉬며 물을 마실 수 있으며 거동이 어려우면 전달받을 수 있는 경로",
+            "interest": "몸에 무리가 적은 방식으로 끼니와 구휼을 받는 일"
+          },
+          {
+            "action": "기존 창구의 구휼 접수와 지급을 맡고 있다.",
+            "actor": "경상 지역 기존 구휼 창구 담당자",
+            "demand": "직접 수령과 대신 수령의 처리 기준 및 창구 이용 시간에 관한 일관된 방침",
+            "interest": "기존 운영 범위 안에서 수령 순서와 전달 책임을 감당하는 일"
+          },
+          {
+            "action": "기존 구휼 창구의 초여름 이용·전달 방식을 조정할 필요를 조정에 아뢴다.",
+            "actor": "사회복지위원장 이명희",
+            "demand": "대기 중 건강 보호와 직접 오지 못하는 주민의 수령 경로를 함께 살피는 방침",
+            "interest": "지원이 쇠약한 주민에게 실제로 닿고 창구 접근의 어려움 때문에 배제되지 않는 일"
+          }
+        ],
+        "status": "published",
+        "title": "경상도 · 경상 구휼 창구의 초여름 수령과 전달",
+        "type": "policy_competition",
+        "type_reason": "기존 구휼 창구의 운영 방식을 달리하는 정책경쟁이다. 지원을 가로막는 별도 상대의 행동은 확인되지 않았다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "ceiling",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "event_id": "q17-slot-2-event",
+      "player_text": "경: 2 주민협의 역량 구휼·사회보장역량",
+      "quarter": 17,
+      "reason": "사용자 명시 행동과 추가 역량의 독립 기여를 검토. 공개 과업·기준과 경쟁 상대 스냅샷 보존"
+    }
+  ]
+}

@@ -1,0 +1,1044 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            103
+          ],
+          "applied_modifier_ids": [],
+          "automatic_modifier_ids": [],
+          "excluded": [],
+          "parts": {
+            "안동김씨파": 3,
+            "재정·조세 역량": 0,
+            "조선 재정": 3,
+            "조선 행정": 5
+          },
+          "source_field_id": 103,
+          "total": 11
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              103
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "안동김씨파": 3,
+              "재정·조세 역량": 0,
+              "조선 재정": 3,
+              "조선 행정": 5
+            },
+            "source_field_id": 103,
+            "total": 11
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              127
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-08"
+            ],
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-08"
+            ],
+            "excluded": [],
+            "parts": {
+              "안동김씨파": 3,
+              "일본교섭 역량": 1,
+              "조선 외교": 2,
+              "조선 행정": 5
+            },
+            "source_field_id": 127,
+            "total": 11
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              121
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "안동김씨파": 3,
+              "조선 해군": 1,
+              "조선 행정": 5,
+              "해군작전 역량": 0
+            },
+            "source_field_id": 121,
+            "total": 9
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "재정",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q17-slot-3-event-1"
+            },
+            "burden_reason": "기존 담당자의 일상 업무 안에서 청구와 인계 자료를 맞추며 추가 현금 지출·새 인력·시설 없이 집행한다.",
+            "cash_cost": "0.00",
+            "civil_savings_version": 1,
+            "component_spec": {
+              "failure_name": "공동 청구 구별 혼선",
+              "field_id": 103,
+              "success_name": "공동 청구 지급 정착"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자의 일상 업무 안에서 청구와 인계 자료를 맞추며 추가 현금 지출·새 인력·시설 없이 집행한다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [
+                    "civil_multiplier = 0.99 (매년Q2부터 정산·동일계수 중복누적없음; 등급별 관청 민간운영비 절감·다음 정산부터·동일 계수 중복 누적 없음)"
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [
+                    "civil_multiplier = 0.98 (매년Q2부터 정산·동일계수 중복누적없음; 등급별 관청 민간운영비 절감·다음 정산부터·동일 계수 중복 누적 없음)"
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [
+                    "civil_multiplier = 0.97 (매년Q2부터 정산·동일계수 중복누적없음; 등급별 관청 민간운영비 절감·다음 정산부터·동일 계수 중복 누적 없음)"
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [],
+                  "start_direct": []
+                }
+              ],
+              "targets": []
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "반복되는 관청 민간운영비의 중복 지급 방지",
+              "nonduplication": "기존 재정 일원화의 분산 결함 제거를 반복하지 않는다. 현금 회수·성장·시설 보상을 덧붙이지 않고 기존 0.99보다 불리한 계수 적용 및 같은 절감 누적을 막는다.",
+              "primary": "finance_rule",
+              "reason": "공동 사용 물품에 대한 복수 청구를 지급 전에 합치는 것이 일상 지출 구조를 직접 개선한다.",
+              "target": "관청 민간운영비 중복 집행 정비",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [
+                {
+                  "delta": 0,
+                  "kind": "finance_rule",
+                  "parameter": "civil_multiplier",
+                  "reason": "등급별 관청 민간운영비 절감·다음 정산부터·동일 계수 중복 누적 없음",
+                  "value": "0.98"
+                }
+              ],
+              "대실패": [],
+              "성공": [
+                {
+                  "delta": 0,
+                  "kind": "finance_rule",
+                  "parameter": "civil_multiplier",
+                  "reason": "등급별 관청 민간운영비 절감·다음 정산부터·동일 계수 중복 누적 없음",
+                  "value": "0.99"
+                }
+              ],
+              "실패": [],
+              "초성공": [
+                {
+                  "delta": 0,
+                  "kind": "finance_rule",
+                  "parameter": "civil_multiplier",
+                  "reason": "등급별 관청 민간운영비 절감·다음 정산부터·동일 계수 중복 누적 없음",
+                  "value": "0.97"
+                }
+              ],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "반복되는 민간운영비 중복 집행을 줄인다. 실패계열은 계수를 유지하고 성공·대성공·초성공에는 0.99·0.98·0.97을 다음 정산부터 적용하되 기존보다 나빠지거나 절감을 중복 누적하지 않는다.",
+            "extra_burden": "1",
+            "growth_targets": [],
+            "mode": "immediate",
+            "number": 1,
+            "outcome_profile": {
+              "type": "civil_operating_cost",
+              "version": 1
+            },
+            "outcome_profile_version": 1,
+            "policy_id": "q17-slot-3-event-1",
+            "proposer_id": "person-02-finance-minister-3",
+            "relative_forecast": {
+              "log_ratio": -0.3968650428339302,
+              "opponent": null,
+              "ours": {
+                "base": 347.30501326939134,
+                "budget": 0,
+                "expert": 0.0,
+                "log_power": 8.590059425621964,
+                "national_scores": {
+                  "재정": 292.58709895108893,
+                  "행정": 412.2559493377244
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "probabilities": {
+                "대성공": 0.0379800672959677,
+                "대실패": 0.34539077392482675,
+                "성공": 0.1211157942580684,
+                "실패": 0.2801359289876909,
+                "초성공": 0.010645671592755868,
+                "초실패": 0.20473176394069034
+              },
+              "requirement": 507.380572051425
+            },
+            "relative_power": {
+              "base": 347.30501326939134,
+              "budget": 0,
+              "expert": 0.0,
+              "log_power": 8.590059425621964,
+              "national_scores": {
+                "재정": 292.58709895108893,
+                "행정": 412.2559493377244
+              },
+              "political": 3.0,
+              "royal": 0
+            },
+            "requirement": {
+              "complexity": "familiar",
+              "level": 2,
+              "reason": "중앙 여러 관청의 기존 소모품 청구를 함께 조정한다. 전국에 새 체계를 설치하지 않으며 익숙한 지급·대조 업무의 조정량을 기준으로 한다.",
+              "scale": "wide"
+            },
+            "requirement_value": 507.380572051425,
+            "response": {
+              "action": "공동 업무 소모품은 주관 관청의 단일 청구에 수요를 합치고 재정 담당자가 기존 지급 내역과 대조하여 중복분만 제외한다.",
+              "burden": "기존 담당자의 청구 취합·사용 몫 확인 작업이 늘어난다.",
+              "observable_result": "공동 용도별 지급 청구 하나와 관청별 배분 몫이 남고, 독립 수요는 별도 사유로 구별된다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 공동 업무에 쓸 종이와 등잔 기름은 주관 관청 한 곳이 청구하고, 함께 쓰는 관청은 필요한 몫을 그 청구에 보태게 하겠사옵니다. 재정 담당자는 이미 지급한 용도와 수량을 살펴 겹친 몫만 덜고, 따로 필요한 물품은 사유를 적어 지급하게 하겠사옵니다. 새 관청이나 인원을 두지 않는 대신 기존 담당자들이 서로의 청구를 맞추는 수고를 맡아야 하옵니다.",
+            "title": "공동 소모품 청구를 한 번만 지급",
+            "workload_reference": {
+              "base": "349.9176358975344951828770944021134950988",
+              "fields": {
+                "재정": {
+                  "growth_multiplier": "3.770696548435608700436489014415141400432",
+                  "initial": "280",
+                  "trend_field": "재정",
+                  "value": "296.2483557853990131180042856228175640590"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "390",
+                  "trend_field": "행정",
+                  "value": "413.3098109101952784694258587744529070956"
+                }
+              },
+              "node_id": null,
+              "quarter": 17,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "외교",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q17-slot-3-event-2"
+            },
+            "burden_reason": "기존 담당자의 일상 업무 안에서 청구와 인계 자료를 맞추며 추가 현금 지출·새 인력·시설 없이 집행한다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "대일 회답 근거 혼선",
+              "field_id": 127,
+              "success_name": "대일 회답 근거 정착"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자의 일상 업무 안에서 청구와 인계 자료를 맞추며 추가 현금 지출·새 인력·시설 없이 집행한다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 외교 −2.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 외교 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 외교 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 외교 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 외교 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 외교 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 외교 (조선의 대일 교섭에서 설명 근거와 회답 책임의 일관성 향상)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "조선의 대일 교섭에서 설명 근거와 회답 책임의 일관성 향상",
+              "nonduplication": "신규 접촉·합의 체결·일본 태도 개선이나 기술 이전을 주장하지 않는다. 외교 성장만 적용하며 민간운영비 계수 개선은 지급하지 않는다.",
+              "primary": "growth",
+              "reason": "일본교섭 분야의 기존 연락 실무에서 동일 건을 설명하는 조선 담당자들의 교섭 수행을 직접 개선한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "기존 대일 공문을 다루는 조선의 근거 제시와 회답 책임이 명확해져 중앙 외교 수행 능력이 개선된다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": null,
+                "reason": "조선의 대일 교섭에서 설명 근거와 회답 책임의 일관성 향상",
+                "scope": "central",
+                "score": "외교"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q17-slot-3-event-2",
+            "proposer_id": "person-23-japan-minister-27",
+            "relative_forecast": {
+              "log_ratio": 0.06855710668601667,
+              "opponent": {
+                "base": 347.30501326939134,
+                "budget": 0,
+                "expert": 0.0,
+                "log_power": 8.590059425621964,
+                "national_scores": {
+                  "재정": 292.58709895108893,
+                  "행정": 412.2559493377244
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "ours": {
+                "base": 262.1124628892712,
+                "budget": 0,
+                "expert": 1.0,
+                "log_power": 8.2673754754813,
+                "national_scores": {
+                  "외교": 166.65118675,
+                  "행정": 412.2559493377244
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "probabilities": {
+                "대성공": 0.18273171903436103,
+                "대실패": 0.12122258437083899,
+                "성공": 0.32064474642107527,
+                "실패": 0.27217748701875766,
+                "초성공": 0.0647542161502559,
+                "초실패": 0.038469247004711125
+              },
+              "requirement": 386.8641979500133
+            },
+            "relative_power": {
+              "base": 262.1124628892712,
+              "budget": 0,
+              "expert": 1.0,
+              "log_power": 8.2673754754813,
+              "national_scores": {
+                "외교": 166.65118675,
+                "행정": 412.2559493377244
+              },
+              "political": 3.0,
+              "royal": 0
+            },
+            "requirement": {
+              "complexity": "familiar",
+              "level": 2,
+              "reason": "범위를 기존 대일 왕복 공문에 한정하되 연락 담당과 접수·전달·회답을 맡은 여러 관련 부서의 청구·설명 책임을 조정한다. 전국 새 체계가 아니라 익숙한 문서 실무다.",
+              "scale": "wide"
+            },
+            "requirement_value": 386.8641979500133,
+            "response": {
+              "action": "기존 대일 공문 처리 관청들이 동일 왕복 건의 접수·전달·회답과 사용 물품을 연결하여 겹친 접수·보고 비용을 구별하고 회답 담당과 근거를 명시한다.",
+              "burden": "기존 대일 연락 담당자와 관련 관청이 문서 건별 용도·책임을 함께 맞춰야 한다.",
+              "observable_result": "한 교섭 건의 접수·전달·회답 담당과 근거가 이어지고 동일 처리의 비용 청구가 구분된다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 일본과 이미 오가는 공문을 맡은 조선 관청들이 같은 접수와 전달을 각기 별도 일로 적으면, 비용도 겹치고 상대에게 보내는 답변의 근거도 어긋나기 쉽사옵니다. 제게 설명하실 때에도 한 건에 누가 접수하고 누가 답하는지 분명하면 교섭이 수월하옵니다. 기존 연락을 맡은 조선 담당자들이 한 건의 접수·전달·회답과 물품 사용을 이어 적고, 겹친 청구는 그 자리에서 구별하도록 하시옵소서. 장부와 설명을 맞추는 수고는 들지만 새 약정을 기다릴 일은 아니옵니다.",
+            "title": "대일 왕복 문서의 비용 설명을 바로잡기",
+            "workload_reference": {
+              "base": "266.8028951379402236290354634725103223254",
+              "fields": {
+                "외교": {
+                  "growth_multiplier": "5.657142857142857142857142857142857142855",
+                  "initial": "160",
+                  "trend_field": "외교",
+                  "value": "172.2286356987873962902272923823367698376"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "390",
+                  "trend_field": "행정",
+                  "value": "413.3098109101952784694258587744529070956"
+                }
+              },
+              "node_id": null,
+              "quarter": 17,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "해군",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q17-slot-3-event-3"
+            },
+            "burden_reason": "기존 담당자의 일상 업무 안에서 청구와 인계 자료를 맞추며 추가 현금 지출·새 인력·시설 없이 집행한다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "수군 보급 지휘 혼선",
+              "field_id": 121,
+              "success_name": "수군 보급 지휘 정착"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자의 일상 업무 안에서 청구와 인계 자료를 맞추며 추가 현금 지출·새 인력·시설 없이 집행한다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 해군 −2.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 해군 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 해군 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 해군 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 해군 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 해군 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 해군 (기존 수군의 보급 지휘 및 작전 준비 신뢰성 향상)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "기존 수군의 보급 지휘 및 작전 준비 신뢰성 향상",
+              "nonduplication": "함선·무장·창고 등 군사 자산이나 시설을 새로 지급하지 않는다. 해군 성장만 적용하고 운영비 계수 절감은 별도로 지급하지 않는다.",
+              "primary": "growth",
+              "reason": "해군작전 분야에서 필요한 소모품의 요청과 인계를 지휘 책임에 연결해 작전 준비 수행 능력을 직접 개선한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "기존 수군의 보급 요청과 인계 책임을 명확히 하여 중앙 해군의 작전 준비·지휘 수행 능력을 개선한다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": null,
+                "reason": "기존 수군의 보급 지휘 및 작전 준비 신뢰성 향상",
+                "scope": "central",
+                "score": "해군"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q17-slot-3-event-3",
+            "proposer_id": "person-08-naval-chief-21",
+            "relative_forecast": {
+              "log_ratio": -0.014780271163097325,
+              "opponent": {
+                "base": 347.30501326939134,
+                "budget": 0,
+                "expert": 0.0,
+                "log_power": 8.590059425621964,
+                "national_scores": {
+                  "재정": 292.58709895108893,
+                  "행정": 412.2559493377244
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "ours": {
+                "base": 226.8907739051176,
+                "budget": 0,
+                "expert": 0.0,
+                "log_power": 7.975854135444507,
+                "national_scores": {
+                  "해군": 124.8724812,
+                  "행정": 412.2559493377244
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "probabilities": {
+                "대성공": 0.1434428360363248,
+                "대실패": 0.15674318020880823,
+                "성공": 0.29451589615378015,
+                "실패": 0.3051486447029095,
+                "초성공": 0.04726530026930531,
+                "초실패": 0.052884142628872026
+              },
+              "requirement": 334.87977785099713
+            },
+            "relative_power": {
+              "base": 226.8907739051176,
+              "budget": 0,
+              "expert": 0.0,
+              "log_power": 7.975854135444507,
+              "national_scores": {
+                "해군": 124.8724812,
+                "행정": 412.2559493377244
+              },
+              "political": 3.0,
+              "royal": 0
+            },
+            "requirement": {
+              "complexity": "familiar",
+              "level": 2,
+              "reason": "범위를 기존 해군국과 보급 담당의 소모품에 한정하되 여러 관련 부서의 청구·인계·작전 준비 책임을 조정한다. 전국 새 체계나 함대 확충이 아니라 익숙한 보급 실무다.",
+              "scale": "wide"
+            },
+            "requirement_value": 334.87977785099713,
+            "response": {
+              "action": "해군국과 기존 보급 담당이 출동 준비·당직별 소모품 용도를 구별하고 단일 청구 책임자와 인계 보고를 통해 중복 요구 및 미지급 수요를 식별한다.",
+              "burden": "기존 해군국·보급 담당의 용도별 청구 대조와 인계 보고가 늘어난다.",
+              "observable_result": "작전 준비별 청구 책임과 지급·인계 수량이 이어져 중복 요청과 준비상 누락이 구별된다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 수군에 보낼 종이와 등잔 기름까지 본청과 보급 담당이 같은 용도로 각기 청구하면, 필요한 몫이 어디까지 전달되었는지 알기 어렵사옵니다. 해군국의 기존 담당들이 출동 준비와 당직에 쓸 몫을 구별하고, 한 용도에는 청구 책임자 한 사람을 두게 하겠사옵니다. 보급을 넘길 때에는 받은 몫과 아직 필요한 몫을 함께 보고하게 하여, 겹친 요구를 덜면서도 준비에 빠진 물품을 가려내겠사옵니다. 담당자들의 대조 업무는 늘겠으나 새 배나 창고를 마련할 일은 아니옵니다.",
+            "title": "수군 보급 청구의 지휘 책임 구분",
+            "workload_reference": {
+              "base": "230.9515709317221443524773981081610195020",
+              "fields": {
+                "해군": {
+                  "growth_multiplier": "5.535714285714285714285714285714285714285",
+                  "initial": "120",
+                  "trend_field": "해군",
+                  "value": "129.0524122772875597174231801535180338913"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "390",
+                  "trend_field": "행정",
+                  "value": "413.3098109101952784694258587744529070956"
+                }
+              },
+              "node_id": null,
+              "quarter": 17,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "finance_rule",
+        "core_target": "관청 민간운영비 중복 집행 정비",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "28e107383cc54a82bcffa1f618bb778fa25e8139bb899a93de441facd361a05f",
+        "effect_selection_version": 1,
+        "field_ids": [
+          103,
+          127,
+          121
+        ],
+        "generation_version": 2,
+        "id": "q17-slot-3-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "4e073dc800c63ad06e77a40b9215d053387d22bab950edbfbf6c974bd07777d2",
+        "person_field_version": 2,
+        "quarter": 17,
+        "relative_baseline_power": {
+          "base": 347.30501326939134,
+          "budget": 0,
+          "expert": 0.0,
+          "log_power": 8.590059425621964,
+          "national_scores": {
+            "재정": 292.58709895108893,
+            "행정": 412.2559493377244
+          },
+          "political": 3.0,
+          "royal": 0
+        },
+        "relative_node_id": null,
+        "relative_rule": {
+          "activation_quarter": 17,
+          "completion_base": 100,
+          "completion_conditions": false,
+          "completion_levels": {
+            "다소단순": 90,
+            "단순": 75,
+            "매우어려움": 135,
+            "보통": 100,
+            "어려움": 115
+          },
+          "complexity_factors": {
+            "complex": 1.35,
+            "familiar": 1,
+            "new": 1.15
+          },
+          "draw_sides": 9007199254740992,
+          "expert_divisor": 12,
+          "grade_edges": [
+            -2.9444389791664403,
+            -1.3862943611198906,
+            0,
+            1.3862943611198906,
+            2.9444389791664403
+          ],
+          "log_ratio_scale": 4,
+          "national_floor": 1,
+          "royal_diminishes": false,
+          "scale_factors": {
+            "national": 1.75,
+            "regional": 1.2,
+            "single": 1,
+            "wide": 1.45
+          },
+          "support_divisor": 20,
+          "support_knee": 5,
+          "task_levels": {
+            "1": 20,
+            "2": 30,
+            "3": 45,
+            "4": 65,
+            "5": 90
+          },
+          "version": "relative-v1"
+        },
+        "reporter_id": "person-02-finance-minister-3",
+        "response_allocation_audit": [
+          {
+            "count_before": 2,
+            "eligible_scores": [
+              "왕권",
+              "외교",
+              "육군",
+              "해군"
+            ],
+            "field_id": 127,
+            "least_used_scores": [
+              "왕권",
+              "외교",
+              "육군",
+              "해군"
+            ],
+            "number": 2,
+            "score": "외교"
+          },
+          {
+            "count_before": 2,
+            "eligible_scores": [
+              "왕권",
+              "육군",
+              "해군"
+            ],
+            "field_id": 121,
+            "least_used_scores": [
+              "왕권",
+              "육군",
+              "해군"
+            ],
+            "number": 3,
+            "score": "해군"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "외교",
+          "해군"
+        ],
+        "result_speech": {
+          "대성공": "전하, 청구의 용도와 담당 책임이 분명해져 겹친 요구를 처리하는 일이 한결 안정되었사옵니다.",
+          "대실패": "전하, 각 부서의 설명이 엇갈려 겹친 청구를 정리하는 데 큰 차질이 있었사옵니다.",
+          "성공": "전하, 같은 용도의 요구와 실제 필요한 지급을 구별하는 처리가 자리를 잡기 시작하였사옵니다.",
+          "실패": "전하, 청구 구별이 충분히 정착하지 못하여 기대한 개선에는 미치지 못하였사옵니다.",
+          "초성공": "전하, 청구를 나누어 살피고 필요한 곳에 지급하는 처리가 정착하여 담당자들의 집행 솜씨까지 크게 나아졌사옵니다.",
+          "초실패": "전하, 청구의 용도와 책임을 가르는 데 크게 혼선이 생겨, 필요한 지급과 겹친 요구를 제대로 구별하지 못하였사옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "1840년 2분기 중앙 재정·조세 현안. 직전 분기 재정 일원화 완료를 전제로 관청의 일상 민간운영비 중복 청구·집행 예방을 다룬다. 현행 민간운영비 계수 0.99의 기존 절감과 구별되는 지출 용도 중복 정비다.",
+          "fact_status": "기존 재정 일원화 완료와 현행 계수는 제공된 확정 상태다. 공동 사용 소모품의 관청별 중복 청구는 이번 사건의 신규 현안으로 설정하며, 횡령·도난·중복 집행액이나 추가 절감액은 확정하지 않는다.",
+          "problem": "전하, 지난 분기 재정 일원화로 관청마다 갈라져 있던 재정 줄기는 정리되었사옵니다. 이제 같은 곳에서 지출을 살피게 되니, 여러 관청이 함께 쓰는 종이와 등잔 기름 같은 일상 물품을 저마다 필요한 몫으로 청구하여 같은 용도의 비용이 겹치는 문제가 드러나옵니다. 각 관청은 일을 멈출 수 없다며 제 청구를 먼저 인정해 달라 하나, 어느 청구가 이미 마련한 물품과 겹치는지 가리지 않으면 쓰지 않아도 될 운영비가 거듭 나가옵니다. 그렇다고 청구를 한꺼번에 막으면 당장 필요한 물품까지 끊길 수 있사옵니다. 거둔 돈의 길을 다시 만드는 일이 아니라, 이미 모인 지출 안에서 무엇을 한 번만 지급하고 어느 관청에 맡길지 정할 때이옵니다.",
+          "stakeholders": [
+            {
+              "action": "관청별 청구에서 서로 겹치는 일상 소모품 용도를 살피며 처리 방침을 요청한다.",
+              "actor": "재정대신 서윤경과 지출 심사 담당자",
+              "demand": "이미 공급한 물품과 새 청구의 용도를 구별하고 지급 책임을 명확히 할 것",
+              "interest": "같은 용도에 대한 중복 지급 방지와 운영비 통제"
+            },
+            {
+              "action": "각자 맡은 업무를 근거로 일상 물품 청구를 올리고 있다.",
+              "actor": "공동 업무에 소모품을 청구하는 각 관청",
+              "demand": "실제 업무 수요를 인정하고 필요한 물품의 공급을 지체하지 말 것",
+              "interest": "소관 업무에 필요한 물품을 제때 확보하고 공급 누락 책임을 피함"
+            }
+          ],
+          "stakes": "중복 청구를 그대로 지급하면 불필요한 일상 지출이 이어지고, 청구를 일괄 억제하면 관청 업무에 필요한 물품 공급이 지체될 수 있다. 지출 책임과 실제 수요를 함께 다룰 필요가 있다."
+        },
+        "situation_hash": "28ecf9bc06f7c30d13b8681594b85615add1c614469830547722ccc19e502d15",
+        "slot_id": "q17-slot-3",
+        "speech": "전하, 지난 분기 재정 일원화로 관청마다 갈라져 있던 재정 줄기는 정리되었사옵니다. 이제 같은 곳에서 지출을 살피게 되니, 여러 관청이 함께 쓰는 종이와 등잔 기름 같은 일상 물품을 저마다 필요한 몫으로 청구하여 같은 용도의 비용이 겹치는 문제가 드러나옵니다. 각 관청은 일을 멈출 수 없다며 제 청구를 먼저 인정해 달라 하나, 어느 청구가 이미 마련한 물품과 겹치는지 가리지 않으면 쓰지 않아도 될 운영비가 거듭 나가옵니다. 그렇다고 청구를 한꺼번에 막으면 당장 필요한 물품까지 끊길 수 있사옵니다. 거둔 돈의 길을 다시 만드는 일이 아니라, 이미 모인 지출 안에서 무엇을 한 번만 지급하고 어느 관청에 맡길지 정할 때이옵니다.",
+        "stakeholder_review": [
+          {
+            "action": "관청별 청구에서 서로 겹치는 일상 소모품 용도를 살피며 처리 방침을 요청한다.",
+            "actor": "재정대신 서윤경과 지출 심사 담당자",
+            "demand": "이미 공급한 물품과 새 청구의 용도를 구별하고 지급 책임을 명확히 할 것",
+            "interest": "같은 용도에 대한 중복 지급 방지와 운영비 통제"
+          },
+          {
+            "action": "각자 맡은 업무를 근거로 일상 물품 청구를 올리고 있다.",
+            "actor": "공동 업무에 소모품을 청구하는 각 관청",
+            "demand": "실제 업무 수요를 인정하고 필요한 물품의 공급을 지체하지 말 것",
+            "interest": "소관 업무에 필요한 물품을 제때 확보하고 공급 누락 책임을 피함"
+          }
+        ],
+        "status": "published",
+        "title": "중앙 · 관청 소모품의 겹친 청구",
+        "type": "policy_competition",
+        "type_reason": "같은 중복 청구 현안을 재정 공동심사, 대일 교섭 실무, 해군 보급 지휘라는 서로 다른 방법으로 다루는 정책경쟁이다. 집행을 저지하는 외부 상대는 설정하지 않는다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "ceiling",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "event_id": "q17-slot-3-event",
+      "player_text": "중: 1 왕권보정 교육·인력양성역량으로 담당자들 교육. 궁정·의례·왕실사무역량으로 왕실에서도 공동 청구하게 한다.",
+      "quarter": 17,
+      "reason": "사용자 명시 행동과 추가 역량의 독립 기여를 검토. 공개 과업·기준과 경쟁 상대 스냅샷 보존"
+    }
+  ]
+}
