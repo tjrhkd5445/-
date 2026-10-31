@@ -110,10 +110,19 @@ def validate_event(state,event,slot):
         profile=state.get('diplomacy_registry',{}).get('countries',{}).get(country,{})
         initial=any(c.get('cooperation_spec',{}).get('initial_relation') is True and c['cooperation_spec'].get('country')==country and c.get('mode')=='project' and c.get('project_spec',{}).get('project_type')=='objective' for c in event['choices'])
         return slot.get('kind')=='special' and kind in field['slots'] and bool(country) and initial and profile.get('appeared') is True and profile.get('contact') is True
-    require(all(publication_available(fid) for fid in event['field_ids']),'중앙/지역 범위·활성 인물·외교 접촉 조건 불충족')
+    # 자유행동의 미사용 논의 분야는 실제 제안자나 자동 가산 역량이 아니다.
+    checked_fields=event['field_ids']
+    if event.get('free_action') is True:
+        checked_fields={event['field_ids'][0],*(c['component_spec']['field_id'] for c in event['choices'])}
+    require(all(publication_available(fid) for fid in checked_fields),'중앙/지역 범위·활성 인물·외교 접촉 조건 불충족')
     require(event['reporter_id']==FIELDS[event['field_ids'][0]]['person_id'],'최초 분야 전담자가 보고자·1번 제안자')
     for choice in event['choices']:
         fid=choice['component_spec']['field_id']
+        if event.get('free_action') is True and choice['number']==1:
+            representative=BY_PERSON.get(choice['proposer_id'])
+            require(representative is not None and publication_available(representative['id']),'자유행동 대표 집행자의 범위·활성 인물·외교 접촉 조건 불충족')
+            require(fid in event['field_ids'],'자유행동 출처 역량은 사건 분야에서 선정')
+            continue
         require(fid in event['field_ids'] and choice['proposer_id']==FIELDS[fid]['person_id'],'제안자와 전담 사건분야·판정 역량 불일치')
 
 
