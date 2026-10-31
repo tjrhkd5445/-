@@ -125,7 +125,7 @@ def preview(*, population_calculation=True):
                            sum(n['scores']['행정'] for n in nodes))
     return {'mode': '읽기 전용·실제 지급 없음', 'tax_formula':'인구 기반 현행' if population_calculation else '구형 min 공식·인구계산 미활성 호환', 'opening_cash': settings['treasury']['initial_cash'],
             'annual_gross_tax': gross, 'annual_upkeep': upkeep, 'annual_net_income': gross-upkeep,
-            'war_example': war_quarter(cash=20, payment='0.85', personnel=30000,
+            'war_example': war_quarter(cash=20, payment='0.25', personnel=30000,
                                        ships={'슬루프': 40}, endurance=100)}
 
 
