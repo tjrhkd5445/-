@@ -19,7 +19,7 @@ def review(primary,**extra):
 class EffectSelectionTests(unittest.TestCase):
     def setUp(self):
         spec=importlib.util.spec_from_file_location('effect_engine',ROOT/'표준운영.py')
-        self.m=importlib.util.module_from_spec(spec);spec.loader.exec_module(self.m)
+        self.m=importlib.util.module_from_spec(spec);spec.loader.exec_module(self.m);fixture.install_v1(self.m)
         self.s=self.m.begin_quarter(self.m.fresh_state('effect-selection'));self.s['cash']=50
         slot={'id':'effect-test-slot','node_id':next(iter(self.s['countries']['조선']['nodes'])),'field_ids':[20,1,3]}
         self.s['schedule']=[slot];self.slot=slot

@@ -52,11 +52,11 @@ def build(state,slot_id,e):
             payload['opponent']['basis']={'country':'조선','fields':[None,None],'attitude_countries':[],'modifier_reviews':[]}
             payload['opponent']['capacity_field_ids']=[]
         if e.dependency('상대판정').active(state):
-            context['relative_rule_version']='relative-v1'
+            context['relative_rule_version']=e.dependency('상대판정').publication_rule()['version']
             if slot['drawn_type']=='actual_opposition':
-                payload['opponent']['requirement']={key:None for key in ('level','scale','complexity','reason')}
+                payload['opponent']['requirement']={key:None for key in ('difficulty','reason')}
             for choice in payload['choices']:
-                choice['requirement']={key:None for key in ('level','scale','complexity','reason')}
+                choice['requirement']={key:None for key in ('difficulty','reason')}
         command='publish'
     return {'draft_version':VERSION,'command':command,'context':context,'payload':payload,
             'missing':missing(payload)}

@@ -2,6 +2,7 @@
 import copy
 import math
 import unittest
+from legacy_relative_fixture import preserve_v1
 from unittest.mock import patch
 import test_standard_runtime as fixture
 
@@ -10,6 +11,9 @@ rel = e.dependency('상대판정')
 
 
 class RelativeJudgmentTests(unittest.TestCase):
+    def setUp(self):
+        preserve_v1(self, e)
+
     def setup_event(self, project=False, kind='policy_competition'):
         s=e.begin_quarter(e.fresh_state('relative-regression'))
         s['quarter_index']=17
@@ -145,7 +149,7 @@ class RelativeJudgmentTests(unittest.TestCase):
     def test_agreed_project_start_and_complete_use_new_version(self):
         module=e.dependency('tests/test_project_start')
         setup=module.ProjectStartTests();setup.setUp()
-        engine=setup.m;state=setup.s;state['quarter_index']=17
+        engine=setup.m;preserve_v1(self, engine);state=setup.s;state['quarter_index']=17
         event=setup.event;choice=event['choices'][0]
         choice['requirement']=self.req()
         choice['project_spec'].update(completion_level='보통',completion_reason='여러 요소의 통합 운영')

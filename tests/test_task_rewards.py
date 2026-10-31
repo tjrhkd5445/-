@@ -1,6 +1,7 @@
 """과업·범위 보상 확대와 공개/실제 결과·기존 스냅샷 보존."""
 import copy
 import unittest
+from legacy_relative_fixture import preserve_v1
 from decimal import Decimal, localcontext
 from unittest.mock import patch
 from test_standard_runtime import e, r
@@ -12,6 +13,9 @@ rel = e.dependency('상대판정')
 
 
 class TaskRewardTests(unittest.TestCase):
+    def setUp(self):
+        preserve_v1(self, e)
+
     def choice(self, project=False):
         s, event = relative_tests.RelativeJudgmentTests().setup_event(project=project)
         c = event['choices'][0]

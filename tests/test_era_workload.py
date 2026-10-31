@@ -2,6 +2,7 @@
 import copy
 import math
 import unittest
+from legacy_relative_fixture import preserve_v1
 from decimal import Decimal
 from unittest.mock import patch
 
@@ -14,6 +15,9 @@ w = e.dependency('시대작업량')
 
 
 class EraWorkloadTests(unittest.TestCase):
+    def setUp(self):
+        preserve_v1(self, e)
+
     def event(self, project=False):
         return relative_tests.RelativeJudgmentTests().setup_event(project=project)
 

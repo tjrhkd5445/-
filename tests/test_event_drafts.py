@@ -22,7 +22,7 @@ class EventDrafts(unittest.TestCase):
         before=copy.deepcopy(s);d=self.m.build(s,self.sid,self.api)
         self.assertEqual(s,before)
         self.assertIn('payload.opponent.failure_effect',d['missing'])
-        self.assertIn('payload.opponent.requirement.level',d['missing'])
+        self.assertIn('payload.opponent.requirement.difficulty',d['missing'])
         for choice in d['payload']['choices']:
             self.assertNotIn('winner',choice['execution_by_grade'].values())
         with self.assertRaisesRegex(ValueError,'미작성'):self.m.unwrap(s,d,'publish',self.api)

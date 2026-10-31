@@ -52,7 +52,8 @@ def publish(state,event,e):
         spec=c['project_spec']
         if 'scope_review_offset' in spec:e.require(type(spec['scope_review_offset']) is int and 0<spec['scope_review_offset']<=int(e.num(spec['duration']['base'])),'조사 후 재확정 시점 오류')
         e.apply_cost_profile(c);e.validate_choice(s,c,record);e.price_choice(s,c);state_share(c,e)
-        if e.dependency('상대판정').active(s):e.dependency('시대작업량').attach(s,c,slot.get('node_id'),e)
+        if e.dependency('상대판정').active(s):e.dependency('과업보상').attach(c,e.dependency('상대판정').publication_rule())
+        if e.dependency('상대판정').active(s):e.dependency('시대작업량').attach(s,c,slot.get('node_id'),e,force=e.dependency('상대판정').publication_rule()['version']=='integrated-v2')
         c['disclosure']=e.disclose_choice(s,c)
         for row in c['disclosure']['rows']:
             cost,duration,paid=terms(c,row['grade'],e)
@@ -119,10 +120,14 @@ def resolve(state,event_id,choice_number,extra_budget,royal,e):
             b['parts']['왕권보정']=royal_bonus;b['total']+=royal_bonus;s['royal_used']=True
         relative_result=None
         if event.get('relative_rule'):
-            rel=e.dependency('상대판정');e.require(event['relative_rule']==rel.RULE,'공개 상대판정 버전 변경')
-            cpower=rel.power(s,c['basis'],capacity_bonus,event['relative_node_id'],e,royal=e.tier(s['countries']['조선']['central']['왕권']) if royal else 0,capacity_only=False)
-            preview=rel.forecast(event,c,cpower)
-            relative_result=rel.sample(preview['log_ratio'],e.roll(s,event_id+':relative-start',rel.RULE['draw_sides']));relative_result.update(preview)
+            rel=e.dependency('상대판정')
+            if rel.is_integrated(event):
+                relative_result=rel.integrated().start(s,event,c,capacity_bonus,e,royal=e.tier(s['countries']['조선']['central']['왕권']) if royal else 0)
+            else:
+                e.require(event['relative_rule']==rel.RULE,'공개 상대판정 버전 변경')
+                cpower=rel.power(s,c['basis'],capacity_bonus,event['relative_node_id'],e,royal=e.tier(s['countries']['조선']['central']['왕권']) if royal else 0,capacity_only=False)
+                preview=rel.forecast(event,c,cpower)
+                relative_result=rel.sample(preview['log_ratio'],e.roll(s,event_id+':relative-start',rel.RULE['draw_sides']));relative_result.update(preview)
             die=relative_result['draw'];final=margin=relative_result['z'];grade=relative_result['grade']
         else:
             die=e.roll(s,event_id+':start',20);final=die+b['total'];margin=final-event['start_dc'];grade=e.grade(margin,False)

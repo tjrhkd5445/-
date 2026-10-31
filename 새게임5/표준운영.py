@@ -882,8 +882,8 @@ def publish_event(state,event):
             dependency('사건생성절차').validate_deficit_choice(s,c,slot,SimpleNamespace(**globals()))
             validate_choice(s,c,record)
             price_choice(s,c)
-            if dependency('상대판정').active(s):dependency('과업보상').attach(c,dependency('상대판정').RULE)
-            if dependency('상대판정').active(s):dependency('시대작업량').attach(s,c,slot.get('node_id'),SimpleNamespace(**globals()))
+            if dependency('상대판정').active(s):dependency('과업보상').attach(c,dependency('상대판정').publication_rule())
+            if dependency('상대판정').active(s):dependency('시대작업량').attach(s,c,slot.get('node_id'),SimpleNamespace(**globals()),force=dependency('상대판정').publication_rule()['version']=='integrated-v2')
             c['disclosure']=disclose_choice(s,c)
             if record['type']=='actual_opposition' and record['opponent'].get('country'):
                 country=record['opponent']['country'];kind=c['foreign_action']

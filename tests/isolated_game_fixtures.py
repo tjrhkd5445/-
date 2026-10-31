@@ -6,6 +6,7 @@ import test_standard_runtime as fixture
 
 
 def published(engine, *, project=False, single=False):
+    fixture.install_v1(engine)
     state=engine.begin_quarter(engine.fresh_state('isolated-tests'))
     slot={'id':'isolated-slot','kind':'regional','node_id':next(iter(state['countries']['조선']['nodes'])),'field_ids':[22,17,21]}
     state['schedule']=[slot];state['cash']=100
@@ -25,6 +26,7 @@ def active_project(engine):
 
 
 def end_of_year(engine):
+    fixture.install_v1(engine)
     state=engine.fresh_state('isolated-year')
     for quarter in range(4):
         state=engine.begin_quarter(state)

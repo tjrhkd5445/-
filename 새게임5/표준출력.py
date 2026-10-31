@@ -28,11 +28,15 @@ def display_scores(scores):
 
 
 def display_power(power):
+    if 'advantage' in power:
+        return g.format_score(power['advantage'])+' (기여도)'
     exponent=power['log_power']
     return g.format_score(2**exponent) if abs(exponent)<1000 else '2^'+format(exponent,'.2f')
 
 
 def requirement_formula(event, choice):
+    if relative.is_integrated(event):
+        return '통합 난이도 **'+esc(choice['requirement']['difficulty'])+'** · '+esc(choice['requirement']['reason'])
     rule=event['relative_rule'];spec=choice['requirement']
     task=g.number(rule['task_levels'][str(spec['level'])])
     labels={1:'기초 과업',2:'표준 과업',3:'공통체계 도입',4:'권한 재편',5:'국가 복합 개편'}
@@ -183,7 +187,9 @@ def event_block(s,event):
     for c in event['choices']:
         cost='현금 **'+g.format_score(c['cash_cost'])+'** × 참여거점 **'+str(c['disclosure']['participant_count'])+'개**'
         if c.get('task_reward'):
-            cost+=' · 성장 보상 **'+g.format_score(c['task_reward']['multiplier'])+'배** (과업 '+g.format_score(c['task_reward']['task_factor'])+' × 범위 '+g.format_score(c['task_reward']['scale_factor'])+')'
+            cost+=' · 성장 보상 **'+g.format_score(c['task_reward']['multiplier'])+'배**'
+            if c['task_reward']['version']==2:cost+=' (통합 난이도 '+esc(c['task_reward']['difficulty'])+')'
+            else:cost+=' (과업 '+g.format_score(c['task_reward']['task_factor'])+' × 범위 '+g.format_score(c['task_reward']['scale_factor'])+')'
         if c['mode']=='project':
             spec=c['project_spec']
             preview=c.get('workload_duration',{}).get('converted',spec['duration'])
@@ -191,7 +197,7 @@ def event_block(s,event):
             if c.get('workload_duration'):
                 cost+=' · 예상 범위 '+str(preview['min'])+'~'+str(preview['max'])+'분기 · 착수 직전 확정'
             if event.get('relative_rule'):
-                cost+=' · 완료 요구 수준 **'+str(spec['completion_requirement'])+'** · 着수 전문 역량 고정'.replace('着수','착수')
+                cost+=' · 완료 '+('난이도 **'+esc(spec['completion_level']) if relative.is_integrated(event) else '요구 수준 **'+str(spec['completion_requirement']))+'** · 착수 전문 역량 고정'
             else:cost+=' · 완료: D20+착수 때 적용한 역량 합계 / 완료 DC **'+str(spec['completion_dc'])+'**'
         if c['mode']=='project' and c['project_spec'].get('project_type')=='objective':
             cost+=' · 완료 실패/대실패/초실패는 1/2/3분기 보완 후 자동 완료·추가 비용/판정 없음'
@@ -226,8 +232,10 @@ def event_block(s,event):
             forecast=copy.deepcopy(c['relative_forecast'])
             review=s.get('roleplay_dc_reviews',{}).get(event['id']) if c['number']==1 else None
             if review and review.get('status')=='final':
-                forecast['log_ratio']-=review['delta']/12
-                forecast['probabilities']=relative.probabilities(forecast['log_ratio'])
+                if relative.is_integrated(event):forecast=relative.integrated().roleplay(forecast,review)
+                else:
+                    forecast['log_ratio']-=review['delta']/12
+                    forecast['probabilities']=relative.probabilities(forecast['log_ratio'])
             cost+='<br>**요구 수준:** '+requirement_formula(event,c)
             cost+='<br>'+relative.summary(forecast).split('<br>',1)[0]
             power=c['relative_power']
@@ -248,7 +256,7 @@ def event_block(s,event):
                 label='1번과 대항'
                 effect+='<br>**패배:** 1번 자동 집행 · 실패등급 효과 · 1번 비용 지출·현금 음수 허용'
         choices.append(fill('choice',number=c['number'],proposer=person_heading(s,c['proposer_id']),title=esc(c['title']),speech=esc(c['speech']),
-            field=esc(fields[c['component_spec']['field_id']]),mode=({'construction':'장기 구축형','objective':'장기 목표형'}.get(c['project_spec'].get('project_type'),'장기·유형 지정 필요') if c['mode']=='project' else '즉시형'),difficulty=esc(event['difficulty']),opposition=label,
+            field=esc(fields[c['component_spec']['field_id']]),mode=({'construction':'장기 구축형','objective':'장기 목표형'}.get(c['project_spec'].get('project_type'),'장기·유형 지정 필요') if c['mode']=='project' else '즉시형'),difficulty=esc(c['requirement']['difficulty'] if relative.is_integrated(event) else event['difficulty']),opposition=label,
             cost_period=cost+'<br>',basis=((esc(str(event['bonuses'][str(c['number'])]['parts']))) if event.get('relative_rule') else bonus_text(event['bonuses'][str(c['number'])],bold=True))+(' · 역량은 이 안 선택 시에만 경쟁 판정에 적용' if event['type']=='policy_competition' and not numbered else ''),expected_effect=effect))
     opponent=''
     if event['type']=='actual_opposition':

@@ -11,6 +11,8 @@ from decimal import Decimal as D
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('standard_engine',ROOT/'새게임5/표준운영.py')
 e=importlib.util.module_from_spec(spec);spec.loader.exec_module(e)
+from legacy_relative_fixture import install_v1
+install_v1(e)  # 이 모듈의 D10/기공개 회귀 픽스처는 당시 공개 규칙을 사용한다.
 spec2=importlib.util.spec_from_file_location('standard_renderer',ROOT/'새게임5/표준출력.py')
 r=importlib.util.module_from_spec(spec2);spec2.loader.exec_module(r)
 

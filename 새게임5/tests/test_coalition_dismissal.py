@@ -1,3 +1,7 @@
+import sys as _legacy_sys
+from pathlib import Path as _LegacyPath
+_legacy_sys.path.insert(0,str(_LegacyPath(__file__).resolve().parents[2]/'tests'))
+import legacy_relative_fixture as legacy_fixture
 import copy
 import importlib.util
 from pathlib import Path
@@ -5,7 +9,7 @@ import sys
 import unittest
 ROOT=Path(__file__).resolve().parents[1]
 def engine():
- sp=importlib.util.spec_from_file_location('coalition_test_engine',ROOT/'표준운영.py');m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m);return m
+ sp=importlib.util.spec_from_file_location('coalition_test_engine',ROOT/'표준운영.py');m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m);return legacy_fixture.install_v1(m)
 class CoalitionDismissalTests(unittest.TestCase):
  def setUp(self):
   self.m=engine();sys.path.insert(0,str(ROOT.parent/'tests'))

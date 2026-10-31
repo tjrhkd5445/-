@@ -12,7 +12,7 @@ import test_standard_runtime as fixture
 
 def module(name):
     spec=importlib.util.spec_from_file_location('withdrawal_'+name,ROOT/(name+'.py'))
-    value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value);return value
+    value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value);return fixture.install_v1(value)
 
 class WithdrawalRuntimeTests(unittest.TestCase):
     def setUp(self):self.e=module('표준운영');self.d=self.e.dependency('외교사건')

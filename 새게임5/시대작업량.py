@@ -54,8 +54,8 @@ def reference(state, basis, node_id):
             'fields':scores, 'base':str(base)}
 
 
-def attach(state, choice, node_id, e):
-    if not active(state):
+def attach(state, choice, node_id, e, *, force=False):
+    if not active(state) and not force:
         return
     choice['workload_reference'] = reference(state, choice['basis'], node_id)
     if choice.get('mode')=='project':

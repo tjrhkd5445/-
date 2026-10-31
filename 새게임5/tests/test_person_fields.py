@@ -1,3 +1,7 @@
+import sys as _legacy_sys
+from pathlib import Path as _LegacyPath
+_legacy_sys.path.insert(0,str(_LegacyPath(__file__).resolve().parents[2]/'tests'))
+import legacy_relative_fixture as legacy_fixture
 import copy
 import importlib.util
 from pathlib import Path
@@ -10,7 +14,7 @@ import test_standard_runtime as fixture
 
 def module(name):
     spec=importlib.util.spec_from_file_location('personfields_'+name,ROOT/(name+'.py'))
-    m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+    m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return legacy_fixture.install_v1(m)
 
 class PersonFieldsTests(unittest.TestCase):
     def setUp(self):self.e=module('표준운영');self.m=self.e.dependency('인물분야');self.api=self.e.SimpleNamespace(**vars(self.e))

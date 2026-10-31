@@ -1,3 +1,7 @@
+import sys as _legacy_sys
+from pathlib import Path as _LegacyPath
+_legacy_sys.path.insert(0,str(_LegacyPath(__file__).resolve().parents[2]/'tests'))
+import legacy_relative_fixture as legacy_fixture
 import sys
 sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parents[2]/'tests'))
 import isolated_game_fixtures as isolated
@@ -7,7 +11,7 @@ from pathlib import Path
 import unittest
 ROOT=Path(__file__).resolve().parents[1]
 def engine():
- sp=importlib.util.spec_from_file_location('single_event_engine',ROOT/'표준운영.py');m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m);return m
+ sp=importlib.util.spec_from_file_location('single_event_engine',ROOT/'표준운영.py');m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m);return legacy_fixture.install_v1(m)
 class SingleActualOppositionTests(unittest.TestCase):
  def setUp(self):
   self.m=engine();current,event=isolated.published(self.m,single=True)

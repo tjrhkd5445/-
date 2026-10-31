@@ -1,3 +1,7 @@
+import sys as _legacy_sys
+from pathlib import Path as _LegacyPath
+_legacy_sys.path.insert(0,str(_LegacyPath(__file__).resolve().parents[2]/'tests'))
+import legacy_relative_fixture as legacy_fixture
 import copy
 import importlib.util
 from pathlib import Path
@@ -8,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT.parent/'test
 import test_standard_runtime as fixture
 
 def module(name):
-    spec=importlib.util.spec_from_file_location('cooperation_'+name,ROOT/(name+'.py'));m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+    spec=importlib.util.spec_from_file_location('cooperation_'+name,ROOT/(name+'.py'));m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return legacy_fixture.install_v1(m)
 
 class CooperationRuntimeTests(unittest.TestCase):
     def setUp(self):self.e=module('표준운영')
