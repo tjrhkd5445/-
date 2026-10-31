@@ -56,7 +56,9 @@ def reward_multiplier(grade, reward_kind, die_result=None, extra_burden="1"):
     if grade not in next(iter(RULE['fields'].values())):
         raise ValueError('등급 오류')
     if grade in ('실패', '대실패', '초실패'):
-        return Decimal(1)
+        # 무료운영은 성공 보상과 실패 감소 모두 동일한 기본 배율.
+        # 유료·장기의 보상 주사위와 추가희생은 실패에 적용하지 않는다.
+        return number(RULE['reward_multipliers']['무료즉시']['base']) if reward_kind=='무료즉시' else Decimal(1)
     reward = RULE['reward_multipliers'][reward_kind]
     burden = number(extra_burden)
     if burden not in map(Decimal, RULE['reward_policy']['extra_burden_multipliers']):
