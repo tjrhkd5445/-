@@ -45,10 +45,16 @@ def build(state,slot_id,e):
                 'basis':{'country':'조선','fields':[None,None],'attitude_countries':[],'modifier_reviews':[]},
                 'effect_review':review,'growth_targets':([{'country':'조선','reason':None,'scope':'node' if slot['kind']=='regional' else 'central','node_id':slot['node_id'] if slot['kind']=='regional' else None,'score':assigned}] if assigned else []),
                 'effects_by_grade':{g:[] for g in e.GRADES},
-                'execution_by_grade':{g:'choice' if n==1 or g not in e.GRADES[:3] else 'winner' for g in e.GRADES},
+                'execution_by_grade':{g:'choice' if slot['drawn_type']=='actual_opposition' or n==1 or g not in e.GRADES[:3] else 'winner' for g in e.GRADES},
                 'component_spec':{'field_id':fid,'success_name':None,'failure_name':None}})
+        if slot['drawn_type']=='actual_opposition':
+            payload['opponent']={k:None for k in ('name','action','failure_effect','faction','faction_basis_reason')}
+            payload['opponent']['basis']={'country':'조선','fields':[None,None],'attitude_countries':[],'modifier_reviews':[]}
+            payload['opponent']['capacity_field_ids']=[]
         if e.dependency('상대판정').active(state):
             context['relative_rule_version']='relative-v1'
+            if slot['drawn_type']=='actual_opposition':
+                payload['opponent']['requirement']={key:None for key in ('level','scale','complexity','reason')}
             for choice in payload['choices']:
                 choice['requirement']={key:None for key in ('level','scale','complexity','reason')}
         command='publish'

@@ -33,7 +33,16 @@ class GenerationStages(unittest.TestCase):
             self.assertIn(slot['primary_field_id'],w.OPPORTUNITY['growth_links'][slot['core_target']])
             self.assertEqual(slot['opportunity_weights'],{'growth':50})
             with self.assertRaises(ValueError):self.core(s,sid)
-        self.assertEqual(seen,{'policy_competition'})
+        self.assertEqual(seen,{'policy_competition','actual_opposition'})
+    def test_existing_slot_keeps_old_policy_and_saved_draw_is_not_changed(self):
+        s=e.begin_quarter(e.fresh_state('old-type-slot'));s=e.plan_quarter(s,reviews(s))
+        slot=s['schedule'][0];slot.pop('event_type_draw_version')
+        out=self.core(s,slot['id'])
+        self.assertEqual(out['schedule'][0]['drawn_type'],'policy_competition')
+        before=copy.deepcopy(out)
+        with self.assertRaises(ValueError):self.core(out,slot['id'])
+        self.assertEqual(out,before)
+
     def test_all_six_weights_and_targets(self):
         seen=set()
         for n in range(150):
@@ -103,4 +112,4 @@ class GenerationStages(unittest.TestCase):
             p=self.payload(s);out=e.publish_event(s,p)
             self.assertEqual(out['events'][p['id']]['type'],slot['drawn_type']);seen.add(slot['drawn_type'])
             if len(seen)==2:break
-        self.assertEqual(seen,{'policy_competition'})
+        self.assertEqual(seen,{'policy_competition','actual_opposition'})

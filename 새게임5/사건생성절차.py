@@ -11,7 +11,7 @@ CENTRAL=tuple(range(26,33))
 
 
 def initial_slot(seed, quarter, slot_id, kind, aviation):
-    return {'numbered_policy_version':1,'generation_version':VERSION,'generation_stage':'awaiting_opportunity','field_ids':[],'response_allocation_version':1}
+    return {'event_type_draw_version':1,'numbered_policy_version':1,'generation_version':VERSION,'generation_stage':'awaiting_opportunity','field_ids':[],'response_allocation_version':1}
 
 
 def draw_opportunity(state, payload, e):
@@ -52,7 +52,7 @@ def draw_opportunity(state, payload, e):
             e.require(bool(fields),'해당 효과·중앙/지역 범위에 활성 전담 인물 없음')
         field=rng.choice(fields)
         slot.update(opportunity_review=copy.deepcopy(reviews),opportunity_weights=eligible,core_effect=kind,core_target=target,
-                    primary_field_id=field,field_ids=[field],drawn_type='policy_competition' if slot.get('numbered_policy_version') else ('policy_competition','actual_opposition')[rng.randrange(2)],generation_stage='awaiting_situation')
+                    primary_field_id=field,field_ids=[field],drawn_type=('policy_competition','actual_opposition')[rng.randrange(2)] if slot.get('event_type_draw_version')==1 or not slot.get('numbered_policy_version') else 'policy_competition',generation_stage='awaiting_situation')
         if slot.get('person_field_version')==2:slot['reporter_id']=e.dependency('인물분야').FIELDS[field]['person_id']
         e.dependency('외교사건').prepare_slot(s,slot)
     return e.atomic(state,'draw-core-opportunity:'+payload['slot_id'],action)

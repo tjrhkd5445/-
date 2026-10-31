@@ -68,6 +68,8 @@ class ResponseAllocation(unittest.TestCase):
         case=EventDrafts();case.setUp();s=case.frozen()
         s=m.draw_responses(s,{'slot_id':case.sid},api);slot=s['schedule'][0]
         draft=case.m.build(s,case.sid,api)['payload']
+        if slot['drawn_type']=='actual_opposition':
+            draft['opponent'].update(name=slot['situation']['stakeholders'][0]['actor'],action=slot['situation']['stakeholders'][0]['action'])
         first=draft['choices'][0]
         first['growth_targets']=[{'score':slot['core_target'],'node_id':slot['node_id'],'scope':'node'}]
         out=m.hydrate(draft,slot,api)
