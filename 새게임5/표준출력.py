@@ -128,6 +128,9 @@ def effect_text(value, targets):
 
 
 def compact_effects(s,c):
+    attitude_countries=list(dict.fromkeys(effect['country'] for effects in c.get('effects_by_grade',{}).values() for effect in effects if effect.get('kind')=='attitude'))
+    if attitude_countries:
+        return ' · '.join(esc(country)+' 태도 증감' for country in attitude_countries)
     targets=[]
     for t in c['growth_targets']:
         location=s['countries'][t['country']]['nodes'][t['node_id']]['name'] if t['scope']=='node' else '중앙'
@@ -246,15 +249,13 @@ def result_block(record, state):
     if record.get('relative_result'):
         rr=record['relative_result']
         stage='완료판정 ' if record['kind']=='completion' else '착수판정 ' if record['kind']=='project_start' else ''
-        content='**'+esc(record['title'])+' — '+stage+esc(record['grade'])+'**<br>“'+esc(record['speech'])+'”<br>'+relative.summary(rr)
-        content+='<br>공동 추첨 '+str(rr['draw'])+'/'+str(rr['sides'])+' · 판정점수 '+format(rr['z'],'.2f')
+        content='**'+esc(record['title'])+' — '+stage+esc(record['grade'])+'**<br>“'+esc(record['speech'])+'”<br>'+relative.summary(rr).split('<br>',1)[0]
         if rr.get('roleplay_review'):
             review=rr['roleplay_review'];content+='<br>역할극 요구 수준 '+g.format_score(review['base_requirement'])+' → '+g.format_score(review['final_requirement'])+' · '+esc(review['reason'])
         if record['kind']=='event':
             event=state['events'][record['id']]
             chosen=next(c for c in event['choices'] if c['number']==record['choice'])
             adopted=next((c for c in event['choices'] if c['number']==record['adopted']),None)
-            content+='<br>선택안 '+str(record['choice'])+'번 · '+esc(chosen['title'])+'<br>집행안: '+(str(adopted['number'])+'번 · '+esc(adopted['title']) if adopted else '없음')
             if adopted and adopted['number']!=record['choice']:content+='<br>정책경쟁 패배로 1번의 해당 실패등급 효과 적용'
             content+='<br>국정 원점수: '+display_scores(rr['ours']['national_scores'])
             content+='<br>적용 전문성 '+g.format_score(rr['ours']['expert'])+' · 집행 지원 '+g.format_score(rr['ours']['political'])+' · 왕권 '+g.format_score(rr['ours']['royal'])
@@ -295,7 +296,7 @@ def result_block(record, state):
     speech=record['speech']
     if record['adopted'] is None:
         speech=(choice_label(chosen)+'의 착수 여건을 갖추지 못하여 집행하지 못하였사옵니다.') if record.get('judgment_mode')=='nonopposed' else choice_label(chosen)+'을 추진하였으나, '+record['opponent_name']+'의 반대에 막혀 집행하지 못하였사옵니다.'
-        adoption='<br>집행안: 없음'
+        adoption=''
     else:
         adopted=next(c for c in event['choices'] if c['number']==record['adopted'])
         label=choice_label(adopted)
@@ -303,11 +304,11 @@ def result_block(record, state):
             speech=choice_label(chosen)+'을 선택하셨으나 정책경쟁에서 패하여, '+label+'을 집행하였사옵니다.'
         elif '공개된 집행·성과 기준으로 처리' in speech:
             speech=label+'을 선택하여 집행하였사옵니다.'
-        adoption='<br>집행안: '+esc(label)
+        adoption=''
     bonuses='<br>우리 보정: '+bonus_text(record['bonuses'])
     if record.get('opponent_bonuses') is not None:bonuses+='<br>상대 보정: '+bonus_text(record['opponent_bonuses'])
     if record.get('judgment_mode') in ('nonopposed','baseline_opposed'):
-        compare='**선택안:** '+str(record['choice'])+'번 · '+esc(chosen['title'])+'<br>**판정 방식:** '+('비대항' if record['judgment_mode']=='nonopposed' else '1번과 대항')+'<br>'+compare
+        compare='**판정 방식:** '+('비대항' if record['judgment_mode']=='nonopposed' else '1번과 대항')+'<br>'+compare
     # 모든 정책 대안의 저장 주사위를 노출해 최종 상대 선택을 검토할 수 있게 한다.
     if len(record['opponents'])>1:bonuses+='<br>다른 대안 판정: '+' / '.join(str(o['choice'])+'번 D10 '+str(o['die'])+'+보정'+str(o['bonus'])+'='+str(o['final']) for o in record['opponents'])
     components=[c for c in record['changes'] if c['label']=='등록 보정치']
