@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 610,
+  "revision": 611,
   "quarter_index": 20,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -1298,7 +1298,7 @@
       }
     }
   },
-  "cash": "-5.43126503008053521697916088388300616569",
+  "cash": "0.56873496991946478302083911611699383431",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -5262,7 +5262,16 @@
           "facility_location": "전국 기존 9거점의 도로·교량·배수 구간",
           "facility_scale": "단일 전국 도로망 정비 사업·거점별 효과는 총량의 9분의 1",
           "facility_technology": "기존 흙길 다짐·배수·목재와 석재 교량 보수",
-          "facility_operation": "기존 교통·지방 관청의 도로 보수 업무로 운영하며 별도 수익·새 운영비를 자동 생성하지 않는다."
+          "facility_operation": "민간 출자6으로 국고 선지출을 보전. 실제 준공부터 순수익 출자자70%·국고30%로40분기 배분 후 국고100%. 운영·유지·징수비는 순수익률에 포함하며 원금·수익 보장·자동 연장·매매 독점은 허용하지 않는다.",
+          "public_facility": {
+            "facility_id": "facility:national-road-network-improvement",
+            "name": "전국 도로망 통행료 운영",
+            "base_construction_cost": "6",
+            "net_yield_rate": "0.05",
+            "state_share": "0.30",
+            "concession_quarters": 40,
+            "state_share_after": "1"
+          }
         },
         "effect_selection_version": 1,
         "economy_multiplier": "1.00",
@@ -5635,6 +5644,28 @@
           "held_out": false
         },
         "completion_conditions": false
+      },
+      "private_financing": {
+        "id": "national-road-network-improvement:project:private-capital-6",
+        "source_project_id": "national-road-network-improvement:project",
+        "quarter": 20,
+        "status": "출자금6 수령·준공 후 수익권 개시 대기",
+        "representative_id": "person-16-chamber-commerce-chair-19",
+        "private_capital": "6",
+        "cash_before": "-5.43126503008053521697916088388300616569",
+        "cash_after": "0.56873496991946478302083911611699383431",
+        "financing_type": "민간 출자·국고 선지출 보전",
+        "investor_share": "0.70",
+        "state_share": "0.30",
+        "concession_quarters": 40,
+        "starts": "실제 준공 시점",
+        "after_expiry": "국고 귀속률1·운영권 자동 종료",
+        "capital_recovery": "출자자 몫에 원금 회수와 이익 포함·원금 별도 상환 없음",
+        "guarantee": "국고 원금·수익 보장 없음·자동 연장 없음",
+        "toll_controls": "통행료 상한과 징수 지점은 조정 승인·장부 대조·매매 독점 불허",
+        "net_basis": "유지·보수비와 징수비를 차감한 순수익·공공시설 기본 순수익률 연5%",
+        "no_double_counting": "건설 규모 총6 유지·출자금6을 건설비에 다시 더하지 않음·출자자 몫을 국고 수입에 포함하거나 별도 국고 비용으로 중복 정산하지 않음",
+        "player_text": "좋아. 그럼 ai야 이내용대로 현금 6회복하고 공공시설비 추가해줘."
       }
     }
   },
@@ -15224,6 +15255,11 @@
       "id": "amend-road-cost-report-format",
       "quarter": 20,
       "revision": 610
+    },
+    {
+      "id": "receive-road-private-capital-6",
+      "quarter": 20,
+      "revision": 611
     }
   ],
   "settlements": [
@@ -27296,6 +27332,28 @@
       "min_seoha_commitment": "민서하는 김서령에 대한 사적 보복 방지와 정당한 공무 수행에 협조한다. 다른 안동김씨파 인물의 전향 동의로 확대하지 않는다.",
       "character_continuity": "김서령의 기존 인맥과 체면·실리를 중시하는 성격은 유지한다. 왕권파 소속이 무조건적 동의를 뜻하지 않는다.",
       "mechanical_effect": "소속만 변경. 파벌 점수·역량·현금·직책·주사위·턴 변경 없음."
+    },
+    {
+      "id": "national-road-network-improvement:project:private-capital-6",
+      "source_project_id": "national-road-network-improvement:project",
+      "quarter": 20,
+      "status": "출자금6 수령·준공 후 수익권 개시 대기",
+      "representative_id": "person-16-chamber-commerce-chair-19",
+      "private_capital": "6",
+      "cash_before": "-5.43126503008053521697916088388300616569",
+      "cash_after": "0.56873496991946478302083911611699383431",
+      "financing_type": "민간 출자·국고 선지출 보전",
+      "investor_share": "0.70",
+      "state_share": "0.30",
+      "concession_quarters": 40,
+      "starts": "실제 준공 시점",
+      "after_expiry": "국고 귀속률1·운영권 자동 종료",
+      "capital_recovery": "출자자 몫에 원금 회수와 이익 포함·원금 별도 상환 없음",
+      "guarantee": "국고 원금·수익 보장 없음·자동 연장 없음",
+      "toll_controls": "통행료 상한과 징수 지점은 조정 승인·장부 대조·매매 독점 불허",
+      "net_basis": "유지·보수비와 징수비를 차감한 순수익·공공시설 기본 순수익률 연5%",
+      "no_double_counting": "건설 규모 총6 유지·출자금6을 건설비에 다시 더하지 않음·출자자 몫을 국고 수입에 포함하거나 별도 국고 비용으로 중복 정산하지 않음",
+      "player_text": "좋아. 그럼 ai야 이내용대로 현금 6회복하고 공공시설비 추가해줘."
     }
   ],
   "history_storage_version": 1,
@@ -41053,6 +41111,48 @@
       },
       "change": "총비용6·성장 총량9등분·준공 시설 전체+1 예약",
       "preserved": "확정 착수 주사위·성공 등급·완료 역량 스냅샷·난이도·기간54·만기74"
+    },
+    {
+      "project_id": "national-road-network-improvement:project",
+      "quarter": 20,
+      "player_text": "좋아. 그럼 ai야 이내용대로 현금 6회복하고 공공시설비 추가해줘.",
+      "change": "민간 출자6 수령·준공 후 공공시설 수익 배분40분기 예약",
+      "cash_before": "-5.43126503008053521697916088388300616569",
+      "cash_after": "0.56873496991946478302083911611699383431",
+      "public_facility": {
+        "facility_id": "facility:national-road-network-improvement",
+        "name": "전국 도로망 통행료 운영",
+        "base_construction_cost": "6",
+        "net_yield_rate": "0.05",
+        "state_share": "0.30",
+        "concession_quarters": 40,
+        "state_share_after": "1"
+      },
+      "preserved": {
+        "paid": "6",
+        "duration": 54,
+        "due": 74,
+        "completion_bonus": {
+          "parts": {
+            "교통·물류 역량": 2,
+            "내무행정 역량": 1,
+            "공업·기술 역량": 2
+          },
+          "excluded": [],
+          "total": 5,
+          "source_field_id": 115,
+          "applied_capacity_field_ids": [
+            102,
+            115,
+            137
+          ],
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "start-capacities"
+        },
+        "start_grade": "성공"
+      },
+      "basis": "사용자가 상공회의소 회장 모집·원금회수 포함70:30 순수익배분·준공후10년·국고보장없음 조건을 승인하고 현금6 직접 반영을 지시했다."
     }
   ],
   "result_amendments": [
@@ -41089,6 +41189,13 @@
       "eligible_completion_quarter": 13,
       "source_archive": "이관이력-3ece2a09db5db6baaaf0fe5832a6e8773200f49b3d24aca448ce4da671342620.json",
       "scope": "해당 종료 사업에만 현행 보완 규칙 예외 적용·과거 판정과 비용 보존"
+    },
+    {
+      "project_id": "national-road-network-improvement:project",
+      "quarter": 20,
+      "player_text": "좋아. 그럼 ai야 이내용대로 현금 6회복하고 공공시설비 추가해줘.",
+      "scope": "기존 시설 보정·성장 보상과 별도로 명시 승인한 민간 출자 및 한시적 공공시설 수익 약정만 추가",
+      "no_double_counting": "건설 규모 총6 유지·출자금6을 건설비에 다시 더하지 않음·출자자 몫을 국고 수입에 포함하거나 별도 국고 비용으로 중복 정산하지 않음"
     }
   ],
   "free_action_scope_amendments": [
