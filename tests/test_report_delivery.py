@@ -16,6 +16,25 @@ class ReportDeliveryTests(unittest.TestCase):
         self.backup=patch.object(r.BACKUP,'verify',return_value={'remote_head_matches':True,'branch':'test-branch','commit':'test-commit'})
         self.backup_mock=self.backup.start();self.addCleanup(self.backup.stop)
 
+    def test_held_slots_report_saved_reasons_without_mutation(self):
+        s=e.fresh_state('held-report')
+        s['schedule']=[{'id':'central-2','core_target':'청나라','generation_stage':'awaiting_player_decision',
+            'generation_block':{'reason':'적격 후보 없음'},
+            'diplomacy_candidate_review':{'청나라':{'excluded':[{'name':'친선 사절','reasons':['재발 대기기간']}]}}}]
+        before=copy.deepcopy(s)
+        body=r.render_report(s)
+        for text in ('보류 사건','central-2','청나라','적격 후보 없음','친선 사절','재발 대기기간'):
+            self.assertIn(text,body)
+        self.assertEqual(s,before)
+        s['schedule'][0]['generation_stage']='awaiting_situation'
+        self.assertNotIn('보류 사건',r.render_report(s))
+        s['schedule'][0]['player_hold']={'status':'pending','player_text':'중앙2 잠시 보류'}
+        self.assertIn('중앙2 잠시 보류',r.render_report(s))
+        s['schedule'][0].pop('player_hold')
+        s['schedule'][0]['generation_stage']='awaiting_player_decision'
+        s['schedule'][0].pop('generation_block')
+        self.assertIn('보류 사유 미기록',r.render_report(s))
+
     def invoke_cli(self,path,candidate):
         output=io.StringIO();original=e.dependency
         with patch.object(sys,'argv',['표준운영','--state',str(path),'deliver','--candidate-body',str(candidate)]), patch.object(e,'dependency',side_effect=lambda name:r if name=='표준출력' else original(name)),redirect_stdout(output):
