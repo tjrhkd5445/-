@@ -1,0 +1,1396 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            104
+          ],
+          "applied_modifier_ids": [],
+          "automatic_modifier_ids": [],
+          "excluded": [],
+          "parts": {
+            "외교총괄 역량": 0,
+            "조선 외교": 2,
+            "조선 행정": 5,
+            "풍양조씨파": 2
+          },
+          "source_field_id": 104,
+          "total": 9
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              104
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "외교총괄 역량": 0,
+              "조선 외교": 2,
+              "조선 행정": 5,
+              "풍양조씨파": 2
+            },
+            "source_field_id": 104,
+            "total": 9
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              114
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "금융·통화 역량": 0,
+              "안동김씨파": 3,
+              "조선 산업": 3,
+              "조선 재정": 3
+            },
+            "source_field_id": 114,
+            "total": 9
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              115
+            ],
+            "applied_modifier_ids": [
+              "1838q3-event-2:component",
+              "joseon1836-modifier-05"
+            ],
+            "automatic_modifier_ids": [
+              "1838q3-event-2:component",
+              "joseon1836-modifier-05"
+            ],
+            "excluded": [],
+            "parts": {
+              "교통·물류 역량": 2,
+              "왕권파": 3,
+              "조선 교통·통신": 4,
+              "조선 농림수산": 5
+            },
+            "source_field_id": 115,
+            "total": 14
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "외교",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q20-slot-3-event-1"
+            },
+            "burden_reason": "기존 관원이 회답 문구와 처리 범위를 맞추는 업무를 추가로 맡는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "답례 범위 혼선",
+              "field_id": 104,
+              "success_name": "공식 문안 일치"
+            },
+            "cooperation_frozen": {
+              "collection": "cooperations",
+              "country": "청나라",
+              "facts": {},
+              "operation": "create",
+              "previous_facts": {},
+              "previous_record": null,
+              "record": {
+                "end_quarter": 20,
+                "id": "q20-qing-courtesy-reply",
+                "name": "공식 문안·답례 범위 교환",
+                "terms": "1841년 1분기 기존 공식 공문 연락 경로에서 기존 담당자가 문안과 답례 범위를 교환한다. 실제 사절 방문·여행·파견 일정, 새 조약·협정, 자금·자산 이전과 신규 경비는 포함하지 않는다.",
+                "type": "courtesy_reply"
+              }
+            },
+            "cooperation_frozen_hash": "63e5a4c4d2d4ab42bb21075ff0143f6f1beca47beccf4edb5a826fd8a59cb77d",
+            "cooperation_spec": {
+              "collection": "cooperations",
+              "country": "청나라",
+              "facts": {},
+              "operation": "create",
+              "record": {
+                "end_quarter": 20,
+                "id": "q20-qing-courtesy-reply",
+                "name": "공식 문안·답례 범위 교환",
+                "terms": "1841년 1분기 기존 공식 공문 연락 경로에서 기존 담당자가 문안과 답례 범위를 교환한다. 실제 사절 방문·여행·파견 일정, 새 조약·협정, 자금·자산 이전과 신규 경비는 포함하지 않는다.",
+                "type": "courtesy_reply"
+              }
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "attitude": "청나라 태도: 공개한 등급별 직접효과 적용",
+              "burden_reason": "기존 관원이 회답 문구와 처리 범위를 맞추는 업무를 추가로 맡는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [
+                    "실제 집행안 기준 협력 성립: 공식 문안·답례 범위 교환"
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [
+                    "실제 집행안 기준 협력 성립: 공식 문안·답례 범위 교환"
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [
+                    "실제 집행안 기준 협력 성립: 공식 문안·답례 범위 교환"
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [
+                    "청나라 태도 +1.00 (공식 경로에서 문안과 답례 범위를 일관되게 교환하여 대외 신뢰를 높임)",
+                    "실제 집행안 기준 협력 성립: 공식 문안·답례 범위 교환"
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [
+                    "청나라 태도 +2.00 (공식 경로에서 문안과 답례 범위를 일관되게 교환하여 대외 신뢰를 높임)",
+                    "실제 집행안 기준 협력 성립: 공식 문안·답례 범위 교환"
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [
+                    "청나라 태도 +3.00 (공식 경로에서 문안과 답례 범위를 일관되게 교환하여 대외 신뢰를 높임)",
+                    "실제 집행안 기준 협력 성립: 공식 문안·답례 범위 교환"
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "공식 문안·답례 범위 교환 · 1841년 1분기 기존 공식 공문 연락 경로에서 기존 담당자가 문안과 답례 범위를 교환한다. 실제 사절 방문·여행·파견 일정, 새 조약·협정, 자금·자산 이전과 신규 경비는 포함하지 않는다. · 1841년 1분기까지"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "contact_basis": "청과의 기존 공식 공문 연락 경로와 앞선 예우 서한·친선 사절 의제 검토",
+              "country": "청나라",
+              "direct_result": "지킬 수 있는 문안의 일관된 교환으로 청의 신뢰를 높인다.",
+              "nonduplication": "협력 기록은 교환 범위만 나타내며 태도 개선과 별개의 성장·자산·현금을 지급하지 않는다.",
+              "primary": "diplomatic_attitude",
+              "reason": "서류 정리가 아니라 실제 공식 접촉에서 드러나는 대외 신뢰가 직접 성과다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [
+                {
+                  "country": "청나라",
+                  "delta": 2,
+                  "kind": "attitude",
+                  "reason": "공식 경로에서 문안과 답례 범위를 일관되게 교환하여 대외 신뢰를 높임"
+                }
+              ],
+              "대실패": [],
+              "성공": [
+                {
+                  "country": "청나라",
+                  "delta": 1,
+                  "kind": "attitude",
+                  "reason": "공식 경로에서 문안과 답례 범위를 일관되게 교환하여 대외 신뢰를 높임"
+                }
+              ],
+              "실패": [],
+              "초성공": [
+                {
+                  "country": "청나라",
+                  "delta": 3,
+                  "kind": "attitude",
+                  "reason": "공식 경로에서 문안과 답례 범위를 일관되게 교환하여 대외 신뢰를 높임"
+                }
+              ],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "기존 공식 경로에서 문안과 답례 범위를 교환하여 청의 신뢰를 높인다.",
+            "extra_burden": "1",
+            "growth_targets": [],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q20-slot-3-event-1",
+            "proposer_id": "person-03-foreign-minister-4",
+            "relative_forecast": {
+              "advantage": -0.9688639011730815,
+              "distribution_kind": "nonopposed",
+              "opponent": null,
+              "ours": {
+                "advantage": -1.0568987930649172,
+                "base": 266.37163539510567,
+                "budget": 0.0,
+                "development_log2": -0.019098793064917352,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "외교",
+                    "행정"
+                  ],
+                  "initial_national_scores": {
+                    "외교": 160.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "외교": 160.0,
+                    "행정": 390.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 6,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "외교": 168.9426405678125,
+                  "행정": 419.98780121222694
+                },
+                "political": 2.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0,
+                "대실패": 0.39999999999999997,
+                "성공": 0.2751070087114723,
+                "실패": 0.3,
+                "초성공": 0,
+                "초실패": 0.024892991288527712
+              },
+              "requirement": 0.4054651081081644,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -1.0568987930649172,
+              "base": 266.37163539510567,
+              "budget": 0.0,
+              "development_log2": -0.019098793064917352,
+              "expert": 0.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "외교",
+                  "행정"
+                ],
+                "initial_national_scores": {
+                  "외교": 160.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "외교": 160.0,
+                  "행정": 390.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 6,
+                "node_id": null,
+                "quarter": 0
+              },
+              "national_scores": {
+                "외교": 168.9426405678125,
+                "행정": 419.98780121222694
+              },
+              "political": 2.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "기존 인력과 공식 연락 경로를 활용하되 관청·생산자 사이의 문답 범위와 실무 순서를 조정해야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "외무 관원이 기존 담당자의 문안·회답을 대조하고 우호 표현과 미정 사안을 구분하여 공식 경로로 전달한다.",
+              "burden": "기존 관원이 회답 문구와 처리 범위를 맞추는 업무를 추가로 맡는다.",
+              "observable_result": "공식 문안·답례 범위 교환이 이루어지고 조정의 우호 의사가 일관되게 전달된다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 외무 관원이 기존 공문 경로로 문안과 답례의 범위를 분명히 전하겠사옵니다. 안부와 우호의 뜻은 온전히 담되 아직 정하지 않은 사절 일정과 약조는 답례에 섞지 않겠사옵니다. 관원들이 문구를 맞추는 수고를 맡으면, 청에도 우리가 지킬 수 있는 말로 일관되게 뜻을 전할 수 있사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "문안과 답례 범위 교환",
+            "workload_reference": {
+              "base": "269.9213806504835940391187060778461933470",
+              "fields": {
+                "외교": {
+                  "growth_multiplier": "5.657142857142857142857142857142857142855",
+                  "initial": "160",
+                  "trend_field": "외교",
+                  "value": "174.4816823094980063926517485671780653166"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "390",
+                  "trend_field": "행정",
+                  "value": "417.5656193125621774357685360847194291075"
+                }
+              },
+              "node_id": null,
+              "quarter": 20,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "산업",
+                "재정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q20-slot-3-event-2"
+            },
+            "burden_reason": "기존 금융 담당자와 제조업자가 장부·증빙을 대조하고 주문별 자금 순서를 다시 맞춘다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "주문 자금 배치 혼선",
+              "field_id": 114,
+              "success_name": "주문 대금 근거 정합"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 금융 담당자와 제조업자가 장부·증빙을 대조하고 주문별 자금 순서를 다시 맞춘다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 산업 −2.22%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 산업 −0.56%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 산업 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 산업 +0.56%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 산업 +2.22%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 산업 +3.89%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 산업 (결제 증빙 확인을 생산 주문의 자금 배치에 적용하여 기존 제조업의 운영을 개선한다. 직접 수혜 범위는 한성의 기존 담당자·거래와 생산 실무에 한정한다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "결제 증빙 확인을 생산 주문의 자금 배치에 적용하여 기존 제조업의 운영을 개선한다.",
+              "nonduplication": "산업 성장만 지급하고 현금·재정 계수·대출·신규 투자·외국 태도를 함께 지급하지 않는다.",
+              "primary": "growth",
+              "reason": "금융·통화의 결제 확인이 수단이며 직접 성과는 기존 제조업 생산 운영의 안정이다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "한성 산업 기반 강화. 기존 대외 문서에 연결되는 한성 실무의 개선 범위에 한정한다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "결제 증빙 확인을 생산 주문의 자금 배치에 적용하여 기존 제조업의 운영을 개선한다. 직접 수혜 범위는 한성의 기존 담당자·거래와 생산 실무에 한정한다.",
+                "scope": "node",
+                "score": "산업"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q20-slot-3-event-2",
+            "proposer_id": "person-13-industrial-bank-governor-14",
+            "relative_forecast": {
+              "advantage": 0.5366004701360262,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": -1.0568987930649172,
+                "base": 266.37163539510567,
+                "budget": 0.0,
+                "development_log2": -0.019098793064917352,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "외교",
+                    "행정"
+                  ],
+                  "initial_national_scores": {
+                    "외교": 160.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "외교": 160.0,
+                    "행정": 390.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 6,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "외교": 168.9426405678125,
+                  "행정": 419.98780121222694
+                },
+                "political": 2.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": -0.5741023362183019,
+                "base": 260.2456778930085,
+                "budget": 0.0,
+                "development_log2": -0.0103023362183019,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "산업",
+                    "재정"
+                  ],
+                  "initial_national_scores": {
+                    "산업": 210.0,
+                    "재정": 280.0
+                  },
+                  "initial_scores": {
+                    "산업": 210.0,
+                    "재정": 280.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 6,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "산업": 228.33770523231604,
+                  "재정": 296.6124792796867
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.21600944297134406,
+                "대실패": 0.14399055702865593,
+                "성공": 0.35800472148567214,
+                "실패": 0.2129929177714919,
+                "초성공": 0.05700708222850803,
+                "초실패": 0.011995278514327943
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -0.5741023362183019,
+              "base": 260.2456778930085,
+              "budget": 0.0,
+              "development_log2": -0.0103023362183019,
+              "expert": 0.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "산업",
+                  "재정"
+                ],
+                "initial_national_scores": {
+                  "산업": 210.0,
+                  "재정": 280.0
+                },
+                "initial_scores": {
+                  "산업": 210.0,
+                  "재정": 280.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 6,
+                "node_id": null,
+                "quarter": 0
+              },
+              "national_scores": {
+                "산업": 228.33770523231604,
+                "재정": 296.6124792796867
+              },
+              "political": 3.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "기존 인력과 공식 연락 경로를 활용하되 관청·생산자 사이의 문답 범위와 실무 순서를 조정해야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "기존 제조업자의 교역 대금 장부·증빙과 문의를 대조하고 공식 회답에 실을 확인 항목을 외무 관원에게 인계하여 생산 주문의 자금 배치를 조정한다.",
+              "burden": "기존 금융 담당자와 제조업자가 장부·증빙을 대조하고 주문별 자금 순서를 다시 맞춘다.",
+              "observable_result": "제조 주문별 대금 확인 항목과 생산 자금 배치가 분명해져 제조 작업의 중단·중복 준비가 줄어든다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 문안을 보내는 기회에 기존 제조업자들이 대금 수령의 근거와 결제 시기를 묻는 항목을 추려 외무 관원에게 맡기겠사옵니다. 장부와 증빙을 먼저 맞추어 답할 수 있는 범위와 청에 물을 범위를 갈라야 하옵니다. 새 돈을 빌려주지 않아도 제조업자가 어느 주문에 자금을 묶을지 분명히 하여 생산 순서를 안정시킬 수 있사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "제조 주문의 대금 문의 정리",
+            "workload_reference": {
+              "base": "262.1107528235404077497433525778897833386",
+              "fields": {
+                "산업": {
+                  "growth_multiplier": "5.962459016393442622950819672131147540985",
+                  "initial": "210",
+                  "trend_field": "산업",
+                  "value": "229.6098765490769781943007020468502244153"
+                },
+                "재정": {
+                  "growth_multiplier": "3.770696548435608700436489014415141400432",
+                  "initial": "280",
+                  "trend_field": "재정",
+                  "value": "299.2120712674947653503752086056945316337"
+                }
+              },
+              "node_id": null,
+              "quarter": 20,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "농림수산",
+                "교통·통신"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q20-slot-3-event-3"
+            },
+            "burden_reason": "생산자와 기존 운송 담당자가 철별 물량과 출하 순서를 맞추는 수고를 맡는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "생산 출하 시차 혼선",
+              "field_id": 115,
+              "success_name": "철별 출하 일정 정합"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "생산자와 기존 운송 담당자가 철별 물량과 출하 순서를 맞추는 수고를 맡는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 농림수산 −1.31%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 농림수산 −0.33%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 농림수산 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 농림수산 +0.33%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 농림수산 +1.31%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 농림수산 +2.30%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 농림수산 (계절 물산의 생산·수확·출하 순서를 조정하여 농어업 산출의 보전과 운영을 개선한다. 직접 수혜 범위는 한성의 기존 담당자·거래와 생산 실무에 한정한다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "계절 물산의 생산·수확·출하 순서를 조정하여 농어업 산출의 보전과 운영을 개선한다.",
+              "nonduplication": "농림수산 성장만 지급하고 항만·도로 시설·새 교역 허가·협정·외국 태도를 추가하지 않는다.",
+              "primary": "growth",
+              "reason": "운송 시기 문의는 수단이고 직접 성과는 농어업 생산물 손실 감소와 출하 운영 개선이다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "한성 농림수산 기반 강화. 기존 대외 문서에 연결되는 한성 실무의 개선 범위에 한정한다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "계절 물산의 생산·수확·출하 순서를 조정하여 농어업 산출의 보전과 운영을 개선한다. 직접 수혜 범위는 한성의 기존 담당자·거래와 생산 실무에 한정한다.",
+                "scope": "node",
+                "score": "농림수산"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q20-slot-3-event-3",
+            "proposer_id": "person-11-railway-director-15",
+            "relative_forecast": {
+              "advantage": 2.3504680269046574,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": -1.0568987930649172,
+                "base": 266.37163539510567,
+                "budget": 0.0,
+                "development_log2": -0.019098793064917352,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "외교",
+                    "행정"
+                  ],
+                  "initial_national_scores": {
+                    "외교": 160.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "외교": 160.0,
+                    "행정": 390.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 6,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "외교": 168.9426405678125,
+                  "행정": 419.98780121222694
+                },
+                "political": 2.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": 2.0327783144983282,
+                "base": 380.744408847562,
+                "budget": 0.0,
+                "development_log2": 0.023978314498328324,
+                "expert": 2.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "농림수산",
+                    "교통·통신"
+                  ],
+                  "initial_national_scores": {
+                    "교통·통신": 300.0,
+                    "농림수산": 415.0
+                  },
+                  "initial_scores": {
+                    "교통·통신": 300.0,
+                    "농림수산": 415.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 9,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "교통·통신": 331.7525843833563,
+                  "농림수산": 436.97113961639525
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.36000000000000004,
+                "대실패": 0.00675714458980444,
+                "성공": 0.2470285783592177,
+                "실패": 0.08027143376941329,
+                "초성공": 0.3059428432815645,
+                "초실패": 0
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": 2.0327783144983282,
+              "base": 380.744408847562,
+              "budget": 0.0,
+              "development_log2": 0.023978314498328324,
+              "expert": 2.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "농림수산",
+                  "교통·통신"
+                ],
+                "initial_national_scores": {
+                  "교통·통신": 300.0,
+                  "농림수산": 415.0
+                },
+                "initial_scores": {
+                  "교통·통신": 300.0,
+                  "농림수산": 415.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 9,
+                "node_id": null,
+                "quarter": 0
+              },
+              "national_scores": {
+                "교통·통신": 331.7525843833563,
+                "농림수산": 436.97113961639525
+              },
+              "political": 3.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "기존 인력과 공식 연락 경로를 활용하되 관청·생산자 사이의 문답 범위와 실무 순서를 조정해야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "기존 농어업 생산자의 출하 시기·운송 소요일 문의를 모아 공식 문답 항목으로 정리하고 확인된 국내 운송 여건을 생산·수확·출하 일정에 적용한다.",
+              "burden": "생산자와 기존 운송 담당자가 철별 물량과 출하 순서를 맞추는 수고를 맡는다.",
+              "observable_result": "농수산물이 생산 시기와 운송 가능 시기에 맞추어 출하되어 부패·적체가 줄어든다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 농가와 어가의 제철 물산은 문답이 늦어지면 보관과 출하의 때를 놓치기 쉽사옵니다. 기존 운송 담당자가 생산자가 묻는 발송 시기와 걸리는 날을 모아 외무 관원을 통해 물을 항목을 정하겠사옵니다. 답이 없는 부분은 확정된 거래로 여기지 않고, 국내에서 이미 알 수 있는 운송 여건부터 생산·수확·출하 순서에 반영하여 물산이 상하는 손실을 줄이겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "철에 맞춘 농수산물 운송 문의",
+            "workload_reference": {
+              "base": "374.4685444613624346117410736138030389121",
+              "fields": {
+                "교통·통신": {
+                  "growth_multiplier": "4.218149825540125771072653289743359027424",
+                  "initial": "300",
+                  "trend_field": "교통·통신",
+                  "value": "322.3868766916643865866740219301997573912"
+                },
+                "농림수산": {
+                  "growth_multiplier": "2.559202637889688249400479616306954436450",
+                  "initial": "415",
+                  "trend_field": "농림수산",
+                  "value": "434.9640166188472720633087522739342678890"
+                }
+              },
+              "node_id": null,
+              "quarter": 20,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "diplomatic_attitude",
+        "core_target": "청나라",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "diplomacy_selection": {
+          "attitude": 65,
+          "band": "friendly",
+          "candidate_id": "friendly_mission",
+          "country": "청나라",
+          "name": "친선 사절",
+          "profile": {
+            "appeared": true,
+            "basis": "1836왕권외교추정.json·시작설정.json·정부인물.json의 승인 초기값만 사용. 미확정은 없음/가능으로 해석하지 않음.",
+            "capabilities": {
+              "advisors": null,
+              "education_exchange": null,
+              "investment": null,
+              "military_access": null,
+              "relief": null,
+              "technical_staff": null,
+              "war_ready": null
+            },
+            "contact": true,
+            "cooperations": [
+              {
+                "end_quarter": 16,
+                "id": "q16-qing-courtesy-correspondence",
+                "name": "친선 사절 검토 예우 문서 교환",
+                "source": "q16-slot-4-event",
+                "start_quarter": 16,
+                "status": "active",
+                "terms": "1840년 1분기 기존 공식 공문 연락 경로에서 기존 담당자가 예우 문서와 친선 사절 검토 의제를 교환한다. 신규 조약·사절 여행·파견 일정·경비·군사 지원·자산 이전은 포함하지 않는다.",
+                "type": "official_courtesy_correspondence"
+              }
+            ],
+            "cooperations_complete": false,
+            "crises": null,
+            "disputes": null,
+            "legation_present": null,
+            "relation": "traditional",
+            "representative_id": "person-22-qing-minister-26",
+            "representative_present": null,
+            "supporting_faction": "안동김씨파",
+            "trade_active": null,
+            "treaties": null,
+            "unconfirmed": [
+              "공관·대표 실제 파견",
+              "교역 상세",
+              "협정·협력·분쟁·위기 목록",
+              "지원 능력"
+            ]
+          },
+          "rule": {
+            "bands": [
+              "friendly"
+            ],
+            "choice_attitude_effects": {},
+            "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+            "core_effects": [
+              "growth",
+              "diplomatic_attitude"
+            ],
+            "id": "friendly_mission",
+            "judgment_status": "confirmed",
+            "judgment_type": "policy_competition",
+            "kind": "proposal",
+            "name": "친선 사절",
+            "requires": [],
+            "resolution_status": "confirmed",
+            "state_effects": {
+              "cooperation": "published_actual_executed_spec"
+            },
+            "weight": 1
+          }
+        },
+        "disclosure_hash": "e8a5ff9725ca67f8de55ffc409020f54f2ca0622bc845d6cd8f79a92136f0a64",
+        "effect_selection_version": 1,
+        "field_ids": [
+          104,
+          114,
+          115
+        ],
+        "generation_version": 2,
+        "id": "q20-slot-3-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "2a8ea23abe6555bc8dd79070cfe302ebaab923ae708186cab589b23be9a2d812",
+        "person_field_version": 2,
+        "quarter": 20,
+        "relative_baseline_power": {
+          "advantage": -1.0568987930649172,
+          "base": 266.37163539510567,
+          "budget": 0.0,
+          "development_log2": -0.019098793064917352,
+          "expert": 0.0,
+          "initial_anchor": {
+            "country": "조선",
+            "fields": [
+              "외교",
+              "행정"
+            ],
+            "initial_national_scores": {
+              "외교": 160.0,
+              "행정": 390.0
+            },
+            "initial_scores": {
+              "외교": 160.0,
+              "행정": 390.0
+            },
+            "log2_relative": 0.0,
+            "national_bonus": 6,
+            "node_id": null,
+            "quarter": 0
+          },
+          "national_scores": {
+            "외교": 168.9426405678125,
+            "행정": 419.98780121222694
+          },
+          "political": 2.0,
+          "royal": 0.0
+        },
+        "relative_node_id": null,
+        "relative_rule": {
+          "anchor_quarter": 0,
+          "calibration": {
+            "held_out": false,
+            "historical_cases": 63,
+            "success_mae_pp": 2.77581,
+            "success_max_error_pp": 5.20336
+          },
+          "coefficients": {
+            "agreed_start_royal": 0.2,
+            "budget": 0.553,
+            "completion_expert": 0.2,
+            "expert": 0.4406,
+            "initial_national": 0.5638,
+            "nonopposed_intercept": 0.4935,
+            "opposed_contrast": 0.6958,
+            "opposed_difficulty": 0.7268,
+            "opposed_tie": 0.20067069546215124,
+            "relative_development": 1.0,
+            "roleplay": 0.5077,
+            "royal": 0.4345,
+            "support": 0.474
+          },
+          "completion_conditions": false,
+          "difficulty": {
+            "극한": {
+              "completion": 2.1972245773362196,
+              "nonopposed": 2.9444389791664403,
+              "opposed": 1.4,
+              "reward": "1.75"
+            },
+            "다소어려움": {
+              "completion": 0.4054651081081644,
+              "nonopposed": 0.8472978603872037,
+              "opposed": 0.35,
+              "reward": "1.15"
+            },
+            "매우쉬움": {
+              "completion": -0.8472978603872037,
+              "nonopposed": -1.3862943611198906,
+              "opposed": -0.7,
+              "reward": "0.60"
+            },
+            "매우어려움": {
+              "completion": 1.3862943611198906,
+              "nonopposed": 2.1972245773362196,
+              "opposed": 1.05,
+              "reward": "1.50"
+            },
+            "보통": {
+              "completion": 0,
+              "nonopposed": 0.4054651081081644,
+              "opposed": 0,
+              "reward": "1.00"
+            },
+            "쉬움": {
+              "completion": -0.4054651081081644,
+              "nonopposed": -0.4054651081081644,
+              "opposed": -0.35,
+              "reward": "0.80"
+            },
+            "어려움": {
+              "completion": 0.8472978603872037,
+              "nonopposed": 1.3862943611198906,
+              "opposed": 0.7,
+              "reward": "1.30"
+            }
+          },
+          "draw_sides": 9007199254740992,
+          "national_floor": 1,
+          "national_reference": 7,
+          "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+          "support_knee": 5,
+          "support_reference": 3,
+          "version": "integrated-v2"
+        },
+        "reporter_id": "person-03-foreign-minister-4",
+        "response_allocation_audit": [
+          {
+            "count_before": 0,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건",
+              "왕권",
+              "외교",
+              "육군",
+              "해군"
+            ],
+            "field_id": 114,
+            "least_used_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건"
+            ],
+            "number": 2,
+            "score": "산업"
+          },
+          {
+            "count_before": 0,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건",
+              "왕권",
+              "외교",
+              "육군",
+              "해군"
+            ],
+            "field_id": 115,
+            "least_used_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건"
+            ],
+            "number": 3,
+            "score": "농림수산"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "산업",
+          "농림수산"
+        ],
+        "result_speech": {
+          "대성공": "전하, 문안의 뜻과 실무의 처리를 잘 맞추어 기대보다 나은 성과를 얻었사옵니다.",
+          "대실패": "전하, 답례 범위를 맞추는 데 차질이 커서 처리할 문안이 남았사옵니다.",
+          "성공": "전하, 정한 범위에 맞추어 문안과 회답을 다루어 당면한 일을 풀었사옵니다.",
+          "실패": "전하, 뜻을 정리하였으나 기대한 성과에는 이르지 못하였사옵니다.",
+          "초성공": "전하, 오갈 말의 범위를 명료히 하고 실무까지 빈틈없이 갖추어 큰 성과를 거두었사옵니다.",
+          "초실패": "전하, 문안과 미정 사안의 구분을 제대로 세우지 못하여 전달 내용을 다시 가다듬어야 하옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "1841년 1분기 중앙 현안. 최초 분야104 외교, 담당 윤태희. 청과의 기존 공식 접촉 경로를 통한 우호 사절 계열 후보이며, 앞선 예의 서한과 사절 의제 검토를 실제 방문·출발 확정으로 확대하지 않는다.",
+          "fact_status": "앞선 서한·의제 검토는 허용된 기정 사실이다. 이번 현안은 기존 공식 경로에서 상호 문안과 회답을 다룰 방침을 정하는 생성 상황이다. 청의 새 요구·회답 도착·사절 방문·출발 일정·새 협정 체결은 확정하지 않는다.",
+          "problem": "전하, 청과 우호를 다지는 뜻을 이미 서한에 담았고 사절 왕래의 의제도 살폈사오나, 이것이 실제 왕래나 새 약조로 이루어진 것은 아니옵니다. 이제 기존 공문 왕래에서 우리의 문안을 전하고 청의 회답을 받을 때, 어느 뜻까지 조정의 말로 삼을지 정해야 하옵니다. 문안에 대한 답례와 미처 정하지 않은 청을 한데 섞으면, 예를 갖추려던 말이 지키기로 한 약속처럼 읽힐 수 있사옵니다. 오가는 뜻을 빠뜨리지 않으면서도 답례의 범위를 분명히 하여 청에 우호의 뜻이 일관되게 전해지도록 하명하여 주시옵소서.",
+          "stakeholders": [
+            {
+              "action": "앞선 서한과 검토한 의제를 바탕으로 기존 공식 경로에서 전할 문안과 회답 처리 범위를 조정에 아뢴다.",
+              "actor": "윤태희와 외무 관원",
+              "demand": "문안·회답에서 조정이 맡는 뜻과 미정인 사안을 구분할 방침",
+              "interest": "대외 신뢰와 공식 외교 창구의 일관성"
+            }
+          ],
+          "stakes": "조정의 우호 의사가 상대에게 일관되게 전달되는지와, 답례가 이행 미정의 약속으로 받아들여지는지를 가른다. 사절 파견이나 새 협정 없이도 현재 공식 접촉에서 청의 신뢰를 높일 여지가 있다."
+        },
+        "situation_hash": "264ca7cd837e8c20fd1aefdbf88d5f6cece13d61d90cce93afed354d0f24b70b",
+        "slot_id": "q20-slot-3",
+        "speech": "전하, 청과 우호를 다지는 뜻을 이미 서한에 담았고 사절 왕래의 의제도 살폈사오나, 이것이 실제 왕래나 새 약조로 이루어진 것은 아니옵니다. 이제 기존 공문 왕래에서 우리의 문안을 전하고 청의 회답을 받을 때, 어느 뜻까지 조정의 말로 삼을지 정해야 하옵니다. 문안에 대한 답례와 미처 정하지 않은 청을 한데 섞으면, 예를 갖추려던 말이 지키기로 한 약속처럼 읽힐 수 있사옵니다. 오가는 뜻을 빠뜨리지 않으면서도 답례의 범위를 분명히 하여 청에 우호의 뜻이 일관되게 전해지도록 하명하여 주시옵소서.",
+        "stakeholder_review": [
+          {
+            "action": "앞선 서한과 검토한 의제를 바탕으로 기존 공식 경로에서 전할 문안과 회답 처리 범위를 조정에 아뢴다.",
+            "actor": "윤태희와 외무 관원",
+            "demand": "문안·회답에서 조정이 맡는 뜻과 미정인 사안을 구분할 방침",
+            "interest": "대외 신뢰와 공식 외교 창구의 일관성"
+          }
+        ],
+        "status": "published",
+        "title": "중앙 · 청과의 공식 문안과 답례 범위",
+        "type": "policy_competition",
+        "type_reason": "공식 문안과 회답에 담을 내용의 우선순위를 겨루는 정책경쟁이며, 실제 교섭을 저지하는 상대 행동은 없다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "ceiling",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "event_id": "q20-slot-3-event",
+      "player_text": "중1: 2 통상·상공업 공업·기술 주민협의",
+      "quarter": 20,
+      "reason": "선택안의 실제 조치와 명시 요청 역량의 독립 기여 검토. 공개 난이도·초기 기준·상대 스냅샷 보존"
+    }
+  ]
+}

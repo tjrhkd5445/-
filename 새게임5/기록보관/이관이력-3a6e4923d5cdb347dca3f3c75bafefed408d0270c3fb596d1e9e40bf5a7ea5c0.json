@@ -1,0 +1,1349 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "automatic_faction_transfer": true,
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              140
+            ],
+            "applied_modifier_ids": [
+              "1836q4-event-2:component"
+            ],
+            "automatic_modifier_ids": [
+              "1836q4-event-2:component"
+            ],
+            "excluded": [],
+            "parts": {
+              "구휼·사회보장 역량": 1,
+              "왕권파": 3,
+              "조선 보건": 1,
+              "조선 행정": 5
+            },
+            "source_field_id": 140,
+            "total": 10
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              139
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "수산·연안생업 역량": 0,
+              "안동김씨파": 3,
+              "조선 민심": 4,
+              "조선 행정": 5
+            },
+            "source_field_id": 139,
+            "total": 12
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              135
+            ],
+            "applied_modifier_ids": [
+              "q19-slot-2-event:component"
+            ],
+            "automatic_modifier_ids": [
+              "q19-slot-2-event:component"
+            ],
+            "excluded": [],
+            "parts": {
+              "왕권파": 3,
+              "장시·소상공업 역량": 1,
+              "조선 재정": 3,
+              "조선 행정": 5
+            },
+            "source_field_id": 135,
+            "total": 12
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "보건",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q20-slot-1-event-1"
+            },
+            "burden_reason": "기존 담당자가 근무 안에서 방문 순서와 인수 확인을 맡아야 한다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "수급자 건강 돌봄 지체",
+              "field_id": 140,
+              "success_name": "수급자 겨울 건강 돌봄 개선"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자가 근무 안에서 방문 순서와 인수 확인을 맡아야 한다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 보건 −1.60%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 보건 −0.40%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 보건 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 보건 +0.40%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 보건 +1.60%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 보건 +2.80%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 보건 (허약 수급자를 제때 살펴 식량·난방 부족에 따른 건강 악화 위험을 줄이는 돌봄 수행 능력 향상)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "허약 수급자를 제때 살펴 식량·난방 부족에 따른 건강 악화 위험을 줄이는 돌봄 수행 능력 향상",
+              "nonduplication": "한성 보건 성장만 지급한다. 현금 회수·운영비 계수·시설·외교·별도 정치 영향력 보상을 추가하지 않으며 기존 구휼 물품을 새 재원으로 중복 계상하지 않는다.",
+              "primary": "growth",
+              "reason": "구휼·사회보장의 수급자 보호를 직접 수행하며 방문·인계는 그 수단이다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "한성 보건 성장: 허약 수급자를 제때 살펴 식량·난방 부족에 따른 건강 악화 위험을 줄이는 돌봄 수행 능력 향상",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "허약 수급자를 제때 살펴 식량·난방 부족에 따른 건강 악화 위험을 줄이는 돌봄 수행 능력 향상",
+                "scope": "node",
+                "score": "보건"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q20-slot-1-event-1",
+            "proposer_id": "person-40-princess-lee-myeonghui-41",
+            "relative_forecast": {
+              "advantage": -1.0027573471494344,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": 1.0590861539305028,
+                "base": 54.59836560771825,
+                "budget": 0.0,
+                "development_log2": 0.0546861539305028,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "민심"
+                  ],
+                  "initial_national_scores": {
+                    "민심": 360.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "민심": 40.0,
+                    "행정": 60.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": "joseon-node-01",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "민심": 43.21612752180354,
+                  "행정": 68.97845082325107
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": -0.6704741257642169,
+                "base": 38.0780895149863,
+                "budget": 0.0,
+                "development_log2": 0.016525874235783,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "보건",
+                    "행정"
+                  ],
+                  "initial_national_scores": {
+                    "보건": 100.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "보건": 20.0,
+                    "행정": 60.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 5,
+                  "node_id": "joseon-node-01",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "보건": 21.020201002,
+                  "행정": 68.97845082325107
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.055028416942936254,
+                "대실패": 0.30662877740941846,
+                "성공": 0.2133712225905815,
+                "실패": 0.2650284169429361,
+                "초성공": 0,
+                "초실패": 0.15994316611412768
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -0.6704741257642169,
+              "base": 38.0780895149863,
+              "budget": 0.0,
+              "development_log2": 0.016525874235783,
+              "expert": 1.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "보건",
+                  "행정"
+                ],
+                "initial_national_scores": {
+                  "보건": 100.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "보건": 20.0,
+                  "행정": 60.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 5,
+                "node_id": "joseon-node-01",
+                "quarter": 0
+              },
+              "national_scores": {
+                "보건": 21.020201002,
+                "행정": 68.97845082325107
+              },
+              "political": 3.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "기존 인력과 수급자 사이의 책임·수량 확인을 거쳐 실제 보류 중인 인계를 풀어야 하는 조정이다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "기존 인력의 순회 범위와 인계 책임을 합의하여 명단·양식을 인수한 뒤 허약 수급자를 방문하고 식량·난방 돌봄을 연결한다.",
+              "burden": "기존 담당자가 근무 안에서 방문 순서와 인수 확인을 맡아야 한다.",
+              "observable_result": "인수자·수량이 확인된 인계와 허약 수급자 방문 및 기존 구휼 연결"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 창구 인력의 순회 시간을 기존 근무 안에서 한정하고, 남은 양식은 수량과 인수자를 적어 서로 확인하게 하겠사옵니다. 그리하여 명단을 인계받은 뒤 허약한 수급자부터 방문하여 끼니와 땔감의 형편을 살피고 기존 구휼을 연결하겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "부담을 나누고 허약 수급자를 방문",
+            "workload_reference": {
+              "base": "37.64439888680252179496237490606783973123",
+              "fields": {
+                "보건": {
+                  "growth_multiplier": "7.09883720930232558139534883720930232558",
+                  "initial": "20",
+                  "trend_field": "보건",
+                  "value": "22.05917959488824178599048751332839845166"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "60",
+                  "trend_field": "행정",
+                  "value": "64.24086450962495037473362093611068140116"
+                }
+              },
+              "node_id": "joseon-node-01",
+              "quarter": 20,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "민심",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q20-slot-1-event-2"
+            },
+            "burden_reason": "기존 생업 연락 담당자와 창구가 접촉 시간을 나누어 가구 의견과 인계 동의를 확인한다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "연안 생업 가구의 구휼 불신",
+              "field_id": 139,
+              "success_name": "연안 생업 수급 가구의 구휼 신뢰"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 생업 연락 담당자와 창구가 접촉 시간을 나누어 가구 의견과 인계 동의를 확인한다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 민심 −1.09%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 민심 −0.27%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 민심 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 민심 +0.27%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 민심 +1.09%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 민심 +1.90%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 민심 (강변·연안 생업 수급 가구의 지원 과정 이해와 납득을 높여 지역의 구휼 신뢰를 개선)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "강변·연안 생업 수급 가구의 지원 과정 이해와 납득을 높여 지역의 구휼 신뢰를 개선",
+              "nonduplication": "한성 민심 성장만 지급한다. 현금 회수·운영비 계수·시설·외교·별도 정치 영향력 보상을 추가하지 않으며 기존 구휼 물품을 새 재원으로 중복 계상하지 않는다.",
+              "primary": "growth",
+              "reason": "수산·연안생업의 가구 연락 기반으로 해당 수급자의 사정을 전달하여 구휼 과정의 불신을 줄인다. 단순 의견 기록이 아니라 인계 동의와 납득이 직접 성과다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "한성 민심 성장: 강변·연안 생업 수급 가구의 지원 과정 이해와 납득을 높여 지역의 구휼 신뢰를 개선",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "강변·연안 생업 수급 가구의 지원 과정 이해와 납득을 높여 지역의 구휼 신뢰를 개선",
+                "scope": "node",
+                "score": "민심"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q20-slot-1-event-2",
+            "proposer_id": "person-39-fisheries-coop-chair-oh-haerin-40",
+            "relative_forecast": {
+              "advantage": -0.10589878453784876,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": 1.0590861539305028,
+                "base": 54.59836560771825,
+                "budget": 0.0,
+                "development_log2": 0.0546861539305028,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "민심"
+                  ],
+                  "initial_national_scores": {
+                    "민심": 360.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "민심": 40.0,
+                    "행정": 60.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": "joseon-node-01",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "민심": 43.21612752180354,
+                  "행정": 68.97845082325107
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": 0.6184861539305028,
+                "base": 54.59836560771825,
+                "budget": 0.0,
+                "development_log2": 0.0546861539305028,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "민심",
+                    "행정"
+                  ],
+                  "initial_national_scores": {
+                    "민심": 360.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "민심": 40.0,
+                    "행정": 60.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": "joseon-node-01",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "민심": 43.21612752180354,
+                  "행정": 68.97845082325107
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.14942000718910642,
+                "대실패": 0.21057999281089357,
+                "성공": 0.30942000718910645,
+                "실패": 0.26293499460817016,
+                "초성공": 0.014710003594553211,
+                "초실패": 0.05293499460817019
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": 0.6184861539305028,
+              "base": 54.59836560771825,
+              "budget": 0.0,
+              "development_log2": 0.0546861539305028,
+              "expert": 0.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "민심",
+                  "행정"
+                ],
+                "initial_national_scores": {
+                  "민심": 360.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "민심": 40.0,
+                  "행정": 60.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 8,
+                "node_id": "joseon-node-01",
+                "quarter": 0
+              },
+              "national_scores": {
+                "민심": 43.21612752180354,
+                "행정": 68.97845082325107
+              },
+              "political": 3.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "기존 인력과 수급자 사이의 책임·수량 확인을 거쳐 실제 보류 중인 인계를 풀어야 하는 조정이다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "한성의 강변·연안 생업 구휼 가구의 지원 지체 사정을 기존 접촉 경로에서 수렴하고 창구와 수급자가 양식 수량·인수자·책임 범위에 동의하도록 중재하여 보류를 해소한다.",
+              "burden": "기존 생업 연락 담당자와 창구가 접촉 시간을 나누어 가구 의견과 인계 동의를 확인한다.",
+              "observable_result": "지원 지체 사유를 설명받은 가구와 책임 범위에 동의한 창구 사이의 인계 및 불만 완화"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 한성의 강변과 연안 생업에 기대 사는 구휼 가구의 사정을 수산 생업 담당자가 기존 접촉 자리에서 듣게 하겠사옵니다. 이를 창구에 전하고 받을 양식과 인수자를 당사자가 알기 쉽게 맞추어 동의를 구하겠사옵니다. 창구의 책임과 수급자의 억울함을 함께 풀어 인계를 이끌겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "연안 생업 가구의 사정을 받아 인계를 중재",
+            "workload_reference": {
+              "base": "52.56751771026754650440675526617583575225",
+              "fields": {
+                "민심": {
+                  "growth_multiplier": "4.278301886792452830188679245283018867924",
+                  "initial": "40",
+                  "trend_field": "민심",
+                  "value": "43.01536007201882299191185037857754939992"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "60",
+                  "trend_field": "행정",
+                  "value": "64.24086450962495037473362093611068140116"
+                }
+              },
+              "node_id": "joseon-node-01",
+              "quarter": 20,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "재정",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q20-slot-1-event-3"
+            },
+            "burden_reason": "기존 상인 대표와 창구 담당자가 현재 장부와 계량 수단을 활용해 수량·가액을 함께 확인한다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "구휼 현물 출납 혼선",
+              "field_id": 135,
+              "success_name": "구휼 현물 출납의 정확성"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 상인 대표와 창구 담당자가 현재 장부와 계량 수단을 활용해 수량·가액을 함께 확인한다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 재정 −1.39%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 재정 −0.35%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 재정 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 재정 +0.35%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 재정 +1.39%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 재정 +2.42%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 재정 (기존 구휼 재원의 현물 수량·가액과 출납 책임을 정확히 관리하는 재정 수행 능력 향상)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "기존 구휼 재원의 현물 수량·가액과 출납 책임을 정확히 관리하는 재정 수행 능력 향상",
+              "nonduplication": "한성 재정 성장만 지급한다. 현금 회수·운영비 계수·시설·외교·별도 정치 영향력 보상을 추가하지 않으며 기존 구휼 물품을 새 재원으로 중복 계상하지 않는다.",
+              "primary": "growth",
+              "reason": "장시·소상공업의 계량·거래 셈으로 현물 구휼 재원의 회계를 개선한다. 단순 기록 증가가 아니라 인계 실물과 장부 가액의 일치가 직접 성과다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "한성 재정 성장: 기존 구휼 재원의 현물 수량·가액과 출납 책임을 정확히 관리하는 재정 수행 능력 향상",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "기존 구휼 재원의 현물 수량·가액과 출납 책임을 정확히 관리하는 재정 수행 능력 향상",
+                "scope": "node",
+                "score": "재정"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q20-slot-1-event-3",
+            "proposer_id": "person-35-merchants-union-chair-jeong-gieun-36",
+            "relative_forecast": {
+              "advantage": -0.17516924995855634,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": 1.0590861539305028,
+                "base": 54.59836560771825,
+                "budget": 0.0,
+                "development_log2": 0.0546861539305028,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "민심"
+                  ],
+                  "initial_national_scores": {
+                    "민심": 360.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "민심": 40.0,
+                    "행정": 60.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": "joseon-node-01",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "민심": 43.21612752180354,
+                  "행정": 68.97845082325107
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": 0.5189310153551828,
+                "base": 58.681670714277004,
+                "budget": 0.0,
+                "development_log2": 0.07833101535518283,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "재정",
+                    "행정"
+                  ],
+                  "initial_national_scores": {
+                    "재정": 280.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "재정": 45.0,
+                    "행정": 60.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 7,
+                  "node_id": "joseon-node-01",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "재정": 49.921945719576726,
+                  "행정": 68.97845082325107
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.14252772915685463,
+                "대실패": 0.21747227084314524,
+                "성공": 0.3025277291568548,
+                "실패": 0.268104203132359,
+                "초성공": 0.01126386457842743,
+                "초실패": 0.05810420313235893
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": 0.5189310153551828,
+              "base": 58.681670714277004,
+              "budget": 0.0,
+              "development_log2": 0.07833101535518283,
+              "expert": 1.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "재정",
+                  "행정"
+                ],
+                "initial_national_scores": {
+                  "재정": 280.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "재정": 45.0,
+                  "행정": 60.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 7,
+                "node_id": "joseon-node-01",
+                "quarter": 0
+              },
+              "national_scores": {
+                "재정": 49.921945719576726,
+                "행정": 68.97845082325107
+              },
+              "political": 3.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "기존 인력과 수급자 사이의 책임·수량 확인을 거쳐 실제 보류 중인 인계를 풀어야 하는 조정이다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "장시·소상공업의 계량·거래 셈 실무로 기존 구휼 양식 수량과 장부 가액을 대조하고 인계 전후의 출납 책임을 명확히 하여 인계 보류를 해소한다.",
+              "burden": "기존 상인 대표와 창구 담당자가 현재 장부와 계량 수단을 활용해 수량·가액을 함께 확인한다.",
+              "observable_result": "기존 양식의 수량·가액이 일치하는 출납 장부와 책임자가 확인된 인계"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 장시 상인의 저울과 거래 셈에 밝은 기존 실무를 빌려 창구의 남은 양식 수량과 장부 가액을 함께 맞추겠사옵니다. 새 물품을 사거나 거두지 않고, 넘기는 이와 받는 이가 같은 수량과 가액을 확인하여 책임을 가르겠사옵니다. 이렇게 인계를 풀고 기존 구휼 재원의 출납을 정확히 하겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "기존 양식의 수량과 가액을 맞춰 인계",
+            "workload_reference": {
+              "base": "55.58050454222980743046152690617696228817",
+              "fields": {
+                "재정": {
+                  "growth_multiplier": "3.770696548435608700436489014415141400432",
+                  "initial": "45",
+                  "trend_field": "재정",
+                  "value": "48.08765431084737300273887281162947829827"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "60",
+                  "trend_field": "행정",
+                  "value": "64.24086450962495037473362093611068140116"
+                }
+              },
+              "node_id": "joseon-node-01",
+              "quarter": 20,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_target": "보건",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "56586a17a1bf7be65722c5b924683a04724c910d6c567dd276f5f01651320c10",
+        "effect_selection_version": 1,
+        "field_ids": [
+          140,
+          139,
+          135
+        ],
+        "generation_version": 2,
+        "id": "q20-slot-1-event",
+        "opponent": {
+          "action": "합동 방문 명단과 남은 양식 인계를 맡은 권한으로 책임 분담이 정해질 때까지 두 인계를 보류하고 있다.",
+          "basis": {
+            "attitude_countries": [],
+            "country": "조선",
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "modifier_reviews": []
+          },
+          "capacity_field_ids": [
+            102
+          ],
+          "faction": "안동김씨파",
+          "faction_basis_reason": "실제 상대인 창구 책임자들이 보유한 명단·현물 인계의 행정 실무 통제 기반을 안동김씨파의 행정 인맥에 연결한다. 전체 구휼 인력이나 모든 수급자를 해당 파벌로 간주하지 않는다.",
+          "failure_effect": "책임 분담 합의가 이루어지지 않아 합동 방문 명단과 남은 양식의 인계 보류가 이어지고, 수급자 식량·난방 형편과 쇠약 징후를 제때 살피지 못할 건강 위험이 남는다.",
+          "name": "추가 순회 인계를 유보한 구휼 창구 책임자들",
+          "relative_power": {
+            "advantage": 1.0590861539305028,
+            "base": 54.59836560771825,
+            "budget": 0.0,
+            "development_log2": 0.0546861539305028,
+            "expert": 1.0,
+            "initial_anchor": {
+              "country": "조선",
+              "fields": [
+                "행정",
+                "민심"
+              ],
+              "initial_national_scores": {
+                "민심": 360.0,
+                "행정": 390.0
+              },
+              "initial_scores": {
+                "민심": 40.0,
+                "행정": 60.0
+              },
+              "log2_relative": 0.0,
+              "national_bonus": 8,
+              "node_id": "joseon-node-01",
+              "quarter": 0
+            },
+            "national_scores": {
+              "민심": 43.21612752180354,
+              "행정": 68.97845082325107
+            },
+            "political": 3.0,
+            "royal": 0.0
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "방문 명단과 잔여 양식의 보관·인계 권한으로 순회와 물품 전달을 실제 멈출 수 있으나 그 권한은 해당 인계 업무에 한정된다."
+          },
+          "requirement_value": 0,
+          "workload_reference": {
+            "base": "52.56751771026754650440675526617583575225",
+            "fields": {
+              "민심": {
+                "growth_multiplier": "4.278301886792452830188679245283018867924",
+                "initial": "40",
+                "trend_field": "민심",
+                "value": "43.01536007201882299191185037857754939992"
+              },
+              "행정": {
+                "growth_multiplier": "3.919246031746031746031746031746031746032",
+                "initial": "60",
+                "trend_field": "행정",
+                "value": "64.24086450962495037473362093611068140116"
+              }
+            },
+            "node_id": "joseon-node-01",
+            "quarter": 20,
+            "version": "era-workload-v1"
+          }
+        },
+        "opponent_bonus": {
+          "applied_capacity_field_ids": [],
+          "applied_modifier_ids": [],
+          "automatic_modifier_ids": [],
+          "excluded": [],
+          "parts": {
+            "내무행정 역량": 1,
+            "안동김씨파": 3,
+            "조선 민심": 4,
+            "조선 행정": 5
+          },
+          "source_field_id": null,
+          "total": 13
+        },
+        "person_field_catalog_hash": "2a8ea23abe6555bc8dd79070cfe302ebaab923ae708186cab589b23be9a2d812",
+        "person_field_version": 2,
+        "quarter": 20,
+        "relative_node_id": "joseon-node-01",
+        "relative_rule": {
+          "anchor_quarter": 0,
+          "calibration": {
+            "held_out": false,
+            "historical_cases": 63,
+            "success_mae_pp": 2.77581,
+            "success_max_error_pp": 5.20336
+          },
+          "coefficients": {
+            "agreed_start_royal": 0.2,
+            "budget": 0.553,
+            "completion_expert": 0.2,
+            "expert": 0.4406,
+            "initial_national": 0.5638,
+            "nonopposed_intercept": 0.4935,
+            "opposed_contrast": 0.6958,
+            "opposed_difficulty": 0.7268,
+            "opposed_tie": 0.20067069546215124,
+            "relative_development": 1.0,
+            "roleplay": 0.5077,
+            "royal": 0.4345,
+            "support": 0.474
+          },
+          "completion_conditions": false,
+          "difficulty": {
+            "극한": {
+              "completion": 2.1972245773362196,
+              "nonopposed": 2.9444389791664403,
+              "opposed": 1.4,
+              "reward": "1.75"
+            },
+            "다소어려움": {
+              "completion": 0.4054651081081644,
+              "nonopposed": 0.8472978603872037,
+              "opposed": 0.35,
+              "reward": "1.15"
+            },
+            "매우쉬움": {
+              "completion": -0.8472978603872037,
+              "nonopposed": -1.3862943611198906,
+              "opposed": -0.7,
+              "reward": "0.60"
+            },
+            "매우어려움": {
+              "completion": 1.3862943611198906,
+              "nonopposed": 2.1972245773362196,
+              "opposed": 1.05,
+              "reward": "1.50"
+            },
+            "보통": {
+              "completion": 0,
+              "nonopposed": 0.4054651081081644,
+              "opposed": 0,
+              "reward": "1.00"
+            },
+            "쉬움": {
+              "completion": -0.4054651081081644,
+              "nonopposed": -0.4054651081081644,
+              "opposed": -0.35,
+              "reward": "0.80"
+            },
+            "어려움": {
+              "completion": 0.8472978603872037,
+              "nonopposed": 1.3862943611198906,
+              "opposed": 0.7,
+              "reward": "1.30"
+            }
+          },
+          "draw_sides": 9007199254740992,
+          "national_floor": 1,
+          "national_reference": 7,
+          "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+          "support_knee": 5,
+          "support_reference": 3,
+          "version": "integrated-v2"
+        },
+        "reporter_id": "person-40-princess-lee-myeonghui-41",
+        "response_allocation_audit": [
+          {
+            "count_before": 2,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술"
+            ],
+            "field_id": 139,
+            "least_used_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술"
+            ],
+            "number": 2,
+            "score": "민심"
+          },
+          {
+            "count_before": 2,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술"
+            ],
+            "field_id": 135,
+            "least_used_scores": [
+              "행정",
+              "재정",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술"
+            ],
+            "number": 3,
+            "score": "재정"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "민심",
+          "재정"
+        ],
+        "result_speech": {
+          "대성공": "전하, 인계와 현장 처리를 원활히 이어 수급자를 돌보는 일이 한결 나아졌사옵니다.",
+          "대실패": "전하, 창구와 담당자 사이의 책임 조정이 이루어지지 않아 인계와 돌봄이 지체되었사옵니다.",
+          "성공": "전하, 책임 범위를 정하고 인계를 이어 받아 정한 조치를 수행하였사옵니다.",
+          "실패": "전하, 책임자들의 보류를 풀 만큼 합의를 얻지 못하여 당초 바란 개선에 미치지 못하였사옵니다.",
+          "초성공": "전하, 창구와 현장 담당자의 협력이 널리 이루어져 정한 조치를 충실히 수행하고 후속 처리에도 도움이 될 경험을 얻었사옵니다.",
+          "초실패": "전하, 인계 조정이 크게 어긋나 돌봄의 공백을 줄이지 못하였사옵니다. 수급자 형편을 살피기 어려운 상태가 이어지옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "1841년 1분기 한성의 기존 겨울 구휼 수급자에 대한 식량·난방 지원과 건강 돌봄의 연계 현안이다. 이명희가 수급자의 건강을 살피는 추가 합동 순회 인계의 지체를 보고한다.",
+          "fact_status": "구휼 창구 책임자들은 추가 순회 인력의 부담과 잔여 양식 인계 책임 확정을 요구하며 합동 방문 명단과 남은 양식 인계를 실제 보류하고 있다. 수급자의 건강 악화는 우려이며 발생한 역병·기근이나 범죄로 확정하지 않는다.",
+          "problem": "전하, 한성에서 겨울 구휼을 받는 이들 가운데 먹을 것과 땔감이 제때 닿는지 살펴야 할 집들이 있사옵니다. 구휼 창구와 함께 집을 돌며 허약한 이들의 형편을 살피려 하였으나, 추가 순회 인계를 유보한 구휼 창구 책임자들이 맡은 인원의 부담과 남은 양식의 인계 책임부터 분명히 해 달라며 합동 방문 명단과 남은 양식 인계를 보류하고 있사옵니다. 이들이 명단과 물품 인계를 맡고 있어 순회를 이어가기 어려우니, 책임을 가르는 동안에도 추위와 끼니 부족으로 쇠약해질 이들을 어떻게 보살필지 정하여 주시옵소서.",
+          "stakeholders": [
+            {
+              "action": "합동 방문 명단과 남은 양식 인계를 맡은 권한으로 책임 분담이 정해질 때까지 두 인계를 보류하고 있다.",
+              "actor": "추가 순회 인계를 유보한 구휼 창구 책임자들",
+              "demand": "추가 순회에 맡길 인원·업무 범위와 남은 양식 인수인계 책임자를 먼저 분명히 정해 달라고 요구한다.",
+              "interest": "기존 구휼 업무 인력을 지키고 추가 순회와 잔여 양식의 책임이 불명확하게 전가되는 일을 막는다."
+            },
+            {
+              "action": "기존 구휼 창구를 통해 식량·땔감 지원과 방문을 기다리고 있다.",
+              "actor": "한성의 기존 겨울 구휼 수급자들",
+              "demand": "생활 형편을 살피는 방문과 필요한 구휼이 지체되지 않기를 바란다.",
+              "interest": "겨울 식량과 땔감을 제때 받고 허약한 가족의 건강을 돌본다."
+            },
+            {
+              "action": "창구 책임자들의 인계 보류와 수급자 건강 위험을 조정에 보고한다.",
+              "actor": "이명희",
+              "demand": "창구와 순회 담당자의 책임을 정하고 수급자 돌봄을 이어갈 방침을 청한다.",
+              "interest": "겨울 구휼 수급자의 쇠약과 건강 악화를 예방한다."
+            }
+          ],
+          "stakes": "인계 보류가 이어지면 기존 수급자의 식량·땔감 부족과 쇠약 징후를 제때 살피지 못해 건강을 해칠 위험이 커진다. 창구 인력의 업무 부담과 물품 인수인계 책임도 해결해야 한다."
+        },
+        "situation_hash": "88e57aaa50e158feea73080cd631d051153f9bfc75aa66e784fe2c75582bd507",
+        "slot_id": "q20-slot-1",
+        "speech": "전하, 한성에서 겨울 구휼을 받는 이들 가운데 먹을 것과 땔감이 제때 닿는지 살펴야 할 집들이 있사옵니다. 구휼 창구와 함께 집을 돌며 허약한 이들의 형편을 살피려 하였으나, 추가 순회 인계를 유보한 구휼 창구 책임자들이 맡은 인원의 부담과 남은 양식의 인계 책임부터 분명히 해 달라며 합동 방문 명단과 남은 양식 인계를 보류하고 있사옵니다. 이들이 명단과 물품 인계를 맡고 있어 순회를 이어가기 어려우니, 책임을 가르는 동안에도 추위와 끼니 부족으로 쇠약해질 이들을 어떻게 보살필지 정하여 주시옵소서.",
+        "stakeholder_review": [
+          {
+            "action": "합동 방문 명단과 남은 양식 인계를 맡은 권한으로 책임 분담이 정해질 때까지 두 인계를 보류하고 있다.",
+            "actor": "추가 순회 인계를 유보한 구휼 창구 책임자들",
+            "demand": "추가 순회에 맡길 인원·업무 범위와 남은 양식 인수인계 책임자를 먼저 분명히 정해 달라고 요구한다.",
+            "interest": "기존 구휼 업무 인력을 지키고 추가 순회와 잔여 양식의 책임이 불명확하게 전가되는 일을 막는다."
+          },
+          {
+            "action": "기존 구휼 창구를 통해 식량·땔감 지원과 방문을 기다리고 있다.",
+            "actor": "한성의 기존 겨울 구휼 수급자들",
+            "demand": "생활 형편을 살피는 방문과 필요한 구휼이 지체되지 않기를 바란다.",
+            "interest": "겨울 식량과 땔감을 제때 받고 허약한 가족의 건강을 돌본다."
+          },
+          {
+            "action": "창구 책임자들의 인계 보류와 수급자 건강 위험을 조정에 보고한다.",
+            "actor": "이명희",
+            "demand": "창구와 순회 담당자의 책임을 정하고 수급자 돌봄을 이어갈 방침을 청한다.",
+            "interest": "겨울 구휼 수급자의 쇠약과 건강 악화를 예방한다."
+          }
+        ],
+        "status": "published",
+        "title": "한성 · 한성 겨울 구휼의 순회·양식 인계 보류",
+        "type": "actual_opposition",
+        "type_reason": "명단과 잔여 양식의 인계를 보류하는 구체 상대가 있어 실제 집행 저지를 해소해야 한다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "ceiling",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "event_id": "q20-slot-1-event",
+      "player_text": "한: 3 내무행정 통계·정책평가 주민협의 구휼·사회보장",
+      "quarter": 20,
+      "reason": "선택안의 실제 조치와 명시 요청 역량의 독립 기여 검토. 공개 난이도·초기 기준·상대 스냅샷 보존"
+    }
+  ]
+}
