@@ -19,7 +19,6 @@ ROOT = Path(__file__).resolve().parent
 GRADES = ('초실패','대실패','실패','성공','대성공','초성공')
 SUCCESS = GRADES[3:]
 PROJECT_TYPES = ('construction','objective')
-COMPLETION_DELAYS = {'실패':1,'대실패':2,'초실패':3}
 CENTRAL = ('왕권','외교','육군','해군','공군')
 
 
@@ -40,6 +39,8 @@ LINKS=dependency('사건성장연결')
 POLICY=load('운영표준.json')
 SPECIAL=dependency('특별사건')
 COST_POLICY=load('비용난이도기준.json')
+COMPLETION_POLICY=load('장기완료규칙.json')
+COMPLETION_DELAYS=COMPLETION_POLICY['failure_delays']
 LOCAL=tuple(GROWTH.RULE['fields'])
 
 
@@ -1389,23 +1390,26 @@ def activate_facility_modifiers(s, project_id, changes):
 
 
 def finish_delayed_projects(s):
-    """정해진 분기 시작에 준공만 처리. 재추첨·성장률·경험·추가 지출 없음."""
+    """정해진 분기 시작에 준공 또는 목표 보완 완료. 재추첨·추가 성장·경험·지출 없음."""
     for pid,p in s['projects'].items():
         if p['status']!='delayed' or p['auto_complete_quarter']>s['quarter_index']:continue
         spec=p['choice']['project_spec']
-        require(spec['project_type']=='construction','목표형 자동 완료 금지')
+        kind=spec['project_type']
+        require(kind in COMPLETION_POLICY['auto_complete_types'],'자동 완료 사업 유형 오류')
         changes=[];deferred=[]
         for effect in spec['completion_effects_by_grade']['성공']:
+            if kind=='objective' and effect['kind'] in ('cash','attitude'):continue
             require(effect['kind'] not in ('cash','attitude'),'자동 준공 추가 비용/보상 금지')
             change_direct(s,effect,changes,deferred)
         p['status']='completed';p['completed_quarter']=s['quarter_index']
         dependency('군사자산').deliver(s,p,p['completion_grade'],changes,automatic=True)
         activate_facility_modifiers(s,pid,changes)
+        if kind=='objective':dependency('외교협력').on_completion(s,p,'성공',changes,SimpleNamespace(**globals()))
         s['results'].append({'id':pid+':automatic','project_id':pid,'kind':'completion',
             'quarter':s['quarter_index'],'reporter_id':p['reporter_id'],'title':p['title'],
-            'speech':'미진한 공정을 마무리하여 시설을 사용할 수 있게 되었사옵니다.',
+            'speech':('미진한 업무를 보완하여 정한 사업 목표를 달성하였사옵니다.' if kind=='objective' else '미진한 공정을 마무리하여 시설을 사용할 수 있게 되었사옵니다.'),
             'grade':p['completion_grade'],'status':'completed','automatic':True,
-            'project_type':'construction','changes':changes,'deferred':deferred})
+            'project_type':kind,'changes':changes,'deferred':deferred})
 
 
 def activate_project_types(state,*,choice_types=None,project_types=None,restore_projects=None):
@@ -1466,16 +1470,17 @@ def complete_project(state,project_id,*,condition_met=True,reason='만기 완료
         # 완료 직접효과와 착수 직접효과를 구분하여 같은 현금/피해를 두 번 지급하지 않는다.
         kind=c['project_spec'].get('project_type')
         require(kind in PROJECT_TYPES,'장기사업 유형 이관 필요')
-        delayed=kind=='construction' and outcome not in SUCCESS
-        if not delayed:
+        delayed=kind in COMPLETION_POLICY['auto_complete_types'] and outcome not in SUCCESS
+        if not delayed or (kind=='objective' and COMPLETION_POLICY['objective_failure_growth']):
             for e in c['project_spec']['completion_effects_by_grade'][outcome]:change_direct(s,e,changes,deferred)
             apply_growth(s,c,outcome,project_id+':completion',changes,deferred)
         register_component(s,c,outcome,project_id+':completion',changes)
         p['status']='delayed' if delayed else 'completed' if outcome in SUCCESS else 'failed';p['completion_grade']=outcome
         if delayed:
-            if c['growth_targets']:s['opportunities'].append({'opportunity_id':project_id+':completion','quarter':s['quarter_index'],'grade':outcome,'stage':'completion','targets':copy.deepcopy(c['growth_targets'])})
+            p['remediation_rule_version']=COMPLETION_POLICY['version']
+            if kind=='construction' and c['growth_targets']:s['opportunities'].append({'opportunity_id':project_id+':completion','quarter':s['quarter_index'],'grade':outcome,'stage':'completion','targets':copy.deepcopy(c['growth_targets'])})
             p['auto_complete_quarter']=s['quarter_index']+COMPLETION_DELAYS[outcome]
-            changes.append({'label':'준공 지연·성장률 없음','due':p['auto_complete_quarter']})
+            changes.append({'label':('보완 지연·추가 보상 없음' if kind=='objective' else '준공 지연·성장률 없음'),'due':p['auto_complete_quarter']})
         if p['status']=='completed':dependency('군사자산').deliver(s,p,outcome,changes)
         dependency('외교협력').on_completion(s,p,outcome,changes,SimpleNamespace(**globals()))
         activate_facility_modifiers(s,project_id,changes)

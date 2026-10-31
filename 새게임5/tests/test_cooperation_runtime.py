@@ -38,10 +38,18 @@ class CooperationRuntimeTests(unittest.TestCase):
                 self.assertIsNone(data['countries']['일본']['cooperations']);self.assertEqual(data['promises'][pid]['status'],'promised')
                 s['quarter_index']=s['projects'][pid]['due']
                 with patch.object(self.e,'grade',return_value=grade):out=self.e.complete_project(s,pid,condition_met=True,reason='가상 완료 검수')
-                self.assertEqual(out['diplomacy_registry']['promises'][pid]['status'],'formed' if grade in self.e.SUCCESS else 'failed')
+                self.assertEqual(out['diplomacy_registry']['promises'][pid]['status'],'formed' if grade in self.e.SUCCESS else 'promised')
                 records=out['diplomacy_registry']['countries']['일본']['cooperations']
                 self.assertEqual(len(records or []),1 if grade in self.e.SUCCESS else 0)
                 with self.assertRaises(ValueError):self.e.complete_project(out,pid,condition_met=True,reason='중복 금지')
+                if grade not in self.e.SUCCESS:
+                    out['quarter_index']=out['projects'][pid]['auto_complete_quarter']
+                    with patch.object(self.e,'roll',side_effect=AssertionError('자동 완료 재판정 금지')):
+                        self.e.finish_delayed_projects(out)
+                    self.assertEqual(out['diplomacy_registry']['promises'][pid]['status'],'formed')
+                    self.assertEqual(len(out['diplomacy_registry']['countries']['일본']['cooperations']),1)
+                    self.e.finish_delayed_projects(out)
+                    self.assertEqual(len(out['diplomacy_registry']['countries']['일본']['cooperations']),1)
     def test_delayed_automatic_construction_completion_does_not_form_failed_agreement(self):
         s,event=self.prepared(project=True);event['choices'][0]['project_spec']['project_type']='construction';s=self.e.publish_event(s,event)
         with patch.object(self.e,'grade',return_value='성공'):s=self.e.resolve_event(s,event['id'],1)
