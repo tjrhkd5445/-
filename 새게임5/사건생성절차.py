@@ -10,6 +10,21 @@ GENERAL=tuple(range(1,26))
 CENTRAL=tuple(range(26,33))
 
 
+def growth_scores(state, kind):
+    """사건 위치와 점수 저장 범위를 구분한다. 중앙도 거점 점수를 개선할 수 있다."""
+    scores=list(OPPORTUNITY['local_scores'])
+    if kind=='central':
+        scores+=OPPORTUNITY['central_scores']
+    return [score for score in scores if score!='공군' or state['aviation_introduced']]
+
+
+def matches_growth_target(target, score, slot):
+    if target.get('score')!=score:return False
+    if score in OPPORTUNITY['local_scores']:
+        return target.get('scope')=='node' and bool(target.get('node_id')) and (slot['kind']=='central' or target['node_id']==slot['node_id'])
+    return target.get('scope')=='central' and target.get('node_id') is None
+
+
 def initial_slot(seed, quarter, slot_id, kind, aviation):
     return {'event_type_draw_version':1,'numbered_policy_version':1,'generation_version':VERSION,'generation_stage':'awaiting_opportunity','field_ids':[],'response_allocation_version':1}
 
@@ -41,7 +56,11 @@ def draw_opportunity(state, payload, e):
             draw-=eligible[kind]
             if draw<0:break
         if kind=='growth':
-            scores=OPPORTUNITY['local_scores'] if slot['kind']=='regional' else [x for x in OPPORTUNITY['central_scores'] if x!='공군' or s['aviation_introduced']]
+            scores=growth_scores(s,slot['kind'])
+            if slot.get('person_field_version')==2:
+                registry=e.dependency('인물분야');allowed=registry.pool(s,slot['kind'])
+                scores=[score for score in scores if any(score in {x for values in registry.FIELDS[fid]['growth_recommendations'].values() for x in values} for fid in allowed)]
+            e.require(bool(scores),'성장 대상에 연결되는 활성 전담 인물 필요')
             target=rng.choice(scores);fields=OPPORTUNITY['growth_links'][target]
         else:target=reviews[kind]['target'];fields=reviews[kind]['field_ids']
         if slot.get('person_field_version')==2:
@@ -85,7 +104,7 @@ def freeze(state, payload, e):
 def allocate_responses(state, slot, registry, rng, e):
     """효과 대상의 최소 배정 횟수 우선, 이후 연결 분야 균등 추첨."""
     kind=slot['kind']
-    scores=OPPORTUNITY['local_scores'] if kind=='regional' else [x for x in OPPORTUNITY['central_scores'] if x!='공군' or state['aviation_introduced']]
+    scores=growth_scores(state,kind)
     counts=state.setdefault('response_growth_allocations',{}).setdefault(kind,{})
     pool=registry.pool(state,kind)
     fields=[slot['primary_field_id']];targets=[];audit=[]
@@ -145,7 +164,7 @@ def hydrate(event, slot, e):
         first=out['choices'][0]
         e.require(first['effect_review']['primary']==slot['core_effect'],'1번은 추첨된 핵심 효과를 제공해야 함')
         if slot['core_effect']=='growth':
-            e.require(any(t['score']==slot['core_target'] and (t.get('node_id')==slot['node_id'] if slot['kind']=='regional' else t['scope']=='central') for t in first.get('growth_targets',[])),'1번 핵심 국정 성장 기회 누락')
+            e.require(any(matches_growth_target(t,slot['core_target'],slot) for t in first.get('growth_targets',[])),'1번 핵심 국정 성장 기회 누락')
         if slot['core_effect']=='diplomatic_attitude':
             e.require(first['effect_review'].get('country')==slot['core_target'],'추첨된 상대국 변경 금지')
         if slot['core_effect'] not in ('growth','diplomatic_attitude'):
@@ -157,7 +176,7 @@ def hydrate(event, slot, e):
         for choice,score in zip(out['choices'][1:],slot['response_growth_targets']):
             e.require(choice['effect_review']['primary']=='growth','2·3번 균등 배정 성장 효과 변경 금지')
             targets=choice.get('growth_targets',[])
-            e.require(len(targets)==1 and targets[0]['score']==score and (targets[0].get('node_id')==slot['node_id'] if slot['kind']=='regional' else targets[0]['scope']=='central'),'2·3번 배정 국정·거점 변경 금지')
+            e.require(len(targets)==1 and matches_growth_target(targets[0],score,slot),'2·3번 배정 국정·거점 변경 금지')
         out.update(response_allocation_version=1,response_growth_targets=copy.deepcopy(slot['response_growth_targets']),response_allocation_audit=copy.deepcopy(slot['response_allocation_audit']))
     if slot.get('diplomacy_selection'):
         e.require('diplomacy_selection' not in out or out['diplomacy_selection']==slot['diplomacy_selection'],'외교 후보·상대국 변경 금지')

@@ -58,9 +58,12 @@ class ResponseAllocation(unittest.TestCase):
         for i in range(20):
             slot={'kind':'central','primary_field_id':104,'core_effect':'growth','core_target':'외교'}
             m.allocate_responses(s,slot,registry,random.Random(i),api)
-            self.assertTrue(set(slot['response_growth_targets']) <= {'왕권','육군','해군'})
+            self.assertTrue(set(slot['response_growth_targets']) <= (set(m.OPPORTUNITY['local_scores']) | {'왕권','육군','해군'}))
             self.assertNotIn(142,slot['field_ids'])
-        self.assertEqual(sorted(s['response_growth_allocations']['central'].values()),[13,13,14])
+        counts=s['response_growth_allocations']['central']
+        self.assertEqual(sum(counts.values()),40)
+        self.assertEqual(len(counts),13)
+        self.assertLessEqual(max(counts.values())-min(counts.values()),1)
         self.assertNotIn('regional',s['response_growth_allocations'])
 
     def test_publish_target_is_fixed(self):

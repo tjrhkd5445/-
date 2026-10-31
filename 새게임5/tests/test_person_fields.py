@@ -54,6 +54,40 @@ class PersonFieldsTests(unittest.TestCase):
         s['aviation_introduced']=True
         self.assertTrue(self.m.available(s,self.m.FIELDS[142],'central'))
         self.assertEqual(self.e.person(s,self.m.FIELDS[142]['person_id'])['office'],'공군국장')
+    def test_central_growth_includes_common_scores_and_preserves_node_scope(self):
+        import random
+        g=self.e.dependency('사건생성절차');state=self.migrate()
+        scores=g.growth_scores(state,'central')
+        self.assertEqual(set(scores),set(g.OPPORTUNITY['local_scores'])|{'왕권','외교','육군','해군'})
+        self.assertNotIn('왕권',g.growth_scores(state,'regional'))
+        state['aviation_introduced']=True
+        self.assertIn('공군',g.growth_scores(state,'central'))
+        node=next(iter(state['countries']['조선']['nodes']))
+        slot={'kind':'central','primary_field_id':101,'core_effect':'growth','core_target':'왕권'}
+        self.assertTrue(g.matches_growth_target({'score':'교육','scope':'node','node_id':node},'교육',slot))
+        self.assertFalse(g.matches_growth_target({'score':'교육','scope':'central'},'교육',slot))
+        self.assertTrue(g.matches_growth_target({'score':'왕권','scope':'central'},'왕권',slot))
+        state['response_growth_allocations']={'central':{x:5 for x in scores if x not in g.OPPORTUNITY['local_scores']}}
+        before=copy.deepcopy(state['response_growth_allocations'])
+        g.allocate_responses(state,slot,self.m,random.Random(13),self.api)
+        self.assertTrue(set(slot['response_growth_targets'])<=set(g.OPPORTUNITY['local_scores']))
+        self.assertEqual(len(set(slot['response_growth_targets'])),2)
+        self.assertTrue(all(state['response_growth_allocations']['central'][x]==before['central'][x] for x in before['central']))
+
+    def test_central_primary_draw_reaches_common_and_central_scores(self):
+        g=self.e.dependency('사건생성절차');seen=set()
+        base=self.e.begin_quarter(self.migrate())
+        slot={'id':'central-candidate-test','kind':'central','node_id':None,
+              'person_field_version':2,**g.initial_slot('test',0,'central-candidate-test','central',False)}
+        reviews={k:{'eligible':k=='growth','reason':'성장 후보 검증'} for k in g.OPPORTUNITY['weights']}
+        for seed in range(200):
+            state=copy.deepcopy(base);state['seed']=str(seed);state['schedule']=[copy.deepcopy(slot)]
+            out=g.draw_opportunity(state,{'slot_id':slot['id'],'reviews':reviews},self.api)
+            drawn=out['schedule'][0];seen.add(drawn['core_target'])
+            self.assertIn(drawn['primary_field_id'],self.m.pool(out,'central'))
+            self.assertEqual(state['schedule'][0],slot)
+        self.assertEqual(seen,set(g.growth_scores(base,'central')))
+
     def policy(self,fields):
         s=self.e.begin_quarter(self.migrate());slot={'id':'new-policy','kind':'central','node_id':None,'field_ids':fields};s['schedule']=[slot]
         event=fixture.event_payload(s,slot);event['type']='policy_competition';event.pop('opponent');event['reporter_id']=self.m.FIELDS[fields[0]]['person_id']

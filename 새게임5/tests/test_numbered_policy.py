@@ -126,8 +126,10 @@ class NumberedPolicyTests(unittest.TestCase):
         draft['type']='actual_opposition'
         draft['opponent']={'name':'공개 상대','action':'자료 인계 거부','bonus_text':'국정 +8','failure_effect':'착수 저지'}
         text=self.r.render_report(self.s)
-        for value in ('공개 상대','자료 인계 거부','국정 +8','착수 저지','공개 상대와 D10 대항'):
+        for value in ('공개 상대','국정 +8','공개 상대와 D10 대항'):
             self.assertIn(value,text)
+        for value in ('자료 인계 거부','착수 저지'):
+            self.assertNotIn(value,text)
 
     def prepare_v2(self):
         slot=self.s['schedule'][0]
