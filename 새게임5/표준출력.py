@@ -36,7 +36,7 @@ def display_power(power):
 
 def requirement_formula(event, choice):
     if relative.is_integrated(event):
-        return '통합 난이도 **'+esc(choice['requirement']['difficulty'])+'** · '+esc(choice['requirement']['reason'])
+        return '통합 난이도 **'+esc(choice['requirement']['difficulty'])+'**'
     rule=event['relative_rule'];spec=choice['requirement']
     task=g.number(rule['task_levels'][str(spec['level'])])
     labels={1:'기초 과업',2:'표준 과업',3:'공통체계 도입',4:'권한 재편',5:'국가 복합 개편'}
