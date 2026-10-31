@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 459,
+  "revision": 463,
   "quarter_index": 17,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -7543,9 +7543,11 @@
       "history_id": null,
       "numbered_policy_version": 1,
       "generation_version": 2,
-      "generation_stage": "awaiting_player_decision",
+      "generation_stage": "awaiting_responses",
       "field_ids": [
-        104
+        104,
+        122,
+        112
       ],
       "response_allocation_version": 1,
       "person_field_version": 2,
@@ -7609,15 +7611,15 @@
           "country": "청나라",
           "attitude": 65,
           "band": "friendly",
-          "eligible": [],
-          "excluded": [
+          "eligible": [
             {
               "id": "friendly_mission",
               "name": "친선 사절",
-              "reasons": [
-                "재발 대기기간"
-              ]
-            },
+              "weight": 1,
+              "resolution_status": "confirmed"
+            }
+          ],
+          "excluded": [
             {
               "id": "advisor_offer",
               "name": "기술자·군사고문 파견 제안",
@@ -7665,10 +7667,142 @@
           ]
         }
       },
-      "generation_block": {
-        "reason": "실행 연결·태도·명시 조건·핵심 효과를 모두 충족하는 외교 후보 없음",
-        "alternatives": "국가별 미확정 사실 또는 후보 결과 규칙을 사용자와 확인"
-      }
+      "resume_player_text": "중앙2 사건은 다시 내줄래? 중앙 2만 내줘 전체 다 내지 말고. 규정바꿨으니까 낼 수 있을거야",
+      "diplomacy_selection": {
+        "country": "청나라",
+        "candidate_id": "friendly_mission",
+        "name": "친선 사절",
+        "attitude": 65,
+        "band": "friendly",
+        "rule": {
+          "id": "friendly_mission",
+          "name": "친선 사절",
+          "bands": [
+            "friendly"
+          ],
+          "weight": 1,
+          "kind": "proposal",
+          "requires": [],
+          "core_effects": [
+            "growth",
+            "diplomatic_attitude"
+          ],
+          "resolution_status": "confirmed",
+          "judgment_type": "policy_competition",
+          "choice_attitude_effects": {},
+          "state_effects": {
+            "cooperation": "published_actual_executed_spec"
+          },
+          "judgment_status": "confirmed",
+          "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
+        },
+        "profile": {
+          "representative_id": "person-22-qing-minister-26",
+          "supporting_faction": "안동김씨파",
+          "appeared": true,
+          "contact": true,
+          "relation": "traditional",
+          "representative_present": null,
+          "legation_present": null,
+          "trade_active": null,
+          "treaties": null,
+          "cooperations": [
+            {
+              "id": "q16-qing-courtesy-correspondence",
+              "name": "친선 사절 검토 예우 문서 교환",
+              "type": "official_courtesy_correspondence",
+              "terms": "1840년 1분기 기존 공식 공문 연락 경로에서 기존 담당자가 예우 문서와 친선 사절 검토 의제를 교환한다. 신규 조약·사절 여행·파견 일정·경비·군사 지원·자산 이전은 포함하지 않는다.",
+              "end_quarter": 16,
+              "status": "active",
+              "start_quarter": 16,
+              "source": "q16-slot-4-event"
+            }
+          ],
+          "disputes": null,
+          "crises": null,
+          "capabilities": {
+            "military_access": null,
+            "war_ready": null,
+            "advisors": null,
+            "technical_staff": null,
+            "education_exchange": null,
+            "investment": null,
+            "relief": null
+          },
+          "basis": "1836왕권외교추정.json·시작설정.json·정부인물.json의 승인 초기값만 사용. 미확정은 없음/가능으로 해석하지 않음.",
+          "unconfirmed": [
+            "공관·대표 실제 파견",
+            "교역 상세",
+            "협정·협력·분쟁·위기 목록",
+            "지원 능력"
+          ],
+          "cooperations_complete": false
+        }
+      },
+      "diplomacy_selection_hash": "e15aa7e19c423e76bc724ab8c113678a5a390d2cab007f7d61ade4031dcbd7e0",
+      "situation": {
+        "problem": "전하, 외교총괄 윤태희 아뢰옵니다. 지난 분기에는 기존 청국 관로를 통하여 예우 서신을 교환하였으나 친선 사절이 실제로 길을 떠난 것은 아니옵니다. 이제 사절의 예우 의제를 먼저 구체화하여 청 측에 한정된 방문 취지를 설명하자는 의견과, 의제를 넓히면 새 약속을 요구하는 것으로 비칠 수 있으니 기존 관로의 설명부터 엄격히 한정하자는 의견이 맞서옵니다. 출발에 앞서 무엇을 친선의 내용으로 밝힐지 정하여 주시옵소서.",
+        "context_basis": "1840년 2분기 청나라와의 친선 사절 추진을 다루는 사안이옵니다. 지난 분기의 예우 서신 교환을 바탕으로, 이번에는 방문 목적과 접견 시 아뢸 예우 의제를 정리하여 기존 청국 관로로 사전 설명하는 후속 절차가 필요하옵니다.",
+        "fact_status": "기존 청국 관로를 통한 예우 서신 교환은 이루어졌사오나, 실제 사절 출발이나 방문은 이루어지지 않았사옵니다. 청 측이 이번 의제를 수락하였다는 회신이나 새로운 조약의 성립은 확인된 바 없사옵니다.",
+        "stakes": "친선의 뜻을 구체적인 예우와 문안 의제로 밝히면 방문 취지를 선명히 할 수 있사오나, 설명의 범위를 잘못 잡으면 사절에게 맡기지 않은 교섭까지 기대하게 할 수 있사옵니다. 의제의 구체성과 사절 권한의 한계를 함께 정하는 일이 청나라와의 신뢰 및 조정의 외교 지휘에 걸려 있사옵니다.",
+        "stakeholders": [
+          {
+            "actor": "외교총괄 윤태희",
+            "interest": "서신 교환 뒤의 친선 추진을 실제 준비 단계로 이어가되 사절의 권한을 분명히 하는 데 있사옵니다.",
+            "demand": "문안과 상호 예우 확인을 중심으로 방문 의제를 적고 새 교섭을 맡기는 것이 아님을 함께 설명하도록 정하여 주시옵소서.",
+            "action": "기존 관로에 보낼 사전 설명안과 사절이 아뢸 의제 초안을 마련하여 출발 전에 재가를 청하겠사옵니다."
+          },
+          {
+            "actor": "예우 절차를 중시하는 조정 신료들",
+            "interest": "방문 명분이 모호하여 조정의 체면이나 기존 예우가 흔들리는 일을 막는 데 있사옵니다.",
+            "demand": "사절의 문안 취지와 접견 때 지킬 예우를 구체적으로 밝혀 친선의 뜻을 드러내게 하여 주시옵소서.",
+            "action": "의제 초안의 문안 및 예우 표현을 검토하고 조정에서 지킬 절차를 정리하겠사옵니다."
+          },
+          {
+            "actor": "사절 권한의 절제를 주장하는 조정 신료들",
+            "interest": "친선 방문이 승인받지 않은 약속이나 광범한 교섭으로 번지는 일을 막는 데 있사옵니다.",
+            "demand": "사전 설명에 방문 범위와 사절의 권한 한계를 명시하고 범위를 넘는 사안은 조정에 다시 아뢰도록 하여 주시옵소서.",
+            "action": "설명안에서 새 약속으로 읽힐 표현을 살피고 사절에게 내릴 훈령의 한계 조항을 검토하겠사옵니다."
+          }
+        ]
+      },
+      "situation_hash": "70826befab91dae573db9d62522c9fbea72620663404970d119c6549ada4c5bc",
+      "response_growth_targets": [
+        "육군",
+        "왕권"
+      ],
+      "response_allocation_audit": [
+        {
+          "number": 2,
+          "eligible_scores": [
+            "왕권",
+            "외교",
+            "육군",
+            "해군"
+          ],
+          "least_used_scores": [
+            "왕권",
+            "육군"
+          ],
+          "count_before": 2,
+          "score": "육군",
+          "field_id": 122
+        },
+        {
+          "number": 3,
+          "eligible_scores": [
+            "왕권",
+            "외교",
+            "해군"
+          ],
+          "least_used_scores": [
+            "왕권"
+          ],
+          "count_before": 2,
+          "score": "왕권",
+          "field_id": 112
+        }
+      ]
     },
     {
       "id": "q17-special-ledger-reality-reconciliation",
@@ -12551,6 +12685,26 @@
       "id": "prepare-free-action:ledger-reality-reconciliation-discussion",
       "quarter": 17,
       "revision": 459
+    },
+    {
+      "id": "resume:q17-slot-4",
+      "quarter": 17,
+      "revision": 460
+    },
+    {
+      "id": "draw-diplomatic-event:q17-slot-4",
+      "quarter": 17,
+      "revision": 461
+    },
+    {
+      "id": "freeze-situation:q17-slot-4",
+      "quarter": 17,
+      "revision": 462
+    },
+    {
+      "id": "draw-response-fields:q17-slot-4",
+      "quarter": 17,
+      "revision": 463
     }
   ],
   "settlements": [
@@ -28328,8 +28482,8 @@
     "central": {
       "외교": 3,
       "해군": 3,
-      "육군": 2,
-      "왕권": 2
+      "육군": 3,
+      "왕권": 3
     }
   },
   "roleplay_dc_reviews": {
