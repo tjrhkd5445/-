@@ -83,6 +83,7 @@ def on_resolution(state,event,record,engine):
 def on_completion(state,project,grade,changes,engine):
     frozen=project['choice'].get('cooperation_frozen')
     if frozen is None:return
+    if project.get('status')=='delayed' and project['choice']['project_spec'].get('project_type')=='objective':return
     promise=state['diplomacy_registry'].get('promises',{}).get(project['id'])
     require(promise is not None and promise['status']=='promised' and promise['spec']==frozen,'장기 협력 약속 불일치/중복 완료')
     if grade in engine.SUCCESS:

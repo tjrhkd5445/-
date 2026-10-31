@@ -70,13 +70,14 @@ class ProjectTypesTests(unittest.TestCase):
         self.m.finish_delayed_projects(a)
         self.assertEqual(a['projects'][self.pid]['status'],'delayed')
 
-    def test_objective_failure_ends_and_uses_existing_growth_rules(self):
+    def test_objective_failure_delays_and_uses_existing_growth_rules(self):
         self.state['projects'][self.pid]['choice']['project_spec']['project_type']='objective'
         seen=[];self.m.apply_growth=lambda *args:seen.append(args[2])
         s=self.complete(6)
-        self.assertEqual(s['projects'][self.pid]['status'],'failed');self.assertEqual(seen,['대실패'])
+        self.assertEqual(s['projects'][self.pid]['status'],'delayed');self.assertEqual(seen,['대실패'])
         s['quarter_index']=3;self.m.finish_delayed_projects(s)
-        self.assertEqual(s['projects'][self.pid]['status'],'failed')
+        self.assertEqual(s['projects'][self.pid]['status'],'completed')
+        self.assertEqual(seen,['대실패'])
 
     def test_success_is_immediate_and_uses_existing_rewards(self):
         seen=[];self.m.apply_growth=lambda *args:seen.append(args[2])

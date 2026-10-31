@@ -126,6 +126,7 @@ def changes_text(record):
         elif c['label']=='시설 보정치 등록':line='시설 보정치 '+c['name']+' · '+c['field_name']+' '+f'{c["modifier"]:+d}'
         elif c['label']=='착수 지연·재판정 없음':line=quarter_label(c['due'])+' 자동 착수 예정 · 성장률 보상 없음'
         elif c['label']=='준공 지연·성장률 없음':line='성장률 보상 없음 · '+quarter_label(c['due'])+' 자동 완공 예정'
+        elif c['label']=='보완 지연·추가 보상 없음':line='추가 성장률 보상 없음 · '+quarter_label(c['due'])+' 보완 후 자동 완료 예정'
         elif c['label']=='등록 보정치':line='등록 보정치 '+c['name']+' '+f'{c["modifier"]:+d}'
         else:raise ValueError('미지원 결과 표시·누락 금지')
         lines.append(esc(line))
@@ -157,9 +158,9 @@ def compact_effects(s,c):
     if c.get('growth_distribution'):
         distribution=c['growth_distribution'];base=c['growth_targets'][0]
         area='전국' if distribution['coverage']=='nationwide' else '적용 지역'
-        return '완료 성공은 부정치 제거만. 대성공·초성공은 제거와 '+base['country']+' '+area+' '+base['score']+' 성장 보상 총량 A를 '+str(len(distribution['node_ids']))+'개 지역에 균등 배분. 실패는 유지, 대실패·초실패는 같은 총량 −A 배분. 초등급 역량은 기존 규칙에 따라1회.'
+        return '완료 성공은 부정치 제거만. 대성공·초성공은 제거와 '+base['country']+' '+area+' '+base['score']+' 성장 보상 총량 A를 '+str(len(distribution['node_ids']))+'개 지역에 균등 배분. 실패계열은 보완 기간 동안 부정치 유지 후 자동 제거. 대실패·초실패의 같은 총량 −A 배분은 유지. 초등급 역량은 기존 규칙에 따라1회.'
     if c.get('project_spec',{}).get('negative_removal_reward_version')==1:
-        return '완료: 성공은 부정치 제거. 대성공·초성공은 제거 + 지정 분야 성공 성장률 보상. 실패는 유지, 대실패·초실패는 유지 + 같은 크기의 음수 성장률 보정. 성장 대상: '+esc(' · '.join(location+' '+score for location,score in targets))
+        return '완료: 성공은 부정치 제거. 대성공·초성공은 제거 + 지정 분야 성공 성장률 보상. 실패계열은 1/2/3분기 보완 후 자동 제거, 대실패·초실패의 같은 크기 음수 성장률 보정은 유지. 성장 대상: '+esc(' · '.join(location+' '+score for location,score in targets))
     if c.get('civil_savings_version')==1:
         return '성공/대성공/초성공: 다음 재정정산부터 관청 민간운영비 1%/2%/3% 절감(계수 0.99/0.98/0.97). 실패계열 현상 유지. 같은 계수 중복 누적 없음·즉시 현금 및 성장 보상 없음.'
     summary=c.get('expected_effect_short')
@@ -192,6 +193,8 @@ def event_block(s,event):
             if event.get('relative_rule'):
                 cost+=' · 완료 요구 수준 **'+str(spec['completion_requirement'])+'** · 着수 전문 역량 고정'.replace('着수','착수')
             else:cost+=' · 완료: D20+착수 때 적용한 역량 합계 / 완료 DC **'+str(spec['completion_dc'])+'**'
+        if c['mode']=='project' and c['project_spec'].get('project_type')=='objective':
+            cost+=' · 완료 실패/대실패/초실패는 1/2/3분기 보완 후 자동 완료·추가 비용/판정 없음'
         income=c.get('project_spec',{}).get('public_facility')
         if income:
             if 'base_construction_cost' in income:cost+=' · 민간분 포함 시설 기본 건설비 '+g.format_score(income['base_construction_cost'])
@@ -286,7 +289,7 @@ def result_block(record, state):
             if rr.get('opponent'):content+='<br>상대 최종 수행력 '+display_power(rr['opponent'])+' · 상대 국정 원점수: '+display_scores(rr['opponent']['national_scores'])+' · 전문성 '+g.format_score(rr['opponent']['expert'])+' · 집행 지원 '+g.format_score(rr['opponent']['political'])
             content+='<br>미적용 요청 역량: '+(' · '.join(esc(x) for x in record['bonuses']['excluded']) or '없음')
         if record.get('status'):content+='<br>상태: '+esc(record['status'])
-        if record.get('auto_complete_quarter') is not None:content+='<br>성장률 보상 없음 · '+quarter_label(record['auto_complete_quarter'])+' 자동 완공 예정'
+        if record.get('auto_complete_quarter') is not None:content+='<br>'+('추가 성장률 보상 없음 · '+quarter_label(record['auto_complete_quarter'])+' 보완 후 자동 완료 예정' if record.get('project_type')=='objective' else '성장률 보상 없음 · '+quarter_label(record['auto_complete_quarter'])+' 자동 완공 예정')
         return content+'<br>'+changes_text(record)
     if record['kind']=='project_start':
         if record.get('automatic'):
@@ -295,11 +298,11 @@ def result_block(record, state):
         return '**'+esc(record['title'])+' — '+esc(record['grade'])+'**<br>“'+esc(record['speech'])+'”<br>'+comparison+'<br>착수 보정: '+bonus_text(record['bonus'])+'<br>'+changes_text(record)
     if record['kind']=='completion':
         if record.get('automatic'):
-            return '**'+esc(record['title'])+' — 지연 후 자동 완공**<br>“'+esc(record['speech'])+'”<br>최초 완료 판정: '+esc(record['grade'])+' 유지 · 성장률 보상 없음 · 재판정·추가 비용 없음<br>'+changes_text(record)
+            return '**'+esc(record['title'])+(' — 보완 후 자동 완료**<br>“' if record.get('project_type')=='objective' else ' — 지연 후 자동 완공**<br>“')+esc(record['speech'])+'”<br>최초 완료 판정: '+esc(record['grade'])+' 유지 · 추가 성장률 보상 없음 · 재판정·추가 비용 없음<br>'+changes_text(record)
         judgment=fill('comparison_nonopposed',die_sides=20,player_die=record['die'],player_bonus=record['bonus']['total'],adjustment='',player_final=record['final'],dc=record['dc'],margin=record['margin'],grade=record['grade'])
         judgment+='<br>완료 보정: '+bonus_text(record['bonus'])
         if record.get('auto_complete_quarter') is not None:
-            judgment+='<br>성장률 보상 없음 · '+quarter_label(record['auto_complete_quarter'])+' 자동 완공 예정'
+            judgment+='<br>'+('추가 성장률 보상 없음 · '+quarter_label(record['auto_complete_quarter'])+' 보완 후 자동 완료 예정' if record.get('project_type')=='objective' else '성장률 보상 없음 · '+quarter_label(record['auto_complete_quarter'])+' 자동 완공 예정')
         return fill('completion',project=esc(record['title']),grade=record['grade'],speech=esc(record['speech']),judgment=judgment,status=record['status'],changes=changes_text(record))
     other=record['opponent']
     if record.get('judgment_mode')=='nonopposed':
@@ -409,7 +412,7 @@ def render_report(s):
         rows.append(fill('row',reporter=report_person(s,draft['reporter_id']),content=content))
     events='\n\n'+fill('table',title='사건·선택지',rows='\n'.join(rows)) if rows else ''
     projects=[p for p in s['projects'].values() if p['status'] in ('active','delayed','awaiting_start')]
-    project_text='\n\n'+fill('project_table',rows='\n'.join('| '+esc(p['title'])+' | '+('착수 대기 ('+quarter_label(p['auto_start_quarter'])+')' if p['status']=='awaiting_start' else '준공 지연' if p['status']=='delayed' else '진행 중')+' | '+str(1836+project_due(p)//4)+'년 '+str(project_due(p)%4+1)+'분기 |' for p in projects)) if projects else ''
+    project_text='\n\n'+fill('project_table',rows='\n'.join('| '+esc(p['title'])+' | '+('착수 대기 ('+quarter_label(p['auto_start_quarter'])+')' if p['status']=='awaiting_start' else ('보완 중' if p['choice']['project_spec'].get('project_type')=='objective' else '준공 지연') if p['status']=='delayed' else '진행 중')+' | '+str(1836+project_due(p)//4)+'년 '+str(project_due(p)%4+1)+'분기 |' for p in projects)) if projects else ''
     completed={r['id']:r for r in report_results(s) if show_turn_start and r['kind']=='completion'}
     for notice in (s.get('completion_reports',[]) if show_turn_start else []):
         record=notice['record']

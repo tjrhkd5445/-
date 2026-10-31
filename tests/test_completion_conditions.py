@@ -56,8 +56,8 @@ class CompletionConditions(unittest.TestCase):
         for kind in ('construction','objective'):
             s,ident,_=self.project(kind);s['projects'][ident]['completion_dc']=10
             with patch.object(e,'roll',return_value=9):out=e.complete_project(s,ident)
-            self.assertEqual(out['projects'][ident]['status'],'delayed' if kind=='construction' else 'failed')
-            if kind=='construction':self.assertEqual(out['projects'][ident]['auto_complete_quarter'],s['quarter_index']+1)
+            self.assertEqual(out['projects'][ident]['status'],'delayed')
+            self.assertEqual(out['projects'][ident]['auto_complete_quarter'],s['quarter_index']+1)
 
     def test_both_types_hide_legacy_conditions_in_public_output(self):
         for kind in ('construction','objective'):
