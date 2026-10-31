@@ -261,11 +261,7 @@ def event_block(s,event):
     opponent=''
     if event['type']=='actual_opposition':
         o=event['opponent'];b=event['opponent_bonus']
-        failure=o['failure_effect']
-        notes=json.loads((ROOT/'출력틀.json').read_text()).get('hidden_operating_notes',[])
-        for note in notes:failure=failure.replace(note,'')
-        failure=failure.strip()
-        failure_notice='<br>**실패 피해:** '+esc(failure) if failure else ''
+        failure_notice=''
         if event.get('automatic_faction_transfer'):
             if event.get('effect_selection_version'):
                 failure_notice+='<br>**파벌 이전:** 선택안 제안자↔상대 파벌 · 기본 성공1/대성공D2/초성공D3 · 정치 영향력 효과안은 2배로 대체 · 실패 역방향 · 같은 파벌 이동 없음'
@@ -273,8 +269,7 @@ def event_block(s,event):
         if not o.get('country') and o.get('faction') and o.get('faction_basis_reason'):
             failure_notice+='<br>**상대 파벌 연결:** '+esc(o['faction'])
         if event.get('relative_rule'):
-            power=o['relative_power']
-            opponent='**실제 상대:** '+esc(o['name'])+'<br>**대응 행동:** '+esc(o['action'])+'<br>**상대 요구 수준:** '+requirement_formula(event,o)+'<br>최종 수행력 '+display_power(power)+' · 국정 원점수: '+display_scores(power['national_scores'])+' · 전문성 '+g.format_score(power['expert'])+' · 집행 지원 '+g.format_score(power['political'])+failure_notice
+            opponent='**실제 상대:** '+esc(o['name'])+'<br>**상대 요구 수준:** '+requirement_formula(event,o)+failure_notice
         else:opponent=fill('actual_opponent',name=esc(o['name']),failure_notice=failure_notice,bonuses=bonus_text(b),bonus_values=str(b['total']),bonus_total=b['total'])
     return fill('event',title=esc(event['title']),speech=esc(event['speech']),actual_opponent=opponent,choices='<br><br>'.join(choices))
 
@@ -412,7 +407,11 @@ def render_report(s):
             elif draft.get('free_action') and draft.get('type')=='actual_opposition':
                 opponent=draft['opponent']
                 content+='<br><br>**사건 유형:** 실제대항형 · 완성된 1번은 공개 상대와 '+('상대 수행력 대항' if draft.get('quarter',s['quarter_index'])>=relative.RULE['activation_quarter'] else 'D10 대항')
-                content+='<br>**실제 상대:** '+esc(opponent['name'])+'<br>**대응 행동:** '+esc(opponent['action'])+'<br>**상대 보정:** '+esc(opponent.get('bonus_text',opponent.get('bonus','사전 공개 보정 참조')))+'<br>**실패 피해:** '+esc(opponent['failure_effect'])
+                content+='<br>**실제 상대:** '+esc(opponent['name'])
+                if opponent.get('requirement',{}).get('difficulty'):
+                    content+='<br>**상대 요구 수준:** 통합 난이도 **'+esc(opponent['requirement']['difficulty'])+'**'
+                else:
+                    content+='<br>**상대 보정:** '+esc(opponent.get('bonus_text',opponent.get('bonus','사전 공개 보정 참조')))
             else:
                 content+='<br><br>**실제 상대:** '+esc(draft.get('opponent_name','미확정'))
             content+='<br>**사용자 자유행동 대기 — 선택지는 제시하지 않습니다.**'
