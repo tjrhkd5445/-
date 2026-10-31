@@ -159,6 +159,8 @@ def event_block(s,event):
     fields={f['id']:f['name'] for file in ('구형사건분야.json','사건분야.json') for f in json.loads((ROOT/file).read_text())['fields']}
     for c in event['choices']:
         cost='현금 **'+g.format_score(c['cash_cost'])+'** × 참여거점 **'+str(c['disclosure']['participant_count'])+'개**'
+        if c.get('task_reward'):
+            cost+=' · 성장 보상 **'+g.format_score(c['task_reward']['multiplier'])+'배** (과업 '+g.format_score(c['task_reward']['task_factor'])+' × 범위 '+g.format_score(c['task_reward']['scale_factor'])+')'
         if c['mode']=='project':
             spec=c['project_spec'];cost+=' · 기간 **'+str(spec['duration']['base'])+'분기** × 참여거점수'
             if event.get('relative_rule'):
