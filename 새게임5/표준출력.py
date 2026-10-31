@@ -340,6 +340,25 @@ def result_block(record, state):
                 excluded='<br>'.join(esc(x.split(':',1)[0]) for x in record['bonuses']['excluded']) or '없음',operation='',registration=registration,changes=changes_text(record))
 
 
+def held_events_text(s):
+    rows=[]
+    for slot in s.get('schedule',[]):
+        hold=slot.get('player_hold',{})
+        if slot.get('generation_stage')!='awaiting_player_decision' and hold.get('status')!='pending':continue
+        block=slot.get('generation_block',{})
+        label=slot.get('title') or slot['id']
+        target=slot.get('core_target')
+        if target:label+=' · '+str(target)
+        reason=hold.get('player_text') if hold.get('status')=='pending' else block.get('reason')
+        details=[]
+        for country,review in slot.get('diplomacy_candidate_review',{}).items():
+            if review.get('blocked_reason'):details.append(esc(country+'：'+review['blocked_reason']))
+            for candidate in review.get('excluded',[]):
+                details.append(esc(country+' · '+candidate['name']+'：'+'、'.join(candidate['reasons'])))
+        rows.append(fill('held_event',title=esc(label),reason=esc(reason or '보류 사유 미기록 — 확인 필요'),details=('<br>'+'<br>'.join(details)) if details else ''))
+    return ('\n\n'+fill('table',title='보류 사건',rows='\n'.join(rows))) if rows else ''
+
+
 def render_report(s):
     q=s['quarter_index'] if s['phase']=='open' or not s['started'] else s['quarter_index']-1
     year,quarter=1836+q//4,q%4+1
@@ -400,6 +419,7 @@ def render_report(s):
         completed_rows=[fill('row',reporter=report_person(s,r['reporter_id']),content='**판정 시점: '+quarter_label(r['quarter'])+'**<br>'+result_block(r,s)) for r in completed.values()]
         project_text+='\n\n'+fill('table',title='사업 완료 보고',rows='\n'.join(completed_rows))
     report=fill('start',turn=q+1,year=year,quarter=quarter,cash=g.format_score(s['cash']),reserve='미정' if s['reserve'] is None else g.format_score(s['reserve']),projects=project_text,completions=completion_text,periodic=periodic_text,events=events)
+    report+=held_events_text(s)
     if not s['started']:report+='\n\n준비 원장입니다. 첫 분기를 개시하거나 사건을 편성하지 않았습니다.'
     pending=[r for r in s.get('special_events',[]) if r['status']=='queued' and r['quarter']==q+1]
     if pending:
