@@ -736,6 +736,7 @@ def disclose_choice(s,c):
         for target_index,t in enumerate(allocated_targets):
             value=num(GROWTH.CENTRAL_RULE['grade_annual_pp'][growth_grade] if t['scope']=='central' else GROWTH.RULE['fields'][t['score']][growth_grade])
             if c['mode']=='project' and c['project_spec'].get('project_type')=='construction' and outcome not in SUCCESS:value=Decimal(0)
+            value*=dependency('과업보상').multiplier(c)
             low,high=sorted((value*lo*growth_sign,value*hi*growth_sign))
             if c.get('growth_distribution'):
                 low,high=sorted((dependency('성장보상배분').amounts(low,len(allocated_targets))[target_index],dependency('성장보상배분').amounts(high,len(allocated_targets))[target_index]))
@@ -880,6 +881,7 @@ def publish_event(state,event):
             dependency('사건생성절차').validate_deficit_choice(s,c,slot,SimpleNamespace(**globals()))
             validate_choice(s,c,record)
             price_choice(s,c)
+            if dependency('상대판정').active(s):dependency('과업보상').attach(c,dependency('상대판정').RULE)
             if dependency('상대판정').active(s):dependency('시대작업량').attach(s,c,slot.get('node_id'),SimpleNamespace(**globals()))
             c['disclosure']=disclose_choice(s,c)
             if record['type']=='actual_opposition' and record['opponent'].get('country'):
@@ -1074,7 +1076,7 @@ def apply_growth(s,choice,result_grade,key,changes,deferred):
                                   reward_kind=kind,die_result=die,extra_burden=choice['extra_burden'])
         if growth_grade in SUCCESS:
             effect['annual_pp']=str(num(effect['annual_pp'])*economy_multiplier(choice))
-        effect['annual_pp']=str(num(effect['annual_pp'])*growth_sign)
+        effect['annual_pp']=str(num(effect['annual_pp'])*growth_sign*dependency('과업보상').multiplier(choice))
         if choice.get('growth_distribution'):
             pool=num(effect['annual_pp'])
             effect['annual_pp']=str(dependency('성장보상배분').amounts(pool,len(applicable))[target_index])
