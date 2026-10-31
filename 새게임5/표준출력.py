@@ -229,7 +229,7 @@ def event_block(s,event):
                 forecast['log_ratio']-=review['delta']/12
                 forecast['probabilities']=relative.probabilities(forecast['log_ratio'])
             cost+='<br>**요구 수준:** '+requirement_formula(event,c)
-            cost+='<br>'+relative.summary(forecast)
+            cost+='<br>'+relative.summary(forecast).split('<br>',1)[0]
             power=c['relative_power']
             cost+='<br>최종 수행력 '+display_power(power)+' · 국정 원점수: '+display_scores(power['national_scores'])+' · 전문성 '+g.format_score(power['expert'])+' · 집행 지원 '+g.format_score(power['political'])
             if review:
