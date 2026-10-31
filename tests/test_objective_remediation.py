@@ -4,7 +4,11 @@ import unittest
 from unittest.mock import patch
 from test_standard_runtime import e, r
 import test_completion_conditions as fixtures
-import test_initial_treaty_relation as treaty_fixtures
+try:
+    import test_initial_treaty_relation as treaty_fixtures
+except ModuleNotFoundError as exc:
+    if exc.name != 'test_initial_treaty_relation':raise
+    treaty_fixtures = None
 
 
 class ObjectiveRemediationTests(unittest.TestCase):
@@ -58,6 +62,7 @@ class ObjectiveRemediationTests(unittest.TestCase):
         out['quarter_index']=out['projects'][pid]['auto_complete_quarter'];e.finish_delayed_projects(out)
         self.assertEqual(out['cash'],cash);self.assertEqual(out['attitudes'],attitudes)
 
+    @unittest.skipIf(treaty_fixtures is None, '최초 수교 연동이 설치되지 않은 브랜치')
     def test_initial_treaty_forms_after_objective_remediation_without_new_attitude(self):
         s,c=treaty_fixtures.InitialTreatyRelation().setup_choice();c['number']=1;c['growth_targets']=[]
         p={'id':'project','source_event':'event','choice':c,'status':'delayed',
