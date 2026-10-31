@@ -195,6 +195,6 @@ def summary(forecast):
     success = sum(probabilities_[g] for g in GRADES[3:])*100
     # 로그로 계산해 극단적인 성장에서도 내부 계산은 overflow 없이 유지.
     ratio = 2**forecast['log_ratio'] if abs(forecast['log_ratio']) < 1000 else None
-    ratio_text = f'{ratio:.3f}배' if ratio is not None else f"2^{forecast['log_ratio']:.2f}배"
+    ratio_text = f'{ratio:.2f}배' if ratio is not None else f"2^{forecast['log_ratio']:.2f}배"
     return ('수행 비율 **'+ratio_text+'** · 성공 이상 **'+f'{success:.2f}'+'%**<br>'
             + ' · '.join(g+' '+f'{probabilities_[g]*100:.2f}'+'%' for g in GRADES))
