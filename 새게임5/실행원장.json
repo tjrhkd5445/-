@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 457,
+  "revision": 459,
   "quarter_index": 17,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -7669,6 +7669,19 @@
         "reason": "실행 연결·태도·명시 조건·핵심 효과를 모두 충족하는 외교 후보 없음",
         "alternatives": "국가별 미확정 사실 또는 후보 결과 규칙을 사용자와 확인"
       }
+    },
+    {
+      "id": "q17-special-ledger-reality-reconciliation",
+      "kind": "special",
+      "node_id": "joseon-node-01",
+      "field_ids": [
+        111,
+        102,
+        103
+      ],
+      "history_id": null,
+      "special_request_id": "ledger-reality-reconciliation",
+      "requested_title": "장부의 누락·현실 불일치 해소 논의"
     }
   ],
   "history_review": [
@@ -12528,6 +12541,16 @@
       "id": "publish:q17-slot-3-event",
       "quarter": 17,
       "revision": 457
+    },
+    {
+      "id": "add-player-special:ledger-reality-reconciliation",
+      "quarter": 17,
+      "revision": 458
+    },
+    {
+      "id": "prepare-free-action:ledger-reality-reconciliation-discussion",
+      "quarter": 17,
+      "revision": 459
     }
   ],
   "settlements": [
@@ -13747,7 +13770,23 @@
       "공군": "0"
     }
   },
-  "special_events": [],
+  "special_events": [
+    {
+      "id": "ledger-reality-reconciliation",
+      "quarter": 17,
+      "node_id": "joseon-node-01",
+      "title": "장부의 누락·현실 불일치 해소 논의",
+      "field_ids": [
+        111,
+        102,
+        103
+      ],
+      "player_text": "장부의 누락·현실 불일치 부정치를 제거하는 자유행동사건을 내줘.",
+      "status": "scheduled",
+      "requested_at": 17,
+      "source": "player_request"
+    }
+  ],
   "completion_rule_version": 1,
   "economy": {
     "stage": 0,
@@ -16141,7 +16180,54 @@
       "quarter": 6
     }
   ],
-  "event_drafts": [],
+  "event_drafts": [
+    {
+      "id": "ledger-reality-reconciliation-discussion",
+      "slot_id": "q17-special-ledger-reality-reconciliation",
+      "field_ids": [
+        111,
+        102,
+        103
+      ],
+      "reporter_id": "person-10-statistics-director-11",
+      "title": "자유행동 · 장부의 누락·현실 불일치 해소 논의",
+      "type": "policy_competition",
+      "type_reason": "플레이어가 요청한 부정치 해소 정책의 원칙·범위·방법을 논의한다. 별도 저지 행동이 확인된 상대가 없으므로 실제대항을 만들지 않는다.",
+      "speech": "전하, 양안과 호적을 비롯한 기존 장부는 관청이 일을 살피는 근거이오나, 빠진 항목과 달라진 사정을 그대로 두면 장부에 적힌 내용만으로 실제를 판단하기 어렵사옵니다. 이 폐단을 해소하려면 무엇을 어느 범위까지 확인하고, 서로 다른 기록과 현장의 설명이 어긋날 때 무엇을 근거로 정정할지 정해야 하옵니다. 한 차례 베껴 쓰는 데 그치지 않고 이후의 변동도 반영할 길을 마련해야 하겠으나, 확인과 정정에 들 관원의 품과 백성의 부담도 살펴야 하옵니다. 확인하지 못한 곳까지 바로잡았다고 적을 수는 없사옵니다. 장부를 실제 사정에 맞추기 위한 원칙과 사업 범위를 의논하여 주시옵소서.",
+      "stakeholder_review": [
+        {
+          "actor": "통계국",
+          "interest": "기록의 신뢰와 검증 가능성",
+          "demand": "확인된 사실과 미확인 사항을 구분",
+          "action": "기존 장부 부정치 해소에 필요한 원칙과 범위의 심의를 요청한다."
+        },
+        {
+          "actor": "관계 관청과 장부 담당자",
+          "interest": "확인·정정 업무의 실행 가능성",
+          "demand": "기존 업무와 인력 부담을 고려",
+          "action": "담당 권한과 확인 범위를 이번 논의에서 검토할 대상이다."
+        },
+        {
+          "actor": "장부에 기재되는 백성",
+          "interest": "실제와 다른 기록으로 인한 부담 방지",
+          "demand": "설명·정정 기회와 조사 부담 고려",
+          "action": "설명·정정 참여 방식은 미확정이며 이번 논의 대상으로 둔다."
+        }
+      ],
+      "choices": [],
+      "removal_target_modifier_id": "joseon1836-modifier-11",
+      "planned_project_type": "objective",
+      "player_request": "장부의 누락·현실 불일치 부정치를 제거하는 자유행동사건을 내줘.",
+      "quarter": 17,
+      "free_action": true,
+      "free_action_version": 2,
+      "status": "awaiting_player_free_action",
+      "free_action_origin": {
+        "type": "policy_competition",
+        "opponent": null
+      }
+    }
+  ],
   "project_types_version": 1,
   "public_facilities": {
     "facility:한성대공방": {
