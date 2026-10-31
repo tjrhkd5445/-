@@ -1,0 +1,1303 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            137
+          ],
+          "applied_modifier_ids": [
+            "facility:평안도대공방",
+            "facility:한성대공방"
+          ],
+          "automatic_modifier_ids": [
+            "facility:평안도대공방",
+            "facility:한성대공방"
+          ],
+          "excluded": [],
+          "parts": {
+            "공업·기술 역량": 2,
+            "왕권파": 3,
+            "조선 기술": 2,
+            "조선 산업": 3
+          },
+          "source_field_id": 137,
+          "total": 10
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              137
+            ],
+            "applied_modifier_ids": [
+              "facility:평안도대공방",
+              "facility:한성대공방"
+            ],
+            "automatic_modifier_ids": [
+              "facility:평안도대공방",
+              "facility:한성대공방"
+            ],
+            "excluded": [],
+            "parts": {
+              "공업·기술 역량": 2,
+              "왕권파": 3,
+              "조선 기술": 2,
+              "조선 산업": 3
+            },
+            "source_field_id": 137,
+            "total": 10
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              111
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-02",
+              "joseon1836-modifier-11"
+            ],
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-02",
+              "joseon1836-modifier-11"
+            ],
+            "excluded": [],
+            "parts": {
+              "왕권파": 3,
+              "조선 재정": 3,
+              "조선 행정": 5,
+              "통계·정책평가 역량": 0
+            },
+            "source_field_id": 111,
+            "total": 11
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              113
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "재판·권리구제 역량": 0,
+              "조선 교육": 2,
+              "조선 행정": 5,
+              "풍양조씨파": 2
+            },
+            "source_field_id": 113,
+            "total": 9
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "산업",
+                "기술"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q19-slot-1-event-1"
+            },
+            "burden_reason": "장인의 자재 검사와 작업장 간 공정·납기 협의 시간이 든다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "공정 연결 실패와 작업 지연",
+              "field_id": 137,
+              "success_name": "겨울 수리 공정의 협업 정착"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "장인의 자재 검사와 작업장 간 공정·납기 협의 시간이 든다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 평안도 산업 −2.96%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 평안도 산업 −0.74%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 평안도 산업 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 평안도 산업 +0.56%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 평안도 산업 +2.22%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 평안도 산업 +3.89%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 평안도 산업 (공정 분담과 자재의 안전한 재사용이 실제 생산 유지로 이어지므로 평안 산업 성장에 해당한다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "기존 겨울 작업장의 수리와 생산을 이어가는 실행 능력 향상",
+              "nonduplication": "설비 건설이나 신기술 도입을 따로 보상하지 않고 기존 작업장의 산업 성장만 반영한다.",
+              "primary": "growth",
+              "reason": "공정 분담과 자재의 안전한 재사용이 실제 생산 유지로 이어지므로 평안 산업 성장에 해당한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "기존 작업장의 수리 처리와 안전한 잔여 자재 활용이 늘어 평안 산업의 가동 기반이 개선된다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-08",
+                "reason": "공정 분담과 자재의 안전한 재사용이 실제 생산 유지로 이어지므로 평안 산업 성장에 해당한다.",
+                "scope": "node",
+                "score": "산업"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q19-slot-1-event-1",
+            "proposer_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+            "relative_forecast": {
+              "advantage": -0.21467010811539639,
+              "distribution_kind": "nonopposed",
+              "opponent": null,
+              "ours": {
+                "advantage": -0.302705000007232,
+                "base": 23.268613040188708,
+                "budget": 0.0,
+                "development_log2": -0.05630500000723204,
+                "expert": 2.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "산업",
+                    "기술"
+                  ],
+                  "initial_national_scores": {
+                    "기술": 165.0,
+                    "산업": 210.0
+                  },
+                  "initial_scores": {
+                    "기술": 20.0,
+                    "산업": 25.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 5,
+                  "node_id": "joseon-node-08",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "기술": 20.8120802,
+                  "산업": 26.01510025
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.04653762547599549,
+                "대실패": 0.25346237452400455,
+                "성공": 0.3999999999999999,
+                "실패": 0.30000000000000004,
+                "초성공": 0,
+                "초실패": 0
+              },
+              "requirement": 0.4054651081081644,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -0.302705000007232,
+              "base": 23.268613040188708,
+              "budget": 0.0,
+              "development_log2": -0.05630500000723204,
+              "expert": 2.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "산업",
+                  "기술"
+                ],
+                "initial_national_scores": {
+                  "기술": 165.0,
+                  "산업": 210.0
+                },
+                "initial_scores": {
+                  "기술": 20.0,
+                  "산업": 25.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 5,
+                "node_id": "joseon-node-08",
+                "quarter": 0
+              },
+              "national_scores": {
+                "기술": 20.8120802,
+                "산업": 26.01510025
+              },
+              "political": 3.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "여러 기존 겨울 작업장의 서로 다른 수주·여력과 이해를 맞추고 담당자와 작업장 책임자의 협조를 이끌어야 하므로 보통 난도이다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "작업장 책임자와 장인이 기존 수리의 공정·납기를 맞추고, 여유 일손에 맡길 공정을 협의하며 재사용 가능한 자재만 연결한다.",
+              "burden": "장인의 자재 검사와 작업장 간 공정·납기 협의 시간이 든다.",
+              "observable_result": "분담한 수리의 완료 여부와 확인을 거쳐 재사용한 자재의 실제 투입을 확인한다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 이미 받은 수리의 납기는 지키되 남는 공정은 여력이 있는 작업장과 협의하여 나누게 하시옵소서. 장인이 잔여 자재의 상태와 규격을 확인한 뒤 맞는 수리에만 쓰게 하면 겨울 생산을 이어갈 수 있사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "수리 공정을 나누고 쓸 수 있는 자재를 연결한다",
+            "workload_reference": {
+              "base": "24.19468605703010874861462527819832038109",
+              "fields": {
+                "기술": {
+                  "growth_multiplier": "4.634979480164158686730506155950752393981",
+                  "initial": "20",
+                  "trend_field": "기술",
+                  "value": "21.51133020743314004789208712849050417934"
+                },
+                "산업": {
+                  "growth_multiplier": "5.962459016393442622950819672131147540985",
+                  "initial": "25",
+                  "trend_field": "산업",
+                  "value": "27.21276777184010855594365156731593291842"
+                }
+              },
+              "node_id": "joseon-node-08",
+              "quarter": 19,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "행정",
+                "재정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q19-slot-1-event-2"
+            },
+            "burden_reason": "여러 작업장의 신고를 확인하고 서로 다른 기록을 맞추는 행정 시간이 든다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "기록 불일치에 따른 발주 혼선",
+              "field_id": 111,
+              "success_name": "작업 여력에 근거한 발주 정착"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "여러 작업장의 신고를 확인하고 서로 다른 기록을 맞추는 행정 시간이 든다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 평안도 행정 −1.58%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 평안도 행정 −0.39%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 평안도 행정 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 평안도 행정 +0.29%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 평안도 행정 +1.19%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 평안도 행정 +2.07%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 평안도 행정 (통계·정책평가의 기록 대조를 관의 발주 결정에 직접 연결하므로 평안 행정 성장이다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "작업 여력의 증거를 활용하는 발주·배분 행정의 개선",
+              "nonduplication": "생산량이나 재정 절감의 별도 성과를 중복 부여하지 않고 행정 판단 개선만 반영한다.",
+              "primary": "growth",
+              "reason": "통계·정책평가의 기록 대조를 관의 발주 결정에 직접 연결하므로 평안 행정 성장이다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "실제 작업 여력을 근거로 관의 수리 발주와 자재 연결을 판단하는 평안 행정이 개선된다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-08",
+                "reason": "통계·정책평가의 기록 대조를 관의 발주 결정에 직접 연결하므로 평안 행정 성장이다.",
+                "scope": "node",
+                "score": "행정"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q19-slot-1-event-2",
+            "proposer_id": "person-10-statistics-director-11",
+            "relative_forecast": {
+              "advantage": 0.4020430210498732,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": -0.302705000007232,
+                "base": 23.268613040188708,
+                "budget": 0.0,
+                "development_log2": -0.05630500000723204,
+                "expert": 2.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "산업",
+                    "기술"
+                  ],
+                  "initial_national_scores": {
+                    "기술": 165.0,
+                    "산업": 210.0
+                  },
+                  "initial_scores": {
+                    "기술": 20.0,
+                    "산업": 25.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 5,
+                  "node_id": "joseon-node-08",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "기술": 20.8120802,
+                  "산업": 26.01510025
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": -0.013293781858738196,
+                "base": 36.59041781200694,
+                "budget": 0.0,
+                "development_log2": -0.013293781858738196,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "재정"
+                  ],
+                  "initial_national_scores": {
+                    "재정": 280.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "재정": 30.0,
+                    "행정": 40.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 7,
+                  "node_id": "joseon-node-08",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "재정": 31.2181203,
+                  "행정": 42.88722904489655
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.2018570750024571,
+                "대실패": 0.15814292499754296,
+                "성공": 0.35092853750122854,
+                "실패": 0.22360719374815716,
+                "초성공": 0.04639280625184283,
+                "초실패": 0.019071462498771438
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -0.013293781858738196,
+              "base": 36.59041781200694,
+              "budget": 0.0,
+              "development_log2": -0.013293781858738196,
+              "expert": 0.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "행정",
+                  "재정"
+                ],
+                "initial_national_scores": {
+                  "재정": 280.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "재정": 30.0,
+                  "행정": 40.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 7,
+                "node_id": "joseon-node-08",
+                "quarter": 0
+              },
+              "national_scores": {
+                "재정": 31.2181203,
+                "행정": 42.88722904489655
+              },
+              "political": 3.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "여러 기존 겨울 작업장의 서로 다른 수주·여력과 이해를 맞추고 담당자와 작업장 책임자의 협조를 이끌어야 하므로 보통 난도이다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "기존 담당자가 작업장별 수주량·남은 일손·자재 상태를 대조하고 확인된 기록으로 관의 수리 발주 및 자재 배분 순서를 정한 뒤 처리 결과를 재확인한다.",
+              "burden": "여러 작업장의 신고를 확인하고 서로 다른 기록을 맞추는 행정 시간이 든다.",
+              "observable_result": "발주 순서에 사용한 작업 여력 기록과 실제 납기·처리량의 차이가 남는다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 작업장별 남은 일감과 일손, 자재 상태를 같은 항목으로 받아 서로 대조하게 하시옵소서. 확인된 여력과 납기에 따라 관의 새 수리 발주 순서를 정하고, 배분 뒤의 결과를 다시 대조하면 편중을 줄일 수 있사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "작업 여력 기록으로 관의 발주 순서를 정한다",
+            "workload_reference": {
+              "base": "36.92914014165081380606002712347211151964",
+              "fields": {
+                "재정": {
+                  "growth_multiplier": "3.770696548435608700436489014415141400432",
+                  "initial": "30",
+                  "trend_field": "재정",
+                  "value": "31.95223781604767559138486568321286760291"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "40",
+                  "trend_field": "행정",
+                  "value": "42.68124816336809636599781139199434347652"
+                }
+              },
+              "node_id": "joseon-node-08",
+              "quarter": 19,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "교육",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q19-slot-1-event-3"
+            },
+            "burden_reason": "이의 내용을 확인하고 서로 다른 작업장에 사례를 설명하는 시간이 든다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "사례 설명의 혼선과 불신",
+              "field_id": 113,
+              "success_name": "일감 분담 사례 교육의 정착"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "이의 내용을 확인하고 서로 다른 작업장에 사례를 설명하는 시간이 든다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 평안도 교육 −1.99%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 평안도 교육 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 평안도 교육 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 평안도 교육 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 평안도 교육 +1.49%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 평안도 교육 +2.61%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 평안도 교육 (재판·권리구제의 이의 청취와 이유 설명을 작업장 사례 교육에 연결하여 평안 교육 성장으로 귀결한다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "권리구제 사례를 통해 공정한 일감 분담 기준을 배우는 교육의 개선",
+              "nonduplication": "전국 법제 개편이나 사법 권한 확대를 별도 효과로 삼지 않고 지역 작업장의 학습 성과만 반영한다.",
+              "primary": "growth",
+              "reason": "재판·권리구제의 이의 청취와 이유 설명을 작업장 사례 교육에 연결하여 평안 교육 성장으로 귀결한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "작업장들이 공정한 일감 분담 기준과 이의 제기 절차를 이해하는 평안 교육 기반이 개선된다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-08",
+                "reason": "재판·권리구제의 이의 청취와 이유 설명을 작업장 사례 교육에 연결하여 평안 교육 성장으로 귀결한다.",
+                "scope": "node",
+                "score": "교육"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q19-slot-1-event-3",
+            "proposer_id": "person-28-chief-justice-kang-hyewon-13",
+            "relative_forecast": {
+              "advantage": -0.32922868415401174,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": -0.302705000007232,
+                "base": 23.268613040188708,
+                "budget": 0.0,
+                "development_log2": -0.05630500000723204,
+                "expert": 2.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "산업",
+                    "기술"
+                  ],
+                  "initial_national_scores": {
+                    "기술": 165.0,
+                    "산업": 210.0
+                  },
+                  "initial_scores": {
+                    "기술": 20.0,
+                    "산업": 25.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 5,
+                  "node_id": "joseon-node-08",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "기술": 20.8120802,
+                  "산업": 26.01510025
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": -1.064273524893928,
+                "base": 29.875951038220627,
+                "budget": 0.0,
+                "development_log2": -0.02647352489392807,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "교육",
+                    "행정"
+                  ],
+                  "initial_national_scores": {
+                    "교육": 185.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "교육": 20.0,
+                    "행정": 40.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 6,
+                  "node_id": "joseon-node-08",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "교육": 20.8120802,
+                  "행정": 42.88722904489655
+                },
+                "political": 2.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.1259681368940473,
+                "대실패": 0.2340318631059527,
+                "성공": 0.2859681368940473,
+                "실패": 0.2735079657764882,
+                "초성공": 0.0064920342235117445,
+                "초실패": 0.07403186310595274
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -1.064273524893928,
+              "base": 29.875951038220627,
+              "budget": 0.0,
+              "development_log2": -0.02647352489392807,
+              "expert": 0.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "교육",
+                  "행정"
+                ],
+                "initial_national_scores": {
+                  "교육": 185.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "교육": 20.0,
+                  "행정": 40.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 6,
+                "node_id": "joseon-node-08",
+                "quarter": 0
+              },
+              "national_scores": {
+                "교육": 20.8120802,
+                "행정": 42.88722904489655
+              },
+              "political": 2.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "여러 기존 겨울 작업장의 서로 다른 수주·여력과 이해를 맞추고 담당자와 작업장 책임자의 협조를 이끌어야 하므로 보통 난도이다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "기존 담당자가 일감 분담에 관한 이의를 듣고 사실을 확인하여 판단 이유를 설명한 사례를 만들며, 여러 작업장 책임자에게 적용 예와 재검토 요청 절차를 풀이한다.",
+              "burden": "이의 내용을 확인하고 서로 다른 작업장에 사례를 설명하는 시간이 든다.",
+              "observable_result": "작업장 책임자들이 분담 사례의 판단 이유와 재검토를 청하는 절차를 설명하고 실제 협의에 적용하는지 확인한다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 작업장의 이의를 듣고 기존 수주의 납기와 새 일감의 기회를 함께 살핀 사례를 만들어 알리시옵소서. 왜 그 분담이 공정한지와 이의를 다시 제기하는 길을 작업장에 설명하면 서로 받아들이는 법을 익힐 것이옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "이의 사례로 공정한 일감 나눔을 익히게 한다",
+            "workload_reference": {
+              "base": "30.42923709572120433233470054231142587667",
+              "fields": {
+                "교육": {
+                  "growth_multiplier": "5.539545454545454545454545454545454545455",
+                  "initial": "20",
+                  "trend_field": "교육",
+                  "value": "21.69426879653247343959696782546211608940"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "40",
+                  "trend_field": "행정",
+                  "value": "42.68124816336809636599781139199434347652"
+                }
+              },
+              "node_id": "joseon-node-08",
+              "quarter": 19,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_target": "산업",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "db112acb9d14775140dae73de3e51922005c1124398e4724f1aa64ebafd84832",
+        "effect_selection_version": 1,
+        "field_ids": [
+          137,
+          111,
+          113
+        ],
+        "generation_version": 2,
+        "id": "q19-slot-1-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "4e073dc800c63ad06e77a40b9215d053387d22bab950edbfbf6c974bd07777d2",
+        "person_field_version": 2,
+        "quarter": 19,
+        "relative_baseline_power": {
+          "advantage": -0.302705000007232,
+          "base": 23.268613040188708,
+          "budget": 0.0,
+          "development_log2": -0.05630500000723204,
+          "expert": 2.0,
+          "initial_anchor": {
+            "country": "조선",
+            "fields": [
+              "산업",
+              "기술"
+            ],
+            "initial_national_scores": {
+              "기술": 165.0,
+              "산업": 210.0
+            },
+            "initial_scores": {
+              "기술": 20.0,
+              "산업": 25.0
+            },
+            "log2_relative": 0.0,
+            "national_bonus": 5,
+            "node_id": "joseon-node-08",
+            "quarter": 0
+          },
+          "national_scores": {
+            "기술": 20.8120802,
+            "산업": 26.01510025
+          },
+          "political": 3.0,
+          "royal": 0.0
+        },
+        "relative_node_id": "joseon-node-08",
+        "relative_rule": {
+          "anchor_quarter": 0,
+          "calibration": {
+            "held_out": false,
+            "historical_cases": 63,
+            "success_mae_pp": 2.77581,
+            "success_max_error_pp": 5.20336
+          },
+          "coefficients": {
+            "agreed_start_royal": 0.2,
+            "budget": 0.553,
+            "completion_expert": 0.2,
+            "expert": 0.4406,
+            "initial_national": 0.5638,
+            "nonopposed_intercept": 0.4935,
+            "opposed_contrast": 0.6958,
+            "opposed_difficulty": 0.7268,
+            "opposed_tie": 0.20067069546215124,
+            "relative_development": 1.0,
+            "roleplay": 0.5077,
+            "royal": 0.4345,
+            "support": 0.474
+          },
+          "completion_conditions": false,
+          "difficulty": {
+            "극한": {
+              "completion": 2.1972245773362196,
+              "nonopposed": 2.9444389791664403,
+              "opposed": 1.4,
+              "reward": "1.75"
+            },
+            "다소어려움": {
+              "completion": 0.4054651081081644,
+              "nonopposed": 0.8472978603872037,
+              "opposed": 0.35,
+              "reward": "1.15"
+            },
+            "매우쉬움": {
+              "completion": -0.8472978603872037,
+              "nonopposed": -1.3862943611198906,
+              "opposed": -0.7,
+              "reward": "0.60"
+            },
+            "매우어려움": {
+              "completion": 1.3862943611198906,
+              "nonopposed": 2.1972245773362196,
+              "opposed": 1.05,
+              "reward": "1.50"
+            },
+            "보통": {
+              "completion": 0,
+              "nonopposed": 0.4054651081081644,
+              "opposed": 0,
+              "reward": "1.00"
+            },
+            "쉬움": {
+              "completion": -0.4054651081081644,
+              "nonopposed": -0.4054651081081644,
+              "opposed": -0.35,
+              "reward": "0.80"
+            },
+            "어려움": {
+              "completion": 0.8472978603872037,
+              "nonopposed": 1.3862943611198906,
+              "opposed": 0.7,
+              "reward": "1.30"
+            }
+          },
+          "draw_sides": 9007199254740992,
+          "national_floor": 1,
+          "national_reference": 7,
+          "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+          "support_knee": 5,
+          "support_reference": 3,
+          "version": "integrated-v2"
+        },
+        "reporter_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+        "response_allocation_audit": [
+          {
+            "count_before": 1,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건"
+            ],
+            "field_id": 111,
+            "least_used_scores": [
+              "행정",
+              "상업",
+              "교통·통신",
+              "교육"
+            ],
+            "number": 2,
+            "score": "행정"
+          },
+          {
+            "count_before": 1,
+            "eligible_scores": [
+              "재정",
+              "민심",
+              "농림수산",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건"
+            ],
+            "field_id": 113,
+            "least_used_scores": [
+              "상업",
+              "교통·통신",
+              "교육"
+            ],
+            "number": 3,
+            "score": "교육"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "행정",
+          "교육"
+        ],
+        "result_speech": {
+          "대성공": "전하, 여러 작업장이 방침을 함께 지켜 겨울철 협업이 한층 나아졌사옵니다.",
+          "대실패": "전하, 작업장마다 적용이 달라 일감 편중에 대한 불만이 더욱 커졌사옵니다.",
+          "성공": "전하, 정하신 방침이 작업장에 적용되어 겨울 일감을 잇는 데 성과가 있었사옵니다.",
+          "실패": "전하, 협의가 충분히 이어지지 않아 겨울 작업장의 편중을 줄이지 못하였사옵니다.",
+          "초성공": "전하, 작업장들의 협조가 널리 자리잡아 이번 겨울의 성과가 다음 일감에도 이어질 바탕이 되었사옵니다.",
+          "초실패": "전하, 여러 작업장의 조율이 크게 어긋나 겨울 일감 처리와 협조가 함께 악화되었사옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "1840년 4분기 평안, 산업 분야의 성장 과제입니다. 기존 겨울 작업장의 수리 일감 편중과 남은 자재 활용을 둘러싼 정책 경쟁을 다루며, 산업 직역 연합장 권세린(분야 137)의 보고로 조정에 올라왔습니다. 논의 범위는 기존 생산·보수 작업과 안전하게 재사용할 수 있는 자재의 활용입니다.",
+          "fact_status": "수리 일감의 편중과 작업장별 자재 잔여가 보고된 상태입니다. 작업장마다 필요한 자재의 규격과 상태가 달라 남은 자재를 모두 대체 투입할 수 있다고 볼 수는 없습니다. 실제 유휴 인력 규모, 재사용 가능한 잔여 자재의 양과 품질, 일감 이동에 드는 비용은 아직 확정되지 않았습니다. 새 기술이나 기계의 도입 또는 위법 행위를 전제로 하지 않습니다.",
+          "problem": "전하, 평안의 기존 겨울 작업장에서 수리 일감이 일부에 몰리고 다른 곳에는 자재 자투리와 일손이 남아 있사옵니다. 겨울철 생산과 설비 보수를 이어가려면 관의 수리 발주와 남은 자재의 재사용을 조정할 필요가 있사옵니다. 작업장별 자율 거래를 앞세울지, 관이 일감과 자재 배분을 조정할지 정하여 주시옵소서.",
+          "stakeholders": [
+            {
+              "action": "일감 편중과 자재 잔여를 보고하고 조정의 판단을 청한다",
+              "actor": "산업 직역 연합장 권세린",
+              "demand": "관의 수리 발주 및 잔여 자재 재사용에 적용할 공통 기준을 내려 달라",
+              "interest": "평안 작업장의 겨울철 생산 유지와 직역 간 이해 조정"
+            },
+            {
+              "action": "일률적인 일감 재배분에 이견을 제기한다",
+              "actor": "수리 일감을 확보한 작업장 주인들",
+              "demand": "기존 수주를 인정하고 작업장 간 자율 거래를 우선해 달라",
+              "interest": "기존 계약의 납기와 수입 유지"
+            },
+            {
+              "action": "작업장별 여력을 살피는 관의 조정을 요구한다",
+              "actor": "일감이 적은 작업장의 장인들",
+              "demand": "관의 수리 일감과 활용 가능한 잔여 자재를 접할 기회를 넓혀 달라",
+              "interest": "겨울철 고용과 작업장 가동 유지"
+            },
+            {
+              "action": "납기와 품질을 유지할 수 있는 배분 기준을 요청한다",
+              "actor": "평안의 수리 발주 담당 관원들",
+              "demand": "발주 조정의 책임과 재사용 자재의 상태 확인 기준을 명확히 해 달라",
+              "interest": "정해진 비용 안에서 수리 완료와 품질 확보"
+            }
+          ],
+          "stakes": "겨울철 일감과 자재를 연결하면 기존 작업장의 가동과 보수를 이어가고 낭비를 줄일 수 있습니다. 배분 기준이 불명확하면 이미 수주한 작업장의 납기와 수입을 해치거나, 일감이 적은 작업장의 생계를 더 어렵게 할 수 있습니다. 자재 상태를 확인하지 않은 재사용은 수리 품질과 작업 안전을 떨어뜨릴 우려가 있습니다."
+        },
+        "situation_hash": "09fab091f07e96fe8acb729ac0994c84e205deb041f32445717f62077b6dc105",
+        "slot_id": "q19-slot-1",
+        "speech": "전하, 평안의 기존 겨울 작업장에서 수리 일감이 일부에 몰리고 다른 곳에는 자재 자투리와 일손이 남아 있사옵니다. 겨울철 생산과 설비 보수를 이어가려면 관의 수리 발주와 남은 자재의 재사용을 조정할 필요가 있사옵니다. 작업장별 자율 거래를 앞세울지, 관이 일감과 자재 배분을 조정할지 정하여 주시옵소서.",
+        "stakeholder_review": [
+          {
+            "action": "일감 편중과 자재 잔여를 보고하고 조정의 판단을 청한다",
+            "actor": "산업 직역 연합장 권세린",
+            "demand": "관의 수리 발주 및 잔여 자재 재사용에 적용할 공통 기준을 내려 달라",
+            "interest": "평안 작업장의 겨울철 생산 유지와 직역 간 이해 조정"
+          },
+          {
+            "action": "일률적인 일감 재배분에 이견을 제기한다",
+            "actor": "수리 일감을 확보한 작업장 주인들",
+            "demand": "기존 수주를 인정하고 작업장 간 자율 거래를 우선해 달라",
+            "interest": "기존 계약의 납기와 수입 유지"
+          },
+          {
+            "action": "작업장별 여력을 살피는 관의 조정을 요구한다",
+            "actor": "일감이 적은 작업장의 장인들",
+            "demand": "관의 수리 일감과 활용 가능한 잔여 자재를 접할 기회를 넓혀 달라",
+            "interest": "겨울철 고용과 작업장 가동 유지"
+          },
+          {
+            "action": "납기와 품질을 유지할 수 있는 배분 기준을 요청한다",
+            "actor": "평안의 수리 발주 담당 관원들",
+            "demand": "발주 조정의 책임과 재사용 자재의 상태 확인 기준을 명확히 해 달라",
+            "interest": "정해진 비용 안에서 수리 완료와 품질 확보"
+          }
+        ],
+        "status": "published",
+        "title": "평안도 · 평안 겨울 작업장의 일감과 남은 자재",
+        "type": "policy_competition",
+        "type_reason": "겨울 작업장의 생산 유지라는 같은 문제에 현장 공정 조정, 통계에 따른 발주 행정, 분쟁 사례 교육이라는 서로 다른 정책이 경쟁한다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "ceiling",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "event_id": "q19-slot-1-event",
+      "player_text": "평: 1 왕권보정 내무행정역량 주민협의역량으로 협의.",
+      "quarter": 19,
+      "reason": "사용자 명시 행동과 추가 역량의 독립 기여 검토. 공개 난이도·초기 기준·상대 수행력 보존"
+    }
+  ]
+}

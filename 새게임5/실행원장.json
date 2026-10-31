@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 548,
+  "revision": 561,
   "quarter_index": 19,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "124.87248120",
         "외교": "166.651186750000",
         "공군": "0",
-        "왕권": "161.54367713579923495259328"
+        "왕권": "174.860405868783656601978934511530368"
       }
     },
     "일본": {
@@ -1319,8 +1319,8 @@
     "청나라": 65
   },
   "factions": {
-    "왕권파": "44",
-    "안동김씨파": "32",
+    "왕권파": "46",
+    "안동김씨파": "30",
     "풍양조씨파": "24"
   },
   "people": {
@@ -2422,10 +2422,27 @@
       "modifier": 1,
       "status": "실제 초등급 결과 등록",
       "source": "q18-slot-4-event"
+    },
+    {
+      "id": "q19-slot-2-event:component",
+      "field_id": 135,
+      "field_name": "장시·소상공업",
+      "sign": "positive",
+      "name": "소상인 구매약정 정착",
+      "kind": "field_experience",
+      "category": "experience",
+      "category_basis": null,
+      "country": "조선",
+      "scope": "장시·소상공업 분야 전체",
+      "condition": null,
+      "no_double_counting": "동일 결과ID 중복등록/자동적용과명시적용 중복가산 금지",
+      "modifier": 1,
+      "status": "실제 초등급 결과 등록",
+      "source": "q19-slot-2-event"
     }
   ],
   "aviation_introduced": false,
-  "royal_used": false,
+  "royal_used": true,
   "effects": [
     {
       "source_id": "1836q1-한성-14-1",
@@ -3219,6 +3236,46 @@
       "annual_pp": "2.625000",
       "start": 19,
       "end": 59,
+      "country": "조선"
+    },
+    {
+      "source_id": "q19-slot-1-event-1",
+      "node_id": "joseon-node-08",
+      "field": "산업",
+      "scope": "node",
+      "annual_pp": "0.55500000",
+      "start": 20,
+      "end": 60,
+      "country": "조선"
+    },
+    {
+      "source_id": "q19-slot-2-event-3",
+      "node_id": "joseon-node-09",
+      "field": "상업",
+      "scope": "node",
+      "annual_pp": "2.58750000",
+      "start": 20,
+      "end": 60,
+      "country": "조선"
+    },
+    {
+      "source_id": "q19-slot-3-event-1",
+      "node_id": null,
+      "field": "왕권",
+      "scope": "central",
+      "annual_pp": "0.37500000",
+      "start": 20,
+      "end": 60,
+      "country": "조선"
+    },
+    {
+      "source_id": "q19-slot-4-event-2",
+      "node_id": null,
+      "field": "외교",
+      "scope": "central",
+      "annual_pp": "1.50000000",
+      "start": 20,
+      "end": 60,
       "country": "조선"
     }
   ],
@@ -4617,6 +4674,468 @@
         },
         "completion_conditions": false
       }
+    },
+    "royal-order-confusion-remedy-accountability:project": {
+      "id": "royal-order-confusion-remedy-accountability:project",
+      "source_event": "royal-order-confusion-remedy-accountability",
+      "title": "왕명 설명 기준 통일과 지방 정정 시행",
+      "choice": {
+        "number": 1,
+        "proposer_id": "person-01-interior-minister-2",
+        "title": "왕명 설명 기준 통일과 지방 정정 시행",
+        "speech": "전하, 내무부가 관계 관청과 왕명의 설명 기준을 맞추고 지방의 질의와 정정 회답을 모아 혼선을 바로잡겠사옵니다.",
+        "expected_effect": "사업 완료 시 왕명 전달의 뜻과 책임 혼선 부정치 제거",
+        "effect_review": {
+          "primary": "negative_removal",
+          "direct_result": "이번 왕명의 설명·질의·정정 체계를 연결하여 혼선을 시정",
+          "reason": "내무부가 질의 취합·정정 통지·수령 확인을 담당",
+          "nonduplication": "전국 의례 개편이나 자동 처벌을 포함하지 않음",
+          "version": 1
+        },
+        "policy_id": "royal-order-confusion-remedy-accountability-remedy",
+        "mode": "project",
+        "cash_cost": "0.00",
+        "reward_kind": "무료즉시",
+        "extra_burden": "1",
+        "burden_reason": "기존 담당자와 통상 경비 사용",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "행정",
+            "왕권"
+          ],
+          "policy_id": "royal-order-confusion-remedy-accountability-remedy",
+          "capacity_reviews": [
+            {
+              "field_id": 118,
+              "request_id": "royal-order-confusion-remedy-accountability-capacity-118",
+              "applies": true,
+              "reason": "지방의 질의 조정"
+            },
+            {
+              "field_id": 106,
+              "request_id": "royal-order-confusion-remedy-accountability-capacity-106",
+              "applies": true,
+              "reason": "왕명 설명·정정 담당자 교육"
+            }
+          ]
+        },
+        "growth_targets": [
+          {
+            "country": "조선",
+            "node_id": "joseon-node-01",
+            "scope": "node",
+            "score": "행정",
+            "reason": "중앙 내무부의 왕명 질의·정정 실무 개선"
+          }
+        ],
+        "execution_by_grade": {
+          "초실패": "none",
+          "대실패": "none",
+          "실패": "none",
+          "성공": "choice",
+          "대성공": "choice",
+          "초성공": "choice"
+        },
+        "component_spec": {
+          "field_id": 102,
+          "success_name": "왕명 설명·정정 실무 정착",
+          "failure_name": "왕명 설명·정정 준비 혼선",
+          "condition": "왕명 설명·질의·정정 실무"
+        },
+        "requirement": {
+          "difficulty": "보통",
+          "reason": "기존 관로로 여러 담당자의 해석·질의·정정을 조정"
+        },
+        "response": {
+          "action": "공통 뜻과 허용 설명을 구분하고 지방 질의에 통일 회답 및 정정 통지",
+          "burden": "기존 담당자의 문안 협의와 수령 확인",
+          "observable_result": "설명 기준과 정정 회답의 일치"
+        },
+        "outcome_profile": {
+          "type": "negative_removal",
+          "version": 1,
+          "target": "q18-slot-3-event:component"
+        },
+        "project_spec": {
+          "project_type": "objective",
+          "cash": {
+            "min": "0.00",
+            "base": "0.00",
+            "max": "0.00"
+          },
+          "duration": {
+            "min": 2,
+            "base": 2,
+            "max": 2
+          },
+          "completion_dc": 0,
+          "completion_level": "보통",
+          "completion_reason": "설명·질의·정정 절차를 실제로 이어 운영",
+          "completion_field_ids": [
+            102
+          ],
+          "result_speech": {
+            "초실패": "전하, 왕명 설명 기준과 지방 정정 시행 결과를 아뢰옵니다.",
+            "대실패": "전하, 왕명 설명 기준과 지방 정정 시행 결과를 아뢰옵니다.",
+            "실패": "전하, 왕명 설명 기준과 지방 정정 시행 결과를 아뢰옵니다.",
+            "성공": "전하, 왕명 설명 기준과 지방 정정 시행 결과를 아뢰옵니다.",
+            "대성공": "전하, 왕명 설명 기준과 지방 정정 시행 결과를 아뢰옵니다.",
+            "초성공": "전하, 왕명 설명 기준과 지방 정정 시행 결과를 아뢰옵니다."
+          },
+          "completion_effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [
+              {
+                "kind": "retire_negative_modifier",
+                "modifier_id": "q18-slot-3-event:component",
+                "delta": 0,
+                "reason": "내무부가 질의 취합·정정 통지·수령 확인을 담당"
+              }
+            ],
+            "대성공": [
+              {
+                "kind": "retire_negative_modifier",
+                "modifier_id": "q18-slot-3-event:component",
+                "delta": 0,
+                "reason": "내무부가 질의 취합·정정 통지·수령 확인을 담당"
+              }
+            ],
+            "초성공": [
+              {
+                "kind": "retire_negative_modifier",
+                "modifier_id": "q18-slot-3-event:component",
+                "delta": 0,
+                "reason": "내무부가 질의 취합·정정 통지·수령 확인을 담당"
+              }
+            ]
+          },
+          "negative_removal_reward_version": 1,
+          "completion_requirement": 0
+        },
+        "effects_by_grade": {
+          "초실패": [],
+          "대실패": [],
+          "실패": [],
+          "성공": [],
+          "대성공": [],
+          "초성공": []
+        },
+        "outcome_profile_version": 1,
+        "effect_selection_version": 1,
+        "economy_multiplier": "1.00",
+        "base_cash_cost": 0,
+        "task_reward": {
+          "version": 2,
+          "difficulty": "보통",
+          "multiplier": "1.00"
+        },
+        "workload_reference": {
+          "version": "era-workload-v1",
+          "quarter": 19,
+          "node_id": null,
+          "fields": {
+            "행정": {
+              "initial": "390",
+              "trend_field": "행정",
+              "growth_multiplier": "3.919246031746031746031746031746031746032",
+              "value": "416.1421695928389395684786610719448488961"
+            },
+            "왕권": {
+              "initial": "120",
+              "trend_field": "행정",
+              "growth_multiplier": "3.919246031746031746031746031746031746032",
+              "value": "128.0437444901042890979934341759830304296"
+            }
+          },
+          "base": "230.8341431307403354672702493197341680098"
+        },
+        "workload_duration": {
+          "version": "era-workload-v1",
+          "phase": "start",
+          "fixed_quarter": 19,
+          "reference": "230.8341431307403354672702493197341680098",
+          "current_base": "258.0646081451808878842867370973860603363",
+          "ratio": "0.8944819856928178488849082628505903798374",
+          "original": {
+            "min": 2,
+            "base": 2,
+            "max": 2
+          },
+          "converted": {
+            "min": 2,
+            "base": 2,
+            "max": 2
+          }
+        },
+        "disclosure": {
+          "participant_count": 1,
+          "rows": [
+            {
+              "grade": "초실패",
+              "growth": [
+                "조선 한성 행정 −0.47~−0.41%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "대실패",
+              "growth": [
+                "조선 한성 행정 −0.47~−0.41%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "실패",
+              "growth": [
+                "조선 한성 행정 0.00%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "성공",
+              "growth": [
+                "조선 한성 행정 0.00%p"
+              ],
+              "direct": [
+                "부정 역량 구성 해소: q18-slot-3-event:component (성공 이상에만 제거·과거 판정 유지; 내무부가 질의 취합·정정 통지·수령 확인을 담당)"
+              ],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "0.00",
+              "duration": 2
+            },
+            {
+              "grade": "대성공",
+              "growth": [
+                "조선 한성 행정 +0.41~+0.47%p"
+              ],
+              "direct": [
+                "부정 역량 구성 해소: q18-slot-3-event:component (성공 이상에만 제거·과거 판정 유지; 내무부가 질의 취합·정정 통지·수령 확인을 담당)"
+              ],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "0.00",
+              "duration": 2
+            },
+            {
+              "grade": "초성공",
+              "growth": [
+                "조선 한성 행정 +0.41~+0.47%p"
+              ],
+              "direct": [
+                "부정 역량 구성 해소: q18-slot-3-event:component (성공 이상에만 제거·과거 판정 유지; 내무부가 질의 취합·정정 통지·수령 확인을 담당)"
+              ],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "0.00",
+              "duration": 2
+            }
+          ],
+          "burden_reason": "기존 담당자와 통상 경비 사용 · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+          "targets": [
+            "조선 한성 행정 (중앙 내무부의 왕명 질의·정정 실무 개선)"
+          ]
+        },
+        "requirement_value": 0.4054651081081644,
+        "relative_power": {
+          "base": 258.0646081451808,
+          "national_scores": {
+            "행정": 412.2559493377244,
+            "왕권": 161.54367713579924
+          },
+          "expert": 5.0,
+          "political": 3.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.2362756672925006,
+          "development_log2": 0.1608756672925007,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "왕권"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "왕권": 120.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "왕권": 120.0
+            },
+            "national_bonus": 5,
+            "log2_relative": 0.0
+          }
+        },
+        "relative_forecast": {
+          "version": "integrated-v2",
+          "advantage": 1.3243105591843363,
+          "distribution_kind": "nonopposed",
+          "ours": {
+            "base": 258.0646081451808,
+            "national_scores": {
+              "행정": 412.2559493377244,
+              "왕권": 161.54367713579924
+            },
+            "expert": 5.0,
+            "political": 3.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": 1.2362756672925006,
+            "development_log2": 0.1608756672925007,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "행정",
+                "왕권"
+              ],
+              "initial_scores": {
+                "행정": 390.0,
+                "왕권": 120.0
+              },
+              "initial_national_scores": {
+                "행정": 390.0,
+                "왕권": 120.0
+              },
+              "national_bonus": 5,
+              "log2_relative": 0.0
+            }
+          },
+          "opponent": null,
+          "requirement": 0.4054651081081644,
+          "probabilities": {
+            "초실패": 0,
+            "대실패": 0,
+            "실패": 0.21010202272554715,
+            "성공": 0.4,
+            "대성공": 0.38989797727445286,
+            "초성공": 0
+          }
+        },
+        "reward_duration": 2
+      },
+      "reporter_id": "person-01-interior-minister-2",
+      "started": 19,
+      "due": 21,
+      "status": "active",
+      "paid": "0.00",
+      "duration": 2,
+      "completion_dc": 0,
+      "completion_bonus": {
+        "parts": {
+          "내무행정 역량": 1,
+          "주민협의 역량": 2,
+          "교육·인력양성 역량": 2
+        },
+        "excluded": [],
+        "total": 5,
+        "source_field_id": 102,
+        "applied_capacity_field_ids": [
+          102,
+          106,
+          118
+        ],
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "rule": "start-capacities"
+      },
+      "start_grade": "성공",
+      "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+      "relative_rule": {
+        "version": "integrated-v2",
+        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+        "draw_sides": 9007199254740992,
+        "national_floor": 1,
+        "anchor_quarter": 0,
+        "national_reference": 7,
+        "support_reference": 3,
+        "support_knee": 5,
+        "coefficients": {
+          "initial_national": 0.5638,
+          "relative_development": 1.0,
+          "expert": 0.4406,
+          "support": 0.474,
+          "royal": 0.4345,
+          "budget": 0.553,
+          "nonopposed_intercept": 0.4935,
+          "opposed_contrast": 0.6958,
+          "opposed_difficulty": 0.7268,
+          "opposed_tie": 0.20067069546215124,
+          "roleplay": 0.5077,
+          "completion_expert": 0.2,
+          "agreed_start_royal": 0.2
+        },
+        "difficulty": {
+          "매우쉬움": {
+            "nonopposed": -1.3862943611198906,
+            "opposed": -0.7,
+            "completion": -0.8472978603872037,
+            "reward": "0.60"
+          },
+          "쉬움": {
+            "nonopposed": -0.4054651081081644,
+            "opposed": -0.35,
+            "completion": -0.4054651081081644,
+            "reward": "0.80"
+          },
+          "보통": {
+            "nonopposed": 0.4054651081081644,
+            "opposed": 0,
+            "completion": 0,
+            "reward": "1.00"
+          },
+          "다소어려움": {
+            "nonopposed": 0.8472978603872037,
+            "opposed": 0.35,
+            "completion": 0.4054651081081644,
+            "reward": "1.15"
+          },
+          "어려움": {
+            "nonopposed": 1.3862943611198906,
+            "opposed": 0.7,
+            "completion": 0.8472978603872037,
+            "reward": "1.30"
+          },
+          "매우어려움": {
+            "nonopposed": 2.1972245773362196,
+            "opposed": 1.05,
+            "completion": 1.3862943611198906,
+            "reward": "1.50"
+          },
+          "극한": {
+            "nonopposed": 2.9444389791664403,
+            "opposed": 1.4,
+            "completion": 2.1972245773362196,
+            "reward": "1.75"
+          }
+        },
+        "calibration": {
+          "historical_cases": 63,
+          "success_mae_pp": 2.77581,
+          "success_max_error_pp": 5.20336,
+          "held_out": false
+        },
+        "completion_conditions": false
+      }
     }
   },
   "events": {
@@ -4660,7 +5179,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q19-slot-1-event-1"
+            "policy_id": "q19-slot-1-event-1",
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "q19-slot-1-event-choice-1-capacity-102",
+                "applies": true,
+                "reason": "관의 수리 발주와 작업장별 담당·인계 범위를 기존 내무 집행 절차에 맞게 연결한다."
+              },
+              {
+                "field_id": 118,
+                "request_id": "q19-slot-1-event-choice-1-capacity-118",
+                "applies": true,
+                "reason": "작업장의 수주·여력과 납기 사정을 듣고 공정 분담과 자재 사용을 협의한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -4814,11 +5347,11 @@
               "산업": 26.01510025,
               "기술": 20.8120802
             },
-            "expert": 2.0,
+            "expert": 5.0,
             "political": 3.0,
             "royal": 0.0,
             "budget": 0.0,
-            "advantage": -0.302705000007232,
+            "advantage": 1.0190949999927679,
             "development_log2": -0.05630500000723204,
             "initial_anchor": {
               "quarter": 0,
@@ -4842,7 +5375,7 @@
           },
           "relative_forecast": {
             "version": "integrated-v2",
-            "advantage": -0.21467010811539639,
+            "advantage": 1.1071298918846035,
             "distribution_kind": "nonopposed",
             "ours": {
               "base": 23.268613040188708,
@@ -4850,11 +5383,11 @@
                 "산업": 26.01510025,
                 "기술": 20.8120802
               },
-              "expert": 2.0,
+              "expert": 5.0,
               "political": 3.0,
               "royal": 0.0,
               "budget": 0.0,
-              "advantage": -0.302705000007232,
+              "advantage": 1.0190949999927679,
               "development_log2": -0.05630500000723204,
               "initial_anchor": {
                 "quarter": 0,
@@ -4880,13 +5413,14 @@
             "requirement": 0.4054651081081644,
             "probabilities": {
               "초실패": 0,
-              "대실패": 0.25346237452400455,
-              "실패": 0.30000000000000004,
+              "대실패": 0,
+              "실패": 0.24840635254593502,
               "성공": 0.3999999999999999,
-              "대성공": 0.04653762547599549,
+              "대성공": 0.3515936474540651,
               "초성공": 0
             }
-          }
+          },
+          "player_execution_instructions": "평: 1 왕권보정 내무행정역량 주민협의역량으로 협의."
         },
         {
           "number": 2,
@@ -5598,7 +6132,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 19,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -5608,10 +6142,12 @@
             "조선 산업": 3,
             "조선 기술": 2,
             "왕권파": 3,
-            "공업·기술 역량": 2
+            "공업·기술 역량": 2,
+            "내무행정 역량": 1,
+            "주민협의 역량": 2
           },
           "excluded": [],
-          "total": 10,
+          "total": 13,
           "source_field_id": 137,
           "automatic_modifier_ids": [
             "facility:평안도대공방",
@@ -5622,6 +6158,8 @@
             "facility:한성대공방"
           ],
           "applied_capacity_field_ids": [
+            102,
+            118,
             137
           ]
         },
@@ -5911,7 +6449,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "db112acb9d14775140dae73de3e51922005c1124398e4724f1aa64ebafd84832"
+      "disclosure_hash": "c7ee5a8302fb4f39ce91b60c2a4121268b2965901d5218fedf100cd14e5f1e8a"
     },
     "q19-slot-2-event": {
       "id": "q19-slot-2-event",
@@ -6505,7 +7043,27 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q19-slot-2-event-3"
+            "policy_id": "q19-slot-2-event-3",
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "q19-slot-2-event-choice-3-capacity-102",
+                "applies": true,
+                "reason": "관청 구매·수령 책임과 공급자에게 알릴 청구 귀속을 행정 집행 절차에 맞춰 명확히 한다."
+              },
+              {
+                "field_id": 119,
+                "request_id": "q19-slot-2-event-choice-3-capacity-119",
+                "applies": true,
+                "reason": "품목·총량·납품·대금 귀속의 거래 약정을 상공업 실무에 맞춰 구체화한다."
+              },
+              {
+                "field_id": 118,
+                "request_id": "q19-slot-2-event-choice-3-capacity-118",
+                "applies": true,
+                "reason": "관청과 공급자의 기한·수량·수령 사정을 들어 약정을 협의한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -6659,11 +7217,11 @@
               "상업": 31.2181203,
               "행정": 36.42114035
             },
-            "expert": 0.0,
+            "expert": 4.0,
             "political": 3.0,
             "royal": 0.0,
             "budget": 0.0,
-            "advantage": 0.5285578447638007,
+            "advantage": 2.290957844763801,
             "development_log2": -0.035242155236199224,
             "initial_anchor": {
               "quarter": 0,
@@ -6687,7 +7245,7 @@
           },
           "relative_forecast": {
             "version": "integrated-v2",
-            "advantage": 0.2861254376644798,
+            "advantage": 1.51240335766448,
             "distribution_kind": "opposed",
             "ours": {
               "base": 33.7194237926671,
@@ -6695,11 +7253,11 @@
                 "상업": 31.2181203,
                 "행정": 36.42114035
               },
-              "expert": 0.0,
+              "expert": 4.0,
               "political": 3.0,
               "royal": 0.0,
               "budget": 0.0,
-              "advantage": 0.5285578447638007,
+              "advantage": 2.290957844763801,
               "development_log2": -0.035242155236199224,
               "initial_anchor": {
                 "quarter": 0,
@@ -6755,14 +7313,15 @@
             },
             "requirement": 0,
             "probabilities": {
-              "초실패": 0.025322819459677355,
-              "대실패": 0.17064563891935472,
-              "실패": 0.23298422918951603,
-              "성공": 0.3446771805403227,
-              "대성공": 0.18935436108064518,
-              "초성공": 0.03701577081048402
+              "초실패": 0,
+              "대실패": 0.045291444380319595,
+              "실패": 0.13529144438031962,
+              "성공": 0.32038859250709284,
+              "대성공": 0.3196114074929072,
+              "초성공": 0.17941711123936077
             }
-          }
+          },
+          "player_execution_instructions": "함: 3 내무행정역량으로 통상·상공업역량 약정 명확화. 주민협의역량으로 협의"
         }
       ],
       "type": "policy_competition",
@@ -6880,7 +7439,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 19,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -6926,14 +7485,20 @@
             "조선 상업": 4,
             "조선 행정": 5,
             "왕권파": 3,
-            "장시·소상공업 역량": 0
+            "장시·소상공업 역량": 0,
+            "내무행정 역량": 1,
+            "통상·상공업 역량": 1,
+            "주민협의 역량": 2
           },
           "excluded": [],
-          "total": 12,
+          "total": 16,
           "source_field_id": 135,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
+            102,
+            118,
+            119,
             135
           ]
         }
@@ -7183,7 +7748,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "4d271d4d3cd9b0490b335275e77423a43737249f20c0a973b008ddcfcea78efd"
+      "disclosure_hash": "39c63c1b6401318488ca40a0b036d7fc63025d93faa765b31328c80a83de97e9"
     },
     "q19-slot-3-event": {
       "id": "q19-slot-3-event",
@@ -7225,7 +7790,15 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q19-slot-3-event-1"
+            "policy_id": "q19-slot-3-event-1",
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "q19-slot-3-event-choice-1-capacity-102",
+                "applies": true,
+                "reason": "각 부의 처분 시한과 지방 회답 기한을 취합하고 국왕 재가 뒤 소관 대신에게 전달하는 행정 경로를 지원한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -7374,17 +7947,17 @@
           },
           "requirement_value": 0.4054651081081644,
           "relative_power": {
-            "base": 258.0646081451808,
+            "base": 264.526042210199,
             "national_scores": {
-              "왕권": 161.54367713579924,
+              "왕권": 169.73442619761568,
               "행정": 412.2559493377244
             },
-            "expert": 2.0,
+            "expert": 3.0,
             "political": 3.0,
             "royal": 0.0,
             "budget": 0.0,
-            "advantage": -0.08552433270749926,
-            "development_log2": 0.1608756672925007,
+            "advantage": 0.39075312897381775,
+            "development_log2": 0.1965531289738176,
             "initial_anchor": {
               "quarter": 0,
               "country": "조선",
@@ -7407,20 +7980,20 @@
           },
           "relative_forecast": {
             "version": "integrated-v2",
-            "advantage": 0.0025105591843363473,
+            "advantage": 0.4787880208656534,
             "distribution_kind": "nonopposed",
             "ours": {
-              "base": 258.0646081451808,
+              "base": 264.526042210199,
               "national_scores": {
-                "왕권": 161.54367713579924,
+                "왕권": 169.73442619761568,
                 "행정": 412.2559493377244
               },
-              "expert": 2.0,
+              "expert": 3.0,
               "political": 3.0,
               "royal": 0.0,
               "budget": 0.0,
-              "advantage": -0.08552433270749926,
-              "development_log2": 0.1608756672925007,
+              "advantage": 0.39075312897381775,
+              "development_log2": 0.1965531289738176,
               "initial_anchor": {
                 "quarter": 0,
                 "country": "조선",
@@ -7445,13 +8018,14 @@
             "requirement": 0.4054651081081644,
             "probabilities": {
               "초실패": 0,
-              "대실패": 0.1993723605335787,
+              "대실패": 0.08253835726702645,
               "실패": 0.3,
               "성공": 0.40000000000000013,
-              "대성공": 0.10062763946642117,
+              "대성공": 0.21746164273297341,
               "초성공": 0
             }
-          }
+          },
+          "player_execution_instructions": "중1: 1 내무행정역량."
         },
         {
           "number": 2,
@@ -8149,7 +8723,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 19,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -8159,10 +8733,11 @@
             "조선 왕권": 2,
             "조선 행정": 5,
             "왕권파": 3,
-            "궁정·의례·왕실사무 역량": 2
+            "궁정·의례·왕실사무 역량": 2,
+            "내무행정 역량": 1
           },
           "excluded": [],
-          "total": 12,
+          "total": 13,
           "source_field_id": 109,
           "automatic_modifier_ids": [
             "1837q4-event-4:component",
@@ -8173,6 +8748,7 @@
             "q18-slot-4-event:component"
           ],
           "applied_capacity_field_ids": [
+            102,
             109
           ]
         },
@@ -8460,7 +9036,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "3eef40ae09622c2212f5c77771ff288bcf1aa8fbaced4eaf9a4e61c543d856df"
+      "disclosure_hash": "75cf4e008c5937b12548ca4a0f9654429988c91b843a3a7edbfddc4855e03afa"
     },
     "q19-slot-4-event": {
       "id": "q19-slot-4-event",
@@ -8794,7 +9370,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q19-slot-4-event-2"
+            "policy_id": "q19-slot-4-event-2",
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "q19-slot-4-event-choice-2-capacity-102",
+                "applies": true,
+                "reason": "청나라 공문에 대한 국내 관청의 사실 확인·회답 자료 작성·공동 서명 책임을 조정하여 인계를 집행한다."
+              },
+              {
+                "field_id": 106,
+                "request_id": "q19-slot-4-event-choice-2-capacity-106",
+                "applies": true,
+                "reason": "담당자들에게 확인 범위에 한정한 서명·인계·보고 요령을 교육한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -8956,11 +9546,11 @@
               "행정": 412.2559493377244,
               "외교": 166.65118675
             },
-            "expert": 1.0,
+            "expert": 4.0,
             "political": 3.0,
             "royal": 0.0,
             "budget": 0.0,
-            "advantage": -0.15996499360227623,
+            "advantage": 1.1618350063977236,
             "development_log2": -0.03676499360227625,
             "initial_anchor": {
               "quarter": 0,
@@ -8984,7 +9574,7 @@
           },
           "relative_forecast": {
             "version": "integrated-v2",
-            "advantage": 0.4554443636115654,
+            "advantage": 1.3751528036115652,
             "distribution_kind": "opposed",
             "ours": {
               "base": 262.1124628892712,
@@ -8992,11 +9582,11 @@
                 "행정": 412.2559493377244,
                 "외교": 166.65118675
               },
-              "expert": 1.0,
+              "expert": 4.0,
               "political": 3.0,
               "royal": 0.0,
               "budget": 0.0,
-              "advantage": -0.15996499360227623,
+              "advantage": 1.1618350063977236,
               "development_log2": -0.03676499360227625,
               "initial_anchor": {
                 "quarter": 0,
@@ -9052,14 +9642,15 @@
             },
             "requirement": 0,
             "probabilities": {
-              "초실패": 0.016237133837373355,
-              "대실패": 0.15247426767474673,
-              "실패": 0.21935570075606006,
-              "성공": 0.3537628661626266,
-              "대성공": 0.2075257323252534,
-              "초성공": 0.05064429924393987
+              "초실패": 0,
+              "대실패": 0.05589430453314512,
+              "실패": 0.14589430453314514,
+              "성공": 0.33452573937752683,
+              "대성공": 0.3054742606224732,
+              "초성공": 0.15821139093370973
             }
-          }
+          },
+          "player_execution_instructions": "중2: 2 내무행정역량. 교육·인력양성으로 담당자 교육."
         },
         {
           "number": 3,
@@ -9503,7 +10094,7 @@
         }
       ],
       "quarter": 19,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -9529,10 +10120,12 @@
             "조선 행정": 5,
             "조선 외교": 2,
             "안동김씨파": 3,
-            "청나라교섭 역량": 1
+            "청나라교섭 역량": 1,
+            "내무행정 역량": 1,
+            "교육·인력양성 역량": 2
           },
           "excluded": [],
-          "total": 11,
+          "total": 14,
           "source_field_id": 126,
           "automatic_modifier_ids": [
             "joseon1836-modifier-07"
@@ -9541,6 +10134,8 @@
             "joseon1836-modifier-07"
           ],
           "applied_capacity_field_ids": [
+            102,
+            106,
             126
           ]
         },
@@ -9773,7 +10368,775 @@
           "외국중앙성장률.json"
         ]
       },
-      "disclosure_hash": "7c1461e460d36f0837d79977a2c43bdf95c0f3352bed167482c64d11eea3304d"
+      "disclosure_hash": "324a0b0bd04b85d9b11de118331566f9571c28a55d4c00cd3bb5efa40bc79479"
+    },
+    "royal-order-confusion-remedy-accountability": {
+      "id": "royal-order-confusion-remedy-accountability",
+      "slot_id": "q19-special-royal-order-confusion-remedy-accountability",
+      "type": "policy_competition",
+      "type_reason": "왕명 전달과 집행 절차를 바로잡고 확인된 사실에 따라 책임을 심의할 정책 구성의 문제다. 특정 인물이나 파벌의 방해를 전제하지 않으므로 정책경쟁형 자유행동으로 둔다. 기존 혼선의 해소는 지속되는 전달·해석·정정 체계를 갖추는 목표로 검토하며, 이 초안의 공개만으로 해소나 문책을 확정하지 않는다.",
+      "stakeholder_review": [
+        {
+          "actor": "최은재 감사원장·감사원",
+          "interest": "집행 경위와 직무 책임을 근거에 따라 밝히는 감사의 신뢰",
+          "demand": "기안·승인·설명·전달·현장 집행 기록과 관계자 소명 확보",
+          "action": "문서와 진술을 대조하여 결정 권한과 실제 행위를 구분하고 시정·책임 심의의 근거를 제출한다."
+        },
+        {
+          "actor": "이명서 문화예술위원장과 원안 기안 담당",
+          "interest": "왕명 공표와 지방 관행 정리에 관한 제안 의도의 정확한 확인",
+          "demand": "원안과 재가본의 차이 및 설명 책임을 함께 검토",
+          "action": "제안 취지와 작성·수정 경위를 밝히고, 실제 담당한 범위에 대해 소명한다."
+        },
+        {
+          "actor": "궁정 지원·재가 전달 담당",
+          "interest": "왕명과 궁정 지원의 권한·범위가 정확히 전달되는 것",
+          "demand": "추가 지원의 지시 내용과 전달 경로 확인",
+          "action": "재가와 지원 전달 기록을 제공하고 모호한 지시·설명이 있었다면 정정 기준 마련에 참여한다."
+        },
+        {
+          "actor": "중앙 집행 관청·지방 집행 담당",
+          "interest": "일관된 집행 기준과 권한에 맞는 책임 부담",
+          "demand": "수령한 지시와 현장 판단 사정의 반영 및 질의·정정 창구 마련",
+          "action": "지시 수령부터 현장 집행까지의 경위와 어려움을 설명하고 수정된 기준의 적용 가능성을 검토한다."
+        },
+        {
+          "actor": "왕명 공표와 지방 관행 정리의 영향을 받는 주민·지역 관계자",
+          "interest": "왕명의 뜻과 실제 적용을 예측하고 잘못된 집행을 바로잡을 수 있는 것",
+          "demand": "이해할 수 있는 기준 공표와 현장 이견 전달 경로",
+          "action": "전달받은 내용과 실제 집행의 차이를 알리고 시정안의 현장 영향을 설명한다."
+        }
+      ],
+      "free_action": true,
+      "free_action_version": 2,
+      "field_ids": [
+        102,
+        141,
+        109
+      ],
+      "reporter_id": "person-01-interior-minister-2",
+      "title": "자유행동 · 왕명 설명 기준 통일과 지방 정정 시행",
+      "speech": "전하, 내무부가 관계 관청과 왕명의 설명 기준을 맞추고 지방의 질의와 정정 회답을 모아 혼선을 바로잡겠사옵니다.",
+      "difficulty": "보통",
+      "result_speech": {
+        "초실패": "전하, 왕명 설명과 지방 정정을 준비한 결과를 아뢰옵니다.",
+        "대실패": "전하, 왕명 설명과 지방 정정을 준비한 결과를 아뢰옵니다.",
+        "실패": "전하, 왕명 설명과 지방 정정을 준비한 결과를 아뢰옵니다.",
+        "성공": "전하, 왕명 설명과 지방 정정을 준비한 결과를 아뢰옵니다.",
+        "대성공": "전하, 왕명 설명과 지방 정정을 준비한 결과를 아뢰옵니다.",
+        "초성공": "전하, 왕명 설명과 지방 정정을 준비한 결과를 아뢰옵니다."
+      },
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-01-interior-minister-2",
+          "title": "왕명 설명 기준 통일과 지방 정정 시행",
+          "speech": "전하, 내무부가 관계 관청과 왕명의 설명 기준을 맞추고 지방의 질의와 정정 회답을 모아 혼선을 바로잡겠사옵니다.",
+          "expected_effect": "사업 완료 시 왕명 전달의 뜻과 책임 혼선 부정치 제거",
+          "effect_review": {
+            "primary": "negative_removal",
+            "direct_result": "이번 왕명의 설명·질의·정정 체계를 연결하여 혼선을 시정",
+            "reason": "내무부가 질의 취합·정정 통지·수령 확인을 담당",
+            "nonduplication": "전국 의례 개편이나 자동 처벌을 포함하지 않음",
+            "version": 1
+          },
+          "policy_id": "royal-order-confusion-remedy-accountability-remedy",
+          "mode": "project",
+          "cash_cost": "0.00",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 담당자와 통상 경비 사용",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "왕권"
+            ],
+            "policy_id": "royal-order-confusion-remedy-accountability-remedy",
+            "capacity_reviews": [
+              {
+                "field_id": 118,
+                "request_id": "royal-order-confusion-remedy-accountability-capacity-118",
+                "applies": true,
+                "reason": "지방의 질의 조정"
+              },
+              {
+                "field_id": 106,
+                "request_id": "royal-order-confusion-remedy-accountability-capacity-106",
+                "applies": true,
+                "reason": "왕명 설명·정정 담당자 교육"
+              }
+            ]
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "node_id": "joseon-node-01",
+              "scope": "node",
+              "score": "행정",
+              "reason": "중앙 내무부의 왕명 질의·정정 실무 개선"
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "none",
+            "대실패": "none",
+            "실패": "none",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 102,
+            "success_name": "왕명 설명·정정 실무 정착",
+            "failure_name": "왕명 설명·정정 준비 혼선",
+            "condition": "왕명 설명·질의·정정 실무"
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "기존 관로로 여러 담당자의 해석·질의·정정을 조정"
+          },
+          "response": {
+            "action": "공통 뜻과 허용 설명을 구분하고 지방 질의에 통일 회답 및 정정 통지",
+            "burden": "기존 담당자의 문안 협의와 수령 확인",
+            "observable_result": "설명 기준과 정정 회답의 일치"
+          },
+          "outcome_profile": {
+            "type": "negative_removal",
+            "version": 1,
+            "target": "q18-slot-3-event:component"
+          },
+          "project_spec": {
+            "project_type": "objective",
+            "cash": {
+              "min": "0.00",
+              "base": "0.00",
+              "max": "0.00"
+            },
+            "duration": {
+              "min": 2,
+              "base": 2,
+              "max": 2
+            },
+            "completion_dc": 0,
+            "completion_level": "보통",
+            "completion_reason": "설명·질의·정정 절차를 실제로 이어 운영",
+            "completion_field_ids": [
+              102
+            ],
+            "result_speech": {
+              "초실패": "전하, 왕명 설명 기준과 지방 정정 시행 결과를 아뢰옵니다.",
+              "대실패": "전하, 왕명 설명 기준과 지방 정정 시행 결과를 아뢰옵니다.",
+              "실패": "전하, 왕명 설명 기준과 지방 정정 시행 결과를 아뢰옵니다.",
+              "성공": "전하, 왕명 설명 기준과 지방 정정 시행 결과를 아뢰옵니다.",
+              "대성공": "전하, 왕명 설명 기준과 지방 정정 시행 결과를 아뢰옵니다.",
+              "초성공": "전하, 왕명 설명 기준과 지방 정정 시행 결과를 아뢰옵니다."
+            },
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "q18-slot-3-event:component",
+                  "delta": 0,
+                  "reason": "내무부가 질의 취합·정정 통지·수령 확인을 담당"
+                }
+              ],
+              "대성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "q18-slot-3-event:component",
+                  "delta": 0,
+                  "reason": "내무부가 질의 취합·정정 통지·수령 확인을 담당"
+                }
+              ],
+              "초성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "q18-slot-3-event:component",
+                  "delta": 0,
+                  "reason": "내무부가 질의 취합·정정 통지·수령 확인을 담당"
+                }
+              ]
+            },
+            "negative_removal_reward_version": 1,
+            "completion_requirement": 0
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "outcome_profile_version": 1,
+          "effect_selection_version": 1,
+          "economy_multiplier": "1.00",
+          "base_cash_cost": 0,
+          "task_reward": {
+            "version": 2,
+            "difficulty": "보통",
+            "multiplier": "1.00"
+          },
+          "workload_reference": {
+            "version": "era-workload-v1",
+            "quarter": 19,
+            "node_id": null,
+            "fields": {
+              "행정": {
+                "initial": "390",
+                "trend_field": "행정",
+                "growth_multiplier": "3.919246031746031746031746031746031746032",
+                "value": "416.1421695928389395684786610719448488961"
+              },
+              "왕권": {
+                "initial": "120",
+                "trend_field": "행정",
+                "growth_multiplier": "3.919246031746031746031746031746031746032",
+                "value": "128.0437444901042890979934341759830304296"
+              }
+            },
+            "base": "230.8341431307403354672702493197341680098"
+          },
+          "workload_duration": {
+            "version": "era-workload-v1",
+            "phase": "preview",
+            "fixed_quarter": 19,
+            "reference": "230.8341431307403354672702493197341680098",
+            "current_base": "258.0646081451808878842867370973860603363",
+            "ratio": "0.8944819856928178488849082628505903798374",
+            "original": {
+              "min": 2,
+              "base": 2,
+              "max": 2
+            },
+            "converted": {
+              "min": 2,
+              "base": 2,
+              "max": 2
+            }
+          },
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [
+                  "조선 한성 행정 −0.47~−0.41%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [
+                  "조선 한성 행정 −0.47~−0.41%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [
+                  "조선 한성 행정 0.00%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [
+                  "조선 한성 행정 0.00%p"
+                ],
+                "direct": [
+                  "부정 역량 구성 해소: q18-slot-3-event:component (성공 이상에만 제거·과거 판정 유지; 내무부가 질의 취합·정정 통지·수령 확인을 담당)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 2
+              },
+              {
+                "grade": "대성공",
+                "growth": [
+                  "조선 한성 행정 +0.41~+0.47%p"
+                ],
+                "direct": [
+                  "부정 역량 구성 해소: q18-slot-3-event:component (성공 이상에만 제거·과거 판정 유지; 내무부가 질의 취합·정정 통지·수령 확인을 담당)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 2
+              },
+              {
+                "grade": "초성공",
+                "growth": [
+                  "조선 한성 행정 +0.41~+0.47%p"
+                ],
+                "direct": [
+                  "부정 역량 구성 해소: q18-slot-3-event:component (성공 이상에만 제거·과거 판정 유지; 내무부가 질의 취합·정정 통지·수령 확인을 담당)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 2
+              }
+            ],
+            "burden_reason": "기존 담당자와 통상 경비 사용 · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": [
+              "조선 한성 행정 (중앙 내무부의 왕명 질의·정정 실무 개선)"
+            ]
+          },
+          "requirement_value": 0.4054651081081644,
+          "relative_power": {
+            "base": 258.0646081451808,
+            "national_scores": {
+              "행정": 412.2559493377244,
+              "왕권": 161.54367713579924
+            },
+            "expert": 5.0,
+            "political": 3.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": 1.2362756672925006,
+            "development_log2": 0.1608756672925007,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "행정",
+                "왕권"
+              ],
+              "initial_scores": {
+                "행정": 390.0,
+                "왕권": 120.0
+              },
+              "initial_national_scores": {
+                "행정": 390.0,
+                "왕권": 120.0
+              },
+              "national_bonus": 5,
+              "log2_relative": 0.0
+            }
+          },
+          "relative_forecast": {
+            "version": "integrated-v2",
+            "advantage": 1.3243105591843363,
+            "distribution_kind": "nonopposed",
+            "ours": {
+              "base": 258.0646081451808,
+              "national_scores": {
+                "행정": 412.2559493377244,
+                "왕권": 161.54367713579924
+              },
+              "expert": 5.0,
+              "political": 3.0,
+              "royal": 0.0,
+              "budget": 0.0,
+              "advantage": 1.2362756672925006,
+              "development_log2": 0.1608756672925007,
+              "initial_anchor": {
+                "quarter": 0,
+                "country": "조선",
+                "node_id": null,
+                "fields": [
+                  "행정",
+                  "왕권"
+                ],
+                "initial_scores": {
+                  "행정": 390.0,
+                  "왕권": 120.0
+                },
+                "initial_national_scores": {
+                  "행정": 390.0,
+                  "왕권": 120.0
+                },
+                "national_bonus": 5,
+                "log2_relative": 0.0
+              }
+            },
+            "opponent": null,
+            "requirement": 0.4054651081081644,
+            "probabilities": {
+              "초실패": 0,
+              "대실패": 0,
+              "실패": 0.21010202272554715,
+              "성공": 0.4,
+              "대성공": 0.38989797727445286,
+              "초성공": 0
+            }
+          }
+        }
+      ],
+      "situation": {
+        "problem": "왕명 설명과 지방 정정의 혼선",
+        "context_basis": "사용자가 제공한 역할극 합의",
+        "fact_status": "민서하의 사전 보고 묵살 근거는 확인되지 않음",
+        "stakes": "이번 왕명의 뜻과 책임 혼선 시정",
+        "stakeholders": [
+          {
+            "actor": "최은재 감사원장·감사원",
+            "interest": "집행 경위와 직무 책임을 근거에 따라 밝히는 감사의 신뢰",
+            "demand": "기안·승인·설명·전달·현장 집행 기록과 관계자 소명 확보",
+            "action": "문서와 진술을 대조하여 결정 권한과 실제 행위를 구분하고 시정·책임 심의의 근거를 제출한다."
+          },
+          {
+            "actor": "이명서 문화예술위원장과 원안 기안 담당",
+            "interest": "왕명 공표와 지방 관행 정리에 관한 제안 의도의 정확한 확인",
+            "demand": "원안과 재가본의 차이 및 설명 책임을 함께 검토",
+            "action": "제안 취지와 작성·수정 경위를 밝히고, 실제 담당한 범위에 대해 소명한다."
+          },
+          {
+            "actor": "궁정 지원·재가 전달 담당",
+            "interest": "왕명과 궁정 지원의 권한·범위가 정확히 전달되는 것",
+            "demand": "추가 지원의 지시 내용과 전달 경로 확인",
+            "action": "재가와 지원 전달 기록을 제공하고 모호한 지시·설명이 있었다면 정정 기준 마련에 참여한다."
+          },
+          {
+            "actor": "중앙 집행 관청·지방 집행 담당",
+            "interest": "일관된 집행 기준과 권한에 맞는 책임 부담",
+            "demand": "수령한 지시와 현장 판단 사정의 반영 및 질의·정정 창구 마련",
+            "action": "지시 수령부터 현장 집행까지의 경위와 어려움을 설명하고 수정된 기준의 적용 가능성을 검토한다."
+          },
+          {
+            "actor": "왕명 공표와 지방 관행 정리의 영향을 받는 주민·지역 관계자",
+            "interest": "왕명의 뜻과 실제 적용을 예측하고 잘못된 집행을 바로잡을 수 있는 것",
+            "demand": "이해할 수 있는 기준 공표와 현장 이견 전달 경로",
+            "action": "전달받은 내용과 실제 집행의 차이를 알리고 시정안의 현장 영향을 설명한다."
+          }
+        ]
+      },
+      "situation_hash": "86bb7639b958936a6ee2e25f032ee67795e2ab179da7cc508753f59a67cdc6e2",
+      "free_action_origin": {
+        "type": "policy_competition",
+        "opponent": null
+      },
+      "effect_selection_version": 1,
+      "numbered_policy": {
+        "version": 1,
+        "nonopposed_dc": {
+          "매우쉬움": 13,
+          "쉬움": 15,
+          "보통": 17,
+          "다소어려움": 18,
+          "어려움": 19,
+          "매우어려움": 20,
+          "극한": 21
+        },
+        "selection": "1번 비대항, 2·3번은 1번과 대항",
+        "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+        "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+        "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
+      },
+      "quarter": 19,
+      "status": "resolved",
+      "type_validation_version": 2,
+      "dialogue_validation_version": 1,
+      "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "조선 행정": 5,
+            "조선 왕권": 2,
+            "안동김씨파": 3,
+            "내무행정 역량": 1,
+            "주민협의 역량": 2,
+            "교육·인력양성 역량": 2
+          },
+          "excluded": [],
+          "total": 15,
+          "source_field_id": 102,
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-01"
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-01"
+          ],
+          "applied_capacity_field_ids": [
+            102,
+            106,
+            118
+          ]
+        }
+      },
+      "completion_bonuses": {
+        "1": {
+          "parts": {
+            "내무행정 역량": 1,
+            "주민협의 역량": 2,
+            "교육·인력양성 역량": 2
+          },
+          "excluded": [],
+          "total": 5,
+          "source_field_id": 102,
+          "applied_capacity_field_ids": [
+            102,
+            106,
+            118
+          ],
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "start-capacities"
+        }
+      },
+      "baseline_bonus": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 왕권": 2,
+          "안동김씨파": 3,
+          "내무행정 역량": 1
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": 102,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-01"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-01"
+        ],
+        "applied_capacity_field_ids": [
+          102
+        ]
+      },
+      "relative_rule": {
+        "version": "integrated-v2",
+        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+        "draw_sides": 9007199254740992,
+        "national_floor": 1,
+        "anchor_quarter": 0,
+        "national_reference": 7,
+        "support_reference": 3,
+        "support_knee": 5,
+        "coefficients": {
+          "initial_national": 0.5638,
+          "relative_development": 1.0,
+          "expert": 0.4406,
+          "support": 0.474,
+          "royal": 0.4345,
+          "budget": 0.553,
+          "nonopposed_intercept": 0.4935,
+          "opposed_contrast": 0.6958,
+          "opposed_difficulty": 0.7268,
+          "opposed_tie": 0.20067069546215124,
+          "roleplay": 0.5077,
+          "completion_expert": 0.2,
+          "agreed_start_royal": 0.2
+        },
+        "difficulty": {
+          "매우쉬움": {
+            "nonopposed": -1.3862943611198906,
+            "opposed": -0.7,
+            "completion": -0.8472978603872037,
+            "reward": "0.60"
+          },
+          "쉬움": {
+            "nonopposed": -0.4054651081081644,
+            "opposed": -0.35,
+            "completion": -0.4054651081081644,
+            "reward": "0.80"
+          },
+          "보통": {
+            "nonopposed": 0.4054651081081644,
+            "opposed": 0,
+            "completion": 0,
+            "reward": "1.00"
+          },
+          "다소어려움": {
+            "nonopposed": 0.8472978603872037,
+            "opposed": 0.35,
+            "completion": 0.4054651081081644,
+            "reward": "1.15"
+          },
+          "어려움": {
+            "nonopposed": 1.3862943611198906,
+            "opposed": 0.7,
+            "completion": 0.8472978603872037,
+            "reward": "1.30"
+          },
+          "매우어려움": {
+            "nonopposed": 2.1972245773362196,
+            "opposed": 1.05,
+            "completion": 1.3862943611198906,
+            "reward": "1.50"
+          },
+          "극한": {
+            "nonopposed": 2.9444389791664403,
+            "opposed": 1.4,
+            "completion": 2.1972245773362196,
+            "reward": "1.75"
+          }
+        },
+        "calibration": {
+          "historical_cases": 63,
+          "success_mae_pp": 2.77581,
+          "success_max_error_pp": 5.20336,
+          "held_out": false
+        },
+        "completion_conditions": false
+      },
+      "relative_node_id": null,
+      "workload_rule": {
+        "version": "era-workload-v1",
+        "activation_quarter": 17,
+        "baseline_year": 1836,
+        "comparison_year": 1936,
+        "quarter_count": 400,
+        "task_normalizer": 30,
+        "minimum_duration": 1,
+        "duration_rounding": "ceiling",
+        "royal_trend_field": "행정",
+        "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+        "after_1936": "deferred-block-new-publication",
+        "median_growth_multipliers": {
+          "교육": "5.539545454545454545454545454545454545455",
+          "교통·통신": "4.218149825540125771072653289743359027424",
+          "기술": "4.634979480164158686730506155950752393981",
+          "농림수산": "2.559202637889688249400479616306954436450",
+          "민심": "4.278301886792452830188679245283018867924",
+          "보건": "7.09883720930232558139534883720930232558",
+          "산업": "5.962459016393442622950819672131147540985",
+          "상업": "3.813293650793650793650793650793650793651",
+          "재정": "3.770696548435608700436489014415141400432",
+          "행정": "3.919246031746031746031746031746031746032",
+          "외교": "5.657142857142857142857142857142857142855",
+          "육군": "5.22727272727272727272727272727272727273",
+          "해군": "5.535714285714285714285714285714285714285"
+        },
+        "comparison_countries": {
+          "교육": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "교통·통신": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "기술": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "농림수산": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "민심": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "보건": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "산업": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "상업": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "재정": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "행정": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "외교": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ],
+          "육군": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ],
+          "해군": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ]
+        },
+        "reference_sources": [
+          "1836거점추정.json",
+          "1836외교군종추정.json",
+          "1836왕권외교추정.json",
+          "외국성장률.json",
+          "외국중앙성장률.json"
+        ]
+      },
+      "relative_baseline_power": {
+        "base": 258.0646081451808,
+        "national_scores": {
+          "행정": 412.2559493377244,
+          "왕권": 161.54367713579924
+        },
+        "expert": 1.0,
+        "political": 3.0,
+        "royal": 0.0,
+        "budget": 0.0,
+        "advantage": -0.5261243327074993,
+        "development_log2": 0.1608756672925007,
+        "initial_anchor": {
+          "quarter": 0,
+          "country": "조선",
+          "node_id": null,
+          "fields": [
+            "행정",
+            "왕권"
+          ],
+          "initial_scores": {
+            "행정": 390.0,
+            "왕권": 120.0
+          },
+          "initial_national_scores": {
+            "행정": 390.0,
+            "왕권": 120.0
+          },
+          "national_bonus": 5,
+          "log2_relative": 0.0
+        }
+      },
+      "disclosure_hash": "3a9e4da75f9889af2d2d7a05a1da9e473e2b4216a2bfe8e342c9eed70f5fe074"
     }
   },
   "schedule": [
@@ -10338,7 +11701,7 @@
       "kind": "special",
       "node_id": null,
       "field_ids": [
-        112,
+        102,
         141,
         109
       ],
@@ -16523,7 +17886,68 @@
     }
   },
   "growth_audit": [],
-  "opportunities": [],
+  "opportunities": [
+    {
+      "opportunity_id": "q19-slot-1-event:immediate",
+      "quarter": 19,
+      "grade": "성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-08",
+          "score": "산업",
+          "reason": "공정 분담과 자재의 안전한 재사용이 실제 생산 유지로 이어지므로 평안 산업 성장에 해당한다."
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q19-slot-2-event:immediate",
+      "quarter": 19,
+      "grade": "초성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "reason": "소규모 공급자의 준비 물량과 거래 책임을 명확히 하여 납품 거래의 불확실성을 낮춘다.",
+          "scope": "node",
+          "node_id": "joseon-node-09",
+          "score": "상업"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q19-slot-3-event:immediate",
+      "quarter": 19,
+      "grade": "성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "reason": "국왕이 공적 보고의 우선순위와 최종 재가를 실제로 통제하는 정무 수행 능력 향상",
+          "scope": "central",
+          "node_id": null,
+          "score": "왕권"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q19-slot-4-event:immediate",
+      "quarter": 19,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "reason": "대청 공문을 다루는 국내 관청의 조정과 회답 보고 능력이 향상된다.",
+          "scope": "central",
+          "node_id": null,
+          "score": "외교"
+        }
+      ]
+    }
+  ],
   "offered_opportunities": [
     {
       "event_id": "q19-slot-1-event",
@@ -16634,9 +18058,90 @@
       "scope": "central",
       "node_id": null,
       "score": "해군"
+    },
+    {
+      "event_id": "royal-order-confusion-remedy-accountability",
+      "choice": 1,
+      "quarter": 19,
+      "country": "조선",
+      "node_id": "joseon-node-01",
+      "scope": "node",
+      "score": "행정",
+      "reason": "중앙 내무부의 왕명 질의·정정 실무 개선"
     }
   ],
-  "selected_opportunities": [],
+  "selected_opportunities": [
+    {
+      "event_id": "royal-order-confusion-remedy-accountability",
+      "quarter": 19,
+      "stage": "start",
+      "targets": [
+        {
+          "country": "조선",
+          "node_id": "joseon-node-01",
+          "scope": "node",
+          "score": "행정",
+          "reason": "중앙 내무부의 왕명 질의·정정 실무 개선"
+        }
+      ]
+    },
+    {
+      "event_id": "q19-slot-1-event",
+      "quarter": 19,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-08",
+          "score": "산업",
+          "reason": "공정 분담과 자재의 안전한 재사용이 실제 생산 유지로 이어지므로 평안 산업 성장에 해당한다."
+        }
+      ]
+    },
+    {
+      "event_id": "q19-slot-2-event",
+      "quarter": 19,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "reason": "소규모 공급자의 준비 물량과 거래 책임을 명확히 하여 납품 거래의 불확실성을 낮춘다.",
+          "scope": "node",
+          "node_id": "joseon-node-09",
+          "score": "상업"
+        }
+      ]
+    },
+    {
+      "event_id": "q19-slot-3-event",
+      "quarter": 19,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "reason": "국왕이 공적 보고의 우선순위와 최종 재가를 실제로 통제하는 정무 수행 능력 향상",
+          "scope": "central",
+          "node_id": null,
+          "score": "왕권"
+        }
+      ]
+    },
+    {
+      "event_id": "q19-slot-4-event",
+      "quarter": 19,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "reason": "대청 공문을 다루는 국내 관청의 조정과 회답 보고 능력이 향상된다.",
+          "scope": "central",
+          "node_id": null,
+          "score": "외교"
+        }
+      ]
+    }
+  ],
   "draws": {
     "1836q1-chungcheong-records:project:completion": {
       "sides": 20,
@@ -16693,6 +18198,30 @@
     "1839q2-special-clan-personnel-joint-opposition:project:completion": {
       "sides": 20,
       "value": 8
+    },
+    "royal-order-confusion-remedy-accountability:relative": {
+      "sides": 9007199254740992,
+      "value": 4159040963535082
+    },
+    "q19-slot-1-event:relative": {
+      "sides": 9007199254740992,
+      "value": 2275093866031172
+    },
+    "q19-slot-2-event:relative": {
+      "sides": 9007199254740992,
+      "value": 7891825842389493
+    },
+    "q19-slot-2-event:faction": {
+      "sides": 3,
+      "value": 2
+    },
+    "q19-slot-3-event:relative": {
+      "sides": 9007199254740992,
+      "value": 6571625375310835
+    },
+    "q19-slot-4-event:relative": {
+      "sides": 9007199254740992,
+      "value": 7313630829935618
     }
   },
   "transactions": [
@@ -16795,6 +18324,71 @@
       "id": "publish:q19-slot-4-event",
       "quarter": 19,
       "revision": 548
+    },
+    {
+      "id": "free-action-scope:royal-order-confusion-remedy-accountability",
+      "quarter": 19,
+      "revision": 549
+    },
+    {
+      "id": "publish:royal-order-confusion-remedy-accountability",
+      "quarter": 19,
+      "revision": 550
+    },
+    {
+      "id": "begin-roleplay-dc:royal-order-confusion-remedy-accountability",
+      "quarter": 19,
+      "revision": 551
+    },
+    {
+      "id": "finalize-roleplay-dc:royal-order-confusion-remedy-accountability",
+      "quarter": 19,
+      "revision": 552
+    },
+    {
+      "id": "resolve:royal-order-confusion-remedy-accountability",
+      "quarter": 19,
+      "revision": 553
+    },
+    {
+      "id": "revalidate-capacity:q19-slot-1-event",
+      "quarter": 19,
+      "revision": 554
+    },
+    {
+      "id": "resolve:q19-slot-1-event",
+      "quarter": 19,
+      "revision": 555
+    },
+    {
+      "id": "revalidate-capacity:q19-slot-2-event",
+      "quarter": 19,
+      "revision": 556
+    },
+    {
+      "id": "resolve:q19-slot-2-event",
+      "quarter": 19,
+      "revision": 557
+    },
+    {
+      "id": "revalidate-capacity:q19-slot-3-event",
+      "quarter": 19,
+      "revision": 558
+    },
+    {
+      "id": "resolve:q19-slot-3-event",
+      "quarter": 19,
+      "revision": 559
+    },
+    {
+      "id": "revalidate-capacity:q19-slot-4-event",
+      "quarter": 19,
+      "revision": 560
+    },
+    {
+      "id": "resolve:q19-slot-4-event",
+      "quarter": 19,
+      "revision": 561
     }
   ],
   "settlements": [],
@@ -16840,6 +18434,763 @@
         }
       ],
       "deferred": []
+    },
+    {
+      "id": "royal-order-confusion-remedy-accountability",
+      "kind": "event",
+      "quarter": 19,
+      "reporter_id": "person-01-interior-minister-2",
+      "title": "자유행동 · 왕명 설명 기준 통일과 지방 정정 시행",
+      "speech": "전하, 왕명 설명과 지방 정정을 준비한 결과를 아뢰옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "성공",
+      "player_die": 4159040963535082,
+      "player_bonus": 15,
+      "player_final": 2.737473712769388,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 2.737473712769388,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 왕권": 2,
+          "안동김씨파": 3,
+          "내무행정 역량": 1,
+          "주민협의 역량": 2,
+          "교육·인력양성 역량": 2
+        },
+        "excluded": [],
+        "total": 15,
+        "source_field_id": 102,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-01"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-01"
+        ],
+        "applied_capacity_field_ids": [
+          102,
+          106,
+          118
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "6.56873496991946478302083911611699383431",
+      "cash_after": "6.56873496991946478302083911611699383431",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "장기 착수",
+          "project_id": "royal-order-confusion-remedy-accountability:project",
+          "paid": "0.00",
+          "duration": 2,
+          "due": 21
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "161.54367713579923495259328",
+          "after": "163.1591139071572273021192128"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.8320105591843363,
+        "distribution_kind": "nonopposed",
+        "ours": {
+          "base": 258.0646081451808,
+          "national_scores": {
+            "행정": 412.2559493377244,
+            "왕권": 161.54367713579924
+          },
+          "expert": 5.0,
+          "political": 3.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.2362756672925006,
+          "development_log2": 0.1608756672925007,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "왕권"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "왕권": 120.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "왕권": 120.0
+            },
+            "national_bonus": 5,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": null,
+        "requirement": 0.4054651081081644,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0,
+          "실패": 0.13799893253064557,
+          "성공": 0.4,
+          "대성공": 0.4,
+          "초성공": 0.06200106746935441
+        },
+        "roleplay_review": {
+          "version": 1,
+          "status": "final",
+          "event_hash": "3a9e4da75f9889af2d2d7a05a1da9e473e2b4216a2bfe8e342c9eed70f5fe074",
+          "base_dc": 0.4054651081081644,
+          "issues": [
+            {
+              "id": "responsibility",
+              "actor": "민서하 내무대신",
+              "obstacle": "질의 취합과 정정 책임의 공백",
+              "major": true
+            }
+          ],
+          "delta": -1,
+          "final_dc": -0.10223489189183566,
+          "findings": [
+            {
+              "id": "responsibility",
+              "status": "resolved",
+              "evidence": "민서하가 이번 왕명에 한정하여 질의 취합·관계 관청 해석 조정·정정 통지·수령 확인 책임을 수락했다. 교육·주민협의 역량 사용 자체를 인하 근거로 삼지 않는다.",
+              "capacity_field_ids": []
+            }
+          ],
+          "new_obstacles": [],
+          "reason": "대표 집행 책임과 적용 범위에 관한 구체적 합의",
+          "capacity_field_ids": [],
+          "relative_version": "integrated-v2",
+          "base_requirement": 0.4054651081081644,
+          "final_requirement": -0.10223489189183566
+        },
+        "draw": 4159040963535082,
+        "sides": 9007199254740992,
+        "z": 2.737473712769388,
+        "grade": "성공"
+      }
+    },
+    {
+      "id": "q19-slot-1-event",
+      "kind": "event",
+      "quarter": 19,
+      "reporter_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+      "title": "평안도 · 평안 겨울 작업장의 일감과 남은 자재",
+      "speech": "전하, 정하신 방침이 작업장에 적용되어 겨울 일감을 잇는 데 성과가 있었사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "성공",
+      "player_die": 2275093866031172,
+      "player_bonus": 15,
+      "player_final": 0.8085416068674642,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 0.8085416068674642,
+      "bonuses": {
+        "parts": {
+          "조선 산업": 3,
+          "조선 기술": 2,
+          "왕권파": 3,
+          "공업·기술 역량": 2,
+          "내무행정 역량": 1,
+          "주민협의 역량": 2,
+          "왕권보정": 2
+        },
+        "excluded": [],
+        "total": 15,
+        "source_field_id": 137,
+        "automatic_modifier_ids": [
+          "facility:평안도대공방",
+          "facility:한성대공방"
+        ],
+        "applied_modifier_ids": [
+          "facility:평안도대공방",
+          "facility:한성대공방"
+        ],
+        "applied_capacity_field_ids": [
+          102,
+          118,
+          137
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "6.56873496991946478302083911611699383431",
+      "cash_after": "6.56873496991946478302083911611699383431",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 평안도 산업 연성장 보정",
+          "annual_pp": "0.55500000",
+          "start": 20,
+          "end": 60,
+          "reward_die": null
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "163.1591139071572273021192128",
+          "after": "164.790705046228799575140404928"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.9761298918846035,
+        "distribution_kind": "nonopposed",
+        "ours": {
+          "base": 23.268613040188708,
+          "national_scores": {
+            "산업": 26.01510025,
+            "기술": 20.8120802
+          },
+          "expert": 5.0,
+          "political": 3.0,
+          "royal": 2.0,
+          "budget": 0.0,
+          "advantage": 1.8880949999927679,
+          "development_log2": -0.05630500000723204,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-08",
+            "fields": [
+              "산업",
+              "기술"
+            ],
+            "initial_scores": {
+              "산업": 25.0,
+              "기술": 20.0
+            },
+            "initial_national_scores": {
+              "산업": 210.0,
+              "기술": 165.0
+            },
+            "national_bonus": 5,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": null,
+        "requirement": 0.4054651081081644,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0,
+          "실패": 0.12173199863838038,
+          "성공": 0.4,
+          "대성공": 0.3999999999999999,
+          "초성공": 0.07826800136161971
+        },
+        "draw": 2275093866031172,
+        "sides": 9007199254740992,
+        "z": 0.8085416068674642,
+        "grade": "성공"
+      }
+    },
+    {
+      "id": "q19-slot-2-event",
+      "kind": "event",
+      "quarter": 19,
+      "reporter_id": "person-01-interior-minister-2",
+      "title": "함경도 · 함경 관청의 겨울 공동 물목 청구",
+      "speech": "전하, 겨울 물목을 둘러싼 혼선을 두루 해소하고 관청과 민간이 함께 따를 만한 처리 관행을 굳혔사옵니다.",
+      "choice": 3,
+      "adopted": 3,
+      "grade": "초성공",
+      "player_die": 7891825842389493,
+      "player_bonus": 16,
+      "player_final": 8.513658700427952,
+      "adjustment": 0,
+      "judgment_mode": "baseline_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": 1,
+        "die": null,
+        "bonus": 12,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": null,
+          "bonus": 12,
+          "final": null
+        }
+      ],
+      "opponent_name": "민서하",
+      "margin": 8.513658700427952,
+      "bonuses": {
+        "parts": {
+          "조선 상업": 4,
+          "조선 행정": 5,
+          "왕권파": 3,
+          "장시·소상공업 역량": 0,
+          "내무행정 역량": 1,
+          "통상·상공업 역량": 1,
+          "주민협의 역량": 2
+        },
+        "excluded": [],
+        "total": 16,
+        "source_field_id": 135,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          102,
+          118,
+          119,
+          135
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 재정": 3,
+          "안동김씨파": 3,
+          "내무행정 역량": 1
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": 102,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-01"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-01"
+        ],
+        "applied_capacity_field_ids": [
+          102
+        ]
+      },
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "6.56873496991946478302083911611699383431",
+      "cash_after": "6.56873496991946478302083911611699383431",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 함경도 상업 연성장 보정",
+          "annual_pp": "2.58750000",
+          "start": 20,
+          "end": 60,
+          "reward_die": null
+        },
+        {
+          "label": "파벌 이전",
+          "from": "안동김씨파",
+          "to": "왕권파",
+          "amount": "2",
+          "faction_before": {
+            "안동김씨파": "32",
+            "왕권파": "44"
+          },
+          "faction_after": {
+            "안동김씨파": "30",
+            "왕권파": "46"
+          }
+        },
+        {
+          "label": "등록 보정치",
+          "name": "소상인 구매약정 정착",
+          "modifier": 1,
+          "field_id": 135,
+          "field_name": "장시·소상공업",
+          "before_summary": 0,
+          "after_summary": 1
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "164.790705046228799575140404928",
+          "after": "169.73442619761566356239461707584"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.51240335766448,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 33.7194237926671,
+          "national_scores": {
+            "상업": 31.2181203,
+            "행정": 36.42114035
+          },
+          "expert": 4.0,
+          "political": 3.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 2.290957844763801,
+          "development_log2": -0.035242155236199224,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-09",
+            "fields": [
+              "상업",
+              "행정"
+            ],
+            "initial_scores": {
+              "상업": 30.0,
+              "행정": 35.0
+            },
+            "initial_national_scores": {
+              "상업": 350.0,
+              "행정": 390.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 30.78148172886695,
+          "national_scores": {
+            "행정": 36.42114035,
+            "재정": 26.01510025
+          },
+          "expert": 1.0,
+          "political": 3.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.4057427510553665,
+          "development_log2": -0.03485724894463349,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-09",
+            "fields": [
+              "행정",
+              "재정"
+            ],
+            "initial_scores": {
+              "행정": 35.0,
+              "재정": 25.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "재정": 280.0
+            },
+            "national_bonus": 7,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.045291444380319595,
+          "실패": 0.13529144438031962,
+          "성공": 0.32038859250709284,
+          "대성공": 0.3196114074929072,
+          "초성공": 0.17941711123936077
+        },
+        "draw": 7891825842389493,
+        "sides": 9007199254740992,
+        "z": 8.513658700427952,
+        "grade": "초성공"
+      }
+    },
+    {
+      "id": "q19-slot-3-event",
+      "kind": "event",
+      "quarter": 19,
+      "reporter_id": "person-09-royal-household-minister-9",
+      "title": "중앙 · 정무 알현의 선후와 재가 책임",
+      "speech": "전하, 급한 보고가 처분을 받을 때를 놓치지 않도록 순서를 잡았사옵니다. 맡은 관청도 제때 회답을 받아 일을 이어가게 되었습니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "성공",
+      "player_die": 6571625375310835,
+      "player_bonus": 13,
+      "player_final": 2.9705862282107587,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 2.9705862282107587,
+      "bonuses": {
+        "parts": {
+          "조선 왕권": 2,
+          "조선 행정": 5,
+          "왕권파": 3,
+          "궁정·의례·왕실사무 역량": 2,
+          "내무행정 역량": 1
+        },
+        "excluded": [],
+        "total": 13,
+        "source_field_id": 109,
+        "automatic_modifier_ids": [
+          "1837q4-event-4:component",
+          "q18-slot-4-event:component"
+        ],
+        "applied_modifier_ids": [
+          "1837q4-event-4:component",
+          "q18-slot-4-event:component"
+        ],
+        "applied_capacity_field_ids": [
+          102,
+          109
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "6.56873496991946478302083911611699383431",
+      "cash_after": "6.56873496991946478302083911611699383431",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 중앙 왕권 연성장 보정",
+          "annual_pp": "0.37500000",
+          "start": 20,
+          "end": 60,
+          "reward_die": null
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "169.73442619761566356239461707584",
+          "after": "171.4317704595918201980185632465984"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 0.4787880208656534,
+        "distribution_kind": "nonopposed",
+        "ours": {
+          "base": 264.526042210199,
+          "national_scores": {
+            "왕권": 169.73442619761568,
+            "행정": 412.2559493377244
+          },
+          "expert": 3.0,
+          "political": 3.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.39075312897381775,
+          "development_log2": 0.1965531289738176,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "왕권",
+              "행정"
+            ],
+            "initial_scores": {
+              "왕권": 120.0,
+              "행정": 390.0
+            },
+            "initial_national_scores": {
+              "왕권": 120.0,
+              "행정": 390.0
+            },
+            "national_bonus": 5,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": null,
+        "requirement": 0.4054651081081644,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.08253835726702645,
+          "실패": 0.3,
+          "성공": 0.40000000000000013,
+          "대성공": 0.21746164273297341,
+          "초성공": 0
+        },
+        "draw": 6571625375310835,
+        "sides": 9007199254740992,
+        "z": 2.9705862282107587,
+        "grade": "성공"
+      }
+    },
+    {
+      "id": "q19-slot-4-event",
+      "kind": "event",
+      "quarter": 19,
+      "reporter_id": "person-00-prime-minister-1",
+      "title": "중앙 · 중앙 관청의 공동보고 인계 보류",
+      "speech": "전하, 책임 분계를 납득시켜 여러 관청이 집행일정과 보고 담당을 함께 넘겼사옵니다. 서로 기다리던 절차가 이어졌사옵니다.",
+      "choice": 2,
+      "adopted": 2,
+      "grade": "대성공",
+      "player_die": 7313630829935618,
+      "player_bonus": 14,
+      "player_final": 7.003125417233356,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": null,
+        "bonus": 11,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": null,
+          "bonus": 11,
+          "final": null
+        }
+      ],
+      "opponent_name": "공동보고 인계를 유보한 중앙 관청 실무책임자들",
+      "margin": 7.003125417233356,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 외교": 2,
+          "안동김씨파": 3,
+          "청나라교섭 역량": 1,
+          "내무행정 역량": 1,
+          "교육·인력양성 역량": 2
+        },
+        "excluded": [],
+        "total": 14,
+        "source_field_id": 126,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-07"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-07"
+        ],
+        "applied_capacity_field_ids": [
+          102,
+          106,
+          126
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 왕권": 2,
+          "안동김씨파": 3,
+          "내무행정 역량": 1
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "6.56873496991946478302083911611699383431",
+      "cash_after": "6.56873496991946478302083911611699383431",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 중앙 외교 연성장 보정",
+          "annual_pp": "1.50000000",
+          "start": 20,
+          "end": 60,
+          "reward_die": null
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "171.4317704595918201980185632465984",
+          "after": "174.860405868783656601978934511530368"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.3751528036115652,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 262.1124628892712,
+          "national_scores": {
+            "행정": 412.2559493377244,
+            "외교": 166.65118675
+          },
+          "expert": 4.0,
+          "political": 3.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.1618350063977236,
+          "development_log2": -0.03676499360227625,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "외교"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "외교": 160.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "외교": 160.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 258.0646081451808,
+          "national_scores": {
+            "행정": 412.2559493377244,
+            "왕권": 161.54367713579924
+          },
+          "expert": 1.0,
+          "political": 3.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -0.5261243327074993,
+          "development_log2": 0.1608756672925007,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "왕권"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "왕권": 120.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "왕권": 120.0
+            },
+            "national_bonus": 5,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.05589430453314512,
+          "실패": 0.14589430453314514,
+          "성공": 0.33452573937752683,
+          "대성공": 0.3054742606224732,
+          "초성공": 0.15821139093370973
+        },
+        "draw": 7313630829935618,
+        "sides": 9007199254740992,
+        "z": 7.003125417233356,
+        "grade": "대성공"
+      }
     }
   ],
   "quarter_opening": {
@@ -18062,7 +20413,7 @@
       "node_id": null,
       "title": "자유행동 · 왕명 전달의 혼선 시정과 집행 책임 심의",
       "field_ids": [
-        112,
+        102,
         141,
         109
       ],
@@ -18144,7 +20495,7 @@
   "field_capacities": {
     "조선": {
       "101": {
-        "name": "국무조정",
+        "name": "국무·정치조정",
         "positive": 0,
         "negative": 0,
         "total": 0,
@@ -18415,10 +20766,12 @@
       },
       "135": {
         "name": "장시·소상공업",
-        "positive": 0,
+        "positive": 1,
         "negative": 0,
-        "total": 0,
-        "modifier_ids": []
+        "total": 1,
+        "modifier_ids": [
+          "q19-slot-2-event:component"
+        ]
       },
       "136": {
         "name": "지방감찰",
@@ -18488,7 +20841,7 @@
     },
     "일본": {
       "101": {
-        "name": "국무조정",
+        "name": "국무·정치조정",
         "positive": 0,
         "negative": 0,
         "total": 0,
@@ -18791,7 +21144,7 @@
     },
     "프랑스": {
       "101": {
-        "name": "국무조정",
+        "name": "국무·정치조정",
         "positive": 0,
         "negative": 0,
         "total": 0,
@@ -19094,7 +21447,7 @@
     },
     "영국": {
       "101": {
-        "name": "국무조정",
+        "name": "국무·정치조정",
         "positive": 0,
         "negative": 0,
         "total": 0,
@@ -19397,7 +21750,7 @@
     },
     "청나라": {
       "101": {
-        "name": "국무조정",
+        "name": "국무·정치조정",
         "positive": 0,
         "negative": 0,
         "total": 0,
@@ -19700,7 +22053,86 @@
     }
   },
   "held_events": [],
-  "capacity_requests": [],
+  "capacity_requests": [
+    {
+      "id": "royal-order-confusion-remedy-accountability-capacity-118",
+      "policy_id": "royal-order-confusion-remedy-accountability-remedy",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "내무행정역량 주민협의역량 교육·인력양성역량으로 보정. 판정해줘."
+    },
+    {
+      "id": "royal-order-confusion-remedy-accountability-capacity-106",
+      "policy_id": "royal-order-confusion-remedy-accountability-remedy",
+      "country": "조선",
+      "field_id": 106,
+      "player_text": "내무행정역량 주민협의역량 교육·인력양성역량으로 보정. 판정해줘."
+    },
+    {
+      "id": "q19-slot-1-event-choice-1-capacity-102",
+      "policy_id": "q19-slot-1-event-1",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "평: 1 왕권보정 내무행정역량 주민협의역량으로 협의.",
+      "quarter": 19
+    },
+    {
+      "id": "q19-slot-1-event-choice-1-capacity-118",
+      "policy_id": "q19-slot-1-event-1",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "평: 1 왕권보정 내무행정역량 주민협의역량으로 협의.",
+      "quarter": 19
+    },
+    {
+      "id": "q19-slot-2-event-choice-3-capacity-102",
+      "policy_id": "q19-slot-2-event-3",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "함: 3 내무행정역량으로 통상·상공업역량 약정 명확화. 주민협의역량으로 협의",
+      "quarter": 19
+    },
+    {
+      "id": "q19-slot-2-event-choice-3-capacity-119",
+      "policy_id": "q19-slot-2-event-3",
+      "country": "조선",
+      "field_id": 119,
+      "player_text": "함: 3 내무행정역량으로 통상·상공업역량 약정 명확화. 주민협의역량으로 협의",
+      "quarter": 19
+    },
+    {
+      "id": "q19-slot-2-event-choice-3-capacity-118",
+      "policy_id": "q19-slot-2-event-3",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "함: 3 내무행정역량으로 통상·상공업역량 약정 명확화. 주민협의역량으로 협의",
+      "quarter": 19
+    },
+    {
+      "id": "q19-slot-3-event-choice-1-capacity-102",
+      "policy_id": "q19-slot-3-event-1",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "중1: 1 내무행정역량.",
+      "quarter": 19
+    },
+    {
+      "id": "q19-slot-4-event-choice-2-capacity-102",
+      "policy_id": "q19-slot-4-event-2",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "중2: 2 내무행정역량. 교육·인력양성으로 담당자 교육.",
+      "quarter": 19
+    },
+    {
+      "id": "q19-slot-4-event-choice-2-capacity-106",
+      "policy_id": "q19-slot-4-event-2",
+      "country": "조선",
+      "field_id": 106,
+      "player_text": "중2: 2 내무행정역량. 교육·인력양성으로 담당자 교육.",
+      "quarter": 19
+    }
+  ],
   "opportunity_counts": {
     "joseon-node-01|민심": {
       "offered": 9,
@@ -20530,6 +22962,14 @@
       "due": 24,
       "status": "pending",
       "source_event": "interior-administration-positive-foundation"
+    },
+    {
+      "id": "royal-order-confusion-remedy-accountability:project",
+      "kind": "project",
+      "title": "왕명 설명 기준 통일과 지방 정정 시행",
+      "due": 21,
+      "status": "pending",
+      "source_event": "royal-order-confusion-remedy-accountability"
     }
   ],
   "active_commitments": [
@@ -20751,48 +23191,6 @@
   "completion_reports": [
     {
       "record": {
-        "id": "1839q2-special-clan-personnel-joint-opposition:project",
-        "kind": "completion",
-        "quarter": 18,
-        "reporter_id": "person-05-education-minister-6",
-        "title": "공통 실무시험·관서별 심사에 기반한 관료 선발체계 개편",
-        "speech": "선발과 검증 절차가 충분히 정착하지 못하여 인사 개입 문제를 해소하지 못했사옵니다.",
-        "grade": "실패",
-        "die": 8,
-        "bonus": {
-          "parts": {
-            "교육·인력양성 역량": 2,
-            "공공협의·의견수렴 역량": 2
-          },
-          "excluded": [],
-          "total": 4,
-          "source_field_id": 7,
-          "applied_capacity_field_ids": [
-            7,
-            14
-          ],
-          "automatic_modifier_ids": [],
-          "applied_modifier_ids": [],
-          "rule": "start-capacities"
-        },
-        "dc": 13,
-        "project_type": "objective",
-        "auto_complete_quarter": 19,
-        "margin": -1,
-        "final": 12,
-        "status": "delayed",
-        "changes": [
-          {
-            "label": "보완 지연·추가 보상 없음",
-            "due": 19
-          }
-        ],
-        "deferred": []
-      },
-      "report_through_quarter": 19
-    },
-    {
-      "record": {
         "id": "1839q2-special-clan-personnel-joint-opposition:project:automatic",
         "project_id": "1839q2-special-clan-personnel-joint-opposition:project",
         "kind": "completion",
@@ -20813,7 +23211,7 @@
         ],
         "deferred": []
       },
-      "report_through_quarter": 20
+      "report_through_quarter": 19
     },
     {
       "record": {
@@ -20837,10 +23235,10 @@
         ],
         "deferred": []
       },
-      "report_through_quarter": 20
+      "report_through_quarter": 19
     }
   ],
-  "report_phase": "turn_start",
+  "report_phase": "judgment",
   "completion_capacity_snapshot_version": 1,
   "preparatory_actions": [
     {
@@ -21030,63 +23428,7 @@
       "quarter": 6
     }
   ],
-  "event_drafts": [
-    {
-      "id": "royal-order-confusion-remedy-accountability",
-      "slot_id": "q19-special-royal-order-confusion-remedy-accountability",
-      "field_ids": [
-        112,
-        141,
-        109
-      ],
-      "reporter_id": "person-27-audit-chief-choi-eunjae-12",
-      "type": "policy_competition",
-      "choices": [],
-      "title": "자유행동 · 왕명 전달의 혼선 시정과 집행 책임 심의",
-      "speech": "전하, 지난 왕명 공표와 지방 관행 정리의 집행으로 생긴 뜻과 책임의 혼선은 아직 바로잡아야 할 사안으로 남아 있사옵니다. 이명서 문화예술위원장이 제안한 원안과 전하께서 더하신 궁정의 지원이 어떤 문구와 절차로 전달되었는지부터 살피겠사옵니다. 기안문과 수정본, 재가 기록, 중앙의 설명과 지방의 수령·집행 기록을 대조하고 각 담당자의 소명을 들어, 어느 단계에서 뜻이 달라졌으며 누가 무엇을 결정하고 알릴 책임을 맡았는지 밝힐 필요가 있사옵니다. 결과가 나빴다는 까닭만으로 제안자나 집행자의 잘못을 미리 단정해서는 아니 되옵니다. 맡은 권한 안의 판단, 설명이 불분명했던 대목, 집행상의 착오와 확인된 의무 위반을 구별하여 책임을 심의해야 하옵니다. 그 조사와 함께 왕명의 적용 범위, 지방 관행을 다루는 기준, 질의와 정정의 담당을 하나의 공표 기준으로 정리하고 현장의 이견을 다시 확인할 길을 세우는 방안을 아뢰옵니다. 확인된 사실에 맞는 시정과 책임 조치의 범위는 전하의 뜻을 받아 구체화하겠사옵니다.",
-      "type_reason": "왕명 전달과 집행 절차를 바로잡고 확인된 사실에 따라 책임을 심의할 정책 구성의 문제다. 특정 인물이나 파벌의 방해를 전제하지 않으므로 정책경쟁형 자유행동으로 둔다. 기존 혼선의 해소는 지속되는 전달·해석·정정 체계를 갖추는 목표로 검토하며, 이 초안의 공개만으로 해소나 문책을 확정하지 않는다.",
-      "stakeholder_review": [
-        {
-          "actor": "최은재 감사원장·감사원",
-          "interest": "집행 경위와 직무 책임을 근거에 따라 밝히는 감사의 신뢰",
-          "demand": "기안·승인·설명·전달·현장 집행 기록과 관계자 소명 확보",
-          "action": "문서와 진술을 대조하여 결정 권한과 실제 행위를 구분하고 시정·책임 심의의 근거를 제출한다."
-        },
-        {
-          "actor": "이명서 문화예술위원장과 원안 기안 담당",
-          "interest": "왕명 공표와 지방 관행 정리에 관한 제안 의도의 정확한 확인",
-          "demand": "원안과 재가본의 차이 및 설명 책임을 함께 검토",
-          "action": "제안 취지와 작성·수정 경위를 밝히고, 실제 담당한 범위에 대해 소명한다."
-        },
-        {
-          "actor": "궁정 지원·재가 전달 담당",
-          "interest": "왕명과 궁정 지원의 권한·범위가 정확히 전달되는 것",
-          "demand": "추가 지원의 지시 내용과 전달 경로 확인",
-          "action": "재가와 지원 전달 기록을 제공하고 모호한 지시·설명이 있었다면 정정 기준 마련에 참여한다."
-        },
-        {
-          "actor": "중앙 집행 관청·지방 집행 담당",
-          "interest": "일관된 집행 기준과 권한에 맞는 책임 부담",
-          "demand": "수령한 지시와 현장 판단 사정의 반영 및 질의·정정 창구 마련",
-          "action": "지시 수령부터 현장 집행까지의 경위와 어려움을 설명하고 수정된 기준의 적용 가능성을 검토한다."
-        },
-        {
-          "actor": "왕명 공표와 지방 관행 정리의 영향을 받는 주민·지역 관계자",
-          "interest": "왕명의 뜻과 실제 적용을 예측하고 잘못된 집행을 바로잡을 수 있는 것",
-          "demand": "이해할 수 있는 기준 공표와 현장 이견 전달 경로",
-          "action": "전달받은 내용과 실제 집행의 차이를 알리고 시정안의 현장 영향을 설명한다."
-        }
-      ],
-      "quarter": 19,
-      "free_action": true,
-      "free_action_version": 2,
-      "status": "awaiting_player_free_action",
-      "free_action_origin": {
-        "type": "policy_competition",
-        "opponent": null
-      }
-    }
-  ],
+  "event_drafts": [],
   "project_types_version": 1,
   "public_facilities": {
     "facility:한성대공방": {
@@ -33540,6 +35882,36 @@
       "relative_version": "integrated-v2",
       "base_requirement": 0.8472978603872037,
       "final_requirement": 0.33959786038720363
+    },
+    "royal-order-confusion-remedy-accountability": {
+      "version": 1,
+      "status": "final",
+      "event_hash": "3a9e4da75f9889af2d2d7a05a1da9e473e2b4216a2bfe8e342c9eed70f5fe074",
+      "base_dc": 0.4054651081081644,
+      "issues": [
+        {
+          "id": "responsibility",
+          "actor": "민서하 내무대신",
+          "obstacle": "질의 취합과 정정 책임의 공백",
+          "major": true
+        }
+      ],
+      "delta": -1,
+      "final_dc": -0.10223489189183566,
+      "findings": [
+        {
+          "id": "responsibility",
+          "status": "resolved",
+          "evidence": "민서하가 이번 왕명에 한정하여 질의 취합·관계 관청 해석 조정·정정 통지·수령 확인 책임을 수락했다. 교육·주민협의 역량 사용 자체를 인하 근거로 삼지 않는다.",
+          "capacity_field_ids": []
+        }
+      ],
+      "new_obstacles": [],
+      "reason": "대표 집행 책임과 적용 범위에 관한 구체적 합의",
+      "capacity_field_ids": [],
+      "relative_version": "integrated-v2",
+      "base_requirement": 0.4054651081081644,
+      "final_requirement": -0.10223489189183566
     }
   },
   "growth_reward_adjustments": [
@@ -33933,5 +36305,28 @@
       "source_archive": "이관이력-3ece2a09db5db6baaaf0fe5832a6e8773200f49b3d24aca448ce4da671342620.json",
       "scope": "해당 종료 사업에만 현행 보완 규칙 예외 적용·과거 판정과 비용 보존"
     }
+  ],
+  "free_action_scope_amendments": [
+    {
+      "event_id": "royal-order-confusion-remedy-accountability",
+      "previous_field_ids": [
+        112,
+        141,
+        109
+      ],
+      "field_ids": [
+        102,
+        141,
+        109
+      ],
+      "reason": "사용자 역할극 확정: 민서하 내무대신이 왕명 설명·질의·정정의 대표 집행을 맡음",
+      "player_text": "내무행정역량 주민협의역량 교육·인력양성역량으로 보정. 판정해줘."
+    }
+  ],
+  "report_result_ids": [
+    "q19-slot-1-event",
+    "q19-slot-2-event",
+    "q19-slot-3-event",
+    "q19-slot-4-event"
   ]
 }

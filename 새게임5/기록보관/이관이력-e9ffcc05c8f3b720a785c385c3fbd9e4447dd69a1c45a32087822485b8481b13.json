@@ -1,0 +1,1282 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            102
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-01"
+          ],
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-01"
+          ],
+          "excluded": [],
+          "parts": {
+            "내무행정 역량": 1,
+            "안동김씨파": 3,
+            "조선 재정": 3,
+            "조선 행정": 5
+          },
+          "source_field_id": 102,
+          "total": 12
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              102
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-01"
+            ],
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-01"
+            ],
+            "excluded": [],
+            "parts": {
+              "내무행정 역량": 1,
+              "안동김씨파": 3,
+              "조선 재정": 3,
+              "조선 행정": 5
+            },
+            "source_field_id": 102,
+            "total": 12
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              131
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "왕권파": 3,
+              "조선 교통·통신": 4,
+              "조선 행정": 5,
+              "통신운영 역량": 0
+            },
+            "source_field_id": 131,
+            "total": 12
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              135
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "왕권파": 3,
+              "장시·소상공업 역량": 0,
+              "조선 상업": 4,
+              "조선 행정": 5
+            },
+            "source_field_id": 135,
+            "total": 12
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "행정",
+                "재정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q19-slot-2-event-1"
+            },
+            "burden_reason": "기존 담당자의 공동 사용처 확인과 관청별 청구 대조 업무가 늘어난다.",
+            "cash_cost": "0.00",
+            "civil_savings_version": 1,
+            "component_spec": {
+              "failure_name": "공동 물목 청구 혼선",
+              "field_id": 102,
+              "success_name": "공동 물목 단일 집행"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자의 공동 사용처 확인과 관청별 청구 대조 업무가 늘어난다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [
+                    "civil_multiplier = 0.99 (매년Q2부터 정산·동일계수 중복누적없음; 등급별 관청 민간운영비 절감·다음 정산부터·동일 계수 중복 누적 없음)"
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [
+                    "civil_multiplier = 0.98 (매년Q2부터 정산·동일계수 중복누적없음; 등급별 관청 민간운영비 절감·다음 정산부터·동일 계수 중복 누적 없음)"
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [
+                    "civil_multiplier = 0.97 (매년Q2부터 정산·동일계수 중복누적없음; 등급별 관청 민간운영비 절감·다음 정산부터·동일 계수 중복 누적 없음)"
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [],
+                  "start_direct": []
+                }
+              ],
+              "targets": []
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "공동 사용 물목의 중복 지급을 막는 상시 집행 기준이 직접 성과다.",
+              "nonduplication": "동일 조치를 행정 성장이나 현금 지급으로 중복 보상하지 않는다. 기존 계수보다 불리하게 복원하지 않고 다음 정산부터 적용한다.",
+              "primary": "finance_rule",
+              "reason": "내무행정의 청구 권한과 지급 책임 조정으로 실제 중복 지출 경로를 정리한다.",
+              "target": "관청 민간운영비 중복 집행 정비",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [
+                {
+                  "delta": 0,
+                  "kind": "finance_rule",
+                  "parameter": "civil_multiplier",
+                  "reason": "등급별 관청 민간운영비 절감·다음 정산부터·동일 계수 중복 누적 없음",
+                  "value": "0.98"
+                }
+              ],
+              "대실패": [],
+              "성공": [
+                {
+                  "delta": 0,
+                  "kind": "finance_rule",
+                  "parameter": "civil_multiplier",
+                  "reason": "등급별 관청 민간운영비 절감·다음 정산부터·동일 계수 중복 누적 없음",
+                  "value": "0.99"
+                }
+              ],
+              "실패": [],
+              "초성공": [
+                {
+                  "delta": 0,
+                  "kind": "finance_rule",
+                  "parameter": "civil_multiplier",
+                  "reason": "등급별 관청 민간운영비 절감·다음 정산부터·동일 계수 중복 누적 없음",
+                  "value": "0.97"
+                }
+              ],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "관청 민간운영비 중복 집행 정비에 따른 운영비 계수 개선 기회.",
+            "extra_burden": "1",
+            "growth_targets": [],
+            "mode": "immediate",
+            "number": 1,
+            "outcome_profile": {
+              "type": "civil_operating_cost",
+              "version": 1
+            },
+            "outcome_profile_version": 1,
+            "policy_id": "q19-slot-2-event-1",
+            "proposer_id": "person-01-interior-minister-2",
+            "relative_forecast": {
+              "advantage": 0.49377764294720206,
+              "distribution_kind": "nonopposed",
+              "opponent": null,
+              "ours": {
+                "advantage": 0.4057427510553665,
+                "base": 30.78148172886695,
+                "budget": 0.0,
+                "development_log2": -0.03485724894463349,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "재정"
+                  ],
+                  "initial_national_scores": {
+                    "재정": 280.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "재정": 25.0,
+                    "행정": 35.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 7,
+                  "node_id": "joseon-node-09",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "재정": 26.01510025,
+                  "행정": 36.42114035
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.22099594383716548,
+                "대실패": 0.0790040561628346,
+                "성공": 0.3999999999999999,
+                "실패": 0.30000000000000004,
+                "초성공": 0,
+                "초실패": 0
+              },
+              "requirement": 0.4054651081081644,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": 0.4057427510553665,
+              "base": 30.78148172886695,
+              "budget": 0.0,
+              "development_log2": -0.03485724894463349,
+              "expert": 1.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "행정",
+                  "재정"
+                ],
+                "initial_national_scores": {
+                  "재정": 280.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "재정": 25.0,
+                  "행정": 35.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 7,
+                "node_id": "joseon-node-09",
+                "quarter": 0
+              },
+              "national_scores": {
+                "재정": 26.01510025,
+                "행정": 36.42114035
+              },
+              "political": 3.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "기존 여러 관청의 청구·수령 담당자와 민간 공급자의 기한 및 물목 귀속을 조율해야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "공동 사용분은 단일 청구·수령·지급으로 묶고 관청별 필수분은 따로 인정하는 집행 기준을 시행한다.",
+              "burden": "기존 담당자의 공동 사용처 확인과 관청별 청구 대조 업무가 늘어난다.",
+              "observable_result": "같은 사용처·물목의 청구와 지급이 한 차례로 귀속되고 개별 필수분이 구분된다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 같은 방에서 쓰는 땔감과 소모품은 한 관청이 합하여 청구하고, 다른 관청은 그 물목을 거듭 청하지 못하게 하겠사옵니다. 각 관청에 따로 필요한 몫은 남기되, 기존 담당자들이 청구와 수령 내역을 맞추어 대가가 한 번만 지급되도록 하겠사옵니다. 처음에는 담당자들이 사용처를 함께 가리는 수고를 져야 하옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "공동 사용 물목의 지급 기준 통일",
+            "workload_reference": {
+              "base": "31.53425673839317983887921973811667425938",
+              "fields": {
+                "재정": {
+                  "growth_multiplier": "3.770696548435608700436489014415141400432",
+                  "initial": "25",
+                  "trend_field": "재정",
+                  "value": "26.62686484670639632615405473601072300242"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "35",
+                  "trend_field": "행정",
+                  "value": "37.34609214294708432024808496799505054196"
+                }
+              },
+              "node_id": "joseon-node-09",
+              "quarter": 19,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "교통·통신",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q19-slot-2-event-2"
+            },
+            "burden_reason": "관청 담당자가 연락 기한과 수령 시각을 맞추어야 하며 긴급한 별도 수요는 따로 알려야 한다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "겨울 납품 연락 착오",
+              "field_id": 131,
+              "success_name": "겨울 납품 연락 연계"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "관청 담당자가 연락 기한과 수령 시각을 맞추어야 하며 긴급한 별도 수요는 따로 알려야 한다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 함경도 교통·통신 −1.96%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 함경도 교통·통신 −0.49%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 함경도 교통·통신 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 함경도 교통·통신 +0.37%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 함경도 교통·통신 +1.47%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 함경도 교통·통신 +2.57%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 함경도 교통·통신 (청구 전달과 운송편의 일정 연결을 개선하여 중복 왕복을 줄인다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "청구 전달과 운송편의 일정 연결을 개선하여 중복 왕복을 줄인다.",
+              "nonduplication": "새 운송시설·인력·재원을 만들지 않으며 운영비 계수 개선과 현금 보상을 함께 부여하지 않는다.",
+              "primary": "growth",
+              "reason": "통신운영으로 전달할 내용을 합치고 수령 시각을 연결하므로 직접 성과는 함경 교통·통신이다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "함경 교통·통신 개선: 기존 연락과 겨울 납품 동선의 연결.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-09",
+                "reason": "청구 전달과 운송편의 일정 연결을 개선하여 중복 왕복을 줄인다.",
+                "scope": "node",
+                "score": "교통·통신"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q19-slot-2-event-2",
+            "proposer_id": "person-30-communications-director-jin-seowoo-31",
+            "relative_forecast": {
+              "advantage": 0.28554276759063146,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": 0.4057427510553665,
+                "base": 30.78148172886695,
+                "budget": 0.0,
+                "development_log2": -0.03485724894463349,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "재정"
+                  ],
+                  "initial_national_scores": {
+                    "재정": 280.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "재정": 25.0,
+                    "행정": 35.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 7,
+                  "node_id": "joseon-node-09",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "재정": 26.01510025,
+                  "행정": 36.42114035
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": 0.5277204344823286,
+                "base": 27.581837540906363,
+                "budget": 0.0,
+                "development_log2": -0.03607956551767133,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "교통·통신",
+                    "행정"
+                  ],
+                  "initial_national_scores": {
+                    "교통·통신": 300.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "교통·통신": 20.0,
+                    "행정": 35.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": "joseon-node-09",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "교통·통신": 20.8878073235,
+                  "행정": 36.42114035
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.18929092451735852,
+                "대실패": 0.1707090754826414,
+                "성공": 0.34464546225867937,
+                "실패": 0.233031806611981,
+                "초성공": 0.036968193388019044,
+                "초실패": 0.025354537741320692
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": 0.5277204344823286,
+              "base": 27.581837540906363,
+              "budget": 0.0,
+              "development_log2": -0.03607956551767133,
+              "expert": 0.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "교통·통신",
+                  "행정"
+                ],
+                "initial_national_scores": {
+                  "교통·통신": 300.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "교통·통신": 20.0,
+                  "행정": 35.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 8,
+                "node_id": "joseon-node-09",
+                "quarter": 0
+              },
+              "national_scores": {
+                "교통·통신": 20.8878073235,
+                "행정": 36.42114035
+              },
+              "political": 3.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "기존 여러 관청의 청구·수령 담당자와 민간 공급자의 기한 및 물목 귀속을 조율해야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "기존 연락 담당자가 관청별 겨울 청구 전달일·납품 목적지·기한을 모아 알리고 기존 운송편에 맞추어 전달 및 납품 순서를 조율한다.",
+              "burden": "관청 담당자가 연락 기한과 수령 시각을 맞추어야 하며 긴급한 별도 수요는 따로 알려야 한다.",
+              "observable_result": "같은 목적지의 청구 전달과 기존 운송편 이용이 이어져 중복 왕복과 연락 누락이 줄어든다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 관청마다 같은 길로 따로 사람을 보내는 일부터 줄이겠사옵니다. 기존 연락 담당자들이 겨울 청구의 전달일과 물목을 합쳐 알리고, 공급자가 이미 쓰는 운송편과 길 사정에 맞추어 같은 방의 물건을 함께 들이도록 하겠사옵니다. 새 역이나 운송 인력을 두지 않고 기존 연락 순서를 맞추니, 담당자들이 서로의 기한을 조정하는 수고가 더 들 것이옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "기존 운송 연락과 납품 순서 조율",
+            "workload_reference": {
+              "base": "28.28031402513870652928621808652610073167",
+              "fields": {
+                "교통·통신": {
+                  "growth_multiplier": "4.218149825540125771072653289743359027424",
+                  "initial": "20",
+                  "trend_field": "교통·통신",
+                  "value": "21.41525700464746030864379353861953753128"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "35",
+                  "trend_field": "행정",
+                  "value": "37.34609214294708432024808496799505054196"
+                }
+              },
+              "node_id": "joseon-node-09",
+              "quarter": 19,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "상업",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q19-slot-2-event-3"
+            },
+            "burden_reason": "담당자와 공급자가 구매 및 수령 약정을 맞추는 데 시간과 문서 처리 수고를 부담한다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "소상인 구매약정 혼선",
+              "field_id": 135,
+              "success_name": "소상인 구매약정 정착"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "담당자와 공급자가 구매 및 수령 약정을 맞추는 데 시간과 문서 처리 수고를 부담한다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 함경도 상업 −1.97%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 함경도 상업 −0.49%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 함경도 상업 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 함경도 상업 +0.37%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 함경도 상업 +1.48%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 함경도 상업 +2.59%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 함경도 상업 (소규모 공급자의 준비 물량과 거래 책임을 명확히 하여 납품 거래의 불확실성을 낮춘다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "소규모 공급자의 준비 물량과 거래 책임을 명확히 하여 납품 거래의 불확실성을 낮춘다.",
+              "nonduplication": "강제 무상 공출·새 보조금·현금 보상을 만들지 않으며 운영비 계수나 다른 성장으로 같은 성과를 중복 계상하지 않는다.",
+              "primary": "growth",
+              "reason": "장시·소상공업 분야에서 기존 구매·수령 약정을 정비하므로 함경 상업을 직접 개선한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "함경 상업 개선: 소규모 공급자의 거래 예측성과 납품 질서 향상.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-09",
+                "reason": "소규모 공급자의 준비 물량과 거래 책임을 명확히 하여 납품 거래의 불확실성을 낮춘다.",
+                "scope": "node",
+                "score": "상업"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q19-slot-2-event-3",
+            "proposer_id": "person-35-merchants-union-chair-jeong-gieun-36",
+            "relative_forecast": {
+              "advantage": 0.2861254376644798,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": 0.4057427510553665,
+                "base": 30.78148172886695,
+                "budget": 0.0,
+                "development_log2": -0.03485724894463349,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "재정"
+                  ],
+                  "initial_national_scores": {
+                    "재정": 280.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "재정": 25.0,
+                    "행정": 35.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 7,
+                  "node_id": "joseon-node-09",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "재정": 26.01510025,
+                  "행정": 36.42114035
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": 0.5285578447638007,
+                "base": 33.7194237926671,
+                "budget": 0.0,
+                "development_log2": -0.035242155236199224,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "상업",
+                    "행정"
+                  ],
+                  "initial_national_scores": {
+                    "상업": 350.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "상업": 30.0,
+                    "행정": 35.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": "joseon-node-09",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "상업": 31.2181203,
+                  "행정": 36.42114035
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.18935436108064518,
+                "대실패": 0.17064563891935472,
+                "성공": 0.3446771805403227,
+                "실패": 0.23298422918951603,
+                "초성공": 0.03701577081048402,
+                "초실패": 0.025322819459677355
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": 0.5285578447638007,
+              "base": 33.7194237926671,
+              "budget": 0.0,
+              "development_log2": -0.035242155236199224,
+              "expert": 0.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "상업",
+                  "행정"
+                ],
+                "initial_national_scores": {
+                  "상업": 350.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "상업": 30.0,
+                  "행정": 35.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 8,
+                "node_id": "joseon-node-09",
+                "quarter": 0
+              },
+              "national_scores": {
+                "상업": 31.2181203,
+                "행정": 36.42114035
+              },
+              "political": 3.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "기존 여러 관청의 청구·수령 담당자와 민간 공급자의 기한 및 물목 귀속을 조율해야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "기존 담당자와 소규모 공급자가 품목·구매 총량·수령 관청·기존 대가의 지급 귀속을 사전에 합의하고 수령 시 약정 수량과 대조한다.",
+              "burden": "담당자와 공급자가 구매 및 수령 약정을 맞추는 데 시간과 문서 처리 수고를 부담한다.",
+              "observable_result": "공급자가 준비할 수량과 거래 상대를 분명히 알고 약정 수량대로 인도·수령한다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 물건을 대는 작은 상인들이 같은 요구를 두 번 받은 줄 모르고 물량을 마련하는 일이 없도록 하겠사옵니다. 기존 관청 담당자와 공급자들이 품목과 총량, 받을 관청과 대가의 귀속을 납품 전에 맞추고, 받을 때에도 그 약정대로 수량을 확인하게 하겠사옵니다. 상인에게 값을 깎거나 물건을 거저 내라 하지 않고, 기존 거래의 뜻을 명백히 하는 데 힘쓰겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "소상인과 구매·수령 약정 명확화",
+            "workload_reference": {
+              "base": "34.55326496734469949426404379533616484540",
+              "fields": {
+                "상업": {
+                  "growth_multiplier": "3.813293650793650793650793650793650793651",
+                  "initial": "30",
+                  "trend_field": "상업",
+                  "value": "31.96929186951109734528815629332046872783"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "35",
+                  "trend_field": "행정",
+                  "value": "37.34609214294708432024808496799505054196"
+                }
+              },
+              "node_id": "joseon-node-09",
+              "quarter": 19,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "finance_rule",
+        "core_target": "관청 민간운영비 중복 집행 정비",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "4d271d4d3cd9b0490b335275e77423a43737249f20c0a973b008ddcfcea78efd",
+        "effect_selection_version": 1,
+        "field_ids": [
+          102,
+          131,
+          135
+        ],
+        "generation_version": 2,
+        "id": "q19-slot-2-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "4e073dc800c63ad06e77a40b9215d053387d22bab950edbfbf6c974bd07777d2",
+        "person_field_version": 2,
+        "quarter": 19,
+        "relative_baseline_power": {
+          "advantage": 0.4057427510553665,
+          "base": 30.78148172886695,
+          "budget": 0.0,
+          "development_log2": -0.03485724894463349,
+          "expert": 1.0,
+          "initial_anchor": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "재정"
+            ],
+            "initial_national_scores": {
+              "재정": 280.0,
+              "행정": 390.0
+            },
+            "initial_scores": {
+              "재정": 25.0,
+              "행정": 35.0
+            },
+            "log2_relative": 0.0,
+            "national_bonus": 7,
+            "node_id": "joseon-node-09",
+            "quarter": 0
+          },
+          "national_scores": {
+            "재정": 26.01510025,
+            "행정": 36.42114035
+          },
+          "political": 3.0,
+          "royal": 0.0
+        },
+        "relative_node_id": "joseon-node-09",
+        "relative_rule": {
+          "anchor_quarter": 0,
+          "calibration": {
+            "held_out": false,
+            "historical_cases": 63,
+            "success_mae_pp": 2.77581,
+            "success_max_error_pp": 5.20336
+          },
+          "coefficients": {
+            "agreed_start_royal": 0.2,
+            "budget": 0.553,
+            "completion_expert": 0.2,
+            "expert": 0.4406,
+            "initial_national": 0.5638,
+            "nonopposed_intercept": 0.4935,
+            "opposed_contrast": 0.6958,
+            "opposed_difficulty": 0.7268,
+            "opposed_tie": 0.20067069546215124,
+            "relative_development": 1.0,
+            "roleplay": 0.5077,
+            "royal": 0.4345,
+            "support": 0.474
+          },
+          "completion_conditions": false,
+          "difficulty": {
+            "극한": {
+              "completion": 2.1972245773362196,
+              "nonopposed": 2.9444389791664403,
+              "opposed": 1.4,
+              "reward": "1.75"
+            },
+            "다소어려움": {
+              "completion": 0.4054651081081644,
+              "nonopposed": 0.8472978603872037,
+              "opposed": 0.35,
+              "reward": "1.15"
+            },
+            "매우쉬움": {
+              "completion": -0.8472978603872037,
+              "nonopposed": -1.3862943611198906,
+              "opposed": -0.7,
+              "reward": "0.60"
+            },
+            "매우어려움": {
+              "completion": 1.3862943611198906,
+              "nonopposed": 2.1972245773362196,
+              "opposed": 1.05,
+              "reward": "1.50"
+            },
+            "보통": {
+              "completion": 0,
+              "nonopposed": 0.4054651081081644,
+              "opposed": 0,
+              "reward": "1.00"
+            },
+            "쉬움": {
+              "completion": -0.4054651081081644,
+              "nonopposed": -0.4054651081081644,
+              "opposed": -0.35,
+              "reward": "0.80"
+            },
+            "어려움": {
+              "completion": 0.8472978603872037,
+              "nonopposed": 1.3862943611198906,
+              "opposed": 0.7,
+              "reward": "1.30"
+            }
+          },
+          "draw_sides": 9007199254740992,
+          "national_floor": 1,
+          "national_reference": 7,
+          "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+          "support_knee": 5,
+          "support_reference": 3,
+          "version": "integrated-v2"
+        },
+        "reporter_id": "person-01-interior-minister-2",
+        "response_allocation_audit": [
+          {
+            "count_before": 1,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건"
+            ],
+            "field_id": 131,
+            "least_used_scores": [
+              "상업",
+              "교통·통신"
+            ],
+            "number": 2,
+            "score": "교통·통신"
+          },
+          {
+            "count_before": 1,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교육",
+              "기술",
+              "보건"
+            ],
+            "field_id": 135,
+            "least_used_scores": [
+              "상업"
+            ],
+            "number": 3,
+            "score": "상업"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "교통·통신",
+          "상업"
+        ],
+        "result_speech": {
+          "대성공": "전하, 여러 관청의 요구가 원활히 맞물려 공동 사용분과 각 관청의 필요한 물목을 한결 분명히 처리하였사옵니다.",
+          "대실패": "전하, 관청마다 기존 청구를 고집하여 공동 물목의 처리가 크게 지체되었사옵니다.",
+          "성공": "전하, 관청과 공급자가 정해진 처리에 따라 겨울 물목을 주고받아 겹치는 요구를 줄였사옵니다.",
+          "실패": "전하, 일부 청구는 맞추었으나 공동 사용분을 일관되게 처리할 만큼 시행이 자리 잡지는 못했사옵니다.",
+          "초성공": "전하, 겨울 물목을 둘러싼 혼선을 두루 해소하고 관청과 민간이 함께 따를 만한 처리 관행을 굳혔사옵니다.",
+          "초실패": "전하, 청구를 맞추는 과정에서 담당과 물목의 귀속이 더욱 뒤섞여 겨울 운영에 큰 혼선이 생겼사옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "1840년 4분기 함경의 겨울 관청 운영. 공동 난방 공간에 대한 기존 땔감·소모품 청구가 관청별로 중복되는 현안을 바탕으로 관청 민간운영비 중복 집행 정비를 다룬다. 최초 분야 102, 보고자 민서하의 정책경쟁형 상황이다.",
+          "fact_status": "공동 사용 공간의 겨울 땔감·소모품 청구가 관청마다 나뉘어 겹치는 것은 제공된 현황이다. 횡령이나 사적 유용, 이미 확정된 절감액은 전제하지 않는다. 기존 민간운영비 계수는 유지되며 상황 작성으로 새 재원이나 절감 효과를 발생시키지 않는다.",
+          "problem": "전하, 함경의 관청들이 겨울을 맞아 한 방을 함께 쓰면서도 땔감과 등잔기름, 종이 따위를 각 관청 몫으로 따로 청하고 있사옵니다. 실제로 불을 때고 문서를 다루는 자리는 겹치는데 청구는 나뉘어, 같은 쓰임에 관의 운영비가 거듭 나갈 형편이옵니다. 도내 관청들은 각자 맡은 일을 끊김 없이 치를 물목을 확보해야 한다 하고, 이를 마련하는 민간 공급자들은 어느 관청의 청구를 따라 얼마를 내어야 하는지 먼저 정해 달라 하옵니다. 추위가 깊어지기 전에 공동으로 쓰는 물목의 부담과 각 관청에 따로 필요한 물목의 경계를 정하실 일이옵니다.",
+          "stakeholders": [
+            {
+              "action": "공동 공간에서 쓸 물목까지 각 관청의 겨울 청구에 함께 올리고 있다.",
+              "actor": "함경의 공동 난방 공간을 쓰는 관청 담당자들",
+              "demand": "공동 사용분을 정리하더라도 각 관청에 실제 필요한 물목을 인정할 것",
+              "interest": "겨울에도 관청별 업무를 지속할 땔감과 소모품 확보"
+            },
+            {
+              "action": "관청별 청구를 받고 공동 사용분의 납품 수량과 대가를 어느 관청에 맞출지 확인을 요구하고 있다.",
+              "actor": "함경 관청에 땔감과 소모품을 대는 민간 공급자들",
+              "demand": "같은 공간에 들일 물목의 청구 주체와 총량을 정할 것",
+              "interest": "중복 요구 없이 납품할 물량과 대가의 귀속을 분명히 하는 것"
+            }
+          ],
+          "stakes": "중복 청구를 그대로 집행하면 같은 쓰임에 운영비가 거듭 들고 민간 공급자의 납품 부담도 겹친다. 반대로 필요한 물목을 가리지 않고 줄이면 혹한 속 관청 업무와 문서 처리가 지체될 수 있다. 공동 사용분과 관청별 필수분을 구분하는 집행 기준이 쟁점이다."
+        },
+        "situation_hash": "1b503cf2bae005bffc488c7d18c89348c07cda44d43305e8ac5e3e9eaba1a770",
+        "slot_id": "q19-slot-2",
+        "speech": "전하, 함경의 관청들이 겨울을 맞아 한 방을 함께 쓰면서도 땔감과 등잔기름, 종이 따위를 각 관청 몫으로 따로 청하고 있사옵니다. 실제로 불을 때고 문서를 다루는 자리는 겹치는데 청구는 나뉘어, 같은 쓰임에 관의 운영비가 거듭 나갈 형편이옵니다. 도내 관청들은 각자 맡은 일을 끊김 없이 치를 물목을 확보해야 한다 하고, 이를 마련하는 민간 공급자들은 어느 관청의 청구를 따라 얼마를 내어야 하는지 먼저 정해 달라 하옵니다. 추위가 깊어지기 전에 공동으로 쓰는 물목의 부담과 각 관청에 따로 필요한 물목의 경계를 정하실 일이옵니다.",
+        "stakeholder_review": [
+          {
+            "action": "공동 공간에서 쓸 물목까지 각 관청의 겨울 청구에 함께 올리고 있다.",
+            "actor": "함경의 공동 난방 공간을 쓰는 관청 담당자들",
+            "demand": "공동 사용분을 정리하더라도 각 관청에 실제 필요한 물목을 인정할 것",
+            "interest": "겨울에도 관청별 업무를 지속할 땔감과 소모품 확보"
+          },
+          {
+            "action": "관청별 청구를 받고 공동 사용분의 납품 수량과 대가를 어느 관청에 맞출지 확인을 요구하고 있다.",
+            "actor": "함경 관청에 땔감과 소모품을 대는 민간 공급자들",
+            "demand": "같은 공간에 들일 물목의 청구 주체와 총량을 정할 것",
+            "interest": "중복 요구 없이 납품할 물량과 대가의 귀속을 분명히 하는 것"
+          }
+        ],
+        "status": "published",
+        "title": "함경도 · 함경 관청의 겨울 공동 물목 청구",
+        "type": "policy_competition",
+        "type_reason": "중복 청구의 처리에서 운영비 지급 기준, 기존 운송 연락, 민간 거래 질서 가운데 무엇을 우선할지 겨루는 정책경쟁이다. 이해관계자의 현재 요구는 필수 물목과 납품 귀속의 명확화이며 집행을 저지하는 실제 대항은 설정하지 않는다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "ceiling",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "event_id": "q19-slot-2-event",
+      "player_text": "함: 3 내무행정역량으로 통상·상공업역량 약정 명확화. 주민협의역량으로 협의",
+      "quarter": 19,
+      "reason": "사용자 명시 행동과 추가 역량의 독립 기여 검토. 공개 난이도·초기 기준·상대 수행력 보존"
+    }
+  ]
+}

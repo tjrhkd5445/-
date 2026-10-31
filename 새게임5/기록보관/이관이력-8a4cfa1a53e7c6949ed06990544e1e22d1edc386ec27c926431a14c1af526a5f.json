@@ -1,0 +1,1323 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "automatic_faction_transfer": true,
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              101
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "국무조정 역량": 0,
+              "조선 왕권": 2,
+              "조선 행정": 5,
+              "풍양조씨파": 2
+            },
+            "source_field_id": 101,
+            "total": 9
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              126
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-07"
+            ],
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-07"
+            ],
+            "excluded": [],
+            "parts": {
+              "안동김씨파": 3,
+              "조선 외교": 2,
+              "조선 행정": 5,
+              "청나라교섭 역량": 1
+            },
+            "source_field_id": 126,
+            "total": 11
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              122
+            ],
+            "applied_modifier_ids": [
+              "1836q1-chungcheong-records:project:completion:component"
+            ],
+            "automatic_modifier_ids": [
+              "1836q1-chungcheong-records:project:completion:component"
+            ],
+            "excluded": [],
+            "parts": {
+              "군수·공병 역량": -1,
+              "왕권파": 3,
+              "조선 해군": 1,
+              "조선 행정": 5
+            },
+            "source_field_id": 122,
+            "total": 8
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "행정",
+                "왕권"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q19-slot-4-event-1"
+            },
+            "burden_reason": "기존 인력·공간·장부를 이용한 조정 업무이며 별도 현금 지출이나 추가희생은 없다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "공동보고 책임 조정의 시행착오",
+              "field_id": 101,
+              "success_name": "공동보고 책임 조정 경험"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 인력·공간·장부를 이용한 조정 업무이며 별도 현금 지출이나 추가희생은 없다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 왕권 −2.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 왕권 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 왕권 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 왕권 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 왕권 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 왕권 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 왕권 (여러 관청의 집행과 보고를 왕의 지휘 아래 연결하는 능력이 향상된다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "여러 관청의 집행과 보고를 왕의 지휘 아래 연결하는 능력이 향상된다.",
+              "nonduplication": "현금·운영비 절감·시설·태도·정치 영향력 확대를 별도 보상으로 붙이지 않는다. 기존 인사 개편과 진행사업의 성과를 다시 계산하지 않는다.",
+              "primary": "growth",
+              "reason": "새 자산의 취득이 아니라 공동 서명과 인계를 실제로 이끌어 담당 업무의 수행 능력이 지속적으로 향상되는 성과이므로 성장으로 처리한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "여러 관청의 집행과 보고를 왕의 지휘 아래 연결하는 능력이 향상된다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": null,
+                "reason": "여러 관청의 집행과 보고를 왕의 지휘 아래 연결하는 능력이 향상된다.",
+                "scope": "central",
+                "score": "왕권"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q19-slot-4-event-1",
+            "proposer_id": "person-00-prime-minister-1",
+            "relative_forecast": {
+              "advantage": -0.43570798453784876,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": -0.5261243327074993,
+                "base": 258.0646081451808,
+                "budget": 0.0,
+                "development_log2": 0.1608756672925007,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "왕권"
+                  ],
+                  "initial_national_scores": {
+                    "왕권": 120.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "왕권": 120.0,
+                    "행정": 390.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 5,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "왕권": 161.54367713579924,
+                  "행정": 412.2559493377244
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": -1.4407243327074992,
+                "base": 258.0646081451808,
+                "budget": 0.0,
+                "development_log2": 0.1608756672925007,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "왕권"
+                  ],
+                  "initial_national_scores": {
+                    "왕권": 120.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "왕권": 120.0,
+                    "행정": 390.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 5,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "왕권": 161.54367713579924,
+                  "행정": 412.2559493377244
+                },
+                "political": 2.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.11456184198611852,
+                "대실패": 0.24543815801388158,
+                "성공": 0.2745618419861183,
+                "실패": 0.2763595395034705,
+                "초성공": 0.0036404604965295517,
+                "초실패": 0.08543815801388156
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -1.4407243327074992,
+              "base": 258.0646081451808,
+              "budget": 0.0,
+              "development_log2": 0.1608756672925007,
+              "expert": 0.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "행정",
+                  "왕권"
+                ],
+                "initial_national_scores": {
+                  "왕권": 120.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "왕권": 120.0,
+                  "행정": 390.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 5,
+                "node_id": null,
+                "quarter": 0
+              },
+              "national_scores": {
+                "왕권": 161.54367713579924,
+                "행정": 412.2559493377244
+              },
+              "political": 2.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "복수 관청이 서로 다른 소관과 책임 한도를 조정하고, 실제로 보류 중인 공동 서명과 보고 인계를 함께 이행하도록 설득해야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "관청별 책임 한도를 합의해 연명 집행일정과 합동보고 담당을 함께 인계한다.",
+              "burden": "기존 관원들이 집행 범위와 보고 책임을 대조하고 공동 회의 시간을 부담한다.",
+              "observable_result": "책임 한도가 적힌 연명 집행일정과 합동보고 담당 인계가 이루어진다."
+            },
+            "result_speech": {
+              "대성공": "전하, 책임 분계를 납득시켜 여러 관청이 집행일정과 보고 담당을 함께 넘겼사옵니다. 서로 기다리던 절차가 이어졌사옵니다.",
+              "대실패": "전하, 각 관청이 책임 분계를 받아들이지 않아 공동보고 인계의 보류를 풀지 못했사옵니다.",
+              "성공": "전하, 맡은 일과 보고 책임의 경계를 받아들여 공동 서명과 인계를 이행하게 되었사옵니다.",
+              "실패": "전하, 이번에는 공동 서명을 얻지 못했사옵니다. 기존 인계 보류가 그대로 남았사옵니다.",
+              "초성공": "전하, 관청들이 책임 분계를 함께 받아들여 인계를 마쳤사옵니다. 이번 조정의 경험으로 다음 공동 집행도 한층 매끄럽게 이끌 수 있겠사옵니다.",
+              "초실패": "전하, 책임의 경계를 합의하지 못하여 공동 서명과 인계가 계속 막혀 있사옵니다. 이번 조정에서 드러난 서투른 대처를 바로잡아야 하옵니다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 제가 관청별 맡은 일과 보고할 대목을 나누고, 공동 서명은 자기 관청의 집행분에만 책임지도록 정하겠사옵니다. 기존 관원들이 일정을 맞추고 인계 문서를 다시 대조하는 수고를 들이면, 남의 지연까지 떠안을 염려를 덜고 전하께 함께 보고할 수 있사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "책임 한도를 정한 공동 인계",
+            "workload_reference": {
+              "base": "230.8341431307403354672702493197341680098",
+              "fields": {
+                "왕권": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "120",
+                  "trend_field": "행정",
+                  "value": "128.0437444901042890979934341759830304296"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "390",
+                  "trend_field": "행정",
+                  "value": "416.1421695928389395684786610719448488961"
+                }
+              },
+              "node_id": null,
+              "quarter": 19,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "행정",
+                "외교"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q19-slot-4-event-2"
+            },
+            "burden_reason": "기존 인력·공간·장부를 이용한 조정 업무이며 별도 현금 지출이나 추가희생은 없다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "대청 공문 보고 조정의 시행착오",
+              "field_id": 126,
+              "success_name": "대청 공문 보고 조정 경험"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 인력·공간·장부를 이용한 조정 업무이며 별도 현금 지출이나 추가희생은 없다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 외교 −2.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 외교 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 외교 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 외교 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 외교 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 외교 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 외교 (대청 공문을 다루는 국내 관청의 조정과 회답 보고 능력이 향상된다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "대청 공문을 다루는 국내 관청의 조정과 회답 보고 능력이 향상된다.",
+              "nonduplication": "현금·운영비 절감·시설·태도·정치 영향력 확대를 별도 보상으로 붙이지 않는다. 기존 인사 개편과 진행사업의 성과를 다시 계산하지 않는다.",
+              "primary": "growth",
+              "reason": "새 자산의 취득이 아니라 공동 서명과 인계를 실제로 이끌어 담당 업무의 수행 능력이 지속적으로 향상되는 성과이므로 성장으로 처리한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "대청 공문을 다루는 국내 관청의 조정과 회답 보고 능력이 향상된다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": null,
+                "reason": "대청 공문을 다루는 국내 관청의 조정과 회답 보고 능력이 향상된다.",
+                "scope": "central",
+                "score": "외교"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q19-slot-4-event-2",
+            "proposer_id": "person-22-qing-minister-26",
+            "relative_forecast": {
+              "advantage": 0.4554443636115654,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": -0.5261243327074993,
+                "base": 258.0646081451808,
+                "budget": 0.0,
+                "development_log2": 0.1608756672925007,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "왕권"
+                  ],
+                  "initial_national_scores": {
+                    "왕권": 120.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "왕권": 120.0,
+                    "행정": 390.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 5,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "왕권": 161.54367713579924,
+                  "행정": 412.2559493377244
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": -0.15996499360227623,
+                "base": 262.1124628892712,
+                "budget": 0.0,
+                "development_log2": -0.03676499360227625,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "외교"
+                  ],
+                  "initial_national_scores": {
+                    "외교": 160.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "외교": 160.0,
+                    "행정": 390.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 6,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "외교": 166.65118675,
+                  "행정": 412.2559493377244
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.2075257323252534,
+                "대실패": 0.15247426767474673,
+                "성공": 0.3537628661626266,
+                "실패": 0.21935570075606006,
+                "초성공": 0.05064429924393987,
+                "초실패": 0.016237133837373355
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -0.15996499360227623,
+              "base": 262.1124628892712,
+              "budget": 0.0,
+              "development_log2": -0.03676499360227625,
+              "expert": 1.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "행정",
+                  "외교"
+                ],
+                "initial_national_scores": {
+                  "외교": 160.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "외교": 160.0,
+                  "행정": 390.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 6,
+                "node_id": null,
+                "quarter": 0
+              },
+              "national_scores": {
+                "외교": 166.65118675,
+                "행정": 412.2559493377244
+              },
+              "political": 3.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "복수 관청이 서로 다른 소관과 책임 한도를 조정하고, 실제로 보류 중인 공동 서명과 보고 인계를 함께 이행하도록 설득해야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "기존 대청 왕래 공문의 확인·회답 자료 책임을 국내 관청별로 나누고 그 범위에 한정해 공동보고 인계를 합의한다.",
+              "burden": "기존 공문과 보고 항목을 관청 사이에서 대조하고 담당별 책임 문구를 조정한다.",
+              "observable_result": "대청 공문 관련 책임 범위를 수용한 관청들이 공동 서명과 보고 인계를 이행한다."
+            },
+            "result_speech": {
+              "대성공": "전하, 책임 분계를 납득시켜 여러 관청이 집행일정과 보고 담당을 함께 넘겼사옵니다. 서로 기다리던 절차가 이어졌사옵니다.",
+              "대실패": "전하, 각 관청이 책임 분계를 받아들이지 않아 공동보고 인계의 보류를 풀지 못했사옵니다.",
+              "성공": "전하, 맡은 일과 보고 책임의 경계를 받아들여 공동 서명과 인계를 이행하게 되었사옵니다.",
+              "실패": "전하, 이번에는 공동 서명을 얻지 못했사옵니다. 기존 인계 보류가 그대로 남았사옵니다.",
+              "초성공": "전하, 관청들이 책임 분계를 함께 받아들여 인계를 마쳤사옵니다. 이번 조정의 경험으로 다음 공동 집행도 한층 매끄럽게 이끌 수 있겠사옵니다.",
+              "초실패": "전하, 책임의 경계를 합의하지 못하여 공동 서명과 인계가 계속 막혀 있사옵니다. 이번 조정에서 드러난 서투른 대처를 바로잡아야 하옵니다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 청나라와 오가는 기존 공문에 관하여 어느 관청이 사실을 확인하고 어느 관청이 회답 자료를 올릴지 먼저 가르시옵소서. 각 관청이 확인한 범위에만 함께 서명하게 하면, 대외 문서가 남의 일까지 책임지는 빌미가 되지 않사옵니다. 국내 담당자들이 공문과 보고 항목을 대조하는 수고로 인계의 막힘을 풀 수 있겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "청나라 왕래 문서의 국내 보고 범위 조정",
+            "workload_reference": {
+              "base": "268.8778563819745182993579956706327672609",
+              "fields": {
+                "외교": {
+                  "growth_multiplier": "5.657142857142857142857142857142857142855",
+                  "initial": "160",
+                  "trend_field": "외교",
+                  "value": "173.7274108108311926464779898066542037310"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "390",
+                  "trend_field": "행정",
+                  "value": "416.1421695928389395684786610719448488961"
+                }
+              },
+              "node_id": null,
+              "quarter": 19,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "행정",
+                "해군"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q19-slot-4-event-3"
+            },
+            "burden_reason": "기존 인력·공간·장부를 이용한 조정 업무이며 별도 현금 지출이나 추가희생은 없다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "수군 군수보고 인계 조정의 시행착오",
+              "field_id": 122,
+              "success_name": "수군 군수보고 인계 조정 경험"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 인력·공간·장부를 이용한 조정 업무이며 별도 현금 지출이나 추가희생은 없다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 해군 −2.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 해군 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 해군 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 해군 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 해군 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 해군 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 해군 (수군 군수 현황을 중앙에서 함께 보고하고 넘겨받는 운영 능력이 향상된다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "수군 군수 현황을 중앙에서 함께 보고하고 넘겨받는 운영 능력이 향상된다.",
+              "nonduplication": "현금·운영비 절감·시설·태도·정치 영향력 확대를 별도 보상으로 붙이지 않는다. 기존 인사 개편과 진행사업의 성과를 다시 계산하지 않는다.",
+              "primary": "growth",
+              "reason": "새 자산의 취득이 아니라 공동 서명과 인계를 실제로 이끌어 담당 업무의 수행 능력이 지속적으로 향상되는 성과이므로 성장으로 처리한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "수군 군수 현황을 중앙에서 함께 보고하고 넘겨받는 운영 능력이 향상된다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": null,
+                "reason": "수군 군수 현황을 중앙에서 함께 보고하고 넘겨받는 운영 능력이 향상된다.",
+                "scope": "central",
+                "score": "해군"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q19-slot-4-event-3",
+            "proposer_id": "person-18-engineer-chief-22",
+            "relative_forecast": {
+              "advantage": -0.5499349970459169,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": -0.5261243327074993,
+                "base": 258.0646081451808,
+                "budget": 0.0,
+                "development_log2": 0.1608756672925007,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "왕권"
+                  ],
+                  "initial_national_scores": {
+                    "왕권": 120.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "왕권": 120.0,
+                    "행정": 390.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 5,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "왕권": 161.54367713579924,
+                  "행정": 412.2559493377244
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": -1.604890777818261,
+                "base": 226.8907739051176,
+                "budget": 0.0,
+                "development_log2": -0.03669077781826102,
+                "expert": -1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "해군"
+                  ],
+                  "initial_national_scores": {
+                    "해군": 120.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "해군": 120.0,
+                    "행정": 390.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 5,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "해군": 124.8724812,
+                  "행정": 412.2559493377244
+                },
+                "political": 3.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.10261310680127578,
+                "대실패": 0.2573868931987242,
+                "성공": 0.2626131068012759,
+                "실패": 0.27934672329968097,
+                "초성공": 0.0006532767003188944,
+                "초실패": 0.0973868931987242
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -1.604890777818261,
+              "base": 226.8907739051176,
+              "budget": 0.0,
+              "development_log2": -0.03669077781826102,
+              "expert": -1.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "행정",
+                  "해군"
+                ],
+                "initial_national_scores": {
+                  "해군": 120.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "해군": 120.0,
+                  "행정": 390.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 5,
+                "node_id": null,
+                "quarter": 0
+              },
+              "national_scores": {
+                "해군": 124.8724812,
+                "행정": 412.2559493377244
+              },
+              "political": 3.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "복수 관청이 서로 다른 소관과 책임 한도를 조정하고, 실제로 보류 중인 공동 서명과 보고 인계를 함께 이행하도록 설득해야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "수군 군수보고의 확인 항목과 인수 책임을 한정하여 중앙 관청들의 공동 서명 및 합동보고 담당 인계를 합의한다.",
+              "burden": "기존 군수 실무자들이 장부의 보고 항목과 인수 시점·담당을 대조한다.",
+              "observable_result": "수군 군수보고에 관한 한정 책임을 받아들인 관청들이 공동 서명과 인계를 이행한다."
+            },
+            "result_speech": {
+              "대성공": "전하, 책임 분계를 납득시켜 여러 관청이 집행일정과 보고 담당을 함께 넘겼사옵니다. 서로 기다리던 절차가 이어졌사옵니다.",
+              "대실패": "전하, 각 관청이 책임 분계를 받아들이지 않아 공동보고 인계의 보류를 풀지 못했사옵니다.",
+              "성공": "전하, 맡은 일과 보고 책임의 경계를 받아들여 공동 서명과 인계를 이행하게 되었사옵니다.",
+              "실패": "전하, 이번에는 공동 서명을 얻지 못했사옵니다. 기존 인계 보류가 그대로 남았사옵니다.",
+              "초성공": "전하, 관청들이 책임 분계를 함께 받아들여 인계를 마쳤사옵니다. 이번 조정의 경험으로 다음 공동 집행도 한층 매끄럽게 이끌 수 있겠사옵니다.",
+              "초실패": "전하, 책임의 경계를 합의하지 못하여 공동 서명과 인계가 계속 막혀 있사옵니다. 이번 조정에서 드러난 서투른 대처를 바로잡아야 하옵니다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 수군에 관한 군수 보고부터 넘기는 쪽과 받는 쪽이 확인할 수량·시점·담당을 따로 적고, 각자 확인한 대목만 연명하게 하겠사옵니다. 기존 군수 실무자들이 장부와 인계 항목을 맞추는 수고는 들겠으나, 알지 못하는 일의 책임까지 함께 진다는 염려를 덜어 공동 인계를 움직일 수 있사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "수군 군수보고의 한정 인수",
+            "workload_reference": {
+              "base": "232.7350864389588267037263927542797726550",
+              "fields": {
+                "해군": {
+                  "growth_multiplier": "5.535714285714285714285714285714285714285",
+                  "initial": "120",
+                  "trend_field": "해군",
+                  "value": "130.1613352781484848277219638978803436510"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "390",
+                  "trend_field": "행정",
+                  "value": "416.1421695928389395684786610719448488961"
+                }
+              },
+              "node_id": null,
+              "quarter": 19,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_target": "왕권",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "7c1461e460d36f0837d79977a2c43bdf95c0f3352bed167482c64d11eea3304d",
+        "effect_selection_version": 1,
+        "field_ids": [
+          101,
+          126,
+          122
+        ],
+        "generation_version": 2,
+        "id": "q19-slot-4-event",
+        "opponent": {
+          "action": "그 요구가 정해질 때까지 연명 집행일정의 공동 서명과 합동보고 담당 인계를 보류하여 관청 간 공동 집행의 출발을 막고 있사옵니다.",
+          "basis": {
+            "attitude_countries": [],
+            "country": "조선",
+            "fields": [
+              "행정",
+              "왕권"
+            ],
+            "modifier_reviews": []
+          },
+          "capacity_field_ids": [
+            102
+          ],
+          "faction": "안동김씨파",
+          "faction_basis_reason": "기존 중앙 관청의 소관·결재 관행과 책임 한도를 지키려는 해당 실무책임자들의 행정 기반을 안동김씨파에 연결한다. 관료 전체나 파벌 구성원 전원의 일률적 저항으로 보지 않는다.",
+          "failure_effect": "현재의 연명 집행일정 공동 서명 및 합동보고 담당 인계 보류가 계속되어 공동조정을 통한 왕권 성장을 이루지 못한다. 새로운 범죄 인정이나 자동 처벌, 별도 사업 실패는 발생하지 않는다.",
+          "name": "공동보고 인계를 유보한 중앙 관청 실무책임자들",
+          "relative_power": {
+            "advantage": -0.5261243327074993,
+            "base": 258.0646081451808,
+            "budget": 0.0,
+            "development_log2": 0.1608756672925007,
+            "expert": 1.0,
+            "initial_anchor": {
+              "country": "조선",
+              "fields": [
+                "행정",
+                "왕권"
+              ],
+              "initial_national_scores": {
+                "왕권": 120.0,
+                "행정": 390.0
+              },
+              "initial_scores": {
+                "왕권": 120.0,
+                "행정": 390.0
+              },
+              "log2_relative": 0.0,
+              "national_bonus": 5,
+              "node_id": null,
+              "quarter": 0
+            },
+            "national_scores": {
+              "왕권": 161.54367713579924,
+              "행정": 412.2559493377244
+            },
+            "political": 3.0,
+            "royal": 0.0
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "공동 서명과 보고 담당 인계를 실제로 보관·처리하는 관청 실무책임자들이 함께 인계를 보류하고 있어 여러 관청의 집행 출발을 저지할 수 있다."
+          },
+          "requirement_value": 0,
+          "workload_reference": {
+            "base": "230.8341431307403354672702493197341680098",
+            "fields": {
+              "왕권": {
+                "growth_multiplier": "3.919246031746031746031746031746031746032",
+                "initial": "120",
+                "trend_field": "행정",
+                "value": "128.0437444901042890979934341759830304296"
+              },
+              "행정": {
+                "growth_multiplier": "3.919246031746031746031746031746031746032",
+                "initial": "390",
+                "trend_field": "행정",
+                "value": "416.1421695928389395684786610719448488961"
+              }
+            },
+            "node_id": null,
+            "quarter": 19,
+            "version": "era-workload-v1"
+          }
+        },
+        "opponent_bonus": {
+          "applied_capacity_field_ids": [],
+          "applied_modifier_ids": [],
+          "automatic_modifier_ids": [],
+          "excluded": [],
+          "parts": {
+            "내무행정 역량": 1,
+            "안동김씨파": 3,
+            "조선 왕권": 2,
+            "조선 행정": 5
+          },
+          "source_field_id": null,
+          "total": 11
+        },
+        "person_field_catalog_hash": "4e073dc800c63ad06e77a40b9215d053387d22bab950edbfbf6c974bd07777d2",
+        "person_field_version": 2,
+        "quarter": 19,
+        "relative_node_id": null,
+        "relative_rule": {
+          "anchor_quarter": 0,
+          "calibration": {
+            "held_out": false,
+            "historical_cases": 63,
+            "success_mae_pp": 2.77581,
+            "success_max_error_pp": 5.20336
+          },
+          "coefficients": {
+            "agreed_start_royal": 0.2,
+            "budget": 0.553,
+            "completion_expert": 0.2,
+            "expert": 0.4406,
+            "initial_national": 0.5638,
+            "nonopposed_intercept": 0.4935,
+            "opposed_contrast": 0.6958,
+            "opposed_difficulty": 0.7268,
+            "opposed_tie": 0.20067069546215124,
+            "relative_development": 1.0,
+            "roleplay": 0.5077,
+            "royal": 0.4345,
+            "support": 0.474
+          },
+          "completion_conditions": false,
+          "difficulty": {
+            "극한": {
+              "completion": 2.1972245773362196,
+              "nonopposed": 2.9444389791664403,
+              "opposed": 1.4,
+              "reward": "1.75"
+            },
+            "다소어려움": {
+              "completion": 0.4054651081081644,
+              "nonopposed": 0.8472978603872037,
+              "opposed": 0.35,
+              "reward": "1.15"
+            },
+            "매우쉬움": {
+              "completion": -0.8472978603872037,
+              "nonopposed": -1.3862943611198906,
+              "opposed": -0.7,
+              "reward": "0.60"
+            },
+            "매우어려움": {
+              "completion": 1.3862943611198906,
+              "nonopposed": 2.1972245773362196,
+              "opposed": 1.05,
+              "reward": "1.50"
+            },
+            "보통": {
+              "completion": 0,
+              "nonopposed": 0.4054651081081644,
+              "opposed": 0,
+              "reward": "1.00"
+            },
+            "쉬움": {
+              "completion": -0.4054651081081644,
+              "nonopposed": -0.4054651081081644,
+              "opposed": -0.35,
+              "reward": "0.80"
+            },
+            "어려움": {
+              "completion": 0.8472978603872037,
+              "nonopposed": 1.3862943611198906,
+              "opposed": 0.7,
+              "reward": "1.30"
+            }
+          },
+          "draw_sides": 9007199254740992,
+          "national_floor": 1,
+          "national_reference": 7,
+          "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+          "support_knee": 5,
+          "support_reference": 3,
+          "version": "integrated-v2"
+        },
+        "reporter_id": "person-00-prime-minister-1",
+        "response_allocation_audit": [
+          {
+            "count_before": 4,
+            "eligible_scores": [
+              "외교",
+              "육군",
+              "해군"
+            ],
+            "field_id": 126,
+            "least_used_scores": [
+              "외교"
+            ],
+            "number": 2,
+            "score": "외교"
+          },
+          {
+            "count_before": 5,
+            "eligible_scores": [
+              "육군",
+              "해군"
+            ],
+            "field_id": 122,
+            "least_used_scores": [
+              "육군",
+              "해군"
+            ],
+            "number": 3,
+            "score": "해군"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "외교",
+          "해군"
+        ],
+        "result_speech": {
+          "대성공": "전하, 책임 분계를 납득시켜 여러 관청이 집행일정과 보고 담당을 함께 넘겼사옵니다. 서로 기다리던 절차가 이어졌사옵니다.",
+          "대실패": "전하, 각 관청이 책임 분계를 받아들이지 않아 공동보고 인계의 보류를 풀지 못했사옵니다.",
+          "성공": "전하, 맡은 일과 보고 책임의 경계를 받아들여 공동 서명과 인계를 이행하게 되었사옵니다.",
+          "실패": "전하, 이번에는 공동 서명을 얻지 못했사옵니다. 기존 인계 보류가 그대로 남았사옵니다.",
+          "초성공": "전하, 관청들이 책임 분계를 함께 받아들여 인계를 마쳤사옵니다. 이번 조정의 경험으로 다음 공동 집행도 한층 매끄럽게 이끌 수 있겠사옵니다.",
+          "초실패": "전하, 책임의 경계를 합의하지 못하여 공동 서명과 인계가 계속 막혀 있사옵니다. 이번 조정에서 드러난 서투른 대처를 바로잡아야 하옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "이번 일은 이미 진행 중인 인사 개편이나 내정 사업을 다시 다루자는 것이 아니옵니다. 새 공공정책을 맡길 때 관청 사이의 집행 순서와 보고 책임을 연결하는 문제이옵니다. 안동김씨파에 기반을 둔 이 실무책임자들은 기존 중앙 관청의 소관과 결재 관행을 지켜 왔으므로, 공동 인계가 자기 관청의 책임과 권한을 어디까지 바꿀지 먼저 정하라 요구하고 있사옵니다.",
+          "fact_status": "현재 확인된 대항은 이 실무책임자들이 책임 분계가 정해질 때까지 공동 서명을 하지 않고, 관청별로 마련한 집행일정과 보고 담당의 합동 인계를 실제로 붙들고 있다는 것이옵니다. 안동김씨파 전체나 모든 관원의 뜻이라고 단정할 수 없으며, 이들에게 범법이나 반역의 혐의를 붙일 근거도 없사옵니다.",
+          "problem": "전하, 새로 올리실 공공정책을 여러 관청이 함께 집행하게 하려 하나, 공동보고 인계를 유보한 중앙 관청 실무책임자들이 연명 집행일정과 합동보고의 인계를 보류하고 있사옵니다. 각 관청의 일을 한데 모아 전하께 아뢰는 길이 이 대목에서 막혔사옵니다.",
+          "stakeholders": [
+            {
+              "action": "그 요구가 정해질 때까지 연명 집행일정의 공동 서명과 합동보고 담당 인계를 보류하여 관청 간 공동 집행의 출발을 막고 있사옵니다.",
+              "actor": "공동보고 인계를 유보한 중앙 관청 실무책임자들",
+              "demand": "관청별 집행 범위와 보고 책임, 다른 관청의 지연이 생겼을 때 책임질 곳을 먼저 분명히 정한 뒤 인계하라 요구하옵니다.",
+              "interest": "전하, 이들은 범위가 정해지지 않은 남의 일까지 함께 책임지는 일을 피하고, 소속 관청의 소관과 결재권을 지키려 하옵니다."
+            }
+          ],
+          "stakes": "전하께서 관청들의 책임을 엮어 집행과 보고를 움직이시면 새 공공정책을 이끄시는 권위가 자랄 것이옵니다. 이 막힘을 풀지 못하면 지금의 인계 보류가 이어져 공동 집행을 통한 왕권의 성장은 이루지 못하옵니다. 그 결과만으로 책임자들을 벌하거나 다른 사업을 무너뜨릴 사안은 아니옵니다."
+        },
+        "situation_hash": "9fe7d3cd6649b17e7c65217ccd92ad7fafe610a1d38a55683d1188fa8b37ae35",
+        "slot_id": "q19-slot-4",
+        "speech": "전하, 새로 올리실 공공정책을 여러 관청이 함께 집행하게 하려 하나, 공동보고 인계를 유보한 중앙 관청 실무책임자들이 연명 집행일정과 합동보고의 인계를 보류하고 있사옵니다. 각 관청의 일을 한데 모아 전하께 아뢰는 길이 이 대목에서 막혔사옵니다.",
+        "stakeholder_review": [
+          {
+            "action": "그 요구가 정해질 때까지 연명 집행일정의 공동 서명과 합동보고 담당 인계를 보류하여 관청 간 공동 집행의 출발을 막고 있사옵니다.",
+            "actor": "공동보고 인계를 유보한 중앙 관청 실무책임자들",
+            "demand": "관청별 집행 범위와 보고 책임, 다른 관청의 지연이 생겼을 때 책임질 곳을 먼저 분명히 정한 뒤 인계하라 요구하옵니다.",
+            "interest": "전하, 이들은 범위가 정해지지 않은 남의 일까지 함께 책임지는 일을 피하고, 소속 관청의 소관과 결재권을 지키려 하옵니다."
+          }
+        ],
+        "status": "published",
+        "title": "중앙 · 중앙 관청의 공동보고 인계 보류",
+        "type": "actual_opposition",
+        "type_reason": "실무책임자들이 공동 서명과 합동보고 인계를 실제로 보류하여 집행을 막고 있으므로, 이들의 구체적인 저지 행동을 해소해야 하는 실제대항이다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "ceiling",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "event_id": "q19-slot-4-event",
+      "player_text": "중2: 2 내무행정역량. 교육·인력양성으로 담당자 교육.",
+      "quarter": 19,
+      "reason": "사용자 명시 행동과 추가 역량의 독립 기여 검토. 공개 난이도·초기 기준·상대 수행력 보존"
+    }
+  ]
+}
