@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 586,
+  "revision": 597,
   "quarter_index": 20,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "126.1212060120",
         "외교": "168.942640567812500000",
         "공군": "0",
-        "왕권": "178.196387231912167087522366151530368"
+        "왕권": "181.76031497655041042927281347456097536"
       }
     },
     "일본": {
@@ -1298,7 +1298,7 @@
       }
     }
   },
-  "cash": "6.56873496991946478302083911611699383431",
+  "cash": "0.56873496991946478302083911611699383431",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -4443,6 +4443,554 @@
         "rule": "start-capacities"
       },
       "start_grade": "성공",
+      "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+      "relative_rule": {
+        "version": "integrated-v2",
+        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+        "draw_sides": 9007199254740992,
+        "national_floor": 1,
+        "anchor_quarter": 0,
+        "national_reference": 7,
+        "support_reference": 3,
+        "support_knee": 5,
+        "coefficients": {
+          "initial_national": 0.5638,
+          "relative_development": 1.0,
+          "expert": 0.4406,
+          "support": 0.474,
+          "royal": 0.4345,
+          "budget": 0.553,
+          "nonopposed_intercept": 0.4935,
+          "opposed_contrast": 0.6958,
+          "opposed_difficulty": 0.7268,
+          "opposed_tie": 0.20067069546215124,
+          "roleplay": 0.5077,
+          "completion_expert": 0.2,
+          "agreed_start_royal": 0.2
+        },
+        "difficulty": {
+          "매우쉬움": {
+            "nonopposed": -1.3862943611198906,
+            "opposed": -0.7,
+            "completion": -0.8472978603872037,
+            "reward": "0.60"
+          },
+          "쉬움": {
+            "nonopposed": -0.4054651081081644,
+            "opposed": -0.35,
+            "completion": -0.4054651081081644,
+            "reward": "0.80"
+          },
+          "보통": {
+            "nonopposed": 0.4054651081081644,
+            "opposed": 0,
+            "completion": 0,
+            "reward": "1.00"
+          },
+          "다소어려움": {
+            "nonopposed": 0.8472978603872037,
+            "opposed": 0.35,
+            "completion": 0.4054651081081644,
+            "reward": "1.15"
+          },
+          "어려움": {
+            "nonopposed": 1.3862943611198906,
+            "opposed": 0.7,
+            "completion": 0.8472978603872037,
+            "reward": "1.30"
+          },
+          "매우어려움": {
+            "nonopposed": 2.1972245773362196,
+            "opposed": 1.05,
+            "completion": 1.3862943611198906,
+            "reward": "1.50"
+          },
+          "극한": {
+            "nonopposed": 2.9444389791664403,
+            "opposed": 1.4,
+            "completion": 2.1972245773362196,
+            "reward": "1.75"
+          }
+        },
+        "calibration": {
+          "historical_cases": 63,
+          "success_mae_pp": 2.77581,
+          "success_max_error_pp": 5.20336,
+          "held_out": false
+        },
+        "completion_conditions": false
+      }
+    },
+    "clan-local-elite-privilege-remedy:project": {
+      "id": "clan-local-elite-privilege-remedy:project",
+      "source_event": "clan-local-elite-privilege-remedy",
+      "title": "공무 인계·독립 감사에 따른 문중·향촌 특혜 시정",
+      "choice": {
+        "number": 1,
+        "policy_id": "clan-local-elite-privilege-remedy-1",
+        "proposer_id": "person-01-interior-minister-2",
+        "title": "공무 인계·독립 감사에 따른 문중·향촌 특혜 시정",
+        "speech": "전하, 정당한 재산과 공적 권한, 관행상의 특혜를 가르겠사옵니다. 위임자가 공무를 인수한 뒤 문제의 징수와 공동재산 처분을 멈추고, 입증된 사비 지출과 남은 의무는 별도로 정산하겠사옵니다. 감사원의 독립 확인과 중추원의 심의를 받으며 임시 위임의 범위와 기한, 이의를 올릴 길을 밝히겠사옵니다.",
+        "expected_effect": "완료 시 문중·향촌 유력층의 기득권 부정치 제거. 행정 성장 보상은 전국 9지역에 단일 총량을 균등 배분한다.",
+        "mode": "project",
+        "cost_profile": "대규모",
+        "reward_kind": "유료즉시",
+        "cash_cost": "6.00",
+        "extra_burden": 1,
+        "burden_reason": "중앙 공통 기준·인계·감사·심의 절차를 정비하는 제도 재편 1개 사업이다. 지방은 기존 관청으로 집행하며 별도 지역 시설·신규 조직을 짓지 않는다. 실제 사비 정산액은 미확정이므로 자동 현금 효과나 추가 보상으로 산입하지 않는다.",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "행정",
+            "민심"
+          ],
+          "policy_id": "clan-local-elite-privilege-remedy-1",
+          "capacity_reviews": [
+            {
+              "field_id": 102,
+              "request_id": "clan-local-elite-privilege-remedy-1-capacity-102",
+              "applies": true,
+              "reason": "내무부가 공무 인계·위임 범위·시정 집행을 담당한다."
+            },
+            {
+              "field_id": 111,
+              "request_id": "clan-local-elite-privilege-remedy-1-capacity-111",
+              "applies": true,
+              "reason": "기존 장부·권한 근거·사비 지출과 중복 정산 여부를 대조한다."
+            },
+            {
+              "field_id": 118,
+              "request_id": "clan-local-elite-privilege-remedy-1-capacity-118",
+              "applies": true,
+              "reason": "당사자의 소명과 주민 의견을 받아 인계·이용 기준을 협의한다."
+            }
+          ]
+        },
+        "requirement": {
+          "difficulty": "어려움",
+          "reason": "향촌의 기존 권한과 관행을 구분하고 여러 관청과 당사자의 이해를 조정하는 전국 제도 재편이다. 확정되지 않은 범죄·저항을 가정하지 않는다."
+        },
+        "difficulty": "어려움",
+        "component_spec": {
+          "field_id": 117,
+          "success_name": "향촌 특혜 시정의 인계·검증 경험",
+          "failure_name": "향촌 권한 시정의 인계·검증 혼선"
+        },
+        "growth_targets": [
+          {
+            "country": "조선",
+            "scope": "node",
+            "node_id": "joseon-node-01",
+            "score": "행정",
+            "reason": "전국 지방제도 시정의 행정 성장 단일 총량 산정 기준"
+          }
+        ],
+        "growth_distribution": {
+          "version": 1,
+          "method": "equal",
+          "coverage": "nationwide",
+          "node_ids": [
+            "joseon-node-01",
+            "joseon-node-02",
+            "joseon-node-03",
+            "joseon-node-04",
+            "joseon-node-05",
+            "joseon-node-06",
+            "joseon-node-07",
+            "joseon-node-08",
+            "joseon-node-09"
+          ],
+          "basis": "전국 향촌에 공통 적용하는 시정 기준의 성장 보상 총량을 전국 9지역에 균등 배분한다. 수혜지역 수는 별도 사업 참여거점 배수가 아니다."
+        },
+        "effects_by_grade": {
+          "초실패": [],
+          "대실패": [],
+          "실패": [],
+          "성공": [],
+          "대성공": [],
+          "초성공": []
+        },
+        "execution_by_grade": {
+          "초실패": "none",
+          "대실패": "none",
+          "실패": "none",
+          "성공": "choice",
+          "대성공": "choice",
+          "초성공": "choice"
+        },
+        "effect_review": {
+          "primary": "negative_removal",
+          "direct_result": "문중·향촌 유력층의 관행적 특혜 시정",
+          "reason": "정당한 재산·공적 권한·관행 특혜를 구분하고 공무 인계·독립 감사·공통 이용 기준으로 문중·향촌의 구조적 특혜를 시정한다.",
+          "nonduplication": "기존 인사 개입·지역 정보 독점 해소 사업과 구분하며 현금·파벌·시설 보상을 추가하지 않는다.",
+          "version": 1
+        },
+        "response": {
+          "action": "공무 인계 후 해당 징수·공동재산 처분을 중지하고 공통 이용·처리 기준을 시행한다.",
+          "burden": "위임자·기한 지정과 장부 대조·소명·독립 감사·중추원 심의에 기존 담당자의 업무가 든다.",
+          "observable_result": "정당한 권리를 보존하면서 관행 특혜를 시정하고 임시 위임을 종료한다."
+        },
+        "project_spec": {
+          "project_type": "objective",
+          "cash": {
+            "min": "5.00",
+            "base": "6.00",
+            "max": "8.00"
+          },
+          "duration": {
+            "min": 4,
+            "base": 6,
+            "max": 8
+          },
+          "completion_dc": 15,
+          "completion_level": "어려움",
+          "completion_reason": "지방의 관행적 우선권을 실제 시정하고 공무·재산 인계와 정산을 마무리하는 제도 재편이다.",
+          "completion_field_ids": [
+            117
+          ],
+          "completion_effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [
+              {
+                "kind": "retire_negative_modifier",
+                "modifier_id": "joseon1836-modifier-15",
+                "delta": 0,
+                "reason": "정당한 재산·공적 권한·관행 특혜를 구분하고 공무 인계·독립 감사·공통 이용 기준으로 문중·향촌의 구조적 특혜를 시정한다."
+              }
+            ],
+            "대성공": [
+              {
+                "kind": "retire_negative_modifier",
+                "modifier_id": "joseon1836-modifier-15",
+                "delta": 0,
+                "reason": "정당한 재산·공적 권한·관행 특혜를 구분하고 공무 인계·독립 감사·공통 이용 기준으로 문중·향촌의 구조적 특혜를 시정한다."
+              }
+            ],
+            "초성공": [
+              {
+                "kind": "retire_negative_modifier",
+                "modifier_id": "joseon1836-modifier-15",
+                "delta": 0,
+                "reason": "정당한 재산·공적 권한·관행 특혜를 구분하고 공무 인계·독립 감사·공통 이용 기준으로 문중·향촌의 구조적 특혜를 시정한다."
+              }
+            ]
+          },
+          "result_speech": {
+            "초실패": "전하, 향촌의 권한과 관행을 가르고 시정하는 일의 경과를 아뢰옵니다.",
+            "대실패": "전하, 향촌의 권한과 관행을 가르고 시정하는 일의 경과를 아뢰옵니다.",
+            "실패": "전하, 향촌의 권한과 관행을 가르고 시정하는 일의 경과를 아뢰옵니다.",
+            "성공": "전하, 향촌의 권한과 관행을 가르고 시정하는 일의 경과를 아뢰옵니다.",
+            "대성공": "전하, 향촌의 권한과 관행을 가르고 시정하는 일의 경과를 아뢰옵니다.",
+            "초성공": "전하, 향촌의 권한과 관행을 가르고 시정하는 일의 경과를 아뢰옵니다."
+          },
+          "negative_removal_reward_version": 1,
+          "completion_requirement": 0.8472978603872037
+        },
+        "integration": {
+          "representative_player_text": "민서하 내무대신 — 조사·인계·시정 집행 총괄",
+          "roles": {
+            "민서하": "조사·인계·집행",
+            "최은재": "독립 감사",
+            "유정연": "기준·집행 여건 심의",
+            "한도연": "부처 조정"
+          },
+          "safeguards": [
+            "위임자 인계 후 문제 징수·처분 중지",
+            "사안별 인계 기한 지정·인계 전 징수 처분 확대 금지",
+            "확인된 사비 지출·잔여 의무만 정산·관행 예상수익 보상 제외",
+            "정산 다툼과 공무 인계 분리",
+            "위임자의 이해충돌 배제·권한 기한 명시·종료",
+            "사유재산 보호·양측 인계목록 확인·다툼 별도 감사",
+            "주민 진술·자료 독립 접근·소명·보복 확인·기준과 이의 경로 공표"
+          ]
+        },
+        "effect_selection_version": 1,
+        "economy_multiplier": "1.00",
+        "base_cash_cost": 6,
+        "task_reward": {
+          "version": 2,
+          "difficulty": "어려움",
+          "multiplier": "1.30"
+        },
+        "workload_reference": {
+          "version": "era-workload-v1",
+          "quarter": 20,
+          "node_id": null,
+          "fields": {
+            "행정": {
+              "initial": "390",
+              "trend_field": "행정",
+              "growth_multiplier": "3.919246031746031746031746031746031746032",
+              "value": "417.5656193125621774357685360847194291075"
+            },
+            "민심": {
+              "initial": "360",
+              "trend_field": "민심",
+              "growth_multiplier": "4.278301886792452830188679245283018867924",
+              "value": "387.1382406481694069272066534071979445993"
+            }
+          },
+          "base": "402.0641978786827906912373906269343435290"
+        },
+        "workload_duration": {
+          "version": "era-workload-v1",
+          "phase": "start",
+          "fixed_quarter": 20,
+          "reference": "402.0641978786827906912373906269343435290",
+          "current_base": "404.2785979614283367501103127495733531087",
+          "ratio": "0.9945225888931255794164783172490725480229",
+          "original": {
+            "min": 4,
+            "base": 6,
+            "max": 8
+          },
+          "converted": {
+            "min": 4,
+            "base": 6,
+            "max": 8
+          }
+        },
+        "disclosure": {
+          "participant_count": 1,
+          "rows": [
+            {
+              "grade": "초실패",
+              "growth": [
+                "조선 한성 행정 −0.08~−0.07%p",
+                "조선 경기도 행정 −0.08~−0.07%p",
+                "조선 충청도 행정 −0.08~−0.07%p",
+                "조선 전라도 행정 −0.08~−0.07%p",
+                "조선 경상도 행정 −0.08~−0.07%p",
+                "조선 강원도 행정 −0.08~−0.07%p",
+                "조선 황해도 행정 −0.08~−0.07%p",
+                "조선 평안도 행정 −0.08~−0.07%p",
+                "조선 함경도 행정 −0.08~−0.07%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "대실패",
+              "growth": [
+                "조선 한성 행정 −0.08~−0.07%p",
+                "조선 경기도 행정 −0.08~−0.07%p",
+                "조선 충청도 행정 −0.08~−0.07%p",
+                "조선 전라도 행정 −0.08~−0.07%p",
+                "조선 경상도 행정 −0.08~−0.07%p",
+                "조선 강원도 행정 −0.08~−0.07%p",
+                "조선 황해도 행정 −0.08~−0.07%p",
+                "조선 평안도 행정 −0.08~−0.07%p",
+                "조선 함경도 행정 −0.08~−0.07%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "실패",
+              "growth": [
+                "조선 한성 행정 0.00%p",
+                "조선 경기도 행정 0.00%p",
+                "조선 충청도 행정 0.00%p",
+                "조선 전라도 행정 0.00%p",
+                "조선 경상도 행정 0.00%p",
+                "조선 강원도 행정 0.00%p",
+                "조선 황해도 행정 0.00%p",
+                "조선 평안도 행정 0.00%p",
+                "조선 함경도 행정 0.00%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "성공",
+              "growth": [
+                "조선 한성 행정 0.00%p",
+                "조선 경기도 행정 0.00%p",
+                "조선 충청도 행정 0.00%p",
+                "조선 전라도 행정 0.00%p",
+                "조선 경상도 행정 0.00%p",
+                "조선 강원도 행정 0.00%p",
+                "조선 황해도 행정 0.00%p",
+                "조선 평안도 행정 0.00%p",
+                "조선 함경도 행정 0.00%p"
+              ],
+              "direct": [
+                "부정 역량 구성 해소: joseon1836-modifier-15 (성공 이상에만 제거·과거 판정 유지; 정당한 재산·공적 권한·관행 특혜를 구분하고 공무 인계·독립 감사·공통 이용 기준으로 문중·향촌의 구조적 특혜를 시정한다.)"
+              ],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "6.00",
+              "duration": 6
+            },
+            {
+              "grade": "대성공",
+              "growth": [
+                "조선 한성 행정 +0.07~+0.08%p",
+                "조선 경기도 행정 +0.07~+0.08%p",
+                "조선 충청도 행정 +0.07~+0.08%p",
+                "조선 전라도 행정 +0.07~+0.08%p",
+                "조선 경상도 행정 +0.07~+0.08%p",
+                "조선 강원도 행정 +0.07~+0.08%p",
+                "조선 황해도 행정 +0.07~+0.08%p",
+                "조선 평안도 행정 +0.07~+0.08%p",
+                "조선 함경도 행정 +0.07~+0.08%p"
+              ],
+              "direct": [
+                "부정 역량 구성 해소: joseon1836-modifier-15 (성공 이상에만 제거·과거 판정 유지; 정당한 재산·공적 권한·관행 특혜를 구분하고 공무 인계·독립 감사·공통 이용 기준으로 문중·향촌의 구조적 특혜를 시정한다.)"
+              ],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "6.00",
+              "duration": 5
+            },
+            {
+              "grade": "초성공",
+              "growth": [
+                "조선 한성 행정 +0.07~+0.08%p",
+                "조선 경기도 행정 +0.07~+0.08%p",
+                "조선 충청도 행정 +0.07~+0.08%p",
+                "조선 전라도 행정 +0.07~+0.08%p",
+                "조선 경상도 행정 +0.07~+0.08%p",
+                "조선 강원도 행정 +0.07~+0.08%p",
+                "조선 황해도 행정 +0.07~+0.08%p",
+                "조선 평안도 행정 +0.07~+0.08%p",
+                "조선 함경도 행정 +0.07~+0.08%p"
+              ],
+              "direct": [
+                "부정 역량 구성 해소: joseon1836-modifier-15 (성공 이상에만 제거·과거 판정 유지; 정당한 재산·공적 권한·관행 특혜를 구분하고 공무 인계·독립 감사·공통 이용 기준으로 문중·향촌의 구조적 특혜를 시정한다.)"
+              ],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "6.00",
+              "duration": 4
+            }
+          ],
+          "burden_reason": "중앙 공통 기준·인계·감사·심의 절차를 정비하는 제도 재편 1개 사업이다. 지방은 기존 관청으로 집행하며 별도 지역 시설·신규 조직을 짓지 않는다. 실제 사비 정산액은 미확정이므로 자동 현금 효과나 추가 보상으로 산입하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+          "targets": [
+            "조선 한성 행정 (전국 지방제도 시정의 행정 성장 단일 총량 산정 기준)"
+          ]
+        },
+        "requirement_value": 1.3862943611198906,
+        "relative_power": {
+          "base": 404.27859796142855,
+          "national_scores": {
+            "행정": 419.98780121222694,
+            "민심": 389.15698098352294
+          },
+          "expert": 3.0,
+          "political": 3.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.8935239550862732,
+          "development_log2": 0.007923955086273082,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "relative_forecast": {
+          "version": "integrated-v2",
+          "advantage": 1.0007295939663827,
+          "distribution_kind": "nonopposed",
+          "ours": {
+            "base": 404.27859796142855,
+            "national_scores": {
+              "행정": 419.98780121222694,
+              "민심": 389.15698098352294
+            },
+            "expert": 3.0,
+            "political": 3.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": 1.8935239550862732,
+            "development_log2": 0.007923955086273082,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "행정",
+                "민심"
+              ],
+              "initial_scores": {
+                "행정": 390.0,
+                "민심": 360.0
+              },
+              "initial_national_scores": {
+                "행정": 390.0,
+                "민심": 360.0
+              },
+              "national_bonus": 8,
+              "log2_relative": 0.0
+            }
+          },
+          "opponent": null,
+          "requirement": 1.3862943611198906,
+          "probabilities": {
+            "초실패": 0,
+            "대실패": 0,
+            "실패": 0.2687979986741921,
+            "성공": 0.4,
+            "대성공": 0.3312020013258079,
+            "초성공": 0
+          }
+        },
+        "reward_duration": 5
+      },
+      "reporter_id": "person-01-interior-minister-2",
+      "started": 20,
+      "due": 25,
+      "status": "active",
+      "paid": "6.00",
+      "duration": 5,
+      "completion_dc": 15,
+      "completion_bonus": {
+        "parts": {
+          "지방제도 역량": -1,
+          "내무행정 역량": 1,
+          "통계·정책평가 역량": 1,
+          "주민협의 역량": 2
+        },
+        "excluded": [],
+        "total": 3,
+        "source_field_id": 117,
+        "applied_capacity_field_ids": [
+          102,
+          111,
+          117,
+          118
+        ],
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "rule": "start-capacities"
+      },
+      "start_grade": "대성공",
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
       "relative_rule": {
         "version": "integrated-v2",
@@ -11532,6 +12080,838 @@
         }
       },
       "disclosure_hash": "03c4ea71ac4f9a601e91d6bb342adb0c17335ccf8e548b6a4e26567c6d5163d4"
+    },
+    "clan-local-elite-privilege-remedy": {
+      "id": "clan-local-elite-privilege-remedy",
+      "slot_id": "q20-special-clan-local-elite-privilege-remedy",
+      "field_ids": [
+        117,
+        102,
+        118
+      ],
+      "reporter_id": "person-14-state-council-chair-17",
+      "title": "자유행동 · 문중·향촌 유력층의 기득권 해소 논의",
+      "type": "policy_competition",
+      "speech": "전하, 문중과 향촌 유력층에 얽힌 기득권을 걷어낼 방도를 논의하고자 합니다. 인사에 대한 문중의 간섭과 향촌 정보의 독점은 이미 손질하였으므로, 이번에는 그 밖에 남은 권한과 관행을 살펴야 하겠습니다. 문중이나 유력층에 속한다는 까닭만으로 허물을 물을 수는 없습니다. 정당하게 소유한 토지와 재산, 법령에 따라 맡은 공적 권한, 연줄과 관행으로 누리는 우선권을 구분하여야 합니다. 토지 이용과 관청의 일 처리, 향촌의 공동 자원에 접근하는 데 어떤 특혜가 남았는지 살피고, 누구에게나 적용할 기준을 어떻게 세울지 의논할 필요가 있습니다. 무엇을 조사하고 어디까지 고칠지, 당사자의 설명과 백성의 호소를 어떤 절차로 들을지 전하의 뜻을 청합니다.",
+      "type_reason": "기존에 남아 있는 문중·향촌 유력층의 기득권을 제도적으로 해소할 범위와 절차를 논의하는 사안이다. 이미 해소한 인사 간섭과 지방 정보 독점의 재처리를 목표로 삼지 않는다. 특정 집단의 실제 저지 행동이나 위법행위는 확인되지 않았으며, 재산권·공적 권한·비공식 특혜의 구분과 제도 개선 방침이 쟁점이므로 정책경쟁형으로 작성한다. 구체 실행안과 효과는 역할극에서 정한다.",
+      "stakeholder_review": [
+        {
+          "actor": "중추원과 지방 행정을 맡은 관원",
+          "interest": "향촌의 권한과 관행을 명확히 하여 공무 집행의 공정성을 높이는 것",
+          "demand": "정당한 권리와 특혜를 가를 기준 및 검토 범위를 정할 것",
+          "action": "이미 해소한 인사 간섭·지방 정보 독점과 구별하여 남은 제도상의 문제를 논의 대상으로 제시한다."
+        },
+        {
+          "actor": "문중 및 향촌 유력층의 관계자",
+          "interest": "정당한 재산과 권리를 보장받고 관행의 변경 범위를 아는 것",
+          "demand": "소속만으로 책임을 묻지 말고 개별 권한과 관행의 근거를 살피며 설명할 기회를 둘 것",
+          "action": "이번 논의의 이해당사자이며, 위법행위나 개혁 저지 행동이 확인된 것으로 전제하지 않는다."
+        },
+        {
+          "actor": "향촌 주민과 토지·공동 자원 이용자",
+          "interest": "문중이나 연줄에 따라 공적 업무와 지역 자원의 이용 기회가 달라지지 않는 것",
+          "demand": "이용과 처리 기준을 분명히 하고 불공정한 우선권에 관한 사정을 말할 통로를 마련할 것",
+          "action": "특혜의 영향을 확인하고 제도 개선 범위를 논의할 때 의견을 들어야 할 당사자다."
+        }
+      ],
+      "free_action": true,
+      "free_action_version": 2,
+      "difficulty": "어려움",
+      "result_speech": {
+        "초실패": "전하, 정한 시정안의 착수 여부를 아뢰옵니다.",
+        "대실패": "전하, 정한 시정안의 착수 여부를 아뢰옵니다.",
+        "실패": "전하, 정한 시정안의 착수 여부를 아뢰옵니다.",
+        "성공": "전하, 정한 시정안의 착수 여부를 아뢰옵니다.",
+        "대성공": "전하, 정한 시정안의 착수 여부를 아뢰옵니다.",
+        "초성공": "전하, 정한 시정안의 착수 여부를 아뢰옵니다."
+      },
+      "situation": {
+        "problem": "전하, 문중과 향촌 유력층에 얽힌 기득권을 걷어낼 방도를 논의하고자 합니다. 인사에 대한 문중의 간섭과 향촌 정보의 독점은 이미 손질하였으므로, 이번에는 그 밖에 남은 권한과 관행을 살펴야 하겠습니다. 문중이나 유력층에 속한다는 까닭만으로 허물을 물을 수는 없습니다. 정당하게 소유한 토지와 재산, 법령에 따라 맡은 공적 권한, 연줄과 관행으로 누리는 우선권을 구분하여야 합니다. 토지 이용과 관청의 일 처리, 향촌의 공동 자원에 접근하는 데 어떤 특혜가 남았는지 살피고, 누구에게나 적용할 기준을 어떻게 세울지 의논할 필요가 있습니다. 무엇을 조사하고 어디까지 고칠지, 당사자의 설명과 백성의 호소를 어떤 절차로 들을지 전하의 뜻을 청합니다.",
+        "context_basis": "현재 자유행동사건과 본 대화에서 확정한 문중·향촌 특혜 시정 논의",
+        "fact_status": "특정 집단의 위법이나 실제 저지 행동은 확정하지 않았다. 네 대신이 조사·집행·심의·독립 감사의 분담에 합의하고 국왕이 인계 후 중지와 실지출 정산을 재가했다.",
+        "stakes": "정당한 재산과 공무를 보존하면서 관행적 우선권을 시정한다.",
+        "stakeholders": [
+          {
+            "actor": "중추원과 지방 행정을 맡은 관원",
+            "interest": "향촌의 권한과 관행을 명확히 하여 공무 집행의 공정성을 높이는 것",
+            "demand": "정당한 권리와 특혜를 가를 기준 및 검토 범위를 정할 것",
+            "action": "이미 해소한 인사 간섭·지방 정보 독점과 구별하여 남은 제도상의 문제를 논의 대상으로 제시한다."
+          },
+          {
+            "actor": "문중 및 향촌 유력층의 관계자",
+            "interest": "정당한 재산과 권리를 보장받고 관행의 변경 범위를 아는 것",
+            "demand": "소속만으로 책임을 묻지 말고 개별 권한과 관행의 근거를 살피며 설명할 기회를 둘 것",
+            "action": "이번 논의의 이해당사자이며, 위법행위나 개혁 저지 행동이 확인된 것으로 전제하지 않는다."
+          },
+          {
+            "actor": "향촌 주민과 토지·공동 자원 이용자",
+            "interest": "문중이나 연줄에 따라 공적 업무와 지역 자원의 이용 기회가 달라지지 않는 것",
+            "demand": "이용과 처리 기준을 분명히 하고 불공정한 우선권에 관한 사정을 말할 통로를 마련할 것",
+            "action": "특혜의 영향을 확인하고 제도 개선 범위를 논의할 때 의견을 들어야 할 당사자다."
+          }
+        ]
+      },
+      "situation_hash": "c60fe9f7c6b0212843af0c8ebc481b63492c849af5ca3ed5324f805259deab82",
+      "choices": [
+        {
+          "number": 1,
+          "policy_id": "clan-local-elite-privilege-remedy-1",
+          "proposer_id": "person-01-interior-minister-2",
+          "title": "공무 인계·독립 감사에 따른 문중·향촌 특혜 시정",
+          "speech": "전하, 정당한 재산과 공적 권한, 관행상의 특혜를 가르겠사옵니다. 위임자가 공무를 인수한 뒤 문제의 징수와 공동재산 처분을 멈추고, 입증된 사비 지출과 남은 의무는 별도로 정산하겠사옵니다. 감사원의 독립 확인과 중추원의 심의를 받으며 임시 위임의 범위와 기한, 이의를 올릴 길을 밝히겠사옵니다.",
+          "expected_effect": "완료 시 문중·향촌 유력층의 기득권 부정치 제거. 행정 성장 보상은 전국 9지역에 단일 총량을 균등 배분한다.",
+          "mode": "project",
+          "cost_profile": "대규모",
+          "reward_kind": "유료즉시",
+          "cash_cost": "6.00",
+          "extra_burden": 1,
+          "burden_reason": "중앙 공통 기준·인계·감사·심의 절차를 정비하는 제도 재편 1개 사업이다. 지방은 기존 관청으로 집행하며 별도 지역 시설·신규 조직을 짓지 않는다. 실제 사비 정산액은 미확정이므로 자동 현금 효과나 추가 보상으로 산입하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "policy_id": "clan-local-elite-privilege-remedy-1",
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "clan-local-elite-privilege-remedy-1-capacity-102",
+                "applies": true,
+                "reason": "내무부가 공무 인계·위임 범위·시정 집행을 담당한다."
+              },
+              {
+                "field_id": 111,
+                "request_id": "clan-local-elite-privilege-remedy-1-capacity-111",
+                "applies": true,
+                "reason": "기존 장부·권한 근거·사비 지출과 중복 정산 여부를 대조한다."
+              },
+              {
+                "field_id": 118,
+                "request_id": "clan-local-elite-privilege-remedy-1-capacity-118",
+                "applies": true,
+                "reason": "당사자의 소명과 주민 의견을 받아 인계·이용 기준을 협의한다."
+              }
+            ]
+          },
+          "requirement": {
+            "difficulty": "어려움",
+            "reason": "향촌의 기존 권한과 관행을 구분하고 여러 관청과 당사자의 이해를 조정하는 전국 제도 재편이다. 확정되지 않은 범죄·저항을 가정하지 않는다."
+          },
+          "difficulty": "어려움",
+          "component_spec": {
+            "field_id": 117,
+            "success_name": "향촌 특혜 시정의 인계·검증 경험",
+            "failure_name": "향촌 권한 시정의 인계·검증 혼선"
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-01",
+              "score": "행정",
+              "reason": "전국 지방제도 시정의 행정 성장 단일 총량 산정 기준"
+            }
+          ],
+          "growth_distribution": {
+            "version": 1,
+            "method": "equal",
+            "coverage": "nationwide",
+            "node_ids": [
+              "joseon-node-01",
+              "joseon-node-02",
+              "joseon-node-03",
+              "joseon-node-04",
+              "joseon-node-05",
+              "joseon-node-06",
+              "joseon-node-07",
+              "joseon-node-08",
+              "joseon-node-09"
+            ],
+            "basis": "전국 향촌에 공통 적용하는 시정 기준의 성장 보상 총량을 전국 9지역에 균등 배분한다. 수혜지역 수는 별도 사업 참여거점 배수가 아니다."
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "none",
+            "대실패": "none",
+            "실패": "none",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effect_review": {
+            "primary": "negative_removal",
+            "direct_result": "문중·향촌 유력층의 관행적 특혜 시정",
+            "reason": "정당한 재산·공적 권한·관행 특혜를 구분하고 공무 인계·독립 감사·공통 이용 기준으로 문중·향촌의 구조적 특혜를 시정한다.",
+            "nonduplication": "기존 인사 개입·지역 정보 독점 해소 사업과 구분하며 현금·파벌·시설 보상을 추가하지 않는다.",
+            "version": 1
+          },
+          "response": {
+            "action": "공무 인계 후 해당 징수·공동재산 처분을 중지하고 공통 이용·처리 기준을 시행한다.",
+            "burden": "위임자·기한 지정과 장부 대조·소명·독립 감사·중추원 심의에 기존 담당자의 업무가 든다.",
+            "observable_result": "정당한 권리를 보존하면서 관행 특혜를 시정하고 임시 위임을 종료한다."
+          },
+          "project_spec": {
+            "project_type": "objective",
+            "cash": {
+              "min": "5.00",
+              "base": "6.00",
+              "max": "8.00"
+            },
+            "duration": {
+              "min": 4,
+              "base": 6,
+              "max": 8
+            },
+            "completion_dc": 15,
+            "completion_level": "어려움",
+            "completion_reason": "지방의 관행적 우선권을 실제 시정하고 공무·재산 인계와 정산을 마무리하는 제도 재편이다.",
+            "completion_field_ids": [
+              117
+            ],
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-15",
+                  "delta": 0,
+                  "reason": "정당한 재산·공적 권한·관행 특혜를 구분하고 공무 인계·독립 감사·공통 이용 기준으로 문중·향촌의 구조적 특혜를 시정한다."
+                }
+              ],
+              "대성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-15",
+                  "delta": 0,
+                  "reason": "정당한 재산·공적 권한·관행 특혜를 구분하고 공무 인계·독립 감사·공통 이용 기준으로 문중·향촌의 구조적 특혜를 시정한다."
+                }
+              ],
+              "초성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-15",
+                  "delta": 0,
+                  "reason": "정당한 재산·공적 권한·관행 특혜를 구분하고 공무 인계·독립 감사·공통 이용 기준으로 문중·향촌의 구조적 특혜를 시정한다."
+                }
+              ]
+            },
+            "result_speech": {
+              "초실패": "전하, 향촌의 권한과 관행을 가르고 시정하는 일의 경과를 아뢰옵니다.",
+              "대실패": "전하, 향촌의 권한과 관행을 가르고 시정하는 일의 경과를 아뢰옵니다.",
+              "실패": "전하, 향촌의 권한과 관행을 가르고 시정하는 일의 경과를 아뢰옵니다.",
+              "성공": "전하, 향촌의 권한과 관행을 가르고 시정하는 일의 경과를 아뢰옵니다.",
+              "대성공": "전하, 향촌의 권한과 관행을 가르고 시정하는 일의 경과를 아뢰옵니다.",
+              "초성공": "전하, 향촌의 권한과 관행을 가르고 시정하는 일의 경과를 아뢰옵니다."
+            },
+            "negative_removal_reward_version": 1,
+            "completion_requirement": 0.8472978603872037
+          },
+          "integration": {
+            "representative_player_text": "민서하 내무대신 — 조사·인계·시정 집행 총괄",
+            "roles": {
+              "민서하": "조사·인계·집행",
+              "최은재": "독립 감사",
+              "유정연": "기준·집행 여건 심의",
+              "한도연": "부처 조정"
+            },
+            "safeguards": [
+              "위임자 인계 후 문제 징수·처분 중지",
+              "사안별 인계 기한 지정·인계 전 징수 처분 확대 금지",
+              "확인된 사비 지출·잔여 의무만 정산·관행 예상수익 보상 제외",
+              "정산 다툼과 공무 인계 분리",
+              "위임자의 이해충돌 배제·권한 기한 명시·종료",
+              "사유재산 보호·양측 인계목록 확인·다툼 별도 감사",
+              "주민 진술·자료 독립 접근·소명·보복 확인·기준과 이의 경로 공표"
+            ]
+          },
+          "effect_selection_version": 1,
+          "economy_multiplier": "1.00",
+          "base_cash_cost": 6,
+          "task_reward": {
+            "version": 2,
+            "difficulty": "어려움",
+            "multiplier": "1.30"
+          },
+          "workload_reference": {
+            "version": "era-workload-v1",
+            "quarter": 20,
+            "node_id": null,
+            "fields": {
+              "행정": {
+                "initial": "390",
+                "trend_field": "행정",
+                "growth_multiplier": "3.919246031746031746031746031746031746032",
+                "value": "417.5656193125621774357685360847194291075"
+              },
+              "민심": {
+                "initial": "360",
+                "trend_field": "민심",
+                "growth_multiplier": "4.278301886792452830188679245283018867924",
+                "value": "387.1382406481694069272066534071979445993"
+              }
+            },
+            "base": "402.0641978786827906912373906269343435290"
+          },
+          "workload_duration": {
+            "version": "era-workload-v1",
+            "phase": "preview",
+            "fixed_quarter": 20,
+            "reference": "402.0641978786827906912373906269343435290",
+            "current_base": "404.2785979614283367501103127495733531087",
+            "ratio": "0.9945225888931255794164783172490725480229",
+            "original": {
+              "min": 4,
+              "base": 6,
+              "max": 8
+            },
+            "converted": {
+              "min": 4,
+              "base": 6,
+              "max": 8
+            }
+          },
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [
+                  "조선 한성 행정 −0.08~−0.07%p",
+                  "조선 경기도 행정 −0.08~−0.07%p",
+                  "조선 충청도 행정 −0.08~−0.07%p",
+                  "조선 전라도 행정 −0.08~−0.07%p",
+                  "조선 경상도 행정 −0.08~−0.07%p",
+                  "조선 강원도 행정 −0.08~−0.07%p",
+                  "조선 황해도 행정 −0.08~−0.07%p",
+                  "조선 평안도 행정 −0.08~−0.07%p",
+                  "조선 함경도 행정 −0.08~−0.07%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [
+                  "조선 한성 행정 −0.08~−0.07%p",
+                  "조선 경기도 행정 −0.08~−0.07%p",
+                  "조선 충청도 행정 −0.08~−0.07%p",
+                  "조선 전라도 행정 −0.08~−0.07%p",
+                  "조선 경상도 행정 −0.08~−0.07%p",
+                  "조선 강원도 행정 −0.08~−0.07%p",
+                  "조선 황해도 행정 −0.08~−0.07%p",
+                  "조선 평안도 행정 −0.08~−0.07%p",
+                  "조선 함경도 행정 −0.08~−0.07%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [
+                  "조선 한성 행정 0.00%p",
+                  "조선 경기도 행정 0.00%p",
+                  "조선 충청도 행정 0.00%p",
+                  "조선 전라도 행정 0.00%p",
+                  "조선 경상도 행정 0.00%p",
+                  "조선 강원도 행정 0.00%p",
+                  "조선 황해도 행정 0.00%p",
+                  "조선 평안도 행정 0.00%p",
+                  "조선 함경도 행정 0.00%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [
+                  "조선 한성 행정 0.00%p",
+                  "조선 경기도 행정 0.00%p",
+                  "조선 충청도 행정 0.00%p",
+                  "조선 전라도 행정 0.00%p",
+                  "조선 경상도 행정 0.00%p",
+                  "조선 강원도 행정 0.00%p",
+                  "조선 황해도 행정 0.00%p",
+                  "조선 평안도 행정 0.00%p",
+                  "조선 함경도 행정 0.00%p"
+                ],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-15 (성공 이상에만 제거·과거 판정 유지; 정당한 재산·공적 권한·관행 특혜를 구분하고 공무 인계·독립 감사·공통 이용 기준으로 문중·향촌의 구조적 특혜를 시정한다.)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "6.00",
+                "duration": 6
+              },
+              {
+                "grade": "대성공",
+                "growth": [
+                  "조선 한성 행정 +0.07~+0.08%p",
+                  "조선 경기도 행정 +0.07~+0.08%p",
+                  "조선 충청도 행정 +0.07~+0.08%p",
+                  "조선 전라도 행정 +0.07~+0.08%p",
+                  "조선 경상도 행정 +0.07~+0.08%p",
+                  "조선 강원도 행정 +0.07~+0.08%p",
+                  "조선 황해도 행정 +0.07~+0.08%p",
+                  "조선 평안도 행정 +0.07~+0.08%p",
+                  "조선 함경도 행정 +0.07~+0.08%p"
+                ],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-15 (성공 이상에만 제거·과거 판정 유지; 정당한 재산·공적 권한·관행 특혜를 구분하고 공무 인계·독립 감사·공통 이용 기준으로 문중·향촌의 구조적 특혜를 시정한다.)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "6.00",
+                "duration": 5
+              },
+              {
+                "grade": "초성공",
+                "growth": [
+                  "조선 한성 행정 +0.07~+0.08%p",
+                  "조선 경기도 행정 +0.07~+0.08%p",
+                  "조선 충청도 행정 +0.07~+0.08%p",
+                  "조선 전라도 행정 +0.07~+0.08%p",
+                  "조선 경상도 행정 +0.07~+0.08%p",
+                  "조선 강원도 행정 +0.07~+0.08%p",
+                  "조선 황해도 행정 +0.07~+0.08%p",
+                  "조선 평안도 행정 +0.07~+0.08%p",
+                  "조선 함경도 행정 +0.07~+0.08%p"
+                ],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-15 (성공 이상에만 제거·과거 판정 유지; 정당한 재산·공적 권한·관행 특혜를 구분하고 공무 인계·독립 감사·공통 이용 기준으로 문중·향촌의 구조적 특혜를 시정한다.)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "6.00",
+                "duration": 4
+              }
+            ],
+            "burden_reason": "중앙 공통 기준·인계·감사·심의 절차를 정비하는 제도 재편 1개 사업이다. 지방은 기존 관청으로 집행하며 별도 지역 시설·신규 조직을 짓지 않는다. 실제 사비 정산액은 미확정이므로 자동 현금 효과나 추가 보상으로 산입하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": [
+              "조선 한성 행정 (전국 지방제도 시정의 행정 성장 단일 총량 산정 기준)"
+            ]
+          },
+          "requirement_value": 1.3862943611198906,
+          "relative_power": {
+            "base": 404.27859796142855,
+            "national_scores": {
+              "행정": 419.98780121222694,
+              "민심": 389.15698098352294
+            },
+            "expert": 3.0,
+            "political": 3.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": 1.8935239550862732,
+            "development_log2": 0.007923955086273082,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "행정",
+                "민심"
+              ],
+              "initial_scores": {
+                "행정": 390.0,
+                "민심": 360.0
+              },
+              "initial_national_scores": {
+                "행정": 390.0,
+                "민심": 360.0
+              },
+              "national_bonus": 8,
+              "log2_relative": 0.0
+            }
+          },
+          "relative_forecast": {
+            "version": "integrated-v2",
+            "advantage": 1.0007295939663827,
+            "distribution_kind": "nonopposed",
+            "ours": {
+              "base": 404.27859796142855,
+              "national_scores": {
+                "행정": 419.98780121222694,
+                "민심": 389.15698098352294
+              },
+              "expert": 3.0,
+              "political": 3.0,
+              "royal": 0.0,
+              "budget": 0.0,
+              "advantage": 1.8935239550862732,
+              "development_log2": 0.007923955086273082,
+              "initial_anchor": {
+                "quarter": 0,
+                "country": "조선",
+                "node_id": null,
+                "fields": [
+                  "행정",
+                  "민심"
+                ],
+                "initial_scores": {
+                  "행정": 390.0,
+                  "민심": 360.0
+                },
+                "initial_national_scores": {
+                  "행정": 390.0,
+                  "민심": 360.0
+                },
+                "national_bonus": 8,
+                "log2_relative": 0.0
+              }
+            },
+            "opponent": null,
+            "requirement": 1.3862943611198906,
+            "probabilities": {
+              "초실패": 0,
+              "대실패": 0,
+              "실패": 0.2687979986741921,
+              "성공": 0.4,
+              "대성공": 0.3312020013258079,
+              "초성공": 0
+            }
+          }
+        }
+      ],
+      "free_action_origin": {
+        "type": "policy_competition",
+        "opponent": null
+      },
+      "effect_selection_version": 1,
+      "numbered_policy": {
+        "version": 1,
+        "nonopposed_dc": {
+          "매우쉬움": 13,
+          "쉬움": 15,
+          "보통": 17,
+          "다소어려움": 18,
+          "어려움": 19,
+          "매우어려움": 20,
+          "극한": 21
+        },
+        "selection": "1번 비대항, 2·3번은 1번과 대항",
+        "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+        "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+        "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
+      },
+      "quarter": 20,
+      "status": "resolved",
+      "type_validation_version": 2,
+      "dialogue_validation_version": 1,
+      "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "조선 행정": 5,
+            "조선 민심": 4,
+            "안동김씨파": 3,
+            "지방제도 역량": -1,
+            "내무행정 역량": 1,
+            "통계·정책평가 역량": 1,
+            "주민협의 역량": 2
+          },
+          "excluded": [],
+          "total": 15,
+          "source_field_id": 117,
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-15"
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-15"
+          ],
+          "applied_capacity_field_ids": [
+            102,
+            111,
+            117,
+            118
+          ]
+        }
+      },
+      "completion_bonuses": {
+        "1": {
+          "parts": {
+            "지방제도 역량": -1,
+            "내무행정 역량": 1,
+            "통계·정책평가 역량": 1,
+            "주민협의 역량": 2
+          },
+          "excluded": [],
+          "total": 3,
+          "source_field_id": 117,
+          "applied_capacity_field_ids": [
+            102,
+            111,
+            117,
+            118
+          ],
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "start-capacities"
+        }
+      },
+      "baseline_bonus": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 민심": 4,
+          "안동김씨파": 3,
+          "지방제도 역량": -1
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": 117,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-15"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-15"
+        ],
+        "applied_capacity_field_ids": [
+          117
+        ]
+      },
+      "relative_rule": {
+        "version": "integrated-v2",
+        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+        "draw_sides": 9007199254740992,
+        "national_floor": 1,
+        "anchor_quarter": 0,
+        "national_reference": 7,
+        "support_reference": 3,
+        "support_knee": 5,
+        "coefficients": {
+          "initial_national": 0.5638,
+          "relative_development": 1.0,
+          "expert": 0.4406,
+          "support": 0.474,
+          "royal": 0.4345,
+          "budget": 0.553,
+          "nonopposed_intercept": 0.4935,
+          "opposed_contrast": 0.6958,
+          "opposed_difficulty": 0.7268,
+          "opposed_tie": 0.20067069546215124,
+          "roleplay": 0.5077,
+          "completion_expert": 0.2,
+          "agreed_start_royal": 0.2
+        },
+        "difficulty": {
+          "매우쉬움": {
+            "nonopposed": -1.3862943611198906,
+            "opposed": -0.7,
+            "completion": -0.8472978603872037,
+            "reward": "0.60"
+          },
+          "쉬움": {
+            "nonopposed": -0.4054651081081644,
+            "opposed": -0.35,
+            "completion": -0.4054651081081644,
+            "reward": "0.80"
+          },
+          "보통": {
+            "nonopposed": 0.4054651081081644,
+            "opposed": 0,
+            "completion": 0,
+            "reward": "1.00"
+          },
+          "다소어려움": {
+            "nonopposed": 0.8472978603872037,
+            "opposed": 0.35,
+            "completion": 0.4054651081081644,
+            "reward": "1.15"
+          },
+          "어려움": {
+            "nonopposed": 1.3862943611198906,
+            "opposed": 0.7,
+            "completion": 0.8472978603872037,
+            "reward": "1.30"
+          },
+          "매우어려움": {
+            "nonopposed": 2.1972245773362196,
+            "opposed": 1.05,
+            "completion": 1.3862943611198906,
+            "reward": "1.50"
+          },
+          "극한": {
+            "nonopposed": 2.9444389791664403,
+            "opposed": 1.4,
+            "completion": 2.1972245773362196,
+            "reward": "1.75"
+          }
+        },
+        "calibration": {
+          "historical_cases": 63,
+          "success_mae_pp": 2.77581,
+          "success_max_error_pp": 5.20336,
+          "held_out": false
+        },
+        "completion_conditions": false
+      },
+      "relative_node_id": null,
+      "workload_rule": {
+        "version": "era-workload-v1",
+        "activation_quarter": 17,
+        "baseline_year": 1836,
+        "comparison_year": 1936,
+        "quarter_count": 400,
+        "task_normalizer": 30,
+        "minimum_duration": 1,
+        "duration_rounding": "ceiling",
+        "royal_trend_field": "행정",
+        "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+        "after_1936": "deferred-block-new-publication",
+        "median_growth_multipliers": {
+          "교육": "5.539545454545454545454545454545454545455",
+          "교통·통신": "4.218149825540125771072653289743359027424",
+          "기술": "4.634979480164158686730506155950752393981",
+          "농림수산": "2.559202637889688249400479616306954436450",
+          "민심": "4.278301886792452830188679245283018867924",
+          "보건": "7.09883720930232558139534883720930232558",
+          "산업": "5.962459016393442622950819672131147540985",
+          "상업": "3.813293650793650793650793650793650793651",
+          "재정": "3.770696548435608700436489014415141400432",
+          "행정": "3.919246031746031746031746031746031746032",
+          "외교": "5.657142857142857142857142857142857142855",
+          "육군": "5.22727272727272727272727272727272727273",
+          "해군": "5.535714285714285714285714285714285714285"
+        },
+        "comparison_countries": {
+          "교육": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "교통·통신": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "기술": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "농림수산": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "민심": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "보건": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "산업": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "상업": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "재정": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "행정": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "외교": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ],
+          "육군": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ],
+          "해군": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ]
+        },
+        "reference_sources": [
+          "1836거점추정.json",
+          "1836외교군종추정.json",
+          "1836왕권외교추정.json",
+          "외국성장률.json",
+          "외국중앙성장률.json"
+        ]
+      },
+      "relative_baseline_power": {
+        "base": 404.27859796142855,
+        "national_scores": {
+          "행정": 419.98780121222694,
+          "민심": 389.15698098352294
+        },
+        "expert": -1.0,
+        "political": 3.0,
+        "royal": 0.0,
+        "budget": 0.0,
+        "advantage": 0.13112395508627306,
+        "development_log2": 0.007923955086273082,
+        "initial_anchor": {
+          "quarter": 0,
+          "country": "조선",
+          "node_id": null,
+          "fields": [
+            "행정",
+            "민심"
+          ],
+          "initial_scores": {
+            "행정": 390.0,
+            "민심": 360.0
+          },
+          "initial_national_scores": {
+            "행정": 390.0,
+            "민심": 360.0
+          },
+          "national_bonus": 8,
+          "log2_relative": 0.0
+        }
+      },
+      "disclosure_hash": "293df86fbad2bd6ed4e6a6fe80fe4e469e1bdf4aa83a5762a0c64ab4c339575c"
     }
   },
   "schedule": [
@@ -12579,9 +13959,34 @@
       "node_id": "joseon-node-01",
       "score": "재정",
       "reason": "한성 재정 담당의 기존 보수 청구 대조 절차 정리의 수행 성과를 해당 거점과 분야에 반영한다."
+    },
+    {
+      "event_id": "clan-local-elite-privilege-remedy",
+      "choice": 1,
+      "quarter": 20,
+      "country": "조선",
+      "scope": "node",
+      "node_id": "joseon-node-01",
+      "score": "행정",
+      "reason": "전국 지방제도 시정의 행정 성장 단일 총량 산정 기준"
     }
   ],
-  "selected_opportunities": [],
+  "selected_opportunities": [
+    {
+      "event_id": "clan-local-elite-privilege-remedy",
+      "quarter": 20,
+      "stage": "start",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-01",
+          "score": "행정",
+          "reason": "전국 지방제도 시정의 행정 성장 단일 총량 산정 기준"
+        }
+      ]
+    }
+  ],
   "draws": {
     "1836q1-chungcheong-records:project:completion": {
       "sides": 20,
@@ -12658,6 +14063,10 @@
     "russia-treaty-ratification-reconsideration:project:completion": {
       "sides": 20,
       "value": 4
+    },
+    "clan-local-elite-privilege-remedy:relative": {
+      "sides": 9007199254740992,
+      "value": 4718395330957978
     }
   },
   "transactions": [
@@ -12765,6 +14174,61 @@
       "id": "publish:national-road-network-improvement",
       "quarter": 20,
       "revision": 586
+    },
+    {
+      "id": "player-capacity-request:clan-local-elite-privilege-remedy-1-capacity-102",
+      "quarter": 20,
+      "revision": 587
+    },
+    {
+      "id": "player-capacity-request:clan-local-elite-privilege-remedy-1-capacity-111",
+      "quarter": 20,
+      "revision": 588
+    },
+    {
+      "id": "player-capacity-request:clan-local-elite-privilege-remedy-1-capacity-118",
+      "quarter": 20,
+      "revision": 589
+    },
+    {
+      "id": "prepare-policy:clan-local-elite-privilege-remedy",
+      "quarter": 20,
+      "revision": 590
+    },
+    {
+      "id": "player-capacity-request:clan-local-elite-privilege-remedy-1-capacity-102",
+      "quarter": 20,
+      "revision": 591
+    },
+    {
+      "id": "player-capacity-request:clan-local-elite-privilege-remedy-1-capacity-111",
+      "quarter": 20,
+      "revision": 592
+    },
+    {
+      "id": "player-capacity-request:clan-local-elite-privilege-remedy-1-capacity-118",
+      "quarter": 20,
+      "revision": 593
+    },
+    {
+      "id": "publish:clan-local-elite-privilege-remedy",
+      "quarter": 20,
+      "revision": 594
+    },
+    {
+      "id": "begin-roleplay-dc:clan-local-elite-privilege-remedy",
+      "quarter": 20,
+      "revision": 595
+    },
+    {
+      "id": "finalize-roleplay-dc:clan-local-elite-privilege-remedy",
+      "quarter": 20,
+      "revision": 596
+    },
+    {
+      "id": "resolve:clan-local-elite-privilege-remedy",
+      "quarter": 20,
+      "revision": 597
     }
   ],
   "settlements": [
@@ -20012,6 +21476,179 @@
         }
       ],
       "deferred": []
+    },
+    {
+      "id": "clan-local-elite-privilege-remedy",
+      "kind": "event",
+      "quarter": 20,
+      "reporter_id": "person-14-state-council-chair-17",
+      "title": "자유행동 · 문중·향촌 유력층의 기득권 해소 논의",
+      "speech": "전하, 정한 시정안의 착수 여부를 아뢰옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "대성공",
+      "player_die": 4718395330957978,
+      "player_bonus": 15,
+      "player_final": 3.5632732100700037,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 3.5632732100700037,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 민심": 4,
+          "안동김씨파": 3,
+          "지방제도 역량": -1,
+          "내무행정 역량": 1,
+          "통계·정책평가 역량": 1,
+          "주민협의 역량": 2
+        },
+        "excluded": [],
+        "total": 15,
+        "source_field_id": 117,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-15"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-15"
+        ],
+        "applied_capacity_field_ids": [
+          102,
+          111,
+          117,
+          118
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "6.56873496991946478302083911611699383431",
+      "cash_after": "0.56873496991946478302083911611699383431",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "장기 착수",
+          "project_id": "clan-local-elite-privilege-remedy:project",
+          "paid": "6.00",
+          "duration": 5,
+          "due": 25
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "178.196387231912167087522366151530368",
+          "after": "181.76031497655041042927281347456097536"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 2.016129593966383,
+        "distribution_kind": "nonopposed",
+        "ours": {
+          "base": 404.27859796142855,
+          "national_scores": {
+            "행정": 419.98780121222694,
+            "민심": 389.15698098352294
+          },
+          "expert": 3.0,
+          "political": 3.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.8935239550862732,
+          "development_log2": 0.007923955086273082,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": null,
+        "requirement": 1.3862943611198906,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0,
+          "실패": 0.11751979256433787,
+          "성공": 0.4,
+          "대성공": 0.3999999999999999,
+          "초성공": 0.0824802074356622
+        },
+        "roleplay_review": {
+          "version": 1,
+          "status": "final",
+          "event_hash": "293df86fbad2bd6ed4e6a6fe80fe4e469e1bdf4aa83a5762a0c64ab4c339575c",
+          "base_dc": 1.3862943611198906,
+          "issues": [
+            {
+              "id": "handover",
+              "actor": "민서하·최은재",
+              "obstacle": "징수·처분 즉시 중지와 공무 공백 방지의 충돌",
+              "major": true
+            },
+            {
+              "id": "settlement",
+              "actor": "민서하·최은재·유정연",
+              "obstacle": "사비 정산·관행 수익 보상과 권한 회수의 경계",
+              "major": true
+            },
+            {
+              "id": "oversight",
+              "actor": "네 대신",
+              "obstacle": "독립 감사와 내무 집행·심의의 권한 충돌",
+              "major": true
+            }
+          ],
+          "delta": -2,
+          "final_dc": 0.3708943611198905,
+          "findings": [
+            {
+              "id": "handover",
+              "status": "resolved",
+              "evidence": "국왕이 대체 위임자 인수 후 중지를 재가하고 인계 기한·확대 금지·위임 종료에 합의했다.",
+              "capacity_field_ids": []
+            },
+            {
+              "id": "settlement",
+              "status": "resolved",
+              "evidence": "실제 사비·잔여 의무만 확인 정산하고 관행 예상수익을 제외하며 정산 다툼이 공무 인계를 막지 못하게 합의했다.",
+              "capacity_field_ids": []
+            },
+            {
+              "id": "oversight",
+              "status": "resolved",
+              "evidence": "내무 집행·감사 독립 열람과 주민 진술·중추원 심의·총리 조정을 분리하고 소명·이해충돌 배제에 합의했다.",
+              "capacity_field_ids": []
+            }
+          ],
+          "new_obstacles": [],
+          "reason": "구체적인 권한·이익 조정으로 주요 장애를 해소했다. 추가 역량 활용 자체와 중복하지 않는다. 기준 고정은 진행자가 시작 때 누락하여 공개안 등록 직후 지연 기록하되 이미 공개한 어려움 기준을 유지한다.",
+          "capacity_field_ids": [],
+          "relative_version": "integrated-v2",
+          "base_requirement": 1.3862943611198906,
+          "final_requirement": 0.3708943611198905
+        },
+        "draw": 4718395330957978,
+        "sides": 9007199254740992,
+        "z": 3.5632732100700037,
+        "grade": "대성공"
+      }
     }
   ],
   "quarter_opening": {
@@ -22721,7 +24358,32 @@
     }
   },
   "held_events": [],
-  "capacity_requests": [],
+  "capacity_requests": [
+    {
+      "id": "clan-local-elite-privilege-remedy-1-capacity-102",
+      "policy_id": "clan-local-elite-privilege-remedy-1",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "내무행정 통계·정책평가 주민협의 역량 보정 추가. 판정해줘.",
+      "quarter": 20
+    },
+    {
+      "id": "clan-local-elite-privilege-remedy-1-capacity-111",
+      "policy_id": "clan-local-elite-privilege-remedy-1",
+      "country": "조선",
+      "field_id": 111,
+      "player_text": "내무행정 통계·정책평가 주민협의 역량 보정 추가. 판정해줘.",
+      "quarter": 20
+    },
+    {
+      "id": "clan-local-elite-privilege-remedy-1-capacity-118",
+      "policy_id": "clan-local-elite-privilege-remedy-1",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "내무행정 통계·정책평가 주민협의 역량 보정 추가. 판정해줘.",
+      "quarter": 20
+    }
+  ],
   "opportunity_counts": {
     "joseon-node-01|민심": {
       "offered": 9,
@@ -23543,6 +25205,14 @@
       "due": 21,
       "status": "pending",
       "source_event": "royal-order-confusion-remedy-accountability"
+    },
+    {
+      "id": "clan-local-elite-privilege-remedy:project",
+      "kind": "project",
+      "title": "공무 인계·독립 감사에 따른 문중·향촌 특혜 시정",
+      "due": 25,
+      "status": "pending",
+      "source_event": "clan-local-elite-privilege-remedy"
     }
   ],
   "active_commitments": [
@@ -23804,7 +25474,7 @@
       "report_through_quarter": 20
     }
   ],
-  "report_phase": "turn_start",
+  "report_phase": "judgment",
   "completion_capacity_snapshot_version": 1,
   "preparatory_actions": [
     {
@@ -23994,51 +25664,7 @@
       "quarter": 6
     }
   ],
-  "event_drafts": [
-    {
-      "id": "clan-local-elite-privilege-remedy",
-      "slot_id": "q20-special-clan-local-elite-privilege-remedy",
-      "field_ids": [
-        117,
-        102,
-        118
-      ],
-      "reporter_id": "person-14-state-council-chair-17",
-      "title": "자유행동 · 문중·향촌 유력층의 기득권 해소 논의",
-      "type": "policy_competition",
-      "choices": [],
-      "speech": "전하, 문중과 향촌 유력층에 얽힌 기득권을 걷어낼 방도를 논의하고자 합니다. 인사에 대한 문중의 간섭과 향촌 정보의 독점은 이미 손질하였으므로, 이번에는 그 밖에 남은 권한과 관행을 살펴야 하겠습니다. 문중이나 유력층에 속한다는 까닭만으로 허물을 물을 수는 없습니다. 정당하게 소유한 토지와 재산, 법령에 따라 맡은 공적 권한, 연줄과 관행으로 누리는 우선권을 구분하여야 합니다. 토지 이용과 관청의 일 처리, 향촌의 공동 자원에 접근하는 데 어떤 특혜가 남았는지 살피고, 누구에게나 적용할 기준을 어떻게 세울지 의논할 필요가 있습니다. 무엇을 조사하고 어디까지 고칠지, 당사자의 설명과 백성의 호소를 어떤 절차로 들을지 전하의 뜻을 청합니다.",
-      "type_reason": "기존에 남아 있는 문중·향촌 유력층의 기득권을 제도적으로 해소할 범위와 절차를 논의하는 사안이다. 이미 해소한 인사 간섭과 지방 정보 독점의 재처리를 목표로 삼지 않는다. 특정 집단의 실제 저지 행동이나 위법행위는 확인되지 않았으며, 재산권·공적 권한·비공식 특혜의 구분과 제도 개선 방침이 쟁점이므로 정책경쟁형으로 작성한다. 구체 실행안과 효과는 역할극에서 정한다.",
-      "stakeholder_review": [
-        {
-          "actor": "중추원과 지방 행정을 맡은 관원",
-          "interest": "향촌의 권한과 관행을 명확히 하여 공무 집행의 공정성을 높이는 것",
-          "demand": "정당한 권리와 특혜를 가를 기준 및 검토 범위를 정할 것",
-          "action": "이미 해소한 인사 간섭·지방 정보 독점과 구별하여 남은 제도상의 문제를 논의 대상으로 제시한다."
-        },
-        {
-          "actor": "문중 및 향촌 유력층의 관계자",
-          "interest": "정당한 재산과 권리를 보장받고 관행의 변경 범위를 아는 것",
-          "demand": "소속만으로 책임을 묻지 말고 개별 권한과 관행의 근거를 살피며 설명할 기회를 둘 것",
-          "action": "이번 논의의 이해당사자이며, 위법행위나 개혁 저지 행동이 확인된 것으로 전제하지 않는다."
-        },
-        {
-          "actor": "향촌 주민과 토지·공동 자원 이용자",
-          "interest": "문중이나 연줄에 따라 공적 업무와 지역 자원의 이용 기회가 달라지지 않는 것",
-          "demand": "이용과 처리 기준을 분명히 하고 불공정한 우선권에 관한 사정을 말할 통로를 마련할 것",
-          "action": "특혜의 영향을 확인하고 제도 개선 범위를 논의할 때 의견을 들어야 할 당사자다."
-        }
-      ],
-      "quarter": 20,
-      "free_action": true,
-      "free_action_version": 2,
-      "status": "awaiting_player_free_action",
-      "free_action_origin": {
-        "type": "policy_competition",
-        "opponent": null
-      }
-    }
-  ],
+  "event_drafts": [],
   "project_types_version": 1,
   "public_facilities": {
     "facility:한성대공방": {
@@ -36477,6 +38103,60 @@
       "relative_version": "integrated-v2",
       "base_requirement": 0.4054651081081644,
       "final_requirement": -0.10223489189183566
+    },
+    "clan-local-elite-privilege-remedy": {
+      "version": 1,
+      "status": "final",
+      "event_hash": "293df86fbad2bd6ed4e6a6fe80fe4e469e1bdf4aa83a5762a0c64ab4c339575c",
+      "base_dc": 1.3862943611198906,
+      "issues": [
+        {
+          "id": "handover",
+          "actor": "민서하·최은재",
+          "obstacle": "징수·처분 즉시 중지와 공무 공백 방지의 충돌",
+          "major": true
+        },
+        {
+          "id": "settlement",
+          "actor": "민서하·최은재·유정연",
+          "obstacle": "사비 정산·관행 수익 보상과 권한 회수의 경계",
+          "major": true
+        },
+        {
+          "id": "oversight",
+          "actor": "네 대신",
+          "obstacle": "독립 감사와 내무 집행·심의의 권한 충돌",
+          "major": true
+        }
+      ],
+      "delta": -2,
+      "final_dc": 0.3708943611198905,
+      "findings": [
+        {
+          "id": "handover",
+          "status": "resolved",
+          "evidence": "국왕이 대체 위임자 인수 후 중지를 재가하고 인계 기한·확대 금지·위임 종료에 합의했다.",
+          "capacity_field_ids": []
+        },
+        {
+          "id": "settlement",
+          "status": "resolved",
+          "evidence": "실제 사비·잔여 의무만 확인 정산하고 관행 예상수익을 제외하며 정산 다툼이 공무 인계를 막지 못하게 합의했다.",
+          "capacity_field_ids": []
+        },
+        {
+          "id": "oversight",
+          "status": "resolved",
+          "evidence": "내무 집행·감사 독립 열람과 주민 진술·중추원 심의·총리 조정을 분리하고 소명·이해충돌 배제에 합의했다.",
+          "capacity_field_ids": []
+        }
+      ],
+      "new_obstacles": [],
+      "reason": "구체적인 권한·이익 조정으로 주요 장애를 해소했다. 추가 역량 활용 자체와 중복하지 않는다. 기준 고정은 진행자가 시작 때 누락하여 공개안 등록 직후 지연 기록하되 이미 공개한 어려움 기준을 유지한다.",
+      "capacity_field_ids": [],
+      "relative_version": "integrated-v2",
+      "base_requirement": 1.3862943611198906,
+      "final_requirement": 0.3708943611198905
     }
   },
   "growth_reward_adjustments": [
