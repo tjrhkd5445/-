@@ -180,7 +180,6 @@ def event_block(s,event):
             if 'political_influence' in {review['primary'],*review.get('secondary',[])}:
                 effect+=' · 파벌 이전 성공2/대성공2×D2/초성공2×D3, 실패 역방향·기본 이전 대체'
         if c['disclosure'].get('attitude'):effect+=' · '+esc(c['disclosure']['attitude'])
-        effect+='<br>'+fill('critical_experience',success=esc(c['component_spec']['success_name']),failure=esc(c['component_spec']['failure_name']))
         military=c.get('project_spec',{}).get('military_asset')
         if military:
             effect+='<br>계획 수량 '+str(military['quantity'])+' · 완료 성공 ×1 / 대성공·초성공 ×2 · 실패 1/2/3분기 지연 후 기본량 인수 · 초성공 출처 역량 +1'
