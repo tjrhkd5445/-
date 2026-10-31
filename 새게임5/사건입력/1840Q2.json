@@ -842,13 +842,387 @@
           "action": "각자 맡은 업무를 근거로 일상 물품 청구를 올리고 있다."
         }
       ]
+    },
+    {
+      "id": "q17-slot-4-event",
+      "slot_id": "q17-slot-4",
+      "title": "중앙 · 친선 사절의 예우 의제와 권한 한계",
+      "difficulty": "보통",
+      "type_reason": "친선 사절의 출발 전 의제 설명을 두고 외교 문안, 군수 준비 기준, 국왕의 재가 통제를 우선하는 세 정책이 경쟁하옵니다.",
+      "result_speech": {
+        "초실패": "전하, 의제와 권한의 구분을 제대로 정리하지 못하여 담당 관서의 혼선이 크게 남았사옵니다.",
+        "대실패": "전하, 검토 문서의 대조가 어긋나 한정된 방문 취지를 충분히 밝히지 못하였사옵니다.",
+        "실패": "전하, 맡기신 범위의 정리가 미진하여 이번 업무의 성과를 거두지 못하였사옵니다.",
+        "성공": "전하, 기존 담당자의 문서 검토로 맡기신 범위와 보고 절차를 정리하였사옵니다.",
+        "대성공": "전하, 맡기신 문안과 업무 기준을 더 면밀히 대조하여 담당자 사이의 혼선을 줄였사옵니다.",
+        "초성공": "전하, 맡기신 범위와 예외 보고까지 일관되게 정리하여 후속 업무의 기준을 더욱 분명히 세웠사옵니다."
+      },
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-03-foreign-minister-4",
+          "policy_id": "q17-slot-4-event-1",
+          "title": "예우 의제의 한정된 취지 설명",
+          "speech": "전하, 윤태희 아뢰옵니다. 문안 인사와 접견 예우 확인을 구체적인 의제로 적고, 사절에게 새 교섭 권한을 맡기지 않는다는 취지를 기존 청국 공식 관로로 설명하겠사옵니다. 이번에는 기존 담당자가 의제를 설명하는 데 그치며 사절의 출발이나 새 약속은 따로 재가를 받게 하여 주시옵소서.",
+          "expected_effect": "구체적인 예우 의제와 한정된 취지를 기존 관로로 설명하여 청나라 태도를 높이옵니다.",
+          "response": {
+            "action": "문안 인사·접견 예우 확인 의제와 새 교섭 권한이 없다는 설명을 기존 청국 공식 관로로 전달한다.",
+            "burden": "기존 외교 담당자의 문안 작성·대조·전달 업무를 사용한다.",
+            "observable_result": "설명 문안과 공식 관로 전달 기록이 남으며 사절 여행이나 새 조약은 발생하지 않는다."
+          },
+          "mode": "immediate",
+          "cash_cost": 0,
+          "reward_kind": "무료즉시",
+          "extra_burden": 1,
+          "burden_reason": "기존 중앙 관서의 담당 인력이 문안을 대조하고 제한된 의제를 정리하는 추가 업무이옵니다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "외교",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "effect_review": {
+            "primary": "diplomatic_attitude",
+            "direct_result": "한정된 친선 의제의 실제 설명에 따른 청나라 태도 개선",
+            "reason": "새 의제의 구체적 설명과 범위 고지가 기존 접촉에서 친선 취지의 이해를 돕는다.",
+            "nonduplication": "지난 분기의 예우 서신 교환을 다시 보상하지 않고 이번 분기의 문안·접견 예우 의제와 권한 한계 설명만 평가한다.",
+            "country": "청나라",
+            "contact_basis": "지난 분기 예우 서신 교환에 사용한 기존 청국 공식 공문 관로에서 기존 담당자가 이번 의제의 취지를 설명한다."
+          },
+          "growth_targets": [],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [
+              {
+                "kind": "attitude",
+                "country": "청나라",
+                "delta": 1,
+                "reason": "기존 청 공식 관로를 통한 구체적 예우 의제와 제한된 방문 취지 설명의 성과"
+              }
+            ],
+            "대성공": [
+              {
+                "kind": "attitude",
+                "country": "청나라",
+                "delta": 2,
+                "reason": "기존 청 공식 관로를 통한 구체적 예우 의제와 제한된 방문 취지 설명의 성과"
+              }
+            ],
+            "초성공": [
+              {
+                "kind": "attitude",
+                "country": "청나라",
+                "delta": 3,
+                "reason": "기존 청 공식 관로를 통한 구체적 예우 의제와 제한된 방문 취지 설명의 성과"
+              }
+            ]
+          },
+          "execution_by_grade": {
+            "초실패": "choice",
+            "대실패": "choice",
+            "실패": "choice",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 104,
+            "success_name": "예우 의제 설명 정합",
+            "failure_name": "예우 의제 설명 혼선"
+          },
+          "requirement": {
+            "level": 2,
+            "scale": "single",
+            "complexity": "familiar",
+            "reason": "기존 중앙 관서의 관련 담당자가 익숙한 자료와 문안을 이용하여 한정된 의제의 범위를 정리하는 단일 업무이며 실제 사절 여행은 시행하지 않는다."
+          },
+          "cost_profile": "무료운영",
+          "cooperation_spec": {
+            "country": "청나라",
+            "collection": "cooperations",
+            "operation": "create",
+            "record": {
+              "id": "q17-qing-friendly-agenda",
+              "name": "친선 사절 예우 의제 설명",
+              "type": "official_courtesy_agenda",
+              "terms": "1840년 2분기 기존 담당자가 기존 청국 공식 공문 관로를 이용하여 문안 인사와 접견 예우 확인이라는 구체적 의제 및 한정된 방문 취지를 설명한다. 새 조약·실제 사절 여행·병력·기술 제공·신규 경비 약속은 포함하지 않는다.",
+              "end_quarter": 17
+            },
+            "facts": {}
+          }
+        },
+        {
+          "number": 2,
+          "proposer_id": "person-18-engineer-chief-22",
+          "policy_id": "q17-slot-4-event-2",
+          "title": "휴대품·차용 처리 기준 정리",
+          "speech": "전하, 김우린 아뢰옵니다. 사절에 군사 장비 지원을 약속하지 않도록 기존 군수 장부를 대조하여 휴대품으로 검토할 물목과 군영 차용품의 구분을 먼저 적겠사옵니다. 차용이 필요하다는 의견은 승인 전 반출하지 않고 보고하게 하여, 출발 전의 군수 판단과 보고 기준부터 다스리게 하여 주시옵소서.",
+          "expected_effect": "기존 장부를 활용한 휴대품 분류·차용 검토·반출 승인 기준으로 중앙 육군의 군수 행정을 개선하옵니다.",
+          "response": {
+            "action": "기존 육군 군수 자료로 휴대품 검토표와 차용 검토표를 구분하고 군사 장비 제공 약속 및 승인 없는 반출을 막는 보고 기준을 작성한다.",
+            "burden": "기존 군수 담당자가 장부와 문안을 대조하는 업무를 맡는다.",
+            "observable_result": "휴대품·군영 차용품 분류표와 승인 전 반출 금지 보고 기준이 남고 실제 차용·반출·여행은 시행하지 않는다."
+          },
+          "mode": "immediate",
+          "cash_cost": 0,
+          "reward_kind": "무료즉시",
+          "extra_burden": 1,
+          "burden_reason": "기존 중앙 관서의 담당 인력이 문안을 대조하고 제한된 의제를 정리하는 추가 업무이옵니다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "육군",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "effect_review": {
+            "primary": "growth",
+            "direct_result": "휴대품과 군영 차용품의 사전 검토·보고 체계 개선",
+            "reason": "군수·공병의 장부 대조와 반출 승인 기준 정리는 중앙 육군의 군수 통제 역량을 높인다.",
+            "nonduplication": "지난 서신의 제한 문구 반복이 아니라 휴대품 분류와 차용 검토 및 승인 전 반출 통제의 실무 기준을 새로 정리한다."
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "reason": "군수·공병의 장부 대조와 반출 승인 기준 정리는 중앙 육군의 군수 통제 역량을 높인다.",
+              "scope": "central",
+              "node_id": null,
+              "score": "육군"
+            }
+          ],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 122,
+            "success_name": "군수 사전 검토 정합",
+            "failure_name": "군수 사전 검토 누락"
+          },
+          "requirement": {
+            "level": 2,
+            "scale": "single",
+            "complexity": "familiar",
+            "reason": "기존 중앙 관서의 관련 담당자가 익숙한 자료와 문안을 이용하여 한정된 의제의 범위를 정리하는 단일 업무이며 실제 사절 여행은 시행하지 않는다."
+          },
+          "cost_profile": "무료운영"
+        },
+        {
+          "number": 3,
+          "proposer_id": "person-27-audit-chief-choi-eunjae-12",
+          "policy_id": "q17-slot-4-event-3",
+          "title": "발송 의제의 재가·감사 경로 정리",
+          "speech": "전하, 최은재 아뢰옵니다. 청국 관로로 보낼 의제안에서 누가 권한을 주었는지, 경비나 물목의 지급을 약속하는 표현이 있는지 조목마다 대조하겠사옵니다. 재가가 없는 약속은 승인받기 전 발송하지 않도록 표시하고, 검토 결과를 전하께 직접 아뢰는 감사 경로를 정하게 하여 주시옵소서.",
+          "expected_effect": "발송 의제의 권한·경비 약속을 추적하고 국왕 재가와 직접 감사 보고를 연결하여 왕권을 높이옵니다.",
+          "response": {
+            "action": "발송 예정 의제의 권한 출처와 경비·물목 약속 표현을 대조하고 미재가 사항의 보류 및 국왕 직접 보고 경로를 작성한다.",
+            "burden": "기존 중앙감사 담당자가 문안·재가 기록을 대조한다.",
+            "observable_result": "의제별 재가 대조표와 감사 보고 경로가 남으며 새 경비 약정이나 처벌은 발생하지 않는다."
+          },
+          "mode": "immediate",
+          "cash_cost": 0,
+          "reward_kind": "무료즉시",
+          "extra_burden": 1,
+          "burden_reason": "기존 중앙 관서의 담당 인력이 문안을 대조하고 제한된 의제를 정리하는 추가 업무이옵니다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "왕권",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "effect_review": {
+            "primary": "growth",
+            "direct_result": "외교 의제의 권한·경비 약속에 대한 국왕 재가 통제 강화",
+            "reason": "중앙감사가 문안의 권한 출처를 추적하여 국왕의 승인과 직접 보고를 집행 기준으로 세운다.",
+            "nonduplication": "서신의 예우나 군수 물목 분류가 아니라 발송 전 권한 추적과 국왕 직접 감사 보고를 성과로 삼는다."
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "reason": "중앙감사가 문안의 권한 출처를 추적하여 국왕의 승인과 직접 보고를 집행 기준으로 세운다.",
+              "scope": "central",
+              "node_id": null,
+              "score": "왕권"
+            }
+          ],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 112,
+            "success_name": "의제 재가 추적 정합",
+            "failure_name": "의제 재가 추적 누락"
+          },
+          "requirement": {
+            "level": 2,
+            "scale": "single",
+            "complexity": "familiar",
+            "reason": "기존 중앙 관서의 관련 담당자가 익숙한 자료와 문안을 이용하여 한정된 의제의 범위를 정리하는 단일 업무이며 실제 사절 여행은 시행하지 않는다."
+          },
+          "cost_profile": "무료운영"
+        }
+      ],
+      "type": "policy_competition",
+      "field_ids": [
+        104,
+        122,
+        112
+      ],
+      "reporter_id": "person-03-foreign-minister-4",
+      "situation": {
+        "problem": "전하, 외교총괄 윤태희 아뢰옵니다. 지난 분기에는 기존 청국 관로를 통하여 예우 서신을 교환하였으나 친선 사절이 실제로 길을 떠난 것은 아니옵니다. 이제 사절의 예우 의제를 먼저 구체화하여 청 측에 한정된 방문 취지를 설명하자는 의견과, 의제를 넓히면 새 약속을 요구하는 것으로 비칠 수 있으니 기존 관로의 설명부터 엄격히 한정하자는 의견이 맞서옵니다. 출발에 앞서 무엇을 친선의 내용으로 밝힐지 정하여 주시옵소서.",
+        "context_basis": "1840년 2분기 청나라와의 친선 사절 추진을 다루는 사안이옵니다. 지난 분기의 예우 서신 교환을 바탕으로, 이번에는 방문 목적과 접견 시 아뢸 예우 의제를 정리하여 기존 청국 관로로 사전 설명하는 후속 절차가 필요하옵니다.",
+        "fact_status": "기존 청국 관로를 통한 예우 서신 교환은 이루어졌사오나, 실제 사절 출발이나 방문은 이루어지지 않았사옵니다. 청 측이 이번 의제를 수락하였다는 회신이나 새로운 조약의 성립은 확인된 바 없사옵니다.",
+        "stakes": "친선의 뜻을 구체적인 예우와 문안 의제로 밝히면 방문 취지를 선명히 할 수 있사오나, 설명의 범위를 잘못 잡으면 사절에게 맡기지 않은 교섭까지 기대하게 할 수 있사옵니다. 의제의 구체성과 사절 권한의 한계를 함께 정하는 일이 청나라와의 신뢰 및 조정의 외교 지휘에 걸려 있사옵니다.",
+        "stakeholders": [
+          {
+            "actor": "외교총괄 윤태희",
+            "interest": "서신 교환 뒤의 친선 추진을 실제 준비 단계로 이어가되 사절의 권한을 분명히 하는 데 있사옵니다.",
+            "demand": "문안과 상호 예우 확인을 중심으로 방문 의제를 적고 새 교섭을 맡기는 것이 아님을 함께 설명하도록 정하여 주시옵소서.",
+            "action": "기존 관로에 보낼 사전 설명안과 사절이 아뢸 의제 초안을 마련하여 출발 전에 재가를 청하겠사옵니다."
+          },
+          {
+            "actor": "예우 절차를 중시하는 조정 신료들",
+            "interest": "방문 명분이 모호하여 조정의 체면이나 기존 예우가 흔들리는 일을 막는 데 있사옵니다.",
+            "demand": "사절의 문안 취지와 접견 때 지킬 예우를 구체적으로 밝혀 친선의 뜻을 드러내게 하여 주시옵소서.",
+            "action": "의제 초안의 문안 및 예우 표현을 검토하고 조정에서 지킬 절차를 정리하겠사옵니다."
+          },
+          {
+            "actor": "사절 권한의 절제를 주장하는 조정 신료들",
+            "interest": "친선 방문이 승인받지 않은 약속이나 광범한 교섭으로 번지는 일을 막는 데 있사옵니다.",
+            "demand": "사전 설명에 방문 범위와 사절의 권한 한계를 명시하고 범위를 넘는 사안은 조정에 다시 아뢰도록 하여 주시옵소서.",
+            "action": "설명안에서 새 약속으로 읽힐 표현을 살피고 사절에게 내릴 훈령의 한계 조항을 검토하겠사옵니다."
+          }
+        ]
+      },
+      "situation_hash": "70826befab91dae573db9d62522c9fbea72620663404970d119c6549ada4c5bc",
+      "speech": "전하, 외교총괄 윤태희 아뢰옵니다. 지난 분기에는 기존 청국 관로를 통하여 예우 서신을 교환하였으나 친선 사절이 실제로 길을 떠난 것은 아니옵니다. 이제 사절의 예우 의제를 먼저 구체화하여 청 측에 한정된 방문 취지를 설명하자는 의견과, 의제를 넓히면 새 약속을 요구하는 것으로 비칠 수 있으니 기존 관로의 설명부터 엄격히 한정하자는 의견이 맞서옵니다. 출발에 앞서 무엇을 친선의 내용으로 밝힐지 정하여 주시옵소서.",
+      "stakeholder_review": [
+        {
+          "actor": "외교총괄 윤태희",
+          "interest": "서신 교환 뒤의 친선 추진을 실제 준비 단계로 이어가되 사절의 권한을 분명히 하는 데 있사옵니다.",
+          "demand": "문안과 상호 예우 확인을 중심으로 방문 의제를 적고 새 교섭을 맡기는 것이 아님을 함께 설명하도록 정하여 주시옵소서.",
+          "action": "기존 관로에 보낼 사전 설명안과 사절이 아뢸 의제 초안을 마련하여 출발 전에 재가를 청하겠사옵니다."
+        },
+        {
+          "actor": "예우 절차를 중시하는 조정 신료들",
+          "interest": "방문 명분이 모호하여 조정의 체면이나 기존 예우가 흔들리는 일을 막는 데 있사옵니다.",
+          "demand": "사절의 문안 취지와 접견 때 지킬 예우를 구체적으로 밝혀 친선의 뜻을 드러내게 하여 주시옵소서.",
+          "action": "의제 초안의 문안 및 예우 표현을 검토하고 조정에서 지킬 절차를 정리하겠사옵니다."
+        },
+        {
+          "actor": "사절 권한의 절제를 주장하는 조정 신료들",
+          "interest": "친선 방문이 승인받지 않은 약속이나 광범한 교섭으로 번지는 일을 막는 데 있사옵니다.",
+          "demand": "사전 설명에 방문 범위와 사절의 권한 한계를 명시하고 범위를 넘는 사안은 조정에 다시 아뢰도록 하여 주시옵소서.",
+          "action": "설명안에서 새 약속으로 읽힐 표현을 살피고 사절에게 내릴 훈령의 한계 조항을 검토하겠사옵니다."
+        }
+      ],
+      "diplomacy_selection": {
+        "country": "청나라",
+        "candidate_id": "friendly_mission",
+        "name": "친선 사절",
+        "attitude": 65,
+        "band": "friendly",
+        "rule": {
+          "id": "friendly_mission",
+          "name": "친선 사절",
+          "bands": [
+            "friendly"
+          ],
+          "weight": 1,
+          "kind": "proposal",
+          "requires": [],
+          "core_effects": [
+            "growth",
+            "diplomatic_attitude"
+          ],
+          "resolution_status": "confirmed",
+          "judgment_type": "policy_competition",
+          "choice_attitude_effects": {},
+          "state_effects": {
+            "cooperation": "published_actual_executed_spec"
+          },
+          "judgment_status": "confirmed",
+          "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1"
+        },
+        "profile": {
+          "representative_id": "person-22-qing-minister-26",
+          "supporting_faction": "안동김씨파",
+          "appeared": true,
+          "contact": true,
+          "relation": "traditional",
+          "representative_present": null,
+          "legation_present": null,
+          "trade_active": null,
+          "treaties": null,
+          "cooperations": [
+            {
+              "id": "q16-qing-courtesy-correspondence",
+              "name": "친선 사절 검토 예우 문서 교환",
+              "type": "official_courtesy_correspondence",
+              "terms": "1840년 1분기 기존 공식 공문 연락 경로에서 기존 담당자가 예우 문서와 친선 사절 검토 의제를 교환한다. 신규 조약·사절 여행·파견 일정·경비·군사 지원·자산 이전은 포함하지 않는다.",
+              "end_quarter": 16,
+              "status": "active",
+              "start_quarter": 16,
+              "source": "q16-slot-4-event"
+            }
+          ],
+          "disputes": null,
+          "crises": null,
+          "capabilities": {
+            "military_access": null,
+            "war_ready": null,
+            "advisors": null,
+            "technical_staff": null,
+            "education_exchange": null,
+            "investment": null,
+            "relief": null
+          },
+          "basis": "1836왕권외교추정.json·시작설정.json·정부인물.json의 승인 초기값만 사용. 미확정은 없음/가능으로 해석하지 않음.",
+          "unconfirmed": [
+            "공관·대표 실제 파견",
+            "교역 상세",
+            "협정·협력·분쟁·위기 목록",
+            "지원 능력"
+          ],
+          "cooperations_complete": false
+        }
+      }
     }
-  ],
-  "generation_pending": {
-    "slot_id": "q17-slot-4",
-    "reason": {
-      "reason": "실행 연결·태도·명시 조건·핵심 효과를 모두 충족하는 외교 후보 없음",
-      "alternatives": "국가별 미확정 사실 또는 후보 결과 규칙을 사용자와 확인"
-    }
-  }
+  ]
 }
