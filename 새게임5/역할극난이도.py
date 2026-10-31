@@ -56,10 +56,11 @@ def review(state,payload,e,*,final=False):
             applied=set(event['bonuses']['1'].get('applied_capacity_field_ids',[]))
             used={fid for x in resolved for fid in x.get('capacity_field_ids',[])} if delta<0 else set()
             e.require(not applied.intersection(used),'동일 역량 활용의 DC 인하·역량 보정 중복 금지')
-            final_value=r['base_dc']*(2**(delta/12)) if event.get('relative_rule') else r['base_dc']+delta
+            integrated=e.dependency('상대판정').is_integrated(event)
+            final_value=r['base_dc']+e.dependency('상대판정').integrated().COEF['roleplay']*delta if integrated else r['base_dc']*(2**(delta/12)) if event.get('relative_rule') else r['base_dc']+delta
             r.update(status='final',delta=delta,final_dc=final_value,findings=copy.deepcopy(findings),new_obstacles=copy.deepcopy(new),reason=payload['reason'],capacity_field_ids=sorted(used))
             if event.get('relative_rule'):r.update(relative_version=event['relative_rule']['version'],base_requirement=r['base_dc'],final_requirement=final_value)
-            e.require(r['final_dc']>0,'최종DC는 양수')
+            if not integrated:e.require(r['final_dc']>0,'최종DC는 양수')
     return e.atomic(state,('finalize-roleplay-dc:' if final else 'begin-roleplay-dc:')+ident,action)
 
 def adjustment(state,event,choice,e):

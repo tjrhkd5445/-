@@ -119,7 +119,7 @@ class StandardOutcomes(unittest.TestCase):
   rows={k:{'eligible':k in ('growth','finance_rule'),'reason':'검증용 실행 가능성'} for k in fixture.g.OPPORTUNITY['weights']}
   rows['finance_rule'].update(target='civil_multiplier',field_ids=fields)
   with patch.object(fixture.g.random,'Random') as rng:
-   rng.return_value.randrange.return_value=fixture.g.OPPORTUNITY['weights']['growth']
+   rng.return_value.randrange.side_effect=[fixture.g.OPPORTUNITY['weights']['growth'],0]
    rng.return_value.choice.side_effect=lambda values:values[0]
    fixture.s=fixture.g.draw_opportunity(state,{'slot_id':fixture.sid,'reviews':rows},fixture.api)
   state=fixture.frozen()

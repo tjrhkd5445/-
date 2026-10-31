@@ -1,3 +1,7 @@
+import sys as _legacy_sys
+from pathlib import Path as _LegacyPath
+_legacy_sys.path.insert(0,str(_LegacyPath(__file__).resolve().parents[2]/'tests'))
+import legacy_relative_fixture as legacy_fixture
 import sys
 sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parents[2]/'tests'))
 import isolated_game_fixtures as isolated
@@ -8,7 +12,7 @@ from pathlib import Path
 import unittest
 ROOT=Path(__file__).resolve().parents[1]
 def engine():
- sp=importlib.util.spec_from_file_location('snapshot_engine',ROOT/'표준운영.py');m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m);return m
+ sp=importlib.util.spec_from_file_location('snapshot_engine',ROOT/'표준운영.py');m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m);return legacy_fixture.install_v1(m)
 class CompletionSnapshotTests(unittest.TestCase):
  def test_only_applied_capacities_are_frozen(self):
   m=engine();b={'source_field_id':16,'parts':{'조선 산업':9,'왕권파':3,'왕권보정':1,'추가예산':2,'안동김씨파 지지':3,'산업·자원·에너지 역량':-1,'교육·인력양성 역량':1,'공공협의·의견수렴 역량':1},'applied_capacity_field_ids':[7,14,16]}

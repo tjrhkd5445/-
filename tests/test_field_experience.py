@@ -49,7 +49,8 @@ class FieldExperienceTests(unittest.TestCase):
         a=before['events'][self.payload['id']]['bonuses'];b=after['events'][self.payload['id']]['bonuses']
         self.assertEqual([b[str(i)]['total']-a[str(i)]['total'] for i in [1,2,3]],[1,0,0])
         rendered=r.render_report(after)
-        self.assertIn('초성공/초실패시 **',rendered)
+        self.assertNotIn('초성공/초실패시 **',rendered)
+        self.assertIn('보정 기준',rendered)
         self.assertNotIn('후속 적용 조건',rendered)
         bad=copy.deepcopy(self.payload);bad['choices'][0]['action_field_id']=self.slot['field_ids'][1]
         with self.assertRaises(ValueError):e.publish_event(self.s,bad)

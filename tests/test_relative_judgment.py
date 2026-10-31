@@ -2,6 +2,7 @@
 import copy
 import math
 import unittest
+from legacy_relative_fixture import preserve_v1
 from unittest.mock import patch
 import test_standard_runtime as fixture
 
@@ -10,6 +11,9 @@ rel = e.dependency('상대판정')
 
 
 class RelativeJudgmentTests(unittest.TestCase):
+    def setUp(self):
+        preserve_v1(self, e)
+
     def setup_event(self, project=False, kind='policy_competition'):
         s=e.begin_quarter(e.fresh_state('relative-regression'))
         s['quarter_index']=17
@@ -137,7 +141,7 @@ class RelativeJudgmentTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'확정'):e.resolve_event(s,event['id'],1)
         s=rp.review(s,{'event_id':event['id'],'findings':[{'id':'a','status':'resolved','evidence':'책임 분담 합의','capacity_field_ids':[]}],'delta':-1,'reason':'실제 인수 책임 합의'},env,final=True)
         saved=s['roleplay_dc_reviews'][event['id']]
-        self.assertAlmostEqual(saved['final_requirement'],30*2**(-1/12))
+        self.assertAlmostEqual(saved['final_requirement'],s['events'][event['id']]['choices'][0]['requirement_value']*2**(-1/12))
         with patch.object(e,'roll',side_effect=self.high):out=e.resolve_event(s,event['id'],1)
         self.assertEqual(out['results'][-1]['relative_result']['roleplay_review']['delta'],-1)
 
@@ -145,7 +149,7 @@ class RelativeJudgmentTests(unittest.TestCase):
     def test_agreed_project_start_and_complete_use_new_version(self):
         module=e.dependency('tests/test_project_start')
         setup=module.ProjectStartTests();setup.setUp()
-        engine=setup.m;state=setup.s;state['quarter_index']=17
+        engine=setup.m;preserve_v1(self, engine);state=setup.s;state['quarter_index']=17
         event=setup.event;choice=event['choices'][0]
         choice['requirement']=self.req()
         choice['project_spec'].update(completion_level='보통',completion_reason='여러 요소의 통합 운영')

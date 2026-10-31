@@ -11,6 +11,29 @@ RULE = json.loads(Path(__file__).with_name('상대판정규칙.json').read_text(
 GRADES = ('초실패', '대실패', '실패', '성공', '대성공', '초성공')
 
 
+def integrated():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('integrated_judgment', Path(__file__).with_name('통합판정.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def publication_rule():
+    return integrated().RULE
+
+
+def is_integrated(record):
+    return record.get('relative_rule', {}).get('version') == 'integrated-v2'
+
+
+def publication(state, record, slot, e):
+    if not active(state):
+        e.require('relative_rule' not in record, '전환 전 상대판정 강제 금지')
+        return
+    return integrated().publication(state, record, slot, e)
+
+
 def finite(value):
     if isinstance(value, bool):
         raise ValueError('상대판정 수치는 유한한 숫자여야 함')
@@ -21,6 +44,11 @@ def finite(value):
 
 
 def active(state):
+    # 설치 이후의 신규 공개는 새 게임 1턴도 통합 규칙을 사용한다.
+    return True
+
+
+def legacy_active(state):
     return state['quarter_index'] >= RULE['activation_quarter']
 
 
@@ -110,14 +138,18 @@ def power(state, basis, bonus, node_id, e, *, royal=0, budget=0, capacity_only=F
             'log_power': value}
 
 
-def publication(state, record, slot, e):
-    if not active(state):
+def legacy_publication(state, record, slot, e):
+    if not legacy_active(state):
         e.require('relative_rule' not in record, '전환 전 상대판정 강제 금지')
         return
     record['relative_rule'] = copy.deepcopy(RULE)
     record['relative_node_id'] = slot.get('node_id')
+    workload = e.dependency('시대작업량')
+    record['workload_rule'] = workload.snapshot()
     for choice in record['choices']:
+        workload.attach(state, choice, record['relative_node_id'], e)
         choice['requirement_value'] = requirement(choice.get('requirement'))
+        choice['requirement_value'] = workload.task_requirement(choice, choice['requirement_value'])
         if choice['mode'] == 'project':
             choice['project_spec']['completion_requirement'] = completion_requirement(choice['project_spec'])
         bonus = record['bonuses'][str(choice['number'])]
@@ -125,7 +157,9 @@ def publication(state, record, slot, e):
                                         capacity_only=False)
     if record['type'] == 'actual_opposition':
         opponent = record['opponent']
+        workload.attach(state, opponent, None if opponent.get('country') else record['relative_node_id'], e)
         opponent['requirement_value'] = requirement(opponent.get('requirement'))
+        opponent['requirement_value'] = workload.task_requirement(opponent, opponent['requirement_value'])
         # 공개한 독립 전문 역량만 한 번씩 반영. 공통 국정/자원은 basis에서 한 번 계산.
         fields = opponent.get('capacity_field_ids')
         e.require(isinstance(fields, list) and len(fields)==len(set(fields)), '상대 전문 역량 목록 명시·중복 금지')
@@ -144,6 +178,8 @@ def publication(state, record, slot, e):
 
 
 def forecast(event, choice, ours=None):
+    if is_integrated(event):
+        return integrated().forecast(event, choice, ours)
     ours = ours or choice['relative_power']
     log_ratio = ours['log_power']-math.log2(choice['requirement_value'])
     opponent = None
@@ -158,6 +194,8 @@ def forecast(event, choice, ours=None):
 
 
 def resolve(state, event, choice, e, *, royal=0, budget=0):
+    if is_integrated(event):
+        return integrated().resolve(state, event, choice, e, royal=royal, budget=budget)
     e.require(event['relative_rule']==RULE, '공개 상대판정 버전 변경·재검수 필요')
     bonus = e.basis(state, choice['basis'], event['field_ids'], person_id=choice['proposer_id'], experience_field_ids=[choice['component_spec']['field_id']])
     ours = power(state, choice['basis'], bonus, event['relative_node_id'], e, royal=royal, budget=budget)
@@ -175,6 +213,8 @@ def resolve(state, event, choice, e, *, royal=0, budget=0):
 
 
 def complete(state, project, e):
+    if is_integrated(project):
+        return integrated().complete(state, project, e)
     e.require(project['relative_rule']==RULE, '완료 상대판정 버전 변경·재검수 필요')
     expert = sum(finite(v) for v in project['completion_bonus']['parts'].values())
     lp = log_power(RULE['completion_base'], expert)
@@ -187,6 +227,8 @@ def complete(state, project, e):
 def summary(forecast):
     probabilities_ = forecast['probabilities']
     success = sum(probabilities_[g] for g in GRADES[3:])*100
+    if forecast.get('version') == 'integrated-v2':
+        return '판정 우세도 **'+f'{forecast["advantage"]:.2f}'+'** · 성공 이상 **'+f'{success:.2f}'+'%**'
     # 로그로 계산해 극단적인 성장에서도 내부 계산은 overflow 없이 유지.
     ratio = 2**forecast['log_ratio'] if abs(forecast['log_ratio']) < 1000 else None
     ratio_text = f'{ratio:.2f}배' if ratio is not None else f"2^{forecast['log_ratio']:.2f}배"
