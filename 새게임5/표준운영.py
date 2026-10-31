@@ -863,6 +863,7 @@ def publish_event(state,event):
         event=dependency('표준성과표').expand(event,SimpleNamespace(**globals()),state)
     event=copy.deepcopy(event)
     review_free_action_origin(state,event)
+    for choice in event.get('choices',[]):dependency('성장보상배분').prepare(choice)
     event=dependency('효과선정').prepare(event)
     if event.get('type')=='project_start':return dependency('장기착수').publish(state,event,SimpleNamespace(**globals()))
     slot=next((r for r in state['schedule'] if r['id']==event['slot_id']),None)
@@ -1008,6 +1009,11 @@ def participants(choice):
     return max(1,len({(t['country'],t['node_id']) for t in choice['growth_targets'] if t['scope']=='node'}))
 
 
+def duration_participants(choice):
+    distribution=choice.get('growth_distribution',{})
+    return len(distribution['node_ids']) if distribution.get('version')==2 else participants(choice)
+
+
 def legacy_project_terms(choice,result_grade):
     n=participants(choice);spec=choice['project_spec']
     duration=int(num(spec['duration']['base']));cash=num(spec['cash']['base'])
@@ -1020,7 +1026,7 @@ def legacy_project_terms(choice,result_grade):
         increase=min(-discount,int(num(spec['duration']['max']))-duration)
         duration+=increase;discount+=increase
         cash+=min(num(-discount)*economy_multiplier(choice),num(spec['cash']['max'])-cash)
-    return cash*n,duration*n
+    return cash*n,duration*duration_participants(choice)
 
 
 def project_terms(choice,result_grade):
@@ -1033,7 +1039,7 @@ def project_terms(choice,result_grade):
 
 def project_reward_duration(choice,result_grade):
     """보상은 수행력 환산 전 기존 등급 조정 기간으로 고정한다."""
-    return legacy_project_terms(choice,result_grade)[1]//participants(choice)
+    return legacy_project_terms(choice,result_grade)[1]//duration_participants(choice)
 
 
 def change_direct(s,e,changes,deferred):

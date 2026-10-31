@@ -1,8 +1,21 @@
-"""전국 부정치 해소의 단일 성장 보상 총량을 고정 지역에 균등 배분한다."""
+"""단일 사업의 성장 보상 총량을 고정 지역에 균등 배분한다."""
 import copy
 from decimal import Decimal, localcontext
 
 VERSION=1
+
+
+def prepare(choice):
+    """신규 다거점 동일 분야 안은 비용 한 번·성장 총량 균등 배분으로 고정한다."""
+    if choice.get('growth_distribution'):return
+    rows=choice.get('growth_targets',[])
+    if len(rows)<2 or any(t.get('scope')!='node' for t in rows):return
+    if len({(t['country'],t['score']) for t in rows})!=1:return
+    ids=[t['node_id'] for t in rows]
+    require(len(ids)==len(set(ids)),'다거점 성장 대상 중복')
+    choice['growth_targets']=[copy.deepcopy(rows[0])]
+    choice['growth_distribution']={'version':2,'method':'equal','coverage':'affected_regions',
+        'node_ids':ids,'basis':'동일 사업의 비용은 한 번 지출하고 성장 총량은 참여거점 수로 나눈다. 기간의 기존 거점 배수는 유지한다.'}
 
 def require(ok,message):
     if not ok:raise ValueError(message)
@@ -12,10 +25,13 @@ def validate(state,choice,*,publication=False):
     spec=choice.get('growth_distribution')
     if spec is None:return
     require(isinstance(spec,dict) and set(spec)=={'version','method','coverage','node_ids','basis'},'성장 배분 입력: version/method/coverage/node_ids/basis 필요')
-    require(type(spec['version']) is int and spec['version']==VERSION and spec['method']=='equal','성장 총량 배분은 version1·균등 배분만 지원')
+    require(type(spec['version']) is int and spec['version'] in (1,2) and spec['method']=='equal','성장 총량 배분은 version1/2·균등 배분만 지원')
     require(spec['coverage'] in ('nationwide','affected_regions') and isinstance(spec['basis'],str) and bool(spec['basis'].strip()),'성장 적용 범위와 배분 근거 필요')
     project=choice.get('project_spec',{})
-    require(choice.get('mode')=='project' and project.get('project_type')=='objective' and project.get('negative_removal_reward_version')==1,'총량 배분은 부정치 해소 장기 목표형만 지원')
+    if spec['version']==1:
+        require(choice.get('mode')=='project' and project.get('project_type')=='objective' and project.get('negative_removal_reward_version')==1,'version1 총량 배분은 부정치 해소 장기 목표형만 지원')
+    else:
+        require(choice.get('mode') in ('project','immediate'),'version2 총량 배분은 즉시형·장기사업만 지원')
     targets=choice.get('growth_targets',[])
     require(len(targets)==1 and targets[0].get('scope')=='node','배분 보상은 지역 국정 한 분야 기준값 필요')
     target=targets[0];country=state['countries'][target['country']]
