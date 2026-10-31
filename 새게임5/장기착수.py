@@ -52,6 +52,7 @@ def publish(state,event,e):
         spec=c['project_spec']
         if 'scope_review_offset' in spec:e.require(type(spec['scope_review_offset']) is int and 0<spec['scope_review_offset']<=int(e.num(spec['duration']['base'])),'조사 후 재확정 시점 오류')
         e.apply_cost_profile(c);e.validate_choice(s,c,record);e.price_choice(s,c);state_share(c,e)
+        if e.dependency('상대판정').active(s):e.dependency('시대작업량').attach(s,c,slot.get('node_id'),e)
         c['disclosure']=e.disclose_choice(s,c)
         for row in c['disclosure']['rows']:
             cost,duration,paid=terms(c,row['grade'],e)
@@ -106,7 +107,9 @@ def resolve(state,event_id,choice_number,extra_budget,royal,e):
         e.require(s['phase']=='open' and event['quarter']==s['quarter_index'] and event['status']=='published','착수안 미공개/이미 판정/다른 분기')
         e.require(e.compatible_rules_hash(event['rules_hash']) and event['disclosure_hash']==e.digest({k:v for k,v in event.items() if k not in ('status','disclosure_hash')}),'공개 착수안 변경·재검수 필요')
         e.require(type(choice_number) is int and choice_number==1 and type(extra_budget) is int and extra_budget==0 and type(royal) is bool,'D20 착수는 단일안·역량과 요청한 왕권만 적용(추가예산 없음)')
-        c=event['choices'][0];max_cash=max(terms(c,g,e)[2] for g in e.GRADES)
+        c=copy.deepcopy(event['choices'][0])
+        if event.get('workload_rule'):e.dependency('시대작업량').freeze_duration(s,c,event['relative_node_id'],e)
+        max_cash=max(terms(c,g,e)[2] for g in e.GRADES)
         e.require(e.num(s['cash'])-reserved(s,e)>=max_cash,'기본 착수비 예약 재원 부족')
         e.require(not royal or not s['royal_used'],'왕권 턴당1회')
         capacity_bonus=bonus(s,c,e) if event.get('relative_rule') else copy.deepcopy(event['bonuses']['1']);b=copy.deepcopy(capacity_bonus)
@@ -123,7 +126,7 @@ def resolve(state,event_id,choice_number,extra_budget,royal,e):
         else:
             die=e.roll(s,event_id+':start',20);final=die+b['total'];margin=final-event['start_dc'];grade=e.grade(margin,False)
         cost,duration,state_cash=terms(c,grade,e);delay=e.COMPLETION_DELAYS.get(grade,0);pid=event_id+':project'
-        stored=copy.deepcopy(c);stored['reward_duration']=duration//e.participants(c)
+        stored=copy.deepcopy(c);stored['reward_duration']=e.project_reward_duration(c,grade if grade in e.SUCCESS else '성공')
         p={'id':pid,'source_event':event_id,'title':c['title'],'choice':stored,'reporter_id':event['reporter_id'],
             'started':None,'due':None,'status':'awaiting_start','paid':0,'reserved_cash':state_cash,'duration':duration,'total_project_cost':cost,
             'auto_start_quarter':s['quarter_index']+delay,'completion_dc':c['project_spec']['completion_dc'],

@@ -156,7 +156,11 @@ def event_block(s,event):
     for c in event['choices']:
         cost='현금 **'+g.format_score(c['cash_cost'])+'** × 참여거점 **'+str(c['disclosure']['participant_count'])+'개**'
         if c['mode']=='project':
-            spec=c['project_spec'];cost+=' · 기간 **'+str(spec['duration']['base'])+'분기** × 참여거점수'
+            spec=c['project_spec']
+            preview=c.get('workload_duration',{}).get('converted',spec['duration'])
+            cost+=' · 기간 **'+str(preview['base'])+'분기** × 참여거점수'
+            if c.get('workload_duration'):
+                cost+=' · 예상 범위 '+str(preview['min'])+'~'+str(preview['max'])+'분기 · 착수 직전 확정'
             if event.get('relative_rule'):
                 cost+=' · 완료 요구 수준 **'+str(spec['completion_requirement'])+'** · 着수 전문 역량 고정'.replace('着수','착수')
             else:cost+=' · 완료: D20+착수 때 적용한 역량 합계 / 완료 DC **'+str(spec['completion_dc'])+'**'
@@ -195,6 +199,8 @@ def event_block(s,event):
                 forecast['log_ratio']-=review['delta']/12
                 forecast['probabilities']=relative.probabilities(forecast['log_ratio'])
             cost+='<br>**要求 수준:** '.replace('要求','요구')+str(c['requirement_value'])+' · '+esc(c['requirement']['reason'])
+            if c.get('workload_reference'):
+                cost+='<br>시대 기준 '+g.format_score(c['workload_reference']['base'])+' · 과업 배율 '+g.format_score(event['relative_rule']['task_levels'][str(c['requirement']['level'])]/event['workload_rule']['task_normalizer'])
             cost+='<br>'+relative.summary(forecast)
             power=c['relative_power']
             cost+='<br>국정 원점수: '+esc(power['national_scores'])+' · 전문성 '+str(power['expert'])+' · 집행 지원 '+str(power['political'])

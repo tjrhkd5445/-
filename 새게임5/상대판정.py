@@ -116,8 +116,12 @@ def publication(state, record, slot, e):
         return
     record['relative_rule'] = copy.deepcopy(RULE)
     record['relative_node_id'] = slot.get('node_id')
+    workload = e.dependency('시대작업량')
+    record['workload_rule'] = workload.snapshot()
     for choice in record['choices']:
+        workload.attach(state, choice, record['relative_node_id'], e)
         choice['requirement_value'] = requirement(choice.get('requirement'))
+        choice['requirement_value'] = workload.task_requirement(choice, choice['requirement_value'])
         if choice['mode'] == 'project':
             choice['project_spec']['completion_requirement'] = completion_requirement(choice['project_spec'])
         bonus = record['bonuses'][str(choice['number'])]
@@ -125,7 +129,9 @@ def publication(state, record, slot, e):
                                         capacity_only=False)
     if record['type'] == 'actual_opposition':
         opponent = record['opponent']
+        workload.attach(state, opponent, None if opponent.get('country') else record['relative_node_id'], e)
         opponent['requirement_value'] = requirement(opponent.get('requirement'))
+        opponent['requirement_value'] = workload.task_requirement(opponent, opponent['requirement_value'])
         # 공개한 독립 전문 역량만 한 번씩 반영. 공통 국정/자원은 basis에서 한 번 계산.
         fields = opponent.get('capacity_field_ids')
         e.require(isinstance(fields, list) and len(fields)==len(set(fields)), '상대 전문 역량 목록 명시·중복 금지')

@@ -137,7 +137,7 @@ class RelativeJudgmentTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'확정'):e.resolve_event(s,event['id'],1)
         s=rp.review(s,{'event_id':event['id'],'findings':[{'id':'a','status':'resolved','evidence':'책임 분담 합의','capacity_field_ids':[]}],'delta':-1,'reason':'실제 인수 책임 합의'},env,final=True)
         saved=s['roleplay_dc_reviews'][event['id']]
-        self.assertAlmostEqual(saved['final_requirement'],30*2**(-1/12))
+        self.assertAlmostEqual(saved['final_requirement'],s['events'][event['id']]['choices'][0]['requirement_value']*2**(-1/12))
         with patch.object(e,'roll',side_effect=self.high):out=e.resolve_event(s,event['id'],1)
         self.assertEqual(out['results'][-1]['relative_result']['roleplay_review']['delta'],-1)
 

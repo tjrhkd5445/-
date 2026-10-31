@@ -719,7 +719,7 @@ def disclose_choice(s,c):
         else:cost=num(c['cash_cost'])*n;duration=0;kind=c['reward_kind']
         kinds={kind}
         if c['mode']=='project':
-            spans=[project_terms(c,g)[1]//n for g in GRADES if c['execution_by_grade'][g]!='none']
+            spans=[project_reward_duration(c,g) for g in GRADES if c['execution_by_grade'][g]!='none']
             kinds={'장기1~3' if d<=3 else '장기4~6' if d<=6 else '장기7이상' for d in spans} or {kind}
         bounds=[]
         for possible in kinds:
@@ -880,6 +880,7 @@ def publish_event(state,event):
             dependency('사건생성절차').validate_deficit_choice(s,c,slot,SimpleNamespace(**globals()))
             validate_choice(s,c,record)
             price_choice(s,c)
+            if dependency('상대판정').active(s):dependency('시대작업량').attach(s,c,slot.get('node_id'),SimpleNamespace(**globals()))
             c['disclosure']=disclose_choice(s,c)
             if record['type']=='actual_opposition' and record['opponent'].get('country'):
                 country=record['opponent']['country'];kind=c['foreign_action']
@@ -975,7 +976,7 @@ def participants(choice):
     return max(1,len({(t['country'],t['node_id']) for t in choice['growth_targets'] if t['scope']=='node'}))
 
 
-def project_terms(choice,result_grade):
+def legacy_project_terms(choice,result_grade):
     n=participants(choice);spec=choice['project_spec']
     duration=int(num(spec['duration']['base']));cash=num(spec['cash']['base'])
     discount={'대성공':1,'초성공':2,'대실패':-1,'초실패':-2}.get(result_grade,0)
@@ -988,6 +989,19 @@ def project_terms(choice,result_grade):
         duration+=increase;discount+=increase
         cash+=min(num(-discount)*economy_multiplier(choice),num(spec['cash']['max'])-cash)
     return cash*n,duration*n
+
+
+def project_terms(choice,result_grade):
+    workload=choice.get('workload_duration')
+    if not workload:return legacy_project_terms(choice,result_grade)
+    working=copy.deepcopy(choice)
+    working['project_spec']['duration']=copy.deepcopy(workload['converted'])
+    return legacy_project_terms(working,result_grade)
+
+
+def project_reward_duration(choice,result_grade):
+    """보상은 수행력 환산 전 기존 등급 조정 기간으로 고정한다."""
+    return legacy_project_terms(choice,result_grade)[1]//participants(choice)
 
 
 def change_direct(s,e,changes,deferred):
@@ -1131,6 +1145,10 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
         require(event['quarter']==s['quarter_index'] and event['status']=='published','사건 미공개/이미 판정/다른 분기')
         require(compatible_rules_hash(event['rules_hash']),'공개 후 적용 규정 변경·재검수 필요')
         require(digest({k:v for k,v in event.items() if k not in ('status','disclosure_hash')})==event['disclosure_hash'],'공개 후 선택지/보정 변경 감지')
+        if event.get('workload_rule'):
+            event=copy.deepcopy(event)
+            for c in event['choices']:
+                dependency('시대작업량').freeze_duration(s,c,event['relative_node_id'],SimpleNamespace(**globals()))
         require(type(choice_number) is int and 1<=choice_number<=len(event['choices']),'선택 번호 오류')
         require(type(extra_budget) is int and 0<=extra_budget<=2 and type(royal) is bool,'추가예산/왕권 입력 오류')
         require(not royal or not s['royal_used'],'왕권 턴당1회')
@@ -1225,7 +1243,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             require(spec.get('project_type') in PROJECT_TYPES,'장기사업 유형 지정·재공개 필요')
             completion_bonus=freeze_start_capacities(event['baseline_bonus'] if numbered and execution=='winner' else event['bonuses'][str(actual['number'])])
             ident=event_id+':project'
-            stored_choice=copy.deepcopy(actual);stored_choice['reward_duration']=duration//participants(actual)
+            stored_choice=copy.deepcopy(actual);stored_choice['reward_duration']=project_reward_duration(actual,outcome)
             s['projects'][ident]={'id':ident,'source_event':event_id,'title':actual['title'],'choice':stored_choice,'reporter_id':actual['proposer_id'],
                 'started':s['quarter_index'],'due':s['quarter_index']+duration,'status':'active','paid':cost,'duration':duration,
                 'completion_dc':spec['completion_dc'],'completion_bonus':completion_bonus,'start_grade':outcome,'rules_hash':event['rules_hash']}
@@ -1282,7 +1300,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
         apply_royal_outcome(s,outcome,changes,opposed=not nonopposed)
         dependency('외교협력').on_resolution(s,event,record,SimpleNamespace(**globals()))
         dependency('외교사건').on_resolution(s,event,record)
-        event['status']='resolved';s['results'].append(record)
+        s['events'][event_id]['status']='resolved';s['results'].append(record)
     return atomic(state,'resolve:'+event_id,action)
 
 
