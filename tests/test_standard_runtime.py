@@ -262,7 +262,7 @@ class StandardRuntimeTests(unittest.TestCase):
                 self.assertEqual(e.totals(state['countries']['조선'])['산업'],210)
             state=commit(e.begin_quarter(state))
             self.assertEqual(e.totals(state['countries']['조선'])['산업'],D('212.10'))
-            self.assertEqual(D(state['cash']),D(20)+e.dependency('인구계산').annual_tax(e.fresh_state('initial-tax'))-D('8.95'))
+            self.assertEqual(D(state['cash']),D(20)+e.dependency('인구계산').annual_tax(e.fresh_state('initial-tax'))-D('4.15'))
             expected=before_foreign*(1+e.GROWTH.foreign_base_rate('일본','산업'))
             self.assertAlmostEqual(e.totals(state['countries']['일본'])['산업'],expected,places=20)
             for country,values in central.items():

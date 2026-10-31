@@ -121,7 +121,7 @@ def rebuild_field_capacities(s):
 def refresh_views(s):
     rebuild_field_capacities(s)
     s['national_totals']={name:totals(country) for name,country in s['countries'].items()}
-    s.setdefault('finance_reference',{'gross':'13.95','upkeep':'8.95','net':'5','reference':'1836Q1 초기 참고'})
+    s.setdefault('finance_reference',{'gross':'13.95','upkeep':'4.15','net':'9.8','reference':'1836Q1 초기 참고'})
 
 
 def valid_state(s):

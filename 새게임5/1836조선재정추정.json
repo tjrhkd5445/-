@@ -77,12 +77,12 @@
       }
     ],
     "annual_gross_tax_estimate": 13.95,
-    "annual_operating_cost_estimate": 8.95,
-    "annual_net_income_estimate": 5,
-    "illustrative_balance_after_first_settlement_with_no_other_transactions": 25,
+    "annual_operating_cost_estimate": 4.15,
+    "annual_net_income_estimate": 9.8,
+    "illustrative_balance_after_first_settlement_with_no_other_transactions": 29.8,
     "example_is_not_actual_payment": true,
     "upkeep_breakdown": {
-      "army": 6,
+      "army": 1.2,
       "navy": 1,
       "administration": 1.95
     }
@@ -99,7 +99,7 @@
       "supports": "중앙 관서의 물자 조달·재정 부담과 호조·선혜청의 관계. 현대 통합 현금예산을 그대로 소급하지 않음"
     }
   ],
-  "evidence_limit": "초기 현금20과 세입·유지비계수는 사용자 승인 게임 수치이며 역사적 실사 통계가 아니다. 기존 임의 운영비10은 폐기하고 규모식8.95로 대체했다. 비용·징세 계산은 새 게임 계산기로 검증하며 아직 첫 턴·현금 지급·전쟁 원장은 생성하지 않았다.",
+  "evidence_limit": "초기 현금20과 세입·유지비계수는 사용자 승인 게임 수치이며 역사적 실사 통계가 아니다. 육군 유지비는 사용자 승인으로 1만 명당 연간0.20(병력/50000)으로 개정했다. 초기 구형 징세 참고13.95 기준 평시비4.15·순수입9.80이며 인구 기반 징세는 계산기로 별도 산정한다. 기존 정산·현금은 소급 변경하지 않는다.",
   "taxation": {
     "status": "사용자 승인·새 게임 정산 규칙",
     "period": "매년2분기 연1회 세입 및 연간 평시 운영비 정산",
@@ -145,8 +145,25 @@
   "approved_for_initialization": true,
   "peace_upkeep": {
     "status": "사용자 승인",
-    "formula": "육군병력/10000+슬루프/100+프리깃*3/100+전열함*8/100+행정/200",
-    "personnel_per_cash": 10000,
+    "formula": "육군병력/50000+슬루프/100+프리깃*3/100+전열함*8/100+행정/200",
+    "personnel_per_cash": 50000,
+    "army_calibration": {
+      "reference": "1836년 프랑스·사용자 승인 근사 단가",
+      "population": 33540910,
+      "personnel": 303569,
+      "army_expenditure_francs": 227000000,
+      "state_receipts_francs": 1072000000,
+      "joseon_start_population": 16500000,
+      "joseon_start_annual_tax": "14.384525",
+      "formula": "조선 시작 주민당 세입 × 프랑스 인구/세입 × 프랑스 육군비/병력 × 10000",
+      "approved_cost_per_10000": "0.20",
+      "automatic_recalibration": false,
+      "sources": [
+        "https://www.numdam.org/item/JSFS_1865__6__137_0.pdf",
+        "https://fr.wikisource.org/wiki/De_la_Situation_financi%C3%A8re_de_la_France_et_de_son_budget_compar%C3%A9_au_budget_de_l%E2%80%99Angleterre",
+        "https://www.numdam.org/article/JSFS_1868__9__306_0.pdf"
+      ]
+    },
     "ships_per_weighted_cash": 100,
     "ship_cost_weights": {
       "슬루프": 1,
@@ -157,13 +174,13 @@
     "ship_basis": "출동 가능 척수가 아닌 전체 보유 척수. 사단 수는 병력과 중복 가산하지 않는다.",
     "settlement": "연간 세입 정산 때1회 차감. 분기마다 연간액을 재차 차감하지 않음.",
     "exclusions": "건조·증군·신규사업·전쟁 추가비·큰 피해 복구는 별도. 항공기·전차 확보 이후 유지비는 그때 정한다.",
-    "coefficient_origin": "이번 게임용 승인 단가. 사료에서 계산한 실제 비용이나 함종 전투력 계수가 아니다."
+    "coefficient_origin": "육군은 1836년 프랑스의 인구·병력·육군비·세입을 조선 시작설정의 주민당 세입에 비례 환산해 1만 명당0.20으로 승인한 게임용 근삿값이다. 해군 단가·행정비는 유지한다. 실제 조선 비용의 실측값이나 함종 전투력 계수가 아니다."
   },
   "wartime_endurance": {
     "status": "사용자 승인",
     "period": "진행 중인 전쟁의 분기별 정산",
     "annual_quarters": 4,
-    "expense_formula": "(실제 출전 육군/10000+출전 슬루프/100+출전 프리깃*3/100+출전 전열함*8/100)/4",
+    "expense_formula": "(실제 출전 육군/50000+출전 슬루프/100+출전 프리깃*3/100+출전 전열함*8/100)/4",
     "expense_scope": "평시 운영비에 추가하는 야전 수송·추가 식량·탄약 등 묶음 비용. 행정비는 전비에 재가산하지 않음.",
     "shortfall_formula": "필요전비가0이면 부족률0; 그 외 (필요전비-실제지급액)/필요전비",
     "paid_bounds": "0<=실제지급액<=필요전비 및 가용현금. 초과납부로 지속력 회복 불가. 자동차입 금지.",
