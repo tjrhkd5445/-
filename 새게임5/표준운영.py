@@ -961,6 +961,9 @@ def rules_payload(policy):
     growth['other_benefits']['royal']=legacy_royal
     central=copy.deepcopy(GROWTH.CENTRAL_RULE)
     central['royal_success_flat_bonus_rule']=legacy_royal
+    central['royal_success_flat_bonus']=True
+    central['royal_outcome']['version']=1
+    central['royal_outcome'].pop('mode',None)
     central['royal_outcome'].pop('success_by_grade',None)
     central['royal_outcome'].pop('opposed_failure_by_grade',None)
     return [policy,growth,LINKS.CATALOG,COST_POLICY,central,load('외국중앙성장률.json')]
@@ -1143,6 +1146,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
     if state['events'].get(event_id,{}).get('type')=='project_start':return dependency('장기착수').resolve(state,event_id,choice_number,extra_budget,royal,SimpleNamespace(**globals()))
     def action(s):
         require(s['phase']=='open','열린 분기에서만 판정')
+        royal_basis=num(s['countries']['조선']['central']['왕권'])
         event=s['events'][event_id]
         require(event['quarter']==s['quarter_index'] and event['status']=='published','사건 미공개/이미 판정/다른 분기')
         require(compatible_rules_hash(event['rules_hash']),'공개 후 적용 규정 변경·재검수 필요')
@@ -1299,14 +1303,14 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
                 'cash_before':before_cash,'cash_after':s['cash'],'extra_budget':extra_budget,'extra_budget_cost':budget_cost,'changes':changes,'deferred':deferred}
         if relative_result is not None:record['relative_result']=relative_result
         if roleplay_dc is not None:record['roleplay_dc_review']=roleplay_dc
-        apply_royal_outcome(s,outcome,changes,opposed=not nonopposed)
+        apply_royal_outcome(s,outcome,changes,opposed=not nonopposed,basis=royal_basis)
         dependency('외교협력').on_resolution(s,event,record,SimpleNamespace(**globals()))
         dependency('외교사건').on_resolution(s,event,record)
         s['events'][event_id]['status']='resolved';s['results'].append(record)
     return atomic(state,'resolve:'+event_id,action)
 
 
-def apply_royal_outcome(state,outcome,changes,*,opposed=False):
+def apply_royal_outcome(state,outcome,changes,*,opposed=False,basis=None):
     """직접 선택 최초 판정의 왕권 효과. 완료·자동 처리에서는 호출하지 않는다."""
     rule=load('중앙성장규칙.json').get('royal_outcome',{})
     if outcome in SUCCESS:delta=rule.get('success_by_grade',{}).get(outcome,rule.get('success',1))
@@ -1314,6 +1318,7 @@ def apply_royal_outcome(state,outcome,changes,*,opposed=False):
     else:delta=rule.get('nonopposed_failure',0)
     if not delta:return
     scores=state['countries']['조선']['central'];before=num(scores['왕권'])
+    if rule.get('mode')=='percent':delta=num(before if basis is None else basis)*num(delta)/100
     scores['왕권']=max(Decimal(0),before+num(delta))
     changes.append({'label':'직접 선택안 '+('성공' if outcome in SUCCESS else '대항 패배')+' 왕권','before':before,'after':scores['왕권']})
 

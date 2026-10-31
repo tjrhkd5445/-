@@ -103,6 +103,7 @@ def start_waiting(s,e):
 
 def resolve(state,event_id,choice_number,extra_budget,royal,e):
     def action(s):
+        royal_basis=e.num(s['countries']['조선']['central']['왕권'])
         event=s['events'][event_id]
         e.require(s['phase']=='open' and event['quarter']==s['quarter_index'] and event['status']=='published','착수안 미공개/이미 판정/다른 분기')
         e.require(e.compatible_rules_hash(event['rules_hash']) and event['disclosure_hash']==e.digest({k:v for k,v in event.items() if k not in ('status','disclosure_hash')}),'공개 착수안 변경·재검수 필요')
@@ -137,7 +138,7 @@ def resolve(state,event_id,choice_number,extra_budget,royal,e):
         if delay:changes.append({'label':'착수 지연·재판정 없음','due':p['auto_start_quarter']})
         else:start(s,p,e);changes.append({'label':'장기 착수','project_id':pid,'paid':p['paid'],'duration':p['duration'],'due':p['due']})
         e.register_component(s,c,grade,event_id,changes)
-        e.apply_royal_outcome(s,grade,changes)
+        e.apply_royal_outcome(s,grade,changes,basis=royal_basis)
         s['selected_opportunities'].append({'event_id':event_id,'quarter':s['quarter_index'],'stage':'start','targets':copy.deepcopy(c['growth_targets'])})
         s['results'].append({'id':event_id,'kind':'project_start','quarter':s['quarter_index'],'title':event['title'],
             'reporter_id':event['reporter_id'],'speech':event['result_speech'][grade],'grade':grade,'die':die,'bonus':b,'final':final,'dc':event.get('start_dc'),'margin':margin,
