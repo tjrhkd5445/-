@@ -24,7 +24,7 @@ class RuntimeConsistencyTests(unittest.TestCase):
                     with patch.object(e,'grade',return_value=grade):out=e.resolve_event(state,record['id'],choice)
                     amount={'성공':1,'대성공':2,'초성공':3,'실패':1,'대실패':2,'초실패':3}[grade]
                     delta=amount if grade in e.SUCCESS else -amount if mode in ('actual',2,3) else 0
-                    self.assertEqual(out['countries']['조선']['central']['왕권'],120+delta)
+                    self.assertEqual(out['countries']['조선']['central']['왕권'],Decimal(120)*(1+Decimal(delta)/100))
                     before=copy.deepcopy(out)
                     with self.assertRaises(ValueError):e.resolve_event(out,record['id'],choice)
                     self.assertEqual(out,before)
@@ -40,7 +40,7 @@ class RuntimeConsistencyTests(unittest.TestCase):
                 raw.pop('opponent');raw['choices']=raw['choices'][:1]
                 state=e.publish_event(state,raw)
                 with patch.object(e,'grade',return_value=grade):out=e.resolve_event(state,raw['id'],1)
-                expected=120+{'성공':1,'대성공':2,'초성공':3}.get(grade,0)
+                expected=Decimal(120)*(1+Decimal({'성공':1,'대성공':2,'초성공':3}.get(grade,0))/100)
                 self.assertEqual(out['countries']['조선']['central']['왕권'],expected)
                 if grade in e.SUCCESS:
                     project=next(iter(out['projects'].values()));out['quarter_index']=project['due']
@@ -56,6 +56,20 @@ class RuntimeConsistencyTests(unittest.TestCase):
         state=e.fresh_state('royal-floor');state['countries']['조선']['central']['왕권']=0
         e.apply_royal_outcome(state,'실패',[],opposed=True)
         self.assertEqual(state['countries']['조선']['central']['왕권'],0)
+
+    def test_royal_percentage_compounds_and_keeps_fractional_points(self):
+        state=e.fresh_state('royal-percent');scores=state['countries']['조선']['central']
+        scores['왕권']=Decimal('150.25')
+        e.apply_royal_outcome(state,'대성공',[])
+        self.assertEqual(scores['왕권'],Decimal('153.255'))
+        e.apply_royal_outcome(state,'초실패',[],opposed=True)
+        self.assertEqual(scores['왕권'],Decimal('148.65735'))
+
+    def test_royal_percentage_uses_prejudgment_basis(self):
+        state=e.fresh_state('royal-basis');scores=state['countries']['조선']['central']
+        scores['왕권']=Decimal('200')
+        e.apply_royal_outcome(state,'성공',[],basis=Decimal('100'))
+        self.assertEqual(scores['왕권'],Decimal('201'))
 
     def test_independent_project_overdraft_authorization_and_cap(self):
         state=e.begin_quarter(e.fresh_state('original-project-debt'));state['cash']=0

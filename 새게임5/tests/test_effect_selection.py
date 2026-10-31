@@ -98,10 +98,10 @@ class EffectSelectionTests(unittest.TestCase):
             success=grade in self.m.SUCCESS
             state=copy.deepcopy(self.s);before=state['countries']['조선']['central']['왕권']
             self.m.apply_royal_outcome(state,grade,[],opposed=True)
-            self.assertEqual(state['countries']['조선']['central']['왕권'],max(0,self.m.num(before)+(amount if success else -amount)))
+            self.assertEqual(state['countries']['조선']['central']['왕권'],max(0,self.m.num(before)*(1+Decimal(amount if success else -amount)/100)))
             state=copy.deepcopy(self.s)
             self.m.apply_royal_outcome(state,grade,[],opposed=False)
-            self.assertEqual(state['countries']['조선']['central']['왕권'],self.m.num(before)+(amount if success else 0))
+            self.assertEqual(state['countries']['조선']['central']['왕권'],self.m.num(before)*(1+Decimal(amount if success else 0)/100))
             self.assertEqual(engine.foreign_attitude_delta('협상',grade),amount if success else -amount)
             self.assertEqual(engine.foreign_attitude_delta('강경',grade),-amount)
             self.assertEqual(engine.foreign_attitude_delta('회피',grade),0)
@@ -189,6 +189,9 @@ class EffectSelectionTests(unittest.TestCase):
         old['other_benefits']['foreign_attitude']='협상성공이상+1·강경선택-1·회피0·미수교관계자동생성금지'
         central=copy.deepcopy(self.m.GROWTH.CENTRAL_RULE)
         central['royal_success_flat_bonus_rule']=legacy_royal
+        central['royal_success_flat_bonus']=True
+        central['royal_outcome']['version']=1
+        central['royal_outcome'].pop('mode',None)
         central['royal_outcome'].pop('success_by_grade',None)
         central['royal_outcome'].pop('opposed_failure_by_grade',None)
         expected=self.m.digest([self.m.POLICY,old,self.m.LINKS.CATALOG,self.m.COST_POLICY,central,self.m.load('외국중앙성장률.json')])
