@@ -26,7 +26,10 @@ def old_target(fid):return RULE['legacy_field_targets'][str(fid)]
 
 def capacity(state,country,fid):
     rows=state['field_capacities'][country]
-    return rows[str(fid)] if str(fid) in rows else state['legacy_field_capacities'][country][str(fid)]
+    row=rows[str(fid)] if str(fid) in rows else state['legacy_field_capacities'][country][str(fid)]
+    if fid==101 and row['name']!=FIELDS[101]['name']:
+        row=copy.deepcopy(row);row['name']=FIELDS[101]['name']
+    return row
 
 
 def available(state,field,kind):

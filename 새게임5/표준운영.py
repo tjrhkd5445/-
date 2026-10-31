@@ -761,6 +761,11 @@ def disclose_choice(s,c):
 
 def prepare_free_action(state,event):
     """선택지 없는 최초 공개. 유형과 실제 상대를 고정한다."""
+    event=copy.deepcopy(event)
+    planned=next((r for r in state['schedule'] if r['id']==event['slot_id']),None)
+    politics=dependency('정치사건')
+    political=planned is not None and politics.is_political(planned)
+    if political:event=politics.hydrate(event,planned,SimpleNamespace(**globals()))
     def action(s):
         require(s['phase']=='open','열린 분기에서만 초안 작성 가능')
         if event.get('replace_untyped_draft'):
@@ -770,7 +775,7 @@ def prepare_free_action(state,event):
             s['event_drafts'].remove(prior)
         require(event['id'] not in s['events'] and not any(d['id']==event['id'] for d in s.get('event_drafts',[])),'초안/사건ID 중복')
         slot=next((r for r in s['schedule'] if r['id']==event['slot_id']),None)
-        require(slot is not None and slot.get('kind')=='special','자유행동 특별 슬롯 필요')
+        require(slot is not None and (slot.get('kind')=='special' or political),'자유행동 특별 슬롯 또는 추첨된 정치 슬롯 필요')
         require(not any(d['slot_id']==slot['id'] for d in s.get('event_drafts',[])) and not any(e['slot_id']==slot['id'] for e in s['events'].values()),'기존 초안/사건 덮어쓰기 금지')
         require(event.get('type') in ('policy_competition','actual_opposition'),'생성 유형 확정 필요')
         require(event.get('choices',[])==[],'최초 공개는 선택지 없음')
@@ -790,6 +795,22 @@ def prepare_free_action(state,event):
         draft.update(quarter=s['quarter_index'],free_action=True,free_action_version=2,choices=[],status='awaiting_player_free_action')
         draft['free_action_origin']={'type':draft['type'],'opponent':copy.deepcopy(draft.get('opponent'))}
         if draft['type']=='actual_opposition':draft['free_action_origin']['opponent_bonus']=bonus
+        if political:
+            dependency('대사검수').validate_text(draft['speech'])
+            if draft['type']=='actual_opposition':
+                opponent=draft['opponent']
+                require(any(a['actor']==opponent['name'] and a['action']==opponent['action'] for a in draft['stakeholder_review']),'고정 상대 행동 변경 금지')
+                require(not opponent.get('country'),'국내 정치 사건의 상대는 국내 세력')
+                module=dependency('통합판정');module.level(opponent['requirement'])
+                fields=opponent.get('capacity_field_ids')
+                require(isinstance(fields,list) and len(fields)==len(set(fields)),'상대 전문 역량 목록 명시·중복 금지')
+                for fid in fields:
+                    row=dependency('인물분야').capacity(s,'조선',fid)
+                    bonus['parts'][row['name']+' 역량']=row['total']
+                bonus['total']=sum(bonus['parts'].values())
+                opponent['relative_power']=module.power(s,opponent['basis'],bonus,slot.get('node_id'),SimpleNamespace(**globals()))
+                draft['free_action_origin'].update(opponent=copy.deepcopy(opponent),opponent_bonus=copy.deepcopy(bonus))
+            politics.register_issue(s,draft,SimpleNamespace(**globals()))
         s.setdefault('event_drafts',[]).append(draft)
     return atomic(state,'prepare-free-action:'+event['id'],action)
 
@@ -803,6 +824,8 @@ def review_free_action_origin(state,event):
     require(event['type']==origin['type'] and event.get('opponent')==origin['opponent'],'생성 당시 유형·상대 변경 금지')
     require([c['number'] for c in event['choices']]==[1],'새 자유행동은 완성된 단일1번 필요')
     event['free_action_origin']=copy.deepcopy(origin)
+    if prior.get('political_event_version'):
+        event['political_issue_id']=prior['political_issue_id']
 
 
 def defer_free_action(state,payload):
@@ -1582,12 +1605,13 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','finalize-output','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','draft-capacity-review','check-capacity-review','batch-stage','draft-event','check-event-draft','generate-outcomes','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','finalize-output','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','draft-capacity-review','check-capacity-review','batch-stage','draft-event','check-event-draft','generate-outcomes','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields','update-political-issue'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int);parser.add_argument('--country',default='조선')
     parser.add_argument('--defer-output',action='store_true',help='원장 저장·검수는 유지하고 출력 파일 갱신만 작업 끝으로 미룸')
     args=parser.parse_args();p=safe_path(args.state)
     deferred_commands={'init','begin','plan','publish','resolve','complete','close','request-modifier','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','batch-stage','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields'}
+    deferred_commands.add('update-political-issue')
     require(not args.defer_output or args.command in deferred_commands,'--defer-output은 원장 변경 명령에서만 사용 가능')
     if args.command=='backup-verify':
         # Git 백업 확인은 원장/출력 조회·원장 잠금 없이 수행한다.
@@ -1631,12 +1655,15 @@ def main():
                     require(payload is not None,'--input 입력틀 파일 필요')
                     command=payload['command']
                     if command=='publish':publish_event(state,payload)
+                    elif command=='prepare-free-action':prepare_free_action(state,drafting.unwrap(state,payload,command,api))
                     else:
                         prepared=drafting.unwrap(state,payload,command,api)
                         dependency('사건생성절차').freeze(state,prepared,api)
                     view={'valid':True,'command':command,'state_changed':False}
                 print(json.dumps(view,ensure_ascii=False,indent=2,default=str));return
             if payload and args.command=='freeze-situation':
+                payload=dependency('사건입력틀').unwrap(state,payload,args.command,SimpleNamespace(**globals()))
+            if payload and args.command=='prepare-free-action':
                 payload=dependency('사건입력틀').unwrap(state,payload,args.command,SimpleNamespace(**globals()))
             if args.command.startswith('inspect-'):
                 query=dependency('운영조회')
@@ -1673,6 +1700,7 @@ def main():
             elif args.command=='prepare-start':state=dependency('장기착수').prepare(state,payload,SimpleNamespace(**globals()))
             elif args.command=='authorize-project-overdraft':state=authorize_project_overdraft(state,payload)
             elif args.command=='prepare-free-action':state=prepare_free_action(state,payload)
+            elif args.command=='update-political-issue':state=dependency('정치사건').update_issue(state,payload,SimpleNamespace(**globals()))
             elif args.command=='defer-free-action':state=defer_free_action(state,payload)
             elif args.command=='prepare-policy':state=prepare_policy(state,payload)
             elif args.command=='prepare-opposition':state=prepare_opposition(state,payload)

@@ -411,6 +411,9 @@ def render_report(s):
                 opponent=draft['opponent']
                 content+='<br><br>**사건 유형:** 실제대항형 · 완성된 1번은 공개 상대와 '+('상대 수행력 대항' if draft.get('quarter',s['quarter_index'])>=relative.RULE['activation_quarter'] else 'D10 대항')
                 content+='<br>**실제 상대:** '+esc(opponent['name'])+'<br>**대응 행동:** '+esc(opponent['action'])+'<br>**상대 보정:** '+esc(opponent.get('bonus_text',opponent.get('bonus','사전 공개 보정 참조')))+'<br>**실패 피해:** '+esc(opponent['failure_effect'])
+                if draft.get('political_event_version'):
+                    content+='<br>**상대 요구 수준:** 통합 난이도 **'+esc(opponent['requirement']['difficulty'])+'**'
+                    content+='<br>**상대 파벌 연결:** '+esc(opponent['faction'])+' · '+esc(opponent['faction_basis_reason'])
             else:
                 content+='<br><br>**실제 상대:** '+esc(draft.get('opponent_name','미확정'))
             content+='<br>**사용자 자유행동 대기 — 선택지는 제시하지 않습니다.**'
