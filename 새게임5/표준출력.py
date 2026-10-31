@@ -27,6 +27,11 @@ def display_scores(scores):
     return esc(', '.join(f'{name} {value:.2f}' for name,value in scores.items()))
 
 
+def display_power(power):
+    exponent=power['log_power']
+    return g.format_score(2**exponent) if abs(exponent)<1000 else '2^'+format(exponent,'.2f')
+
+
 def fill(template_name,**values):return Template(TEMPLATES[template_name]).substitute(values)
 
 
@@ -207,7 +212,7 @@ def event_block(s,event):
                 cost+='<br>시대 기준 '+g.format_score(c['workload_reference']['base'])+' · 과업 배율 '+g.format_score(event['relative_rule']['task_levels'][str(c['requirement']['level'])]/event['workload_rule']['task_normalizer'])
             cost+='<br>'+relative.summary(forecast)
             power=c['relative_power']
-            cost+='<br>국정 원점수: '+display_scores(power['national_scores'])+' · 전문성 '+g.format_score(power['expert'])+' · 집행 지원 '+g.format_score(power['political'])
+            cost+='<br>최종 수행력 '+display_power(power)+' · 국정 원점수: '+display_scores(power['national_scores'])+' · 전문성 '+g.format_score(power['expert'])+' · 집행 지원 '+g.format_score(power['political'])
             if review:
                 cost+='<br>역할극 요구 수준: '+g.format_score(review.get('base_requirement',review['base_dc']))+' → '+g.format_score(review.get('final_requirement',review['final_dc'])) if review['status']=='final' else '<br>역할극 요구 수준 검토 중·판정 대기'
             label='비대항' if numbered and c['number']==1 else '1번과 정책경쟁' if numbered else '실제대항' if event['type']=='actual_opposition' else '합의 장기착수'
@@ -242,7 +247,7 @@ def event_block(s,event):
             failure_notice+='<br>**상대 파벌 연결:** '+esc(o['faction'])
         if event.get('relative_rule'):
             power=o['relative_power']
-            opponent='**실제 상대:** '+esc(o['name'])+'<br>**대응 행동:** '+esc(o['action'])+'<br>**상대 요구 수준:** '+g.format_score(o['requirement_value'])+' · '+esc(o['requirement']['reason'])+'<br>국정 원점수: '+display_scores(power['national_scores'])+' · 전문성 '+g.format_score(power['expert'])+' · 집행 지원 '+g.format_score(power['political'])+failure_notice
+            opponent='**실제 상대:** '+esc(o['name'])+'<br>**대응 행동:** '+esc(o['action'])+'<br>**상대 요구 수준:** '+g.format_score(o['requirement_value'])+' · '+esc(o['requirement']['reason'])+'<br>최종 수행력 '+display_power(power)+' · 국정 원점수: '+display_scores(power['national_scores'])+' · 전문성 '+g.format_score(power['expert'])+' · 집행 지원 '+g.format_score(power['political'])+failure_notice
         else:opponent=fill('actual_opponent',name=esc(o['name']),failure_notice=failure_notice,bonuses=bonus_text(b),bonus_values=str(b['total']),bonus_total=b['total'])
     return fill('event',title=esc(event['title']),speech=esc(event['speech']),actual_opponent=opponent,choices='<br><br>'.join(choices))
 
@@ -261,10 +266,10 @@ def result_block(record, state):
             adopted=next((c for c in event['choices'] if c['number']==record['adopted']),None)
             content+='<br>선택안 '+str(record['choice'])+'번 · '+esc(chosen['title'])+'<br>집행안: '+(str(adopted['number'])+'번 · '+esc(adopted['title']) if adopted else '없음')
             if adopted and adopted['number']!=record['choice']:content+='<br>정책경쟁 패배로 1번의 해당 실패등급 효과 적용'
-            content+='<br>국정 원점수: '+display_scores(rr['ours']['national_scores'])
+            content+='<br>최종 수행력 '+display_power(rr['ours'])+' · 국정 원점수: '+display_scores(rr['ours']['national_scores'])
             content+='<br>적용 전문성 '+g.format_score(rr['ours']['expert'])+' · 집행 지원 '+g.format_score(rr['ours']['political'])+' · 왕권 '+g.format_score(rr['ours']['royal'])
             content+='<br>적용 역량·지원: '+bonus_text(record['bonuses'])
-            if rr.get('opponent'):content+='<br>상대 국정 원점수: '+display_scores(rr['opponent']['national_scores'])+' · 전문성 '+g.format_score(rr['opponent']['expert'])+' · 집행 지원 '+g.format_score(rr['opponent']['political'])
+            if rr.get('opponent'):content+='<br>상대 최종 수행력 '+display_power(rr['opponent'])+' · 상대 국정 원점수: '+display_scores(rr['opponent']['national_scores'])+' · 전문성 '+g.format_score(rr['opponent']['expert'])+' · 집행 지원 '+g.format_score(rr['opponent']['political'])
             content+='<br>미적용 요청 역량: '+(' · '.join(esc(x) for x in record['bonuses']['excluded']) or '없음')
         if record.get('status'):content+='<br>상태: '+esc(record['status'])
         if record.get('auto_complete_quarter') is not None:content+='<br>성장률 보상 없음 · '+quarter_label(record['auto_complete_quarter'])+' 자동 완공 예정'
