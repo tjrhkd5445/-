@@ -32,6 +32,20 @@ def display_power(power):
     return g.format_score(2**exponent) if abs(exponent)<1000 else '2^'+format(exponent,'.2f')
 
 
+def requirement_formula(event, choice):
+    rule=event['relative_rule'];spec=choice['requirement']
+    task=g.number(rule['task_levels'][str(spec['level'])])
+    labels={1:'기초 과업',2:'표준 과업',3:'공통체계 도입',4:'권한 재편',5:'국가 복합 개편'}
+    if choice.get('workload_reference'):
+        parts=['시대 기준 '+g.format_score(choice['workload_reference']['base']),
+               labels[spec['level']]+' '+g.format_score(task/g.number(event['workload_rule']['task_normalizer']))]
+    else:
+        parts=[labels[spec['level']]+' 기준값 '+g.format_score(task)]
+    parts.append({'single':'단일 범위','regional':'지역 범위','wide':'광역 범위','national':'전국 범위'}[spec['scale']]+' '+g.format_score(rule['scale_factors'][spec['scale']]))
+    parts.append({'familiar':'익숙한 업무','new':'새 방법·전문업무','complex':'복합 업무'}[spec['complexity']]+' '+g.format_score(rule['complexity_factors'][spec['complexity']]))
+    return ' × '.join(parts)+' = **'+g.format_score(choice['requirement_value'])+'**'
+
+
 def fill(template_name,**values):return Template(TEMPLATES[template_name]).substitute(values)
 
 
@@ -208,9 +222,7 @@ def event_block(s,event):
             if review and review.get('status')=='final':
                 forecast['log_ratio']-=review['delta']/12
                 forecast['probabilities']=relative.probabilities(forecast['log_ratio'])
-            cost+='<br>**要求 수준:** '.replace('要求','요구')+g.format_score(c['requirement_value'])+' · '+esc(c['requirement']['reason'])
-            if c.get('workload_reference'):
-                cost+='<br>시대 기준 '+g.format_score(c['workload_reference']['base'])+' · 과업 배율 '+g.format_score(event['relative_rule']['task_levels'][str(c['requirement']['level'])]/event['workload_rule']['task_normalizer'])
+            cost+='<br>**요구 수준:** '+requirement_formula(event,c)
             cost+='<br>'+relative.summary(forecast)
             power=c['relative_power']
             cost+='<br>최종 수행력 '+display_power(power)+' · 국정 원점수: '+display_scores(power['national_scores'])+' · 전문성 '+g.format_score(power['expert'])+' · 집행 지원 '+g.format_score(power['political'])
@@ -248,7 +260,7 @@ def event_block(s,event):
             failure_notice+='<br>**상대 파벌 연결:** '+esc(o['faction'])
         if event.get('relative_rule'):
             power=o['relative_power']
-            opponent='**실제 상대:** '+esc(o['name'])+'<br>**대응 행동:** '+esc(o['action'])+'<br>**상대 요구 수준:** '+g.format_score(o['requirement_value'])+' · '+esc(o['requirement']['reason'])+'<br>최종 수행력 '+display_power(power)+' · 국정 원점수: '+display_scores(power['national_scores'])+' · 전문성 '+g.format_score(power['expert'])+' · 집행 지원 '+g.format_score(power['political'])+failure_notice
+            opponent='**실제 상대:** '+esc(o['name'])+'<br>**대응 행동:** '+esc(o['action'])+'<br>**상대 요구 수준:** '+requirement_formula(event,o)+'<br>최종 수행력 '+display_power(power)+' · 국정 원점수: '+display_scores(power['national_scores'])+' · 전문성 '+g.format_score(power['expert'])+' · 집행 지원 '+g.format_score(power['political'])+failure_notice
         else:opponent=fill('actual_opponent',name=esc(o['name']),failure_notice=failure_notice,bonuses=bonus_text(b),bonus_values=str(b['total']),bonus_total=b['total'])
     return fill('event',title=esc(event['title']),speech=esc(event['speech']),actual_opponent=opponent,choices='<br><br>'.join(choices))
 
