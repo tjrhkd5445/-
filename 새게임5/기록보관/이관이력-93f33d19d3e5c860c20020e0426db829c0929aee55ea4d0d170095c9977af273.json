@@ -1,0 +1,1160 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            137
+          ],
+          "applied_modifier_ids": [
+            "facility:평안도대공방",
+            "facility:한성대공방"
+          ],
+          "automatic_modifier_ids": [
+            "facility:평안도대공방",
+            "facility:한성대공방"
+          ],
+          "excluded": [],
+          "parts": {
+            "공업·기술 역량": 2,
+            "왕권파": 3,
+            "조선 교육": 2,
+            "조선 기술": 2
+          },
+          "source_field_id": 137,
+          "total": 9
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              137
+            ],
+            "applied_modifier_ids": [
+              "facility:평안도대공방",
+              "facility:한성대공방"
+            ],
+            "automatic_modifier_ids": [
+              "facility:평안도대공방",
+              "facility:한성대공방"
+            ],
+            "excluded": [],
+            "parts": {
+              "공업·기술 역량": 2,
+              "왕권파": 3,
+              "조선 교육": 2,
+              "조선 기술": 2
+            },
+            "source_field_id": 137,
+            "total": 9
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              109
+            ],
+            "applied_modifier_ids": [
+              "1837q4-event-4:component"
+            ],
+            "automatic_modifier_ids": [
+              "1837q4-event-4:component"
+            ],
+            "excluded": [],
+            "parts": {
+              "궁정·의례·왕실사무 역량": 1,
+              "왕권파": 3,
+              "조선 왕권": 1,
+              "조선 행정": 5
+            },
+            "source_field_id": 109,
+            "total": 10
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              120
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "육군작전 역량": 0,
+              "조선 교육": 2,
+              "조선 육군": 2,
+              "풍양조씨파": 2
+            },
+            "source_field_id": 120,
+            "total": 6
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": 3,
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "교육",
+                "기술"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q18-slot-4-event-1"
+            },
+            "burden_reason": "명시된 개수비에 포함되는 통상 작업과 기존 인력의 일정 조정이며 별도의 추가 희생은 없다.",
+            "cash_cost": "3.00",
+            "component_spec": {
+              "failure_name": "공방 개수 동선 혼선",
+              "field_id": 137,
+              "success_name": "공방 교습공간 배치 경험"
+            },
+            "cost_profile": "소규모",
+            "disclosure": {
+              "burden_reason": "명시된 개수비에 포함되는 통상 작업과 기존 인력의 일정 조정이며 별도의 추가 희생은 없다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 교육 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 교육 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 교육 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "3.00",
+                  "direct": [],
+                  "duration": 4,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 교육 +0.53~+0.60%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "3.00",
+                  "direct": [],
+                  "duration": 3,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 교육 +2.09~+2.39%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "2.00",
+                  "direct": [],
+                  "duration": 3,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 교육 +3.65~+4.18%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 교육 (한성대공방의 분리된 시범 자리가 도제의 관찰과 작업 지도를 직접 지원한다.)",
+                "준공·가동 후 시설 역량 공업·기술 +1 · 한성대공방 기존 건물 내부 · 시범 작업대와 도제 관찰 자리를 둔 작은 분리 구획 · 기존 목공·칸막이 시공과 수공 작업대 정돈 · 운영: 기존 장인이 교대로 지도하며 기존 공방 운영 인력과 물품을 사용한다. 신규 기계·인력·부지는 확보하지 않는다."
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "분리된 시범 작업대 공간을 사용할 수 있게 된다.",
+              "nonduplication": "교육 성장 한 대상과 준공 후 공업·기술 시설 역량만 부여하며 수익·군사자산을 추가하지 않는다.",
+              "primary": "facility",
+              "reason": "분리된 시범·작업지도 구획을 실제 개수하여 소규모 공공 교습공간 확충을 직접 이룬다.",
+              "target": "소규모 공공 교습공간 확충",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "none",
+              "성공": "choice",
+              "실패": "none",
+              "초성공": "choice",
+              "초실패": "none"
+            },
+            "expected_effect": "공방 안에 도제용 소규모 공공 교습공간을 조성하고 한성의 교육을 높인다.",
+            "extra_burden": 1,
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "한성대공방의 분리된 시범 자리가 도제의 관찰과 작업 지도를 직접 지원한다.",
+                "scope": "node",
+                "score": "교육"
+              }
+            ],
+            "mode": "project",
+            "number": 1,
+            "policy_id": "q18-slot-4-event-1",
+            "project_spec": {
+              "cash": {
+                "base": "3.00",
+                "max": "4.00",
+                "min": "2.00"
+              },
+              "completion_dc": 11,
+              "completion_difficulty": "보통",
+              "completion_effects_by_grade": {
+                "대성공": [],
+                "대실패": [],
+                "성공": [],
+                "실패": [],
+                "초성공": [],
+                "초실패": []
+              },
+              "completion_field_ids": [
+                137
+              ],
+              "completion_level": "다소단순",
+              "completion_reason": "기존 공방의 작은 구획을 나누고 시범 작업대를 정돈해 사용할 수 있는 상태로 인계하는 제한된 개수이다.",
+              "completion_requirement": 90,
+              "duration": {
+                "base": 3,
+                "max": 5,
+                "min": 2
+              },
+              "facility_capacity": {
+                "country": "조선",
+                "field_id": 137,
+                "field_name": "공업·기술",
+                "kind": "facility",
+                "modifier": 1,
+                "name": "한성대공방 도제 시범 교습공간"
+              },
+              "facility_location": "한성대공방 기존 건물 내부",
+              "facility_operation": "기존 장인이 교대로 지도하며 기존 공방 운영 인력과 물품을 사용한다. 신규 기계·인력·부지는 확보하지 않는다.",
+              "facility_scale": "시범 작업대와 도제 관찰 자리를 둔 작은 분리 구획",
+              "facility_technology": "기존 목공·칸막이 시공과 수공 작업대 정돈",
+              "project_type": "construction",
+              "result_speech": {
+                "대성공": "전하, 시범 자리와 관찰 동선을 잘 정돈하여 교습공간을 인계하였사옵니다.",
+                "대실패": "전하, 작업대 배치가 맞지 않아 개수가 늦어졌사옵니다.",
+                "성공": "전하, 분리된 시범 작업대를 마련하여 교습에 쓸 수 있게 하였사옵니다.",
+                "실패": "전하, 작업 동선 정리가 남아 인계가 늦어졌사옵니다.",
+                "초성공": "전하, 장인의 작업과 도제의 관찰이 서로 어긋나지 않게 교습공간을 갖추었사옵니다.",
+                "초실패": "전하, 구획과 작업 동선의 충돌로 개수가 크게 늦어졌사옵니다."
+              }
+            },
+            "proposer_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+            "relative_forecast": {
+              "log_ratio": 0.06321012880633958,
+              "opponent": null,
+              "ours": {
+                "base": 181.3184091342474,
+                "budget": 0,
+                "expert": 2.0,
+                "log_power": 7.81904826480197,
+                "national_scores": {
+                  "교육": 192.51174185,
+                  "기술": 170.77589748572697
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "probabilities": {
+                "대성공": 0.18005333372092558,
+                "대실패": 0.12331458579346061,
+                "성공": 0.31935125533307307,
+                "실패": 0.2745416609542408,
+                "초성공": 0.06347093551441008,
+                "초실패": 0.03926822868388987
+              },
+              "requirement": 216.14237560123593
+            },
+            "relative_power": {
+              "base": 181.3184091342474,
+              "budget": 0,
+              "expert": 2.0,
+              "log_power": 7.81904826480197,
+              "national_scores": {
+                "교육": 192.51174185,
+                "기술": 170.77589748572697
+              },
+              "political": 3.0,
+              "royal": 0
+            },
+            "requirement": {
+              "complexity": "new",
+              "level": 2,
+              "reason": "한성대공방 한 곳의 작은 내부 구획을 전문적인 작업 배치와 교습 동선에 맞춰 새로 결합하는 개수 업무이다.",
+              "scale": "single"
+            },
+            "requirement_value": 216.14237560123593,
+            "response": {
+              "action": "기존 공방 내부의 작은 구획을 개수하여 작업 동선과 분리된 시범 작업대 및 관찰 자리를 만든다.",
+              "burden": "개수비와 장인·도제의 작업 배치 조정이 필요하다.",
+              "observable_result": "분리된 시범 작업대 공간을 사용할 수 있게 된다."
+            },
+            "reward_kind": "유료즉시",
+            "speech": "전하, 기존 공방 한쪽을 낮은 칸막이와 시범 작업대로 정돈하겠사옵니다. 장인의 작업 동선과 도제의 관찰 자리를 나누되 새 기계나 인원을 들이지 않고, 기존 장인이 교대로 지도하게 하시옵소서.",
+            "task_reward": {
+              "level": 2,
+              "multiplier": "1",
+              "scale": "single",
+              "scale_factor": "1",
+              "task_factor": "1",
+              "version": 1
+            },
+            "title": "분리된 시범 작업대 개수",
+            "workload_duration": {
+              "converted": {
+                "base": 4,
+                "max": 6,
+                "min": 3
+              },
+              "current_base": "181.3184091342474057511784825833058420407",
+              "fixed_quarter": 18,
+              "original": {
+                "base": 3,
+                "max": 5,
+                "min": 2
+              },
+              "phase": "preview",
+              "ratio": "1.036573686723692481517674741413389566335",
+              "reference": "187.9498918271616716666372062332068620067",
+              "version": "era-workload-v1"
+            },
+            "workload_reason": "한성대공방 한 곳의 작은 내부 구획을 전문적인 작업 배치와 교습 동선에 맞춰 새로 결합하는 개수 업무이다.",
+            "workload_reference": {
+              "base": "187.9498918271616716666372062332068620067",
+              "fields": {
+                "교육": {
+                  "growth_multiplier": "5.539545454545454545454545454545454545455",
+                  "initial": "185",
+                  "trend_field": "교육",
+                  "value": "199.8149893764877875408634577760063997564"
+                },
+                "기술": {
+                  "growth_multiplier": "4.634979480164158686730506155950752393981",
+                  "initial": "165",
+                  "trend_field": "기술",
+                  "value": "176.7893487274007405884433626424438677848"
+                }
+              },
+              "node_id": null,
+              "quarter": 18,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "왕권",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q18-slot-4-event-2"
+            },
+            "burden_reason": "기존 인력과 물품의 통상 운영시간을 조정하며 추가 현금·인원·자산을 요구하지 않는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "교습 왕명 전달 혼선",
+              "field_id": 109,
+              "success_name": "공공 교습 왕명 전달 경험"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 인력과 물품의 통상 운영시간을 조정하며 추가 현금·인원·자산을 요구하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 왕권 −2.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 왕권 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 왕권 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 왕권 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 왕권 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 왕권 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 왕권 (왕의 공개 재가와 시행 보고를 연결하여 공공 교습에 대한 왕의 지도력을 드러낸다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "공방에서 왕명으로 정한 시범 순서를 공표하고 시행 결과를 보고한다.",
+              "nonduplication": "지정 중앙 국정 성장 하나만 부여하며 시설·자산·정치 영향력 보상은 겹치지 않는다.",
+              "primary": "growth",
+              "reason": "왕의 공개 재가와 시행 보고를 연결하여 공공 교습에 대한 왕의 지도력을 드러낸다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "공개된 왕명과 공방의 시행 보고를 연결하여 중앙 왕권을 높인다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": null,
+                "reason": "왕의 공개 재가와 시행 보고를 연결하여 공공 교습에 대한 왕의 지도력을 드러낸다.",
+                "scope": "central",
+                "score": "왕권"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q18-slot-4-event-2",
+            "proposer_id": "person-09-royal-household-minister-9",
+            "relative_forecast": {
+              "log_ratio": 0.26471182256763104,
+              "opponent": {
+                "base": 181.3184091342474,
+                "budget": 0,
+                "expert": 2.0,
+                "log_power": 7.81904826480197,
+                "national_scores": {
+                  "교육": 192.51174185,
+                  "기술": 170.77589748572697
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "ours": {
+                "base": 245.63545416445922,
+                "budget": 0,
+                "expert": 1.0,
+                "log_power": 8.173708332414249,
+                "national_scores": {
+                  "왕권": 146.35756364343365,
+                  "행정": 412.2559493377244
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "probabilities": {
+                "대성공": 0.2871139996581489,
+                "대실패": 0.06186630012925271,
+                "성공": 0.32360827986820256,
+                "실패": 0.17773524311167826,
+                "초성공": 0.13174791983164147,
+                "초실패": 0.017928257401076113
+              },
+              "requirement": 230.0472469373158
+            },
+            "relative_power": {
+              "base": 245.63545416445922,
+              "budget": 0,
+              "expert": 1.0,
+              "log_power": 8.173708332414249,
+              "national_scores": {
+                "왕권": 146.35756364343365,
+                "행정": 412.2559493377244
+              },
+              "political": 3.0,
+              "royal": 0
+            },
+            "requirement": {
+              "complexity": "familiar",
+              "level": 2,
+              "reason": "한 공방의 시범 우선순위를 정리하고 재가·공표·보고하는 익숙한 궁정 행정 업무이다.",
+              "scale": "single"
+            },
+            "requirement_value": 230.0472469373158,
+            "response": {
+              "action": "기존 공방의 한정된 시범 주제와 순서를 정리해 왕의 재가를 청하고 공방에 공표하며 시행 보고를 올린다.",
+              "burden": "기존 담당자의 문안 작성·공표·시행 보고 시간이 든다.",
+              "observable_result": "공방에서 왕명으로 정한 시범 순서를 공표하고 시행 결과를 보고한다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 먼저 공방에서 가르칠 시범의 우선순위를 정해 재가를 구하고, 허락하신 내용을 공방에 밝히겠사옵니다. 시행 결과도 정기적으로 아뢰어 왕명으로 공공 교습을 돌보신다는 믿음을 세우시옵소서.",
+            "task_reward": {
+              "level": 2,
+              "multiplier": "1",
+              "scale": "single",
+              "scale_factor": "1",
+              "task_factor": "1",
+              "version": 1
+            },
+            "title": "왕명으로 교습 우선순위 공표",
+            "workload_reason": "한 공방의 시범 우선순위를 정리하고 재가·공표·보고하는 익숙한 궁정 행정 업무이다.",
+            "workload_reference": {
+              "base": "230.0472469373158185974421103264030803779",
+              "fields": {
+                "왕권": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "120",
+                  "trend_field": "행정",
+                  "value": "127.6072530172028237403298798419633334772"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "390",
+                  "trend_field": "행정",
+                  "value": "414.7235723059091771560721094863808338010"
+                }
+              },
+              "node_id": null,
+              "quarter": 18,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "육군",
+                "교육"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q18-slot-4-event-3"
+            },
+            "burden_reason": "기존 인력과 물품의 통상 운영시간을 조정하며 추가 현금·인원·자산을 요구하지 않는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "군영 정비 실습 조율 혼선",
+              "field_id": 120,
+              "success_name": "공방 연계 정비 실습 경험"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 인력과 물품의 통상 운영시간을 조정하며 추가 현금·인원·자산을 요구하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 육군 −2.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 육군 −0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 육군 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 육군 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 육군 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 육군 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 육군 (기존 군영 담당자의 장비 취급 실습은 육군 운용 숙련을 직접 높인다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "정비 담당자가 기존 장비의 취급·정비 절차를 실습한다.",
+              "nonduplication": "지정 중앙 국정 성장 하나만 부여하며 시설·자산·정치 영향력 보상은 겹치지 않는다.",
+              "primary": "growth",
+              "reason": "기존 군영 담당자의 장비 취급 실습은 육군 운용 숙련을 직접 높인다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "기존 군영 정비 담당자의 장비 취급 숙련을 높여 중앙 육군을 개선한다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": null,
+                "reason": "기존 군영 담당자의 장비 취급 실습은 육군 운용 숙련을 직접 높인다.",
+                "scope": "central",
+                "score": "육군"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q18-slot-4-event-3",
+            "proposer_id": "person-17-army-chief-20",
+            "relative_forecast": {
+              "log_ratio": -0.008809514704713806,
+              "opponent": {
+                "base": 181.3184091342474,
+                "budget": 0,
+                "expert": 2.0,
+                "log_power": 7.81904826480197,
+                "national_scores": {
+                  "교육": 192.51174185,
+                  "기술": 170.77589748572697
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "ours": {
+                "base": 190.71492999311644,
+                "budget": 0,
+                "expert": 0.0,
+                "log_power": 7.675273978280703,
+                "national_scores": {
+                  "교육": 192.51174185,
+                  "육군": 188.9348887125
+                },
+                "political": 2.0,
+                "royal": 0
+              },
+              "probabilities": {
+                "대성공": 0.1460689733968683,
+                "대실패": 0.15399713452559377,
+                "성공": 0.29676993586911293,
+                "실패": 0.3031108702829646,
+                "초성공": 0.04835248749592247,
+                "초실패": 0.05170059842953793
+              },
+              "requirement": 196.8391476427846
+            },
+            "relative_power": {
+              "base": 190.71492999311644,
+              "budget": 0,
+              "expert": 0.0,
+              "log_power": 7.675273978280703,
+              "national_scores": {
+                "교육": 192.51174185,
+                "육군": 188.9348887125
+              },
+              "political": 2.0,
+              "royal": 0
+            },
+            "requirement": {
+              "complexity": "familiar",
+              "level": 2,
+              "reason": "기존 담당자와 도구로 한 공방에서 교대 실습을 조율하는 익숙한 군영 교육 업무이다.",
+              "scale": "single"
+            },
+            "requirement_value": 196.8391476427846,
+            "response": {
+              "action": "기존 군영 정비 담당자가 기존 공방과 도구를 이용해 교대로 장비 취급과 기본 정비를 실습한다.",
+              "burden": "군영 담당자와 공방 장인이 기존 근무 안에서 실습 시간을 조율한다.",
+              "observable_result": "정비 담당자가 기존 장비의 취급·정비 절차를 실습한다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 기존 군영의 정비 담당자가 공방 작업에 지장을 덜 주는 때를 나누어 찾아오게 하시옵소서. 이미 쓰는 도구와 장비의 다루는 법을 장인에게 배우게 하여 군중의 정비 일을 튼튼히 하겠사옵니다.",
+            "task_reward": {
+              "level": 2,
+              "multiplier": "1",
+              "scale": "single",
+              "scale_factor": "1",
+              "task_factor": "1",
+              "version": 1
+            },
+            "title": "군영 정비 담당자의 교대 실습",
+            "workload_reason": "기존 담당자와 도구로 한 공방에서 교대 실습을 조율하는 익숙한 군영 교육 업무이다.",
+            "workload_reference": {
+              "base": "196.8391476427846236984401228279073595742",
+              "fields": {
+                "교육": {
+                  "growth_multiplier": "5.539545454545454545454545454545454545455",
+                  "initial": "185",
+                  "trend_field": "교육",
+                  "value": "199.8149893764877875408634577760063997564"
+                },
+                "육군": {
+                  "growth_multiplier": "5.22727272727272727272727272727272727273",
+                  "initial": "180",
+                  "trend_field": "육군",
+                  "value": "193.9076250767859598748297645732520030367"
+                }
+              },
+              "node_id": null,
+              "quarter": 18,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              137
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "공업·기술 역량": 2
+            },
+            "rule": "start-capacities",
+            "source_field_id": 137,
+            "total": 2
+          }
+        },
+        "core_effect": "facility",
+        "core_target": "소규모 공공 교습공간 확충",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "2b4a2f0b1d1cdc3d7cef0243bd201b64507a8a0acc15bb249d6ca845c001c00b",
+        "effect_selection_version": 1,
+        "field_ids": [
+          137,
+          109,
+          120
+        ],
+        "generation_version": 2,
+        "id": "q18-slot-4-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "4e073dc800c63ad06e77a40b9215d053387d22bab950edbfbf6c974bd07777d2",
+        "person_field_version": 2,
+        "quarter": 18,
+        "relative_baseline_power": {
+          "base": 181.3184091342474,
+          "budget": 0,
+          "expert": 2.0,
+          "log_power": 7.81904826480197,
+          "national_scores": {
+            "교육": 192.51174185,
+            "기술": 170.77589748572697
+          },
+          "political": 3.0,
+          "royal": 0
+        },
+        "relative_node_id": null,
+        "relative_rule": {
+          "activation_quarter": 17,
+          "completion_base": 100,
+          "completion_conditions": false,
+          "completion_levels": {
+            "다소단순": 90,
+            "단순": 75,
+            "매우어려움": 135,
+            "보통": 100,
+            "어려움": 115
+          },
+          "complexity_factors": {
+            "complex": 1.35,
+            "familiar": 1,
+            "new": 1.15
+          },
+          "draw_sides": 9007199254740992,
+          "expert_divisor": 12,
+          "grade_edges": [
+            -2.9444389791664403,
+            -1.3862943611198906,
+            0,
+            1.3862943611198906,
+            2.9444389791664403
+          ],
+          "log_ratio_scale": 4,
+          "national_floor": 1,
+          "royal_diminishes": false,
+          "scale_factors": {
+            "national": 1.75,
+            "regional": 1.2,
+            "single": 1,
+            "wide": 1.45
+          },
+          "support_divisor": 20,
+          "support_knee": 5,
+          "task_levels": {
+            "1": 20,
+            "2": 30,
+            "3": 45,
+            "4": 65,
+            "5": 90
+          },
+          "version": "relative-v1"
+        },
+        "reporter_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+        "response_allocation_audit": [
+          {
+            "count_before": 3,
+            "eligible_scores": [
+              "왕권",
+              "외교",
+              "육군",
+              "해군"
+            ],
+            "field_id": 109,
+            "least_used_scores": [
+              "왕권",
+              "육군"
+            ],
+            "number": 2,
+            "score": "왕권"
+          },
+          {
+            "count_before": 3,
+            "eligible_scores": [
+              "외교",
+              "육군",
+              "해군"
+            ],
+            "field_id": 120,
+            "least_used_scores": [
+              "육군"
+            ],
+            "number": 3,
+            "score": "육군"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "왕권",
+          "육군"
+        ],
+        "result_speech": {
+          "대성공": "전하, 현장 협조가 더해져 정하신 방침이 널리 받아들여졌사옵니다.",
+          "대실패": "전하, 현장 조율이 어긋나 제안한 운영의 상당 부분을 이루지 못하였사옵니다.",
+          "성공": "전하, 정하신 방침에 따라 작업과 교습의 역할을 정돈하였사옵니다.",
+          "실패": "전하, 작업과 교습을 조정하려던 뜻이 충분히 이어지지 못하였사옵니다.",
+          "초성공": "전하, 현장 협조와 지도 체계가 함께 갖추어져 정하신 방침이 깊이 자리 잡았사옵니다.",
+          "초실패": "전하, 이번 방침이 현장에 자리 잡지 못하여 작업과 교습의 혼선이 크게 남았사옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "이번 안건의 대상은 기존 한성대공방에 딸린 소규모 공공 교습공간이다. 앞서 받아들여지지 않은 대학 교실 설치안을 다시 올리는 것이 아니라, 도제에게 공정을 보여 주고 작업 지도를 할 분리된 작업대 공간의 필요성을 다룬다. 신규 기계 도입이나 인력 증원, 새 부지 확보를 전제하지 않으며, 현재 가용 현금 6.57의 형편에서 기존 공간의 소규모 개수 범위를 검토할 사안이다.",
+          "fact_status": "한성대공방이 기존 시설이라는 점은 전제되어 있다. 작업과 교습의 혼재 및 별도 시범 자리의 필요성은 권세린이 전달한 현장 문제 제기이며, 사고 발생이나 피해 규모가 확인된 것은 아니다. 개수할 구획의 면적, 공사비와 작업 중단 기간은 아직 확정되지 않았고 새 기계·추가 교습 인력·별도 부지가 확보된 상태도 아니다.",
+          "problem": "전하, 한성대공방에서 작업을 하며 도제에게 시범과 설명까지 함께 하니 작업 동선을 가로막거나 위험한 공정 가까이에 모일 염려가 있사옵니다. 기존 공방 안에 시범과 작업 지도를 따로 할 작은 자리를 마련하고자 하오나, 공간을 떼어 내면 당장의 작업 자리가 줄어들 수 있사옵니다. 공방 운영과 교습을 함께 이어갈 방도를 살펴 주시옵소서.",
+          "stakeholders": [
+            {
+              "action": "도제 교습과 작업 동선이 겹치는 문제를 조정에 보고하고 소규모 공간 확충을 의제로 올렸다.",
+              "actor": "권세린",
+              "demand": "한성대공방 내부에 시범과 작업 지도를 위한 작은 분리 공간을 마련해 달라고 청한다.",
+              "interest": "공업 종사자와 도제에게 실제 작업을 배울 안전한 자리를 마련하는 것"
+            },
+            {
+              "action": "공방의 작업 배치와 교습 필요가 맞물리는 현장 당사자로서 개수 범위를 둘러싼 조정 대상이 된다.",
+              "actor": "한성대공방의 장인과 운영 담당자",
+              "demand": "교습 자리 마련이 실제 작업대를 지나치게 줄이거나 장기간 작업을 막지 않도록 해 달라는 이해를 갖는다.",
+              "interest": "기존 작업 공간과 공정 흐름을 유지하면서 도제를 지도하는 것"
+            },
+            {
+              "action": "현재 작업 현장에서 교습을 받는 당사자로서 공간 배치의 영향을 받는다.",
+              "actor": "한성대공방에서 배우는 도제들",
+              "demand": "공정 관찰과 작업 지도를 받을 수 있는 별도 자리를 필요로 한다.",
+              "interest": "작업 동선에 끼어들지 않고 시범을 보고 설명을 들을 수 있는 것"
+            }
+          ],
+          "stakes": "조정이 공간 확충을 어떻게 다루느냐에 따라 도제들이 위험한 작업 동선에서 떨어져 설명을 듣고 시범을 볼 여지가 달라진다. 반면 제한된 공방 면적을 교습에 돌리면 기존 생산 작업이 불편해질 수 있고, 개수 비용을 크게 잡으면 적은 가용 현금에 부담이 된다. 작은 교습공간의 실제 쓰임과 공방 운영의 손실을 함께 가려야 한다."
+        },
+        "situation_hash": "922629ff273447e25da02a735f09d24f698b5badf3a4afc6d251c1d541d28655",
+        "slot_id": "q18-slot-4",
+        "speech": "전하, 한성대공방에서 작업을 하며 도제에게 시범과 설명까지 함께 하니 작업 동선을 가로막거나 위험한 공정 가까이에 모일 염려가 있사옵니다. 기존 공방 안에 시범과 작업 지도를 따로 할 작은 자리를 마련하고자 하오나, 공간을 떼어 내면 당장의 작업 자리가 줄어들 수 있사옵니다. 공방 운영과 교습을 함께 이어갈 방도를 살펴 주시옵소서.",
+        "stakeholder_review": [
+          {
+            "action": "도제 교습과 작업 동선이 겹치는 문제를 조정에 보고하고 소규모 공간 확충을 의제로 올렸다.",
+            "actor": "권세린",
+            "demand": "한성대공방 내부에 시범과 작업 지도를 위한 작은 분리 공간을 마련해 달라고 청한다.",
+            "interest": "공업 종사자와 도제에게 실제 작업을 배울 안전한 자리를 마련하는 것"
+          },
+          {
+            "action": "공방의 작업 배치와 교습 필요가 맞물리는 현장 당사자로서 개수 범위를 둘러싼 조정 대상이 된다.",
+            "actor": "한성대공방의 장인과 운영 담당자",
+            "demand": "교습 자리 마련이 실제 작업대를 지나치게 줄이거나 장기간 작업을 막지 않도록 해 달라는 이해를 갖는다.",
+            "interest": "기존 작업 공간과 공정 흐름을 유지하면서 도제를 지도하는 것"
+          },
+          {
+            "action": "현재 작업 현장에서 교습을 받는 당사자로서 공간 배치의 영향을 받는다.",
+            "actor": "한성대공방에서 배우는 도제들",
+            "demand": "공정 관찰과 작업 지도를 받을 수 있는 별도 자리를 필요로 한다.",
+            "interest": "작업 동선에 끼어들지 않고 시범을 보고 설명을 들을 수 있는 것"
+          }
+        ],
+        "status": "published",
+        "title": "중앙 · 한성대공방의 도제 교습 자리",
+        "type": "policy_competition",
+        "type_reason": "공방 안의 제한된 작업 자리와 지도 시간을 어떤 공적 목적에 먼저 배분할지 겨루는 국내 정책경쟁이다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "ceiling",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "event_id": "q18-slot-4-event",
+      "player_text": "중2: 2 공업·기술역량 교육·인력양성역량 주민협의역량",
+      "quarter": 18,
+      "reason": "사용자 요청 행동·추가 역량의 관련성을 검토. 기존 과업·효과·규칙·상대 스냅샷 유지"
+    }
+  ]
+}

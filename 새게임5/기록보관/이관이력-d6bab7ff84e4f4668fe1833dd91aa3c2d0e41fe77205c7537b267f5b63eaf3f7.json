@@ -1,0 +1,1077 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            140
+          ],
+          "applied_modifier_ids": [
+            "1836q4-event-2:component"
+          ],
+          "automatic_modifier_ids": [
+            "1836q4-event-2:component"
+          ],
+          "excluded": [],
+          "parts": {
+            "구휼·사회보장 역량": 1,
+            "왕권파": 3,
+            "조선 보건": 1,
+            "조선 행정": 5
+          },
+          "source_field_id": 140,
+          "total": 10
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              140
+            ],
+            "applied_modifier_ids": [
+              "1836q4-event-2:component"
+            ],
+            "automatic_modifier_ids": [
+              "1836q4-event-2:component"
+            ],
+            "excluded": [],
+            "parts": {
+              "구휼·사회보장 역량": 1,
+              "왕권파": 3,
+              "조선 보건": 1,
+              "조선 행정": 5
+            },
+            "source_field_id": 140,
+            "total": 10
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              111
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-02",
+              "joseon1836-modifier-11"
+            ],
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-02",
+              "joseon1836-modifier-11"
+            ],
+            "excluded": [],
+            "parts": {
+              "왕권파": 3,
+              "조선 재정": 3,
+              "조선 행정": 5,
+              "통계·정책평가 역량": 0
+            },
+            "source_field_id": 111,
+            "total": 11
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              135
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "왕권파": 3,
+              "장시·소상공업 역량": 0,
+              "조선 기술": 2,
+              "조선 상업": 4
+            },
+            "source_field_id": 135,
+            "total": 9
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "보건",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q18-slot-2-event-1"
+            },
+            "burden_reason": "기존 담당자가 장소·그릇을 살피고 배부 때 안내하며 다음 접촉에서 수령 뒤 사정을 확인하는 수고가 든다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "구휼 취급 절차 혼선",
+              "field_id": 140,
+              "success_name": "청결 구휼 취급 정착"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자가 장소·그릇을 살피고 배부 때 안내하며 다음 접촉에서 수령 뒤 사정을 확인하는 수고가 든다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 황해도 보건 −2.56%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 황해도 보건 −0.64%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 황해도 보건 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 황해도 보건 +0.48%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 황해도 보건 +1.92%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 황해도 보건 +3.36%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 황해도 보건 (구휼 식량을 먹기 전후의 오염·변질 위험을 줄이는 취급과 보관 실무가 황해도의 보건을 개선한다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "기존 식량을 깨끗이 취급하고 수령 뒤 보관상의 잘못을 바로잡는 일이 이어진다.",
+              "nonduplication": "직접 성과는 황해 노드의 보건 성장으로만 잡는다. 현금 지급·새 예산·새 시설은 없으며 다른 성장이나 별도 수익을 중복하여 붙이지 않는다.",
+              "primary": "growth",
+              "reason": "구휼 식량을 먹기 전후의 오염·변질 위험을 줄이는 취급과 보관 실무가 황해도의 보건을 개선한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "구휼 식량을 먹기 전후의 오염·변질 위험을 줄이는 취급과 보관 실무가 황해도의 보건을 개선한다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-07",
+                "reason": "구휼 식량을 먹기 전후의 오염·변질 위험을 줄이는 취급과 보관 실무가 황해도의 보건을 개선한다.",
+                "scope": "node",
+                "score": "보건"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q18-slot-2-event-1",
+            "proposer_id": "person-40-princess-lee-myeonghui-41",
+            "relative_forecast": {
+              "log_ratio": -0.0872141079452744,
+              "opponent": null,
+              "ours": {
+                "base": 20.711693761888093,
+                "budget": 0,
+                "expert": 1.0,
+                "log_power": 4.605706967387908,
+                "national_scores": {
+                  "보건": 10.4060401,
+                  "행정": 41.2235830694362
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "probabilities": {
+                "대성공": 0.11412800828757985,
+                "대실패": 0.19222138785364146,
+                "성공": 0.2637298388854671,
+                "실패": 0.3246955895496254,
+                "초성공": 0.035801913664878615,
+                "초실패": 0.0694232617588076
+              },
+              "requirement": 25.8648527898248
+            },
+            "relative_power": {
+              "base": 20.711693761888093,
+              "budget": 0,
+              "expert": 1.0,
+              "log_power": 4.605706967387908,
+              "national_scores": {
+                "보건": 10.4060401,
+                "행정": 41.2235830694362
+              },
+              "political": 3.0,
+              "royal": 0
+            },
+            "requirement": {
+              "complexity": "familiar",
+              "level": 2,
+              "reason": "황해의 기존 배부 창구와 담당자·수령자 사이에서 이미 아는 식량 취급·수량 확인 방법을 조율하는 지역 업무이며 새 시설이나 낯선 기술을 요구하지 않는다.",
+              "scale": "regional"
+            },
+            "requirement_value": 25.8648527898248,
+            "response": {
+              "action": "기존 저장·운반 장소의 청결과 건조를 살피고, 먼저 둔 음식의 상태를 확인해 배부하며 기존 창구에서 수령 뒤 보관 사정을 묻고 알기 쉬운 보관 요령을 전한다.",
+              "burden": "기존 담당자가 장소·그릇을 살피고 배부 때 안내하며 다음 접촉에서 수령 뒤 사정을 확인하는 수고가 든다.",
+              "observable_result": "기존 식량을 깨끗이 취급하고 수령 뒤 보관상의 잘못을 바로잡는 일이 이어진다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 이미 쓰는 저장 장소와 운반 그릇을 깨끗이 하고 습기와 볕을 피하여 두게 하소서. 오래 둔 음식부터 상태를 살펴 내어 주고, 기존 배부 창구에서 수령자에게 남은 음식의 상태와 보관 사정을 물어 바로잡으면 황해도의 보건을 북돋울 수 있사옵니다.",
+            "task_reward": {
+              "level": 2,
+              "multiplier": "1.2",
+              "scale": "regional",
+              "scale_factor": "1.2",
+              "task_factor": "1",
+              "version": 1
+            },
+            "title": "기존 배부 창구에서 청결 취급과 수령 뒤 보관을 살핀다",
+            "workload_reference": {
+              "base": "21.55404399152066487244969433042492360312",
+              "fields": {
+                "보건": {
+                  "growth_multiplier": "7.09883720930232558139534883720930232558",
+                  "initial": "10",
+                  "trend_field": "보건",
+                  "value": "10.92203150064937486620690847042374176989"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "40",
+                  "trend_field": "행정",
+                  "value": "42.53575100573427458010995994732111115908"
+                }
+              },
+              "node_id": "joseon-node-07",
+              "quarter": 18,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "재정",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q18-slot-2-event-2"
+            },
+            "burden_reason": "기존 장부를 맞추고 수령량·반환량의 차이를 확인하는 대조 업무가 더해진다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "구휼 식량 장부 대조 혼선",
+              "field_id": 111,
+              "success_name": "구휼 식량 수량 대조 정착"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 장부를 맞추고 수령량·반환량의 차이를 확인하는 대조 업무가 더해진다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 황해도 재정 −2.22%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 황해도 재정 −0.55%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 황해도 재정 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 황해도 재정 +0.41%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 황해도 재정 +1.67%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 황해도 재정 +2.91%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 황해도 재정 (기존에 배정된 구휼 물자의 출고와 실제 사용을 수량으로 대조하여 재정 자산의 누락·중복 파악과 관리 정확도를 높인다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "배정 식량의 출고·수령·변질 반환 수량을 구분하여 설명할 수 있어 기존 구휼 물자의 관리가 개선된다.",
+              "nonduplication": "직접 성과는 황해 노드의 재정 성장으로만 잡는다. 현금 지급·새 예산·새 시설은 없으며 다른 성장이나 별도 수익을 중복하여 붙이지 않는다.",
+              "primary": "growth",
+              "reason": "기존에 배정된 구휼 물자의 출고와 실제 사용을 수량으로 대조하여 재정 자산의 누락·중복 파악과 관리 정확도를 높인다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "기존에 배정된 구휼 물자의 출고와 실제 사용을 수량으로 대조하여 재정 자산의 누락·중복 파악과 관리 정확도를 높인다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-07",
+                "reason": "기존에 배정된 구휼 물자의 출고와 실제 사용을 수량으로 대조하여 재정 자산의 누락·중복 파악과 관리 정확도를 높인다.",
+                "scope": "node",
+                "score": "재정"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q18-slot-2-event-2",
+            "proposer_id": "person-10-statistics-director-11",
+            "relative_forecast": {
+              "log_ratio": -0.0734967730620264,
+              "opponent": {
+                "base": 20.711693761888093,
+                "budget": 0,
+                "expert": 1.0,
+                "log_power": 4.605706967387908,
+                "national_scores": {
+                  "보건": 10.4060401,
+                  "행정": 41.2235830694362
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "ours": {
+                "base": 35.60861781368538,
+                "budget": 0,
+                "expert": 0.0,
+                "log_power": 5.3041545319350885,
+                "national_scores": {
+                  "재정": 30.758453491666693,
+                  "행정": 41.2235830694362
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "probabilities": {
+                "대성공": 0.1193131888782697,
+                "대실패": 0.18522289051297358,
+                "성공": 0.26996983886354275,
+                "실패": 0.3217879040594428,
+                "초성공": 0.03774501453899093,
+                "초실패": 0.06596116314678024
+              },
+              "requirement": 44.166034927191255
+            },
+            "relative_power": {
+              "base": 35.60861781368538,
+              "budget": 0,
+              "expert": 0.0,
+              "log_power": 5.3041545319350885,
+              "national_scores": {
+                "재정": 30.758453491666693,
+                "행정": 41.2235830694362
+              },
+              "political": 3.0,
+              "royal": 0
+            },
+            "requirement": {
+              "complexity": "familiar",
+              "level": 2,
+              "reason": "황해의 기존 배부 창구와 담당자·수령자 사이에서 이미 아는 식량 취급·수량 확인 방법을 조율하는 지역 업무이며 새 시설이나 낯선 기술을 요구하지 않는다.",
+              "scale": "regional"
+            },
+            "requirement_value": 44.166034927191255,
+            "response": {
+              "action": "기존 출고 기록과 수령 확인을 같은 단위로 맞추고, 변질되어 반환된 식량이 있으면 별도로 구분하여 수량 차이의 경위를 기존 담당자에게 확인한다.",
+              "burden": "기존 장부를 맞추고 수령량·반환량의 차이를 확인하는 대조 업무가 더해진다.",
+              "observable_result": "배정 식량의 출고·수령·변질 반환 수량을 구분하여 설명할 수 있어 기존 구휼 물자의 관리가 개선된다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 창고에서 내어 준 양과 백성이 받은 양, 상하여 돌려온 양이 있다면 그 양을 기존 장부에 나란히 적어 대조하게 하소서. 같은 음식을 거듭 셈하거나 출처 없이 빠뜨리는 일을 줄여, 이미 구휼에 배정한 식량의 쓰임을 분명히 하는 것이 황해 재정에 보탬이옵니다.",
+            "task_reward": {
+              "level": 2,
+              "multiplier": "1.2",
+              "scale": "regional",
+              "scale_factor": "1.2",
+              "task_factor": "1",
+              "version": 1
+            },
+            "title": "이미 내어 준 식량과 실제 수령·반환량을 맞춘다",
+            "workload_reference": {
+              "base": "36.80502910599271262376894264639125945115",
+              "fields": {
+                "재정": {
+                  "growth_multiplier": "3.770696548435608700436489014415141400432",
+                  "initial": "30",
+                  "trend_field": "재정",
+                  "value": "31.84639122300567311928031565916103492173"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "40",
+                  "trend_field": "행정",
+                  "value": "42.53575100573427458010995994732111115908"
+                }
+              },
+              "node_id": "joseon-node-07",
+              "quarter": 18,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "기술",
+                "상업"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q18-slot-2-event-3"
+            },
+            "burden_reason": "참여 상인과 구휼 담당자가 기존 업무 사이에 시연하고 익힌 방법을 되짚는 시간이 든다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "식품 취급 요령 전수 혼선",
+              "field_id": 135,
+              "success_name": "식품 포장·건조 기술 전수"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "참여 상인과 구휼 담당자가 기존 업무 사이에 시연하고 익힌 방법을 되짚는 시간이 든다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 황해도 기술 −2.63%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 황해도 기술 −0.66%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 황해도 기술 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 황해도 기술 +0.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 황해도 기술 +1.97%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 황해도 기술 +3.46%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 황해도 기술 (지역 상인의 숙련된 포장과 그릇 건조 방법을 실제 시연·반복하여 기존 식품 취급 기술의 보급과 숙련을 높인다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "기존 재료와 그릇으로 포장·세척·건조·덮기를 수행하는 실용 기술이 담당자와 수령자에게 전해진다.",
+              "nonduplication": "직접 성과는 황해 노드의 기술 성장으로만 잡는다. 현금 지급·새 예산·새 시설은 없으며 다른 성장이나 별도 수익을 중복하여 붙이지 않는다.",
+              "primary": "growth",
+              "reason": "지역 상인의 숙련된 포장과 그릇 건조 방법을 실제 시연·반복하여 기존 식품 취급 기술의 보급과 숙련을 높인다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "지역 상인의 숙련된 포장과 그릇 건조 방법을 실제 시연·반복하여 기존 식품 취급 기술의 보급과 숙련을 높인다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-07",
+                "reason": "지역 상인의 숙련된 포장과 그릇 건조 방법을 실제 시연·반복하여 기존 식품 취급 기술의 보급과 숙련을 높인다.",
+                "scope": "node",
+                "score": "기술"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q18-slot-2-event-3",
+            "proposer_id": "person-35-merchants-union-chair-jeong-gieun-36",
+            "relative_forecast": {
+              "log_ratio": -0.06163013914172222,
+              "opponent": {
+                "base": 20.711693761888093,
+                "budget": 0,
+                "expert": 1.0,
+                "log_power": 4.605706967387908,
+                "national_scores": {
+                  "보건": 10.4060401,
+                  "행정": 41.2235830694362
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "ours": {
+                "base": 23.84323322149792,
+                "budget": 0,
+                "expert": 0.0,
+                "log_power": 4.725507978185023,
+                "national_scores": {
+                  "기술": 15.60906015,
+                  "상업": 36.42114035
+                },
+                "political": 3.0,
+                "royal": 0
+              },
+              "probabilities": {
+                "대성공": 0.12393775812120955,
+                "대실패": 0.17926559619988486,
+                "성공": 0.2752349826471434,
+                "실패": 0.3189580136437282,
+                "초성공": 0.03950735241473047,
+                "초실패": 0.06309629697330352
+              },
+              "requirement": 29.330956731285404
+            },
+            "relative_power": {
+              "base": 23.84323322149792,
+              "budget": 0,
+              "expert": 0.0,
+              "log_power": 4.725507978185023,
+              "national_scores": {
+                "기술": 15.60906015,
+                "상업": 36.42114035
+              },
+              "political": 3.0,
+              "royal": 0
+            },
+            "requirement": {
+              "complexity": "familiar",
+              "level": 2,
+              "reason": "황해의 기존 배부 창구와 담당자·수령자 사이에서 이미 아는 식량 취급·수량 확인 방법을 조율하는 지역 업무이며 새 시설이나 낯선 기술을 요구하지 않는다.",
+              "scale": "regional"
+            },
+            "requirement_value": 29.330956731285404,
+            "response": {
+              "action": "기존 지역 상인의 식품 포장·그릇 세척 후 건조·덮개 간수 요령을 기존 장시와 배부 업무 때 짧게 시연하고 담당자와 수령자가 따라 익히게 한다.",
+              "burden": "참여 상인과 구휼 담당자가 기존 업무 사이에 시연하고 익힌 방법을 되짚는 시간이 든다.",
+              "observable_result": "기존 재료와 그릇으로 포장·세척·건조·덮기를 수행하는 실용 기술이 담당자와 수령자에게 전해진다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 고을에서 이미 음식을 다루는 상인에게 포장 재료를 깨끗이 간수하고, 씻은 그릇을 잘 말려 덮어 두는 손놀림을 서로 보여 주게 하소서. 기존 배부 때 그 요령을 구휼 담당자와 수령자에게도 전하면 새 기계를 들이지 않고 황해의 음식 취급 기술을 높일 수 있사옵니다.",
+            "task_reward": {
+              "level": 2,
+              "multiplier": "1.2",
+              "scale": "regional",
+              "scale_factor": "1.2",
+              "task_factor": "1",
+              "version": 1
+            },
+            "title": "기존 상인의 포장과 그릇 말리는 요령을 함께 익힌다",
+            "workload_reference": {
+              "base": "24.44246394273783729822883099305716684784",
+              "fields": {
+                "기술": {
+                  "growth_multiplier": "4.634979480164158686730506155950752393981",
+                  "initial": "15",
+                  "trend_field": "기술",
+                  "value": "16.07175897521824914440394205840398798044"
+                },
+                "상업": {
+                  "growth_multiplier": "3.813293650793650793650793650793650793651",
+                  "initial": "35",
+                  "trend_field": "상업",
+                  "value": "37.17290960580289232231437490175394101606"
+                }
+              },
+              "node_id": "joseon-node-07",
+              "quarter": 18,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_target": "보건",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "7dc0ad063aaef5952dce6aa71db00b919a277c1c12d7787ec970b03cdf672508",
+        "effect_selection_version": 1,
+        "field_ids": [
+          140,
+          111,
+          135
+        ],
+        "generation_version": 2,
+        "id": "q18-slot-2-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "4e073dc800c63ad06e77a40b9215d053387d22bab950edbfbf6c974bd07777d2",
+        "person_field_version": 2,
+        "quarter": 18,
+        "relative_baseline_power": {
+          "base": 20.711693761888093,
+          "budget": 0,
+          "expert": 1.0,
+          "log_power": 4.605706967387908,
+          "national_scores": {
+            "보건": 10.4060401,
+            "행정": 41.2235830694362
+          },
+          "political": 3.0,
+          "royal": 0
+        },
+        "relative_node_id": "joseon-node-07",
+        "relative_rule": {
+          "activation_quarter": 17,
+          "completion_base": 100,
+          "completion_conditions": false,
+          "completion_levels": {
+            "다소단순": 90,
+            "단순": 75,
+            "매우어려움": 135,
+            "보통": 100,
+            "어려움": 115
+          },
+          "complexity_factors": {
+            "complex": 1.35,
+            "familiar": 1,
+            "new": 1.15
+          },
+          "draw_sides": 9007199254740992,
+          "expert_divisor": 12,
+          "grade_edges": [
+            -2.9444389791664403,
+            -1.3862943611198906,
+            0,
+            1.3862943611198906,
+            2.9444389791664403
+          ],
+          "log_ratio_scale": 4,
+          "national_floor": 1,
+          "royal_diminishes": false,
+          "scale_factors": {
+            "national": 1.75,
+            "regional": 1.2,
+            "single": 1,
+            "wide": 1.45
+          },
+          "support_divisor": 20,
+          "support_knee": 5,
+          "task_levels": {
+            "1": 20,
+            "2": 30,
+            "3": 45,
+            "4": 65,
+            "5": 90
+          },
+          "version": "relative-v1"
+        },
+        "reporter_id": "person-40-princess-lee-myeonghui-41",
+        "response_allocation_audit": [
+          {
+            "count_before": 1,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술"
+            ],
+            "field_id": 111,
+            "least_used_scores": [
+              "행정",
+              "재정",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술"
+            ],
+            "number": 2,
+            "score": "재정"
+          },
+          {
+            "count_before": 1,
+            "eligible_scores": [
+              "행정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술"
+            ],
+            "field_id": 135,
+            "least_used_scores": [
+              "행정",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술"
+            ],
+            "number": 3,
+            "score": "기술"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "재정",
+          "기술"
+        ],
+        "result_speech": {
+          "대성공": "전하, 현장 담당자들이 정한 방법을 고르게 지켜 음식의 보관·전달 사정을 한결 분명히 다루게 되었사옵니다. 수령 뒤의 사정도 이어 살펴 구휼 실무의 개선이 넓게 나타났사옵니다.",
+          "대실패": "전하, 담당자마다 다르게 알아들어 보관과 전달 뒤의 확인이 제대로 이어지지 못하였사옵니다. 기존 업무에도 차질을 주었으니 시행의 허점을 아뢰옵니다.",
+          "성공": "전하, 정한 방법이 기존 구휼 업무에 자리 잡아 식량을 다루고 전달 뒤 사정을 살피는 일이 나아졌사옵니다. 담당자와 수령자의 말을 함께 들어 시행 결과를 아뢰옵니다.",
+          "실패": "전하, 몇 곳에서 시도하였으나 정한 방법이 꾸준히 이어지지 않아 기대한 개선을 이루지 못하였사옵니다. 새로 확인된 발병이 있다는 뜻은 아니오며, 이번 시행의 성과가 부족하옵니다.",
+          "초성공": "전하, 정한 방법을 담당자와 수령자가 두루 익혀 기존 구휼 업무 속에서 꾸준히 쓰게 되었사옵니다. 전달 전후의 사정을 서로 확인하는 일이 안정되어 기대를 크게 웃도는 성과를 거두었사옵니다.",
+          "초실패": "전하, 정한 절차가 현장 일손과 맞지 않아 기존 배부와 확인마저 크게 엉켰사옵니다. 식량 상태를 살피려던 일이 혼선을 키웠으니, 흐트러진 절차를 바로잡아야 하옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "지금은 1840년 삼분기로 늦더위가 남는 때이옵니다. 황해도의 기존 구휼 수령자에게 전달하는 식량을 대상으로, 이미 쓰는 저장 장소와 운반 그릇의 청결, 습기와 볕을 피하는 보관, 먼저 마련한 음식부터 내어 주는 순서, 전달 뒤 남은 음식의 상태를 살피는 일처럼 당대에 아는 방법을 적용할 여지가 있사옵니다.",
+          "fact_status": "아뢰는 바는 기존 구휼 식량의 보관·전달 과정에서 생길 수 있는 위생상의 염려이옵니다. 식량의 부패나 이를 먹은 이의 발병, 전염병의 발생이 확인되었다고 아뢰는 것은 아니옵니다. 새 창고나 기구를 마련하였다는 전제도 없으며, 실제 음식 상태와 전달 뒤 보관 사정은 현장에서 살필 부분이옵니다.",
+          "problem": "전하, 황해도의 구휼을 받는 백성에게 이미 마련한 먹거리를 건네는 동안, 늦더위에 음식이 상하거나 먼지와 오물이 섞이지 않도록 살피는 일을 아뢰옵니다. 창고에서 내어 줄 때만 살피고 수령한 뒤의 보관을 놓치면, 굶주림을 덜려던 음식이 도리어 몸을 해칠 염려가 있사옵니다.",
+          "stakeholders": [
+            {
+              "action": "배부받은 음식의 냄새·빛깔·곰팡이 등 눈에 드러나는 상태와 집안의 보관 사정을 전하고, 남은 음식도 살필 수 있사옵니다.",
+              "actor": "황해도의 기존 구휼 수령자",
+              "demand": "받을 때 음식 상태를 알 수 있게 하고, 받은 뒤 어디에 두며 어떤 상태이면 먹지 말아야 하는지 알아듣기 쉽게 일러 주기를 바라옵니다.",
+              "interest": "받은 식량으로 끼니를 잇되 상하거나 더러워진 음식 때문에 몸을 해치지 않는 데 있사옵니다."
+            },
+            {
+              "action": "저장 장소의 습기와 오염, 운반 그릇과 덮개의 청결, 오래 둔 음식의 상태를 살피고 수령 뒤 보관 사정에 관한 말을 들을 수 있사옵니다.",
+              "actor": "황해도 구휼 담당 관원과 저장·운반 실무자",
+              "demand": "현재의 장소와 그릇, 일손으로 지킬 수 있는 보관·운반상의 기준과 전달 뒤 살필 범위를 분명히 해 주기를 바라옵니다.",
+              "interest": "기존 식량을 낭비하지 않고 수령자에게 먹을 만한 상태로 전달하는 데 있사옵니다."
+            }
+          ],
+          "stakes": "이미 마련한 구휼 식량을 깨끗하고 먹을 만한 상태로 수령자에게 이르게 하고, 받은 뒤에도 상한 음식을 먹지 않도록 돕는 것이 관건이옵니다. 살피는 일이 겉돌면 음식의 손실과 몸을 해칠 염려를 놓칠 수 있고, 지나치게 까다롭게 다루면 현장의 일손과 수령자의 부담이 늘 수 있사옵니다."
+        },
+        "situation_hash": "a42560b066191b43d43b428844f1d50b1a31a0373b0b2f0887537898ba6c8264",
+        "slot_id": "q18-slot-2",
+        "speech": "전하, 황해도의 구휼을 받는 백성에게 이미 마련한 먹거리를 건네는 동안, 늦더위에 음식이 상하거나 먼지와 오물이 섞이지 않도록 살피는 일을 아뢰옵니다. 창고에서 내어 줄 때만 살피고 수령한 뒤의 보관을 놓치면, 굶주림을 덜려던 음식이 도리어 몸을 해칠 염려가 있사옵니다.",
+        "stakeholder_review": [
+          {
+            "action": "배부받은 음식의 냄새·빛깔·곰팡이 등 눈에 드러나는 상태와 집안의 보관 사정을 전하고, 남은 음식도 살필 수 있사옵니다.",
+            "actor": "황해도의 기존 구휼 수령자",
+            "demand": "받을 때 음식 상태를 알 수 있게 하고, 받은 뒤 어디에 두며 어떤 상태이면 먹지 말아야 하는지 알아듣기 쉽게 일러 주기를 바라옵니다.",
+            "interest": "받은 식량으로 끼니를 잇되 상하거나 더러워진 음식 때문에 몸을 해치지 않는 데 있사옵니다."
+          },
+          {
+            "action": "저장 장소의 습기와 오염, 운반 그릇과 덮개의 청결, 오래 둔 음식의 상태를 살피고 수령 뒤 보관 사정에 관한 말을 들을 수 있사옵니다.",
+            "actor": "황해도 구휼 담당 관원과 저장·운반 실무자",
+            "demand": "현재의 장소와 그릇, 일손으로 지킬 수 있는 보관·운반상의 기준과 전달 뒤 살필 범위를 분명히 해 주기를 바라옵니다.",
+            "interest": "기존 식량을 낭비하지 않고 수령자에게 먹을 만한 상태로 전달하는 데 있사옵니다."
+          }
+        ],
+        "status": "published",
+        "title": "황해도 · 황해 구휼 식량의 늦더위 보관",
+        "type": "policy_competition",
+        "type_reason": "확인된 재난이나 반대 세력과 다투는 일이 아니라, 같은 구휼 식량 문제를 보건 관리·재정 대조·취급 기술 가운데 어느 방법으로 다룰지 겨루는 정책경쟁이다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "ceiling",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "event_id": "q18-slot-2-event",
+      "player_text": "황: 2 구휼·사회보장역량 주민협의역량으로 대조",
+      "quarter": 18,
+      "reason": "사용자 요청 행동·추가 역량의 관련성을 검토. 기존 과업·효과·규칙·상대 스냅샷 유지"
+    }
+  ]
+}
