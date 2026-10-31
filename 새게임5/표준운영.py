@@ -892,7 +892,7 @@ def publish_event(state,event):
         elif event['type']=='policy_competition':allowed=(1,2) if event.get('free_action') else (3,)
         else:allowed=(3,) if event.get('opponent',{}).get('country') else (1,3)
         require(len(choices) in allowed and [c['number'] for c in choices]==list(range(1,len(choices)+1)),'정책경쟁/외국대항은3안·국내 실제대항은1또는3안·연속번호 필요')
-        require(choices[0]['proposer_id']==event['reporter_id'],'1번은 보고자 본인 제안')
+        require(event.get('free_action') is True or choices[0]['proposer_id']==event['reporter_id'],'1번은 보고자 본인 제안·자유행동은 대표 집행자 자유 지정')
         require(event.get('free_action') or len({c['proposer_id'] for c in choices})==len(choices),'서로 다른 제안자 필요')
         record=copy.deepcopy(event);record['quarter']=s['quarter_index'];record['status']='published'
         record['type_validation_version']=event_types.VERSION
