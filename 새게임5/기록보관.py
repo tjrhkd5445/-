@@ -52,14 +52,15 @@ def compact(state, folder):
         bucket=buckets.setdefault(label,{})
         if isinstance(value,dict):bucket.setdefault(key,{}).update(value)
         else:bucket.setdefault(key,[]).extend(value)
-    # 완료 보고는 판정 분기와 다음 분기까지만 현재 상태에 전달한다.
+    # 완료 판정·자동 완료 각각 발생한 분기에만 전달한다.
     reports={r['record']['id']:r for r in s.get('completion_reports',[])}
     for record in s['results']:
         if record['kind']=='completion':
-            reports[record['id']]={'record':copy.deepcopy(record),'report_through_quarter':record['quarter']+1}
+            reports[record['id']]={'record':copy.deepcopy(record),'report_through_quarter':record['quarter']}
     s['completion_reports']=[]
     for report in reports.values():
-        if report['report_through_quarter']>=visible:s['completion_reports'].append(report)
+        report['report_through_quarter']=report['record']['quarter']
+        if report['record']['quarter']==visible:s['completion_reports'].append(report)
         else:archive('completion_reports',[report],report['record']['quarter'])
     removed_events={k:v for k,v in s['events'].items() if v['quarter']<visible}
     for ident,event in removed_events.items():

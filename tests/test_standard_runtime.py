@@ -149,8 +149,7 @@ class StandardRuntimeTests(unittest.TestCase):
         while s['quarter_index']<project['due']:
             s=open_planned(s);s=finish_events(s);s=e.close_quarter(s)
         s=open_planned(s);s=finish_events(s)
-        with self.assertRaises(ValueError):e.close_quarter(s)
-        s=e.complete_project(s,project['id'],condition_met=True,reason='검증용 인수 확인')
+        self.assertTrue(any(x['id']==project['id'] and x['kind']=='completion' for x in s['results']))
         self.assertEqual(s['projects'][project['id']]['status'],'completed')
         with self.assertRaises(ValueError):e.complete_project(s,project['id'],condition_met=True,reason='재시도')
         records=[r for r in s['opportunities'] if r['opportunity_id'].startswith(project['id'])]
@@ -161,7 +160,7 @@ class StandardRuntimeTests(unittest.TestCase):
         completion=next(n['record'] for n in s['completion_reports'] if n['record']['id']==project['id'])
         self.assertEqual(completion['grade'],s['projects'][project['id']]['completion_grade'])
         s=e.close_quarter(s);s=e.begin_quarter(s)
-        self.assertIn('완료판정',r.render_report(s))
+        self.assertNotIn('완료판정',r.render_report(s))
 
     def test_report_is_pure_fixed_template_with_portraits_and_scores(self):
         s=open_planned(e.fresh_state('render'));p=event_payload(s,s['schedule'][0]);s=e.publish_event(s,p)

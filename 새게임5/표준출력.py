@@ -424,7 +424,7 @@ def render_report(s):
     completed={r['id']:r for r in report_results(s) if show_turn_start and r['kind']=='completion'}
     for notice in (s.get('completion_reports',[]) if show_turn_start else []):
         record=notice['record']
-        if record['quarter']<=q<=notice['report_through_quarter']:
+        if record['quarter']==q:
             completed.setdefault(record['id'],record)
     if completed:
         if not project_text:project_text='\n\n'+fill('project_table',rows='| 진행 사업 없음 | — | — |')

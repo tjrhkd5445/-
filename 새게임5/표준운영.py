@@ -389,6 +389,7 @@ def begin_quarter(state):
         s['phase']='open';s['started']=True;s['royal_used']=False
         finish_delayed_projects(s)
         dependency('장기착수').start_waiting(s,SimpleNamespace(**globals()))
+        complete_due_projects(s)
         s['followup_review']=[copy.deepcopy(r) for r in s.get('followups',[]) if r.get('status')=='pending' and r.get('due',s['quarter_index'])<=s['quarter_index']]
         s['schedule']=[];s['history_review']=[];s['quarter_opening']=opening(s);s['central_opening']=central_opening(s)
     return atomic(state,'begin',action)
@@ -733,7 +734,7 @@ def disclose_choice(s,c):
         growth_grade,growth_sign=dependency('효과선정').completion_growth(c,outcome)
         if growth_grade in SUCCESS:
             lo=min(x for x,y in bounds)*num(c['extra_burden'])*economy_multiplier(c);hi=max(y for x,y in bounds)*num(c['extra_burden'])*economy_multiplier(c)
-        else:lo=hi=Decimal(1)
+        else:lo=hi=GROWTH.reward_multiplier(growth_grade,kind)
         growth=[]
         allocated_targets=dependency('성장보상배분').targets(s,c)
         for target_index,t in enumerate(allocated_targets):
@@ -1500,46 +1501,56 @@ def activate_project_types(state,*,choice_types=None,project_types=None,restore_
     return atomic(state,'activate-project-types',action)
 
 
+def complete_due_projects(s):
+    """턴 시작의 사본 안에서 만기 사업을 먼저 판정한다. 생성·공개 전에 1회만 처리."""
+    due=sorted((p['due'],pid) for pid,p in s['projects'].items()
+               if p['status']=='active' and p['due']<=s['quarter_index'])
+    for _,pid in due:
+        complete_project_inplace(s,pid)
+
+
+def complete_project_inplace(s,project_id):
+    require(s['phase']=='open','진행 중 분기 필요')
+    p=s['projects'][project_id]
+    require(p['status']=='active' and p['due']<=s['quarter_index'],'미완료시점/이미정산 사업')
+    require(compatible_rules_hash(p['rules_hash']),'착수 이후 완료 규정 변경·저장조건 재검수 필요')
+    bonus=copy.deepcopy(p['completion_bonus'])
+    require(bonus.get('rule')=='start-capacities','착수 역량 스냅샷 이관 필요')
+    require(bonus['total']==sum(bonus['parts'].values()),'착수 역량 합계 오류')
+    relative_result=None
+    if p.get('relative_rule'):
+        relative_result=dependency('상대판정').complete(s,p,SimpleNamespace(**globals()))
+        d=relative_result['draw'];final=margin=relative_result['z'];outcome=relative_result['grade']
+    else:
+        d=roll(s,project_id+':completion',20);final=d+bonus['total'];margin=final-p['completion_dc'];outcome=grade(margin,False)
+    p['completion_bonus']=copy.deepcopy(bonus)
+    changes=[];deferred=[];c=p['choice']
+    # 완료 직접효과와 착수 직접효과를 구분하여 같은 현금/피해를 두 번 지급하지 않는다.
+    kind=c['project_spec'].get('project_type')
+    require(kind in PROJECT_TYPES,'장기사업 유형 이관 필요')
+    delayed=kind in COMPLETION_POLICY['auto_complete_types'] and outcome not in SUCCESS
+    if not delayed or (kind=='objective' and COMPLETION_POLICY['objective_failure_growth']):
+        for e in c['project_spec']['completion_effects_by_grade'][outcome]:change_direct(s,e,changes,deferred)
+        apply_growth(s,c,outcome,project_id+':completion',changes,deferred)
+    register_component(s,c,outcome,project_id+':completion',changes)
+    p['status']='delayed' if delayed else 'completed' if outcome in SUCCESS else 'failed';p['completion_grade']=outcome
+    if delayed:
+        p['remediation_rule_version']=COMPLETION_POLICY['version']
+        if kind=='construction' and c['growth_targets']:s['opportunities'].append({'opportunity_id':project_id+':completion','quarter':s['quarter_index'],'grade':outcome,'stage':'completion','targets':copy.deepcopy(c['growth_targets'])})
+        p['auto_complete_quarter']=s['quarter_index']+COMPLETION_DELAYS[outcome]
+        changes.append({'label':('보완 지연·추가 보상 없음' if kind=='objective' else '준공 지연·성장률 없음'),'due':p['auto_complete_quarter']})
+    if p['status']=='completed':dependency('군사자산').deliver(s,p,outcome,changes)
+    dependency('외교협력').on_completion(s,p,outcome,changes,SimpleNamespace(**globals()))
+    activate_facility_modifiers(s,project_id,changes)
+    s['results'].append({'id':project_id,'kind':'completion','quarter':s['quarter_index'],'reporter_id':p['reporter_id'],'title':p['title'],
+                         'speech':c['project_spec']['result_speech'][outcome],'grade':outcome,'die':d,'bonus':bonus,'dc':p['completion_dc'],
+                         'project_type':kind,'auto_complete_quarter':p.get('auto_complete_quarter'),'margin':margin,'final':final,'status':p['status'],'changes':changes,'deferred':deferred})
+    if relative_result is not None:s['results'][-1]['relative_result']=relative_result
+
+
 def complete_project(state,project_id,*,condition_met=True,reason='만기 완료 판정'):
-    # 구형 호출 인자는 호환만 유지하며 완료 등급에 영향을 주지 않는다.
-    def action(s):
-        require(s['phase']=='open','진행 중 분기 필요')
-        p=s['projects'][project_id]
-        require(p['status']=='active' and p['due']<=s['quarter_index'],'미완료시점/이미정산 사업')
-        require(compatible_rules_hash(p['rules_hash']),'착수 이후 완료 규정 변경·저장조건 재검수 필요')
-        bonus=copy.deepcopy(p['completion_bonus'])
-        require(bonus.get('rule')=='start-capacities','착수 역량 스냅샷 이관 필요')
-        require(bonus['total']==sum(bonus['parts'].values()),'착수 역량 합계 오류')
-        relative_result=None
-        if p.get('relative_rule'):
-            relative_result=dependency('상대판정').complete(s,p,SimpleNamespace(**globals()))
-            d=relative_result['draw'];final=margin=relative_result['z'];outcome=relative_result['grade']
-        else:
-            d=roll(s,project_id+':completion',20);final=d+bonus['total'];margin=final-p['completion_dc'];outcome=grade(margin,False)
-        p['completion_bonus']=copy.deepcopy(bonus)
-        changes=[];deferred=[];c=p['choice']
-        # 완료 직접효과와 착수 직접효과를 구분하여 같은 현금/피해를 두 번 지급하지 않는다.
-        kind=c['project_spec'].get('project_type')
-        require(kind in PROJECT_TYPES,'장기사업 유형 이관 필요')
-        delayed=kind in COMPLETION_POLICY['auto_complete_types'] and outcome not in SUCCESS
-        if not delayed or (kind=='objective' and COMPLETION_POLICY['objective_failure_growth']):
-            for e in c['project_spec']['completion_effects_by_grade'][outcome]:change_direct(s,e,changes,deferred)
-            apply_growth(s,c,outcome,project_id+':completion',changes,deferred)
-        register_component(s,c,outcome,project_id+':completion',changes)
-        p['status']='delayed' if delayed else 'completed' if outcome in SUCCESS else 'failed';p['completion_grade']=outcome
-        if delayed:
-            p['remediation_rule_version']=COMPLETION_POLICY['version']
-            if kind=='construction' and c['growth_targets']:s['opportunities'].append({'opportunity_id':project_id+':completion','quarter':s['quarter_index'],'grade':outcome,'stage':'completion','targets':copy.deepcopy(c['growth_targets'])})
-            p['auto_complete_quarter']=s['quarter_index']+COMPLETION_DELAYS[outcome]
-            changes.append({'label':('보완 지연·추가 보상 없음' if kind=='objective' else '준공 지연·성장률 없음'),'due':p['auto_complete_quarter']})
-        if p['status']=='completed':dependency('군사자산').deliver(s,p,outcome,changes)
-        dependency('외교협력').on_completion(s,p,outcome,changes,SimpleNamespace(**globals()))
-        activate_facility_modifiers(s,project_id,changes)
-        s['results'].append({'id':project_id,'kind':'completion','quarter':s['quarter_index'],'reporter_id':p['reporter_id'],'title':p['title'],
-                             'speech':c['project_spec']['result_speech'][outcome],'grade':outcome,'die':d,'bonus':bonus,'dc':p['completion_dc'],
-                             'project_type':kind,'auto_complete_quarter':p.get('auto_complete_quarter'),'margin':margin,'final':final,'status':p['status'],'changes':changes,'deferred':deferred})
-        if relative_result is not None:s['results'][-1]['relative_result']=relative_result
-    return atomic(state,'complete:'+project_id,action)
+    # 수동 명령은 미처리 사업 복구용으로 유지. 구형 확인 인자는 판정에 사용하지 않는다.
+    return atomic(state,'complete:'+project_id,lambda s:complete_project_inplace(s,project_id))
 
 
 def close_quarter(state):
