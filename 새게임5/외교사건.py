@@ -84,8 +84,6 @@ def runtime_reasons(row):
     if row.get('resolution_status')!='confirmed':reasons.append('후보 결과 규칙 미확정')
     if row.get('judgment_type') not in ('policy_competition','actual_opposition'):reasons.append('판정 유형 미확정')
     if row.get('choice_attitude_effects')!={}:reasons.append('후보별 태도 효과 실행 연결 미완료')
-    cooldown=row.get('cooldown_quarters')
-    if type(cooldown) is not int or cooldown<0:reasons.append('재발 기간 미확정')
     effects=row.get('state_effects')
     if row.get('withdrawal_outcome_rule'):
         rule=row['withdrawal_outcome_rule']
@@ -161,11 +159,6 @@ def candidates(state,country,core_effect=None):
         if core_effect and core_effect not in row['core_effects']:reasons.append('핵심 효과와 연결 불가')
         key=country+':'+row['id']
         if key in data['active']:reasons.append('동일 국가·안건 진행 중')
-        history=[x for x in data['history'] if x.get('country')==country and x.get('candidate_id')==row['id'] and x.get('kind')=='outcome']
-        if history:
-            last=max(x['quarter'] for x in history);cooldown=row['cooldown_quarters']
-            if cooldown is None:reasons.append('재발기간 미확정')
-            elif q<=last+cooldown:reasons.append('재발 대기기간')
         if reasons:excluded.append({'id':row['id'],'name':row['name'],'reasons':reasons})
         else:eligible.append({'id':row['id'],'name':row['name'],'weight':row['weight'],'resolution_status':row['resolution_status']})
     return {'country':country,'attitude':state['attitudes'].get(country),'band':level,'eligible':eligible,'excluded':excluded}
