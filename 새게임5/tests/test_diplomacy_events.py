@@ -80,21 +80,19 @@ class DiplomacyTests(unittest.TestCase):
         self.assertIn('allied_assistance',self.ids('일본'))
         p['treaties'][0]['end_quarter']=q-1
         self.assertNotIn('allied_assistance',self.ids('일본'))
-    def test_pending_and_cooldown_exclude_repeat(self):
+    def test_pending_excludes_but_completed_allows_repeat(self):
         data=self.configured();ident=next(iter(self.ids('일본')))
         data['active']['일본:'+ident]={'event_id':'pending','quarter':0}
         self.assertNotIn(ident,self.ids('일본'))
-        data['active'].clear();data['history'].append({'kind':'outcome','country':'일본','candidate_id':ident,'quarter':0})
-        self.assertNotIn(ident,self.ids('일본'))
-    def test_four_complete_following_quarters_block_same_country_candidate(self):
-        data=self.configured();ended=self.s['quarter_index'];ident='routine_talks'
-        self.assertTrue(all(c['cooldown_quarters']==4 for c in self.d.RULE['candidates']))
-        data['history'].append({'kind':'outcome','country':'일본','candidate_id':ident,'quarter':ended})
-        for offset in range(5):
-            self.s['quarter_index']=ended+offset
-            self.assertNotIn(ident,self.ids('일본'))
-        self.s['quarter_index']=ended+5
+        data['active'].clear();data['history'].append({'kind':'outcome','country':'일본','candidate_id':ident,'quarter':self.s['quarter_index']})
         self.assertIn(ident,self.ids('일본'))
+    def test_completed_candidate_has_no_wait_in_any_following_quarter(self):
+        data=self.configured();ended=self.s['quarter_index'];ident='routine_talks'
+        self.assertTrue(all('cooldown_quarters' not in c for c in self.d.RULE['candidates']))
+        data['history'].append({'kind':'outcome','country':'일본','candidate_id':ident,'quarter':ended})
+        for offset in range(6):
+            self.s['quarter_index']=ended+offset
+            self.assertIn(ident,self.ids('일본'))
     def test_activation_uses_only_implemented_candidates_without_mutating_input(self):
         before=copy.deepcopy(self.s)
         out=self.d.activate(self.s,{'player_text':'구현 완료 후보만 활성화'},self.api)
