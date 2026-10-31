@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 475,
+  "revision": 477,
   "quarter_index": 17,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -2397,6 +2397,23 @@
       "status": "실제 초등급 결과 등록",
       "source": "1838q3-event-2",
       "legacy_field_id": 17
+    },
+    {
+      "id": "ledger-reality-reconciliation-discussion:component",
+      "field_id": 111,
+      "field_name": "통계·정책평가",
+      "sign": "negative",
+      "name": "장부 정정·검토의 혼선",
+      "kind": "field_experience",
+      "category": "experience",
+      "category_basis": null,
+      "country": "조선",
+      "scope": "통계·정책평가 분야 전체",
+      "condition": null,
+      "no_double_counting": "동일 결과ID 중복등록/자동적용과명시적용 중복가산 금지",
+      "modifier": -1,
+      "status": "실제 초등급 결과 등록",
+      "source": "ledger-reality-reconciliation-discussion"
     }
   ],
   "aviation_introduced": false,
@@ -8476,7 +8493,27 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "ledger-reality-reconciliation-discussion:ledger-reform"
+            "policy_id": "ledger-reality-reconciliation-discussion:ledger-reform",
+            "capacity_reviews": [
+              {
+                "field_id": 106,
+                "request_id": "capacity-review-8cbc60a00c934a1ddb35219b",
+                "applies": true,
+                "reason": "이번 사업의 담당자 교육·업무 숙련에 직접 관련"
+              },
+              {
+                "field_id": 118,
+                "request_id": "capacity-review-777aecc56caa956ac1570245",
+                "applies": true,
+                "reason": "장부의 사실 확인을 위한 주민 협의·정정 의견 수렴에 직접 관련"
+              },
+              {
+                "field_id": 109,
+                "request_id": "capacity-review-cae2302b103f0407491cb610",
+                "applies": true,
+                "reason": "왕실 사무 기록을 공통 기준에 맞춰 검토·지원하는 업무에 직접 관련"
+              }
+            ]
           },
           "growth_targets": [
             {
@@ -8546,7 +8583,7 @@
             "reason": "전국 현행 장부에 새 공통 항목·책임·감사·정정 절차를 단계적으로 도입한다."
           },
           "response": {
-            "action": "기존 장부 보존·시범 후 전국 확대·공통 항목·작성 검토 승인 분리·변동 반영·원본 감사·관서 및 당사자 설명·별도 세금 권리 심사",
+            "action": "기존 장부 보존·시범 후 전국 확대·공통 항목·작성 검토 승인 분리·변동 반영·원본 감사·관서 및 당사자 설명·별도 세금 권리 심사; 담당자 교육·주민과 장부 대조·공적 왕실 사무 장부 검토 및 지원",
             "burden": "기존 담당자의 조사·대조 시간과 통상 업무 순서 조정·문서 왕래 및 확인 비용",
             "observable_result": "현행 장부의 확인·미확인 구분 및 정정 전후 근거가 이어지고 감사·재검토·변동 반영이 운영됨"
           },
@@ -8799,35 +8836,35 @@
               "행정": 66.1061390802157,
               "재정": 48.50482340942222
             },
-            "expert": 0.0,
+            "expert": 5.0,
             "political": 3.0,
             "royal": 0,
             "budget": 0,
-            "log_power": 5.9733843326093785
+            "log_power": 6.3900509992760455
           },
           "relative_forecast": {
-            "log_ratio": -1.402503700176525,
+            "log_ratio": -0.9858370335098581,
             "ours": {
               "base": 56.625670877832135,
               "national_scores": {
                 "행정": 66.1061390802157,
                 "재정": 48.50482340942222
               },
-              "expert": 0.0,
+              "expert": 5.0,
               "political": 3.0,
               "royal": 0,
               "budget": 0,
-              "log_power": 5.9733843326093785
+              "log_power": 6.3900509992760455
             },
             "opponent": null,
             "requirement": 166.09767086780894,
             "probabilities": {
-              "초실패": 0.9349645325639918,
-              "대실패": 0.050602760189914386,
-              "실패": 0.010785046216743033,
-              "성공": 0.002733244159928816,
-              "대성공": 0.0007217689807441641,
-              "초성공": 0.00019264788867778826
+              "초실패": 0.7308440514105918,
+              "대실패": 0.1972019150907094,
+              "실패": 0.052939389897012856,
+              "성공": 0.01419221005994764,
+              "대성공": 0.0038033043623686424,
+              "초성공": 0.0010191291793696378
             }
           }
         }
@@ -8854,7 +8891,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 17,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -8864,10 +8901,13 @@
             "조선 행정": 5,
             "조선 재정": 3,
             "왕권파": 3,
-            "통계·정책평가 역량": 0
+            "통계·정책평가 역량": 0,
+            "교육·인력양성 역량": 2,
+            "주민협의 역량": 2,
+            "궁정·의례·왕실사무 역량": 1
           },
           "excluded": [],
-          "total": 11,
+          "total": 16,
           "source_field_id": 111,
           "automatic_modifier_ids": [
             "joseon1836-modifier-02",
@@ -8878,20 +8918,29 @@
             "joseon1836-modifier-11"
           ],
           "applied_capacity_field_ids": [
-            111
+            106,
+            109,
+            111,
+            118
           ]
         }
       },
       "completion_bonuses": {
         "1": {
           "parts": {
-            "통계·정책평가 역량": 0
+            "통계·정책평가 역량": 0,
+            "교육·인력양성 역량": 2,
+            "주민협의 역량": 2,
+            "궁정·의례·왕실사무 역량": 1
           },
           "excluded": [],
-          "total": 0,
+          "total": 5,
           "source_field_id": 111,
           "applied_capacity_field_ids": [
-            111
+            106,
+            109,
+            111,
+            118
           ],
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
@@ -9093,7 +9142,7 @@
         "budget": 0,
         "log_power": 5.9733843326093785
       },
-      "disclosure_hash": "edbf12cd2d050893cd09ed48890d2dd87de8e9d1db1a40ccffc6326dbec13882"
+      "disclosure_hash": "6e0530ac7ed68cf2c51673fd9a9c6a9a1fbe609ebeeb92cdbbc3809e255b1ca2"
     }
   },
   "schedule": [
@@ -14667,6 +14716,20 @@
           "score": "왕권"
         }
       ]
+    },
+    {
+      "event_id": "ledger-reality-reconciliation-discussion",
+      "quarter": 17,
+      "stage": "start",
+      "targets": [
+        {
+          "country": "조선",
+          "node_id": "joseon-node-01",
+          "scope": "node",
+          "score": "행정",
+          "reason": "전국 장부 정비로 행정 판단의 기록 신뢰를 높임. 단일 기준 성장 총량을 전국에 균등 배분."
+        }
+      ]
     }
   ],
   "draws": {
@@ -14737,6 +14800,10 @@
     "q17-slot-4-event:faction": {
       "sides": 2,
       "value": 2
+    },
+    "ledger-reality-reconciliation-discussion:relative": {
+      "sides": 9007199254740992,
+      "value": 4695060858447332
     }
   },
   "transactions": [
@@ -14909,6 +14976,16 @@
       "id": "finalize-roleplay-dc:ledger-reality-reconciliation-discussion",
       "quarter": 17,
       "revision": 475
+    },
+    {
+      "id": "capacity-revalidate:ledger-reality-reconciliation-discussion",
+      "quarter": 17,
+      "revision": 476
+    },
+    {
+      "id": "resolve:ledger-reality-reconciliation-discussion",
+      "quarter": 17,
+      "revision": 477
     }
   ],
   "settlements": [
@@ -15411,6 +15488,172 @@
           "log_power": 8.134042142147965
         },
         "requirement": 229.26303321369767
+      }
+    },
+    {
+      "id": "ledger-reality-reconciliation-discussion",
+      "kind": "event",
+      "quarter": 17,
+      "reporter_id": "person-10-statistics-director-11",
+      "title": "자유행동 · 장부의 누락·현실 불일치 해소 논의",
+      "speech": "전하, 장부 정비 사업의 착수 결과를 아뢰옵니다.",
+      "choice": 1,
+      "adopted": null,
+      "grade": "초실패",
+      "player_die": 4695060858447332,
+      "player_bonus": 16,
+      "player_final": -3.1916043211080143,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": -3.1916043211080143,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 재정": 3,
+          "왕권파": 3,
+          "통계·정책평가 역량": 0,
+          "교육·인력양성 역량": 2,
+          "주민협의 역량": 2,
+          "궁정·의례·왕실사무 역량": 1
+        },
+        "excluded": [],
+        "total": 16,
+        "source_field_id": 111,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-02",
+          "joseon1836-modifier-11"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-02",
+          "joseon1836-modifier-11"
+        ],
+        "applied_capacity_field_ids": [
+          106,
+          109,
+          111,
+          118
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "6.56873496991946478302083911611699383431",
+      "cash_after": "6.56873496991946478302083911611699383431",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "등록 보정치",
+          "name": "장부 정정·검토의 혼선",
+          "modifier": -1,
+          "field_id": 111,
+          "field_name": "통계·정책평가",
+          "before_summary": 0,
+          "after_summary": -1
+        }
+      ],
+      "deferred": [
+        {
+          "kind": "사업집행",
+          "reason": "공개한 미착수/미집행 조건"
+        }
+      ],
+      "relative_result": {
+        "version": "relative-v1",
+        "draw": 4695060858447332,
+        "sides": 9007199254740992,
+        "log_ratio": -0.8191703668431914,
+        "z": -3.1916043211080143,
+        "grade": "초실패",
+        "probabilities": {
+          "초실패": 0.5823049085175821,
+          "대실패": 0.28649475335040064,
+          "실패": 0.09482046484130713,
+          "성공": 0.027029788801295918,
+          "대성공": 0.007367007276254167,
+          "초성공": 0.001983077213160045
+        },
+        "ours": {
+          "base": 56.625670877832135,
+          "national_scores": {
+            "행정": 66.1061390802157,
+            "재정": 48.50482340942222
+          },
+          "expert": 5.0,
+          "political": 3.0,
+          "royal": 0,
+          "budget": 0,
+          "log_power": 6.3900509992760455
+        },
+        "opponent": null,
+        "requirement": 147.97620206222697,
+        "roleplay_review": {
+          "version": 1,
+          "status": "final",
+          "event_hash": "6e0530ac7ed68cf2c51673fd9a9c6a9a1fbe609ebeeb92cdbbc3809e255b1ca2",
+          "base_dc": 166.09767086780894,
+          "issues": [
+            {
+              "id": "audit-authority",
+              "actor": "감사원장·내무대신·총리대신",
+              "obstacle": "감사 독립성과 소관 행정·집행 중지 권한의 충돌",
+              "major": true
+            },
+            {
+              "id": "rewrite-burden",
+              "actor": "내무대신·통계국 총재",
+              "obstacle": "전면 재작성에 따른 기존 장부 폐기와 지방 업무 부담",
+              "major": true
+            },
+            {
+              "id": "correction-rights",
+              "actor": "내무대신·통계국 총재·당사자",
+              "obstacle": "장부 정정이 세금·권리를 자동 변경할 위험",
+              "major": true
+            }
+          ],
+          "delta": -2,
+          "final_dc": 147.97620206222697,
+          "findings": [
+            {
+              "id": "audit-authority",
+              "status": "resolved",
+              "evidence": "감사원 독립 기준·원본 접근·관서 소명 의무를 인정하고, 대상·기한을 한정한 총리 잠정 결정과 재가 보고 절충에 최은재·민서하가 명시 동의했다. 사용자가 큰 틀과 세목 위임을 승인했다.",
+              "capacity_field_ids": [],
+              "critical": false
+            },
+            {
+              "id": "rewrite-burden",
+              "status": "resolved",
+              "evidence": "기존 장부 보존·현재 업무 장부 우선·시범 후 확대 및 항목별 조사 작성 검토 승인 책임과 겸임 한계를 합의했다. 전면 재작성·미확인 성과 확정을 배제했다.",
+              "capacity_field_ids": [],
+              "critical": false
+            },
+            {
+              "id": "correction-rights",
+              "status": "resolved",
+              "evidence": "정정만으로 세금·권리를 자동 변경하지 않고 소관 별도 심사와 당사자 설명·이의를 거치기로 최종안에서 합의했다.",
+              "capacity_field_ids": [],
+              "critical": false
+            }
+          ],
+          "new_obstacles": [],
+          "reason": "기존 자유토론의 세 가지 핵심 권한·부담·권리 충돌을 구체적 절충과 상호 동의로 해소했다. 역량 사용 자체를 근거로 삼지 않으며 조사 수행·재원 확보·사업 완료까지 달성한 것으로 보지 않는다.",
+          "capacity_field_ids": [],
+          "relative_version": "relative-v1",
+          "base_requirement": 166.09767086780894,
+          "final_requirement": 147.97620206222697,
+          "capacity_revalidations": [
+            {
+              "previous_event_hash": "edbf12cd2d050893cd09ed48890d2dd87de8e9d1db1a40ccffc6326dbec13882",
+              "player_text": "자유행동사건 판정해줘 1.선택 하고 역량 보정은 교육·인력양성으로 담당자 교육. 주민협의로 장부 대조. 궁정·의례·왕실사무로 왕실 장부도 검토 및 지원",
+              "note": "사용자 추가 역량만 반영. 기존 역할극 쟁점·인하·기준 요구 수준·결론 유지."
+            }
+          ]
+        }
       }
     }
   ],
@@ -16756,11 +16999,12 @@
       "111": {
         "name": "통계·정책평가",
         "positive": 1,
-        "negative": -1,
-        "total": 0,
+        "negative": -2,
+        "total": -1,
         "modifier_ids": [
           "joseon1836-modifier-02",
-          "joseon1836-modifier-11"
+          "joseon1836-modifier-11",
+          "ledger-reality-reconciliation-discussion:component"
         ]
       },
       "112": {
@@ -18292,6 +18536,63 @@
       "country": "조선",
       "field_id": 126,
       "player_text": "중2: 3 청나라교섭역량",
+      "quarter": 17
+    },
+    {
+      "id": "capacity-review-8cbc60a00c934a1ddb35219b",
+      "policy_id": "ledger-reality-reconciliation-discussion:ledger-reform",
+      "country": "조선",
+      "field_id": 106,
+      "player_text": "자유행동사건 판정해줘 1.선택 하고 역량 보정은 교육·인력양성으로 담당자 교육. 주민협의로 장부 대조. 궁정·의례·왕실사무로 왕실 장부도 검토 및 지원",
+      "event_id": "ledger-reality-reconciliation-discussion",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "교육·인력양성으로 담당자 교육",
+          "action": "담당자에게 공통 항목·작성·검토·정정 절차를 교육",
+          "decision": "apply",
+          "reason": "이번 사업의 담당자 교육·업무 숙련에 직접 관련"
+        }
+      ],
+      "review_version": 1,
+      "quarter": 17
+    },
+    {
+      "id": "capacity-review-777aecc56caa956ac1570245",
+      "policy_id": "ledger-reality-reconciliation-discussion:ledger-reform",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "자유행동사건 판정해줘 1.선택 하고 역량 보정은 교육·인력양성으로 담당자 교육. 주민협의로 장부 대조. 궁정·의례·왕실사무로 왕실 장부도 검토 및 지원",
+      "event_id": "ledger-reality-reconciliation-discussion",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "주민협의로 장부 대조",
+          "action": "주민의 설명과 기록을 대조하여 실제 변동·누락을 확인",
+          "decision": "apply",
+          "reason": "장부의 사실 확인을 위한 주민 협의·정정 의견 수렴에 직접 관련"
+        }
+      ],
+      "review_version": 1,
+      "quarter": 17
+    },
+    {
+      "id": "capacity-review-cae2302b103f0407491cb610",
+      "policy_id": "ledger-reality-reconciliation-discussion:ledger-reform",
+      "country": "조선",
+      "field_id": 109,
+      "player_text": "자유행동사건 판정해줘 1.선택 하고 역량 보정은 교육·인력양성으로 담당자 교육. 주민협의로 장부 대조. 궁정·의례·왕실사무로 왕실 장부도 검토 및 지원",
+      "event_id": "ledger-reality-reconciliation-discussion",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "궁정·의례·왕실사무로 왕실 장부도 검토 및 지원",
+          "action": "공적 왕실 사무 장부의 대조와 관서 간 검토·지원",
+          "decision": "apply",
+          "reason": "왕실 사무 기록을 공통 기준에 맞춰 검토·지원하는 업무에 직접 관련"
+        }
+      ],
+      "review_version": 1,
       "quarter": 17
     }
   ],
@@ -31323,7 +31624,7 @@
     "ledger-reality-reconciliation-discussion": {
       "version": 1,
       "status": "final",
-      "event_hash": "edbf12cd2d050893cd09ed48890d2dd87de8e9d1db1a40ccffc6326dbec13882",
+      "event_hash": "6e0530ac7ed68cf2c51673fd9a9c6a9a1fbe609ebeeb92cdbbc3809e255b1ca2",
       "base_dc": 166.09767086780894,
       "issues": [
         {
@@ -31375,7 +31676,14 @@
       "capacity_field_ids": [],
       "relative_version": "relative-v1",
       "base_requirement": 166.09767086780894,
-      "final_requirement": 147.97620206222697
+      "final_requirement": 147.97620206222697,
+      "capacity_revalidations": [
+        {
+          "previous_event_hash": "edbf12cd2d050893cd09ed48890d2dd87de8e9d1db1a40ccffc6326dbec13882",
+          "player_text": "자유행동사건 판정해줘 1.선택 하고 역량 보정은 교육·인력양성으로 담당자 교육. 주민협의로 장부 대조. 궁정·의례·왕실사무로 왕실 장부도 검토 및 지원",
+          "note": "사용자 추가 역량만 반영. 기존 역할극 쟁점·인하·기준 요구 수준·결론 유지."
+        }
+      ]
     }
   },
   "growth_reward_adjustments": [
@@ -31739,9 +32047,6 @@
     }
   ],
   "report_result_ids": [
-    "q17-slot-1-event",
-    "q17-slot-2-event",
-    "q17-slot-3-event",
-    "q17-slot-4-event"
+    "ledger-reality-reconciliation-discussion"
   ]
 }
