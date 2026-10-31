@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 523,
+  "revision": 524,
   "quarter_index": 18,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -3232,7 +3232,7 @@
       "node_id": null,
       "field": "왕권",
       "scope": "central",
-      "annual_pp": "-2.9000",
+      "annual_pp": "-2.175000",
       "start": 19,
       "end": 59,
       "country": "조선"
@@ -16497,6 +16497,11 @@
       "id": "amend-interior-completion-capacity",
       "quarter": 18,
       "revision": 523
+    },
+    {
+      "id": "amend-free-failure-growth:q18-slot-3-event",
+      "quarter": 18,
+      "revision": 524
     }
   ],
   "settlements": [],
@@ -16953,7 +16958,7 @@
       "changes": [
         {
           "label": "조선 중앙 왕권 연성장 보정",
-          "annual_pp": "-2.9000",
+          "annual_pp": "-2.175000",
           "start": 19,
           "end": 59,
           "reward_die": null
@@ -33967,6 +33972,15 @@
       "player_text": "자동 추가되게 해줘.",
       "change": "완료 시 내무행정 제도 보정 +1, 보완 자동 완료 포함·1회",
       "preserved": "기존 착수·난수·기간·완료 역량·성장 보상"
+    }
+  ],
+  "result_amendments": [
+    {
+      "event_id": "q18-slot-3-event",
+      "reason": "무료운영 실패계열 0.75배 적용 명시 요청",
+      "before": "-2.9000",
+      "after": "-2.175000",
+      "preserved": "주사위·등급·역량·현재 왕권·시작 및 종료 분기"
     }
   ]
 }
