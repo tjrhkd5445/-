@@ -217,7 +217,10 @@ def publication(state, record, slot, e):
             row = e.dependency('인물분야').capacity(state, opponent['basis']['country'], fid)
             b['parts'][row['name']+' 역량'] = row['total']
         b['total'] = sum(b['parts'].values());record['opponent_bonus'] = b
-        opponent['relative_power'] = power(state, opponent['basis'], b, node, e, reference=opponent['workload_reference'])
+        frozen = record.get('free_action_origin', {}).get('opponent', {}).get('relative_power') if record.get('political_event_version') else None
+        if frozen is not None:
+            record['opponent_bonus'] = copy.deepcopy(record['free_action_origin']['opponent_bonus'])
+        opponent['relative_power'] = copy.deepcopy(frozen) if frozen is not None else power(state, opponent['basis'], b, node, e, reference=opponent['workload_reference'])
     elif record['type'] == 'policy_competition':
         main = record['choices'][0]
         record['relative_baseline_power'] = power(state, main['basis'], record['baseline_bonus'], record['relative_node_id'], e, reference=main['workload_reference'])

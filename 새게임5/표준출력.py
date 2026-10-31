@@ -412,6 +412,10 @@ def render_report(s):
                     content+='<br>**상대 요구 수준:** 통합 난이도 **'+esc(opponent['requirement']['difficulty'])+'**'
                 else:
                     content+='<br>**상대 보정:** '+esc(opponent.get('bonus_text',opponent.get('bonus','사전 공개 보정 참조')))
+                if draft.get('political_event_version'):
+                    content+='<br>**대응 행동:** '+esc(opponent['action'])+'<br>**실패 피해:** '+esc(opponent['failure_effect'])
+                    content+='<br>**상대 파벌 연결:** '+esc(opponent['faction'])+' · '+esc(opponent['faction_basis_reason'])
+                    content+='<br>**상대 보정:** '+esc(opponent['bonus_text'])
             else:
                 content+='<br><br>**실제 상대:** '+esc(draft.get('opponent_name','미확정'))
             content+='<br>**사용자 자유행동 대기 — 선택지는 제시하지 않습니다.**'

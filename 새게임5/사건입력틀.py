@@ -14,9 +14,22 @@ def missing(value,path='payload'):
 def build(state,slot_id,e):
     slot=e.dependency('사건생성절차').slot_for(state,slot_id,e)
     e.require(slot.get('person_field_version')==2,'입력틀은 신규43분야 일반 슬롯 지원·기존/지정 사건은 기존 입력 사용')
+    if e.dependency('정치사건').is_political(slot) and slot['generation_stage']=='awaiting_political_action':
+        payload={'id':slot_id+'-event','slot_id':slot_id,'title':None,'type_reason':None,
+                 'political_issue':{k:None for k in ('id','title','basis','participants','demands','conflict','current_action','resolution_condition','visibility','execution_basis','status')}}
+        if slot['drawn_type']=='actual_opposition':
+            payload['opponent']={k:None for k in ('name','action','failure_effect','faction','faction_basis_reason','bonus_text')}
+            payload['opponent'].update(basis={'country':'조선','fields':[None,None]},capacity_field_ids=[],requirement={'difficulty':None,'reason':None})
+        return {'draft_version':VERSION,'command':'prepare-free-action','context':{'politics':copy.deepcopy(slot['political_context']),
+                'notice':'정치 쟁점은 내부 기록·공개 대사는 고정 상황만 사용·실행안/효과는 역할극 후 확정'},'payload':payload,'missing':missing(payload)}
     stage=slot['generation_stage']
     e.require(stage in ('awaiting_situation','awaiting_responses'),'핵심효과 추첨 후 상황 또는 추가분야 추출 후 대응안 작성 단계 필요')
     context={k:copy.deepcopy(slot[k]) for k in ('id','kind','node_id','core_effect','core_target','primary_field_id','reporter_id','drawn_type')}
+    if slot.get('political_category'):
+        context['political_category']=slot['political_category']
+    if e.dependency('정치사건').is_political(slot):
+        context['politics']=copy.deepcopy(slot['political_context'])
+        context['notice']='추첨 유형을 유지해 정치 상황 생성·기존 쟁점이 없으면 새 쟁점 생성·상황 고정 뒤 선택지 없는 자유행동 공개'
     context['bonus_notice']='작성 시점 참고값·실제 판정은 기존 등록/판정 규칙으로 계산'
     if stage=='awaiting_situation':
         payload={'slot_id':slot_id,'reporter_id':slot['reporter_id'],'situation':{k:None for k in ('problem','context_basis','fact_status','stakes')}}

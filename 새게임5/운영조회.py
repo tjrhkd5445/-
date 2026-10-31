@@ -28,7 +28,7 @@ def plan_view(state):
     nodes=list(state['countries']['조선']['nodes'].values())
     return dict(context(state),aviation_introduced=state['aviation_introduced'],
         next_regional_nodes=[nodes[(state['rotation']+i)%len(nodes)]['name'] for i in range(2)],
-        schedule=[dict(pick(r,('id','kind','node_id','field_ids','history_id','requested_title','generation_version','primary_field_id','drawn_type','generation_stage','situation','situation_hash','reporter_id','generation_block','core_effect','core_target','opportunity_weights','opportunity_review','response_allocation_version','response_growth_targets','response_allocation_audit')),**({'diplomacy_selection':pick(r['diplomacy_selection'],('country','candidate_id','name','attitude','band'))} if 'diplomacy_selection' in r else {})) for r in state['schedule']],
+        schedule=[dict(pick(r,('id','kind','node_id','field_ids','history_id','requested_title','generation_version','primary_field_id','drawn_type','generation_stage','political_event_version','political_category','situation','situation_hash','reporter_id','generation_block','core_effect','core_target','opportunity_weights','opportunity_review','response_allocation_version','response_growth_targets','response_allocation_audit')),**({'diplomacy_selection':pick(r['diplomacy_selection'],('country','candidate_id','name','attitude','band'))} if 'diplomacy_selection' in r else {})) for r in state['schedule']],
         events=[pick(e,('id','title','type','status')) for e in state['events'].values()],
         projects=[dict(pick(p,('id','title','status','due','auto_complete_quarter','auto_start_quarter','duration','reserved_cash','completion_dc')),project_type=p['choice']['project_spec'].get('project_type')) for p in state['projects'].values() if p['status'] in ('active','delayed','awaiting_start')],
         followups=[pick(r,('id','kind','title','due','status','summary','source_event','source_action')) for r in state.get('followups',[]) if r.get('status')=='pending'],
@@ -55,7 +55,12 @@ def choice_view(state,event,choice):
 def event_view(state,event_id,choice_number=None):
     if not event_id:raise ValueError('inspect-event에는 --event 필요')
     event=state['events'].get(event_id) or next((d for d in state.get('event_drafts',[]) if d['id']==event_id and d['status'] in ('awaiting_start_modifiers','awaiting_capacity_requests')),None)
-    if event is None:raise ValueError('현재 사건 없음·과거는 연도/분기/사건ID를 지정해 조회')
+    if event is None:
+        draft=next((d for d in state.get('event_drafts',[]) if d['id']==event_id and d['status']=='awaiting_player_free_action'),None)
+        if draft is None:raise ValueError('현재 사건 없음·과거는 연도/분기/사건ID를 지정해 조회')
+        if choice_number is not None:raise ValueError('자유행동 실행안 미확정·선택지 없음')
+        return dict(context(state),event=pick(draft,('id','title','speech','type','status','field_ids','political_issue_id')),choices=[],
+                    opponent=pick(draft.get('opponent',{}),('name','action','failure_effect','faction','bonus_text','relative_power')))
     if choice_number is not None and choice_number not in [c['number'] for c in event['choices']]:raise ValueError('선택 번호 오류')
     selected=[c for c in event['choices'] if choice_number is None or c['number']==choice_number]
     out=dict(context(state),event=pick(event,('id','title','type','status','difficulty','field_ids','type_reason','start_dc','agreed_project')),choices=[choice_view(state,event,c) for c in selected])

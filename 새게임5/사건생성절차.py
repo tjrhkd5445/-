@@ -26,7 +26,7 @@ def matches_growth_target(target, score, slot):
 
 
 def initial_slot(seed, quarter, slot_id, kind, aviation):
-    return {'event_type_draw_version':1,'numbered_policy_version':1,'generation_version':VERSION,'generation_stage':'awaiting_opportunity','field_ids':[],'response_allocation_version':1}
+    return {'event_type_draw_version':1,'numbered_policy_version':1,'generation_version':VERSION,'generation_stage':'awaiting_opportunity','field_ids':[],'response_allocation_version':1,'political_event_version':1}
 
 
 def draw_opportunity(state, payload, e):
@@ -75,6 +75,7 @@ def draw_opportunity(state, payload, e):
         slot.update(opportunity_review=copy.deepcopy(reviews),opportunity_weights=eligible,core_effect=kind,core_target=target,
                     primary_field_id=field,field_ids=[field],drawn_type=('policy_competition','actual_opposition')[rng.randrange(2)] if slot.get('event_type_draw_version')==1 or not slot.get('numbered_policy_version') else 'policy_competition',generation_stage='awaiting_situation')
         if slot.get('person_field_version')==2:slot['reporter_id']=e.dependency('인물분야').FIELDS[field]['person_id']
+        e.dependency('정치사건').draw(s,slot)
         e.dependency('외교사건').prepare_slot(s,slot)
     return e.atomic(state,'draw-core-opportunity:'+payload['slot_id'],action)
 
@@ -98,6 +99,8 @@ def freeze(state, payload, e):
         e.require('reporter_id' not in payload or payload['reporter_id']==reporter,'최초 분야 전담 보고자 변경 금지')
         e.person(s,reporter)
         slot.update(prepared,reporter_id=reporter,generation_stage='situation_fixed')
+        if e.dependency('정치사건').is_political(slot):
+            slot['generation_stage']='awaiting_political_action'
     return e.atomic(state,'freeze-situation:'+payload['slot_id'],action)
 
 
@@ -150,6 +153,11 @@ def block(state, payload, e):
 
 def hydrate(event, slot, e):
     """고정 원문을 재사용하고 호출자가 다른 사본을 보내면 거부한다."""
+    if e.dependency('정치사건').is_political(slot):
+        out=e.dependency('정치사건').hydrate(event,slot,e)
+        e.require(out.get('free_action_version')==2 and out.get('free_action') is True,'정치 사건은 최초 자유행동 공개 후 단일안 완성 필요')
+        e.require([c['number'] for c in out.get('choices',[])]==[1],'정치 자유행동은 완성된 단일1번만 공개')
+        return out
     e.require(slot['generation_stage']=='awaiting_responses','상황/추가분야 준비 또는 플레이어 결정 필요')
     fields={'type':slot['drawn_type'],'field_ids':slot['field_ids'],'reporter_id':slot['reporter_id'],
             'situation':slot['situation'],'situation_hash':slot['situation_hash'],
