@@ -1,0 +1,1092 @@
+{
+  "events": [
+    {
+      "id": "q21-slot-1-event",
+      "slot_id": "q21-slot-1",
+      "title": "충청도 · 충청 봄 농사 물자의 운송 차례",
+      "difficulty": "보통",
+      "type_reason": "기존 현안의 서로 다른 실행 방안을 비교한다.",
+      "result_speech": {
+        "초실패": "전하, 맡을 일과 실행 순서를 충분히 맞추지 못하였사옵니다.",
+        "대실패": "전하, 맡을 일과 실행 순서를 충분히 맞추지 못하였사옵니다.",
+        "실패": "전하, 맡을 일과 실행 순서를 충분히 맞추지 못하였사옵니다.",
+        "성공": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다.",
+        "대성공": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다.",
+        "초성공": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다."
+      },
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-11-railway-director-15",
+          "policy_id": "q21-slot-1-event-1",
+          "title": "파종 전에 맞춘 공동 운송 차례",
+          "speech": "전하, 농가의 파종 때와 장시의 수령일을 함께 받아 기존 수레와 인편이 같은 나루를 오갈 차례를 맞추겠사옵니다. 종자와 농구를 제때 받아 이미 일군 밭의 농사를 놓치지 않게 하겠사옵니다.",
+          "expected_effect": "파종 전에 종자·농구가 도착하고 농작업이 이어진다.",
+          "response": {
+            "action": "농사 물자의 기존 운송편을 파종 시기에 맞춘다.",
+            "burden": "기존 운송 담당자와 농가가 수령·인계 시간을 함께 조정한다.",
+            "observable_result": "파종 전에 종자·농구가 도착하고 농작업이 이어진다."
+          },
+          "mode": "immediate",
+          "cash_cost": "0",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 담당자·장소·물품을 활용하며 새 지출이나 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "농림수산",
+              "교통·통신"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "effect_review": {
+            "primary": "growth",
+            "direct_result": "파종 전에 종자·농구가 도착하고 농작업이 이어진다.",
+            "reason": "농사 물자의 기존 운송편을 파종 시기에 맞춘다.의 직접 성과를 지정 분야의 성장으로 반영한다.",
+            "nonduplication": "기존 사업·시설·현금·다른 분야의 성과를 중복 지급하지 않는다."
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-03",
+              "score": "농림수산",
+              "reason": "파종 전에 종자·농구가 도착하고 농작업이 이어진다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+            }
+          ],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "choice",
+            "대실패": "choice",
+            "실패": "choice",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 115,
+            "success_name": "파종 전에 맞춘 공동 운송 차례 실무 숙련",
+            "failure_name": "파종 전에 맞춘 공동 운송 차례 실무 혼선"
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "여러 기존 담당자와 당사자의 일정·책임을 협의하고 실제 업무에 적용하는 개선이다."
+          },
+          "cost_profile": "무료운영"
+        },
+        {
+          "number": 2,
+          "proposer_id": "person-12-electricity-director-16",
+          "policy_id": "q21-slot-1-event-2",
+          "title": "기존 운송 자원의 상거래 배치",
+          "speech": "전하, 자원과 동력을 맡은 관원들이 기존 수레와 짐승의 이용 여력을 살펴 장날 거래 물량을 나눠 싣게 하겠사옵니다. 농가의 급한 짐을 먼저 잇되 다른 상인의 물건도 남는 편에 연결하여 거래를 잇겠사옵니다.",
+          "expected_effect": "장시에서 인수·판매할 물량을 예측하기 쉬워진다.",
+          "response": {
+            "action": "기존 운송 자원의 이용 차례를 거래 물량에 맞춘다.",
+            "burden": "운송 여력과 실을 수 있는 물량을 기존 담당자가 확인한다.",
+            "observable_result": "장시에서 인수·판매할 물량을 예측하기 쉬워진다."
+          },
+          "mode": "immediate",
+          "cash_cost": "0",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 담당자·장소·물품을 활용하며 새 지출이나 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "상업",
+              "교통·통신"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "effect_review": {
+            "primary": "growth",
+            "direct_result": "장시에서 인수·판매할 물량을 예측하기 쉬워진다.",
+            "reason": "기존 운송 자원의 이용 차례를 거래 물량에 맞춘다.의 직접 성과를 지정 분야의 성장으로 반영한다.",
+            "nonduplication": "기존 사업·시설·현금·다른 분야의 성과를 중복 지급하지 않는다."
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-03",
+              "score": "상업",
+              "reason": "장시에서 인수·판매할 물량을 예측하기 쉬워진다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+            }
+          ],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 116,
+            "success_name": "기존 운송 자원의 상거래 배치 실무 숙련",
+            "failure_name": "기존 운송 자원의 상거래 배치 실무 혼선"
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "여러 기존 담당자와 당사자의 일정·책임을 협의하고 실제 업무에 적용하는 개선이다."
+          },
+          "cost_profile": "무료운영"
+        },
+        {
+          "number": 3,
+          "proposer_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+          "policy_id": "q21-slot-1-event-3",
+          "title": "농구 손질과 출고 준비 순서",
+          "speech": "전하, 기존 수리 장인들이 농구의 손질과 묶음 출고 순서를 운송일에 맞추도록 하겠사옵니다. 새 연장을 늘리지 않고도 같은 공정이 한때 몰리지 않게 하여 필요한 수리를 마친 물건부터 내보내겠사옵니다.",
+          "expected_effect": "기존 작업장의 수리·출고 처리가 안정된다.",
+          "response": {
+            "action": "기존 농구 수리와 출고 공정을 운송에 맞춘다.",
+            "burden": "장인이 수리 순서와 완성품 인계 시간을 조정한다.",
+            "observable_result": "기존 작업장의 수리·출고 처리가 안정된다."
+          },
+          "mode": "immediate",
+          "cash_cost": "0",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 담당자·장소·물품을 활용하며 새 지출이나 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "산업",
+              "기술"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "effect_review": {
+            "primary": "growth",
+            "direct_result": "기존 작업장의 수리·출고 처리가 안정된다.",
+            "reason": "기존 농구 수리와 출고 공정을 운송에 맞춘다.의 직접 성과를 지정 분야의 성장으로 반영한다.",
+            "nonduplication": "기존 사업·시설·현금·다른 분야의 성과를 중복 지급하지 않는다."
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-03",
+              "score": "산업",
+              "reason": "기존 작업장의 수리·출고 처리가 안정된다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+            }
+          ],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 137,
+            "success_name": "농구 손질과 출고 준비 순서 실무 숙련",
+            "failure_name": "농구 손질과 출고 준비 순서 실무 혼선"
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "여러 기존 담당자와 당사자의 일정·책임을 협의하고 실제 업무에 적용하는 개선이다."
+          },
+          "cost_profile": "무료운영"
+        }
+      ],
+      "type": "policy_competition",
+      "field_ids": [
+        115,
+        116,
+        137
+      ],
+      "reporter_id": "person-11-railway-director-15",
+      "situation": {
+        "problem": "전하, 충청의 농가가 봄 농사에 쓸 종자와 농구를 기존 장시와 창고에서 받아 나를 때가 겹치옵니다. 같은 나루와 길을 오가는 수레와 인편의 차례를 맞추지 못하면 씨 뿌릴 때를 놓칠 염려가 있사옵니다. 새 길을 내는 일과 구분하여, 이미 쓸 수 있는 운송편으로 농사 물자를 제때 잇는 방도를 정해 주시옵소서.",
+        "context_basis": "1841년 2분기 기존 담당자·시설·왕래를 활용하는 현안. 충청 봄 농사 물자의 운송 차례",
+        "fact_status": "현재 논의할 운영상 문제와 요구에 한정한다. 실제 질병·사망·범죄·신설 시설·새 대외 약정을 확정하지 않는다.",
+        "stakes": "파종 시기와 운송 부담의 조화",
+        "stakeholders": [
+          {
+            "actor": "충청 농가와 기존 운송 담당자",
+            "interest": "파종 시기와 운송 부담의 조화",
+            "demand": "물자 수령과 운송 순서를 미리 알릴 것",
+            "action": "장시와 나루에서 기존 운송 차례를 협의한다."
+          }
+        ]
+      },
+      "situation_hash": "ab9029917a7ba87e0701f0b75e3f0ddad0b235681ec650101dc733ec088f94d1",
+      "speech": "전하, 충청의 농가가 봄 농사에 쓸 종자와 농구를 기존 장시와 창고에서 받아 나를 때가 겹치옵니다. 같은 나루와 길을 오가는 수레와 인편의 차례를 맞추지 못하면 씨 뿌릴 때를 놓칠 염려가 있사옵니다. 새 길을 내는 일과 구분하여, 이미 쓸 수 있는 운송편으로 농사 물자를 제때 잇는 방도를 정해 주시옵소서.",
+      "stakeholder_review": [
+        {
+          "actor": "충청 농가와 기존 운송 담당자",
+          "interest": "파종 시기와 운송 부담의 조화",
+          "demand": "물자 수령과 운송 순서를 미리 알릴 것",
+          "action": "장시와 나루에서 기존 운송 차례를 협의한다."
+        }
+      ]
+    },
+    {
+      "id": "q21-slot-2-event",
+      "slot_id": "q21-slot-2",
+      "title": "전라도 · 전라 장시의 공동 청결 업무",
+      "difficulty": "보통",
+      "type_reason": "공동 청소 인원 배정을 실제 유보하는 점포 대표들의 요구를 조정해야 한다.",
+      "result_speech": {
+        "초실패": "전하, 맡을 일과 실행 순서를 충분히 맞추지 못하였사옵니다.",
+        "대실패": "전하, 맡을 일과 실행 순서를 충분히 맞추지 못하였사옵니다.",
+        "실패": "전하, 맡을 일과 실행 순서를 충분히 맞추지 못하였사옵니다.",
+        "성공": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다.",
+        "대성공": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다.",
+        "초성공": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다."
+      },
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-31-hygiene-director-yu-harin-32",
+          "policy_id": "q21-slot-2-event-1",
+          "title": "구역과 순번을 정한 청결 관리",
+          "speech": "전하, 점포 안과 공동 통로의 관리 구역을 나누고 기존 일손이 감당할 청소 순번을 함께 정하겠사옵니다. 먹거리와 물을 다루는 자리의 오물을 치우고 사용 그릇의 청결을 살피되, 점포마다 같은 부담을 거듭 지우지 않겠사옵니다.",
+          "expected_effect": "장시의 음식·음수 취급 환경이 개선된다.",
+          "response": {
+            "action": "관리 구역과 기존 일손의 청소 순번을 협의해 실행한다.",
+            "burden": "점포가 영업과 청결 작업의 시간을 조정한다.",
+            "observable_result": "장시의 음식·음수 취급 환경이 개선된다."
+          },
+          "mode": "immediate",
+          "cash_cost": "0",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 담당자·장소·물품을 활용하며 새 지출이나 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "보건",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "effect_review": {
+            "primary": "growth",
+            "direct_result": "장시의 음식·음수 취급 환경이 개선된다.",
+            "reason": "관리 구역과 기존 일손의 청소 순번을 협의해 실행한다.의 직접 성과를 지정 분야의 성장으로 반영한다.",
+            "nonduplication": "기존 사업·시설·현금·다른 분야의 성과를 중복 지급하지 않는다."
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-04",
+              "score": "보건",
+              "reason": "장시의 음식·음수 취급 환경이 개선된다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+            }
+          ],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "choice",
+            "대실패": "choice",
+            "실패": "choice",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 132,
+            "success_name": "구역과 순번을 정한 청결 관리 실무 숙련",
+            "failure_name": "구역과 순번을 정한 청결 관리 실무 혼선"
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "여러 기존 담당자와 당사자의 일정·책임을 협의하고 실제 업무에 적용하는 개선이다."
+          },
+          "cost_profile": "무료운영"
+        },
+        {
+          "number": 2,
+          "proposer_id": "person-16-chamber-commerce-chair-19",
+          "policy_id": "q21-slot-2-event-2",
+          "title": "판매 자리의 그릇·포장 취급 시범",
+          "speech": "전하, 상인들이 이미 사용하는 그릇과 포장 재료를 씻고 말려 보관하는 요령을 서로 보여 주게 하겠사옵니다. 시범과 정리의 순번도 점포별로 나누어, 새 기물을 들이지 않고 공동 작업의 부담을 줄이며 익숙한 손기술을 높이겠사옵니다.",
+          "expected_effect": "현재 가능한 음식 취급 기술이 작업에 정착한다.",
+          "response": {
+            "action": "기존 그릇·포장 취급 작업을 시범으로 전수한다.",
+            "burden": "상인이 가진 재료로 시범과 정리 시간을 나눠 맡는다.",
+            "observable_result": "현재 가능한 음식 취급 기술이 작업에 정착한다."
+          },
+          "mode": "immediate",
+          "cash_cost": "0",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 담당자·장소·물품을 활용하며 새 지출이나 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "기술",
+              "상업"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "effect_review": {
+            "primary": "growth",
+            "direct_result": "현재 가능한 음식 취급 기술이 작업에 정착한다.",
+            "reason": "기존 그릇·포장 취급 작업을 시범으로 전수한다.의 직접 성과를 지정 분야의 성장으로 반영한다.",
+            "nonduplication": "기존 사업·시설·현금·다른 분야의 성과를 중복 지급하지 않는다."
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-04",
+              "score": "기술",
+              "reason": "현재 가능한 음식 취급 기술이 작업에 정착한다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+            }
+          ],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "choice",
+            "대실패": "choice",
+            "실패": "choice",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 119,
+            "success_name": "판매 자리의 그릇·포장 취급 시범 실무 숙련",
+            "failure_name": "판매 자리의 그릇·포장 취급 시범 실무 혼선"
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "여러 기존 담당자와 당사자의 일정·책임을 협의하고 실제 업무에 적용하는 개선이다."
+          },
+          "cost_profile": "무료운영"
+        },
+        {
+          "number": 3,
+          "proposer_id": "person-05-education-minister-6",
+          "policy_id": "q21-slot-2-event-3",
+          "title": "장시 담당자의 공동 시범 교습",
+          "speech": "전하, 점포 대표와 담당자에게 맡을 구역을 먼저 설명하고, 기존 작업 자리에서 청결 취급의 시범을 차례로 보이게 하겠사옵니다. 듣기만 하고 끝내지 않도록 다음 사람이 같은 작업을 되풀이하여 익히게 하겠사옵니다.",
+          "expected_effect": "장시의 공동 업무를 가르치고 익히는 방식이 개선된다.",
+          "response": {
+            "action": "점포별 책임 설명과 교대 실습을 묶어 교육한다.",
+            "burden": "기존 담당자가 교습 시간과 점포의 참여를 맞춘다.",
+            "observable_result": "장시의 공동 업무를 가르치고 익히는 방식이 개선된다."
+          },
+          "mode": "immediate",
+          "cash_cost": "0",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 담당자·장소·물품을 활용하며 새 지출이나 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "교육",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "effect_review": {
+            "primary": "growth",
+            "direct_result": "장시의 공동 업무를 가르치고 익히는 방식이 개선된다.",
+            "reason": "점포별 책임 설명과 교대 실습을 묶어 교육한다.의 직접 성과를 지정 분야의 성장으로 반영한다.",
+            "nonduplication": "기존 사업·시설·현금·다른 분야의 성과를 중복 지급하지 않는다."
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-04",
+              "score": "교육",
+              "reason": "장시의 공동 업무를 가르치고 익히는 방식이 개선된다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+            }
+          ],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "choice",
+            "대실패": "choice",
+            "실패": "choice",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 106,
+            "success_name": "장시 담당자의 공동 시범 교습 실무 숙련",
+            "failure_name": "장시 담당자의 공동 시범 교습 실무 혼선"
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "여러 기존 담당자와 당사자의 일정·책임을 협의하고 실제 업무에 적용하는 개선이다."
+          },
+          "cost_profile": "무료운영"
+        }
+      ],
+      "type": "actual_opposition",
+      "field_ids": [
+        132,
+        119,
+        106
+      ],
+      "reporter_id": "person-31-hygiene-director-yu-harin-32",
+      "situation": {
+        "problem": "전하, 전라 장시의 먹거리와 마실 물을 다루는 자리를 깨끗이 하려 하나, 공동 청소 인원을 내지 않는 장시 점포 대표들이 점포마다 맡을 구역과 일손 부담부터 정해 달라며 공동 청소 인원 배정을 유보하고 있사옵니다. 기존 장시를 유지하면서도 백성이 안전하게 이용할 수 있도록, 누가 어느 자리를 관리하고 일을 나눌지 정하여 주시옵소서.",
+        "context_basis": "1841년 2분기 기존 담당자·시설·왕래를 활용하는 현안. 전라 장시의 공동 청결 업무",
+        "fact_status": "현재 논의할 운영상 문제와 요구에 한정한다. 실제 질병·사망·범죄·신설 시설·새 대외 약정을 확정하지 않는다.",
+        "stakes": "점포별 청소 부담과 영업 시간 보호",
+        "stakeholders": [
+          {
+            "actor": "공동 청소 인원을 내지 않는 장시 점포 대표들",
+            "interest": "점포별 청소 부담과 영업 시간 보호",
+            "demand": "공동 구역과 점포 책임 및 순번을 먼저 정할 것",
+            "action": "구역과 순번이 정해지기 전까지 공동 청소 인원 배정을 유보한다."
+          }
+        ]
+      },
+      "situation_hash": "11e5dac238c6ddb45b8ee23adfb6439c763eeeaef6c3abbddf159a8f731e0900",
+      "speech": "전하, 전라 장시의 먹거리와 마실 물을 다루는 자리를 깨끗이 하려 하나, 공동 청소 인원을 내지 않는 장시 점포 대표들이 점포마다 맡을 구역과 일손 부담부터 정해 달라며 공동 청소 인원 배정을 유보하고 있사옵니다. 기존 장시를 유지하면서도 백성이 안전하게 이용할 수 있도록, 누가 어느 자리를 관리하고 일을 나눌지 정하여 주시옵소서.",
+      "stakeholder_review": [
+        {
+          "actor": "공동 청소 인원을 내지 않는 장시 점포 대표들",
+          "interest": "점포별 청소 부담과 영업 시간 보호",
+          "demand": "공동 구역과 점포 책임 및 순번을 먼저 정할 것",
+          "action": "구역과 순번이 정해지기 전까지 공동 청소 인원 배정을 유보한다."
+        }
+      ],
+      "opponent": {
+        "name": "공동 청소 인원을 내지 않는 장시 점포 대표들",
+        "action": "구역과 순번이 정해지기 전까지 공동 청소 인원 배정을 유보한다.",
+        "failure_effect": "구역·순번 합의가 이루어지지 않아 공동 청소 인원 배정 유보가 이어진다. 새로운 질병·형벌·영업 금지를 자동 확정하지 않는다.",
+        "faction": "안동김씨파",
+        "faction_basis_reason": "기존 장시 점포의 영업·부담 조정 이해를 이번 사안의 안동계 상업·행정 기반과 연결하며 전체 상인이나 파벌의 범죄로 확대하지 않는다.",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "상업",
+            "민심"
+          ],
+          "attitude_countries": [],
+          "modifier_reviews": []
+        },
+        "capacity_field_ids": [
+          135
+        ],
+        "requirement": {
+          "difficulty": "보통",
+          "reason": "공동 청소에 참여할 기존 점포 인원을 대표들이 실제 배정·통제하여 협력이 필요한 상황이다."
+        }
+      }
+    },
+    {
+      "id": "q21-slot-3-event",
+      "slot_id": "q21-slot-3",
+      "title": "중앙 · 농사철 구휼 수령과 생업의 연결",
+      "difficulty": "보통",
+      "type_reason": "기존 현안의 서로 다른 실행 방안을 비교한다.",
+      "result_speech": {
+        "초실패": "전하, 맡을 일과 실행 순서를 충분히 맞추지 못하였사옵니다.",
+        "대실패": "전하, 맡을 일과 실행 순서를 충분히 맞추지 못하였사옵니다.",
+        "실패": "전하, 맡을 일과 실행 순서를 충분히 맞추지 못하였사옵니다.",
+        "성공": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다.",
+        "대성공": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다.",
+        "초성공": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다."
+      },
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-40-princess-lee-myeonghui-41",
+          "policy_id": "q21-slot-3-event-1",
+          "title": "농사 일과에 맞춘 구휼 인계",
+          "speech": "전하, 한성의 농업 생계 가구가 일손을 놓치지 않게 기존 창구의 수령 때와 대리 전달 때를 농사 일과에 맞추겠사옵니다. 지급량을 늘리지 않고도 이미 받던 양식을 제때 잇도록 하겠사옵니다.",
+          "expected_effect": "구휼 이용과 농사 작업을 함께 이어간다.",
+          "response": {
+            "action": "한성 농가의 기존 구휼 수령·전달 시각을 농사에 맞춘다.",
+            "burden": "수급 가구와 창구가 기존 지급일 안에서 일정을 맞춘다.",
+            "observable_result": "구휼 이용과 농사 작업을 함께 이어간다."
+          },
+          "mode": "immediate",
+          "cash_cost": "0",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 담당자·장소·물품을 활용하며 새 지출이나 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "농림수산",
+              "민심"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "effect_review": {
+            "primary": "growth",
+            "direct_result": "구휼 이용과 농사 작업을 함께 이어간다.",
+            "reason": "한성 농가의 기존 구휼 수령·전달 시각을 농사에 맞춘다.의 직접 성과를 지정 분야의 성장으로 반영한다.",
+            "nonduplication": "기존 사업·시설·현금·다른 분야의 성과를 중복 지급하지 않는다."
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-01",
+              "score": "농림수산",
+              "reason": "구휼 이용과 농사 작업을 함께 이어간다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+            }
+          ],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "choice",
+            "대실패": "choice",
+            "실패": "choice",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 140,
+            "success_name": "농사 일과에 맞춘 구휼 인계 실무 숙련",
+            "failure_name": "농사 일과에 맞춘 구휼 인계 실무 혼선"
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "여러 기존 담당자와 당사자의 일정·책임을 협의하고 실제 업무에 적용하는 개선이다."
+          },
+          "cost_profile": "무료운영"
+        },
+        {
+          "number": 2,
+          "proposer_id": "person-31-hygiene-director-yu-harin-32",
+          "policy_id": "q21-slot-3-event-2",
+          "title": "기력이 약한 수급자의 식사·휴식 연결",
+          "speech": "전하, 한성의 기존 수급 가구 가운데 거동이 어려운 이의 사정을 확인하고 대신 받아 전할 사람과 끼니 때를 맞추겠사옵니다. 이미 있는 양식과 돌봄의 길을 이어 무리한 왕래를 줄이겠사옵니다.",
+          "expected_effect": "취약 가구의 영양·건강 보호가 나아진다.",
+          "response": {
+            "action": "수급자의 체력·식사 형편을 기존 전달 경로에 반영한다.",
+            "burden": "담당자가 당사자와 전달자의 형편을 확인한다.",
+            "observable_result": "취약 가구의 영양·건강 보호가 나아진다."
+          },
+          "mode": "immediate",
+          "cash_cost": "0",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 담당자·장소·물품을 활용하며 새 지출이나 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "보건",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "effect_review": {
+            "primary": "growth",
+            "direct_result": "취약 가구의 영양·건강 보호가 나아진다.",
+            "reason": "수급자의 체력·식사 형편을 기존 전달 경로에 반영한다.의 직접 성과를 지정 분야의 성장으로 반영한다.",
+            "nonduplication": "기존 사업·시설·현금·다른 분야의 성과를 중복 지급하지 않는다."
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-01",
+              "score": "보건",
+              "reason": "취약 가구의 영양·건강 보호가 나아진다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+            }
+          ],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 132,
+            "success_name": "기력이 약한 수급자의 식사·휴식 연결 실무 숙련",
+            "failure_name": "기력이 약한 수급자의 식사·휴식 연결 실무 혼선"
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "여러 기존 담당자와 당사자의 일정·책임을 협의하고 실제 업무에 적용하는 개선이다."
+          },
+          "cost_profile": "무료운영"
+        },
+        {
+          "number": 3,
+          "proposer_id": "person-26-royal-consort-hong-yejin-30",
+          "policy_id": "q21-slot-3-event-3",
+          "title": "생업을 놓치지 않는 수령 협의",
+          "speech": "전하, 한성의 일하는 수급 가구가 구휼을 받으려다 품을 놓치지 않도록 사정을 듣겠사옵니다. 고용주나 일감을 맡기는 이에게 무조건 양보를 강요하지 않고, 당사자가 동의하는 수령·전달 시각을 기존 창구와 조율하겠사옵니다.",
+          "expected_effect": "구휼 이용에 따른 불만과 생업 불안이 줄어든다.",
+          "response": {
+            "action": "수급 노동 가구의 왕래 부담과 생업 사정을 협의한다.",
+            "burden": "당사자와 기존 창구가 가능한 시각을 함께 찾는다.",
+            "observable_result": "구휼 이용에 따른 불만과 생업 불안이 줄어든다."
+          },
+          "mode": "immediate",
+          "cash_cost": "0",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 담당자·장소·물품을 활용하며 새 지출이나 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "민심",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "effect_review": {
+            "primary": "growth",
+            "direct_result": "구휼 이용에 따른 불만과 생업 불안이 줄어든다.",
+            "reason": "수급 노동 가구의 왕래 부담과 생업 사정을 협의한다.의 직접 성과를 지정 분야의 성장으로 반영한다.",
+            "nonduplication": "기존 사업·시설·현금·다른 분야의 성과를 중복 지급하지 않는다."
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-01",
+              "score": "민심",
+              "reason": "구휼 이용에 따른 불만과 생업 불안이 줄어든다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+            }
+          ],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 130,
+            "success_name": "생업을 놓치지 않는 수령 협의 실무 숙련",
+            "failure_name": "생업을 놓치지 않는 수령 협의 실무 혼선"
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "여러 기존 담당자와 당사자의 일정·책임을 협의하고 실제 업무에 적용하는 개선이다."
+          },
+          "cost_profile": "무료운영"
+        }
+      ],
+      "type": "policy_competition",
+      "field_ids": [
+        140,
+        132,
+        130
+      ],
+      "reporter_id": "person-40-princess-lee-myeonghui-41",
+      "situation": {
+        "problem": "전하, 구휼을 받는 농가가 봄철 일손을 비우고 음식을 받으러 다니면 생업을 잇기 어려운 날이 생길 수 있사옵니다. 기존 한성 구휼 창구의 수령과 전달을 농사철 형편에 맞추되, 내어 주는 물량을 늘리지 않고서도 당사자가 일을 이어 갈 길을 살펴야 하옵니다. 이미 맡은 담당자와 수급 가구의 일정을 맞출 방침을 청하옵니다.",
+        "context_basis": "1841년 2분기 기존 담당자·시설·왕래를 활용하는 현안. 농사철 구휼 수령과 생업의 연결",
+        "fact_status": "현재 논의할 운영상 문제와 요구에 한정한다. 실제 질병·사망·범죄·신설 시설·새 대외 약정을 확정하지 않는다.",
+        "stakes": "구휼 접근과 농사 일정의 양립",
+        "stakeholders": [
+          {
+            "actor": "한성의 구휼 담당자와 농업 생계 가구",
+            "interest": "구휼 접근과 농사 일정의 양립",
+            "demand": "기존 지급량 안에서 수령·전달 시각을 맞출 것",
+            "action": "농가가 기존 창구에 수령과 전달의 어려움을 설명한다."
+          }
+        ]
+      },
+      "situation_hash": "23f5e38b6b6a50eee725eb45b130b71f7cf70a503d74fdec52c460f9821a1d25",
+      "speech": "전하, 구휼을 받는 농가가 봄철 일손을 비우고 음식을 받으러 다니면 생업을 잇기 어려운 날이 생길 수 있사옵니다. 기존 한성 구휼 창구의 수령과 전달을 농사철 형편에 맞추되, 내어 주는 물량을 늘리지 않고서도 당사자가 일을 이어 갈 길을 살펴야 하옵니다. 이미 맡은 담당자와 수급 가구의 일정을 맞출 방침을 청하옵니다.",
+      "stakeholder_review": [
+        {
+          "actor": "한성의 구휼 담당자와 농업 생계 가구",
+          "interest": "구휼 접근과 농사 일정의 양립",
+          "demand": "기존 지급량 안에서 수령·전달 시각을 맞출 것",
+          "action": "농가가 기존 창구에 수령과 전달의 어려움을 설명한다."
+        }
+      ]
+    },
+    {
+      "id": "q21-slot-4-event",
+      "slot_id": "q21-slot-4",
+      "title": "중앙 · 대청 공문 설명의 일관성",
+      "difficulty": "보통",
+      "type_reason": "기존 현안의 서로 다른 실행 방안을 비교한다.",
+      "result_speech": {
+        "초실패": "전하, 맡을 일과 실행 순서를 충분히 맞추지 못하였사옵니다.",
+        "대실패": "전하, 맡을 일과 실행 순서를 충분히 맞추지 못하였사옵니다.",
+        "실패": "전하, 맡을 일과 실행 순서를 충분히 맞추지 못하였사옵니다.",
+        "성공": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다.",
+        "대성공": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다.",
+        "초성공": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다."
+      },
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-03-foreign-minister-4",
+          "policy_id": "q21-slot-4-event-1",
+          "title": "확인된 안부와 미정 의제 구분",
+          "speech": "전하, 기존 대청 공문에서 안부와 확인된 업무, 아직 물을 일을 나누어 적겠사옵니다. 새 약속을 먼저 내세우지 않고 같은 뜻을 일관되게 전하여 우호의 말이 어긋나지 않게 하겠사옵니다.",
+          "expected_effect": "청에 전하는 우호의 뜻이 분명해진다.",
+          "response": {
+            "action": "기존 공식문서의 답례와 실무 설명 범위를 구분해 전달한다.",
+            "burden": "기존 관원이 표현과 확인 범위를 대조한다.",
+            "observable_result": "청에 전하는 우호의 뜻이 분명해진다."
+          },
+          "mode": "immediate",
+          "cash_cost": "0",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 담당자·장소·물품을 활용하며 새 지출이나 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "외교",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "effect_review": {
+            "primary": "diplomatic_attitude",
+            "direct_result": "청에 전하는 우호의 뜻이 분명해진다.",
+            "reason": "기존 공식문서의 답례와 실무 설명 범위를 구분해 전달한다.의 직접 성과를 지정 분야의 성장으로 반영한다.",
+            "nonduplication": "기존 사업·시설·현금·다른 분야의 성과를 중복 지급하지 않는다.",
+            "country": "청나라",
+            "contact_basis": "기존 대청 공식문서 왕래"
+          },
+          "growth_targets": [],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [
+              {
+                "kind": "attitude",
+                "country": "청나라",
+                "delta": 1,
+                "reason": "기존 공문에서 일관된 답례와 실무 설명으로 우호를 전달한다."
+              }
+            ],
+            "대성공": [
+              {
+                "kind": "attitude",
+                "country": "청나라",
+                "delta": 2,
+                "reason": "기존 공문에서 일관된 답례와 실무 설명으로 우호를 전달한다."
+              }
+            ],
+            "초성공": [
+              {
+                "kind": "attitude",
+                "country": "청나라",
+                "delta": 3,
+                "reason": "기존 공문에서 일관된 답례와 실무 설명으로 우호를 전달한다."
+              }
+            ]
+          },
+          "execution_by_grade": {
+            "초실패": "choice",
+            "대실패": "choice",
+            "실패": "choice",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 104,
+            "success_name": "확인된 안부와 미정 의제 구분 실무 숙련",
+            "failure_name": "확인된 안부와 미정 의제 구분 실무 혼선"
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "여러 기존 담당자와 당사자의 일정·책임을 협의하고 실제 업무에 적용하는 개선이다."
+          },
+          "cost_profile": "무료운영",
+          "cooperation_spec": {
+            "country": "청나라",
+            "collection": "cooperations",
+            "operation": "create",
+            "record": {
+              "id": "q21-qing-consistent-courtesy",
+              "name": "공식 공문의 답례·실무 설명 구분",
+              "type": "official_correspondence",
+              "terms": "1841년 2분기 기존 공식문서 경로에서 안부·확인 내용·미정 질의를 구분한다. 새 조약·실제 사절 여행·군사 지원·신규 지출은 포함하지 않는다.",
+              "end_quarter": 21
+            },
+            "facts": {}
+          }
+        },
+        {
+          "number": 2,
+          "proposer_id": "person-26-royal-consort-hong-yejin-30",
+          "policy_id": "q21-slot-4-event-2",
+          "title": "공문 담당자의 답례·질의 구분 교습",
+          "speech": "전하, 한성의 기존 문서 담당자들이 안부와 실무 질문을 구분하는 법을 사례로 익히게 하겠사옵니다. 이미 다룬 문안을 놓고 서로 설명하고 고쳐 써 보게 하여, 새로운 인원을 두지 않고 업무를 가르치는 힘을 기르겠사옵니다.",
+          "expected_effect": "문서 실무를 전수하는 교육 수행이 개선된다.",
+          "response": {
+            "action": "한성의 기존 공문 담당자에게 문안 구분을 실습 교습한다.",
+            "burden": "담당자의 기존 업무 시간 안에서 사례를 검토한다.",
+            "observable_result": "문서 실무를 전수하는 교육 수행이 개선된다."
+          },
+          "mode": "immediate",
+          "cash_cost": "0",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 담당자·장소·물품을 활용하며 새 지출이나 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "교육",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "effect_review": {
+            "primary": "growth",
+            "direct_result": "문서 실무를 전수하는 교육 수행이 개선된다.",
+            "reason": "한성의 기존 공문 담당자에게 문안 구분을 실습 교습한다.의 직접 성과를 지정 분야의 성장으로 반영한다.",
+            "nonduplication": "기존 사업·시설·현금·다른 분야의 성과를 중복 지급하지 않는다."
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-01",
+              "score": "교육",
+              "reason": "문서 실무를 전수하는 교육 수행이 개선된다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+            }
+          ],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 130,
+            "success_name": "공문 담당자의 답례·질의 구분 교습 실무 숙련",
+            "failure_name": "공문 담당자의 답례·질의 구분 교습 실무 혼선"
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "여러 기존 담당자와 당사자의 일정·책임을 협의하고 실제 업무에 적용하는 개선이다."
+          },
+          "cost_profile": "무료운영"
+        },
+        {
+          "number": 3,
+          "proposer_id": "person-04-agriculture-commerce-minister-5",
+          "policy_id": "q21-slot-4-event-3",
+          "title": "물산 설명의 수량·품질 취급 요령",
+          "speech": "전하, 한성에서 취합하는 농산물 설명은 품질과 수량을 확인한 말로 적게 하겠사옵니다. 기존 장부와 취급 실무를 맞춰 여러 담당자가 같은 물산을 달리 설명하지 않게 하고, 그 확인 요령을 다음 물산에도 쓰게 하겠사옵니다.",
+          "expected_effect": "물산을 확인하고 설명하는 실무 기술이 정착한다.",
+          "response": {
+            "action": "한성에서 기존 물산의 수량·품질 확인과 설명 기술을 정리한다.",
+            "burden": "담당자가 현재 취급법과 장부의 기재를 대조한다.",
+            "observable_result": "물산을 확인하고 설명하는 실무 기술이 정착한다."
+          },
+          "mode": "immediate",
+          "cash_cost": "0",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 담당자·장소·물품을 활용하며 새 지출이나 별도 희생을 추가하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "기술",
+              "농림수산"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "effect_review": {
+            "primary": "growth",
+            "direct_result": "물산을 확인하고 설명하는 실무 기술이 정착한다.",
+            "reason": "한성에서 기존 물산의 수량·품질 확인과 설명 기술을 정리한다.의 직접 성과를 지정 분야의 성장으로 반영한다.",
+            "nonduplication": "기존 사업·시설·현금·다른 분야의 성과를 중복 지급하지 않는다."
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "node",
+              "node_id": "joseon-node-01",
+              "score": "기술",
+              "reason": "물산을 확인하고 설명하는 실무 기술이 정착한다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+            }
+          ],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "winner",
+            "대실패": "winner",
+            "실패": "winner",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 105,
+            "success_name": "물산 설명의 수량·품질 취급 요령 실무 숙련",
+            "failure_name": "물산 설명의 수량·품질 취급 요령 실무 혼선"
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "여러 기존 담당자와 당사자의 일정·책임을 협의하고 실제 업무에 적용하는 개선이다."
+          },
+          "cost_profile": "무료운영"
+        }
+      ],
+      "type": "policy_competition",
+      "field_ids": [
+        104,
+        130,
+        105
+      ],
+      "reporter_id": "person-03-foreign-minister-4",
+      "situation": {
+        "problem": "전하, 청과 오가는 기존 공문에서 안부의 뜻과 이미 확인한 실무 내용을 분명히 나누어 전할 필요가 있사옵니다. 서로 맡은 관원이 다른 표현을 쓰면 우호의 말이 새 약속으로 오해될 수 있사오니, 답례 문구와 아직 확인할 사안을 구분하여 일관되게 설명할 방도를 정하여 주시옵소서. 실제 사절 파견이나 새로운 약조를 먼저 정하려는 일은 아니옵니다.",
+        "context_basis": "1841년 2분기 기존 담당자·시설·왕래를 활용하는 현안. 대청 공문에 담을 우호 설명의 일관성",
+        "fact_status": "현재 논의할 운영상 문제와 요구에 한정한다. 실제 질병·사망·범죄·신설 시설·새 대외 약정을 확정하지 않는다.",
+        "stakes": "우호와 약속 범위를 함께 지키는 것",
+        "stakeholders": [
+          {
+            "actor": "조선의 기존 대청 공문 담당 관원",
+            "interest": "우호와 약속 범위를 함께 지키는 것",
+            "demand": "공문에서 확인된 내용과 미정 의제를 구분할 것",
+            "action": "기존 문안을 검토해 답례와 실무 설명을 구분할 필요를 보고한다."
+          }
+        ]
+      },
+      "situation_hash": "327247894dad448f41edcbffbe6ee40596cca1efa1fc39d12cd7b9397bd0c9aa",
+      "speech": "전하, 청과 오가는 기존 공문에서 안부의 뜻과 이미 확인한 실무 내용을 분명히 나누어 전할 필요가 있사옵니다. 서로 맡은 관원이 다른 표현을 쓰면 우호의 말이 새 약속으로 오해될 수 있사오니, 답례 문구와 아직 확인할 사안을 구분하여 일관되게 설명할 방도를 정하여 주시옵소서. 실제 사절 파견이나 새로운 약조를 먼저 정하려는 일은 아니옵니다.",
+      "stakeholder_review": [
+        {
+          "actor": "조선의 기존 대청 공문 담당 관원",
+          "interest": "우호와 약속 범위를 함께 지키는 것",
+          "demand": "공문에서 확인된 내용과 미정 의제를 구분할 것",
+          "action": "기존 문안을 검토해 답례와 실무 설명을 구분할 필요를 보고한다."
+        }
+      ]
+    }
+  ],
+  "free_action": {
+    "id": "military-service-burden-equalization",
+    "slot_id": "q21-special-military-service-burden-equalization",
+    "field_ids": [
+      108,
+      102,
+      118
+    ],
+    "reporter_id": "person-07-war-minister-8",
+    "type": "policy_competition",
+    "title": "자유행동 · 군역 부담의 불균등 해소 논의",
+    "speech": "전하, 군역의 이름은 같아도 고을과 집의 형편에 따라 실제로 지는 수고가 다르고, 몸으로 맡는 일과 대신 마련하는 몫이 서로 맞지 않는 사정부터 살펴야 하옵니다. 군영의 필요한 인원과 백성의 생업을 함께 지키려면 누가 어느 근거로 역을 맡고 면하며, 대역의 부담은 누구에게 돌아가는지 밝혀야 하옵니다. 다만 장부에 이름이 있다는 까닭만으로 실제 복무까지 인정하거나, 면역을 받은 이를 모두 잘못된 자로 단정해서는 아니 되옵니다. 기존 군역 장부와 군영의 복무 내역, 고을의 징발과 백성의 소명을 함께 살펴 차이를 확인하고, 생업과 방비를 해치지 않으면서 부담을 고르게 나눌 방도를 의논하고자 하옵니다. 무엇을 조사하고 어떤 범위부터 고칠지 전하의 뜻을 청하옵니다.",
+    "type_reason": "사용자 요청에 따른 군역 부담 불균등의 원인 확인과 제도 개선 논의다. 실제 집행을 저지하는 상대나 범죄를 사전 확정하지 않고 정책경쟁형 자유행동으로 공개한다. 실행안·범위·기간·비용·효과는 역할극에서 정한다.",
+    "stakeholder_review": [
+      {
+        "actor": "군부와 각 군영 담당자",
+        "interest": "필요 병력과 복무의 연속성",
+        "demand": "실제 복무와 대역의 부담을 확인하면서 방비 공백을 막을 것",
+        "action": "군역 부담의 확인 범위와 개선 방안을 논의한다."
+      },
+      {
+        "actor": "고을의 군역 담당자와 역을 지는 가구",
+        "interest": "납득할 부담과 생업 유지",
+        "demand": "부과·면역 근거와 실제 부담을 확인하고 소명할 길을 마련할 것",
+        "action": "군역 장부와 실제 부과의 차이를 설명할 기회를 요청한다."
+      }
+    ],
+    "choices": []
+  }
+}
