@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 522,
+  "revision": 523,
   "quarter_index": 18,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -4576,7 +4576,17 @@
             "초성공": "전하, 업무분장과 미결 조정 절차의 정착 결과를 아뢰옵니다."
           },
           "completion_dc": 0,
-          "completion_requirement": 0.8472978603872037
+          "completion_requirement": 0.8472978603872037,
+          "completion_capacity": {
+            "country": "조선",
+            "field_id": 102,
+            "field_name": "내무행정",
+            "modifier": 1,
+            "category": "institution",
+            "name": "업무분장·미결 조정제 정착",
+            "basis": "총리의 한시적 업무배분과 소관 대신의 직접 상신·독립 감사를 갖춘 제도 정착",
+            "authorization": "자동 추가되게 해줘."
+          }
         },
         "effect_selection_version": 1,
         "economy_multiplier": "1.00",
@@ -16482,6 +16492,11 @@
       "id": "resolve:q18-slot-4-event",
       "quarter": 18,
       "revision": 522
+    },
+    {
+      "id": "amend-interior-completion-capacity",
+      "quarter": 18,
+      "revision": 523
     }
   ],
   "settlements": [],
@@ -33944,5 +33959,14 @@
     "q18-slot-2-event",
     "q18-slot-3-event",
     "q18-slot-4-event"
+  ],
+  "project_amendments": [
+    {
+      "project_id": "interior-administration-positive-foundation:project",
+      "quarter": 18,
+      "player_text": "자동 추가되게 해줘.",
+      "change": "완료 시 내무행정 제도 보정 +1, 보완 자동 완료 포함·1회",
+      "preserved": "기존 착수·난수·기간·완료 역량·성장 보상"
+    }
   ]
 }

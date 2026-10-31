@@ -667,6 +667,8 @@ def validate_choice(s,c,event):
     for t in checked:target(s,t)
     if c['mode']=='project':
         spec=c['project_spec']
+        if 'completion_capacity' in spec:
+            validate_completion_capacity(spec['completion_capacity'])
         if 'facility_capacity' in spec:
             item=spec['facility_capacity']
             require(item['field_id'] not in LINKS.AVIATION_FIELDS or s['aviation_introduced'],'도입 전 항공 시설 역량 금지')
@@ -1391,8 +1393,38 @@ def register_public_facility(s,project):
     FINANCE.FACILITY.validate_registry(registry)
 
 
+def validate_completion_capacity(item):
+    require(item.get('country')=='조선' and item.get('field_id') in LINKS.ALL_FIELDS,
+            '완료 역량 국가·분야 오류')
+    require(item.get('field_name')==LINKS.ALL_FIELDS[item['field_id']]['name'] and
+            type(item.get('modifier')) is int and item['modifier']==1,
+            '완료 제도 역량은 지정 분야 +1만 허용')
+    require(item.get('category')=='institution' and text(item.get('name')) and
+            text(item.get('basis')) and text(item.get('authorization')),
+            '완료 제도 역량은 이름·실제 제도 근거·명시 승인 필요')
+
+
+def activate_completion_capacity(s, project_id, changes):
+    project=s['projects'][project_id]
+    item=project['choice']['project_spec'].get('completion_capacity')
+    if item is None or project['status']!='completed':return
+    validate_completion_capacity(item)
+    ident=project_id+':completion-capacity'
+    if any(m['id']==ident for m in s['modifiers']):return
+    s['modifiers'].append(dict(id=ident, country=item['country'],
+        field_id=item['field_id'], field_name=item['field_name'],
+        name=item['name'], modifier=item['modifier'], sign='positive',
+        kind='institution', category='institution', category_basis=item['basis'],
+        scope=item['field_name']+' 분야 전체', condition=None,
+        no_double_counting='동일 사업 완료시 1회·초등급 경험과 별개',
+        status='실제 제도 정착 완료', source=project_id))
+    changes.append(dict(label='완료 제도 보정치 등록',name=item['name'],
+        field_id=item['field_id'],field_name=item['field_name'],modifier=item['modifier']))
+
+
 def activate_facility_modifiers(s, project_id, changes):
     project=s['projects'][project_id]
+    activate_completion_capacity(s, project_id, changes)
     for reservation in s.get('facility_modifier_reservations',[]):
         if reservation['project_id']!=project_id or reservation['status']!='pending':continue
         if project['status']=='failed':
