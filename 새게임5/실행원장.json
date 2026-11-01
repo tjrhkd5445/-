@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 769,
+  "revision": 773,
   "quarter_index": 24,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "127.382418072120",
         "외교": "177.72765787733875000000000000",
         "공군": "0",
-        "왕권": "267.7124475449910220535432907405645643644"
+        "왕권": "270.3895720204409322740787236479702100080"
       }
     },
     "일본": {
@@ -1334,9 +1334,9 @@
     "러시아": 60
   },
   "factions": {
-    "왕권파": "61",
+    "왕권파": "63",
     "안동김씨파": "21",
-    "풍양조씨파": "18"
+    "풍양조씨파": "16"
   },
   "people": {
     "person-00-prime-minister-1": {
@@ -1401,7 +1401,7 @@
       "identity_source": "이전게임보관자료/outputs/현재 사용 폴더/판정기준.json:portraits",
       "historical_identity": "사용자 지정 재사용 가상 인물. 실제1836년 실존 관료가 아님.",
       "role": "국내 인물",
-      "faction": "풍양조씨파",
+      "faction": "왕권파",
       "support_base": "사행·중앙 문신",
       "faction_reason": "대청 사행·외교 문서·중앙 의례 인맥과 연결",
       "faction_assignment_status": "지지 기반에 따른 검토용 추정",
@@ -14003,6 +14003,681 @@
         ]
       },
       "disclosure_hash": "0c5680cd8242d6d751b87d8474d017744734fc67588de78608085f3ab746a6f6"
+    },
+    "foreign-minister-royalist-defection": {
+      "id": "foreign-minister-royalist-defection",
+      "slot_id": "q24-special-foreign-minister-royalist-defection",
+      "title": "자유행동 · 외무대신의 왕권파 전향 — 실제대항·풍양조씨파",
+      "reporter_id": "person-00-prime-minister-1",
+      "field_ids": [
+        101,
+        104,
+        109
+      ],
+      "type": "actual_opposition",
+      "type_reason": "사용자가 실제대항·풍양조씨파를 지정하였다. 당내 협조 약속과 외무 협업 조정안 제출의 보류를 당면 상대 행동으로 구체화한다.",
+      "speech": "전하, 윤태희 외무대신이 왕권파로 옮길 뜻을 밝혔사오나, 풍양조씨파에서는 기존 외무 관원의 실무 참여와 협상 의견을 낼 길, 미결 업무의 인계를 분명히 하자고 요구하고 있사옵니다. 그 방안에 합의하기 전에는 전향에 따른 외무 협업의 공동 조정안과 당내 협조 약속을 승인하지 않겠다는 입장이옵니다. 제가 그대들과 조정할 조건을 의논하겠사오니, 외무 창구의 일관성과 대신의 뜻을 함께 지킬 방도를 내려 주시옵소서. 기존 외무 업무와 조약의 집행은 계속되며 전향이 이미 이루어진 것은 아니옵니다.",
+      "stakeholder_review": [
+        {
+          "actor": "풍양조씨파",
+          "interest": "기존 외무 관원의 실무 참여와 조약 집행 과정의 의견 제기 경로",
+          "demand": "전향 뒤에도 기존 관원의 참여·협상 의견·미결 업무 인계가 보장되는 정치적 조정안을 명확히 할 것",
+          "action": "참여·인계 방안이 합의될 때까지 전향에 따른 외무 협업의 공동 조정안 제출과 당내 협조 약속 승인을 보류한다."
+        }
+      ],
+      "opponent": {
+        "name": "풍양조씨파",
+        "action": "참여·인계 방안이 합의될 때까지 전향에 따른 외무 협업의 공동 조정안 제출과 당내 협조 약속 승인을 보류한다.",
+        "failure_effect": "전향에 따른 정치적 조정과 당내 협조 합의가 성립하지 않는다. 기존 소속·업무·조약은 유지하며 파직·범죄·업무 중단을 자동 발생시키지 않는다.",
+        "faction": "풍양조씨파",
+        "faction_basis_reason": "사용자가 대항 상대를 풍양조씨파로 지정했고 기존 외무 관원의 참여·전향 후 협업이 쟁점이다.",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "행정",
+            "외교"
+          ],
+          "attitude_countries": [],
+          "modifier_reviews": []
+        },
+        "capacity_field_ids": [
+          101,
+          104
+        ],
+        "requirement": {
+          "difficulty": "보통",
+          "reason": "당내 조정안·협조 약속의 승인 여부를 정할 수 있으나 왕의 인사권이나 기존 외무 집행을 정지할 권한은 부여하지 않는다."
+        },
+        "bonus_text": "조선 행정·외교 기반과 풍양조씨파의 정치 지원. 구체 실행안의 비용·역량·효과는 역할극 후 확정.",
+        "workload_reference": {
+          "version": "era-workload-v1",
+          "quarter": 24,
+          "node_id": null,
+          "fields": {
+            "행정": {
+              "initial": "390",
+              "trend_field": "행정",
+              "growth_multiplier": "3.919246031746031746031746031746031746032",
+              "value": "423.3082753353767676079038373645955397777"
+            },
+            "외교": {
+              "initial": "160",
+              "trend_field": "외교",
+              "growth_multiplier": "5.657142857142857142857142857142857142855",
+              "value": "177.5316589665597141771521156224595240726"
+            }
+          },
+          "base": "274.1361347479800394821769497297218789911"
+        },
+        "requirement_value": 0,
+        "relative_power": {
+          "base": 276.6056935652352,
+          "national_scores": {
+            "행정": 430.49410894453945,
+            "외교": 177.72765787733874
+          },
+          "expert": 0.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -1.4988616541002844,
+          "development_log2": 0.012938345899715653,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "외교"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "외교": 160.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "외교": 160.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        }
+      },
+      "free_action": true,
+      "free_action_version": 2,
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-27-audit-chief-choi-eunjae-12",
+          "policy_id": "foreign-minister-royalist-defection-1",
+          "title": "외무대신의 왕권파 전향을 추진한다",
+          "speech": "전하, 외무대신의 뜻에 따라 왕권파 전향을 추진하겠사옵니다. 외무의 실무와 인선은 외무대신이 맡고 소속만으로 기존 관원을 배제하지 않되, 그 원칙과 업무 인계 방식을 담당 관원에게 가르쳐 협업을 잇겠사옵니다.",
+          "expected_effect": "성공 시 외무대신 왕권파 전향. 정치 영향력 확대 이전. 별도 국정 성장 없음.",
+          "effect_review": {
+            "primary": "political_influence",
+            "direct_result": "고위 외무 인사의 왕권파 영입과 정치적 지지 기반 이동",
+            "reason": "전향으로 외무대신의 정치적 협력 기반이 이동한다.",
+            "nonduplication": "기본 파벌 이전을 두 배로 대체하며 별도 성장·현금 보상을 지급하지 않는다.",
+            "version": 1
+          },
+          "response": {
+            "action": "외무대신 영입과 외무 협업·인계 원칙의 교육",
+            "burden": "기존 관원의 정치 조정 및 교육 시간",
+            "observable_result": "전향 성립과 협업·인계 원칙 전달"
+          },
+          "mode": "immediate",
+          "cash_cost": "0.00",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 인력의 정치 조정·교육 업무이며 추가희생 없음",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "외교"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "policy_id": "foreign-minister-royalist-defection-1",
+            "capacity_reviews": [
+              {
+                "field_id": 7,
+                "request_id": "foreign-minister-royalist-defection-education",
+                "applies": true,
+                "reason": "전향 이후 협업·인계 방침을 기존 외무 담당 관원에게 교육한다."
+              }
+            ]
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "풍양조씨파의 전향 반대와 외무 참여·인사 권한 문제를 조정한다."
+          },
+          "growth_targets": [],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "none",
+            "대실패": "none",
+            "실패": "none",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 101,
+            "success_name": "외무 전향 정치조정 경험",
+            "failure_name": "외무 전향 정치조정 혼선"
+          },
+          "total_terms_version": 1,
+          "effect_selection_version": 1,
+          "economy_multiplier": "1.00",
+          "base_cash_cost": "0",
+          "task_reward": {
+            "version": 3,
+            "difficulty": "보통",
+            "multiplier": "1"
+          },
+          "workload_reference": {
+            "version": "era-workload-v1",
+            "quarter": 24,
+            "node_id": null,
+            "fields": {
+              "행정": {
+                "initial": "390",
+                "trend_field": "행정",
+                "growth_multiplier": "3.919246031746031746031746031746031746032",
+                "value": "423.3082753353767676079038373645955397777"
+              },
+              "외교": {
+                "initial": "160",
+                "trend_field": "외교",
+                "growth_multiplier": "5.657142857142857142857142857142857142855",
+                "value": "177.5316589665597141771521156224595240726"
+              }
+            },
+            "base": "274.1361347479800394821769497297218789911"
+          },
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "대성공",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "초성공",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              }
+            ],
+            "burden_reason": "기존 인력의 정치 조정·교육 업무이며 추가희생 없음 · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": []
+          },
+          "requirement_value": 0.4054651081081644,
+          "relative_power": {
+            "base": 276.6056935652352,
+            "national_scores": {
+              "행정": 430.49410894453945,
+              "외교": 177.72765787733874
+            },
+            "expert": 2.0,
+            "political": 4.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": 0.8043383458997156,
+            "development_log2": 0.012938345899715653,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "행정",
+                "외교"
+              ],
+              "initial_scores": {
+                "행정": 390.0,
+                "외교": 160.0
+              },
+              "initial_national_scores": {
+                "행정": 390.0,
+                "외교": 160.0
+              },
+              "national_bonus": 6,
+              "log2_relative": 0.0
+            }
+          },
+          "relative_forecast": {
+            "version": "integrated-v2",
+            "advantage": 1.8032372554621512,
+            "distribution_kind": "opposed",
+            "ours": {
+              "base": 276.6056935652352,
+              "national_scores": {
+                "행정": 430.49410894453945,
+                "외교": 177.72765787733874
+              },
+              "expert": 2.0,
+              "political": 4.0,
+              "royal": 0.0,
+              "budget": 0.0,
+              "advantage": 0.8043383458997156,
+              "development_log2": 0.012938345899715653,
+              "initial_anchor": {
+                "quarter": 0,
+                "country": "조선",
+                "node_id": null,
+                "fields": [
+                  "행정",
+                  "외교"
+                ],
+                "initial_scores": {
+                  "행정": 390.0,
+                  "외교": 160.0
+                },
+                "initial_national_scores": {
+                  "행정": 390.0,
+                  "외교": 160.0
+                },
+                "national_bonus": 6,
+                "log2_relative": 0.0
+              }
+            },
+            "opponent": {
+              "base": 276.6056935652352,
+              "national_scores": {
+                "행정": 430.49410894453945,
+                "외교": 177.72765787733874
+              },
+              "expert": 0.0,
+              "political": 1.0,
+              "royal": 0.0,
+              "budget": 0.0,
+              "advantage": -1.4988616541002844,
+              "development_log2": 0.012938345899715653,
+              "initial_anchor": {
+                "quarter": 0,
+                "country": "조선",
+                "node_id": null,
+                "fields": [
+                  "행정",
+                  "외교"
+                ],
+                "initial_scores": {
+                  "행정": 390.0,
+                  "외교": 160.0
+                },
+                "initial_national_scores": {
+                  "행정": 390.0,
+                  "외교": 160.0
+                },
+                "national_bonus": 6,
+                "log2_relative": 0.0
+              }
+            },
+            "requirement": 0,
+            "probabilities": {
+              "초실패": 0,
+              "대실패": 0.0265829810537052,
+              "실패": 0.11487447158055779,
+              "성공": 0.2931659621074104,
+              "대성공": 0.3434170189462948,
+              "초성공": 0.22195956631203184
+            }
+          }
+        }
+      ],
+      "difficulty": "보통",
+      "result_speech": {
+        "초실패": "외무대신의 전향을 둘러싼 정치 조정 결과를 아뢰옵니다.",
+        "대실패": "외무대신의 전향을 둘러싼 정치 조정 결과를 아뢰옵니다.",
+        "실패": "외무대신의 전향을 둘러싼 정치 조정 결과를 아뢰옵니다.",
+        "성공": "외무대신의 전향을 둘러싼 정치 조정 결과를 아뢰옵니다.",
+        "대성공": "외무대신의 전향을 둘러싼 정치 조정 결과를 아뢰옵니다.",
+        "초성공": "외무대신의 전향을 둘러싼 정치 조정 결과를 아뢰옵니다."
+      },
+      "situation": {
+        "problem": "전하, 윤태희 외무대신이 왕권파로 옮길 뜻을 밝혔사오나, 풍양조씨파에서는 기존 외무 관원의 실무 참여와 협상 의견을 낼 길, 미결 업무의 인계를 분명히 하자고 요구하고 있사옵니다. 그 방안에 합의하기 전에는 전향에 따른 외무 협업의 공동 조정안과 당내 협조 약속을 승인하지 않겠다는 입장이옵니다. 제가 그대들과 조정할 조건을 의논하겠사오니, 외무 창구의 일관성과 대신의 뜻을 함께 지킬 방도를 내려 주시옵소서. 기존 외무 업무와 조약의 집행은 계속되며 전향이 이미 이루어진 것은 아니옵니다.",
+        "context_basis": "이번 턴 공개 자유행동 및 사용자 역할극",
+        "fact_status": "전향은 미성립이며 풍양조씨파 실제대항 유지",
+        "stakes": "외무대신 전향과 정치 영향력 이동",
+        "stakeholders": [
+          {
+            "actor": "풍양조씨파",
+            "interest": "기존 외무 관원의 실무 참여와 조약 집행 과정의 의견 제기 경로",
+            "demand": "전향 뒤에도 기존 관원의 참여·협상 의견·미결 업무 인계가 보장되는 정치적 조정안을 명확히 할 것",
+            "action": "참여·인계 방안이 합의될 때까지 전향에 따른 외무 협업의 공동 조정안 제출과 당내 협조 약속 승인을 보류한다."
+          }
+        ]
+      },
+      "situation_hash": "c191c935ec9502d32abc4fbff749930a2282d2ec2854c95a15fb17caecdad077",
+      "free_action_origin": {
+        "type": "actual_opposition",
+        "opponent": {
+          "name": "풍양조씨파",
+          "action": "참여·인계 방안이 합의될 때까지 전향에 따른 외무 협업의 공동 조정안 제출과 당내 협조 약속 승인을 보류한다.",
+          "failure_effect": "전향에 따른 정치적 조정과 당내 협조 합의가 성립하지 않는다. 기존 소속·업무·조약은 유지하며 파직·범죄·업무 중단을 자동 발생시키지 않는다.",
+          "faction": "풍양조씨파",
+          "faction_basis_reason": "사용자가 대항 상대를 풍양조씨파로 지정했고 기존 외무 관원의 참여·전향 후 협업이 쟁점이다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "외교"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "capacity_field_ids": [
+            101,
+            104
+          ],
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "당내 조정안·협조 약속의 승인 여부를 정할 수 있으나 왕의 인사권이나 기존 외무 집행을 정지할 권한은 부여하지 않는다."
+          },
+          "bonus_text": "조선 행정·외교 기반과 풍양조씨파의 정치 지원. 구체 실행안의 비용·역량·효과는 역할극 후 확정."
+        },
+        "opponent_bonus": {
+          "parts": {
+            "조선 행정": 5,
+            "조선 외교": 2,
+            "풍양조씨파": 1
+          },
+          "excluded": [],
+          "total": 8,
+          "source_field_id": null,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "applied_capacity_field_ids": []
+        }
+      },
+      "effect_selection_version": 1,
+      "quarter": 24,
+      "status": "resolved",
+      "type_validation_version": 2,
+      "dialogue_validation_version": 1,
+      "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "조선 행정": 5,
+            "조선 외교": 2,
+            "왕권파": 4,
+            "국무·정치조정 역량": 0,
+            "교육·인력양성 역량": 2
+          },
+          "excluded": [],
+          "total": 13,
+          "source_field_id": 101,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "applied_capacity_field_ids": [
+            7,
+            101
+          ]
+        }
+      },
+      "completion_bonuses": {},
+      "automatic_faction_transfer": true,
+      "opponent_bonus": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 외교": 2,
+          "풍양조씨파": 1,
+          "국무·정치조정 역량": 0,
+          "외교총괄 역량": 0
+        },
+        "excluded": [],
+        "total": 8,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "relative_rule": {
+        "version": "integrated-v2",
+        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+        "draw_sides": 9007199254740992,
+        "national_floor": 1,
+        "anchor_quarter": 0,
+        "national_reference": 7,
+        "support_reference": 3,
+        "support_knee": 5,
+        "coefficients": {
+          "initial_national": 0.5638,
+          "relative_development": 1.0,
+          "expert": 0.4406,
+          "support": 0.474,
+          "royal": 0.4345,
+          "budget": 0.553,
+          "nonopposed_intercept": 0.4935,
+          "opposed_contrast": 0.6958,
+          "opposed_difficulty": 0.7268,
+          "opposed_tie": 0.20067069546215124,
+          "roleplay": 0.5077,
+          "completion_expert": 0.2,
+          "agreed_start_royal": 0.2
+        },
+        "difficulty": {
+          "매우쉬움": {
+            "nonopposed": -1.3862943611198906,
+            "opposed": -0.7,
+            "completion": -0.8472978603872037,
+            "reward": "0.60"
+          },
+          "쉬움": {
+            "nonopposed": -0.4054651081081644,
+            "opposed": -0.35,
+            "completion": -0.4054651081081644,
+            "reward": "0.80"
+          },
+          "보통": {
+            "nonopposed": 0.4054651081081644,
+            "opposed": 0,
+            "completion": 0,
+            "reward": "1.00"
+          },
+          "다소어려움": {
+            "nonopposed": 0.8472978603872037,
+            "opposed": 0.35,
+            "completion": 0.4054651081081644,
+            "reward": "1.15"
+          },
+          "어려움": {
+            "nonopposed": 1.3862943611198906,
+            "opposed": 0.7,
+            "completion": 0.8472978603872037,
+            "reward": "1.30"
+          },
+          "매우어려움": {
+            "nonopposed": 2.1972245773362196,
+            "opposed": 1.05,
+            "completion": 1.3862943611198906,
+            "reward": "1.50"
+          },
+          "극한": {
+            "nonopposed": 2.9444389791664403,
+            "opposed": 1.4,
+            "completion": 2.1972245773362196,
+            "reward": "1.75"
+          }
+        },
+        "calibration": {
+          "historical_cases": 63,
+          "success_mae_pp": 2.77581,
+          "success_max_error_pp": 5.20336,
+          "held_out": false
+        },
+        "completion_conditions": false
+      },
+      "relative_node_id": null,
+      "workload_rule": {
+        "version": "era-workload-v1",
+        "activation_quarter": 17,
+        "baseline_year": 1836,
+        "comparison_year": 1936,
+        "quarter_count": 400,
+        "task_normalizer": 30,
+        "minimum_duration": 1,
+        "duration_rounding": "ceiling",
+        "royal_trend_field": "행정",
+        "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+        "after_1936": "deferred-block-new-publication",
+        "median_growth_multipliers": {
+          "교육": "5.539545454545454545454545454545454545455",
+          "교통·통신": "4.218149825540125771072653289743359027424",
+          "기술": "4.634979480164158686730506155950752393981",
+          "농림수산": "2.559202637889688249400479616306954436450",
+          "민심": "4.278301886792452830188679245283018867924",
+          "보건": "7.09883720930232558139534883720930232558",
+          "산업": "5.962459016393442622950819672131147540985",
+          "상업": "3.813293650793650793650793650793650793651",
+          "재정": "3.770696548435608700436489014415141400432",
+          "행정": "3.919246031746031746031746031746031746032",
+          "외교": "5.657142857142857142857142857142857142855",
+          "육군": "5.22727272727272727272727272727272727273",
+          "해군": "5.535714285714285714285714285714285714285"
+        },
+        "comparison_countries": {
+          "교육": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "교통·통신": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "기술": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "농림수산": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "민심": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "보건": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "산업": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "상업": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "재정": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "행정": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "외교": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ],
+          "육군": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ],
+          "해군": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ]
+        },
+        "reference_sources": [
+          "1836거점추정.json",
+          "1836외교군종추정.json",
+          "1836왕권외교추정.json",
+          "외국성장률.json",
+          "외국중앙성장률.json"
+        ]
+      },
+      "disclosure_hash": "12971539bc856dbecf0471b5b899f4ac09f7a27058d5450f353ce096786c4cbe"
     }
   },
   "schedule": [
@@ -15071,6 +15746,12 @@
           "reason": "기존 작업자의 직무 교육과 숙련 전수 개선의 직접 성과 분야"
         }
       ]
+    },
+    {
+      "event_id": "foreign-minister-royalist-defection",
+      "quarter": 24,
+      "stage": "immediate",
+      "targets": []
     }
   ],
   "draws": {
@@ -15183,6 +15864,14 @@
       "value": 4162728736205773
     },
     "q24-slot-4-event:faction": {
+      "sides": 1,
+      "value": 1
+    },
+    "foreign-minister-royalist-defection:relative": {
+      "sides": 9007199254740992,
+      "value": 2058192777015878
+    },
+    "foreign-minister-royalist-defection:faction": {
       "sides": 1,
       "value": 1
     }
@@ -15332,6 +16021,26 @@
       "id": "resolve:q24-slot-4-event",
       "quarter": 24,
       "revision": 769
+    },
+    {
+      "id": "player-capacity-request:foreign-minister-royalist-defection-education",
+      "quarter": 24,
+      "revision": 770
+    },
+    {
+      "id": "publish:foreign-minister-royalist-defection",
+      "quarter": 24,
+      "revision": 771
+    },
+    {
+      "id": "resolve:foreign-minister-royalist-defection",
+      "quarter": 24,
+      "revision": 772
+    },
+    {
+      "id": "apply-defection:foreign-minister-royalist-defection",
+      "quarter": 24,
+      "revision": 773
     }
   ],
   "settlements": [
@@ -23781,6 +24490,181 @@
         "z": 3.3210428706571316,
         "grade": "성공"
       }
+    },
+    {
+      "id": "foreign-minister-royalist-defection",
+      "kind": "event",
+      "quarter": 24,
+      "reporter_id": "person-00-prime-minister-1",
+      "title": "자유행동 · 외무대신의 왕권파 전향 — 실제대항·풍양조씨파",
+      "speech": "외무대신의 전향을 둘러싼 정치 조정 결과를 아뢰옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "성공",
+      "player_die": 2058192777015878,
+      "player_bonus": 13,
+      "player_final": 0.9352123904007654,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": null,
+        "bonus": 8,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": null,
+          "bonus": 8,
+          "final": null
+        }
+      ],
+      "opponent_name": "풍양조씨파",
+      "margin": 0.9352123904007654,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 외교": 2,
+          "왕권파": 4,
+          "국무·정치조정 역량": 0,
+          "교육·인력양성 역량": 2
+        },
+        "excluded": [],
+        "total": 13,
+        "source_field_id": 101,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          7,
+          101
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 외교": 2,
+          "풍양조씨파": 1,
+          "국무·정치조정 역량": 0,
+          "외교총괄 역량": 0
+        },
+        "excluded": [],
+        "total": 8,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "-0.61298150569408572234573945857732421041",
+      "cash_after": "-0.61298150569408572234573945857732421041",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "파벌 이전",
+          "from": "풍양조씨파",
+          "to": "왕권파",
+          "amount": "2",
+          "faction_before": {
+            "풍양조씨파": "18",
+            "왕권파": "61"
+          },
+          "faction_after": {
+            "풍양조씨파": "16",
+            "왕권파": "63"
+          }
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "267.7124475449910220535432907405645643644",
+          "after": "270.3895720204409322740787236479702100080"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.8032372554621512,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 276.6056935652352,
+          "national_scores": {
+            "행정": 430.49410894453945,
+            "외교": 177.72765787733874
+          },
+          "expert": 2.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.8043383458997156,
+          "development_log2": 0.012938345899715653,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "외교"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "외교": 160.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "외교": 160.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 276.6056935652352,
+          "national_scores": {
+            "행정": 430.49410894453945,
+            "외교": 177.72765787733874
+          },
+          "expert": 0.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -1.4988616541002844,
+          "development_log2": 0.012938345899715653,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "외교"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "외교": 160.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "외교": 160.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.0265829810537052,
+          "실패": 0.11487447158055779,
+          "성공": 0.2931659621074104,
+          "대성공": 0.3434170189462948,
+          "초성공": 0.22195956631203184
+        },
+        "draw": 2058192777015878,
+        "sides": 9007199254740992,
+        "z": 0.9352123904007654,
+        "grade": "성공"
+      }
     }
   ],
   "quarter_opening": {
@@ -26625,6 +27509,14 @@
       "field_id": 118,
       "player_text": "중2: 1 교육·인력양성 주민협의",
       "quarter": 24
+    },
+    {
+      "id": "foreign-minister-royalist-defection-education",
+      "policy_id": "foreign-minister-royalist-defection-1",
+      "country": "조선",
+      "field_id": 7,
+      "player_text": "교육·인력양성역량 보정. 판정해줘.",
+      "quarter": 24
     }
   ],
   "opportunity_counts": {
@@ -28162,105 +29054,7 @@
       "quarter": 6
     }
   ],
-  "event_drafts": [
-    {
-      "id": "foreign-minister-royalist-defection",
-      "slot_id": "q24-special-foreign-minister-royalist-defection",
-      "title": "자유행동 · 외무대신의 왕권파 전향 — 실제대항·풍양조씨파",
-      "reporter_id": "person-00-prime-minister-1",
-      "field_ids": [
-        101,
-        104,
-        109
-      ],
-      "type": "actual_opposition",
-      "type_reason": "사용자가 실제대항·풍양조씨파를 지정하였다. 당내 협조 약속과 외무 협업 조정안 제출의 보류를 당면 상대 행동으로 구체화한다.",
-      "speech": "전하, 윤태희 외무대신이 왕권파로 옮길 뜻을 밝혔사오나, 풍양조씨파에서는 기존 외무 관원의 실무 참여와 협상 의견을 낼 길, 미결 업무의 인계를 분명히 하자고 요구하고 있사옵니다. 그 방안에 합의하기 전에는 전향에 따른 외무 협업의 공동 조정안과 당내 협조 약속을 승인하지 않겠다는 입장이옵니다. 제가 그대들과 조정할 조건을 의논하겠사오니, 외무 창구의 일관성과 대신의 뜻을 함께 지킬 방도를 내려 주시옵소서. 기존 외무 업무와 조약의 집행은 계속되며 전향이 이미 이루어진 것은 아니옵니다.",
-      "stakeholder_review": [
-        {
-          "actor": "풍양조씨파",
-          "interest": "기존 외무 관원의 실무 참여와 조약 집행 과정의 의견 제기 경로",
-          "demand": "전향 뒤에도 기존 관원의 참여·협상 의견·미결 업무 인계가 보장되는 정치적 조정안을 명확히 할 것",
-          "action": "참여·인계 방안이 합의될 때까지 전향에 따른 외무 협업의 공동 조정안 제출과 당내 협조 약속 승인을 보류한다."
-        }
-      ],
-      "opponent": {
-        "name": "풍양조씨파",
-        "action": "참여·인계 방안이 합의될 때까지 전향에 따른 외무 협업의 공동 조정안 제출과 당내 협조 약속 승인을 보류한다.",
-        "failure_effect": "전향에 따른 정치적 조정과 당내 협조 합의가 성립하지 않는다. 기존 소속·업무·조약은 유지하며 파직·범죄·업무 중단을 자동 발생시키지 않는다.",
-        "faction": "풍양조씨파",
-        "faction_basis_reason": "사용자가 대항 상대를 풍양조씨파로 지정했고 기존 외무 관원의 참여·전향 후 협업이 쟁점이다.",
-        "basis": {
-          "country": "조선",
-          "fields": [
-            "행정",
-            "외교"
-          ],
-          "attitude_countries": [],
-          "modifier_reviews": []
-        },
-        "capacity_field_ids": [
-          101,
-          104
-        ],
-        "requirement": {
-          "difficulty": "보통",
-          "reason": "당내 조정안·협조 약속의 승인 여부를 정할 수 있으나 왕의 인사권이나 기존 외무 집행을 정지할 권한은 부여하지 않는다."
-        },
-        "bonus_text": "조선 행정·외교 기반과 풍양조씨파의 정치 지원. 구체 실행안의 비용·역량·효과는 역할극 후 확정."
-      },
-      "choices": [],
-      "quarter": 24,
-      "free_action": true,
-      "free_action_version": 2,
-      "status": "awaiting_player_free_action",
-      "free_action_origin": {
-        "type": "actual_opposition",
-        "opponent": {
-          "name": "풍양조씨파",
-          "action": "참여·인계 방안이 합의될 때까지 전향에 따른 외무 협업의 공동 조정안 제출과 당내 협조 약속 승인을 보류한다.",
-          "failure_effect": "전향에 따른 정치적 조정과 당내 협조 합의가 성립하지 않는다. 기존 소속·업무·조약은 유지하며 파직·범죄·업무 중단을 자동 발생시키지 않는다.",
-          "faction": "풍양조씨파",
-          "faction_basis_reason": "사용자가 대항 상대를 풍양조씨파로 지정했고 기존 외무 관원의 참여·전향 후 협업이 쟁점이다.",
-          "basis": {
-            "country": "조선",
-            "fields": [
-              "행정",
-              "외교"
-            ],
-            "attitude_countries": [],
-            "modifier_reviews": []
-          },
-          "capacity_field_ids": [
-            101,
-            104
-          ],
-          "requirement": {
-            "difficulty": "보통",
-            "reason": "당내 조정안·협조 약속의 승인 여부를 정할 수 있으나 왕의 인사권이나 기존 외무 집행을 정지할 권한은 부여하지 않는다."
-          },
-          "bonus_text": "조선 행정·외교 기반과 풍양조씨파의 정치 지원. 구체 실행안의 비용·역량·효과는 역할극 후 확정."
-        },
-        "opponent_bonus": {
-          "parts": {
-            "조선 행정": 5,
-            "조선 외교": 2,
-            "풍양조씨파": 1
-          },
-          "excluded": [],
-          "total": 8,
-          "source_field_id": null,
-          "automatic_modifier_ids": [],
-          "applied_modifier_ids": [],
-          "applied_capacity_field_ids": []
-        }
-      },
-      "player_hold": {
-        "quarter": 24,
-        "player_text": "자유행동사건은 잠시 보류. 판정해줘"
-      }
-    }
-  ],
+  "event_drafts": [],
   "project_types_version": 1,
   "public_facilities": {
     "facility:한성대공방": {
@@ -42941,5 +43735,15 @@
     "q24-slot-2-event",
     "q24-slot-3-event",
     "q24-slot-4-event"
+  ],
+  "person_faction_changes": [
+    {
+      "event_id": "foreign-minister-royalist-defection",
+      "person_id": "person-03-foreign-minister-4",
+      "before": "풍양조씨파",
+      "after": "왕권파",
+      "quarter": 24,
+      "basis": "사용자 확정 전향안의 실제대항 성공"
+    }
   ]
 }
