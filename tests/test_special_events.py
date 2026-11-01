@@ -27,3 +27,12 @@ class SpecialEventTests(unittest.TestCase):
         with self.assertRaises(ValueError):s.reserve(state,r)
         r=self.request();r['field_ids']=[16,21,31]
         with self.assertRaises(ValueError):s.reserve(state,r)
+
+    def test_central_free_action_preserves_explicit_type_and_opponent(self):
+        state=self.state();r=self.request();r.update(node_id=None,free_action=True,requested_type='actual_opposition',requested_opponent={'name':'풍양조씨파','faction':'풍양조씨파'},context_summary='다음 분기 총리와 전향 협의')
+        s.reserve(state,r);self.assertNotIn('schedule',state)
+        state['quarter_index']=1;slots=[];s.attach_slots(state,slots)
+        self.assertIsNone(slots[0]['node_id'])
+        self.assertTrue(slots[0]['free_action'])
+        self.assertEqual(slots[0]['requested_type'],'actual_opposition')
+        self.assertEqual(slots[0]['requested_opponent']['faction'],'풍양조씨파')

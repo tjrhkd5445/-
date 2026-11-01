@@ -7,7 +7,7 @@ def reserve(state,request):
     if any(k not in request for k in required):raise ValueError('특별사건 예약 항목 누락')
     if type(request['quarter']) is not int or request['quarter']<=state['quarter_index']:
         raise ValueError('특별사건은 미래 분기로 예약')
-    if request['node_id'] not in state['countries']['조선']['nodes']:raise ValueError('특별사건 거점 미등록')
+    if request['node_id'] is not None and request['node_id'] not in state['countries']['조선']['nodes']:raise ValueError('특별사건 거점 미등록')
     if not request['player_text'].strip() or not request['title'].strip():raise ValueError('실제 플레이어 요청과 제목 필요')
     ids=request['field_ids']
     if len(ids)!=3 or len(set(ids))!=3 or any(type(i) is not int or not (1<=i<=32 or 101<=i<=143) for i in ids):raise ValueError('특별사건 관련3분야 필요')
@@ -22,6 +22,8 @@ def attach_slots(state,slots):
         if request['quarter']==state['quarter_index'] and request['status']=='queued':
             slots.append({'id':f"q{state['quarter_index']}-special-{request['id']}",'kind':'special','node_id':request['node_id'],
                           'field_ids':copy.deepcopy(request['field_ids']),'history_id':None,'special_request_id':request['id'],'requested_title':request['title']})
+            for key in ('free_action','requested_type','requested_opponent','context_summary'):
+                if key in request:slots[-1][key]=copy.deepcopy(request[key])
             request['status']='scheduled'
             for draft in state.get('event_drafts',[]):
                 if draft.get('status')=='deferred' and draft['slot_id']==slots[-1]['id']:
