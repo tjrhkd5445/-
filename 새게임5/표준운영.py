@@ -1684,7 +1684,7 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','finalize-output','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','draft-capacity-review','check-capacity-review','batch-stage','draft-event','check-event-draft','generate-outcomes','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields','update-political-issue','activate-army-training','army-deployment','activate-trade-finance','remove-difficulty-growth','activate-treaty-presence'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','finalize-output','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','draft-capacity-review','check-capacity-review','batch-stage','draft-event','check-event-design','check-event-draft','generate-outcomes','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields','update-political-issue','activate-army-training','army-deployment','activate-trade-finance','remove-difficulty-growth','activate-treaty-presence'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int);parser.add_argument('--country',default='조선')
     parser.add_argument('--defer-output',action='store_true',help='원장 저장·검수는 유지하고 출력 파일 갱신만 작업 끝으로 미룸')
@@ -1727,6 +1727,12 @@ def main():
                     generated['missing']=dependency('사건입력틀').missing(expanded)
                 else:generated=expanded
                 print(json.dumps(generated,ensure_ascii=False,indent=2,default=str));return
+            if args.command=='check-event-design':
+                require(payload is not None,'--input 설계 초안 필요')
+                view=dependency('사건설계검수').check(state,payload,SimpleNamespace(**globals()))
+                print(json.dumps(view,ensure_ascii=False,indent=2,default=str))
+                if not view['valid']:raise SystemExit(1)
+                return
             if args.command in ('draft-event','check-event-draft'):
                 drafting=dependency('사건입력틀');api=SimpleNamespace(**globals())
                 if args.command=='draft-event':
