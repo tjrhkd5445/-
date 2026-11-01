@@ -2,6 +2,9 @@
 import copy
 import hashlib
 import json
+from pathlib import Path
+
+PRESENCE_RULE=json.loads(Path(__file__).with_name('수교대표공관규칙.json').read_text())
 
 
 def require(ok,message):
@@ -34,7 +37,11 @@ def validate_spec(state,spec,engine):
     current=next((x for x in profile.get(spec['collection']) or [] if x['id']==record['id']),None)
     require(current is None if spec['operation']=='create' else current is not None,'신규/갱신 약정 대상 불일치')
     frozen=copy.deepcopy(spec);frozen['previous_record']=copy.deepcopy(current)
-    frozen['previous_facts']={k:profile.get(k) for k in facts}
+    effective=dict(facts)
+    if spec['collection']=='treaties' and '수교' in record['type'] and facts.get('relation',profile.get('relation'))=='established':
+        for key,value in PRESENCE_RULE['facts'].items():effective.setdefault(key,value)
+    frozen['facts']=effective
+    frozen['previous_facts']={k:profile.get(k) for k in effective}
     return frozen
 
 
@@ -137,3 +144,38 @@ def initial_disclosure(effect):
         else:pieces.append(labels[key][0 if value else 1])
     if effect.get('agreement'):pieces.append(disclosure(effect['agreement']))
     return ' · '.join(pieces)
+
+
+def activate_treaty_presence(state,payload,engine):
+    """명시 사용자 변경: 현재 유효 조약과 미완료 수교 약속의 배치 조건을 이관한다."""
+    require(isinstance(payload,dict) and payload.get('player_text','').strip(),'대표·공관 자동 배치 사용자 요청 필요')
+    suffix=' / 추가 확정: 조약 발효 시 교역·양국 대표 주재·공관 설치를 자동 시행한다. 이 합의는 앞선 공관 별도 합의 문구보다 우선하며 군사·치외법권·별도 수익·현금 지출을 자동 생성하지 않는다.'
+    def terms(record):
+        if suffix not in record['terms']:record['terms']+=suffix
+    def action(s):
+        data=s.setdefault('diplomacy_registry',engine.dependency('외교사건').initial_registry(s));changed=[]
+        for country,profile in data['countries'].items():
+            active=[r for r in profile.get('treaties') or [] if r.get('status')=='active' and '수교' in r.get('type','') and r.get('start_quarter',s['quarter_index'])<=s['quarter_index'] and (r.get('end_quarter') is None or s['quarter_index']<r['end_quarter'])]
+            if profile.get('relation')!='established' or not active:continue
+            before={k:profile.get(k) for k in PRESENCE_RULE['facts']}
+            profile.update(PRESENCE_RULE['facts'])
+            for record in active:terms(record)
+            changed.append({'country':country,'before':before,'after':dict(PRESENCE_RULE['facts'])})
+        pending=[]
+        for project in s.get('projects',{}).values():
+            if project['status'] not in ('active','delayed','awaiting_start'):continue
+            c=project['choice'];f=c.get('cooperation_frozen')
+            if not f or f['collection']!='treaties' or '수교' not in f['record']['type']:continue
+            before=json.loads(json.dumps(f));country=f['country'];profile=data['countries'][country]
+            f.setdefault('facts',{}).update(PRESENCE_RULE['facts'])
+            for key in PRESENCE_RULE['facts']:f['previous_facts'].setdefault(key,profile.get(key))
+            terms(f['record']);c['cooperation_frozen_hash']=digest(f)
+            if c.get('cooperation_spec'):
+                c['cooperation_spec'].setdefault('facts',{}).update(PRESENCE_RULE['facts']);terms(c['cooperation_spec']['record'])
+            promise=data.get('promises',{}).get(project['id'])
+            require(promise is not None and promise['status']=='promised' and promise['spec']==before,'미완료 수교 약속 스냅샷 불일치')
+            promise['spec']=copy.deepcopy(f)
+            c['disclosure']=engine.disclose_choice(s,c)
+            pending.append({'project_id':project['id'],'country':country,'before':before,'after':copy.deepcopy(f)})
+        s.setdefault('treaty_presence_migrations',[]).append({'quarter':s['quarter_index'],'player_text':payload['player_text'],'active':changed,'pending':pending,'past_cash_and_results_unchanged':True})
+    return engine.atomic(state,'activate-treaty-presence',action)
