@@ -512,7 +512,13 @@ def render_scoreboard(s):
     lines.append('### 외교·국가 상태\n'+markdown_table(['국가','왕권/중앙 통제','외교 역량','민심','대조선 태도'],[[c,'미정',g.format_score(v['central']['외교']),g.format_score(s['national_totals'][c]['민심']),g.format_score(s['attitudes'][c]) if c in s['attitudes'] else '미등록'] for c,v in s['countries'].items() if c!='조선']))
     lines.append(render_army(s))
     lines.append('### 전차\n'+markdown_table(['구분','편제','수량','상태'],[['전차','미편성','0대','기술/도입 전']]))
-    lines.append('## 해군 편제 — 승인 추정\n'+markdown_table(['함종','보유','가용(보유에 포함)'],[[kind,str(count)+'척',str(s['deployable_ships'][kind])+'척'] for kind,count in s['ships'].items()]))
+    crew=json.loads((ROOT/'해군승조원추정.json').read_text())['crew_per_ship']
+    navy_rows=[[kind,str(count)+'척',str(s['deployable_ships'][kind])+'척',format(count*crew[kind],',')+'명 (척당 '+format(crew[kind],',')+'명)'] for kind,count in s['ships'].items()]
+    navy_total=sum(count*crew[kind] for kind,count in s['ships'].items())
+    navy_available=sum(count*crew[kind] for kind,count in s['deployable_ships'].items())
+    navy_rows.append(['합계',str(sum(s['ships'].values()))+'척',str(sum(s['deployable_ships'].values()))+'척',format(navy_total,',')+'명'])
+    lines.append('## 해군 편제 — 승인 추정\n'+markdown_table(['함종','보유','가용(보유에 포함)','해군병력'],navy_rows))
+    lines.append('해군병력은 보유함 기준 승조 정원 추정입니다. 가용함에 대응하는 정원은 '+format(navy_available,',')+'명이며 보유함 정원에 포함됩니다. 실제 충원·출전 인원 확정이 아니며 수영·항구·조선소의 육상 지원 인원은 제외합니다.\n')
     lines.append('조선 전통 군선의 슬루프 분류는 서양 슬루프 동등 성능을 뜻하지 않는다. 함대/배속/성능 보정 미정.\n')
     lines.append('## 공군 편제\n'+markdown_table(['기종','보유','작전편제','잉여'],[[name,'0대','미편성','—'] for name in ['전투기','폭격기','훈련기']]))
     people=[p for p in s['people'].values() if p.get('role')!='외국 인물']
