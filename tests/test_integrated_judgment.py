@@ -43,7 +43,7 @@ class IntegratedJudgmentTests(unittest.TestCase):
         self.assertEqual(event['relative_rule']['version'], 'integrated-v2')
         for c in event['choices']:
             self.assertEqual(c['relative_power']['initial_anchor']['quarter'], 0)
-            self.assertEqual(c['task_reward'], {'version': 2, 'difficulty': '보통', 'multiplier': '1.00'})
+            self.assertEqual(c['task_reward'], {'version': 3, 'difficulty': '보통', 'multiplier': '1'})
         html = r.event_block(s, event)
         self.assertIn('통합 난이도', html)
         self.assertIn('성공 이상', html)
@@ -220,18 +220,36 @@ class IntegratedJudgmentTests(unittest.TestCase):
         with patch.object(e, 'roll', side_effect=AssertionError('자동 완료 재추첨 금지')):e.finish_delayed_projects(out)
         self.assertEqual(out['projects'][pid]['status'], 'completed')
 
-    def test_growth_rewards_scale_once_for_every_grade(self):
+    def test_difficulty_does_not_scale_growth_for_any_grade(self):
         s, event = self.event()
         event['choices'][0]['requirement']['difficulty']='매우어려움'
         s=e.publish_event(s, event);c=s['events'][event['id']]['choices'][0]
-        self.assertEqual(e.dependency('과업보상').multiplier(c), Decimal('1.50'))
+        self.assertEqual(e.dependency('과업보상').multiplier(c), Decimal('1'))
         old=copy.deepcopy(c);old.pop('task_reward')
         for grade in e.GRADES:
             a,b=copy.deepcopy(s),copy.deepcopy(s);start=len(s['effects'])
             with patch.object(e, 'roll', return_value=1):
                 e.apply_growth(a,c,grade,'new',[],[]);e.apply_growth(b,old,grade,'old',[],[])
             va=sum(float(x['annual_pp']) for x in a['effects'][start:]);vb=sum(float(x['annual_pp']) for x in b['effects'][start:])
-            self.assertAlmostEqual(va,vb*1.5)
+            self.assertAlmostEqual(va,vb)
+
+    def test_legacy_difficulty_reward_preserved_until_explicit_migration(self):
+        rewards=e.dependency('과업보상')
+        legacy_choice={'task_reward':{'version':2,'difficulty':'매우어려움','multiplier':'1.50'}}
+        self.assertEqual(rewards.multiplier(legacy_choice),Decimal('1.50'))
+        s,ident=self.publish(project=True)
+        choice=s['events'][ident]['choices'][0]
+        choice['task_reward']={'version':2,'difficulty':'매우어려움','multiplier':'1.50'}
+        historical=copy.deepcopy(s['events'][ident]);historical.update(id='past',status='resolved')
+        s['events']['past']=historical
+        before=copy.deepcopy(s)
+        out=rewards.remove_difficulty_rewards(s,{'player_text':'난이도 성장배율 제거'},e.SimpleNamespace(**vars(e)))
+        self.assertEqual(rewards.multiplier(out['events'][ident]['choices'][0]),1)
+        self.assertEqual(out['events']['past'],before['events']['past'])
+        for key in ('effects','draws','cash'):self.assertEqual(out[key],before[key])
+        self.assertTrue(out['reward_policy_migrations'][-1]['past_effects_unchanged'])
+        bad={'task_reward':{'version':3,'difficulty':'보통','multiplier':'1.5'}}
+        with self.assertRaises(ValueError):rewards.multiplier(bad)
 
     def test_rule_snapshot_change_blocks_before_draw(self):
         s, ident=self.publish();ev=s['events'][ident]
