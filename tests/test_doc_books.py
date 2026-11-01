@@ -25,8 +25,11 @@ class DocBookTests(unittest.TestCase):
         people=query.chapters('settings')['people']['text']
         for profile in profiles:
             row=query.person_rows(people,[profile['이름']])
-            for key in ('성격','강경사안','협력조건','저항방식'):
-                self.assertIn(profile[key],row)
+            for description in profile['입장설정'].values():
+                self.assertIn(description,row)
+            self.assertEqual(set(profile['말씨·행동·감정']),{'평소','긍정 조건 → 변화','부정 조건 → 변화'})
+            for description in profile['말씨·행동·감정'].values():
+                self.assertIn(description,row)
         result=subprocess.run([sys.executable,str(ROOT/'문서조회.py'),'settings','people','--person','민서하'],capture_output=True,text=True,check=True)
         self.assertIn('| 민서하 |',result.stdout)
         self.assertNotIn('| 김서령 |',result.stdout)
