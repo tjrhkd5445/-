@@ -145,7 +145,7 @@ class StandardOutcomes(unittest.TestCase):
    result=e.publish_event(state,draft)
   self.assertEqual(expand.call_count,1)
   self.assertEqual(state,before)
-  self.assertEqual(result['events'][body['id']]['choices'][0]['civil_savings_version'],1)
+  self.assertEqual(result['events'][body['id']]['choices'][0]['civil_savings_version'],2)
   with patch.object(e,'dependency',side_effect=dependency),patch.object(outcomes,'expand',wraps=outcomes.expand) as expand:
    batch=e.dependency('단계일괄처리').run(state,{'command':'publish','expected_revision':state['revision'],'items':[draft]},fixture.api)
   self.assertEqual(expand.call_count,1);self.assertEqual(batch,result)

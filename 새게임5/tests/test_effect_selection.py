@@ -116,8 +116,24 @@ class EffectSelectionTests(unittest.TestCase):
             rows=stored['effects_by_grade'][grade]
             if grade in self.m.SUCCESS:
                 self.assertEqual(Decimal(rows[0]['value']),Decimal(1)-Decimal('0.01')*engine.grade_magnitude(grade))
+                self.assertEqual(rows[0]['stacking'],'multiply')
+                self.assertEqual(stored['civil_savings_version'],2)
             else:self.assertEqual(rows,[])
         self.assertEqual(c['effects_by_grade']['초성공'][0]['value'],'0.99')
+
+    def test_civil_savings_multiply_and_preserve_legacy_effects(self):
+        from decimal import Decimal
+        state=copy.deepcopy(self.s)
+        state['fiscal_policy']={'civil_multiplier':Decimal('0.97')}
+        effect=dict(kind='finance_rule',parameter='civil_multiplier',value='0.98',delta=0,reason='별도 개선',stacking='multiply')
+        self.m.change_direct(state,effect,[],[])
+        self.assertEqual(state['fiscal_policy']['civil_multiplier'],Decimal('0.9506'))
+        for _ in range(10):self.m.change_direct(state,effect,[],[])
+        self.assertLess(state['fiscal_policy']['civil_multiplier'],Decimal('0.9'))
+        before=state['fiscal_policy']['civil_multiplier']
+        del effect['stacking']
+        self.m.change_direct(state,effect,[],[])
+        self.assertEqual(state['fiscal_policy']['civil_multiplier'],before)
 
     def test_missing_terms_and_unsupported_candidates_rejected(self):
         e,c=self.single('negative_removal')
