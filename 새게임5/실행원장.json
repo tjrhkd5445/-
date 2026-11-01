@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 633,
+  "revision": 641,
   "quarter_index": 21,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "126.1212060120",
         "외교": "168.942640567812500000",
         "공군": "0",
-        "왕권": "194.8334547855933209380840934390780548322"
+        "왕권": "206.7790913587458100551727428993785460932"
       }
     },
     "일본": {
@@ -1319,9 +1319,9 @@
     "청나라": 65
   },
   "factions": {
-    "왕권파": "51",
-    "안동김씨파": "28",
-    "풍양조씨파": "21"
+    "왕권파": "53",
+    "안동김씨파": "27",
+    "풍양조씨파": "20"
   },
   "people": {
     "person-00-prime-minister-1": {
@@ -2459,7 +2459,7 @@
     }
   ],
   "aviation_introduced": false,
-  "royal_used": false,
+  "royal_used": true,
   "effects": [
     {
       "source_id": "1836q1-한성-14-1",
@@ -3371,6 +3371,46 @@
       "field": "행정",
       "scope": "node",
       "annual_pp": "0.44850000",
+      "start": 22,
+      "end": 62,
+      "country": "조선"
+    },
+    {
+      "source_id": "q21-slot-1-event-1",
+      "node_id": "joseon-node-03",
+      "field": "농림수산",
+      "scope": "node",
+      "annual_pp": "1.31250000",
+      "start": 22,
+      "end": 62,
+      "country": "조선"
+    },
+    {
+      "source_id": "q21-slot-2-event-1",
+      "node_id": "joseon-node-04",
+      "field": "보건",
+      "scope": "node",
+      "annual_pp": "0.39750000",
+      "start": 22,
+      "end": 62,
+      "country": "조선"
+    },
+    {
+      "source_id": "q21-slot-3-event-2",
+      "node_id": "joseon-node-01",
+      "field": "보건",
+      "scope": "node",
+      "annual_pp": "0.39750000",
+      "start": 22,
+      "end": 62,
+      "country": "조선"
+    },
+    {
+      "source_id": "q21-slot-4-event-3",
+      "node_id": "joseon-node-01",
+      "field": "기술",
+      "scope": "node",
+      "annual_pp": "1.64250000",
       "start": 22,
       "end": 62,
       "country": "조선"
@@ -5721,7 +5761,27 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q21-slot-1-event-1"
+            "policy_id": "q21-slot-1-event-1",
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "q21-slot-1-event-choice-1-capacity-102",
+                "applies": true,
+                "reason": "관청의 운송 순번과 집행 업무 조정"
+              },
+              {
+                "field_id": 135,
+                "request_id": "q21-slot-1-event-choice-1-capacity-135",
+                "applies": true,
+                "reason": "장시 물자와 소상공인의 공동 운송 조정"
+              },
+              {
+                "field_id": 118,
+                "request_id": "q21-slot-1-event-choice-1-capacity-118",
+                "applies": true,
+                "reason": "운송 참여자와 순번 협의"
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -5875,11 +5935,11 @@
               "농림수산": 57.8055527555,
               "교통·통신": 38.597828076295485
             },
-            "expert": 2.0,
+            "expert": 7.0,
             "political": 4.0,
             "royal": 0.0,
             "budget": 0.0,
-            "advantage": 2.499172606622529,
+            "advantage": 4.702172606622529,
             "development_log2": 0.016372606622528707,
             "initial_anchor": {
               "quarter": 0,
@@ -5903,7 +5963,7 @@
           },
           "relative_forecast": {
             "version": "integrated-v2",
-            "advantage": 2.5872074985143643,
+            "advantage": 4.790207498514365,
             "distribution_kind": "nonopposed",
             "ours": {
               "base": 47.23524941303918,
@@ -5911,11 +5971,11 @@
                 "농림수산": 57.8055527555,
                 "교통·통신": 38.597828076295485
               },
-              "expert": 2.0,
+              "expert": 7.0,
               "political": 4.0,
               "royal": 0.0,
               "budget": 0.0,
-              "advantage": 2.499172606622529,
+              "advantage": 4.702172606622529,
               "development_log2": 0.016372606622528707,
               "initial_anchor": {
                 "quarter": 0,
@@ -5942,12 +6002,13 @@
             "probabilities": {
               "초실패": 0,
               "대실패": 0,
-              "실패": 0.06996627566224378,
+              "실패": 0.008242233736551197,
               "성공": 0.39999999999999997,
-              "대성공": 0.39999999999999997,
-              "초성공": 0.13003372433775628
+              "대성공": 0.4000000000000001,
+              "초성공": 0.19175776626344876
             }
-          }
+          },
+          "player_execution_instructions": "충: 1 내무행정 장시·소상공업 주민협의"
         },
         {
           "number": 2,
@@ -6627,7 +6688,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 21,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -6637,10 +6698,13 @@
             "조선 농림수산": 5,
             "조선 교통·통신": 4,
             "왕권파": 4,
-            "교통·물류 역량": 2
+            "교통·물류 역량": 2,
+            "내무행정 역량": 2,
+            "장시·소상공업 역량": 1,
+            "주민협의 역량": 2
           },
           "excluded": [],
-          "total": 15,
+          "total": 20,
           "source_field_id": 115,
           "automatic_modifier_ids": [
             "1838q3-event-2:component",
@@ -6651,7 +6715,10 @@
             "joseon1836-modifier-05"
           ],
           "applied_capacity_field_ids": [
-            115
+            102,
+            115,
+            118,
+            135
           ]
         },
         "2": {
@@ -6940,7 +7007,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "6365c29374961bb6dab804c74cdc83b0cfcb6c2483b55a1d56f394d34c559199"
+      "disclosure_hash": "a2e5630ba263b94b5ac5e7dcf9b57311d8d34d7cf20ea90c3e675f65989efa26"
     },
     "q21-slot-2-event": {
       "id": "q21-slot-2-event",
@@ -6982,7 +7049,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q21-slot-2-event-1"
+            "policy_id": "q21-slot-2-event-1",
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "q21-slot-2-event-choice-1-capacity-102",
+                "applies": true,
+                "reason": "청결 관리 구역과 순번의 행정 집행"
+              },
+              {
+                "field_id": 118,
+                "request_id": "q21-slot-2-event-choice-1-capacity-118",
+                "applies": true,
+                "reason": "점포 대표들과 청소 구역·순번 협의"
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -7136,11 +7217,11 @@
               "보건": 11.1474270008488,
               "행정": 47.2954522545
             },
-            "expert": 0.0,
+            "expert": 4.0,
             "political": 4.0,
             "royal": 0.0,
             "budget": 0.0,
-            "advantage": -0.6653080618554748,
+            "advantage": 1.0970919381445252,
             "development_log2": -0.011708061855474794,
             "initial_anchor": {
               "quarter": 0,
@@ -7164,7 +7245,7 @@
           },
           "relative_forecast": {
             "version": "integrated-v2",
-            "advantage": -0.6261511174075015,
+            "advantage": 0.6001268025924984,
             "distribution_kind": "opposed",
             "ours": {
               "base": 22.96132839099621,
@@ -7172,11 +7253,11 @@
                 "보건": 11.1474270008488,
                 "행정": 47.2954522545
               },
-              "expert": 0.0,
+              "expert": 4.0,
               "political": 4.0,
               "royal": 0.0,
               "budget": 0.0,
-              "advantage": -0.6653080618554748,
+              "advantage": 1.0970919381445252,
               "development_log2": -0.011708061855474794,
               "initial_anchor": {
                 "quarter": 0,
@@ -7232,14 +7313,15 @@
             },
             "requirement": 0,
             "probabilities": {
-              "초실패": 0.10726014269699365,
-              "대실패": 0.2658081141575949,
-              "실패": 0.2785479714606013,
-              "성공": 0.25419188584240504,
-              "대성공": 0.09419188584240512,
-              "초성공": 0
+              "초실패": 0.009289335484403978,
+              "대실패": 0.13715734193761595,
+              "실패": 0.207868006453212,
+              "성공": 0.3599999999999999,
+              "대성공": 0.22284265806238412,
+              "초성공": 0.0628426580623841
             }
-          }
+          },
+          "player_execution_instructions": "전: 1 왕권보정 내무행정 주민협의"
         },
         {
           "number": 2,
@@ -7973,7 +8055,7 @@
         }
       ],
       "quarter": 21,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -7983,14 +8065,18 @@
             "조선 보건": 1,
             "조선 행정": 5,
             "왕권파": 4,
-            "의료·보건 역량": 0
+            "의료·보건 역량": 0,
+            "내무행정 역량": 2,
+            "주민협의 역량": 2
           },
           "excluded": [],
-          "total": 10,
+          "total": 14,
           "source_field_id": 132,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
+            102,
+            118,
             132
           ]
         },
@@ -8245,7 +8331,7 @@
           "외국중앙성장률.json"
         ]
       },
-      "disclosure_hash": "e1d10cee68d3be171942bb334c8451696c3c701b68c83fe12d7b9c72c3d76a8f"
+      "disclosure_hash": "d3e11e4c06c119f194873a84650596ed3b4abfd0603470def9c26005884583a8"
     },
     "q21-slot-3-event": {
       "id": "q21-slot-3-event",
@@ -8540,7 +8626,33 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q21-slot-3-event-2"
+            "policy_id": "q21-slot-3-event-2",
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "q21-slot-3-event-choice-2-capacity-102",
+                "applies": true,
+                "reason": "구휼 수령자의 식사·휴식 연계 업무 조정"
+              },
+              {
+                "field_id": 111,
+                "request_id": "q21-slot-3-event-choice-2-capacity-111",
+                "applies": true,
+                "reason": "수급자 기록을 대조하여 건강과 생업 사정 확인"
+              },
+              {
+                "field_id": 118,
+                "request_id": "q21-slot-3-event-choice-2-capacity-118",
+                "applies": true,
+                "reason": "수급자와 담당자의 사정 청취"
+              },
+              {
+                "field_id": 106,
+                "request_id": "q21-slot-3-event-choice-2-capacity-106",
+                "applies": true,
+                "reason": "담당자에게 수급자별 연결 절차 교육"
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -8694,11 +8806,11 @@
               "보건": 105.7383315098488,
               "행정": 419.98780121222694
             },
-            "expert": 0.0,
+            "expert": 7.0,
             "political": 4.0,
             "royal": 0.0,
             "budget": 0.0,
-            "advantage": -0.6858657865167821,
+            "advantage": 2.398334213483218,
             "development_log2": -0.032265786516782136,
             "initial_anchor": {
               "quarter": 0,
@@ -8722,7 +8834,7 @@
           },
           "relative_forecast": {
             "version": "integrated-v2",
-            "advantage": -1.6994356349346522,
+            "advantage": 0.44655072506534754,
             "distribution_kind": "opposed",
             "ours": {
               "base": 210.73397769384718,
@@ -8730,11 +8842,11 @@
                 "보건": 105.7383315098488,
                 "행정": 419.98780121222694
               },
-              "expert": 0.0,
+              "expert": 7.0,
               "political": 4.0,
               "royal": 0.0,
               "budget": 0.0,
-              "advantage": -0.6858657865167821,
+              "advantage": 2.398334213483218,
               "development_log2": -0.032265786516782136,
               "initial_anchor": {
                 "quarter": 0,
@@ -8790,14 +8902,15 @@
             },
             "requirement": 0,
             "probabilities": {
-              "초실패": 0.27470451309094496,
-              "대실패": 0.3584870037402699,
-              "실패": 0.21226949438959508,
-              "성공": 0.14302599251946002,
-              "대성공": 0.011512996259730013,
-              "초성공": 0
+              "초실패": 0.016706927632603587,
+              "대실패": 0.15341385526520715,
+              "실패": 0.22006039144890532,
+              "성공": 0.3532930723673964,
+              "대성공": 0.20658614473479298,
+              "초성공": 0.04993960855109458
             }
-          }
+          },
+          "player_execution_instructions": "중1: 2 내무행정 통계·정책평가역량 주민협의역량으로 사정 확인 교육·인력양성"
         },
         {
           "number": 3,
@@ -9201,7 +9314,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 21,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -9231,14 +9344,22 @@
             "조선 보건": 1,
             "조선 행정": 5,
             "왕권파": 4,
-            "의료·보건 역량": 0
+            "의료·보건 역량": 0,
+            "내무행정 역량": 2,
+            "통계·정책평가 역량": 1,
+            "주민협의 역량": 2,
+            "교육·인력양성 역량": 2
           },
           "excluded": [],
-          "total": 10,
+          "total": 17,
           "source_field_id": 132,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
+            102,
+            106,
+            111,
+            118,
             132
           ]
         },
@@ -9504,7 +9625,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "19d911818f27a83e696228ef83fbe362dbf6605d5ca0e29ba2bf643d67cc0175"
+      "disclosure_hash": "b85810a8668b5a895703308d45be112c8323e3f375494f8752b77c556261750f"
     },
     "q21-slot-4-event": {
       "id": "q21-slot-4-event",
@@ -10131,7 +10252,33 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q21-slot-4-event-3"
+            "policy_id": "q21-slot-4-event-3",
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "q21-slot-4-event-choice-3-capacity-102",
+                "applies": true,
+                "reason": "대청 공문 물산 설명 담당 업무와 절차 정리"
+              },
+              {
+                "field_id": 111,
+                "request_id": "q21-slot-4-event-choice-3-capacity-111",
+                "applies": true,
+                "reason": "물산 수량·품질의 기존 기록 대조"
+              },
+              {
+                "field_id": 118,
+                "request_id": "q21-slot-4-event-choice-3-capacity-118",
+                "applies": true,
+                "reason": "담당자 사이에 물산 설명의 문구와 기준 협의"
+              },
+              {
+                "field_id": 106,
+                "request_id": "q21-slot-4-event-choice-3-capacity-106",
+                "applies": true,
+                "reason": "합의한 수량·품질 취급 요령을 담당자에게 교육"
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -10285,11 +10432,11 @@
               "기술": 172.94545502054618,
               "농림수산": 436.97113961639525
             },
-            "expert": 0.0,
+            "expert": 7.0,
             "political": 4.0,
             "royal": 0.0,
             "budget": 0.0,
-            "advantage": 0.4514721136660411,
+            "advantage": 3.535672113666041,
             "development_log2": -0.022527886333958858,
             "initial_anchor": {
               "quarter": 0,
@@ -10313,7 +10460,7 @@
           },
           "relative_forecast": {
             "version": "integrated-v2",
-            "advantage": 1.2540835199808258,
+            "advantage": 3.4000698799808253,
             "distribution_kind": "opposed",
             "ours": {
               "base": 274.90393335091466,
@@ -10321,11 +10468,11 @@
                 "기술": 172.94545502054618,
                 "농림수산": 436.97113961639525
               },
-              "expert": 0.0,
+              "expert": 7.0,
               "political": 4.0,
               "royal": 0.0,
               "budget": 0.0,
-              "advantage": 0.4514721136660411,
+              "advantage": 3.535672113666041,
               "development_log2": -0.022527886333958858,
               "initial_anchor": {
                 "quarter": 0,
@@ -10382,13 +10529,14 @@
             "requirement": 0,
             "probabilities": {
               "초실패": 0,
-              "대실패": 0.06685374998987406,
-              "실패": 0.15514031249240554,
-              "성공": 0.34342687499493696,
-              "대성공": 0.29314625001012595,
-              "초성공": 0.1414328125126575
+              "대실패": 0,
+              "실패": 0.032293280847985766,
+              "성공": 0.18305770779731437,
+              "대성공": 0.34152885389865717,
+              "초성공": 0.4431201574560427
             }
-          }
+          },
+          "player_execution_instructions": "중2: 3 내무행정 통계·정책평가 주민협의로 설명을 뭐라할 지 협의한다. 이를 교육·인력양성역량으로 교육해서 요령을 익힌다."
         }
       ],
       "type": "policy_competition",
@@ -10577,7 +10725,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 21,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -10619,15 +10767,23 @@
             "조선 기술": 2,
             "조선 농림수산": 5,
             "왕권파": 4,
-            "농상공정책 역량": 0
+            "농상공정책 역량": 0,
+            "내무행정 역량": 2,
+            "통계·정책평가 역량": 1,
+            "주민협의 역량": 2,
+            "교육·인력양성 역량": 2
           },
           "excluded": [],
-          "total": 11,
+          "total": 18,
           "source_field_id": 105,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
-            105
+            102,
+            105,
+            106,
+            111,
+            118
           ]
         }
       },
@@ -10872,7 +11028,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "3ca74b909fcd979c0be23f854c2971b7369f9691d2f658ebb43868a15d42195f"
+      "disclosure_hash": "a30b12445a455b068957178ad63e3b30456baa24fe55009b6d1602918ddb3281"
     }
   },
   "schedule": [
@@ -16250,6 +16406,66 @@
           "reason": "중앙 내무부의 왕명 질의·정정 실무 개선"
         }
       ]
+    },
+    {
+      "opportunity_id": "q21-slot-1-event:immediate",
+      "quarter": 21,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-03",
+          "score": "농림수산",
+          "reason": "파종 전에 종자·농구가 도착하고 농작업이 이어진다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q21-slot-2-event:immediate",
+      "quarter": 21,
+      "grade": "성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-04",
+          "score": "보건",
+          "reason": "장시의 음식·음수 취급 환경이 개선된다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q21-slot-3-event:immediate",
+      "quarter": 21,
+      "grade": "성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-01",
+          "score": "보건",
+          "reason": "취약 가구의 영양·건강 보호가 나아진다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q21-slot-4-event:immediate",
+      "quarter": 21,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-01",
+          "score": "기술",
+          "reason": "물산을 확인하고 설명하는 실무 기술이 정착한다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+        }
+      ]
     }
   ],
   "offered_opportunities": [
@@ -16364,7 +16580,64 @@
       "reason": "물산을 확인하고 설명하는 실무 기술이 정착한다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
     }
   ],
-  "selected_opportunities": [],
+  "selected_opportunities": [
+    {
+      "event_id": "q21-slot-1-event",
+      "quarter": 21,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-03",
+          "score": "농림수산",
+          "reason": "파종 전에 종자·농구가 도착하고 농작업이 이어진다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+        }
+      ]
+    },
+    {
+      "event_id": "q21-slot-2-event",
+      "quarter": 21,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-04",
+          "score": "보건",
+          "reason": "장시의 음식·음수 취급 환경이 개선된다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+        }
+      ]
+    },
+    {
+      "event_id": "q21-slot-3-event",
+      "quarter": 21,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-01",
+          "score": "보건",
+          "reason": "취약 가구의 영양·건강 보호가 나아진다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+        }
+      ]
+    },
+    {
+      "event_id": "q21-slot-4-event",
+      "quarter": 21,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-01",
+          "score": "기술",
+          "reason": "물산을 확인하고 설명하는 실무 기술이 정착한다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+        }
+      ]
+    }
+  ],
   "draws": {
     "1836q1-chungcheong-records:project:completion": {
       "sides": 20,
@@ -16449,6 +16722,30 @@
     "royal-order-confusion-remedy-accountability:project:completion:reward": {
       "sides": 4,
       "value": 3
+    },
+    "q21-slot-1-event:relative": {
+      "sides": 9007199254740992,
+      "value": 5845139610364995
+    },
+    "q21-slot-2-event:relative": {
+      "sides": 9007199254740992,
+      "value": 4493232106859710
+    },
+    "q21-slot-2-event:faction": {
+      "sides": 1,
+      "value": 1
+    },
+    "q21-slot-3-event:relative": {
+      "sides": 9007199254740992,
+      "value": 5199023510783585
+    },
+    "q21-slot-4-event:relative": {
+      "sides": 9007199254740992,
+      "value": 2929207734617205
+    },
+    "q21-slot-4-event:faction": {
+      "sides": 2,
+      "value": 1
     }
   },
   "transactions": [
@@ -16551,6 +16848,46 @@
       "id": "publish:q21-slot-4-event",
       "quarter": 21,
       "revision": 633
+    },
+    {
+      "id": "capacity-review:q21-slot-1-event",
+      "quarter": 21,
+      "revision": 634
+    },
+    {
+      "id": "resolve:q21-slot-1-event",
+      "quarter": 21,
+      "revision": 635
+    },
+    {
+      "id": "capacity-review:q21-slot-2-event",
+      "quarter": 21,
+      "revision": 636
+    },
+    {
+      "id": "resolve:q21-slot-2-event",
+      "quarter": 21,
+      "revision": 637
+    },
+    {
+      "id": "capacity-review:q21-slot-3-event",
+      "quarter": 21,
+      "revision": 638
+    },
+    {
+      "id": "resolve:q21-slot-3-event",
+      "quarter": 21,
+      "revision": 639
+    },
+    {
+      "id": "capacity-review:q21-slot-4-event",
+      "quarter": 21,
+      "revision": 640
+    },
+    {
+      "id": "resolve:q21-slot-4-event",
+      "quarter": 21,
+      "revision": 641
     }
   ],
   "settlements": [
@@ -16683,6 +17020,679 @@
         "sides": 9007199254740992,
         "z": 13.907188558070033,
         "grade": "초성공"
+      }
+    },
+    {
+      "id": "q21-slot-1-event",
+      "kind": "event",
+      "quarter": 21,
+      "reporter_id": "person-11-railway-director-15",
+      "title": "충청도 · 충청 봄 농사 물자의 운송 차례",
+      "speech": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "대성공",
+      "player_die": 5845139610364995,
+      "player_bonus": 20,
+      "player_final": 5.9069862402102205,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 5.9069862402102205,
+      "bonuses": {
+        "parts": {
+          "조선 농림수산": 5,
+          "조선 교통·통신": 4,
+          "왕권파": 4,
+          "교통·물류 역량": 2,
+          "내무행정 역량": 2,
+          "장시·소상공업 역량": 1,
+          "주민협의 역량": 2
+        },
+        "excluded": [],
+        "total": 20,
+        "source_field_id": 115,
+        "automatic_modifier_ids": [
+          "1838q3-event-2:component",
+          "joseon1836-modifier-05"
+        ],
+        "applied_modifier_ids": [
+          "1838q3-event-2:component",
+          "joseon1836-modifier-05"
+        ],
+        "applied_capacity_field_ids": [
+          102,
+          115,
+          118,
+          135
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "12.38701849430591427765426054142267578959",
+      "cash_after": "12.38701849430591427765426054142267578959",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 충청도 농림수산 연성장 보정",
+          "annual_pp": "1.31250000",
+          "start": 22,
+          "end": 62,
+          "reward_die": null
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "194.8334547855933209380840934390780548322",
+          "after": "198.7301238813051873568457753078596159288"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 4.790207498514365,
+        "distribution_kind": "nonopposed",
+        "ours": {
+          "base": 47.23524941303918,
+          "national_scores": {
+            "농림수산": 57.8055527555,
+            "교통·통신": 38.597828076295485
+          },
+          "expert": 7.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 4.702172606622529,
+          "development_log2": 0.016372606622528707,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-03",
+            "fields": [
+              "농림수산",
+              "교통·통신"
+            ],
+            "initial_scores": {
+              "농림수산": 55.0,
+              "교통·통신": 35.0
+            },
+            "initial_national_scores": {
+              "농림수산": 415.0,
+              "교통·통신": 300.0
+            },
+            "national_bonus": 9,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": null,
+        "requirement": 0.4054651081081644,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0,
+          "실패": 0.008242233736551197,
+          "성공": 0.39999999999999997,
+          "대성공": 0.4000000000000001,
+          "초성공": 0.19175776626344876
+        },
+        "draw": 5845139610364995,
+        "sides": 9007199254740992,
+        "z": 5.9069862402102205,
+        "grade": "대성공"
+      }
+    },
+    {
+      "id": "q21-slot-2-event",
+      "kind": "event",
+      "quarter": 21,
+      "reporter_id": "person-31-hygiene-director-yu-harin-32",
+      "title": "전라도 · 전라 장시의 공동 청결 업무",
+      "speech": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "성공",
+      "player_die": 4493232106859710,
+      "player_bonus": 16,
+      "player_final": 2.693825388727354,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": null,
+        "bonus": 11,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": null,
+          "bonus": 11,
+          "final": null
+        }
+      ],
+      "opponent_name": "공동 청소 인원을 내지 않는 장시 점포 대표들",
+      "margin": 2.693825388727354,
+      "bonuses": {
+        "parts": {
+          "조선 보건": 1,
+          "조선 행정": 5,
+          "왕권파": 4,
+          "의료·보건 역량": 0,
+          "내무행정 역량": 2,
+          "주민협의 역량": 2,
+          "왕권보정": 2
+        },
+        "excluded": [],
+        "total": 16,
+        "source_field_id": 132,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          102,
+          118,
+          132
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 상업": 4,
+          "조선 민심": 4,
+          "안동김씨파": 2,
+          "장시·소상공업 역량": 1
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "12.38701849430591427765426054142267578959",
+      "cash_after": "12.38701849430591427765426054142267578959",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 전라도 보건 연성장 보정",
+          "annual_pp": "0.39750000",
+          "start": 22,
+          "end": 62,
+          "reward_die": null
+        },
+        {
+          "label": "파벌 이전",
+          "from": "안동김씨파",
+          "to": "왕권파",
+          "amount": "1",
+          "faction_before": {
+            "안동김씨파": "28",
+            "왕권파": "51"
+          },
+          "faction_after": {
+            "안동김씨파": "27",
+            "왕권파": "52"
+          }
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "198.7301238813051873568457753078596159288",
+          "after": "200.7174251201182392304142330609382120881"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.2047770025924984,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 22.96132839099621,
+          "national_scores": {
+            "보건": 11.1474270008488,
+            "행정": 47.2954522545
+          },
+          "expert": 4.0,
+          "political": 4.0,
+          "royal": 2.0,
+          "budget": 0.0,
+          "advantage": 1.9660919381445252,
+          "development_log2": -0.011708061855474794,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-04",
+            "fields": [
+              "보건",
+              "행정"
+            ],
+            "initial_scores": {
+              "보건": 10.0,
+              "행정": 45.0
+            },
+            "initial_national_scores": {
+              "보건": 100.0,
+              "행정": 390.0
+            },
+            "national_bonus": 5,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 40.05577435548742,
+          "national_scores": {
+            "상업": 37.25576940962084,
+            "민심": 43.06621725019028
+          },
+          "expert": 1.0,
+          "political": 2.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.5229957795783464,
+          "development_log2": -0.007404220421653562,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-04",
+            "fields": [
+              "상업",
+              "민심"
+            ],
+            "initial_scores": {
+              "상업": 35.0,
+              "민심": 40.0
+            },
+            "initial_national_scores": {
+              "상업": 350.0,
+              "민심": 360.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.0717865740517319,
+          "실패": 0.1588399305387989,
+          "성공": 0.34589328702586597,
+          "대성공": 0.28821342594826815,
+          "초성공": 0.13526678243533508
+        },
+        "draw": 4493232106859710,
+        "sides": 9007199254740992,
+        "z": 2.693825388727354,
+        "grade": "성공"
+      }
+    },
+    {
+      "id": "q21-slot-3-event",
+      "kind": "event",
+      "quarter": 21,
+      "reporter_id": "person-40-princess-lee-myeonghui-41",
+      "title": "중앙 · 농사철 구휼 수령과 생업의 연결",
+      "speech": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다.",
+      "choice": 2,
+      "adopted": 2,
+      "grade": "성공",
+      "player_die": 5199023510783585,
+      "player_bonus": 17,
+      "player_final": 1.4669598486358777,
+      "adjustment": 0,
+      "judgment_mode": "baseline_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": 1,
+        "die": null,
+        "bonus": 14,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": null,
+          "bonus": 14,
+          "final": null
+        }
+      ],
+      "opponent_name": "이명희",
+      "margin": 1.4669598486358777,
+      "bonuses": {
+        "parts": {
+          "조선 보건": 1,
+          "조선 행정": 5,
+          "왕권파": 4,
+          "의료·보건 역량": 0,
+          "내무행정 역량": 2,
+          "통계·정책평가 역량": 1,
+          "주민협의 역량": 2,
+          "교육·인력양성 역량": 2
+        },
+        "excluded": [],
+        "total": 17,
+        "source_field_id": 132,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          102,
+          106,
+          111,
+          118,
+          132
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 농림수산": 5,
+          "조선 민심": 4,
+          "왕권파": 4,
+          "구휼·사회보장 역량": 1
+        },
+        "excluded": [],
+        "total": 14,
+        "source_field_id": 140,
+        "automatic_modifier_ids": [
+          "1836q4-event-2:component"
+        ],
+        "applied_modifier_ids": [
+          "1836q4-event-2:component"
+        ],
+        "applied_capacity_field_ids": [
+          140
+        ]
+      },
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "12.38701849430591427765426054142267578959",
+      "cash_after": "12.38701849430591427765426054142267578959",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 한성 보건 연성장 보정",
+          "annual_pp": "0.39750000",
+          "start": 22,
+          "end": 62,
+          "reward_die": null
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "200.7174251201182392304142330609382120881",
+          "after": "202.7245993713194216227183753915475942090"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 0.44655072506534754,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 210.73397769384718,
+          "national_scores": {
+            "보건": 105.7383315098488,
+            "행정": 419.98780121222694
+          },
+          "expert": 7.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 2.398334213483218,
+          "development_log2": -0.032265786516782136,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "보건",
+              "행정"
+            ],
+            "initial_scores": {
+              "보건": 100.0,
+              "행정": 390.0
+            },
+            "initial_national_scores": {
+              "보건": 100.0,
+              "행정": 390.0
+            },
+            "national_bonus": 5,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 412.3716399924298,
+          "national_scores": {
+            "농림수산": 436.97113961639525,
+            "민심": 389.15698098352294
+          },
+          "expert": 1.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 2.0449567636367156,
+          "development_log2": 0.002756763636715398,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "농림수산",
+              "민심"
+            ],
+            "initial_scores": {
+              "농림수산": 415.0,
+              "민심": 360.0
+            },
+            "initial_national_scores": {
+              "농림수산": 415.0,
+              "민심": 360.0
+            },
+            "national_bonus": 9,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0.016706927632603587,
+          "대실패": 0.15341385526520715,
+          "실패": 0.22006039144890532,
+          "성공": 0.3532930723673964,
+          "대성공": 0.20658614473479298,
+          "초성공": 0.04993960855109458
+        },
+        "draw": 5199023510783585,
+        "sides": 9007199254740992,
+        "z": 1.4669598486358777,
+        "grade": "성공"
+      }
+    },
+    {
+      "id": "q21-slot-4-event",
+      "kind": "event",
+      "quarter": 21,
+      "reporter_id": "person-03-foreign-minister-4",
+      "title": "중앙 · 대청 공문 설명의 일관성",
+      "speech": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다.",
+      "choice": 3,
+      "adopted": 3,
+      "grade": "대성공",
+      "player_die": 2929207734617205,
+      "player_bonus": 18,
+      "player_final": 4.988649643669786,
+      "adjustment": 0,
+      "judgment_mode": "baseline_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": 1,
+        "die": null,
+        "bonus": 9,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": null,
+          "bonus": 9,
+          "final": null
+        }
+      ],
+      "opponent_name": "윤태희",
+      "margin": 4.988649643669786,
+      "bonuses": {
+        "parts": {
+          "조선 기술": 2,
+          "조선 농림수산": 5,
+          "왕권파": 4,
+          "농상공정책 역량": 0,
+          "내무행정 역량": 2,
+          "통계·정책평가 역량": 1,
+          "주민협의 역량": 2,
+          "교육·인력양성 역량": 2
+        },
+        "excluded": [],
+        "total": 18,
+        "source_field_id": 105,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          102,
+          105,
+          106,
+          111,
+          118
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 외교": 2,
+          "조선 행정": 5,
+          "풍양조씨파": 2,
+          "외교총괄 역량": 0
+        },
+        "excluded": [],
+        "total": 9,
+        "source_field_id": 104,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          104
+        ]
+      },
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "12.38701849430591427765426054142267578959",
+      "cash_after": "12.38701849430591427765426054142267578959",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 한성 기술 연성장 보정",
+          "annual_pp": "1.64250000",
+          "start": 22,
+          "end": 62,
+          "reward_die": null
+        },
+        {
+          "label": "파벌 이전",
+          "from": "풍양조씨파",
+          "to": "왕권파",
+          "amount": "1",
+          "faction_before": {
+            "풍양조씨파": "21",
+            "왕권파": "52"
+          },
+          "faction_after": {
+            "풍양조씨파": "20",
+            "왕권파": "53"
+          }
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "202.7245993713194216227183753915475942090",
+          "after": "206.7790913587458100551727428993785460932"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 3.4000698799808253,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 274.90393335091466,
+          "national_scores": {
+            "기술": 172.94545502054618,
+            "농림수산": 436.97113961639525
+          },
+          "expert": 7.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 3.535672113666041,
+          "development_log2": -0.022527886333958858,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "기술",
+              "농림수산"
+            ],
+            "initial_scores": {
+              "기술": 165.0,
+              "농림수산": 415.0
+            },
+            "initial_national_scores": {
+              "기술": 165.0,
+              "농림수산": 415.0
+            },
+            "national_bonus": 7,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 266.37163539510567,
+          "national_scores": {
+            "외교": 168.9426405678125,
+            "행정": 419.98780121222694
+          },
+          "expert": 0.0,
+          "political": 2.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -1.062487105245535,
+          "development_log2": -0.02468710524553508,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "외교",
+              "행정"
+            ],
+            "initial_scores": {
+              "외교": 160.0,
+              "행정": 390.0
+            },
+            "initial_national_scores": {
+              "외교": 160.0,
+              "행정": 390.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0,
+          "실패": 0.032293280847985766,
+          "성공": 0.18305770779731437,
+          "대성공": 0.34152885389865717,
+          "초성공": 0.4431201574560427
+        },
+        "draw": 2929207734617205,
+        "sides": 9007199254740992,
+        "z": 4.988649643669786,
+        "grade": "대성공"
       }
     }
   ],
@@ -19537,7 +20547,112 @@
     }
   },
   "held_events": [],
-  "capacity_requests": [],
+  "capacity_requests": [
+    {
+      "id": "q21-slot-1-event-choice-1-capacity-102",
+      "policy_id": "q21-slot-1-event-1",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "충: 1 내무행정 장시·소상공업 주민협의",
+      "quarter": 21
+    },
+    {
+      "id": "q21-slot-1-event-choice-1-capacity-135",
+      "policy_id": "q21-slot-1-event-1",
+      "country": "조선",
+      "field_id": 135,
+      "player_text": "충: 1 내무행정 장시·소상공업 주민협의",
+      "quarter": 21
+    },
+    {
+      "id": "q21-slot-1-event-choice-1-capacity-118",
+      "policy_id": "q21-slot-1-event-1",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "충: 1 내무행정 장시·소상공업 주민협의",
+      "quarter": 21
+    },
+    {
+      "id": "q21-slot-2-event-choice-1-capacity-102",
+      "policy_id": "q21-slot-2-event-1",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "전: 1 왕권보정 내무행정 주민협의",
+      "quarter": 21
+    },
+    {
+      "id": "q21-slot-2-event-choice-1-capacity-118",
+      "policy_id": "q21-slot-2-event-1",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "전: 1 왕권보정 내무행정 주민협의",
+      "quarter": 21
+    },
+    {
+      "id": "q21-slot-3-event-choice-2-capacity-102",
+      "policy_id": "q21-slot-3-event-2",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "중1: 2 내무행정 통계·정책평가역량 주민협의역량으로 사정 확인 교육·인력양성",
+      "quarter": 21
+    },
+    {
+      "id": "q21-slot-3-event-choice-2-capacity-111",
+      "policy_id": "q21-slot-3-event-2",
+      "country": "조선",
+      "field_id": 111,
+      "player_text": "중1: 2 내무행정 통계·정책평가역량 주민협의역량으로 사정 확인 교육·인력양성",
+      "quarter": 21
+    },
+    {
+      "id": "q21-slot-3-event-choice-2-capacity-118",
+      "policy_id": "q21-slot-3-event-2",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "중1: 2 내무행정 통계·정책평가역량 주민협의역량으로 사정 확인 교육·인력양성",
+      "quarter": 21
+    },
+    {
+      "id": "q21-slot-3-event-choice-2-capacity-106",
+      "policy_id": "q21-slot-3-event-2",
+      "country": "조선",
+      "field_id": 106,
+      "player_text": "중1: 2 내무행정 통계·정책평가역량 주민협의역량으로 사정 확인 교육·인력양성",
+      "quarter": 21
+    },
+    {
+      "id": "q21-slot-4-event-choice-3-capacity-102",
+      "policy_id": "q21-slot-4-event-3",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "중2: 3 내무행정 통계·정책평가 주민협의로 설명을 뭐라할 지 협의한다. 이를 교육·인력양성역량으로 교육해서 요령을 익힌다.",
+      "quarter": 21
+    },
+    {
+      "id": "q21-slot-4-event-choice-3-capacity-111",
+      "policy_id": "q21-slot-4-event-3",
+      "country": "조선",
+      "field_id": 111,
+      "player_text": "중2: 3 내무행정 통계·정책평가 주민협의로 설명을 뭐라할 지 협의한다. 이를 교육·인력양성역량으로 교육해서 요령을 익힌다.",
+      "quarter": 21
+    },
+    {
+      "id": "q21-slot-4-event-choice-3-capacity-118",
+      "policy_id": "q21-slot-4-event-3",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "중2: 3 내무행정 통계·정책평가 주민협의로 설명을 뭐라할 지 협의한다. 이를 교육·인력양성역량으로 교육해서 요령을 익힌다.",
+      "quarter": 21
+    },
+    {
+      "id": "q21-slot-4-event-choice-3-capacity-106",
+      "policy_id": "q21-slot-4-event-3",
+      "country": "조선",
+      "field_id": 106,
+      "player_text": "중2: 3 내무행정 통계·정책평가 주민협의로 설명을 뭐라할 지 협의한다. 이를 교육·인력양성역량으로 교육해서 요령을 익힌다.",
+      "quarter": 21
+    }
+  ],
   "opportunity_counts": {
     "joseon-node-01|민심": {
       "offered": 10,
@@ -20698,7 +21813,7 @@
       "report_through_quarter": 21
     }
   ],
-  "report_phase": "turn_start",
+  "report_phase": "judgment",
   "completion_capacity_snapshot_version": 1,
   "preparatory_actions": [
     {
@@ -32509,14 +33624,17 @@
         "event_id": "q20-slot-3-event",
         "quarter": 20,
         "grade": "성공"
+      },
+      {
+        "kind": "outcome",
+        "country": "청나라",
+        "candidate_id": "friendly_mission",
+        "event_id": "q21-slot-4-event",
+        "quarter": 21,
+        "grade": "대성공"
       }
     ],
-    "active": {
-      "청나라:friendly_mission": {
-        "event_id": "q21-slot-4-event",
-        "quarter": 21
-      }
-    },
+    "active": {},
     "promises": {
       "uk-treaty-ratification-reconsideration:project": {
         "status": "formed",
@@ -34443,5 +35561,11 @@
       "before": "0.56873496991946478302083911611699383431",
       "after": "-53.43126503008053521697916088388300616569"
     }
+  ],
+  "report_result_ids": [
+    "q21-slot-1-event",
+    "q21-slot-2-event",
+    "q21-slot-3-event",
+    "q21-slot-4-event"
   ]
 }
