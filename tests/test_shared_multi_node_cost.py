@@ -12,22 +12,23 @@ class SharedMultiNodeCostTests(unittest.TestCase):
         c['growth_targets']=[dict(base,node_id=n) for n in s['countries']['조선']['nodes']]
         return s,event
 
-    def test_publication_charges_once_and_preserves_duration_multiplier(self):
+    def test_publication_charges_once_and_uses_total_duration(self):
         s,p=self.payload();original=copy.deepcopy(p['choices'][0])
         old=e.project_terms(original,'성공')
         out=e.publish_event(s,p);c=out['events'][p['id']]['choices'][0]
-        self.assertEqual(c['growth_distribution']['version'],2)
+        self.assertEqual(c['growth_distribution']['version'],4)
         self.assertEqual(len(c['growth_targets']),1)
-        self.assertEqual(e.project_terms(c,'성공'),(Decimal(6),old[1]))
+        self.assertEqual(e.project_terms(c,'성공'),(Decimal(6),old[1]//9))
         self.assertEqual(e.project_reward_duration(c,'성공'),e.project_reward_duration(original,'성공'))
         self.assertEqual(len(c['disclosure']['rows'][3]['growth']),9)
-        self.assertIn('효과 ÷ 참여거점',r.event_block(out,out['events'][p['id']]))
+        self.assertIn('수혜거점 **9개**',r.event_block(out,out['events'][p['id']]))
+        self.assertNotIn('참여거점',r.event_block(out,out['events'][p['id']]))
         self.assertNotIn('부정치 제거만',r.compact_effects(out,c))
 
     def test_growth_pool_is_split_once_and_conserves_total(self):
         s,p=self.payload(False);out=e.publish_event(s,p)
         c=out['events'][p['id']]['choices'][0]
-        single=copy.deepcopy(c);single.pop('growth_distribution')
+        single=copy.deepcopy(c);single.pop('growth_distribution');single.pop('total_terms_version')
         base=copy.deepcopy(out)
         with localcontext() as ctx:
             ctx.prec=40
