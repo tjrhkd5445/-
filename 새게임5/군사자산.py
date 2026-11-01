@@ -98,6 +98,9 @@ def deliver(state,project,grade,changes,*,automatic=False):
             loader=importlib.util.spec_from_file_location('population_assets',Path(__file__).with_name('인구계산.py'))
             population=importlib.util.module_from_spec(loader);loader.loader.exec_module(population)
             population.receive(state,project['id'],quantity)
+        if state['army'].get('training_version'):
+            ident=project['id']+':legacy-asset'
+            state['army']['cohorts'][ident]=dict(id=ident,name=model,grade='상비군',quantity=quantity,origin_node_id=spec.get('origin_node_id'),deployed=False)
         state['army']['personnel']+=quantity
         state['army']['division_equivalents']=number(state['army']['personnel'])/RULE['personnel_per_division_equivalent']
     elif kind=='ship':

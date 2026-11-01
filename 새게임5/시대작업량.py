@@ -72,6 +72,10 @@ def freeze_duration(state, choice, node_id, e, *, phase='start'):
     if choice.get('mode')!='project' or 'workload_reference' not in choice:
         return
     ref = choice['workload_reference']
+    if choice.get('army_action'):
+        raw=copy.deepcopy(choice['project_spec']['duration'])
+        choice['workload_duration']={'version':ref['version'],'phase':phase,'fixed_quarter':state['quarter_index'],'reference':ref['base'],'current_base':ref['base'],'ratio':'1','original':raw,'converted':copy.deepcopy(raw),'fixed_army_training':True}
+        return
     # 공개 당시 시대 기준은 고정하고, 착수 직전 국정 기반만 갱신한다.
     values = []
     for field in choice['basis']['fields']:

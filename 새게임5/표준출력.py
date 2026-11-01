@@ -125,6 +125,8 @@ def changes_text(record):
             line=' '.join(fill('faction_change',faction=esc(name),before=faction_score(c['faction_before'][name]),after=faction_score(c['faction_after'][name])) for name in (c['from'],c['to']))
         elif c['label']=='관직 파직':line=c['name']+' '+c['office']+' 파직 · 후임 미정'
         elif c['label']=='특별조사단 설치':line=c['name']+' 설치'
+        elif c['label']=='육군 훈련 인수':line=c['name']+' · '+c['grade']+' '+format(c['amount'],',')+'명 확보·승급'
+        elif c['label']=='즉시 징집 지연':line=c['name']+' · '+quarter_label(c['due'])+' 기본 인원 확보 예정'
         elif c['label']=='군사 자산 인수':line='군사 자산 '+c['name']+' '+str(c['amount'])+' 인수 · 계획량 ×'+str(c['multiplier'])+' · 연간 유지비 '+g.format_score(c['annual_upkeep'])+' · '+('운용 가능' if c['service_ready'] else '운용 인력·여건 확보 대기')
         elif c['label']=='장기 착수':line='장기 착수 · 현금 '+g.format_score(c['paid'])+' · '+str(c['duration'])+'분기'
         elif c['label']=='시설 보정치 등록':line='시설 보정치 '+c['name']+' · '+c['field_name']+' '+f'{c["modifier"]:+d}'
@@ -192,15 +194,15 @@ def event_block(s,event):
         cost='현금 **'+g.format_score(c['cash_cost'])+'** × 참여거점 **'+str(c['disclosure']['participant_count'])+'개**'
         pooled=c.get('growth_distribution',{}).get('version')==2
         if pooled:cost='총현금 **'+g.format_score(c['cash_cost'])+'** · 효과 ÷ 참여거점 **'+str(len(c['growth_distribution']['node_ids']))+'개**'
-        if c.get('task_reward'):
+        if c.get('task_reward') and not c.get('army_action'):
             cost+=' · 성장 보상 **'+g.format_score(c['task_reward']['multiplier'])+'배**'
             if c['task_reward']['version']==2:cost+=' (통합 난이도 '+esc(c['task_reward']['difficulty'])+')'
             else:cost+=' (과업 '+g.format_score(c['task_reward']['task_factor'])+' × 범위 '+g.format_score(c['task_reward']['scale_factor'])+')'
         if c['mode']=='project':
             spec=c['project_spec']
             preview=c.get('workload_duration',{}).get('converted',spec['duration'])
-            cost+=' · 기간 **'+str(preview['base'])+'분기** × '+(str(len(c['growth_distribution']['node_ids']))+'개 거점' if pooled else '참여거점수')
-            if c.get('workload_duration'):
+            cost+=' · 기간 **'+str(preview['base'])+'분기**'+(' (확정)' if c.get('army_action') else ' × '+(str(len(c['growth_distribution']['node_ids']))+'개 거점' if pooled else '참여거점수'))
+            if c.get('workload_duration') and not c.get('army_action'):
                 cost+=' · 예상 범위 '+str(preview['min'])+'~'+str(preview['max'])+'분기 · 착수 직전 확정'
             if event.get('relative_rule'):
                 cost+=' · 완료 '+('난이도 **'+esc(spec['completion_level']) if relative.is_integrated(event) else '요구 수준 **'+str(spec['completion_requirement']))+'** · 착수 전문 역량 고정'
@@ -228,6 +230,10 @@ def event_block(s,event):
             effect+='<br>기술: '+esc(military['technology_basis'])+' · 최대 2배 예산: '+esc(military['budget_basis'])+' · 운용: '+esc(military['service_basis'])
             for resource in military['resources']:
                 effect+='<br>자원 '+esc(resource['id'])+' · 가용 '+str(resource['capacity'])+' · 단위 소요 '+str(resource['per_unit'])+' · '+esc(resource['basis'])
+        army_action=c.get('army_action')
+        if army_action:
+            effect+='<br>육군 '+esc({'recruit':'즉시 징집','train':'기존 병력 단계 승급','special':'특임군 신규 양성'}[army_action['operation']])+' · 기본 '+format(army_action['quantity'],',')+'명'
+            effect+='<br>'+('승급 인원 고정·성공 이상 한 단계 상승' if army_action['operation']=='train' else '성공 기본량·대성공/초성공 2배·추가 양성비 없음')+' · 실패/대실패/초실패 1/2/3분기 보완 후 기본량 · 초성공/초실패 출처 역량 +1/−1'
         component=c['component_spec']
         if 'success_category' in component or 'failure_category' in component:
             effect+='<br>등록 종류: 초성공 '+esc(generation_category.LABELS[component.get('success_category','experience')])+' / 초실패 '+esc(generation_category.LABELS[component.get('failure_category','experience')])
@@ -485,9 +491,8 @@ def render_scoreboard(s):
         rows.append([name]+[g.format_score(s['national_totals'][name][f] if f in g.RULE['fields'] else country['central'][f]) for f in fields])
     lines.append('## 외국 국정 — 초기 추정 및 실제 정산\n'+markdown_table(['국가']+fields,rows))
     lines.append('### 외교·국가 상태\n'+markdown_table(['국가','왕권/중앙 통제','외교 역량','민심','대조선 태도'],[[c,'미정',g.format_score(v['central']['외교']),g.format_score(s['national_totals'][c]['민심']),g.format_score(s['attitudes'][c]) if c in s['attitudes'] else '미등록'] for c,v in s['countries'].items() if c!='조선']))
-    lines.append('## 육군 상비·예비 편제 — 승인 추정\n'+markdown_table(['구분','사단','병력','상태'],[['전국 운용 병력',str(s['army']['division_equivalents'])+'개 환산',f'{s["army"]["personnel"]:,}명','상비/예비·배치 미정'],['추가 예비','미정','미정','별도 추정 전']]))
+    lines.append(render_army(s))
     lines.append('### 전차\n'+markdown_table(['구분','편제','수량','상태'],[['전차','미편성','0대','기술/도입 전']]))
-    lines.append('## 해병 — 승인 추정\n'+markdown_table(['구분','사단','병력','상태'],[['독립 해병','미정','미정','별도 초기 추정 없음']]))
     lines.append('## 해군 편제 — 승인 추정\n'+markdown_table(['함종','보유','가용(보유에 포함)'],[[kind,str(count)+'척',str(s['deployable_ships'][kind])+'척'] for kind,count in s['ships'].items()]))
     lines.append('조선 전통 군선의 슬루프 분류는 서양 슬루프 동등 성능을 뜻하지 않는다. 함대/배속/성능 보정 미정.\n')
     lines.append('## 공군 편제\n'+markdown_table(['기종','보유','작전편제','잉여'],[[name,'0대','미편성','—'] for name in ['전투기','폭격기','훈련기']]))
@@ -611,3 +616,28 @@ def deliver_report(state, folder, candidate_body=None):
     if candidate_body is not None and candidate_body!=original:
         raise ValueError('전달 예정 본문이 검수 원문과 다름·요약/재작성/누락 전달 금지')
     return original
+
+
+def render_army(s):
+    from decimal import Decimal as D
+    loader=importlib.util.spec_from_file_location('army_display',ROOT/'육군훈련.py')
+    training=importlib.util.module_from_spec(loader);loader.loader.exec_module(training)
+    army=s['army']
+    if not army.get('training_version'):
+        return '## 육군 편제\n'+markdown_table(['병력','상태'],[[format(army['personnel'],',')+'명','등급 도입 전']])
+    counts=training.totals(army);deployed=training.totals(army,True);rows=[]
+    for grade,rule in training.RULE['grades'].items():
+        n=counts[grade]
+        rows.append([grade,format(n,','),rule['multiplier']+'배',g.format_score(D(n)*D(rule['multiplier'])),format(deployed[grade],','),g.format_score(training.annual_cost({grade:n})),g.format_score(training.annual_cost({grade:deployed[grade]},war=True)/4)])
+    rows.append(['합계',format(army['personnel'],','),'—',g.format_score(training.effective(counts)),format(sum(deployed.values()),','),g.format_score(training.annual_cost(counts)),g.format_score(training.annual_cost(deployed,war=True)/4)])
+    text='## 육군 등급별 병력\n\n'+markdown_table(['등급','실제 인원','전투 배율','유효 병력','출전 인원','연간 평시 유지비','출전 기준 분기 전비'],rows)
+    text+='\n징집병·예비군은 비상시 편성·평시 유지비 없음. 유효 병력은 전투 판정용이며 실제 인구·비용 인원과 구분한다. 전비는 실제 출전 인원의 등급별 연간 기준액÷4이며 별도 동원 유지비는 없다.\n'
+    pending=[]
+    for p in army['pending_recruits'].values():pending.append([p['title'],'징집 지연',format(p['choice']['army_action']['quantity'],','),quarter_label(p['due'])])
+    for p in s['projects'].values():
+        a=p['choice'].get('army_action')
+        if a and p['status'] in ('active','delayed'):
+            pending.append([p['title'],'특임군 양성·전투 불가' if a['operation']=='special' else '승급 훈련·기존 등급 유지',format(a['quantity'],','),quarter_label(p.get('auto_complete_quarter',p['due']))])
+    text+='\n### 모집·훈련 중인 병력\n\n'+(markdown_table(['사업','상태','기본 대상 인원','다음 판정·인수'],pending) if pending else '없음.\n')
+    text+='\n훈련 수용 한도·자동 숙련 감퇴 없음. 신규 모집·양성은 최대 2배 인구 한도를 예약하며 훈련생·예약 인원은 위 확보 병력에 포함하지 않는다.\n'
+    return text

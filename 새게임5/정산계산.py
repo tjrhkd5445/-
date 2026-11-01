@@ -55,25 +55,31 @@ def annual_tax(nodes, *, capacity_multiplier=1, base_multiplier=1):
     return total
 
 
-def military_annual_cost(personnel, ships):
+def military_annual_cost(personnel, ships, *, army_grades=None, war=False):
     """전국 보유 또는 출전 전력의 연간 군사 유지비. 전투력 계수가 아니다."""
     policy = rules()['peace_upkeep']
     weights = policy['ship_cost_weights']
     if set(ships) - set(weights):
         raise ValueError('현재 유지비 미등록 함종')
-    return (count(personnel, '육군 병력') / policy['personnel_per_cash']
+    if army_grades is not None:
+        if sum(army_grades.values())!=count(personnel,'육군 병력'):raise ValueError('등급별 실제 병력 합계 불일치')
+        loader=importlib.util.spec_from_file_location('army_finance',ROOT/'육군훈련.py')
+        training=importlib.util.module_from_spec(loader);loader.loader.exec_module(training)
+        army_cost=training.annual_cost(army_grades,war=war)
+    else:army_cost=count(personnel,'육군 병력')/policy['personnel_per_cash']
+    return (army_cost
             + sum((count(ships.get(kind, 0), kind) * weight
                    for kind, weight in weights.items()), Decimal(0))
             / policy['ships_per_weighted_cash'])
 
 
-def annual_upkeep(personnel, ships, administration, *, civil_multiplier=1):
+def annual_upkeep(personnel, ships, administration, *, civil_multiplier=1, army_grades=None):
     policy = rules()['peace_upkeep']
-    return military_annual_cost(personnel, ships) + number(administration, '행정') / policy['administration_per_cash'] * number(civil_multiplier,'일반행정비계수')
+    return military_annual_cost(personnel, ships,army_grades=army_grades) + number(administration, '행정') / policy['administration_per_cash'] * number(civil_multiplier,'일반행정비계수')
 
 
 def war_quarter(*, cash, payment, personnel, ships, endurance,
-                battle_loss=0, final_goal_completed=False, side='attacker'):
+                battle_loss=0, final_goal_completed=False, side='attacker', army_grades=None):
     """단일 전쟁의 분기 계산. 현금은 다른 거래/전쟁 배분 후 잔액을 입력한다.
 
     반복 호출은 미리보기일 뿐 지급이 아니다. 실제 턴 처리기는 전쟁ID/분기별
@@ -82,7 +88,7 @@ def war_quarter(*, cash, payment, personnel, ships, endurance,
     if side not in ('attacker', 'defender') or type(final_goal_completed) is not bool:
         raise ValueError('공격/방어측 및 목표 완료 여부 확인 필요')
     policy = rules()['wartime_endurance']
-    need = military_annual_cost(personnel, ships) / policy['annual_quarters']
+    need = military_annual_cost(personnel, ships,army_grades=army_grades,war=True) / policy['annual_quarters']
     available = number(cash, '가용 현금')
     paid = number(payment, '지급액')
     if paid > need or paid > available:
