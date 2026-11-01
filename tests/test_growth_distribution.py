@@ -58,6 +58,58 @@ class GrowthDistributionTests(unittest.TestCase):
         s,c=self.fixture();m.validate(s,c,publication=True);ids=c['growth_distribution']['node_ids'][:]
         s['countries']['조선']['nodes']['future']=copy.deepcopy(next(iter(s['countries']['조선']['nodes'].values())))
         self.assertEqual([x['node_id'] for x in m.targets(s,c)],ids)
+    def test_central_publication_distributes_all_choices_without_ninefold_cost_or_duration(self):
+        from test_standard_runtime import open_planned,event_payload
+        s=open_planned(e.fresh_state('central-pool'))
+        slot=s['schedule'][0];slot.update(kind='central',node_id=None)
+        event=event_payload(s,slot,project=True,cost=2)
+        out=e.publish_event(s,event)
+        for c in out['events'][event['id']]['choices']:
+            self.assertEqual(c['growth_distribution']['version'],3)
+            self.assertEqual(len(m.targets(out,c)),9)
+            self.assertEqual(c['disclosure']['participant_count'],1)
+            self.assertTrue(all(len(row['growth'])==9 for row in c['disclosure']['rows']))
+            self.assertIn('9개 지역에 균등 배분',r.compact_effects(out,c))
+        c=out['events'][event['id']]['choices'][0];single=copy.deepcopy(c);single.pop('growth_distribution')
+        for grade in e.GRADES:self.assertEqual(e.project_terms(c,grade),e.project_terms(single,grade))
+        self.assertNotIn('growth_distribution',event['choices'][0])
+
+    def test_integrated_central_publication_discloses_one_participant_and_nine_recipients(self):
+        from unittest.mock import patch
+        from test_standard_runtime import open_planned,event_payload
+        with patch.object(e,'dependency',e._production_dependency):
+            s=open_planned(e.fresh_state('integrated-central-pool'))
+            slot=s['schedule'][0];slot.update(kind='central',node_id=None)
+            event=event_payload(s,slot,project=True,cost=2)
+            for c in event['choices']:c['requirement']={'difficulty':'보통','reason':'중앙 업무 개선'}
+            event['choices'][0]['project_spec'].update(completion_level='보통',completion_reason='업무 정착')
+            event['opponent'].update(requirement={'difficulty':'보통','reason':'업무 인계 보류'},capacity_field_ids=[])
+            out=e.publish_event(s,event);stored=out['events'][event['id']]
+            self.assertEqual(stored['relative_rule']['version'],'integrated-v2')
+            body=r.event_block(out,stored)
+            self.assertIn('참여거점 **1개**',body)
+            self.assertIn('수혜거점 **9개**',body)
+            self.assertIn('× 1개 참여거점',body)
+            self.assertNotIn('× 9개 거점',body)
+
+    def test_central_pool_preserves_signed_total_and_single_reward_draw(self):
+        for grade in e.GRADES:
+            s,c=self.fixture();c['project_spec'].pop('negative_removal_reward_version');c.pop('growth_distribution')
+            m.prepare(c,s,{'kind':'central'})
+            single=copy.deepcopy(c);single.pop('growth_distribution');base=copy.deepcopy(s)
+            with localcontext() as ctx:
+                ctx.prec=40
+                e.apply_growth(s,c,grade,'central',[],[])
+                e.apply_growth(base,single,grade,'central',[],[])
+                self.assertEqual(sum(Decimal(x['annual_pp']) for x in s['effects']),sum(Decimal(x['annual_pp']) for x in base['effects']))
+            self.assertEqual(s['draws'],base['draws'])
+            self.assertEqual(len(s['effects']),9 if base['effects'] else 0)
+
+    def test_central_scores_and_existing_regional_distribution_remain_unchanged(self):
+        s,c=self.fixture();c.pop('growth_distribution');c['growth_targets'][0].update(scope='central',node_id=None,score='육군')
+        before=copy.deepcopy(c);m.prepare(c,s,{'kind':'central'});self.assertEqual(c,before)
+        s,c=self.fixture();before=copy.deepcopy(c);m.prepare(c,s,{'kind':'regional'});self.assertEqual(c,before)
+
     def test_splits_keep_negative_total_and_remainder(self):
         for value in ('0.1','-0.1','1.23456789'):
             with localcontext() as ctx:

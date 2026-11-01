@@ -164,7 +164,7 @@ def compact_effects(s,c):
     if c.get('growth_distribution'):
         distribution=c['growth_distribution'];base=c['growth_targets'][0]
         area='전국' if distribution['coverage']=='nationwide' else '적용 지역'
-        if distribution['version']==2 and not c.get('project_spec',{}).get('negative_removal_reward_version'):
+        if distribution['version'] in (2,3) and not c.get('project_spec',{}).get('negative_removal_reward_version'):
             facility=c.get('project_spec',{}).get('facility_capacity')
             suffix=(' 준공 시설 역량은 사업 전체 +'+str(facility['modifier'])+'로 한 번 등록.') if facility else ''
             return base['country']+' '+area+' '+base['score']+' 성장 보상 총량을 '+str(len(distribution['node_ids']))+'개 지역에 균등 배분.'+suffix
@@ -192,7 +192,9 @@ def event_block(s,event):
     fields={f['id']:f['name'] for file in ('구형사건분야.json','사건분야.json') for f in json.loads((ROOT/file).read_text())['fields']}
     for c in event['choices']:
         cost='현금 **'+g.format_score(c['cash_cost'])+'** × 참여거점 **'+str(c['disclosure']['participant_count'])+'개**'
+        central_pool=c.get('growth_distribution',{}).get('version')==3
         pooled=c.get('growth_distribution',{}).get('version')==2
+        if central_pool:cost='총현금 **'+g.format_score(c['cash_cost'])+'** · 참여거점 **1개** · 성장 총량 ÷ 수혜거점 **'+str(len(c['growth_distribution']['node_ids']))+'개**'
         if pooled:cost='총현금 **'+g.format_score(c['cash_cost'])+'** · 효과 ÷ 참여거점 **'+str(len(c['growth_distribution']['node_ids']))+'개**'
         if c.get('task_reward') and not c.get('army_action'):
             cost+=' · 성장 보상 **'+g.format_score(c['task_reward']['multiplier'])+'배**'
@@ -201,7 +203,7 @@ def event_block(s,event):
         if c['mode']=='project':
             spec=c['project_spec']
             preview=c.get('workload_duration',{}).get('converted',spec['duration'])
-            cost+=' · 기간 **'+str(preview['base'])+'분기**'+(' (확정)' if c.get('army_action') else ' × '+(str(len(c['growth_distribution']['node_ids']))+'개 거점' if pooled else '참여거점수'))
+            cost+=' · 기간 **'+str(preview['base'])+'분기**'+(' (확정)' if c.get('army_action') else ' × 1개 참여거점' if central_pool else ' × '+(str(len(c['growth_distribution']['node_ids']))+'개 거점' if pooled else '참여거점수'))
             if c.get('workload_duration') and not c.get('army_action'):
                 cost+=' · 예상 범위 '+str(preview['min'])+'~'+str(preview['max'])+'분기 · 착수 직전 확정'
             if event.get('relative_rule'):

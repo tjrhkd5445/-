@@ -32,6 +32,8 @@ def terms(c,grade,e):
 
 
 def publish(state,event,e):
+    slot=next((r for r in state['schedule'] if r['id']==event.get('slot_id')),None)
+    for choice in event.get('choices',[]):e.dependency('성장보상배분').prepare(choice,state,slot)
     event=e.dependency('효과선정').prepare(event)
     def action(s):
         e.require(s['phase']=='open','열린 분기에서 착수안 공개')
