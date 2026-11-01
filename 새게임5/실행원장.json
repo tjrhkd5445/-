@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 737,
+  "revision": 738,
   "quarter_index": 23,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -23074,6 +23074,11 @@
       "id": "resolve:q23-japan-formal-treaty-ratification-event",
       "quarter": 23,
       "revision": 737
+    },
+    {
+      "id": "reserve:foreign-minister-royalist-defection",
+      "quarter": 23,
+      "revision": 738
     }
   ],
   "settlements": [],
@@ -25427,6 +25432,29 @@
       ],
       "player_text": "ai야 이 자유행동 사건 판정하자. 사건생성-선택지까지 줘. / 대표: 윤태희 외무대신",
       "status": "scheduled",
+      "requested_at": 23,
+      "source": "player_request"
+    },
+    {
+      "id": "foreign-minister-royalist-defection",
+      "quarter": 24,
+      "node_id": null,
+      "title": "자유행동 · 외무대신의 왕권파 전향 — 실제대항·풍양조씨파",
+      "field_ids": [
+        101,
+        104,
+        109
+      ],
+      "player_text": "좋소 다음 분기에 총리와 이를 논의하겠소. 다음턴에 자유행동사건으로 외무대신의 왕권파 전향 사건을 넣어줘. 실제대항이고 대항상대는 풍양조씨파.",
+      "free_action": true,
+      "requested_type": "actual_opposition",
+      "requested_opponent": {
+        "name": "풍양조씨파",
+        "faction": "풍양조씨파",
+        "discussion_partner": "한도연 총리대신"
+      },
+      "context_summary": "윤태희는 왕권파 전향 의사를 밝혔다. 국왕은 기존 외무 관원의 실무 참여, 외무 창구의 일관성·협상 재량과 이견 제기, 합의한 조약 시행 지원을 허락했다. 다음 분기 한도연 총리와 전향에 따른 정치적 조정·관원 참여·집행 협조를 논의한다. 풍양조씨파의 실제 저지 행동과 요구는 사건 공개 시 구체화하며 현재 보복·범죄·업무 중단은 확정하지 않는다. 예약 단계에서는 윤태희 소속과 파벌 점수·판정보정을 변경하지 않는다.",
+      "status": "queued",
       "requested_at": 23,
       "source": "player_request"
     }
