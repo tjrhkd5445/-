@@ -1,0 +1,1370 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            137
+          ],
+          "applied_modifier_ids": [
+            "facility:평안도대공방",
+            "facility:한성대공방"
+          ],
+          "automatic_modifier_ids": [
+            "facility:평안도대공방",
+            "facility:한성대공방"
+          ],
+          "excluded": [],
+          "parts": {
+            "공업·기술 역량": 2,
+            "왕권파": 4,
+            "조선 교육": 2,
+            "조선 기술": 2
+          },
+          "source_field_id": 137,
+          "total": 10
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              137
+            ],
+            "applied_modifier_ids": [
+              "facility:평안도대공방",
+              "facility:한성대공방"
+            ],
+            "automatic_modifier_ids": [
+              "facility:평안도대공방",
+              "facility:한성대공방"
+            ],
+            "excluded": [],
+            "parts": {
+              "공업·기술 역량": 2,
+              "왕권파": 4,
+              "조선 교육": 2,
+              "조선 기술": 2
+            },
+            "source_field_id": 137,
+            "total": 10
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              119
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-04"
+            ],
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-04"
+            ],
+            "excluded": [],
+            "parts": {
+              "왕권파": 4,
+              "조선 상업": 4,
+              "조선 재정": 3,
+              "통상·상공업 역량": 1
+            },
+            "source_field_id": 119,
+            "total": 12
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              134
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "공공정보·언론 역량": 0,
+              "왕권파": 4,
+              "조선 민심": 4,
+              "조선 행정": 5
+            },
+            "source_field_id": 134,
+            "total": 13
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": 3,
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "기술",
+                "교육"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q22-slot-4-event-1"
+            },
+            "burden_reason": "한성 기존 공방의 교습칸 분리·보수와 기본 공구를 갖추는 소규모 구축 비용이다. 기존 생산 설비 전체를 신설하지 않으며 별도 수익은 붙이지 않는다.",
+            "cash_cost": "3.00",
+            "component_spec": {
+              "failure_name": "기존 공방 안 소규모 견습 교습칸의 혼선",
+              "field_id": 137,
+              "success_name": "기존 공방 안 소규모 견습 교습칸의 숙련"
+            },
+            "cost_profile": "소규모",
+            "disclosure": {
+              "burden_reason": "한성 기존 공방의 교습칸 분리·보수와 기본 공구를 갖추는 소규모 구축 비용이다. 기존 생산 설비 전체를 신설하지 않으며 별도 수익은 붙이지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 기술 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 기술 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 기술 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "3.00",
+                  "direct": [],
+                  "duration": 4,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 기술 +0.58~+0.66%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "3.00",
+                  "direct": [],
+                  "duration": 3,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 기술 +2.30~+2.63%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "2.00",
+                  "direct": [],
+                  "duration": 3,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 기술 +4.03~+4.61%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 기술 (교습칸 준공·가동과 한성 기술 전수 개선의 직접 수혜 지역과 분야)",
+                "준공·가동 후 시설 역량 공업·기술 +1 · 한성의 기존 공방 내부 한 칸 · 장인 한 조가 견습생을 나누어 가르치는 소규모 실습 공간 · 현재 목공·금속 공구와 기존 작업장 보수 기술만 사용 · 운영: 기존 공방의 담당 장인과 합의한 교습 순번으로 가동한다. 기본 공구와 공간 보수는 사업비에 포함하고 반복 소모품은 기존 운영비 안에서 배분하며 별도 현금 수익은 없다."
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "교습칸 준공·가동과 한성 기술 전수 개선",
+              "nonduplication": "기존 사업의 준공·현금 수입·별도 권한 이전을 중복 보상하지 않는다.",
+              "primary": "facility",
+              "reason": "제안 행동이 직접 개선하는 성과에 해당한다.",
+              "target": "소규모 공공 교습공간 확충",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "none",
+              "성공": "choice",
+              "실패": "none",
+              "초성공": "choice",
+              "초실패": "none"
+            },
+            "expected_effect": "교습칸 준공·가동과 한성 기술 전수 개선",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "교습칸 준공·가동과 한성 기술 전수 개선의 직접 수혜 지역과 분야",
+                "scope": "node",
+                "score": "기술"
+              }
+            ],
+            "mode": "project",
+            "number": 1,
+            "policy_id": "q22-slot-4-event-1",
+            "project_spec": {
+              "cash": {
+                "base": "3.00",
+                "max": "4.00",
+                "min": "2.00"
+              },
+              "completion_dc": 0,
+              "completion_effects_by_grade": {
+                "대성공": [],
+                "대실패": [],
+                "성공": [],
+                "실패": [],
+                "초성공": [],
+                "초실패": []
+              },
+              "completion_field_ids": [
+                137
+              ],
+              "completion_level": "보통",
+              "completion_reason": "기존 공방 안 한 칸의 보수·배치와 장인 교습 운영 준비를 하는 현재 기술의 소규모 구축이다.",
+              "completion_requirement": 0,
+              "duration": {
+                "base": 3,
+                "max": 5,
+                "min": 2
+              },
+              "facility_capacity": {
+                "country": "조선",
+                "field_id": 137,
+                "field_name": "공업·기술",
+                "kind": "facility",
+                "modifier": 1,
+                "name": "한성 공방 견습 교습칸"
+              },
+              "facility_location": "한성의 기존 공방 내부 한 칸",
+              "facility_operation": "기존 공방의 담당 장인과 합의한 교습 순번으로 가동한다. 기본 공구와 공간 보수는 사업비에 포함하고 반복 소모품은 기존 운영비 안에서 배분하며 별도 현금 수익은 없다.",
+              "facility_scale": "장인 한 조가 견습생을 나누어 가르치는 소규모 실습 공간",
+              "facility_technology": "현재 목공·금속 공구와 기존 작업장 보수 기술만 사용",
+              "project_type": "construction",
+              "result_speech": {
+                "대성공": "전하, 견습생을 가르칠 교습칸과 공구 배치를 마쳤사옵니다.",
+                "대실패": "전하, 교습칸 마련과 운영 준비가 미진하여 보완한 뒤 열겠사옵니다.",
+                "성공": "전하, 견습생을 가르칠 교습칸과 공구 배치를 마쳤사옵니다.",
+                "실패": "전하, 교습칸 마련과 운영 준비가 미진하여 보완한 뒤 열겠사옵니다.",
+                "초성공": "전하, 견습생을 가르칠 교습칸과 공구 배치를 마쳤사옵니다.",
+                "초실패": "전하, 교습칸 마련과 운영 준비가 미진하여 보완한 뒤 열겠사옵니다."
+              }
+            },
+            "proposer_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+            "relative_forecast": {
+              "advantage": -0.3066089059616453,
+              "distribution_kind": "nonopposed",
+              "opponent": null,
+              "ours": {
+                "advantage": -0.3946437978534809,
+                "base": 183.44097651300493,
+                "budget": 0.0,
+                "development_log2": -0.05844379785348108,
+                "expert": 2.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "기술",
+                    "교육"
+                  ],
+                  "initial_national_scores": {
+                    "교육": 185.0,
+                    "기술": 165.0
+                  },
+                  "initial_scores": {
+                    "교육": 185.0,
+                    "기술": 165.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 4,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "교육": 194.5734385448125,
+                  "기술": 172.94545502054618
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.023942681528313137,
+                "대실패": 0.27605731847168685,
+                "성공": 0.4,
+                "실패": 0.3,
+                "초성공": 0,
+                "초실패": 0
+              },
+              "requirement": 0.4054651081081644,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -0.3946437978534809,
+              "base": 183.44097651300493,
+              "budget": 0.0,
+              "development_log2": -0.05844379785348108,
+              "expert": 2.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "기술",
+                  "교육"
+                ],
+                "initial_national_scores": {
+                  "교육": 185.0,
+                  "기술": 165.0
+                },
+                "initial_scores": {
+                  "교육": 185.0,
+                  "기술": 165.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 4,
+                "node_id": null,
+                "quarter": 0
+              },
+              "national_scores": {
+                "교육": 194.5734385448125,
+                "기술": 172.94545502054618
+              },
+              "political": 4.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "현재의 인력·기구·기록으로 실행할 수 있으나 여러 당사자의 업무 차례와 책임을 맞추어야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "한성 기존 공방의 한 칸을 분리·보수해 공용 공구를 안전하게 놓고 장인과 견습의 교습 차례를 정하여 운영한다.",
+              "burden": "공간 보수와 공구 비치 비용을 들이고 장인이 합의한 시간에 교습을 맡는다.",
+              "observable_result": "교습칸 준공·가동과 한성 기술 전수 개선"
+            },
+            "reward_kind": "유료즉시",
+            "speech": "전하, 한성 기존 공방의 한 칸을 분리·보수해 공용 공구를 안전하게 놓고 장인과 견습의 교습 차례를 정하여 운영한다. 공간 보수와 공구 비치 비용을 들이고 장인이 합의한 시간에 교습을 맡는다. 교습칸 준공·가동과 한성 기술 전수 개선을 도모하겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "기존 공방 안 소규모 견습 교습칸",
+            "workload_duration": {
+              "converted": {
+                "base": 4,
+                "max": 6,
+                "min": 3
+              },
+              "current_base": "183.4409765130050647222383613984067670484",
+              "fixed_quarter": 22,
+              "original": {
+                "base": 3,
+                "max": 5,
+                "min": 2
+              },
+              "phase": "preview",
+              "ratio": "1.041341883125410890137514734191271070399",
+              "reference": "191.0247719244169642385834660997480226418",
+              "version": "era-workload-v1"
+            },
+            "workload_reference": {
+              "base": "191.0247719244169642385834660997480226418",
+              "fields": {
+                "교육": {
+                  "growth_multiplier": "5.539545454545454545454545454545454545455",
+                  "initial": "185",
+                  "trend_field": "교육",
+                  "value": "203.2650941842373380895518718630680249993"
+                },
+                "기술": {
+                  "growth_multiplier": "4.634979480164158686730506155950752393981",
+                  "initial": "165",
+                  "trend_field": "기술",
+                  "value": "179.5215437024369187434797999490160396514"
+                }
+              },
+              "node_id": null,
+              "quarter": 22,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "재정",
+                "상업"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q22-slot-4-event-2"
+            },
+            "burden_reason": "기존 담당자·인편·장부의 운영 조정이며 별도 재물 손실·신규 구입·강제 동원을 추가하지 않는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "견습 공구 대여·반납 장부 정비의 혼선",
+              "field_id": 119,
+              "success_name": "견습 공구 대여·반납 장부 정비의 숙련"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자·인편·장부의 운영 조정이며 별도 재물 손실·신규 구입·강제 동원을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 재정 −1.39%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 재정 −0.35%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 재정 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 재정 +0.35%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 재정 +1.39%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 재정 +2.42%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 재정 (한성 견습 지원 물품의 재정 관리 개선의 직접 수혜 지역과 분야)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "한성 견습 지원 물품의 재정 관리 개선",
+              "nonduplication": "기존 사업의 준공·현금 수입·별도 권한 이전을 중복 보상하지 않는다.",
+              "primary": "growth",
+              "reason": "제안 행동이 직접 개선하는 성과에 해당한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "한성 견습 지원 물품의 재정 관리 개선",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "한성 견습 지원 물품의 재정 관리 개선의 직접 수혜 지역과 분야",
+                "scope": "node",
+                "score": "재정"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q22-slot-4-event-2",
+            "proposer_id": "person-16-chamber-commerce-chair-19",
+            "relative_forecast": {
+              "advantage": 1.1063806715568727,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": -0.3946437978534809,
+                "base": 183.44097651300493,
+                "budget": 0.0,
+                "development_log2": -0.05844379785348108,
+                "expert": 2.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "기술",
+                    "교육"
+                  ],
+                  "initial_national_scores": {
+                    "교육": 185.0,
+                    "기술": 165.0
+                  },
+                  "initial_scores": {
+                    "교육": 185.0,
+                    "기술": 165.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 4,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "교육": 194.5734385448125,
+                  "기술": 172.94545502054618
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": 0.9070376854674754,
+                "base": 335.09959639991837,
+                "budget": 0.0,
+                "development_log2": -0.007562314532524539,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "재정",
+                    "상업"
+                  ],
+                  "initial_national_scores": {
+                    "상업": 350.0,
+                    "재정": 280.0
+                  },
+                  "initial_scores": {
+                    "상업": 350.0,
+                    "재정": 280.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 7,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "상업": 378.5806307950526,
+                  "재정": 296.6124792796867
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.27797356638645354,
+                "대실패": 0.08202643361354639,
+                "성공": 0.3510132168067732,
+                "실패": 0.16651982521015982,
+                "초성공": 0.12246695798306706,
+                "초실패": 0
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": 0.9070376854674754,
+              "base": 335.09959639991837,
+              "budget": 0.0,
+              "development_log2": -0.007562314532524539,
+              "expert": 1.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "재정",
+                  "상업"
+                ],
+                "initial_national_scores": {
+                  "상업": 350.0,
+                  "재정": 280.0
+                },
+                "initial_scores": {
+                  "상업": 350.0,
+                  "재정": 280.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 7,
+                "node_id": null,
+                "quarter": 0
+              },
+              "national_scores": {
+                "상업": 378.5806307950526,
+                "재정": 296.6124792796867
+              },
+              "political": 4.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "현재의 인력·기구·기록으로 실행할 수 있으나 여러 당사자의 업무 차례와 책임을 맞추어야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "기존 공방과 상인이 빌려 주는 교습용 공구의 수량·반납·수선 비용을 장부로 맞춰 분실과 중복 구입을 줄인다.",
+              "burden": "새 시설을 짓는 대신 기존 보유자의 공구를 합의한 범위에서 돌려 쓴다.",
+              "observable_result": "한성 견습 지원 물품의 재정 관리 개선"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 기존 공방과 상인이 빌려 주는 교습용 공구의 수량·반납·수선 비용을 장부로 맞춰 분실과 중복 구입을 줄인다. 새 시설을 짓는 대신 기존 보유자의 공구를 합의한 범위에서 돌려 쓴다. 한성 견습 지원 물품의 재정 관리 개선을 도모하겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "견습 공구 대여·반납 장부 정비",
+            "workload_reference": {
+              "base": "336.8607321835869149304892457367325927398",
+              "fields": {
+                "상업": {
+                  "growth_multiplier": "3.813293650793650793650793650793650793651",
+                  "initial": "350",
+                  "trend_field": "상업",
+                  "value": "376.7381129640521168822783951212827275954"
+                },
+                "재정": {
+                  "growth_multiplier": "3.770696548435608700436489014415141400432",
+                  "initial": "280",
+                  "trend_field": "재정",
+                  "value": "301.2043352727891573074107414850201299921"
+                }
+              },
+              "node_id": null,
+              "quarter": 22,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "민심",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q22-slot-4-event-3"
+            },
+            "burden_reason": "기존 담당자·인편·장부의 운영 조정이며 별도 재물 손실·신규 구입·강제 동원을 추가하지 않는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "견습 기회·부담의 공개 안내의 혼선",
+              "field_id": 134,
+              "success_name": "견습 기회·부담의 공개 안내의 숙련"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자·인편·장부의 운영 조정이며 별도 재물 손실·신규 구입·강제 동원을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 민심 −1.09%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 민심 −0.27%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 민심 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 민심 +0.27%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 민심 +1.09%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 민심 +1.90%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 민심 (한성 견습 제도의 신뢰와 민심 개선의 직접 수혜 지역과 분야)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "한성 견습 제도의 신뢰와 민심 개선",
+              "nonduplication": "기존 사업의 준공·현금 수입·별도 권한 이전을 중복 보상하지 않는다.",
+              "primary": "growth",
+              "reason": "제안 행동이 직접 개선하는 성과에 해당한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "한성 견습 제도의 신뢰와 민심 개선",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "한성 견습 제도의 신뢰와 민심 개선의 직접 수혜 지역과 분야",
+                "scope": "node",
+                "score": "민심"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q22-slot-4-event-3",
+            "proposer_id": "person-33-journalists-association-kim-hyojin-34",
+            "relative_forecast": {
+              "advantage": 1.1958029626612996,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": -0.3946437978534809,
+                "base": 183.44097651300493,
+                "budget": 0.0,
+                "development_log2": -0.05844379785348108,
+                "expert": 2.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "기술",
+                    "교육"
+                  ],
+                  "initial_national_scores": {
+                    "교육": 185.0,
+                    "기술": 165.0
+                  },
+                  "initial_scores": {
+                    "교육": 185.0,
+                    "기술": 165.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 4,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "교육": 194.5734385448125,
+                  "기술": 172.94545502054618
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": 1.0355549190179598,
+                "base": 404.27859796142855,
+                "budget": 0.0,
+                "development_log2": -0.0022450809820400153,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "민심",
+                    "행정"
+                  ],
+                  "initial_national_scores": {
+                    "민심": 360.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "민심": 360.0,
+                    "행정": 390.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "민심": 389.15698098352294,
+                  "행정": 419.98780121222694
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.2873013214745128,
+                "대실패": 0.07269867852548721,
+                "성공": 0.34634933926274364,
+                "실패": 0.15952400889411533,
+                "초성공": 0.134126651843141,
+                "초실패": 0
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": 1.0355549190179598,
+              "base": 404.27859796142855,
+              "budget": 0.0,
+              "development_log2": -0.0022450809820400153,
+              "expert": 0.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "민심",
+                  "행정"
+                ],
+                "initial_national_scores": {
+                  "민심": 360.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "민심": 360.0,
+                  "행정": 390.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 8,
+                "node_id": null,
+                "quarter": 0
+              },
+              "national_scores": {
+                "민심": 389.15698098352294,
+                "행정": 419.98780121222694
+              },
+              "political": 4.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "현재의 인력·기구·기록으로 실행할 수 있으나 여러 당사자의 업무 차례와 책임을 맞추어야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "기존 공방의 견습 가능 시간과 맡길 일·비용·질문할 곳을 공개하고 장인과 견습의 이견을 듣는다.",
+              "burden": "모집을 먼저 약속하지 않고 실제 가능한 자리와 부담만 확인해 알린다.",
+              "observable_result": "한성 견습 제도의 신뢰와 민심 개선"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 기존 공방의 견습 가능 시간과 맡길 일·비용·질문할 곳을 공개하고 장인과 견습의 이견을 듣는다. 모집을 먼저 약속하지 않고 실제 가능한 자리와 부담만 확인해 알린다. 한성 견습 제도의 신뢰와 민심 개선을 도모하겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "견습 기회·부담의 공개 안내",
+            "workload_reference": {
+              "base": "404.9082145836719849822520004605925156439",
+              "fields": {
+                "민심": {
+                  "growth_multiplier": "4.278301886792452830188679245283018867924",
+                  "initial": "360",
+                  "trend_field": "민심",
+                  "value": "389.9621258097388382757738027113532436759"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "390",
+                  "trend_field": "행정",
+                  "value": "420.4271424998024420840272832369362142622"
+                }
+              },
+              "node_id": null,
+              "quarter": 22,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              137
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "공업·기술 역량": 2
+            },
+            "rule": "start-capacities",
+            "source_field_id": 137,
+            "total": 2
+          }
+        },
+        "core_effect": "facility",
+        "core_target": "소규모 공공 교습공간 확충",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "1f8954f480548bae5fa140aeabe9419ffaa886d12144faf29c53ea1218a60584",
+        "effect_selection_version": 1,
+        "field_ids": [
+          137,
+          119,
+          134
+        ],
+        "generation_version": 2,
+        "id": "q22-slot-4-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "2a8ea23abe6555bc8dd79070cfe302ebaab923ae708186cab589b23be9a2d812",
+        "person_field_version": 2,
+        "quarter": 22,
+        "relative_baseline_power": {
+          "advantage": -0.3946437978534809,
+          "base": 183.44097651300493,
+          "budget": 0.0,
+          "development_log2": -0.05844379785348108,
+          "expert": 2.0,
+          "initial_anchor": {
+            "country": "조선",
+            "fields": [
+              "기술",
+              "교육"
+            ],
+            "initial_national_scores": {
+              "교육": 185.0,
+              "기술": 165.0
+            },
+            "initial_scores": {
+              "교육": 185.0,
+              "기술": 165.0
+            },
+            "log2_relative": 0.0,
+            "national_bonus": 4,
+            "node_id": null,
+            "quarter": 0
+          },
+          "national_scores": {
+            "교육": 194.5734385448125,
+            "기술": 172.94545502054618
+          },
+          "political": 4.0,
+          "royal": 0.0
+        },
+        "relative_node_id": null,
+        "relative_rule": {
+          "anchor_quarter": 0,
+          "calibration": {
+            "held_out": false,
+            "historical_cases": 63,
+            "success_mae_pp": 2.77581,
+            "success_max_error_pp": 5.20336
+          },
+          "coefficients": {
+            "agreed_start_royal": 0.2,
+            "budget": 0.553,
+            "completion_expert": 0.2,
+            "expert": 0.4406,
+            "initial_national": 0.5638,
+            "nonopposed_intercept": 0.4935,
+            "opposed_contrast": 0.6958,
+            "opposed_difficulty": 0.7268,
+            "opposed_tie": 0.20067069546215124,
+            "relative_development": 1.0,
+            "roleplay": 0.5077,
+            "royal": 0.4345,
+            "support": 0.474
+          },
+          "completion_conditions": false,
+          "difficulty": {
+            "극한": {
+              "completion": 2.1972245773362196,
+              "nonopposed": 2.9444389791664403,
+              "opposed": 1.4,
+              "reward": "1.75"
+            },
+            "다소어려움": {
+              "completion": 0.4054651081081644,
+              "nonopposed": 0.8472978603872037,
+              "opposed": 0.35,
+              "reward": "1.15"
+            },
+            "매우쉬움": {
+              "completion": -0.8472978603872037,
+              "nonopposed": -1.3862943611198906,
+              "opposed": -0.7,
+              "reward": "0.60"
+            },
+            "매우어려움": {
+              "completion": 1.3862943611198906,
+              "nonopposed": 2.1972245773362196,
+              "opposed": 1.05,
+              "reward": "1.50"
+            },
+            "보통": {
+              "completion": 0,
+              "nonopposed": 0.4054651081081644,
+              "opposed": 0,
+              "reward": "1.00"
+            },
+            "쉬움": {
+              "completion": -0.4054651081081644,
+              "nonopposed": -0.4054651081081644,
+              "opposed": -0.35,
+              "reward": "0.80"
+            },
+            "어려움": {
+              "completion": 0.8472978603872037,
+              "nonopposed": 1.3862943611198906,
+              "opposed": 0.7,
+              "reward": "1.30"
+            }
+          },
+          "draw_sides": 9007199254740992,
+          "national_floor": 1,
+          "national_reference": 7,
+          "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+          "support_knee": 5,
+          "support_reference": 3,
+          "version": "integrated-v2"
+        },
+        "reporter_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+        "response_allocation_audit": [
+          {
+            "count_before": 1,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건",
+              "왕권",
+              "외교",
+              "육군",
+              "해군"
+            ],
+            "field_id": 119,
+            "least_used_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건"
+            ],
+            "number": 2,
+            "score": "재정"
+          },
+          {
+            "count_before": 1,
+            "eligible_scores": [
+              "행정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건",
+              "왕권",
+              "외교",
+              "육군",
+              "해군"
+            ],
+            "field_id": 134,
+            "least_used_scores": [
+              "행정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건"
+            ],
+            "number": 3,
+            "score": "민심"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "재정",
+          "민심"
+        ],
+        "result_speech": {
+          "대성공": "전하, 정한 방침대로 일을 수행하여 관계자들이 체감할 개선을 이루었사옵니다.",
+          "대실패": "전하, 정한 방식이 현장에 충분히 맞지 않아 기대한 개선을 이루지 못하였사옵니다.",
+          "성공": "전하, 정한 방침대로 일을 수행하여 관계자들이 체감할 개선을 이루었사옵니다.",
+          "실패": "전하, 정한 방식이 현장에 충분히 맞지 않아 기대한 개선을 이루지 못하였사옵니다.",
+          "초성공": "전하, 정한 방침대로 일을 수행하여 관계자들이 체감할 개선을 이루었사옵니다.",
+          "초실패": "전하, 정한 방식이 현장에 충분히 맞지 않아 기대한 개선을 이루지 못하였사옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "1841년 3분기 기존 장시·공방·담당자의 업무 개선 논의: 중앙 · 한성 공업 견습의 실습 자리 마련",
+          "fact_status": "논의할 운영상 필요만 제시한다. 새로운 사고·범죄·시설·기술 도입 사실을 확정하지 않는다.",
+          "problem": "전하, 한성의 기존 공방에서 견습생에게 공구 쓰는 법과 작업 요령을 가르치려 하나, 생산 작업과 교습이 같은 자리에 겹치면 서로를 방해할 염려가 있사옵니다. 이미 있는 작업장과 현재 쓸 수 있는 공구를 바탕으로 가르칠 자리와 운영 방식을 정할지, 다른 방식으로 견습을 도울지 의논하여 주시옵소서.",
+          "stakeholders": [
+            {
+              "action": "기존 업무를 유지하며 실행 방법의 협의를 요청한다.",
+              "actor": "한성 공방 장인과 견습생",
+              "demand": "교습이 생산과 안전을 해치지 않도록 할 것",
+              "interest": "생산 작업과 실습 교육의 양립"
+            }
+          ],
+          "stakes": "생산 작업과 실습 교육의 양립"
+        },
+        "situation_hash": "dec918b67bd38fe54951b51db0d1967b7a8d674e6071daa89ac140575bf622b2",
+        "slot_id": "q22-slot-4",
+        "speech": "전하, 한성의 기존 공방에서 견습생에게 공구 쓰는 법과 작업 요령을 가르치려 하나, 생산 작업과 교습이 같은 자리에 겹치면 서로를 방해할 염려가 있사옵니다. 이미 있는 작업장과 현재 쓸 수 있는 공구를 바탕으로 가르칠 자리와 운영 방식을 정할지, 다른 방식으로 견습을 도울지 의논하여 주시옵소서.",
+        "stakeholder_review": [
+          {
+            "action": "기존 업무를 유지하며 실행 방법의 협의를 요청한다.",
+            "actor": "한성 공방 장인과 견습생",
+            "demand": "교습이 생산과 안전을 해치지 않도록 할 것",
+            "interest": "생산 작업과 실습 교육의 양립"
+          }
+        ],
+        "status": "published",
+        "title": "중앙 · 한성 공업 견습의 교습공간",
+        "type": "policy_competition",
+        "type_reason": "고정 상황의 이해관계자에게 구체적인 집행 저지 행동이 없으며 개선 방법을 비교하는 정책경쟁이다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "ceiling",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "event_id": "q22-slot-4-event",
+      "player_text": "중2: 1. 한성대공방에 짓는다. 왕권보정 교육·인력양성으로 교습. 주민협의로 시간 합의",
+      "quarter": 22,
+      "reason": "사용자 명시 추가 역량과 집행 지시의 행동 관련성을 검토하여 선택안에만 반영"
+    }
+  ]
+}

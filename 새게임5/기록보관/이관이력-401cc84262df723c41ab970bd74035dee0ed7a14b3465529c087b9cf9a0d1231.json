@@ -1,0 +1,1249 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            130
+          ],
+          "applied_modifier_ids": [],
+          "automatic_modifier_ids": [],
+          "excluded": [],
+          "parts": {
+            "노동·고용 역량": 0,
+            "왕권파": 4,
+            "조선 민심": 4,
+            "조선 상업": 4
+          },
+          "source_field_id": 130,
+          "total": 12
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              130
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "노동·고용 역량": 0,
+              "왕권파": 4,
+              "조선 민심": 4,
+              "조선 상업": 4
+            },
+            "source_field_id": 130,
+            "total": 12
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              131
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "왕권파": 4,
+              "조선 교통·통신": 4,
+              "조선 행정": 5,
+              "통신운영 역량": 0
+            },
+            "source_field_id": 131,
+            "total": 13
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              140
+            ],
+            "applied_modifier_ids": [
+              "1836q4-event-2:component"
+            ],
+            "automatic_modifier_ids": [
+              "1836q4-event-2:component"
+            ],
+            "excluded": [],
+            "parts": {
+              "구휼·사회보장 역량": 1,
+              "왕권파": 4,
+              "조선 민심": 4,
+              "조선 보건": 1
+            },
+            "source_field_id": 140,
+            "total": 10
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "상업",
+                "민심"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q22-slot-1-event-1"
+            },
+            "burden_reason": "기존 담당자·인편·장부의 운영 조정이며 별도 재물 손실·신규 구입·강제 동원을 추가하지 않는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "농가와 합의한 단기 고용 약정의 혼선",
+              "field_id": 130,
+              "success_name": "농가와 합의한 단기 고용 약정의 숙련"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자·인편·장부의 운영 조정이며 별도 재물 손실·신규 구입·강제 동원을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 경상도 상업 −1.48%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 경상도 상업 −0.37%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 경상도 상업 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 경상도 상업 +0.37%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 경상도 상업 +1.48%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 경상도 상업 +2.59%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 경상도 상업 (장시 일손의 공백과 거래 지체 감소의 직접 수혜 지역과 분야)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "장시 일손의 공백과 거래 지체 감소",
+              "nonduplication": "기존 사업의 준공·현금 수입·별도 권한 이전을 중복 보상하지 않는다.",
+              "primary": "growth",
+              "reason": "제안 행동이 직접 개선하는 성과에 해당한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "장시 일손의 공백과 거래 지체 감소",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-05",
+                "reason": "장시 일손의 공백과 거래 지체 감소의 직접 수혜 지역과 분야",
+                "scope": "node",
+                "score": "상업"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q22-slot-1-event-1",
+            "proposer_id": "person-26-royal-consort-hong-yejin-30",
+            "relative_forecast": {
+              "advantage": 1.0868392690016762,
+              "distribution_kind": "nonopposed",
+              "opponent": null,
+              "ours": {
+                "advantage": 0.9988043771098406,
+                "base": 42.04040200399999,
+                "budget": 0.0,
+                "development_log2": -0.03899562289015934,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "상업",
+                    "민심"
+                  ],
+                  "initial_national_scores": {
+                    "민심": 360.0,
+                    "상업": 350.0
+                  },
+                  "initial_scores": {
+                    "민심": 40.0,
+                    "상업": 40.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": "joseon-node-05",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "민심": 42.040402004,
+                  "상업": 42.040402004
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.3477860682185323,
+                "대실패": 0,
+                "성공": 0.4,
+                "실패": 0.25221393178146767,
+                "초성공": 0,
+                "초실패": 0
+              },
+              "requirement": 0.4054651081081644,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": 0.9988043771098406,
+              "base": 42.04040200399999,
+              "budget": 0.0,
+              "development_log2": -0.03899562289015934,
+              "expert": 0.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "상업",
+                  "민심"
+                ],
+                "initial_national_scores": {
+                  "민심": 360.0,
+                  "상업": 350.0
+                },
+                "initial_scores": {
+                  "민심": 40.0,
+                  "상업": 40.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 8,
+                "node_id": "joseon-node-05",
+                "quarter": 0
+              },
+              "national_scores": {
+                "민심": 42.040402004,
+                "상업": 42.040402004
+              },
+              "political": 4.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "현재의 인력·기구·기록으로 실행할 수 있으나 여러 당사자의 업무 차례와 책임을 맞추어야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "상인과 농가가 일할 날짜·맡을 일·품삯을 미리 적고 당사자가 동의한 짧은 교대로 장시 일손을 잇는다.",
+              "burden": "농번기에는 상인이 편한 때만 일손을 쓰지 못하고 농가도 약속한 차례를 지켜야 한다.",
+              "observable_result": "장시 일손의 공백과 거래 지체 감소"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 상인과 농가가 일할 날짜·맡을 일·품삯을 미리 적고 당사자가 동의한 짧은 교대로 장시 일손을 잇는다. 농번기에는 상인이 편한 때만 일손을 쓰지 못하고 농가도 약속한 차례를 지켜야 한다. 장시 일손의 공백과 거래 지체 감소을 도모하겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "농가와 합의한 단기 고용 약정",
+            "workload_reference": {
+              "base": "43.19223848633526051745819949580379024439",
+              "fields": {
+                "민심": {
+                  "growth_multiplier": "4.278301886792452830188679245283018867924",
+                  "initial": "40",
+                  "trend_field": "민심",
+                  "value": "43.32912508997098203064153363459480485288"
+                },
+                "상업": {
+                  "growth_multiplier": "3.813293650793650793650793650793650793651",
+                  "initial": "40",
+                  "trend_field": "상업",
+                  "value": "43.05578433874881335797467372814659743948"
+                }
+              },
+              "node_id": "joseon-node-05",
+              "quarter": 22,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "교통·통신",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q22-slot-1-event-2"
+            },
+            "burden_reason": "기존 담당자·인편·장부의 운영 조정이며 별도 재물 손실·신규 구입·강제 동원을 추가하지 않는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "장시 일손 일정의 연락 차례의 혼선",
+              "field_id": 131,
+              "success_name": "장시 일손 일정의 연락 차례의 숙련"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자·인편·장부의 운영 조정이며 별도 재물 손실·신규 구입·강제 동원을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 경상도 교통·통신 −1.47%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 경상도 교통·통신 −0.37%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 경상도 교통·통신 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 경상도 교통·통신 +0.37%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 경상도 교통·통신 +1.47%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 경상도 교통·통신 +2.57%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 경상도 교통·통신 (일손 일정 전달의 정확성과 연락 지체 개선의 직접 수혜 지역과 분야)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "일손 일정 전달의 정확성과 연락 지체 개선",
+              "nonduplication": "기존 사업의 준공·현금 수입·별도 권한 이전을 중복 보상하지 않는다.",
+              "primary": "growth",
+              "reason": "제안 행동이 직접 개선하는 성과에 해당한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "일손 일정 전달의 정확성과 연락 지체 개선",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-05",
+                "reason": "일손 일정 전달의 정확성과 연락 지체 개선의 직접 수혜 지역과 분야",
+                "scope": "node",
+                "score": "교통·통신"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q22-slot-1-event-2",
+            "proposer_id": "person-30-communications-director-jin-seowoo-31",
+            "relative_forecast": {
+              "advantage": 0.2541345454731655,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": 0.9988043771098406,
+                "base": 42.04040200399999,
+                "budget": 0.0,
+                "development_log2": -0.03899562289015934,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "상업",
+                    "민심"
+                  ],
+                  "initial_national_scores": {
+                    "민심": 360.0,
+                    "상업": 350.0
+                  },
+                  "initial_scores": {
+                    "민심": 40.0,
+                    "상업": 40.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": "joseon-node-05",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "민심": 42.040402004,
+                  "상업": 42.040402004
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": 1.0756423334349545,
+                "base": 44.00843057589873,
+                "budget": 0.0,
+                "development_log2": 0.03784233343495469,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "교통·통신",
+                    "행정"
+                  ],
+                  "initial_national_scores": {
+                    "교통·통신": 300.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "교통·통신": 35.0,
+                    "행정": 45.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": "joseon-node-05",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "교통·통신": 40.949856052373875,
+                  "행정": 47.2954522545
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.18586395131205713,
+                "대실패": 0.17413604868794283,
+                "성공": 0.3429319756560286,
+                "실패": 0.23560203651595713,
+                "초성공": 0.03439796348404289,
+                "초실패": 0.027068024343971403
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": 1.0756423334349545,
+              "base": 44.00843057589873,
+              "budget": 0.0,
+              "development_log2": 0.03784233343495469,
+              "expert": 0.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "교통·통신",
+                  "행정"
+                ],
+                "initial_national_scores": {
+                  "교통·통신": 300.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "교통·통신": 35.0,
+                  "행정": 45.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 8,
+                "node_id": "joseon-node-05",
+                "quarter": 0
+              },
+              "national_scores": {
+                "교통·통신": 40.949856052373875,
+                "행정": 47.2954522545
+              },
+              "political": 4.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "현재의 인력·기구·기록으로 실행할 수 있으나 여러 당사자의 업무 차례와 책임을 맞추어야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "기존 장시 인편을 통해 농가의 일 가능한 날과 상인의 필요한 날을 함께 전하고 일정이 바뀌면 같은 경로로 알린다.",
+              "burden": "기존 인편과 담당자가 일정 전달을 나누어 맡는다.",
+              "observable_result": "일손 일정 전달의 정확성과 연락 지체 개선"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 기존 장시 인편을 통해 농가의 일 가능한 날과 상인의 필요한 날을 함께 전하고 일정이 바뀌면 같은 경로로 알린다. 기존 인편과 담당자가 일정 전달을 나누어 맡는다. 일손 일정 전달의 정확성과 연락 지체 개선을 도모하겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "장시 일손 일정의 연락 차례",
+            "workload_reference": {
+              "base": "42.86908397332068738241946601274669490582",
+              "fields": {
+                "교통·통신": {
+                  "growth_multiplier": "4.218149825540125771072653289743359027424",
+                  "initial": "35",
+                  "trend_field": "교통·통신",
+                  "value": "37.88347020476886272566651720868722780969"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "45",
+                  "trend_field": "행정",
+                  "value": "48.51082413459258947123391729656956318410"
+                }
+              },
+              "node_id": "joseon-node-05",
+              "quarter": 22,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "보건",
+                "민심"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q22-slot-1-event-3"
+            },
+            "burden_reason": "기존 담당자·인편·장부의 운영 조정이며 별도 재물 손실·신규 구입·강제 동원을 추가하지 않는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "노약한 일꾼의 휴식·구호 연결의 혼선",
+              "field_id": 140,
+              "success_name": "노약한 일꾼의 휴식·구호 연결의 숙련"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자·인편·장부의 운영 조정이며 별도 재물 손실·신규 구입·강제 동원을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 경상도 보건 −1.60%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 경상도 보건 −0.40%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 경상도 보건 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 경상도 보건 +0.40%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 경상도 보건 +1.60%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 경상도 보건 +2.80%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 경상도 보건 (장시 취약 일꾼의 건강 보호의 직접 수혜 지역과 분야)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "장시 취약 일꾼의 건강 보호",
+              "nonduplication": "기존 사업의 준공·현금 수입·별도 권한 이전을 중복 보상하지 않는다.",
+              "primary": "growth",
+              "reason": "제안 행동이 직접 개선하는 성과에 해당한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "장시 취약 일꾼의 건강 보호",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-05",
+                "reason": "장시 취약 일꾼의 건강 보호의 직접 수혜 지역과 분야",
+                "scope": "node",
+                "score": "보건"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q22-slot-1-event-3",
+            "proposer_id": "person-40-princess-lee-myeonghui-41",
+            "relative_forecast": {
+              "advantage": -0.6867908866990968,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": 0.9988043771098406,
+                "base": 42.04040200399999,
+                "budget": 0.0,
+                "development_log2": -0.03899562289015934,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "상업",
+                    "민심"
+                  ],
+                  "initial_national_scores": {
+                    "민심": 360.0,
+                    "상업": 350.0
+                  },
+                  "initial_scores": {
+                    "민심": 40.0,
+                    "상업": 40.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": "joseon-node-05",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "민심": 42.040402004,
+                  "상업": 42.040402004
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": -0.27665061306154215,
+                "base": 21.020201002000004,
+                "budget": 0.0,
+                "development_log2": -0.06365061306154218,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "보건",
+                    "민심"
+                  ],
+                  "initial_national_scores": {
+                    "민심": 360.0,
+                    "보건": 100.0
+                  },
+                  "initial_scores": {
+                    "민심": 40.0,
+                    "보건": 10.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 5,
+                  "node_id": "joseon-node-05",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "민심": 42.040402004,
+                  "보건": 10.510100501
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.08737366814457093,
+                "대실패": 0.2726263318554291,
+                "성공": 0.24737366814457085,
+                "실패": 0.27684341703614274,
+                "초성공": 0,
+                "초실패": 0.11578291481928638
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -0.27665061306154215,
+              "base": 21.020201002000004,
+              "budget": 0.0,
+              "development_log2": -0.06365061306154218,
+              "expert": 1.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "보건",
+                  "민심"
+                ],
+                "initial_national_scores": {
+                  "민심": 360.0,
+                  "보건": 100.0
+                },
+                "initial_scores": {
+                  "민심": 40.0,
+                  "보건": 10.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 5,
+                "node_id": "joseon-node-05",
+                "quarter": 0
+              },
+              "national_scores": {
+                "민심": 42.040402004,
+                "보건": 10.510100501
+              },
+              "political": 4.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "현재의 인력·기구·기록으로 실행할 수 있으나 여러 당사자의 업무 차례와 책임을 맞추어야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "장시에서 일하는 노약자의 형편을 듣고 기존 구호 창구와 휴식 차례를 연결하여 무리한 작업을 줄인다.",
+              "burden": "기존 구호 담당자와 상인이 쉬는 차례를 조정한다.",
+              "observable_result": "장시 취약 일꾼의 건강 보호"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 장시에서 일하는 노약자의 형편을 듣고 기존 구호 창구와 휴식 차례를 연결하여 무리한 작업을 줄인다. 기존 구호 담당자와 상인이 쉬는 차례를 조정한다. 장시 취약 일꾼의 건강 보호을 도모하겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "노약한 일꾼의 휴식·구호 연결",
+            "workload_reference": {
+              "base": "21.96835855976143306638588862892639088574",
+              "fields": {
+                "민심": {
+                  "growth_multiplier": "4.278301886792452830188679245283018867924",
+                  "initial": "40",
+                  "trend_field": "민심",
+                  "value": "43.32912508997098203064153363459480485288"
+                },
+                "보건": {
+                  "growth_multiplier": "7.09883720930232558139534883720930232558",
+                  "initial": "10",
+                  "trend_field": "보건",
+                  "value": "11.13820730993593745518427800655506642661"
+                }
+              },
+              "node_id": "joseon-node-05",
+              "quarter": 22,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_target": "상업",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "5b5690664ab34d74ec2db1b299017738400ddc4e465c602ed498edf6b5b28d14",
+        "effect_selection_version": 1,
+        "field_ids": [
+          130,
+          131,
+          140
+        ],
+        "generation_version": 2,
+        "id": "q22-slot-1-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "2a8ea23abe6555bc8dd79070cfe302ebaab923ae708186cab589b23be9a2d812",
+        "person_field_version": 2,
+        "quarter": 22,
+        "relative_baseline_power": {
+          "advantage": 0.9988043771098406,
+          "base": 42.04040200399999,
+          "budget": 0.0,
+          "development_log2": -0.03899562289015934,
+          "expert": 0.0,
+          "initial_anchor": {
+            "country": "조선",
+            "fields": [
+              "상업",
+              "민심"
+            ],
+            "initial_national_scores": {
+              "민심": 360.0,
+              "상업": 350.0
+            },
+            "initial_scores": {
+              "민심": 40.0,
+              "상업": 40.0
+            },
+            "log2_relative": 0.0,
+            "national_bonus": 8,
+            "node_id": "joseon-node-05",
+            "quarter": 0
+          },
+          "national_scores": {
+            "민심": 42.040402004,
+            "상업": 42.040402004
+          },
+          "political": 4.0,
+          "royal": 0.0
+        },
+        "relative_node_id": "joseon-node-05",
+        "relative_rule": {
+          "anchor_quarter": 0,
+          "calibration": {
+            "held_out": false,
+            "historical_cases": 63,
+            "success_mae_pp": 2.77581,
+            "success_max_error_pp": 5.20336
+          },
+          "coefficients": {
+            "agreed_start_royal": 0.2,
+            "budget": 0.553,
+            "completion_expert": 0.2,
+            "expert": 0.4406,
+            "initial_national": 0.5638,
+            "nonopposed_intercept": 0.4935,
+            "opposed_contrast": 0.6958,
+            "opposed_difficulty": 0.7268,
+            "opposed_tie": 0.20067069546215124,
+            "relative_development": 1.0,
+            "roleplay": 0.5077,
+            "royal": 0.4345,
+            "support": 0.474
+          },
+          "completion_conditions": false,
+          "difficulty": {
+            "극한": {
+              "completion": 2.1972245773362196,
+              "nonopposed": 2.9444389791664403,
+              "opposed": 1.4,
+              "reward": "1.75"
+            },
+            "다소어려움": {
+              "completion": 0.4054651081081644,
+              "nonopposed": 0.8472978603872037,
+              "opposed": 0.35,
+              "reward": "1.15"
+            },
+            "매우쉬움": {
+              "completion": -0.8472978603872037,
+              "nonopposed": -1.3862943611198906,
+              "opposed": -0.7,
+              "reward": "0.60"
+            },
+            "매우어려움": {
+              "completion": 1.3862943611198906,
+              "nonopposed": 2.1972245773362196,
+              "opposed": 1.05,
+              "reward": "1.50"
+            },
+            "보통": {
+              "completion": 0,
+              "nonopposed": 0.4054651081081644,
+              "opposed": 0,
+              "reward": "1.00"
+            },
+            "쉬움": {
+              "completion": -0.4054651081081644,
+              "nonopposed": -0.4054651081081644,
+              "opposed": -0.35,
+              "reward": "0.80"
+            },
+            "어려움": {
+              "completion": 0.8472978603872037,
+              "nonopposed": 1.3862943611198906,
+              "opposed": 0.7,
+              "reward": "1.30"
+            }
+          },
+          "draw_sides": 9007199254740992,
+          "national_floor": 1,
+          "national_reference": 7,
+          "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+          "support_knee": 5,
+          "support_reference": 3,
+          "version": "integrated-v2"
+        },
+        "reporter_id": "person-26-royal-consort-hong-yejin-30",
+        "response_allocation_audit": [
+          {
+            "count_before": 2,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건"
+            ],
+            "field_id": 131,
+            "least_used_scores": [
+              "교통·통신",
+              "보건"
+            ],
+            "number": 2,
+            "score": "교통·통신"
+          },
+          {
+            "count_before": 2,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "교육",
+              "기술",
+              "보건"
+            ],
+            "field_id": 140,
+            "least_used_scores": [
+              "보건"
+            ],
+            "number": 3,
+            "score": "보건"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "교통·통신",
+          "보건"
+        ],
+        "result_speech": {
+          "대성공": "전하, 정한 방침대로 일을 수행하여 관계자들이 체감할 개선을 이루었사옵니다.",
+          "대실패": "전하, 정한 방식이 현장에 충분히 맞지 않아 기대한 개선을 이루지 못하였사옵니다.",
+          "성공": "전하, 정한 방침대로 일을 수행하여 관계자들이 체감할 개선을 이루었사옵니다.",
+          "실패": "전하, 정한 방식이 현장에 충분히 맞지 않아 기대한 개선을 이루지 못하였사옵니다.",
+          "초성공": "전하, 정한 방침대로 일을 수행하여 관계자들이 체감할 개선을 이루었사옵니다.",
+          "초실패": "전하, 정한 방식이 현장에 충분히 맞지 않아 기대한 개선을 이루지 못하였사옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "1841년 3분기 기존 장시·공방·담당자의 업무 개선 논의: 경상 장시의 농번기 일손 배분",
+          "fact_status": "논의할 운영상 필요만 제시한다. 새로운 사고·범죄·시설·기술 도입 사실을 확정하지 않는다.",
+          "problem": "전하, 경상 장시에서는 농번기에도 짐 나르기와 점포 일을 맡을 사람이 필요하나, 농가의 일손을 오래 붙들면 밭일이 늦어질 수 있사옵니다. 기존 고용과 장시 운영 안에서 일할 날과 품삯, 맡을 일을 분명히 하여 거래와 농사를 함께 지킬 방도를 의논하여 주시옵소서.",
+          "stakeholders": [
+            {
+              "action": "기존 업무를 유지하며 실행 방법의 협의를 요청한다.",
+              "actor": "경상 장시 상인과 품을 파는 농가",
+              "demand": "일할 날짜와 맡을 일을 미리 알릴 것",
+              "interest": "농사철 생업과 장시 거래의 양립"
+            }
+          ],
+          "stakes": "농사철 생업과 장시 거래의 양립"
+        },
+        "situation_hash": "7419f7a3f5424fee7ab8738aa480befb2ab996056911b421282bb01d8a3a4206",
+        "slot_id": "q22-slot-1",
+        "speech": "전하, 경상 장시에서는 농번기에도 짐 나르기와 점포 일을 맡을 사람이 필요하나, 농가의 일손을 오래 붙들면 밭일이 늦어질 수 있사옵니다. 기존 고용과 장시 운영 안에서 일할 날과 품삯, 맡을 일을 분명히 하여 거래와 농사를 함께 지킬 방도를 의논하여 주시옵소서.",
+        "stakeholder_review": [
+          {
+            "action": "기존 업무를 유지하며 실행 방법의 협의를 요청한다.",
+            "actor": "경상 장시 상인과 품을 파는 농가",
+            "demand": "일할 날짜와 맡을 일을 미리 알릴 것",
+            "interest": "농사철 생업과 장시 거래의 양립"
+          }
+        ],
+        "status": "published",
+        "title": "경상도 · 농번기 장시의 일손 배분",
+        "type": "policy_competition",
+        "type_reason": "고정 상황의 이해관계자에게 구체적인 집행 저지 행동이 없으며 개선 방법을 비교하는 정책경쟁이다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "ceiling",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "event_id": "q22-slot-1-event",
+      "player_text": "경: 1 통계·정책평가 장시·소상공업 통상·상공업 주민협의",
+      "quarter": 22,
+      "reason": "사용자 명시 추가 역량과 집행 지시의 행동 관련성을 검토하여 선택안에만 반영"
+    }
+  ]
+}

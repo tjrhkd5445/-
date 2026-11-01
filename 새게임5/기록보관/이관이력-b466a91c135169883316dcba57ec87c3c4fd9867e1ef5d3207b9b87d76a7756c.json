@@ -1,0 +1,1315 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "automatic_faction_transfer": true,
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              132
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "왕권파": 4,
+              "의료·보건 역량": 0,
+              "조선 보건": 1,
+              "조선 행정": 5
+            },
+            "source_field_id": 132,
+            "total": 10
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              119
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-04"
+            ],
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-04"
+            ],
+            "excluded": [],
+            "parts": {
+              "왕권파": 4,
+              "조선 기술": 2,
+              "조선 상업": 4,
+              "통상·상공업 역량": 1
+            },
+            "source_field_id": 119,
+            "total": 11
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              106
+            ],
+            "applied_modifier_ids": [
+              "facility:한성대학당",
+              "joseon1836-modifier-03"
+            ],
+            "automatic_modifier_ids": [
+              "facility:한성대학당",
+              "joseon1836-modifier-03"
+            ],
+            "excluded": [],
+            "parts": {
+              "교육·인력양성 역량": 2,
+              "조선 교육": 2,
+              "조선 행정": 5,
+              "풍양조씨파": 2
+            },
+            "source_field_id": 106,
+            "total": 11
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "보건",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q21-slot-2-event-1"
+            },
+            "burden_reason": "기존 담당자·장소·물품을 활용하며 새 지출이나 별도 희생을 추가하지 않는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "구역과 순번을 정한 청결 관리 실무 혼선",
+              "field_id": 132,
+              "success_name": "구역과 순번을 정한 청결 관리 실무 숙련"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자·장소·물품을 활용하며 새 지출이나 별도 희생을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 전라도 보건 −1.60%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 전라도 보건 −0.40%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 전라도 보건 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 전라도 보건 +0.40%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 전라도 보건 +1.60%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 전라도 보건 +2.80%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 전라도 보건 (장시의 음식·음수 취급 환경이 개선된다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "장시의 음식·음수 취급 환경이 개선된다.",
+              "nonduplication": "기존 사업·시설·현금·다른 분야의 성과를 중복 지급하지 않는다.",
+              "primary": "growth",
+              "reason": "관리 구역과 기존 일손의 청소 순번을 협의해 실행한다.의 직접 성과를 지정 분야의 성장으로 반영한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "장시의 음식·음수 취급 환경이 개선된다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-04",
+                "reason": "장시의 음식·음수 취급 환경이 개선된다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다.",
+                "scope": "node",
+                "score": "보건"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q21-slot-2-event-1",
+            "proposer_id": "person-31-hygiene-director-yu-harin-32",
+            "relative_forecast": {
+              "advantage": -0.6261511174075015,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": 0.5229957795783464,
+                "base": 40.05577435548742,
+                "budget": 0.0,
+                "development_log2": -0.007404220421653562,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "상업",
+                    "민심"
+                  ],
+                  "initial_national_scores": {
+                    "민심": 360.0,
+                    "상업": 350.0
+                  },
+                  "initial_scores": {
+                    "민심": 40.0,
+                    "상업": 35.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": "joseon-node-04",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "민심": 43.06621725019028,
+                  "상업": 37.25576940962084
+                },
+                "political": 2.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": -0.6653080618554748,
+                "base": 22.96132839099621,
+                "budget": 0.0,
+                "development_log2": -0.011708061855474794,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "보건",
+                    "행정"
+                  ],
+                  "initial_national_scores": {
+                    "보건": 100.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "보건": 10.0,
+                    "행정": 45.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 5,
+                  "node_id": "joseon-node-04",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "보건": 11.1474270008488,
+                  "행정": 47.2954522545
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.09419188584240512,
+                "대실패": 0.2658081141575949,
+                "성공": 0.25419188584240504,
+                "실패": 0.2785479714606013,
+                "초성공": 0,
+                "초실패": 0.10726014269699365
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -0.6653080618554748,
+              "base": 22.96132839099621,
+              "budget": 0.0,
+              "development_log2": -0.011708061855474794,
+              "expert": 0.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "보건",
+                  "행정"
+                ],
+                "initial_national_scores": {
+                  "보건": 100.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "보건": 10.0,
+                  "행정": 45.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 5,
+                "node_id": "joseon-node-04",
+                "quarter": 0
+              },
+              "national_scores": {
+                "보건": 11.1474270008488,
+                "행정": 47.2954522545
+              },
+              "political": 4.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "여러 기존 담당자와 당사자의 일정·책임을 협의하고 실제 업무에 적용하는 개선이다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "관리 구역과 기존 일손의 청소 순번을 협의해 실행한다.",
+              "burden": "점포가 영업과 청결 작업의 시간을 조정한다.",
+              "observable_result": "장시의 음식·음수 취급 환경이 개선된다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 점포 안과 공동 통로의 관리 구역을 나누고 기존 일손이 감당할 청소 순번을 함께 정하겠사옵니다. 먹거리와 물을 다루는 자리의 오물을 치우고 사용 그릇의 청결을 살피되, 점포마다 같은 부담을 거듭 지우지 않겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "구역과 순번을 정한 청결 관리",
+            "workload_reference": {
+              "base": "23.14842715124865892897340905418970193865",
+              "fields": {
+                "보건": {
+                  "growth_multiplier": "7.09883720930232558139534883720930232558",
+                  "initial": "10",
+                  "trend_field": "보건",
+                  "value": "11.08376550218773543392808930404313738567"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "45",
+                  "trend_field": "행정",
+                  "value": "48.34545439191212042189945313148633051188"
+                }
+              },
+              "node_id": "joseon-node-04",
+              "quarter": 21,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "기술",
+                "상업"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q21-slot-2-event-2"
+            },
+            "burden_reason": "기존 담당자·장소·물품을 활용하며 새 지출이나 별도 희생을 추가하지 않는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "판매 자리의 그릇·포장 취급 시범 실무 혼선",
+              "field_id": 119,
+              "success_name": "판매 자리의 그릇·포장 취급 시범 실무 숙련"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자·장소·물품을 활용하며 새 지출이나 별도 희생을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 전라도 기술 −1.64%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 전라도 기술 −0.41%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 전라도 기술 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 전라도 기술 +0.41%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 전라도 기술 +1.64%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 전라도 기술 +2.88%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 전라도 기술 (현재 가능한 음식 취급 기술이 작업에 정착한다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "현재 가능한 음식 취급 기술이 작업에 정착한다.",
+              "nonduplication": "기존 사업·시설·현금·다른 분야의 성과를 중복 지급하지 않는다.",
+              "primary": "growth",
+              "reason": "기존 그릇·포장 취급 작업을 시범으로 전수한다.의 직접 성과를 지정 분야의 성장으로 반영한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "현재 가능한 음식 취급 기술이 작업에 정착한다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-04",
+                "reason": "현재 가능한 음식 취급 기술이 작업에 정착한다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다.",
+                "scope": "node",
+                "score": "기술"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q21-slot-2-event-2",
+            "proposer_id": "person-16-chamber-commerce-chair-19",
+            "relative_forecast": {
+              "advantage": 0.07365627468592331,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": 0.5229957795783464,
+                "base": 40.05577435548742,
+                "budget": 0.0,
+                "development_log2": -0.007404220421653562,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "상업",
+                    "민심"
+                  ],
+                  "initial_national_scores": {
+                    "민심": 360.0,
+                    "상업": 350.0
+                  },
+                  "initial_scores": {
+                    "민심": 40.0,
+                    "상업": 35.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": "joseon-node-04",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "민심": 43.06621725019028,
+                  "상업": 37.25576940962084
+                },
+                "political": 2.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": 0.3404513404058429,
+                "base": 24.530549765269086,
+                "budget": 0.0,
+                "development_log2": -0.010348659594157095,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "기술",
+                    "상업"
+                  ],
+                  "initial_national_scores": {
+                    "기술": 165.0,
+                    "상업": 350.0
+                  },
+                  "initial_scores": {
+                    "기술": 15.0,
+                    "상업": 35.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 6,
+                  "node_id": "joseon-node-04",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "기술": 16.151803635303512,
+                  "상업": 37.25576940962084
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.1673622992453192,
+                "대실패": 0.19263770075468092,
+                "성공": 0.327362299245319,
+                "실패": 0.2494782755660107,
+                "초성공": 0.023681149622659436,
+                "초실패": 0.03947827556601071
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": 0.3404513404058429,
+              "base": 24.530549765269086,
+              "budget": 0.0,
+              "development_log2": -0.010348659594157095,
+              "expert": 1.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "기술",
+                  "상업"
+                ],
+                "initial_national_scores": {
+                  "기술": 165.0,
+                  "상업": 350.0
+                },
+                "initial_scores": {
+                  "기술": 15.0,
+                  "상업": 35.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 6,
+                "node_id": "joseon-node-04",
+                "quarter": 0
+              },
+              "national_scores": {
+                "기술": 16.151803635303512,
+                "상업": 37.25576940962084
+              },
+              "political": 4.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "여러 기존 담당자와 당사자의 일정·책임을 협의하고 실제 업무에 적용하는 개선이다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "기존 그릇·포장 취급 작업을 시범으로 전수한다.",
+              "burden": "상인이 가진 재료로 시범과 정리 시간을 나눠 맡는다.",
+              "observable_result": "현재 가능한 음식 취급 기술이 작업에 정착한다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 상인들이 이미 사용하는 그릇과 포장 재료를 씻고 말려 보관하는 요령을 서로 보여 주게 하겠사옵니다. 시범과 정리의 순번도 점포별로 나누어, 새 기물을 들이지 않고 공동 작업의 부담을 줄이며 익숙한 손기술을 높이겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "판매 자리의 그릇·포장 취급 시범",
+            "workload_reference": {
+              "base": "24.70714354566129882880841542050954597149",
+              "fields": {
+                "기술": {
+                  "growth_multiplier": "4.634979480164158686730506155950752393981",
+                  "initial": "15",
+                  "trend_field": "기술",
+                  "value": "16.25768742345215540270460829573646879914"
+                },
+                "상업": {
+                  "growth_multiplier": "3.813293650793650793650793650793650793651",
+                  "initial": "35",
+                  "trend_field": "상업",
+                  "value": "37.54795662422026046578012387495247942898"
+                }
+              },
+              "node_id": "joseon-node-04",
+              "quarter": 21,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "교육",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q21-slot-2-event-3"
+            },
+            "burden_reason": "기존 담당자·장소·물품을 활용하며 새 지출이나 별도 희생을 추가하지 않는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "장시 담당자의 공동 시범 교습 실무 혼선",
+              "field_id": 106,
+              "success_name": "장시 담당자의 공동 시범 교습 실무 숙련"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자·장소·물품을 활용하며 새 지출이나 별도 희생을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 전라도 교육 −1.49%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 전라도 교육 −0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 전라도 교육 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 전라도 교육 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 전라도 교육 +1.49%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 전라도 교육 +2.61%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 전라도 교육 (장시의 공동 업무를 가르치고 익히는 방식이 개선된다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다.)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "장시의 공동 업무를 가르치고 익히는 방식이 개선된다.",
+              "nonduplication": "기존 사업·시설·현금·다른 분야의 성과를 중복 지급하지 않는다.",
+              "primary": "growth",
+              "reason": "점포별 책임 설명과 교대 실습을 묶어 교육한다.의 직접 성과를 지정 분야의 성장으로 반영한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "장시의 공동 업무를 가르치고 익히는 방식이 개선된다.",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-04",
+                "reason": "장시의 공동 업무를 가르치고 익히는 방식이 개선된다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다.",
+                "scope": "node",
+                "score": "교육"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q21-slot-2-event-3",
+            "proposer_id": "person-05-education-minister-6",
+            "relative_forecast": {
+              "advantage": -0.30335175207492937,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": 0.5229957795783464,
+                "base": 40.05577435548742,
+                "budget": 0.0,
+                "development_log2": -0.007404220421653562,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "상업",
+                    "민심"
+                  ],
+                  "initial_national_scores": {
+                    "민심": 360.0,
+                    "상업": 350.0
+                  },
+                  "initial_scores": {
+                    "민심": 40.0,
+                    "상업": 35.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": "joseon-node-04",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "민심": 43.06621725019028,
+                  "상업": 37.25576940962084
+                },
+                "political": 2.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": -0.20138255835939523,
+                "base": 31.53030150300001,
+                "budget": 0.0,
+                "development_log2": -0.044782558359395264,
+                "expert": 2.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "교육",
+                    "행정"
+                  ],
+                  "initial_national_scores": {
+                    "교육": 185.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "교육": 20.0,
+                    "행정": 45.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 6,
+                  "node_id": "joseon-node-04",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "교육": 21.020201002,
+                  "행정": 47.2954522545
+                },
+                "political": 2.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.12877258875216102,
+                "대실패": 0.2312274112478389,
+                "성공": 0.28877258875216105,
+                "실패": 0.27280685281195977,
+                "초성공": 0.007193147188040316,
+                "초실패": 0.07122741124783893
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -0.20138255835939523,
+              "base": 31.53030150300001,
+              "budget": 0.0,
+              "development_log2": -0.044782558359395264,
+              "expert": 2.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "교육",
+                  "행정"
+                ],
+                "initial_national_scores": {
+                  "교육": 185.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "교육": 20.0,
+                  "행정": 45.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 6,
+                "node_id": "joseon-node-04",
+                "quarter": 0
+              },
+              "national_scores": {
+                "교육": 21.020201002,
+                "행정": 47.2954522545
+              },
+              "political": 2.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "여러 기존 담당자와 당사자의 일정·책임을 협의하고 실제 업무에 적용하는 개선이다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "점포별 책임 설명과 교대 실습을 묶어 교육한다.",
+              "burden": "기존 담당자가 교습 시간과 점포의 참여를 맞춘다.",
+              "observable_result": "장시의 공동 업무를 가르치고 익히는 방식이 개선된다."
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 점포 대표와 담당자에게 맡을 구역을 먼저 설명하고, 기존 작업 자리에서 청결 취급의 시범을 차례로 보이게 하겠사옵니다. 듣기만 하고 끝내지 않도록 다음 사람이 같은 작업을 되풀이하여 익히게 하겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "장시 담당자의 공동 시범 교습",
+            "workload_reference": {
+              "base": "32.52437928563421253233661995874359521297",
+              "fields": {
+                "교육": {
+                  "growth_multiplier": "5.539545454545454545454545454545454545455",
+                  "initial": "20",
+                  "trend_field": "교육",
+                  "value": "21.88075924037153728638800686452317857398"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "45",
+                  "trend_field": "행정",
+                  "value": "48.34545439191212042189945313148633051188"
+                }
+              },
+              "node_id": "joseon-node-04",
+              "quarter": 21,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_target": "보건",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "e1d10cee68d3be171942bb334c8451696c3c701b68c83fe12d7b9c72c3d76a8f",
+        "effect_selection_version": 1,
+        "field_ids": [
+          132,
+          119,
+          106
+        ],
+        "generation_version": 2,
+        "id": "q21-slot-2-event",
+        "opponent": {
+          "action": "구역과 순번이 정해지기 전까지 공동 청소 인원 배정을 유보한다.",
+          "basis": {
+            "attitude_countries": [],
+            "country": "조선",
+            "fields": [
+              "상업",
+              "민심"
+            ],
+            "modifier_reviews": []
+          },
+          "capacity_field_ids": [
+            135
+          ],
+          "faction": "안동김씨파",
+          "faction_basis_reason": "기존 장시 점포의 영업·부담 조정 이해를 이번 사안의 안동계 상업·행정 기반과 연결하며 전체 상인이나 파벌의 범죄로 확대하지 않는다.",
+          "failure_effect": "구역·순번 합의가 이루어지지 않아 공동 청소 인원 배정 유보가 이어진다. 새로운 질병·형벌·영업 금지를 자동 확정하지 않는다.",
+          "name": "공동 청소 인원을 내지 않는 장시 점포 대표들",
+          "relative_power": {
+            "advantage": 0.5229957795783464,
+            "base": 40.05577435548742,
+            "budget": 0.0,
+            "development_log2": -0.007404220421653562,
+            "expert": 1.0,
+            "initial_anchor": {
+              "country": "조선",
+              "fields": [
+                "상업",
+                "민심"
+              ],
+              "initial_national_scores": {
+                "민심": 360.0,
+                "상업": 350.0
+              },
+              "initial_scores": {
+                "민심": 40.0,
+                "상업": 35.0
+              },
+              "log2_relative": 0.0,
+              "national_bonus": 8,
+              "node_id": "joseon-node-04",
+              "quarter": 0
+            },
+            "national_scores": {
+              "민심": 43.06621725019028,
+              "상업": 37.25576940962084
+            },
+            "political": 2.0,
+            "royal": 0.0
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "공동 청소에 참여할 기존 점포 인원을 대표들이 실제 배정·통제하여 협력이 필요한 상황이다."
+          },
+          "requirement_value": 0,
+          "workload_reference": {
+            "base": "40.26187761249747941617150556566687054546",
+            "fields": {
+              "민심": {
+                "growth_multiplier": "4.278301886792452830188679245283018867924",
+                "initial": "40",
+                "trend_field": "민심",
+                "value": "43.17195753438389978805513763091613612320"
+              },
+              "상업": {
+                "growth_multiplier": "3.813293650793650793650793650793650793651",
+                "initial": "35",
+                "trend_field": "상업",
+                "value": "37.54795662422026046578012387495247942898"
+              }
+            },
+            "node_id": "joseon-node-04",
+            "quarter": 21,
+            "version": "era-workload-v1"
+          }
+        },
+        "opponent_bonus": {
+          "applied_capacity_field_ids": [],
+          "applied_modifier_ids": [],
+          "automatic_modifier_ids": [],
+          "excluded": [],
+          "parts": {
+            "안동김씨파": 2,
+            "장시·소상공업 역량": 1,
+            "조선 민심": 4,
+            "조선 상업": 4
+          },
+          "source_field_id": null,
+          "total": 11
+        },
+        "person_field_catalog_hash": "2a8ea23abe6555bc8dd79070cfe302ebaab923ae708186cab589b23be9a2d812",
+        "person_field_version": 2,
+        "quarter": 21,
+        "relative_node_id": "joseon-node-04",
+        "relative_rule": {
+          "anchor_quarter": 0,
+          "calibration": {
+            "held_out": false,
+            "historical_cases": 63,
+            "success_mae_pp": 2.77581,
+            "success_max_error_pp": 5.20336
+          },
+          "coefficients": {
+            "agreed_start_royal": 0.2,
+            "budget": 0.553,
+            "completion_expert": 0.2,
+            "expert": 0.4406,
+            "initial_national": 0.5638,
+            "nonopposed_intercept": 0.4935,
+            "opposed_contrast": 0.6958,
+            "opposed_difficulty": 0.7268,
+            "opposed_tie": 0.20067069546215124,
+            "relative_development": 1.0,
+            "roleplay": 0.5077,
+            "royal": 0.4345,
+            "support": 0.474
+          },
+          "completion_conditions": false,
+          "difficulty": {
+            "극한": {
+              "completion": 2.1972245773362196,
+              "nonopposed": 2.9444389791664403,
+              "opposed": 1.4,
+              "reward": "1.75"
+            },
+            "다소어려움": {
+              "completion": 0.4054651081081644,
+              "nonopposed": 0.8472978603872037,
+              "opposed": 0.35,
+              "reward": "1.15"
+            },
+            "매우쉬움": {
+              "completion": -0.8472978603872037,
+              "nonopposed": -1.3862943611198906,
+              "opposed": -0.7,
+              "reward": "0.60"
+            },
+            "매우어려움": {
+              "completion": 1.3862943611198906,
+              "nonopposed": 2.1972245773362196,
+              "opposed": 1.05,
+              "reward": "1.50"
+            },
+            "보통": {
+              "completion": 0,
+              "nonopposed": 0.4054651081081644,
+              "opposed": 0,
+              "reward": "1.00"
+            },
+            "쉬움": {
+              "completion": -0.4054651081081644,
+              "nonopposed": -0.4054651081081644,
+              "opposed": -0.35,
+              "reward": "0.80"
+            },
+            "어려움": {
+              "completion": 0.8472978603872037,
+              "nonopposed": 1.3862943611198906,
+              "opposed": 0.7,
+              "reward": "1.30"
+            }
+          },
+          "draw_sides": 9007199254740992,
+          "national_floor": 1,
+          "national_reference": 7,
+          "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+          "support_knee": 5,
+          "support_reference": 3,
+          "version": "integrated-v2"
+        },
+        "reporter_id": "person-31-hygiene-director-yu-harin-32",
+        "response_allocation_audit": [
+          {
+            "count_before": 2,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술"
+            ],
+            "field_id": 119,
+            "least_used_scores": [
+              "교통·통신",
+              "교육",
+              "기술"
+            ],
+            "number": 2,
+            "score": "기술"
+          },
+          {
+            "count_before": 2,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육"
+            ],
+            "field_id": 106,
+            "least_used_scores": [
+              "교통·통신",
+              "교육"
+            ],
+            "number": 3,
+            "score": "교육"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "기술",
+          "교육"
+        ],
+        "result_speech": {
+          "대성공": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다.",
+          "대실패": "전하, 맡을 일과 실행 순서를 충분히 맞추지 못하였사옵니다.",
+          "성공": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다.",
+          "실패": "전하, 맡을 일과 실행 순서를 충분히 맞추지 못하였사옵니다.",
+          "초성공": "전하, 관계자들의 협조로 정한 방침의 개선을 이루었사옵니다.",
+          "초실패": "전하, 맡을 일과 실행 순서를 충분히 맞추지 못하였사옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "1841년 2분기 기존 담당자·시설·왕래를 활용하는 현안. 전라 장시의 공동 청결 업무",
+          "fact_status": "현재 논의할 운영상 문제와 요구에 한정한다. 실제 질병·사망·범죄·신설 시설·새 대외 약정을 확정하지 않는다.",
+          "problem": "전하, 전라 장시의 먹거리와 마실 물을 다루는 자리를 깨끗이 하려 하나, 공동 청소 인원을 내지 않는 장시 점포 대표들이 점포마다 맡을 구역과 일손 부담부터 정해 달라며 공동 청소 인원 배정을 유보하고 있사옵니다. 기존 장시를 유지하면서도 백성이 안전하게 이용할 수 있도록, 누가 어느 자리를 관리하고 일을 나눌지 정하여 주시옵소서.",
+          "stakeholders": [
+            {
+              "action": "구역과 순번이 정해지기 전까지 공동 청소 인원 배정을 유보한다.",
+              "actor": "공동 청소 인원을 내지 않는 장시 점포 대표들",
+              "demand": "공동 구역과 점포 책임 및 순번을 먼저 정할 것",
+              "interest": "점포별 청소 부담과 영업 시간 보호"
+            }
+          ],
+          "stakes": "점포별 청소 부담과 영업 시간 보호"
+        },
+        "situation_hash": "11e5dac238c6ddb45b8ee23adfb6439c763eeeaef6c3abbddf159a8f731e0900",
+        "slot_id": "q21-slot-2",
+        "speech": "전하, 전라 장시의 먹거리와 마실 물을 다루는 자리를 깨끗이 하려 하나, 공동 청소 인원을 내지 않는 장시 점포 대표들이 점포마다 맡을 구역과 일손 부담부터 정해 달라며 공동 청소 인원 배정을 유보하고 있사옵니다. 기존 장시를 유지하면서도 백성이 안전하게 이용할 수 있도록, 누가 어느 자리를 관리하고 일을 나눌지 정하여 주시옵소서.",
+        "stakeholder_review": [
+          {
+            "action": "구역과 순번이 정해지기 전까지 공동 청소 인원 배정을 유보한다.",
+            "actor": "공동 청소 인원을 내지 않는 장시 점포 대표들",
+            "demand": "공동 구역과 점포 책임 및 순번을 먼저 정할 것",
+            "interest": "점포별 청소 부담과 영업 시간 보호"
+          }
+        ],
+        "status": "published",
+        "title": "전라도 · 전라 장시의 공동 청결 업무",
+        "type": "actual_opposition",
+        "type_reason": "공동 청소 인원 배정을 실제 유보하는 점포 대표들의 요구를 조정해야 한다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "ceiling",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "event_id": "q21-slot-2-event",
+      "player_text": "전: 1 왕권보정 내무행정 주민협의",
+      "quarter": 21,
+      "reason": "사용자의 추가 역량과 구체 집행 지시를 선택안에 검토 반영"
+    }
+  ]
+}

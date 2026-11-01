@@ -1,0 +1,1263 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            116
+          ],
+          "applied_modifier_ids": [],
+          "automatic_modifier_ids": [],
+          "excluded": [],
+          "parts": {
+            "왕권파": 4,
+            "자원·동력 역량": 0,
+            "조선 기술": 2,
+            "조선 산업": 3
+          },
+          "source_field_id": 116,
+          "total": 9
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              116
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "왕권파": 4,
+              "자원·동력 역량": 0,
+              "조선 기술": 2,
+              "조선 산업": 3
+            },
+            "source_field_id": 116,
+            "total": 9
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              135
+            ],
+            "applied_modifier_ids": [
+              "q19-slot-2-event:component"
+            ],
+            "automatic_modifier_ids": [
+              "q19-slot-2-event:component"
+            ],
+            "excluded": [],
+            "parts": {
+              "왕권파": 4,
+              "장시·소상공업 역량": 1,
+              "조선 상업": 4,
+              "조선 재정": 3
+            },
+            "source_field_id": 135,
+            "total": 12
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              132
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "왕권파": 4,
+              "의료·보건 역량": 0,
+              "조선 교육": 2,
+              "조선 보건": 1
+            },
+            "source_field_id": 132,
+            "total": 7
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "기술",
+                "산업"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q22-slot-2-event-1"
+            },
+            "burden_reason": "기존 담당자·인편·장부의 운영 조정이며 별도 재물 손실·신규 구입·강제 동원을 추가하지 않는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "물레·풀무의 현장 사용법 맞추기의 혼선",
+              "field_id": 116,
+              "success_name": "물레·풀무의 현장 사용법 맞추기의 숙련"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자·인편·장부의 운영 조정이며 별도 재물 손실·신규 구입·강제 동원을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 강원도 기술 −1.64%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 강원도 기술 −0.41%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 강원도 기술 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 강원도 기술 +0.41%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 강원도 기술 +1.64%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 강원도 기술 +2.88%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 강원도 기술 (기존 동력 기구를 다루는 기술 향상의 직접 수혜 지역과 분야)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "기존 동력 기구를 다루는 기술 향상",
+              "nonduplication": "기존 사업의 준공·현금 수입·별도 권한 이전을 중복 보상하지 않는다.",
+              "primary": "growth",
+              "reason": "제안 행동이 직접 개선하는 성과에 해당한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "기존 동력 기구를 다루는 기술 향상",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-06",
+                "reason": "기존 동력 기구를 다루는 기술 향상의 직접 수혜 지역과 분야",
+                "scope": "node",
+                "score": "기술"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q22-slot-2-event-1",
+            "proposer_id": "person-12-electricity-director-16",
+            "relative_forecast": {
+              "advantage": -0.6254715791249856,
+              "distribution_kind": "nonopposed",
+              "opponent": null,
+              "ours": {
+                "advantage": -0.7135064710168213,
+                "base": 15.765150751499998,
+                "budget": 0.0,
+                "development_log2": -0.05990647101682134,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "기술",
+                    "산업"
+                  ],
+                  "initial_national_scores": {
+                    "기술": 165.0,
+                    "산업": 210.0
+                  },
+                  "initial_scores": {
+                    "기술": 15.0,
+                    "산업": 15.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 5,
+                  "node_id": "joseon-node-06",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "기술": 15.7651507515,
+                  "산업": 15.7651507515
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0,
+                "대실패": 0.3514619487283677,
+                "성공": 0.3485380512716323,
+                "실패": 0.3,
+                "초성공": 0,
+                "초실패": 0
+              },
+              "requirement": 0.4054651081081644,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -0.7135064710168213,
+              "base": 15.765150751499998,
+              "budget": 0.0,
+              "development_log2": -0.05990647101682134,
+              "expert": 0.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "기술",
+                  "산업"
+                ],
+                "initial_national_scores": {
+                  "기술": 165.0,
+                  "산업": 210.0
+                },
+                "initial_scores": {
+                  "기술": 15.0,
+                  "산업": 15.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 5,
+                "node_id": "joseon-node-06",
+                "quarter": 0
+              },
+              "national_scores": {
+                "기술": 15.7651507515,
+                "산업": 15.7651507515
+              },
+              "political": 4.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "현재의 인력·기구·기록으로 실행할 수 있으나 여러 당사자의 업무 차례와 책임을 맞추어야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "장인이 쓰던 물레와 풀무를 함께 살펴 물길·바람 조절과 땔감 투입을 직접 시연하고 작업에 맞는 요령을 적는다.",
+              "burden": "작업자들이 기존 작업 시간 일부를 시연과 확인에 나눈다.",
+              "observable_result": "기존 동력 기구를 다루는 기술 향상"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 장인이 쓰던 물레와 풀무를 함께 살펴 물길·바람 조절과 땔감 투입을 직접 시연하고 작업에 맞는 요령을 적는다. 작업자들이 기존 작업 시간 일부를 시연과 확인에 나눈다. 기존 동력 기구를 다루는 기술 향상을 도모하겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "물레·풀무의 현장 사용법 맞추기",
+            "workload_reference": {
+              "base": "16.43356446108434053469712744659594838877",
+              "fields": {
+                "기술": {
+                  "growth_multiplier": "4.634979480164158686730506155950752393981",
+                  "initial": "15",
+                  "trend_field": "기술",
+                  "value": "16.32014033658517443122543635900145815012"
+                },
+                "산업": {
+                  "growth_multiplier": "5.962459016393442622950819672131147540985",
+                  "initial": "15",
+                  "trend_field": "산업",
+                  "value": "16.54777687733548149962475896106030447208"
+                }
+              },
+              "node_id": "joseon-node-06",
+              "quarter": 22,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "재정",
+                "상업"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q22-slot-2-event-2"
+            },
+            "burden_reason": "기존 담당자·인편·장부의 운영 조정이며 별도 재물 손실·신규 구입·강제 동원을 추가하지 않는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "공방별 연료·수선 지출의 대조의 혼선",
+              "field_id": 135,
+              "success_name": "공방별 연료·수선 지출의 대조의 숙련"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자·인편·장부의 운영 조정이며 별도 재물 손실·신규 구입·강제 동원을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 강원도 재정 −1.39%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 강원도 재정 −0.35%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 강원도 재정 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 강원도 재정 +0.35%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 강원도 재정 +1.39%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 강원도 재정 +2.42%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 강원도 재정 (공방 물자 지출 기록과 재정 관리 개선의 직접 수혜 지역과 분야)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "공방 물자 지출 기록과 재정 관리 개선",
+              "nonduplication": "기존 사업의 준공·현금 수입·별도 권한 이전을 중복 보상하지 않는다.",
+              "primary": "growth",
+              "reason": "제안 행동이 직접 개선하는 성과에 해당한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "공방 물자 지출 기록과 재정 관리 개선",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-06",
+                "reason": "공방 물자 지출 기록과 재정 관리 개선의 직접 수혜 지역과 분야",
+                "scope": "node",
+                "score": "재정"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q22-slot-2-event-2",
+            "proposer_id": "person-35-merchants-union-chair-jeong-gieun-36",
+            "relative_forecast": {
+              "advantage": 1.3102286236843736,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": -0.7135064710168213,
+                "base": 15.765150751499998,
+                "budget": 0.0,
+                "development_log2": -0.05990647101682134,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "기술",
+                    "산업"
+                  ],
+                  "initial_national_scores": {
+                    "기술": 165.0,
+                    "산업": 210.0
+                  },
+                  "initial_scores": {
+                    "기술": 15.0,
+                    "산업": 15.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 5,
+                  "node_id": "joseon-node-06",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "기술": 15.7651507515,
+                  "산업": 15.7651507515
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": 0.8811441875376803,
+                "base": 26.28488952467332,
+                "budget": 0.0,
+                "development_log2": -0.033455812462319656,
+                "expert": 1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "재정",
+                    "상업"
+                  ],
+                  "initial_national_scores": {
+                    "상업": 350.0,
+                    "재정": 280.0
+                  },
+                  "initial_scores": {
+                    "상업": 25.0,
+                    "재정": 25.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 7,
+                  "node_id": "joseon-node-06",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "상업": 26.2752512525,
+                  "재정": 26.294531332351944
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.2986008059302435,
+                "대실패": 0.06139919406975647,
+                "성공": 0.3406995970348783,
+                "실패": 0.15104939555231733,
+                "초성공": 0.1482510074128044,
+                "초실패": 0
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": 0.8811441875376803,
+              "base": 26.28488952467332,
+              "budget": 0.0,
+              "development_log2": -0.033455812462319656,
+              "expert": 1.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "재정",
+                  "상업"
+                ],
+                "initial_national_scores": {
+                  "상업": 350.0,
+                  "재정": 280.0
+                },
+                "initial_scores": {
+                  "상업": 25.0,
+                  "재정": 25.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 7,
+                "node_id": "joseon-node-06",
+                "quarter": 0
+              },
+              "national_scores": {
+                "상업": 26.2752512525,
+                "재정": 26.294531332351944
+              },
+              "political": 4.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "현재의 인력·기구·기록으로 실행할 수 있으나 여러 당사자의 업무 차례와 책임을 맞추어야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "장시에서 조달한 땔감과 소모품의 수량·값 및 수선에 쓴 내역을 기존 장부에서 대조해 불필요한 구입을 줄인다.",
+              "burden": "상인과 공방이 기존 거래 기록을 서로 확인한다.",
+              "observable_result": "공방 물자 지출 기록과 재정 관리 개선"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 장시에서 조달한 땔감과 소모품의 수량·값 및 수선에 쓴 내역을 기존 장부에서 대조해 불필요한 구입을 줄인다. 상인과 공방이 기존 거래 기록을 서로 확인한다. 공방 물자 지출 기록과 재정 관리 개선을 도모하겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "공방별 연료·수선 지출의 대조",
+            "workload_reference": {
+              "base": "26.90155343260183959080346590630502714192",
+              "fields": {
+                "상업": {
+                  "growth_multiplier": "3.813293650793650793650793650793650793651",
+                  "initial": "25",
+                  "trend_field": "상업",
+                  "value": "26.90986521171800834873417108009162339968"
+                },
+                "재정": {
+                  "growth_multiplier": "3.770696548435608700436489014415141400432",
+                  "initial": "25",
+                  "trend_field": "재정",
+                  "value": "26.89324422078474618816167334687679732072"
+                }
+              },
+              "node_id": "joseon-node-06",
+              "quarter": 22,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "교육",
+                "보건"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q22-slot-2-event-3"
+            },
+            "burden_reason": "기존 담당자·인편·장부의 운영 조정이며 별도 재물 손실·신규 구입·강제 동원을 추가하지 않는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "작업 중 화상·연기 피해 예방 교습의 혼선",
+              "field_id": 132,
+              "success_name": "작업 중 화상·연기 피해 예방 교습의 숙련"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자·인편·장부의 운영 조정이며 별도 재물 손실·신규 구입·강제 동원을 추가하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 강원도 교육 −1.49%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 강원도 교육 −0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "winner",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 강원도 교육 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 강원도 교육 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 강원도 교육 +1.49%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 강원도 교육 +2.61%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 강원도 교육 (공방 작업자의 예방 지식과 교육 개선의 직접 수혜 지역과 분야)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "공방 작업자의 예방 지식과 교육 개선",
+              "nonduplication": "기존 사업의 준공·현금 수입·별도 권한 이전을 중복 보상하지 않는다.",
+              "primary": "growth",
+              "reason": "제안 행동이 직접 개선하는 성과에 해당한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "winner",
+              "성공": "choice",
+              "실패": "winner",
+              "초성공": "choice",
+              "초실패": "winner"
+            },
+            "expected_effect": "공방 작업자의 예방 지식과 교육 개선",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-06",
+                "reason": "공방 작업자의 예방 지식과 교육 개선의 직접 수혜 지역과 분야",
+                "scope": "node",
+                "score": "교육"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q22-slot-2-event-3",
+            "proposer_id": "person-31-hygiene-director-yu-harin-32",
+            "relative_forecast": {
+              "advantage": -0.5936505476567732,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": -0.7135064710168213,
+                "base": 15.765150751499998,
+                "budget": 0.0,
+                "development_log2": -0.05990647101682134,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "기술",
+                    "산업"
+                  ],
+                  "initial_national_scores": {
+                    "기술": 165.0,
+                    "산업": 210.0
+                  },
+                  "initial_scores": {
+                    "기술": 15.0,
+                    "산업": 15.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 5,
+                  "node_id": "joseon-node-06",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "기술": 15.7651507515,
+                  "산업": 15.7651507515
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": -1.8551006692331542,
+                "base": 12.872191686409918,
+                "budget": 0.0,
+                "development_log2": -0.0739006692331543,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "교육",
+                    "보건"
+                  ],
+                  "initial_national_scores": {
+                    "교육": 185.0,
+                    "보건": 100.0
+                  },
+                  "initial_scores": {
+                    "교육": 15.0,
+                    "보건": 10.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 3,
+                  "node_id": "joseon-node-06",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "교육": 15.7651507515,
+                  "보건": 10.510100501
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.09789884411499217,
+                "대실패": 0.26210115588500793,
+                "성공": 0.2578988441149922,
+                "실패": 0.27947471102874794,
+                "초성공": 0,
+                "초실패": 0.1026264448562598
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -1.8551006692331542,
+              "base": 12.872191686409918,
+              "budget": 0.0,
+              "development_log2": -0.0739006692331543,
+              "expert": 0.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "교육",
+                  "보건"
+                ],
+                "initial_national_scores": {
+                  "교육": 185.0,
+                  "보건": 100.0
+                },
+                "initial_scores": {
+                  "교육": 15.0,
+                  "보건": 10.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 3,
+                "node_id": "joseon-node-06",
+                "quarter": 0
+              },
+              "national_scores": {
+                "교육": 15.7651507515,
+                "보건": 10.510100501
+              },
+              "political": 4.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "현재의 인력·기구·기록으로 실행할 수 있으나 여러 당사자의 업무 차례와 책임을 맞추어야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "기존 공방의 풀무·화덕 주변에서 피해야 할 행동과 환기·휴식 요령을 장인과 견습에게 시범으로 가르친다.",
+              "burden": "생산 중 안전 교습 시간을 나누어 확보한다.",
+              "observable_result": "공방 작업자의 예방 지식과 교육 개선"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 기존 공방의 풀무·화덕 주변에서 피해야 할 행동과 환기·휴식 요령을 장인과 견습에게 시범으로 가르친다. 생산 중 안전 교습 시간을 나누어 확보한다. 공방 작업자의 예방 지식과 교육 개선을 도모하겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1.00",
+              "version": 2
+            },
+            "title": "작업 중 화상·연기 피해 예방 교습",
+            "workload_reference": {
+              "base": "13.54873712444743683389976810095477588636",
+              "fields": {
+                "교육": {
+                  "growth_multiplier": "5.539545454545454545454545454545454545455",
+                  "initial": "15",
+                  "trend_field": "교육",
+                  "value": "16.48095358250573011536907069160011013508"
+                },
+                "보건": {
+                  "growth_multiplier": "7.09883720930232558139534883720930232558",
+                  "initial": "10",
+                  "trend_field": "보건",
+                  "value": "11.13820730993593745518427800655506642661"
+                }
+              },
+              "node_id": "joseon-node-06",
+              "quarter": 22,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_target": "기술",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "dfe4c9ae5b9fdc2cc32ed369e855cdcb276a78cd77d82573e34e84bdead5b0dd",
+        "effect_selection_version": 1,
+        "field_ids": [
+          116,
+          135,
+          132
+        ],
+        "generation_version": 2,
+        "id": "q22-slot-2-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "person_field_catalog_hash": "2a8ea23abe6555bc8dd79070cfe302ebaab923ae708186cab589b23be9a2d812",
+        "person_field_version": 2,
+        "quarter": 22,
+        "relative_baseline_power": {
+          "advantage": -0.7135064710168213,
+          "base": 15.765150751499998,
+          "budget": 0.0,
+          "development_log2": -0.05990647101682134,
+          "expert": 0.0,
+          "initial_anchor": {
+            "country": "조선",
+            "fields": [
+              "기술",
+              "산업"
+            ],
+            "initial_national_scores": {
+              "기술": 165.0,
+              "산업": 210.0
+            },
+            "initial_scores": {
+              "기술": 15.0,
+              "산업": 15.0
+            },
+            "log2_relative": 0.0,
+            "national_bonus": 5,
+            "node_id": "joseon-node-06",
+            "quarter": 0
+          },
+          "national_scores": {
+            "기술": 15.7651507515,
+            "산업": 15.7651507515
+          },
+          "political": 4.0,
+          "royal": 0.0
+        },
+        "relative_node_id": "joseon-node-06",
+        "relative_rule": {
+          "anchor_quarter": 0,
+          "calibration": {
+            "held_out": false,
+            "historical_cases": 63,
+            "success_mae_pp": 2.77581,
+            "success_max_error_pp": 5.20336
+          },
+          "coefficients": {
+            "agreed_start_royal": 0.2,
+            "budget": 0.553,
+            "completion_expert": 0.2,
+            "expert": 0.4406,
+            "initial_national": 0.5638,
+            "nonopposed_intercept": 0.4935,
+            "opposed_contrast": 0.6958,
+            "opposed_difficulty": 0.7268,
+            "opposed_tie": 0.20067069546215124,
+            "relative_development": 1.0,
+            "roleplay": 0.5077,
+            "royal": 0.4345,
+            "support": 0.474
+          },
+          "completion_conditions": false,
+          "difficulty": {
+            "극한": {
+              "completion": 2.1972245773362196,
+              "nonopposed": 2.9444389791664403,
+              "opposed": 1.4,
+              "reward": "1.75"
+            },
+            "다소어려움": {
+              "completion": 0.4054651081081644,
+              "nonopposed": 0.8472978603872037,
+              "opposed": 0.35,
+              "reward": "1.15"
+            },
+            "매우쉬움": {
+              "completion": -0.8472978603872037,
+              "nonopposed": -1.3862943611198906,
+              "opposed": -0.7,
+              "reward": "0.60"
+            },
+            "매우어려움": {
+              "completion": 1.3862943611198906,
+              "nonopposed": 2.1972245773362196,
+              "opposed": 1.05,
+              "reward": "1.50"
+            },
+            "보통": {
+              "completion": 0,
+              "nonopposed": 0.4054651081081644,
+              "opposed": 0,
+              "reward": "1.00"
+            },
+            "쉬움": {
+              "completion": -0.4054651081081644,
+              "nonopposed": -0.4054651081081644,
+              "opposed": -0.35,
+              "reward": "0.80"
+            },
+            "어려움": {
+              "completion": 0.8472978603872037,
+              "nonopposed": 1.3862943611198906,
+              "opposed": 0.7,
+              "reward": "1.30"
+            }
+          },
+          "draw_sides": 9007199254740992,
+          "national_floor": 1,
+          "national_reference": 7,
+          "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+          "support_knee": 5,
+          "support_reference": 3,
+          "version": "integrated-v2"
+        },
+        "reporter_id": "person-12-electricity-director-16",
+        "response_allocation_audit": [
+          {
+            "count_before": 3,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "보건"
+            ],
+            "field_id": 135,
+            "least_used_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "보건"
+            ],
+            "number": 2,
+            "score": "재정"
+          },
+          {
+            "count_before": 3,
+            "eligible_scores": [
+              "행정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "보건"
+            ],
+            "field_id": 132,
+            "least_used_scores": [
+              "행정",
+              "민심",
+              "농림수산",
+              "산업",
+              "상업",
+              "교통·통신",
+              "교육",
+              "보건"
+            ],
+            "number": 3,
+            "score": "교육"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "재정",
+          "교육"
+        ],
+        "result_speech": {
+          "대성공": "전하, 정한 방침대로 일을 수행하여 관계자들이 체감할 개선을 이루었사옵니다.",
+          "대실패": "전하, 정한 방식이 현장에 충분히 맞지 않아 기대한 개선을 이루지 못하였사옵니다.",
+          "성공": "전하, 정한 방침대로 일을 수행하여 관계자들이 체감할 개선을 이루었사옵니다.",
+          "실패": "전하, 정한 방식이 현장에 충분히 맞지 않아 기대한 개선을 이루지 못하였사옵니다.",
+          "초성공": "전하, 정한 방침대로 일을 수행하여 관계자들이 체감할 개선을 이루었사옵니다.",
+          "초실패": "전하, 정한 방식이 현장에 충분히 맞지 않아 기대한 개선을 이루지 못하였사옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "1841년 3분기 기존 장시·공방·담당자의 업무 개선 논의: 강원 공방의 동력·연료 사용 요령",
+          "fact_status": "논의할 운영상 필요만 제시한다. 새로운 사고·범죄·시설·기술 도입 사실을 확정하지 않는다.",
+          "problem": "전하, 강원의 기존 공방에서 물레와 풀무를 돌리고 땔감을 쓰는 요령이 작업자마다 다르옵니다. 새 동력 기계를 들이기보다 지금 가진 기구를 살피고 사용법을 익혀, 같은 재료로도 작업이 고르게 이어지게 할 방도를 정하여 주시옵소서.",
+          "stakeholders": [
+            {
+              "action": "기존 업무를 유지하며 실행 방법의 협의를 요청한다.",
+              "actor": "강원 공방의 장인과 보조 일꾼",
+              "demand": "현재 기구에 맞는 사용·관리 요령을 정할 것",
+              "interest": "기구의 안전한 사용과 생업 유지"
+            }
+          ],
+          "stakes": "기구의 안전한 사용과 생업 유지"
+        },
+        "situation_hash": "00582cab515d7b459f055be5ab82ffb4e37447a2c0ac7e3eee6738d47af7ef02",
+        "slot_id": "q22-slot-2",
+        "speech": "전하, 강원의 기존 공방에서 물레와 풀무를 돌리고 땔감을 쓰는 요령이 작업자마다 다르옵니다. 새 동력 기계를 들이기보다 지금 가진 기구를 살피고 사용법을 익혀, 같은 재료로도 작업이 고르게 이어지게 할 방도를 정하여 주시옵소서.",
+        "stakeholder_review": [
+          {
+            "action": "기존 업무를 유지하며 실행 방법의 협의를 요청한다.",
+            "actor": "강원 공방의 장인과 보조 일꾼",
+            "demand": "현재 기구에 맞는 사용·관리 요령을 정할 것",
+            "interest": "기구의 안전한 사용과 생업 유지"
+          }
+        ],
+        "status": "published",
+        "title": "강원도 · 공방의 동력·연료 사용 요령",
+        "type": "policy_competition",
+        "type_reason": "고정 상황의 이해관계자에게 구체적인 집행 저지 행동이 없으며 개선 방법을 비교하는 정책경쟁이다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "ceiling",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "event_id": "q22-slot-2-event",
+      "player_text": "강: 2 통계·정책평가 공업·기술 주민협의",
+      "quarter": 22,
+      "reason": "사용자 명시 추가 역량과 집행 지시의 행동 관련성을 검토하여 선택안에만 반영"
+    }
+  ]
+}
