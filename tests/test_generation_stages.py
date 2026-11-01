@@ -1,4 +1,5 @@
 import copy
+from generation_concept_fixture import approve
 import unittest
 from types import SimpleNamespace
 from test_standard_runtime import e, reviews, event_payload
@@ -9,7 +10,8 @@ api=SimpleNamespace(**vars(e))
 class GenerationStages(unittest.TestCase):
     def core(self,s,sid):
         rows={k:{'eligible':k=='growth','reason':'검증용 성장 기회만 가능한 상태'} for k in w.OPPORTUNITY['weights']}
-        return w.draw_opportunity(s,{'slot_id':sid,'reviews':rows},api)
+        out=w.draw_opportunity(s,{'slot_id':sid,'reviews':rows},api)
+        return approve(out,sid,e,api)
     def planned(self):
         s=e.begin_quarter(e.fresh_state('new-generation-test'))
         s=e.plan_quarter(s,reviews(s))

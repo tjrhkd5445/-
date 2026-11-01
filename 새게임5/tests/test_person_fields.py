@@ -47,6 +47,8 @@ class PersonFieldsTests(unittest.TestCase):
         s=g.draw_opportunity(s,{'slot_id':slot['id'],'reviews':reviews},self.api);slot=s['schedule'][0]
         self.assertEqual(slot['reporter_id'],self.m.FIELDS[slot['primary_field_id']]['person_id'])
         payload={'slot_id':slot['id'],'situation':{'problem':'기존 운반과 담당 업무의 개선을 의논합니다.','context_basis':'가상 기존 업무','fact_status':'가상 현안','stakes':'업무 개선','stakeholders':[{'actor':'실무 담당자','interest':'인수 부담','demand':'절차 정리','action':'개선 의견을 제출한다'}]}}
+        from generation_concept_fixture import approve
+        s=approve(s,slot['id'],self.e,self.api)
         s=g.freeze(s,payload,self.api);s=g.draw_responses(s,{'slot_id':slot['id']},self.api)
         self.assertTrue(all('regional' in self.m.FIELDS[fid]['slots'] for fid in s['schedule'][0]['field_ids']))
         self.assertEqual(len({self.m.FIELDS[fid]['person_id'] for fid in s['schedule'][0]['field_ids']}),3)
