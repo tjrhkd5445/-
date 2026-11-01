@@ -129,9 +129,21 @@ class GrowthDistributionTests(unittest.TestCase):
         s,c=self.fixture();m.prepare(c,s,{'kind':'special'})
         changes=[];e.apply_growth(s,c,'대성공','completion',changes,[])
         body=r.changes_text({'changes':changes,'deferred':[]})
-        self.assertEqual(body.count('성장 보상:'),1)
-        self.assertIn('수혜거점 9개',body)
-        self.assertIn('거점당',body)
+        self.assertEqual(body.count('전국 재정 연성장 보정'),1)
+        self.assertNotIn('수혜거점',body)
+        self.assertNotIn('총량',body)
+
+    def test_legacy_nationwide_rows_collapse_but_partial_and_unequal_stay(self):
+        nodes=['한성','경기도','충청도','전라도','경상도','강원도','황해도','평안도','함경도']
+        rows=[{'label':'조선 '+node+' 산업 연성장 보정','annual_pp':'0.06','start':24,'end':64} for node in nodes]
+        record={'changes':rows,'deferred':[]}
+        self.assertEqual(r.changes_text(record),'전국 산업 연성장 보정 +0.06%p · 1842년 1분기~1851년 4분기 · 10년')
+        before=copy.deepcopy(rows)
+        self.assertNotIn('전국 산업',r.changes_text({'changes':rows[:-1],'deferred':[]}))
+        rows[-1]['annual_pp']='0.07'
+        self.assertNotIn('전국 산업',r.changes_text(record))
+        rows[-1]=before[-1];rows[-1]['start']=25
+        self.assertNotIn('전국 산업',r.changes_text(record))
 
     def test_splits_keep_negative_total_and_remainder(self):
         for value in ('0.1','-0.1','1.23456789'):
