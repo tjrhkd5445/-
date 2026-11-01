@@ -26,7 +26,7 @@ def matches_growth_target(target, score, slot):
 
 
 def initial_slot(seed, quarter, slot_id, kind, aviation):
-    return {'event_type_draw_version':1,'numbered_policy_version':1,'generation_version':VERSION,'generation_stage':'awaiting_opportunity','field_ids':[],'response_allocation_version':1,'political_event_version':1}
+    return {'event_type_draw_version':1,'numbered_policy_version':1,'generation_version':VERSION,'generation_stage':'awaiting_opportunity','field_ids':[],'response_allocation_version':1,'political_event_version':1,'concept_review_required':1}
 
 
 def draw_opportunity(state, payload, e):
@@ -92,6 +92,8 @@ def freeze(state, payload, e):
     def action(s):
         slot=slot_for(s,payload['slot_id'],e)
         e.require(slot['generation_stage']=='awaiting_situation','상황 재고정/임의 재작성 금지')
+        if slot.get('concept_review_required')==1:
+            e.require(slot.get('concept_review',{}).get('version')==1,'대사 작성 전 review-event-concept 사전검수 필요')
         prepared=e.dependency('사건유형검수').prepare_situation(payload['situation'])
         # problem 원문이 공개 보고 대사다. 나머지는 짧은 내부 근거다.
         e.dependency('대사검수').validate_text(prepared['situation']['problem'])
@@ -145,7 +147,7 @@ def draw_responses(state, payload, e):
 def block(state, payload, e):
     def action(s):
         slot=slot_for(s,payload['slot_id'],e)
-        e.require(slot['generation_stage']=='awaiting_responses','대응안 작성 단계에서만 보류 가능')
+        e.require(slot['generation_stage']=='awaiting_responses' or (slot['generation_stage']=='awaiting_situation' and slot.get('concept_review_required')==1),'구상 검수 또는 대응안 작성 단계에서만 보류 가능')
         e.require(all(isinstance(payload.get(k),str) and payload[k].strip() for k in ('reason','alternatives')),'연결 불가 이유와 플레이어 처리 대안 필요')
         slot.update(generation_stage='awaiting_player_decision',generation_block={k:payload[k] for k in ('reason','alternatives')})
     return e.atomic(state,'block-generation:'+payload['slot_id'],action)

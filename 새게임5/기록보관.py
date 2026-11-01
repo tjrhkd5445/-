@@ -45,6 +45,8 @@ def add_statistics(state, removed):
 def compact(state, folder):
     """과거 데이터만 이동. 수치·역량·현재 판정·진행사업은 유지한다."""
     s=copy.deepcopy(state)
+    if 'recent_event_concepts' in s:
+        s['recent_event_concepts']=[r for r in s['recent_event_concepts'] if s['quarter_index']-9<=r['quarter']<=s['quarter_index']]
     q=s['quarter_index'];visible=q if s['phase']=='open' or not s['started'] else q-1
     buckets={}
     def archive(key,value,quarter=None):

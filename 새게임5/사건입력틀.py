@@ -31,6 +31,12 @@ def build(state,slot_id,e):
         context['politics']=copy.deepcopy(slot['political_context'])
         context['notice']='추첨 유형을 유지해 정치 상황 생성·기존 쟁점이 없으면 새 쟁점 생성·상황 고정 뒤 선택지 없는 자유행동 공개'
     context['bonus_notice']='작성 시점 참고값·실제 판정은 기존 등록/판정 규칙으로 계산'
+    if stage=='awaiting_situation' and slot.get('concept_review_required')==1 and not slot.get('concept_review'):
+        view=e.dependency('사건반복검수').context(state)
+        payload={'slot_id':slot_id,'reference_hash':view['reference_hash'],'comparison_hash':view['comparison_hash'],
+                 'concept':{k:None for k in ('actor','issue','obstruction','resolution')},'repeated_ids':[],'distinct_reason':None}
+        return {'draft_version':VERSION,'command':'review-event-concept','context':dict(context,generation_context=view),
+                'payload':payload,'missing':missing(payload)}
     if stage=='awaiting_situation':
         payload={'slot_id':slot_id,'reporter_id':slot['reporter_id'],'situation':{k:None for k in ('problem','context_basis','fact_status','stakes')}}
         payload['situation']['stakeholders']=[{k:None for k in ('actor','interest','demand','action')}]
