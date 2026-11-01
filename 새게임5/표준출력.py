@@ -228,7 +228,7 @@ def event_block(s,event):
         if total_terms:
             cost=('총사업비' if c['mode']=='project' else '총비용')+' **'+g.format_score(c['project_spec']['cash']['base'] if c['mode']=='project' else c['cash_cost'])+'**'
             if c['mode']=='immediate':cost+=' · 시행 시점 **이번 턴**'
-        if c.get('task_reward') and c.get('growth_targets') and not c.get('army_action'):
+        if c.get('task_reward') and c['task_reward']['version']!=3 and c.get('growth_targets') and not c.get('army_action'):
             cost+=' · 성장 보상 **'+g.format_score(c['task_reward']['multiplier'])+'배**'
             if c['task_reward']['version']==2:cost+=' (통합 난이도 '+esc(c['task_reward']['difficulty'])+')'
             else:cost+=' (과업 '+g.format_score(c['task_reward']['task_factor'])+' × 범위 '+g.format_score(c['task_reward']['scale_factor'])+')'
