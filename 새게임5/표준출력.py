@@ -282,13 +282,11 @@ def event_block(s,event):
         o=event['opponent'];b=event['opponent_bonus']
         failure_notice=''
         if event.get('automatic_faction_transfer'):
-            if event.get('effect_selection_version'):
-                failure_notice+='<br>**파벌 이전:** 선택안 제안자↔상대 파벌 · 기본 성공1/대성공D2/초성공D3 · 정치 영향력 효과안은 2배로 대체 · 실패 역방향 · 같은 파벌 이동 없음'
-            else:failure_notice+='<br>**파벌 이전:** 선택안 제안자↔상대 파벌 · 성공1/대성공D2/초성공D3, 실패 역방향 · 같은 파벌 이동 없음'
+            failure_notice+='<br>**파벌 이전:** 선택안 제안자↔상대 파벌'
         if not o.get('country') and o.get('faction') and o.get('faction_basis_reason'):
             failure_notice+='<br>**상대 파벌 연결:** '+esc(o['faction'])
         if event.get('relative_rule'):
-            opponent=fill('relative_actual_opponent',name=esc(o['name']),requirement=requirement_formula(event,o),failure_notice=failure_notice)
+            opponent=fill('relative_actual_opponent',name=esc(o['name']),requirement=requirement_formula(event,o),failure_notice=failure_notice,bonuses=bonus_text(b))
         else:opponent=fill('actual_opponent',name=esc(o['name']),failure_notice=failure_notice,bonuses=bonus_text(b),bonus_values=str(b['total']),bonus_total=b['total'])
     return fill('event',title=esc(event['title']),speech=esc(event['speech']),actual_opponent=opponent,choices='<br><br>'.join(choices))
 
@@ -442,10 +440,10 @@ def render_report(s, event_ids=None):
                     content+='<br>**상대 요구 수준:** 통합 난이도 **'+esc(opponent['requirement']['difficulty'])+'**'
                 else:
                     content+='<br>**상대 보정:** '+esc(opponent.get('bonus_text',opponent.get('bonus','사전 공개 보정 참조')))
-                if draft.get('political_event_version'):
-                    content+='<br>**대응 행동:** '+esc(opponent['action'])+'<br>**실패 피해:** '+esc(opponent['failure_effect'])
-                    content+='<br>**상대 파벌 연결:** '+esc(opponent['faction'])+' · '+esc(opponent['faction_basis_reason'])
-                    content+='<br>**상대 보정:** '+esc(opponent['bonus_text'])
+                if not opponent.get('country') and opponent.get('faction'):
+                    content+='<br>**상대 파벌 연결:** '+esc(opponent['faction'])
+                saved_bonus=draft.get('opponent_bonus') or draft.get('free_action_origin',{}).get('opponent_bonus')
+                content+='<br>**상대 보정 기준:** '+(bonus_text(saved_bonus) if saved_bonus else esc(opponent.get('bonus_text','사전 공개 보정 참조')))
             else:
                 content+='<br><br>**실제 상대:** '+esc(draft.get('opponent_name','미확정'))
             content+='<br>**사용자 자유행동 대기 — 선택지는 제시하지 않습니다.**'

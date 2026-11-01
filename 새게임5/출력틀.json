@@ -29,8 +29,8 @@
     "row": "| $reporter | $content |",
     "event": "**$title**<br><br>“$speech”$actual_opponent<br><br>$choices",
     "choice": "**$number. $proposer — $title**<br>“$speech”<br>**[$field / $mode / $difficulty / $opposition]**<br>$cost_period**보정 기준:** $basis<br>**예상효과:** $expected_effect",
-    "relative_actual_opponent": "<br><br>**실제 상대:** $name<br>**상대 요구 수준:** $requirement$failure_notice",
-    "actual_opponent": "<br><br>**실제 상대:** $name$failure_notice<br>**상대 보정 기준:** $bonuses → $bonus_values = $bonus_total",
+    "relative_actual_opponent": "<br><br>**실제 상대:** $name<br>**상대 요구 수준:** $requirement$failure_notice<br>**상대 보정 기준:** $bonuses",
+    "actual_opponent": "<br><br>**실제 상대:** $name$failure_notice<br>**상대 보정 기준:** $bonuses",
     "result": "**$heading**<br><br>$speech$comparison$adoption$bonuses<br><br>**미적용 요청 역량**<br>$excluded$operation$registration<br><br>**수치·상태 결과**<br>$changes",
     "completion": "**$project — 완료판정 $grade**<br><br>“$speech”<br><br>$judgment<br><br>**완료 상태** $status<br>**수치·상태 결과**<br>$changes",
     "project_table": "| 사업 | 상태 | 다음 검증·정산 |\n|---|---|---|\n$rows",
@@ -53,5 +53,6 @@
   "hidden_operating_notes": [
     "공개한 실패등급 효과만 반영하며 범죄·몰수·파벌 이전을 자동 생성하지 않음."
   ],
-  "public_failure_effect_policy": "실제 미집행·손실·비용·기간·파벌 변화는 표시한다. 공개한 효과만 적용/범죄·몰수 등을 자동생성하지 않는다는 내부 운영 설명은 공개 본문에 쓰지 않는다. 기존 원장은 hidden_operating_notes의 지정 문구만 표시에서 제외하고 수치·판정은 유지한다."
+  "public_failure_effect_policy": "실제 미집행·손실·비용·기간·파벌 변화는 표시한다. 공개한 효과만 적용/범죄·몰수 등을 자동생성하지 않는다는 내부 운영 설명은 공개 본문에 쓰지 않는다. 기존 원장은 hidden_operating_notes의 지정 문구만 표시에서 제외하고 수치·판정은 유지한다.",
+  "actual_opponent_display": "파벌 이전 상세 규칙 설명은 생략하고 상대 파벌 연결 바로 아래에 저장된 상대 보정 기준을 표시한다. 계산·이전 규칙은 유지한다."
 }
