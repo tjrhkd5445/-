@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 714,
+  "revision": 715,
   "quarter_index": 23,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -20218,6 +20218,11 @@
       "id": "resolve:q23-slot-4-event",
       "quarter": 23,
       "revision": 714
+    },
+    {
+      "id": "activate-trade-finance",
+      "quarter": 23,
+      "revision": 715
     }
   ],
   "settlements": [],
@@ -25476,7 +25481,22 @@
       ],
       "operation": "국가 직영 수익 운영",
       "registered_quarter": 7,
-      "scale_source": "완공 보관 사업의 착수 기본 건설비·할인/할증 지출과 구분"
+      "scale_source": "완공 보관 사업의 착수 기본 건설비·할인/할증 지출과 구분",
+      "usage_model": {
+        "version": 1,
+        "start_quarter": 23,
+        "basis": {
+          "country": "조선",
+          "node_ids": [
+            "joseon-node-01"
+          ],
+          "fields": [
+            "산업",
+            "기술"
+          ]
+        },
+        "baseline_score": "40.64488254559167984423925000"
+      }
     },
     "facility:평안도대공방": {
       "facility_id": "facility:평안도대공방",
@@ -25496,7 +25516,22 @@
       ],
       "operation": "국가 직영 수익 운영",
       "registered_quarter": 7,
-      "scale_source": "완공 보관 사업의 착수 기본 건설비·할인/할증 지출과 구분"
+      "scale_source": "완공 보관 사업의 착수 기본 건설비·할인/할증 지출과 구분",
+      "usage_model": {
+        "version": 1,
+        "start_quarter": 23,
+        "basis": {
+          "country": "조선",
+          "node_ids": [
+            "joseon-node-08"
+          ],
+          "fields": [
+            "산업",
+            "기술"
+          ]
+        },
+        "baseline_score": "23.647726127250"
+      }
     }
   },
   "event_revisions": [
@@ -39127,5 +39162,49 @@
     "q23-slot-2-event",
     "q23-slot-3-event",
     "q23-slot-4-event"
-  ]
+  ],
+  "trade_facility_finance": {
+    "version": 1,
+    "start_quarter": 23,
+    "rules": {
+      "version": 1,
+      "tariff_rate": "0.05",
+      "country_tariff_rates": {},
+      "trade_score_divisor": "10",
+      "goods_capacity": "min(전국 상업, 전국 교통·통신, (전국 농림수산+전국 산업)/2)/10",
+      "trade_volume": "교역 가능 규모 × Σ(교역국 대조선태도/100)/(1+Σ(교역국 대조선태도/100))",
+      "collection": "min(1, 전국 재정/전국 상업), 상업 0이면 관세 0",
+      "net_basis": "상품 교역액의 관세 순수입만 계산. 항만 임대료·부두료·창고료 제외. 징수 실무비용은 순수입 추정에 포함하며 별도 중복 차감 없음",
+      "eligibility": "명시 교역 활성 또는 정식 수교 상태의 유효 통상조약. 명시 교역 중단·단교는 제외. 미확인 관계·미발효 합의 제외",
+      "facility_usage": "sqrt(현재 관련 점수/가동 또는 전환 당시 기준점수), 기준점수 최소1",
+      "facility_fields": {
+        "항만": [
+          "상업",
+          "교통·통신"
+        ],
+        "항": [
+          "상업",
+          "교통·통신"
+        ],
+        "도로": [
+          "상업",
+          "교통·통신"
+        ],
+        "공방": [
+          "산업",
+          "기술"
+        ],
+        "창고": [
+          "상업"
+        ],
+        "시장": [
+          "상업"
+        ]
+      },
+      "settlement": "활성화 분기부터 분기 말 1/4씩 발생 기록. 다음 2분기에 직전4분기 기록 지급. 기존 지급 소급 없음",
+      "scope": "국정점수는 원점수. 무료시설 수익0 유지. 시설별 고정 거점과 분야 기준. 관세·시설·일반세입 중복 합산 금지"
+    },
+    "authorization": "좋네 그럼 관세랑 공공시설 계산식 적용하고 푸시도 해줘.",
+    "accrual": {}
+  }
 }
