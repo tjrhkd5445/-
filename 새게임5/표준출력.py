@@ -199,6 +199,8 @@ def compact_effects(s,c):
         return '완료 성공은 부정치 제거만. 대성공·초성공은 제거와 '+base['country']+' '+area+' '+base['score']+' 성장 보상 총량 A를 '+str(len(distribution['node_ids']))+'개 지역에 균등 배분. 실패계열은 보완 기간 동안 부정치 유지 후 자동 제거. 대실패·초실패의 같은 총량 −A 배분은 유지. 초등급 역량은 기존 규칙에 따라1회.'
     if c.get('project_spec',{}).get('negative_removal_reward_version')==1:
         return '완료: 성공은 부정치 제거. 대성공·초성공은 제거 + 지정 분야 성공 성장률 보상. 실패계열은 1/2/3분기 보완 후 자동 제거, 대실패·초실패의 같은 크기 음수 성장률 보정은 유지. 성장 대상: '+esc(' · '.join(location+' '+score for location,score in targets))
+    if c.get('civil_savings_version')==2:
+        return '성공/대성공/초성공: 다음 재정정산부터 남은 관청 민간운영비 1%/2%/3% 추가 절감(기존 계수 × 0.99/0.98/0.97). 별도 성공은 곱하여 누적·실패계열 현상 유지·즉시 현금 및 성장 보상 없음.'
     if c.get('civil_savings_version')==1:
         return '성공/대성공/초성공: 다음 재정정산부터 관청 민간운영비 1%/2%/3% 절감(계수 0.99/0.98/0.97). 실패계열 현상 유지. 같은 계수 중복 누적 없음·즉시 현금 및 성장 보상 없음.'
     summary=c.get('expected_effect_short')

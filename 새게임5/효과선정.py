@@ -31,15 +31,16 @@ def prepare(event):
             rows=choice.get('project_spec',{}).get('completion_effects_by_grade',{}) if choice.get('mode')=='project' else choice['effects_by_grade']
             if any(e.get('parameter')=='civil_multiplier' for group in rows.values() for e in group):
                 require(all(any(e.get('parameter')=='civil_multiplier' for e in rows[g]) for g in ('성공','대성공','초성공')),'운영비 개선 성공계열 계수 필요')
-                choice['civil_savings_version']=1
+                choice['civil_savings_version']=2
                 for grade,group in rows.items():
                     if grade not in ('성공','대성공','초성공'):
                         rows[grade]=[e for e in group if e.get('parameter')!='civil_multiplier']
                     else:
                         for effect in group:
                             if effect.get('parameter')=='civil_multiplier':
+                                effect['stacking']='multiply'
                                 effect['value']=str(Decimal(1)-Decimal('0.01')*grade_magnitude(grade))
-                                effect['reason']='등급별 관청 민간운영비 절감·다음 정산부터·동일 계수 중복 누적 없음'
+                                effect['reason']='등급별 관청 민간운영비 절감·다음 정산부터·기존 운영비 계수에 곱하여 누적'
         if 'negative_removal' in kinds:
             spec=choice.get('project_spec')
             require(isinstance(spec,dict) and all(k in spec for k in ('cash','duration','completion_dc','completion_effects_by_grade')),'부정치 해소는 비용·기간·DC를 갖춘 장기 목표형 필요')

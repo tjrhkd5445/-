@@ -1088,9 +1088,10 @@ def change_direct(s,e,changes,deferred):
     validate_direct(s,e);delta=num(e['delta'])
     if e['kind']=='finance_rule':
         key=e['parameter'];policy=s.setdefault('fiscal_policy',{});before=num(policy.get(key,1));value=num(e['value'])
-        after=min(before,value) if key=='civil_multiplier' else max(before,value)
+        after=(before*value if e.get('stacking')=='multiply' else min(before,value)) if key=='civil_multiplier' else max(before,value)
         policy[key]=after
-        changes.append({'label':'재정식 '+key+' (다음Q2정산부터·동일계수중복누적없음)','before':before,'after':after})
+        note='기존 계수에 곱하여 누적' if key=='civil_multiplier' and e.get('stacking')=='multiply' else '동일계수중복누적없음'
+        changes.append({'label':'재정식 '+key+' (다음Q2정산부터·'+note+')','before':before,'after':after})
         return
     if e['kind']=='cash':
         before=num(s['cash']);after=before+delta

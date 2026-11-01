@@ -3,7 +3,7 @@ import copy
 from decimal import Decimal, InvalidOperation
 
 VERSION=1
-CIVIL_REASON='등급별 관청 민간운영비 절감·다음 정산부터·동일 계수 중복 누적 없음'
+CIVIL_REASON='등급별 관청 민간운영비 절감·다음 정산부터·기존 운영비 계수에 곱하여 누적'
 
 
 def require(ok,message):
@@ -44,7 +44,7 @@ def expand(event,e,state=None):
             rows=copy.deepcopy(empty)
             for grade in e.SUCCESS:
                 amount=e.dependency('효과선정').grade_magnitude(grade)
-                rows[grade]=[{'kind':'finance_rule','parameter':'civil_multiplier','value':str(Decimal(1)-Decimal('0.01')*amount),'delta':0,'reason':CIVIL_REASON}]
+                rows[grade]=[{'kind':'finance_rule','parameter':'civil_multiplier','stacking':'multiply','value':str(Decimal(1)-Decimal('0.01')*amount),'delta':0,'reason':CIVIL_REASON}]
             if c.get('mode')=='project':
                 spec=c.get('project_spec');require(isinstance(spec,dict),'장기사업 조건 필요')
                 fill_table(c,'effects_by_grade',empty)
@@ -52,7 +52,7 @@ def expand(event,e,state=None):
             else:
                 require(c.get('mode')=='immediate','즉시/장기 유형을 먼저 지정해야 함')
                 fill_table(c,'effects_by_grade',rows)
-            c['civil_savings_version']=1
+            c['civil_savings_version']=2
         elif kind=='negative_removal':
             require(set(profile)=={'type','version','target'} and isinstance(profile['target'],str) and profile['target'].strip(),'부정치 제거 대상 ID 필요')
             require(review.get('primary')=='negative_removal','부정치 제거 효과 선정 불일치')
