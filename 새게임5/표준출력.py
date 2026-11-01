@@ -280,7 +280,7 @@ def event_block(s,event):
             failure_notice+='<br>**상대 파벌 연결:** '+esc(o['faction'])
         if event.get('relative_rule'):
             power=o['relative_power']
-            opponent='**실제 상대:** '+esc(o['name'])+'<br>**대응 행동:** '+esc(o['action'])+'<br>**상대 요구 수준:** '+g.format_score(o['requirement_value'])+' · '+esc(o['requirement']['reason'])+'<br>국정 원점수: '+display_scores(power['national_scores'])+' · 전문성 '+g.format_score(power['expert'])+' · 집행 지원 '+g.format_score(power['political'])+failure_notice
+            opponent=fill('relative_actual_opponent',name=esc(o['name']),action=esc(o['action']),requirement=g.format_score(o['requirement_value']),reason=esc(o['requirement']['reason']),scores=display_scores(power['national_scores']),expert=g.format_score(power['expert']),political=g.format_score(power['political']),failure_notice=failure_notice)
         else:opponent=fill('actual_opponent',name=esc(o['name']),failure_notice=failure_notice,bonuses=bonus_text(b),bonus_values=str(b['total']),bonus_total=b['total'])
     return fill('event',title=esc(event['title']),speech=esc(event['speech']),actual_opponent=opponent,choices='<br><br>'.join(choices))
 
