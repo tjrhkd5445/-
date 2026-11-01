@@ -275,7 +275,7 @@ def event_block(s,event):
         if not o.get('country') and o.get('faction') and o.get('faction_basis_reason'):
             failure_notice+='<br>**상대 파벌 연결:** '+esc(o['faction'])
         if event.get('relative_rule'):
-            opponent='**실제 상대:** '+esc(o['name'])+'<br>**상대 요구 수준:** '+requirement_formula(event,o)+failure_notice
+            opponent=fill('relative_actual_opponent',name=esc(o['name']),requirement=requirement_formula(event,o),failure_notice=failure_notice)
         else:opponent=fill('actual_opponent',name=esc(o['name']),failure_notice=failure_notice,bonuses=bonus_text(b),bonus_values=str(b['total']),bonus_total=b['total'])
     return fill('event',title=esc(event['title']),speech=esc(event['speech']),actual_opponent=opponent,choices='<br><br>'.join(choices))
 
