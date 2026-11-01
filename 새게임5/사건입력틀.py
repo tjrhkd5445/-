@@ -70,6 +70,9 @@ def build(state,slot_id,e):
                 payload['opponent']['requirement']={key:None for key in ('difficulty','reason')}
             for choice in payload['choices']:
                 choice['requirement']={key:None for key in ('difficulty','reason')}
+        context['design_review']={'command':'check-event-design','input':'같은 payload를 사용한다. 대사·제목·등급별 효과표는 아직 비워도 된다.',
+            'order':'행동·효과·대상·비용·사업 유형 설계 → 설계 검수 → 대사·성과표 작성 → check-event-draft → publish',
+            'notice':'설계 통과는 최종 공개 검수를 대체하지 않는다. 실패한 경로만 수정하고 고정 상황·추첨은 보존한다.'}
         command='publish'
     return {'draft_version':VERSION,'command':command,'context':context,'payload':payload,
             'missing':missing(payload)}
