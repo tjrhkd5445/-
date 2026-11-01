@@ -195,8 +195,8 @@ def compact_effects(s,c):
         if distribution['version'] in (2,3,4) and not c.get('project_spec',{}).get('negative_removal_reward_version'):
             facility=c.get('project_spec',{}).get('facility_capacity')
             suffix=(' 준공 시설 역량은 사업 전체 +'+str(facility['modifier'])+'로 한 번 등록.') if facility else ''
-            return base['country']+' '+area+' '+base['score']+' 성장 보상 총량을 '+str(len(distribution['node_ids']))+'개 지역에 균등 배분.'+suffix
-        return '완료 성공은 부정치 제거만. 대성공·초성공은 제거와 '+base['country']+' '+area+' '+base['score']+' 성장 보상 총량 A를 '+str(len(distribution['node_ids']))+'개 지역에 균등 배분. 실패계열은 보완 기간 동안 부정치 유지 후 자동 제거. 대실패·초실패의 같은 총량 −A 배분은 유지. 초등급 역량은 기존 규칙에 따라1회.'
+            return base['country']+' '+area+' '+'**'+esc(base['score'])+'** 성장 보상 총량을 **'+str(len(distribution['node_ids']))+'개 지역에 균등 배분**.'+suffix
+        return '완료 성공은 부정치 제거만. 대성공·초성공은 제거와 '+base['country']+' '+area+' '+'**'+esc(base['score'])+'** 성장 보상 총량 A를 **'+str(len(distribution['node_ids']))+'개 지역에 균등 배분**. 실패계열은 보완 기간 동안 부정치 유지 후 자동 제거. 대실패·초실패의 같은 총량 −A 배분은 유지. 초등급 역량은 기존 규칙에 따라1회.'
     if c.get('project_spec',{}).get('negative_removal_reward_version')==1:
         return '완료: 성공은 부정치 제거. 대성공·초성공은 제거 + 지정 분야 성공 성장률 보상. 실패계열은 1/2/3분기 보완 후 자동 제거, 대실패·초실패의 같은 크기 음수 성장률 보정은 유지. 성장 대상: '+esc(' · '.join(location+' '+score for location,score in targets))
     if c.get('civil_savings_version')==2:
