@@ -16,7 +16,13 @@ def validate_choice(state,c):
     require(c['effect_review']['primary']=='military_service_reform' and not c['effect_review'].get('secondary'),'군역 제도는 독립 주효과 필요')
     require(not c['growth_targets'] and not c.get('army_action') and not c['project_spec'].get('military_asset'),'제도 개선과 성장·징집 효과 중복 금지')
     require(spec.get('version')==1 and isinstance(spec.get('player_text'),str) and spec['player_text'].strip(),'군역 시범 승인 근거 필요')
-    ids=spec.get('node_ids');require(isinstance(ids,list) and len(ids)==1 and ids[0] in state['countries']['조선']['nodes'],'한 개 거점 시범 범위 필요')
+    ids=spec.get('node_ids');require(isinstance(ids,list) and bool(ids) and len(ids)==len(set(ids)) and set(ids)<=set(state['countries']['조선']['nodes']),'군역 개편 대상 거점 오류')
+    stages=spec.get('stages')
+    if len(ids)>1:
+        require(isinstance(stages,list) and [r.get('name') for r in stages]==['중부','남부','북부'],'다거점 군역 개편은 중부·남부·북부 순차 단계 필요')
+        grouped=[i for r in stages for i in r.get('node_ids',[])]
+        require(len(grouped)==len(set(grouped)) and set(grouped)==set(ids) and all(r['node_ids'] for r in stages),'단계별 거점 중복·누락 금지')
+        require(int(c['project_spec']['duration']['min'])>=len(stages),'각 순차 단계에 최소1분기 필요')
     require(spec.get('rules')==RULE,'군역 시범 공개 규칙 불일치')
     require(not any(rows for table in (c['effects_by_grade'],c['project_spec']['completion_effects_by_grade']) for rows in table.values()),'군역 시범에 별도 직접효과 중복 금지')
     for record in state.get('military_service_pilots',{}).values():
@@ -67,6 +73,29 @@ def validate_state(state):
     seen=set()
     for ident,p in state.get('military_service_pilots',{}).items():
         require(p['source_project']==ident and p['status']=='active' and p['no_recruitment'] is True,'군역 시범 등록 오류')
-        require(p['rules']['version']==1 and 0<=p['start_quarter']<=state['quarter_index'],'군역 시범 적용 시점 오류')
+        require(p['rules']['version'] in (1,2) and 0<=p['start_quarter']<=state['quarter_index'],'군역 시범 적용 시점 오류')
         require(not seen.intersection(p['node_ids']),'군역 시범 중복 지역')
         seen.update(p['node_ids'])
+
+
+def start(state,project):
+    spec=project['choice'].get('project_spec',{}).get('service_reform')
+    if not spec or not spec.get('stages'):return
+    require(not project.get('service_rollout'),'순차 시행 일정 중복 생성')
+    count=len(spec['stages']);duration=project['duration'];require(duration>=count,'순차 단계 기간 부족')
+    base,extra=divmod(duration,count);cursor=project['started'];rows=[]
+    for index,stage in enumerate(spec['stages']):
+        span=base+(index<extra)
+        rows.append({'name':stage['name'],'node_ids':copy.deepcopy(stage['node_ids']),'start':cursor,'end':cursor+span})
+        cursor+=span
+    require(cursor==project['due'],'최종 만기와 순차 일정 불일치')
+    project['service_rollout']={'stages':rows,'activate_only_after_final_completion':True}
+
+def rollout_status(state,project):
+    schedule=project.get('service_rollout')
+    if not schedule:return None
+    if project['status']=='completed':return '전 지역 최종 완료'
+    if project['status']=='delayed':return '최종 완료 보완 중·계산식 미적용'
+    q=state['quarter_index']
+    stage=next((r for r in schedule['stages'] if r['start']<=q<r['end']),None)
+    return (stage['name']+' 순차 시행 중·계산식 미적용') if stage else '최종 완료 판정 대기·계산식 미적용'

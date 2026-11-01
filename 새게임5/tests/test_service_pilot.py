@@ -48,6 +48,36 @@ class ServicePilotTests(unittest.TestCase):
         self.assertEqual(out['army']['personnel'],60000)
         other=next(i for i in out['countries']['조선']['nodes'] if i!=self.node)
         self.assertIsNone(self.m.node_tax(out,other,c))
+    def setup_staged(self):
+        ids=list(self.s['countries']['조선']['nodes'])
+        spec=self.p['choice']['project_spec'];spec['duration']={'min':3,'base':4,'max':6}
+        spec['service_reform']['node_ids']=ids
+        spec['service_reform']['stages']=[{'name':'중부','node_ids':ids[:4]},{'name':'남부','node_ids':ids[4:6]},{'name':'북부','node_ids':ids[6:]}]
+        self.p.update(started=0,duration=4,due=4)
+        self.m.validate_choice(self.s,self.p['choice']);self.m.start(self.s,self.p)
+
+    def test_stages_use_single_total_duration_and_apply_nothing_before_final_completion(self):
+        self.setup_staged();before=copy.deepcopy(self.s);pop=self.e.dependency('인구계산')
+        self.assertEqual([(r['start'],r['end']) for r in self.p['service_rollout']['stages']],[(0,2),(2,3),(3,4)])
+        for q,name in ((0,'중부'),(1,'중부'),(2,'남부'),(3,'북부')):
+            self.s['quarter_index']=q
+            self.assertIn(name,self.m.rollout_status(self.s,self.p))
+            self.assertNotIn('military_service_pilots',self.s)
+            self.assertTrue(all(pop.parameters(self.s,i)['service_ratio']==D('.01') for i in self.s['countries']['조선']['nodes']))
+        self.s['quarter_index']=4;out=self.complete(11)
+        self.assertEqual(out['army'],before['army']);self.assertEqual(out['cash'],before['cash'])
+        self.assertTrue(all(pop.parameters(out,i)['service_ratio']==D('.025') for i in out['countries']['조선']['nodes']))
+        self.assertEqual(len(out['military_service_pilots'][self.pid]['node_ids']),9)
+
+    def test_final_failure_keeps_old_rules_through_all_remediation_quarters(self):
+        self.setup_staged();self.s['quarter_index']=4
+        out=self.complete(1);self.assertEqual(out['projects'][self.pid]['status'],'delayed')
+        self.assertNotIn('military_service_pilots',out)
+        self.assertIn('미적용',self.m.rollout_status(out,out['projects'][self.pid]))
+        out['quarter_index']=out['projects'][self.pid]['auto_complete_quarter']
+        self.e.finish_delayed_projects(out)
+        self.assertEqual(len(out['military_service_pilots'][self.pid]['node_ids']),9)
+
     def test_display_navy_estimate_is_not_a_service_exemption(self):
         out=self.complete(11);before=self.m.actual_service(out)
         out['ships']['슬루프']+=100

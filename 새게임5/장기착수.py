@@ -143,6 +143,7 @@ def resolve(state,event_id,choice_number,extra_budget,royal,e):
         s['projects'][pid]=p;changes=[]
         e.dependency('군사자산').reserve(s,p,e)
         e.dependency('육군훈련').reserve(s,p,e)
+        e.dependency('군역시범').start(s,p)
         if delay:changes.append({'label':'착수 지연·재판정 없음','due':p['auto_start_quarter']})
         else:start(s,p,e);changes.append({'label':'장기 착수','project_id':pid,'paid':p['paid'],'duration':p['duration'],'due':p['due']})
         e.register_component(s,c,grade,event_id,changes)

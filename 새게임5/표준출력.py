@@ -91,6 +91,16 @@ def bonus_text(b, *, bold=False):
     return ' + '.join(esc(label(k))+' '+value(v) for k,v in parts.items())+' = '+total
 
 
+def project_status(state,project):
+    if project.get('service_rollout'):
+        loader=importlib.util.spec_from_file_location('service_rollout_display',ROOT/'군역시범.py')
+        rollout=importlib.util.module_from_spec(loader);loader.loader.exec_module(rollout)
+        return rollout.rollout_status(state,project)
+    if project['status']=='awaiting_start':return '착수 대기 ('+quarter_label(project['auto_start_quarter'])+')'
+    if project['status']=='delayed':return '보완 중' if project['choice']['project_spec'].get('project_type')=='objective' else '준공 지연'
+    return '진행 중'
+
+
 def project_due(p):
     return p['auto_start_quarter']+p['duration'] if p['status']=='awaiting_start' else p.get('auto_complete_quarter',p['due'])
 
@@ -216,6 +226,8 @@ def event_block(s,event):
             else:cost+=' · 완료: D20+착수 때 적용한 역량 합계 / 완료 DC **'+str(spec['completion_dc'])+'**'
         if c['mode']=='project' and c['project_spec'].get('project_type')=='objective':
             cost+=' · 완료 실패/대실패/초실패는 1/2/3분기 보완 후 자동 완료·추가 비용/판정 없음'
+        stages=c.get('project_spec',{}).get('service_reform',{}).get('stages')
+        if stages:cost+='<br>**순차 시행:** '+' → '.join(esc(r['name']) for r in stages)+' · 총기간 내 순차 운영 · 최종 완료 후 계산식 일괄 적용'
         income=c.get('project_spec',{}).get('public_facility')
         if income:
             if 'base_construction_cost' in income:cost+=' · 민간분 포함 시설 기본 건설비 '+g.format_score(income['base_construction_cost'])
@@ -451,7 +463,7 @@ def render_report(s, event_ids=None):
         rows.append(fill('row',reporter=report_person(s,draft['reporter_id']),content=content))
     events='\n\n'+fill('table',title='사건·선택지',rows='\n'.join(rows)) if rows else ''
     projects=[p for p in s['projects'].values() if p['status'] in ('active','delayed','awaiting_start')]
-    project_text='\n\n'+fill('project_table',rows='\n'.join('| '+esc(p['title'])+' | '+('착수 대기 ('+quarter_label(p['auto_start_quarter'])+')' if p['status']=='awaiting_start' else ('보완 중' if p['choice']['project_spec'].get('project_type')=='objective' else '준공 지연') if p['status']=='delayed' else '진행 중')+' | '+str(1836+project_due(p)//4)+'년 '+str(project_due(p)%4+1)+'분기 |' for p in projects)) if projects else ''
+    project_text='\n\n'+fill('project_table',rows='\n'.join('| '+esc(p['title'])+' | '+project_status(s,p)+' | '+str(1836+project_due(p)//4)+'년 '+str(project_due(p)%4+1)+'분기 |' for p in projects)) if projects else ''
     completed={r['id']:r for r in report_results(s) if show_turn_start and r['kind']=='completion'}
     for notice in (s.get('completion_reports',[]) if show_turn_start else []):
         record=notice['record']

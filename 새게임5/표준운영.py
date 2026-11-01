@@ -1306,6 +1306,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
                 s['projects'][ident]['completion_bonus']=freeze_start_capacities(event['baseline_bonus'] if execution=='winner' else current_bonus)
             dependency('군사자산').reserve(s,s['projects'][ident],SimpleNamespace(**globals()))
             dependency('육군훈련').reserve(s,s['projects'][ident],SimpleNamespace(**globals()))
+            dependency('군역시범').start(s,s['projects'][ident])
             if spec.get('facility_capacity'):
                 item=copy.deepcopy(spec['facility_capacity']);item['id']=ident+':facility-capacity'
                 s.setdefault('facility_modifier_reservations',[]).append({'project_id':ident,'status':'pending','modifier':item})

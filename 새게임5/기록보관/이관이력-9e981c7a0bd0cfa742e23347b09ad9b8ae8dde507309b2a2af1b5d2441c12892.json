@@ -1,0 +1,796 @@
+{
+  "published_choice_revalidations": [
+    {
+      "event_id": "military-exempt-estates-burden-expansion",
+      "player_text": "내무행정 통계·정책평가 교육·인력양성 주민협의으로 보정 판정해줘 현금 음수가 되도 가능하게 이번만.\n성공하면 업무분장·미결 조정제 순차 적용하는 것처럼 중부, 남부, 북부에 순차 적용하도록 해. 그리고 최종 완료 되어야 징세식등을 바꾼다.",
+      "previous": {
+        "automatic_faction_transfer": true,
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              108
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-12"
+            ],
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-12"
+            ],
+            "excluded": [],
+            "parts": {
+              "국방정책 역량": -1,
+              "왕권파 지지": 4,
+              "조선 육군": 2,
+              "조선 행정": 5,
+              "풍양조씨파": 2
+            },
+            "source_field_id": 108,
+            "total": 12
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": 4,
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "행정",
+                "육군"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "hanseong-service-tax-pilot",
+              "supporting_factions": [
+                {
+                  "faction": "왕권파",
+                  "player_text": "왕권파도 지원하는걸로 정치파벌 보정을 두번 넣고",
+                  "policy_id": "hanseong-service-tax-pilot",
+                  "reason": "사용자가 최은재의 한성 시범 시행 지지를 근거로 왕권파 지원을 명시. 기본 풍양조씨파와 별개로 한 번만 가산.",
+                  "supporter_id": "person-27-audit-chief-choi-eunjae-12"
+                }
+              ]
+            },
+            "burden_reason": "한성 한 거점의 명부·법정 유예·군역세 및 감사 업무를 묶는 통합사업. 신규 병력 양성비나 별도 추가희생 배율 없음.",
+            "cash_cost": "4.00",
+            "component_spec": {
+              "condition": "군역 의무와 실제 복무·납부 기준을 구분하는 업무",
+              "failure_name": "한성 군역 의무·납부 구분의 혼선",
+              "field_id": 108,
+              "success_name": "한성 군역 의무·납부 구분 실무 경험"
+            },
+            "cost_profile": "통합사업",
+            "disclosure": {
+              "burden_reason": "한성 한 거점의 명부·법정 유예·군역세 및 감사 업무를 묶는 통합사업. 신규 병력 양성비나 별도 추가희생 배율 없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "초실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "대실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "4.00",
+                  "direct": [],
+                  "duration": 4,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "4.00",
+                  "direct": [],
+                  "duration": 3,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "3.00",
+                  "direct": [],
+                  "duration": 3,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [],
+                  "start_direct": []
+                }
+              ],
+              "targets": []
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "한성의 군역·군역세 의무·유예·징수 제도를 개편하고 완료 후 계산 규정과 점수표에 적용",
+              "nonduplication": "전국 군포 전체를 차감하지 않고 한성 몫만 대체하며 기존 병력·군 유지비·일반 징수율·타 지역 제도를 보존",
+              "primary": "military_service_reform",
+              "reason": "사용자가 제도만 변경하고 신규 징집과 성장 보상을 요청하지 않았으므로 군역시범 전용 완료 활성화 경로를 사용",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "none",
+              "성공": "choice",
+              "실패": "none",
+              "초성공": "choice",
+              "초실패": "none"
+            },
+            "expected_effect": "장기사업 완료 후 한성에만 군역·군역세 규정을 적용합니다. 복무 상한은 인구25%, 정책상 등록·양성 예약 한도는2.5%입니다. 납부 대상1만 명당 연간0.005와 민심 협조를 반영한 징수율을 적용하며, 기존 전국 군포1.20 중 한성 인구 비중만 대체합니다. 기존 실제 복무 이행분을 공제하고 출신 미상분은 인구 비례 추계로 둡니다. 표시용 해군 승조 정원은 실제 복무로 자동 공제하지 않습니다. 신규 징집·즉시 현금·국정 성장 보상·전국 시행은 없으며 기존 군 유지비와 전비는 유지합니다.",
+            "extra_burden": "1",
+            "growth_targets": [],
+            "mode": "project",
+            "number": 1,
+            "policy_id": "hanseong-service-tax-pilot",
+            "project_spec": {
+              "cash": {
+                "base": "4.00",
+                "max": "6.00",
+                "min": "3.00"
+              },
+              "completion_dc": 0,
+              "completion_effects_by_grade": {
+                "대성공": [],
+                "대실패": [],
+                "성공": [],
+                "실패": [],
+                "초성공": [],
+                "초실패": []
+              },
+              "completion_field_ids": [
+                108
+              ],
+              "completion_level": "다소어려움",
+              "completion_reason": "착수 후 기존 명부·유예·납부 기준과 관청 업무를 연결해 한성에서 새 제도를 정착시키는 부담. 착수 반대 연합과 재대항하지 않는다.",
+              "completion_requirement": 0.4054651081081644,
+              "duration": {
+                "base": 4,
+                "max": 6,
+                "min": 3
+              },
+              "project_type": "objective",
+              "result_speech": {
+                "대성공": "전하, 신규 징집 없이 한성에서 군역 의무와 납부의 기준을 정비한 경과를 아뢰옵니다.",
+                "대실패": "전하, 신규 징집 없이 한성에서 군역 의무와 납부의 기준을 정비한 경과를 아뢰옵니다.",
+                "성공": "전하, 신규 징집 없이 한성에서 군역 의무와 납부의 기준을 정비한 경과를 아뢰옵니다.",
+                "실패": "전하, 신규 징집 없이 한성에서 군역 의무와 납부의 기준을 정비한 경과를 아뢰옵니다.",
+                "초성공": "전하, 신규 징집 없이 한성에서 군역 의무와 납부의 기준을 정비한 경과를 아뢰옵니다.",
+                "초실패": "전하, 신규 징집 없이 한성에서 군역 의무와 납부의 기준을 정비한 경과를 아뢰옵니다."
+              },
+              "service_reform": {
+                "node_ids": [
+                  "joseon-node-01"
+                ],
+                "player_text": "사용자: 제도만 바꾸는 거지 징집은 하지 않는다. 장기사업 성공하게 되면 규정과 점수표만 바꿔줘. 정액·징수율 군역세안, 한성 시범 범위 적용.",
+                "rules": {
+                  "activation": "완료 성공 이상 또는 기존 보완 자동 완료 때 한 번 적용·과거 정산 소급 없음",
+                  "annual_levy_per_10000": "0.005",
+                  "collection": "c0+(1-c0)*M/(M+1936기준평균민심)",
+                  "legacy_deduction": "기존 군포1.20의 해당 지역 인구 비중만 대체·다른 지역 몫 유지",
+                  "legacy_national_military_tax": "1.20",
+                  "mood_reference": "171.13207547169811320754716981132075471696",
+                  "navy": "승조 정원 표시용 추정은 실제 복무 인원으로 자동 전환하지 않는다",
+                  "obligation_ratio": "0.25",
+                  "recruitment": false,
+                  "scope": "사용자가 명시한 지역 군역·군역세 제도 시범사업 완료 후에만 적용",
+                  "service_ratio": "0.025",
+                  "unknown_service_origin": "기존 실제 복무자의 출신 미상분은 추계상 인구 비례 배분하며 실제 출신을 확정하지 않는다",
+                  "upkeep": "기존 평시 군 유지비·전비·모집·훈련·건조비 유지",
+                  "version": 1
+                },
+                "version": 1
+              }
+            },
+            "proposer_id": "person-07-war-minister-8",
+            "relative_forecast": {
+              "advantage": -1.4837456714440778,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": 1.8967171178621889,
+                "base": 54.59836560771825,
+                "budget": 0.0,
+                "development_log2": 0.044517117862188815,
+                "expert": 4.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "민심"
+                  ],
+                  "initial_national_scores": {
+                    "민심": 360.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "민심": 40.0,
+                    "행정": 60.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": "joseon-node-01",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "민심": 43.21612752180354,
+                  "행정": 68.97845082325107
+                },
+                "political": 2.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": 0.20707014041719152,
+                "base": 115.01270568419554,
+                "budget": 0.0,
+                "development_log2": 0.026470140417191423,
+                "expert": -1.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "육군"
+                  ],
+                  "initial_national_scores": {
+                    "육군": 180.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "육군": 180.0,
+                    "행정": 60.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 6,
+                  "node_id": "joseon-node-01",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "육군": 191.7689120431875,
+                  "행정": 68.97845082325107
+                },
+                "political": 6.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.02162077475225832,
+                "대실패": 0.34837922524774173,
+                "성공": 0.16324154950451653,
+                "실패": 0.22743116212838743,
+                "초성공": 0,
+                "초실패": 0.239327288367096
+              },
+              "requirement": 0.7,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": 0.20707014041719152,
+              "base": 115.01270568419554,
+              "budget": 0.0,
+              "development_log2": 0.026470140417191423,
+              "expert": -1.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "행정",
+                  "육군"
+                ],
+                "initial_national_scores": {
+                  "육군": 180.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "육군": 180.0,
+                  "행정": 60.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 6,
+                "node_id": "joseon-node-01",
+                "quarter": 0
+              },
+              "national_scores": {
+                "육군": 191.7689120431875,
+                "행정": 68.97845082325107
+              },
+              "political": 6.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "어려움",
+              "reason": "한성 한 지역이지만 기존 신분 면역을 개편하고 복무·납부·유예·관청 권한을 새 운영체계로 연결해야 한다. 반대 연합의 능력은 상대 수행력에 별도 반영하여 난이도로 다시 더하지 않는다."
+            },
+            "requirement_value": 1.3862943611198906,
+            "response": {
+              "action": "공동 상소와 이의를 심의하면서 법정 유예·각 부 업무·감사 권한을 명시한 한성 시행 규정으로 제도 개편에 필요한 협조를 확보한다.",
+              "burden": "명부 대조·법률 심의·유예 확인·징수 계산 정비의 비용과 담당자의 시간. 반대 의견을 없어진 것으로 처리하지 않는다.",
+              "observable_result": "새 병력 인수 없이 한성 시범 규정의 적용 상태와 군역·징수 계산 기준을 정비한다."
+            },
+            "reward_kind": "유료즉시",
+            "speech": "전하, 한성에 한하여 신분에 따른 일괄 면역을 거두고 복무 의무와 납부의 기준을 정비하겠사옵니다. 실제 공무와 교습·수학을 맡은 이의 기한부 유예와 소명할 길을 두고, 기존 신역과 같은 부담을 거듭 지우지 않도록 하겠사옵니다. 총리대신과 각 관청이 맡을 일을 나누고 감사원의 검증을 받되, 이번 사업으로 사람을 새로 징집하지는 않겠사옵니다. 반대하는 이들의 설명을 듣고도 남는 이견은 기록하여 아뢰며, 한성에서 시행할 규정을 정착시킨 뒤 전하께 결과를 보고하겠사옵니다.",
+            "task_reward": {
+              "difficulty": "어려움",
+              "multiplier": "1.30",
+              "version": 2
+            },
+            "title": "신규 징집 없는 한성 군역·군역세 제도 개편",
+            "workload_duration": {
+              "converted": {
+                "base": 4,
+                "max": 6,
+                "min": 3
+              },
+              "current_base": "115.0127056841954716525151711957209127239",
+              "fixed_quarter": 22,
+              "original": {
+                "base": 4,
+                "max": 6,
+                "min": 3
+              },
+              "phase": "preview",
+              "ratio": "0.9818195911887513788360811220780735815770",
+              "reference": "112.9217276763689799234848196221272446760",
+              "version": "era-workload-v1"
+            },
+            "workload_reference": {
+              "base": "112.9217276763689799234848196221272446760",
+              "fields": {
+                "육군": {
+                  "growth_multiplier": "5.22727272727272727272727272727272727273",
+                  "initial": "180",
+                  "trend_field": "육군",
+                  "value": "197.1413103502069475175700292699430317761"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "60",
+                  "trend_field": "행정",
+                  "value": "64.68109884612345262831188972875941757880"
+                }
+              },
+              "node_id": "joseon-node-01",
+              "quarter": 22,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              108
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "국방정책 역량": -1
+            },
+            "rule": "start-capacities",
+            "source_field_id": 108,
+            "total": -1
+          }
+        },
+        "dialogue_validation_version": 1,
+        "difficulty": "어려움",
+        "disclosure_hash": "1d1cb08df6a97ca6dcdade87f862fdd9a23cb7d768e724bbe5c009195a02911e",
+        "effect_selection_version": 1,
+        "field_ids": [
+          108,
+          102,
+          103
+        ],
+        "free_action": true,
+        "free_action_origin": {
+          "opponent": {
+            "action": "사족 직접 복무 조항의 유예를 요구하는 공동 상소를 제출하고, 한성 사족 대표들이 명부의 공동 확인과 집행 일정 협의를 유보하여 시범 제도 시행 규정의 확정을 지연한다.",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "행정",
+                "민심"
+              ],
+              "modifier_reviews": [],
+              "supporting_factions": []
+            },
+            "bonus_text": "한성 행정·민심 기반, 내무행정·주민협의 역량, 안동김씨파 지원을 각각 한 번 적용합니다.",
+            "capacity_field_ids": [
+              102,
+              118
+            ],
+            "faction": "안동김씨파",
+            "faction_basis_reason": "민서하·배상희의 지방 관료·향촌 기반을 연결한 반대 연합의 주도 파벌. 파벌 전체의 일치나 새로운 범죄를 뜻하지 않음.",
+            "failure_effect": "한성 시범 개편안의 착수에 이르지 못하여 기존 군역·징수 계산을 유지한다. 자동 징집·처벌·파직·전국 제도 변경은 발생하지 않는다.",
+            "name": "민서하·배상희가 주도하는 한성 즉시 징발 반대 연합",
+            "requirement": {
+              "difficulty": "어려움",
+              "reason": "내무·향촌의 명부 확인과 시행 협의에 영향력을 가진 반대 연합이 공동 상소와 협의 유보로 제도 확정을 지연한다."
+            }
+          },
+          "opponent_bonus": {
+            "applied_capacity_field_ids": [],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "안동김씨파": 2,
+              "조선 민심": 4,
+              "조선 행정": 5
+            },
+            "source_field_id": null,
+            "total": 11
+          },
+          "type": "actual_opposition"
+        },
+        "free_action_version": 2,
+        "id": "military-exempt-estates-burden-expansion",
+        "opponent": {
+          "action": "사족 직접 복무 조항의 유예를 요구하는 공동 상소를 제출하고, 한성 사족 대표들이 명부의 공동 확인과 집행 일정 협의를 유보하여 시범 제도 시행 규정의 확정을 지연한다.",
+          "basis": {
+            "attitude_countries": [],
+            "country": "조선",
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "modifier_reviews": [],
+            "supporting_factions": []
+          },
+          "bonus_text": "한성 행정·민심 기반, 내무행정·주민협의 역량, 안동김씨파 지원을 각각 한 번 적용합니다.",
+          "capacity_field_ids": [
+            102,
+            118
+          ],
+          "faction": "안동김씨파",
+          "faction_basis_reason": "민서하·배상희의 지방 관료·향촌 기반을 연결한 반대 연합의 주도 파벌. 파벌 전체의 일치나 새로운 범죄를 뜻하지 않음.",
+          "failure_effect": "한성 시범 개편안의 착수에 이르지 못하여 기존 군역·징수 계산을 유지한다. 자동 징집·처벌·파직·전국 제도 변경은 발생하지 않는다.",
+          "name": "민서하·배상희가 주도하는 한성 즉시 징발 반대 연합",
+          "relative_power": {
+            "advantage": 1.8967171178621889,
+            "base": 54.59836560771825,
+            "budget": 0.0,
+            "development_log2": 0.044517117862188815,
+            "expert": 4.0,
+            "initial_anchor": {
+              "country": "조선",
+              "fields": [
+                "행정",
+                "민심"
+              ],
+              "initial_national_scores": {
+                "민심": 360.0,
+                "행정": 390.0
+              },
+              "initial_scores": {
+                "민심": 40.0,
+                "행정": 60.0
+              },
+              "log2_relative": 0.0,
+              "national_bonus": 8,
+              "node_id": "joseon-node-01",
+              "quarter": 0
+            },
+            "national_scores": {
+              "민심": 43.21612752180354,
+              "행정": 68.97845082325107
+            },
+            "political": 2.0,
+            "royal": 0.0
+          },
+          "requirement": {
+            "difficulty": "어려움",
+            "reason": "내무·향촌의 명부 확인과 시행 협의에 영향력을 가진 반대 연합이 공동 상소와 협의 유보로 제도 확정을 지연한다."
+          },
+          "requirement_value": 0.7,
+          "workload_reference": {
+            "base": "52.93935608656815563525537438507545108625",
+            "fields": {
+              "민심": {
+                "growth_multiplier": "4.278301886792452830188679245283018867924",
+                "initial": "40",
+                "trend_field": "민심",
+                "value": "43.32912508997098203064153363459480485288"
+              },
+              "행정": {
+                "growth_multiplier": "3.919246031746031746031746031746031746032",
+                "initial": "60",
+                "trend_field": "행정",
+                "value": "64.68109884612345262831188972875941757880"
+              }
+            },
+            "node_id": "joseon-node-01",
+            "quarter": 22,
+            "version": "era-workload-v1"
+          }
+        },
+        "opponent_bonus": {
+          "applied_capacity_field_ids": [],
+          "applied_modifier_ids": [],
+          "automatic_modifier_ids": [],
+          "excluded": [],
+          "parts": {
+            "내무행정 역량": 2,
+            "안동김씨파": 2,
+            "조선 민심": 4,
+            "조선 행정": 5,
+            "주민협의 역량": 2
+          },
+          "source_field_id": null,
+          "total": 15
+        },
+        "quarter": 22,
+        "relative_node_id": "joseon-node-01",
+        "relative_rule": {
+          "anchor_quarter": 0,
+          "calibration": {
+            "held_out": false,
+            "historical_cases": 63,
+            "success_mae_pp": 2.77581,
+            "success_max_error_pp": 5.20336
+          },
+          "coefficients": {
+            "agreed_start_royal": 0.2,
+            "budget": 0.553,
+            "completion_expert": 0.2,
+            "expert": 0.4406,
+            "initial_national": 0.5638,
+            "nonopposed_intercept": 0.4935,
+            "opposed_contrast": 0.6958,
+            "opposed_difficulty": 0.7268,
+            "opposed_tie": 0.20067069546215124,
+            "relative_development": 1.0,
+            "roleplay": 0.5077,
+            "royal": 0.4345,
+            "support": 0.474
+          },
+          "completion_conditions": false,
+          "difficulty": {
+            "극한": {
+              "completion": 2.1972245773362196,
+              "nonopposed": 2.9444389791664403,
+              "opposed": 1.4,
+              "reward": "1.75"
+            },
+            "다소어려움": {
+              "completion": 0.4054651081081644,
+              "nonopposed": 0.8472978603872037,
+              "opposed": 0.35,
+              "reward": "1.15"
+            },
+            "매우쉬움": {
+              "completion": -0.8472978603872037,
+              "nonopposed": -1.3862943611198906,
+              "opposed": -0.7,
+              "reward": "0.60"
+            },
+            "매우어려움": {
+              "completion": 1.3862943611198906,
+              "nonopposed": 2.1972245773362196,
+              "opposed": 1.05,
+              "reward": "1.50"
+            },
+            "보통": {
+              "completion": 0,
+              "nonopposed": 0.4054651081081644,
+              "opposed": 0,
+              "reward": "1.00"
+            },
+            "쉬움": {
+              "completion": -0.4054651081081644,
+              "nonopposed": -0.4054651081081644,
+              "opposed": -0.35,
+              "reward": "0.80"
+            },
+            "어려움": {
+              "completion": 0.8472978603872037,
+              "nonopposed": 1.3862943611198906,
+              "opposed": 0.7,
+              "reward": "1.30"
+            }
+          },
+          "draw_sides": 9007199254740992,
+          "national_floor": 1,
+          "national_reference": 7,
+          "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+          "support_knee": 5,
+          "support_reference": 3,
+          "version": "integrated-v2"
+        },
+        "reporter_id": "person-07-war-minister-8",
+        "result_speech": {
+          "대성공": "전하, 한성 군역 제도 시범 시행의 협의와 업무 분장을 살핀 결과를 아뢰옵니다.",
+          "대실패": "전하, 한성 군역 제도 시범 시행의 협의와 업무 분장을 살핀 결과를 아뢰옵니다.",
+          "성공": "전하, 한성 군역 제도 시범 시행의 협의와 업무 분장을 살핀 결과를 아뢰옵니다.",
+          "실패": "전하, 한성 군역 제도 시범 시행의 협의와 업무 분장을 살핀 결과를 아뢰옵니다.",
+          "초성공": "전하, 한성 군역 제도 시범 시행의 협의와 업무 분장을 살핀 결과를 아뢰옵니다.",
+          "초실패": "전하, 한성 군역 제도 시범 시행의 협의와 업무 분장을 살핀 결과를 아뢰옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "사용자 역할극에서 제시한 찬반과 한성 시범사업·신규 징집 제외 지시",
+          "fact_status": "반대 의견과 찬성 전환은 사용자 제공 장면을 따른다. 공동 상소·명부 공동 확인 및 일정 협의 유보는 이번 신규 사건의 현재 대항 행동으로 설정하며 과거 범죄나 관원의 왕명 불복을 확정하지 않는다.",
+          "problem": "전하, 한성에서 사족을 포함한 군역 의무와 납부 기준을 바로 세우는 시범 시행안을 아뢰옵니다. 한도연 총리대신은 전국에 곧바로 넓히지 않고 한성에서 먼저 살피는 범위를 받아들였고, 최은재 감사원장은 독립 감사를 맡아 협력하겠다는 뜻을 밝혔사옵니다. 그러나 민서하 내무대신과 배상희 민선원 연합의장은 사족에게는 납부부터 요구하고 직접 복무의 의무는 뒤에 정해야 한다며 이견을 유지하고 있사옵니다. 두 사람이 주도하는 반대 연합은 공동 상소로 유예를 요구하고, 한성 사족 대표들은 명부의 공동 확인과 집행 일정 협의를 유보하고 있사옵니다. 이번에는 사람을 새로 징집하거나 군영을 늘리지 않으며, 실제 교관과 수학 중인 유생 등의 기한부 유예, 소명과 기존 신역의 중복 방지를 갖추어 제도를 정비하고자 하옵니다.",
+          "stakeholders": [
+            {
+              "action": "사족 직접 복무 조항의 유예를 요구하는 공동 상소를 제출하고, 한성 사족 대표들이 명부의 공동 확인과 집행 일정 협의를 유보하여 시범 제도 시행 규정의 확정을 지연한다.",
+              "actor": "민서하·배상희가 주도하는 한성 즉시 징발 반대 연합",
+              "demand": "납부부터 시행하고 사족 직접 복무 조항은 재심의할 것",
+              "interest": "사족의 기존 면역과 향촌 발언권"
+            },
+            {
+              "action": "신규 징집 없이 군역 의무와 징수 제도의 개정안을 마련하고 반대 연합에 설명·소명을 요청한다.",
+              "actor": "정유진·한도연·최은재 및 한성 집행 담당 관원",
+              "demand": "한성 시범 제도의 업무·유예·군역세 기준을 정해 새 규정을 시행할 것",
+              "interest": "한성에서 신분에 따른 일괄 면역을 거두되 기존 복무와 법정 유예를 보호"
+            }
+          ],
+          "stakes": "한성 군역 의무·유예·납부 기준의 제도 개편 착수 여부"
+        },
+        "situation_hash": "a318a3bc0a69b2eb73edd513dcc38f852050f94415baea42559c621efb266da6",
+        "slot_id": "q22-special-military-exempt-estates-burden-expansion",
+        "speech": "전하, 한성에서 사족을 포함한 군역 의무와 납부 기준을 바로 세우는 시범 시행안을 아뢰옵니다. 한도연 총리대신은 전국에 곧바로 넓히지 않고 한성에서 먼저 살피는 범위를 받아들였고, 최은재 감사원장은 독립 감사를 맡아 협력하겠다는 뜻을 밝혔사옵니다. 그러나 민서하 내무대신과 배상희 민선원 연합의장은 사족에게는 납부부터 요구하고 직접 복무의 의무는 뒤에 정해야 한다며 이견을 유지하고 있사옵니다. 두 사람이 주도하는 반대 연합은 공동 상소로 유예를 요구하고, 한성 사족 대표들은 명부의 공동 확인과 집행 일정 협의를 유보하고 있사옵니다. 이번에는 사람을 새로 징집하거나 군영을 늘리지 않으며, 실제 교관과 수학 중인 유생 등의 기한부 유예, 소명과 기존 신역의 중복 방지를 갖추어 제도를 정비하고자 하옵니다.",
+        "stakeholder_review": [
+          {
+            "action": "사족 직접 복무 조항의 유예를 요구하는 공동 상소를 제출하고, 한성 사족 대표들이 명부의 공동 확인과 집행 일정 협의를 유보하여 시범 제도 시행 규정의 확정을 지연한다.",
+            "actor": "민서하·배상희가 주도하는 한성 즉시 징발 반대 연합",
+            "demand": "납부부터 시행하고 사족 직접 복무 조항은 재심의할 것",
+            "interest": "사족의 기존 면역과 향촌 발언권"
+          },
+          {
+            "action": "신규 징집 없이 군역 의무와 징수 제도의 개정안을 마련하고 반대 연합에 설명·소명을 요청한다.",
+            "actor": "정유진·한도연·최은재 및 한성 집행 담당 관원",
+            "demand": "한성 시범 제도의 업무·유예·군역세 기준을 정해 새 규정을 시행할 것",
+            "interest": "한성에서 신분에 따른 일괄 면역을 거두되 기존 복무와 법정 유예를 보호"
+          }
+        ],
+        "status": "published",
+        "title": "자유행동 · 한성 군역·군역세 제도 시범 개편",
+        "type": "actual_opposition",
+        "type_reason": "사용자가 한성 시범사업의 실제대항을 명시했으며 반대 연합이 공동 상소·명부 확인 및 일정 협의 유보로 제도 확정을 지연하는 사안이다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "ceiling",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "quarter": 22,
+      "reason": "사용자 요청 추가 역량과 전국 순차 운영·최종 완료 후 일괄 적용을 재검수. 착수 상대 스냅샷·국정 조합·파벌 지원·비용·총기간·난이도는 보존."
+    }
+  ]
+}
