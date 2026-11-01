@@ -128,6 +128,7 @@ def changes_text(record):
             line=' '.join(fill('faction_change',faction=esc(name),before=faction_score(c['faction_before'][name]),after=faction_score(c['faction_after'][name])) for name in (c['from'],c['to']))
         elif c['label']=='관직 파직':line=c['name']+' '+c['office']+' 파직 · 후임 미정'
         elif c['label']=='특별조사단 설치':line=c['name']+' 설치'
+        elif c['label']=='군역 시범 제도 적용':line='군역·군역세 시범 제도 적용: '+esc(' · '.join(c['nodes']))+' · 신규 징집 없음'
         elif c['label']=='육군 훈련 인수':line=c['name']+' · '+c['grade']+' '+format(c['amount'],',')+'명 확보·승급'
         elif c['label']=='즉시 징집 지연':line=c['name']+' · '+quarter_label(c['due'])+' 기본 인원 확보 예정'
         elif c['label']=='군사 자산 인수':line='군사 자산 '+c['name']+' '+str(c['amount'])+' 인수 · 계획량 ×'+str(c['multiplier'])+' · 연간 유지비 '+g.format_score(c['annual_upkeep'])+' · '+('운용 가능' if c['service_ready'] else '운용 인력·여건 확보 대기')
@@ -157,6 +158,7 @@ def effect_text(value, targets):
 
 
 def compact_effects(s,c):
+    if c.get('project_spec',{}).get('service_reform'):return c['expected_effect']
     attitude_countries=list(dict.fromkeys(effect['country'] for effects in c.get('effects_by_grade',{}).values() for effect in effects if effect.get('kind')=='attitude'))
     if attitude_countries:
         return ' · '.join(esc(country)+' 태도 증감' for country in attitude_countries)
@@ -383,7 +385,18 @@ def held_events_text(s):
     return ('\n\n'+fill('table',title='보류 사건',rows='\n'.join(rows))) if rows else ''
 
 
-def render_report(s):
+def render_report(s, event_ids=None):
+    if event_ids is not None:
+        wanted=set(event_ids)
+        known=set(s['events'])|{d['id'] for d in s.get('event_drafts',[])}
+        if not wanted or not wanted<=known:raise ValueError('보고 대상 사건ID 오류')
+        s=copy.deepcopy(s)
+        s['events']={k:v for k,v in s['events'].items() if k in wanted}
+        s['event_drafts']=[d for d in s.get('event_drafts',[]) if d['id'] in wanted]
+        s['results']=[r for r in s['results'] if r['id'] in wanted]
+        s['completion_reports']=[]
+        s['report_result_ids']=list(wanted)
+        s['report_phase']='judgment'
     q=s['quarter_index'] if s['phase']=='open' or not s['started'] else s['quarter_index']-1
     year,quarter=1836+q//4,q%4+1
     fallback='judgment' if any(r['kind']=='event' for r in report_results(s)) else 'turn_start'
@@ -511,6 +524,7 @@ def render_scoreboard(s):
     lines.append('## 외국 국정 — 초기 추정 및 실제 정산\n'+markdown_table(['국가']+fields,rows))
     lines.append('### 외교·국가 상태\n'+markdown_table(['국가','왕권/중앙 통제','외교 역량','민심','대조선 태도'],[[c,'미정',g.format_score(v['central']['외교']),g.format_score(s['national_totals'][c]['민심']),g.format_score(s['attitudes'][c]) if c in s['attitudes'] else '미등록'] for c,v in s['countries'].items() if c!='조선']))
     lines.append(render_army(s))
+    if s.get('military_service_pilots'):lines.append(render_service_pilots(s))
     lines.append('### 전차\n'+markdown_table(['구분','편제','수량','상태'],[['전차','미편성','0대','기술/도입 전']]))
     crew=json.loads((ROOT/'해군승조원추정.json').read_text())['crew_per_ship']
     navy_rows=[[kind,str(count)+'척',str(s['deployable_ships'][kind])+'척',format(count*crew[kind],',')+'명 (척당 '+format(crew[kind],',')+'명)'] for kind,count in s['ships'].items()]
@@ -674,7 +688,7 @@ def next_region_names(state):
     return [nodes[(start+i)%len(nodes)]['name'] for i in range(3)]
 
 
-def deliver_report(state, folder, candidate_body=None):
+def deliver_report(state, folder, candidate_body=None, *, event_ids=None):
     """원장에서 전달 본문을 생성한다. 보고서.md는 읽거나 쓰지 않는다."""
     verify_views(state, folder)
     try:
@@ -683,7 +697,7 @@ def deliver_report(state, folder, candidate_body=None):
     except BACKUP.BackupIncomplete as exc:
         backup_notice='**원격 백업 미완료:** '+esc(str(exc))+' · 저장된 결과를 보고하며 판정을 재실행하지 않습니다.'
     next_regions=fill('next_regions_notice',regions=esc(' · '.join(next_region_names(state))))
-    original='<!-- 원장 revision: '+str(state['revision'])+' -->\n'+render_report(state)+'\n\n'+next_regions+'\n\n'+backup_notice+'\n'
+    original='<!-- 원장 revision: '+str(state['revision'])+' -->\n'+render_report(state,event_ids=event_ids)+'\n\n'+next_regions+'\n\n'+backup_notice+'\n'
     if candidate_body is not None and candidate_body!=original:
         raise ValueError('전달 예정 본문이 검수 원문과 다름·요약/재작성/누락 전달 금지')
     return original
@@ -712,3 +726,15 @@ def render_army(s):
     text+='\n### 모집·훈련 중인 병력\n\n'+(markdown_table(['사업','상태','기본 대상 인원','다음 판정·인수'],pending) if pending else '없음.\n')
     text+='\n훈련 수용 한도·자동 숙련 감퇴 없음. 신규 모집·양성은 최대 2배 인구 한도를 예약하며 훈련생·예약 인원은 위 확보 병력에 포함하지 않는다.\n'
     return text
+
+
+def render_service_pilots(s):
+    from decimal import Decimal as D
+    loader=importlib.util.spec_from_file_location('service_display',ROOT/'군역시범.py')
+    reform=importlib.util.module_from_spec(loader);loader.loader.exec_module(reform)
+    rows=[]
+    for p in s.get('military_service_pilots',{}).values():
+        for ident in p['node_ids']:
+            n=s['countries']['조선']['nodes'][ident];rule=p['rules']
+            rows.append([n['name'],'시행 중',format(int(D(n['population'])*D(rule['obligation_ratio'])),',')+'명 (25%)',format(int(D(n['population'])*D(rule['service_ratio'])),',')+'명 (2.5%)','납부 대상 1만 명당 연간 '+rule['annual_levy_per_10000'],'M/(M+171.132075…)'])
+    return '### 군역·군역세 시범 제도\n\n'+markdown_table(['지역','상태','복무 상한','정책상 확보 한도','군역세 기본 정액','민심 협조계수'],rows)+'\n신규 징집 없이 제도만 적용합니다. 실제 복무 이행분을 공제하며 출신 미상분은 인구 비례로 추계합니다. 기존 군포 1.20 중 시범 지역 인구 비중만 새 군역세로 대체합니다. 다른 지역과 평시 군 유지비·전비는 기존 기준을 유지합니다.\n'

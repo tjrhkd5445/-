@@ -132,6 +132,7 @@ def valid_state(s):
     dependency('인구계산').validate(s)
     dependency('군사자산').validate_state(s)
     dependency('육군훈련').validate_state(s)
+    dependency('군역시범').validate_state(s)
     require(type(s['quarter_index']) is int and s['quarter_index']>=0,'분기 오류')
     FINANCE.FACILITY.validate_registry(s.get('public_facilities',{}))
     require(s['phase'] in ('ready','open'),'단계 오류')
@@ -637,6 +638,7 @@ def validate_choice(s,c,event):
     dependency('효과선정').validate_choice(c,event)
     dependency('군사자산').validate(s,c,SimpleNamespace(**globals()))
     dependency('육군훈련').validate(s,c,SimpleNamespace(**globals()))
+    dependency('군역시범').validate_choice(s,c)
     p=person(s,c['proposer_id'])
     require(text(c.get('policy_id')),'정책/시설 고유ID 누락')
     comp=c['component_spec']
@@ -775,6 +777,11 @@ def prepare_free_action(state,event):
     if political:event=politics.hydrate(event,planned,SimpleNamespace(**globals()))
     def action(s):
         require(s['phase']=='open','열린 분기에서만 초안 작성 가능')
+        if event.get('replace_typed_draft'):
+            prior=next((d for d in s.get('event_drafts',[]) if d['id']==event['id']),None)
+            require(prior is not None and prior.get('type') in ('policy_competition','actual_opposition') and not prior.get('choices') and prior['slot_id']==event['slot_id'] and prior['quarter']==s['quarter_index'] and text(event.get('migration_player_text')),'유형 전환은 현재 미등록·선택지 없는 자유행동과 사용자 명시 지시 필요')
+            s.setdefault('free_action_migrations',[]).append({'previous':copy.deepcopy(prior),'player_text':event['migration_player_text'],'type':event['type']})
+            s['event_drafts'].remove(prior)
         if event.get('replace_untyped_draft'):
             prior=next((d for d in s.get('event_drafts',[]) if d['id']==event['id']),None)
             require(prior is not None and not prior.get('type') and not prior.get('choices') and prior['slot_id']==event['slot_id'] and text(event.get('migration_player_text')),'유형 미확정·선택지 없는 기존 초안과 명시 요청만 이관 가능')
@@ -1495,6 +1502,7 @@ def finish_delayed_projects(s):
         p['status']='completed';p['completed_quarter']=s['quarter_index']
         dependency('군사자산').deliver(s,p,p['completion_grade'],changes,automatic=True)
         dependency('육군훈련').receive(s,p,p['completion_grade'],changes,SimpleNamespace(**globals()),automatic=True)
+        dependency('군역시범').complete(s,p,'성공',changes,SimpleNamespace(**globals()))
         activate_facility_modifiers(s,pid,changes)
         if kind=='objective':dependency('외교협력').on_completion(s,p,'성공',changes,SimpleNamespace(**globals()))
         s['results'].append({'id':pid+':automatic','project_id':pid,'kind':'completion',
@@ -1582,6 +1590,7 @@ def complete_project_inplace(s,project_id):
     if p['status']=='completed':
         dependency('군사자산').deliver(s,p,outcome,changes)
         dependency('육군훈련').receive(s,p,outcome,changes,SimpleNamespace(**globals()))
+        dependency('군역시범').complete(s,p,outcome,changes,SimpleNamespace(**globals()))
     dependency('외교협력').on_completion(s,p,outcome,changes,SimpleNamespace(**globals()))
     activate_facility_modifiers(s,project_id,changes)
     s['results'].append({'id':project_id,'kind':'completion','quarter':s['quarter_index'],'reporter_id':p['reporter_id'],'title':p['title'],
@@ -1775,7 +1784,7 @@ def main():
             elif args.command=='deliver':
                 import sys
                 candidate=safe_path(args.candidate_body).read_bytes().decode('utf-8') if args.candidate_body else None
-                sys.stdout.write(dependency('표준출력').deliver_report(state,p.parent,candidate));return
+                sys.stdout.write(dependency('표준출력').deliver_report(state,p.parent,candidate,event_ids=[args.event] if args.event else None));return
             elif args.command=='verify':
                 dependency('표준출력').verify_views(state,p.parent)
                 print('원장·국가합계·보고/점수표 버전 검수 통과');return

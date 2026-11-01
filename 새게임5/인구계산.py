@@ -110,6 +110,12 @@ def annual_tax(state,*,capacity_multiplier=1,base_multiplier=1):
         collection=min(p['collection_cap'],(p['collection_base']+p['collection_administration']*number(s['행정'])+p['collection_finance']*number(s['재정']))*number(capacity_multiplier))
         base=p['tax_agriculture']*number(s['농림수산'])+p['tax_industry']*number(s['산업'])+p['tax_commerce']*number(s['상업'])
         total+=number(n['population'])/1000000*base*collection*number(base_multiplier)
+        if state.get('military_service_pilots'):
+            import importlib.util
+            loader=importlib.util.spec_from_file_location('service_tax',Path(__file__).with_name('군역시범.py'))
+            reform=importlib.util.module_from_spec(loader);loader.loader.exec_module(reform)
+            pilot=reform.node_tax(state,ident,collection)
+            if pilot:total+=pilot['annual_delta']
     return total
 
 def available(state,node_id):

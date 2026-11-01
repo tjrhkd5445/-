@@ -41,6 +41,17 @@ class ReportDeliveryTests(unittest.TestCase):
             e.main()
         return output.getvalue().encode()
 
+    def test_scoped_delivery_preserves_state_and_omits_other_events(self):
+        s=open_planned(e.fresh_state('scope'))
+        one=event_payload(s,s['schedule'][0]);two=event_payload(s,s['schedule'][1]);one['title']='첫 번째 사건';two['title']='두 번째 사건'
+        s=e.publish_event(s,one);s=e.publish_event(s,two);before=copy.deepcopy(s)
+        with tempfile.TemporaryDirectory() as folder:
+            r.write_views(s,folder)
+            body=r.deliver_report(s,folder,event_ids=[one['id']])
+            self.assertIn('첫 번째 사건',body);self.assertNotIn('두 번째 사건',body)
+            with self.assertRaises(ValueError):r.deliver_report(s,folder,event_ids=['unknown'])
+        self.assertEqual(s,before)
+
     def test_delivery_reports_results_when_only_backup_fails(self):
         s=e.fresh_state('backup-failure')
         with tempfile.TemporaryDirectory() as folder:

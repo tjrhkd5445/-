@@ -101,7 +101,9 @@ def validate_event(state,event,slot):
         return
     require(all(fid in FIELDS for fid in event['field_ids']),'구형·신규 분야 혼합 금지')
     kind=slot.get('kind','central')
-    if kind=='special':kind='central' if slot.get('node_id') is None else 'regional'
+    if kind=='special':
+        central_pilot=any(slot.get('node_id') in c.get('project_spec',{}).get('service_reform',{}).get('node_ids',[]) for c in event['choices'])
+        kind='central' if slot.get('node_id') is None or central_pilot else 'regional'
     def publication_available(fid):
         field=FIELDS[fid]
         if available(state,field,kind):return True

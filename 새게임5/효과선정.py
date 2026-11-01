@@ -3,7 +3,7 @@ import copy
 from decimal import Decimal
 
 VERSION=1
-COMMON={'growth','cash','finance_rule','negative_removal','political_influence','facility','diplomatic_attitude','military_asset'}
+COMMON={'growth','cash','finance_rule','negative_removal','political_influence','facility','diplomatic_attitude','military_asset','military_service_reform'}
 
 
 def require(ok,message):
@@ -82,6 +82,10 @@ def validate_choice(choice,event):
     if 'political_influence' in kinds:
         require(event['type'] in ('policy_competition','actual_opposition') and not event.get('opponent',{}).get('country'),'정치 영향력 확대는 국내 D10 대항만 지원')
         present.add('political_influence')
+    if 'military_service_reform' in kinds:
+        require(bool(choice.get('project_spec',{}).get('service_reform')),'군역 시범 제도 명세 필요')
+        require(kinds=={'military_service_reform'},'군역 시범은 독립 효과 필요')
+        present.add('military_service_reform')
     if 'military_asset' in kinds:
         require(bool(choice.get('project_spec',{}).get('military_asset') or choice.get('army_action')),'군사 자산 사업 명세 필요')
         present.add('military_asset')
