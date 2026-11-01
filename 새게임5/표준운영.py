@@ -391,10 +391,8 @@ def begin_quarter(state):
         s['phase']='open';s['started']=True;s['royal_used']=False
         dependency('육군훈련').begin(s,SimpleNamespace(**globals()))
         finish_delayed_projects(s)
-        for pid,p in list(s['projects'].items()):
-            if p['status']=='active' and p['due']<=s['quarter_index'] and p['choice'].get('army_action'):
-                complete_project_inplace(s,pid)
         dependency('장기착수').start_waiting(s,SimpleNamespace(**globals()))
+        complete_due_projects(s)
         s['followup_review']=[copy.deepcopy(r) for r in s.get('followups',[]) if r.get('status')=='pending' and r.get('due',s['quarter_index'])<=s['quarter_index']]
         s['schedule']=[];s['history_review']=[];s['quarter_opening']=opening(s);s['central_opening']=central_opening(s)
     return atomic(state,'begin',action)
@@ -674,6 +672,8 @@ def validate_choice(s,c,event):
     for t in checked:target(s,t)
     if c['mode']=='project':
         spec=c['project_spec']
+        if 'completion_capacity' in spec:
+            validate_completion_capacity(spec['completion_capacity'])
         if 'facility_capacity' in spec:
             item=spec['facility_capacity']
             require(item['field_id'] not in LINKS.AVIATION_FIELDS or s['aviation_introduced'],'도입 전 항공 시설 역량 금지')
@@ -911,6 +911,7 @@ def publish_event(state,event):
         record['bonuses']={};record['completion_bonuses']={}
         for c in record['choices']:
             apply_cost_profile(c)
+            dependency('사건생성절차').validate_deficit_choice(s,c,slot,SimpleNamespace(**globals()))
             validate_choice(s,c,record)
             price_choice(s,c)
             if dependency('상대판정').active(s):dependency('과업보상').attach(c,dependency('상대판정').publication_rule())
@@ -1283,7 +1284,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
         elif actual['mode']=='project':
             cost,duration=project_terms(actual,outcome)
             s['cash']=num(s['cash'])-cost
-            require(num(s['cash'])>=0 or (allow_opponent_deficit and execution=='winner') or (allow_project_deficit and execution=='choice' and cost<=num(project_auth['cost_limit'])),'장기 착수비 부족')
+            require(cost==0 or num(s['cash'])>=0 or (allow_opponent_deficit and execution=='winner') or (allow_project_deficit and execution=='choice' and cost<=num(project_auth['cost_limit'])),'장기 착수비 부족')
             for e in actual['effects_by_grade'][outcome]:change_direct(s,e,changes,deferred)
             spec=actual['project_spec']
             require(spec.get('project_type') in PROJECT_TYPES,'장기사업 유형 지정·재공개 필요')
@@ -1432,8 +1433,38 @@ def register_public_facility(s,project):
     FINANCE.FACILITY.validate_registry(registry)
 
 
+def validate_completion_capacity(item):
+    require(item.get('country')=='조선' and item.get('field_id') in LINKS.ALL_FIELDS,
+            '완료 역량 국가·분야 오류')
+    require(item.get('field_name')==LINKS.ALL_FIELDS[item['field_id']]['name'] and
+            type(item.get('modifier')) is int and item['modifier']==1,
+            '완료 제도 역량은 지정 분야 +1만 허용')
+    require(item.get('category')=='institution' and text(item.get('name')) and
+            text(item.get('basis')) and text(item.get('authorization')),
+            '완료 제도 역량은 이름·실제 제도 근거·명시 승인 필요')
+
+
+def activate_completion_capacity(s, project_id, changes):
+    project=s['projects'][project_id]
+    item=project['choice']['project_spec'].get('completion_capacity')
+    if item is None or project['status']!='completed':return
+    validate_completion_capacity(item)
+    ident=project_id+':completion-capacity'
+    if any(m['id']==ident for m in s['modifiers']):return
+    s['modifiers'].append(dict(id=ident, country=item['country'],
+        field_id=item['field_id'], field_name=item['field_name'],
+        name=item['name'], modifier=item['modifier'], sign='positive',
+        kind='institution', category='institution', category_basis=item['basis'],
+        scope=item['field_name']+' 분야 전체', condition=None,
+        no_double_counting='동일 사업 완료시 1회·초등급 경험과 별개',
+        status='실제 제도 정착 완료', source=project_id))
+    changes.append(dict(label='완료 제도 보정치 등록',name=item['name'],
+        field_id=item['field_id'],field_name=item['field_name'],modifier=item['modifier']))
+
+
 def activate_facility_modifiers(s, project_id, changes):
     project=s['projects'][project_id]
+    activate_completion_capacity(s, project_id, changes)
     for reservation in s.get('facility_modifier_reservations',[]):
         if reservation['project_id']!=project_id or reservation['status']!='pending':continue
         if project['status']=='failed':
@@ -1560,47 +1591,8 @@ def complete_project_inplace(s,project_id):
 
 
 def complete_project(state,project_id,*,condition_met=True,reason='만기 완료 판정'):
-    # 구형 호출 인자는 호환만 유지하며 완료 등급에 영향을 주지 않는다.
-    def action(s):
-        require(s['phase']=='open','진행 중 분기 필요')
-        p=s['projects'][project_id]
-        require(p['status']=='active' and p['due']<=s['quarter_index'],'미완료시점/이미정산 사업')
-        require(compatible_rules_hash(p['rules_hash']),'착수 이후 완료 규정 변경·저장조건 재검수 필요')
-        bonus=copy.deepcopy(p['completion_bonus'])
-        require(bonus.get('rule')=='start-capacities','착수 역량 스냅샷 이관 필요')
-        require(bonus['total']==sum(bonus['parts'].values()),'착수 역량 합계 오류')
-        relative_result=None
-        if p.get('relative_rule'):
-            relative_result=dependency('상대판정').complete(s,p,SimpleNamespace(**globals()))
-            d=relative_result['draw'];final=margin=relative_result['z'];outcome=relative_result['grade']
-        else:
-            d=roll(s,project_id+':completion',20);final=d+bonus['total'];margin=final-p['completion_dc'];outcome=grade(margin,False)
-        p['completion_bonus']=copy.deepcopy(bonus)
-        changes=[];deferred=[];c=p['choice']
-        # 완료 직접효과와 착수 직접효과를 구분하여 같은 현금/피해를 두 번 지급하지 않는다.
-        kind=c['project_spec'].get('project_type')
-        require(kind in PROJECT_TYPES,'장기사업 유형 이관 필요')
-        delayed=kind in COMPLETION_POLICY['auto_complete_types'] and outcome not in SUCCESS
-        if not delayed or (kind=='objective' and COMPLETION_POLICY['objective_failure_growth']):
-            for e in c['project_spec']['completion_effects_by_grade'][outcome]:change_direct(s,e,changes,deferred)
-            apply_growth(s,c,outcome,project_id+':completion',changes,deferred)
-        register_component(s,c,outcome,project_id+':completion',changes)
-        p['status']='delayed' if delayed else 'completed' if outcome in SUCCESS else 'failed';p['completion_grade']=outcome
-        if delayed:
-            p['remediation_rule_version']=COMPLETION_POLICY['version']
-            if kind=='construction' and c['growth_targets']:s['opportunities'].append({'opportunity_id':project_id+':completion','quarter':s['quarter_index'],'grade':outcome,'stage':'completion','targets':copy.deepcopy(c['growth_targets'])})
-            p['auto_complete_quarter']=s['quarter_index']+COMPLETION_DELAYS[outcome]
-            changes.append({'label':('보완 지연·추가 보상 없음' if kind=='objective' else '준공 지연·성장률 없음'),'due':p['auto_complete_quarter']})
-        if p['status']=='completed':
-            dependency('군사자산').deliver(s,p,outcome,changes)
-            dependency('육군훈련').receive(s,p,outcome,changes,SimpleNamespace(**globals()))
-        dependency('외교협력').on_completion(s,p,outcome,changes,SimpleNamespace(**globals()))
-        activate_facility_modifiers(s,project_id,changes)
-        s['results'].append({'id':project_id,'kind':'completion','quarter':s['quarter_index'],'reporter_id':p['reporter_id'],'title':p['title'],
-                             'speech':c['project_spec']['result_speech'][outcome],'grade':outcome,'die':d,'bonus':bonus,'dc':p['completion_dc'],
-                             'project_type':kind,'auto_complete_quarter':p.get('auto_complete_quarter'),'margin':margin,'final':final,'status':p['status'],'changes':changes,'deferred':deferred})
-        if relative_result is not None:s['results'][-1]['relative_result']=relative_result
-    return atomic(state,'complete:'+project_id,action)
+    # 수동 명령은 미처리 사업 복구용으로 유지. 구형 확인 인자는 판정에 사용하지 않는다.
+    return atomic(state,'complete:'+project_id,lambda s:complete_project_inplace(s,project_id))
 
 
 def close_quarter(state):

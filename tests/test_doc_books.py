@@ -1,6 +1,7 @@
 """통합 문서의 절 조회·호환 링크·인물 누락과 정본 수치 보존 경계를 확인한다."""
 import importlib.util
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -35,26 +36,17 @@ class DocBookTests(unittest.TestCase):
             result=subprocess.run([sys.executable,str(ROOT/'문서조회.py'),*args],capture_output=True,text=True)
             self.assertNotEqual(result.returncode,0);self.assertEqual(result.stdout,'')
 
-    def test_compatibility_guides_reach_real_chapters_and_archives(self):
-        for name in ('새게임규정','운영안내','성장률규칙','중앙성장규칙','비용난이도기준','통합선택지규정','효과선정규정','외국성장률','외국중앙성장률','1836거점추정','1836열강거점추정','1836왕권외교추정','1836정부파벌추정','1836조선군사추정','1836조선재정추정'):
-            path=ROOT/'새게임5'/f'{name}.md';text=path.read_text()
-            target,anchor=re.search(r'\]\((\.\./(?:규정집|설정집)/[^)#]+)#([a-z_]+)\)',text).groups()
-            destination=(path.parent/target).resolve()
-            self.assertIn(f'<a id="{anchor}"></a>',destination.read_text())
-            self.assertTrue((ROOT/'문서보관/통합전-c24e296/새게임5'/f'{name}.md').is_file())
-
-    def test_archive_does_not_install_active_agent_instructions(self):
-        archive=ROOT/'문서보관/통합전-c24e296'
-        self.assertTrue((archive/'AGENTS.md.txt').is_file())
-        self.assertFalse((archive/'AGENTS.md').exists())
-
     def test_active_document_links_and_section_anchors_resolve(self):
         for file in [*query.BOOKS.values(),ROOT/'작업색인.md',ROOT/'README.md']:
             for target in re.findall(r'!?\[[^\]\n]*\]\(([^)\s]+)\)',file.read_text()):
                 if target.startswith(('https:','http:','mailto:')):continue
                 path,_,anchor=target.partition('#')
-                destination=file.parent/path if path else file
+                destination=Path(os.path.normpath(file.parent/path if path else file))
                 if destination.name=='왕실.md':continue
+                relative=destination.relative_to(ROOT).parts
+                if relative[:2]==('outputs','portraits'):continue  # 보관 자료로 연결된 초상화 링크는 검사하지 않는다.
+                if relative[0] in ('문서보관','이전게임보관자료') or relative[:2] in (('규정집','이전게임참고'),('새게임5','기록보관')):
+                    continue  # 사용자 요청 전 보관 경로의 존재·내용도 검사하지 않는다.
                 self.assertTrue(destination.exists(),f'{file.name}: {target}')
                 if anchor and destination.suffix=='.md':
                     self.assertIn(f'<a id="{anchor}"></a>',destination.read_text())

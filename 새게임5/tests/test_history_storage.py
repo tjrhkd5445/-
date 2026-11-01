@@ -90,7 +90,7 @@ class HistoryStorageTests(unittest.TestCase):
             self.engine.save_state(p,state,self.state['revision'])
             self.assertEqual(state,self.engine.read_state(p))
 
-    def test_completion_notice_survives_one_transition_without_archive_reads(self):
+    def test_completion_notice_is_not_repeated_after_transition(self):
         renderer=module('표준출력')
         state=copy.deepcopy(self.state);q=state['quarter_index']
         person_id=next(iter(state['people']))
@@ -108,8 +108,8 @@ class HistoryStorageTests(unittest.TestCase):
             state=self.storage.compact(state,td)
             self.assertFalse(state['results'])
             text=renderer.render_report(state)
-            self.assertEqual(text.count('검증 완료 사업 — 완료판정'),1)
-            self.assertIn(renderer.quarter_label(q),text)
+            self.assertEqual(text.count('검증 완료 사업 — 완료판정'),0)
+            self.assertFalse(state['completion_reports'])
             state['quarter_index']=q+2
             state=self.storage.compact(state,td)
             self.assertFalse(state['completion_reports'])

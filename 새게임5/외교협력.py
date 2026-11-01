@@ -12,7 +12,12 @@ def digest(value):return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_a
 
 
 def validate_spec(state,spec,engine):
-    country=spec.get('country');require(country in state['attitudes'],'협력 상대 태도 미등록·최초 특별사건 필요')
+    country=spec.get('country');initial=spec.get('initial_relation') is True
+    require(country in engine.dependency('외교사건').SETTINGS['countries'],'등록 외국 필요')
+    require(country in state['attitudes'] or initial,'협력 상대 태도 미등록·최초 특별사건 필요')
+    if initial:
+        require(country not in state['attitudes'] and spec.get('collection')=='treaties' and spec.get('operation')=='create' and spec.get('facts')=={'relation':'established'},'최초 수교는 신규 조약·수교 사실만 허용')
+        require(isinstance(spec.get('initial_basis'),str) and spec['initial_basis'].strip(),'최초 수교 사용자 지시 근거 필요')
     profile=engine.dependency('외교사건').registry(state)['countries'][country]
     require(profile['appeared'] is True and profile['contact'] is True,'확인된 외교 등장·접촉 경로 필요')
     require(spec.get('collection') in ('treaties','cooperations'),'협정/협력 기록 종류 필요')
@@ -36,6 +41,9 @@ def validate_spec(state,spec,engine):
 def prepare_choice(state,choice,event,engine):
     spec=choice.get('cooperation_spec')
     if spec is None:return
+    if spec.get('initial_relation') is True:
+        require(choice.get('mode')=='project' and choice.get('project_spec',{}).get('project_type')=='objective','최초 수교는 완료 성공 목표형만 지원')
+        require(any(slot['id']==event['slot_id'] and slot['kind']=='special' for slot in state['schedule']),'최초 수교는 사용자 특별사건만 허용')
     frozen=validate_spec(state,spec,engine)
     attitude_effects=[x for rows in [choice['effects_by_grade'],choice.get('project_spec',{}).get('completion_effects_by_grade',{})] for group in rows.values() for x in group if x.get('kind')=='attitude' and x.get('country')==spec['country']]
     require(not attitude_effects or 'diplomatic_attitude' in {choice['effect_review']['primary'],*choice['effect_review'].get('secondary',[])},'태도 효과는 별도 효과 선정·기존 중복 방지 검수 필요')
@@ -77,9 +85,15 @@ def on_completion(state,project,grade,changes,engine):
     if frozen is None:return
     if project.get('status')=='delayed' and project['choice']['project_spec'].get('project_type')=='objective':return
     promise=state['diplomacy_registry'].get('promises',{}).get(project['id'])
-    require(promise is not None and promise['status']=='promised' and promise['spec']==frozen,'장기 협력 약속 불일치/중복 완료')
+    followup=state.get('diplomacy_completion_followups',{}).get(project['id'])
+    remediation=bool(followup and followup.get('allow_remediation') is True and project.get('status')=='completed' and promise and promise['status']=='failed')
+    require(promise is not None and (promise['status']=='promised' or remediation) and promise['spec']==frozen,'장기 협력 약속 불일치/중복 완료')
     if grade in engine.SUCCESS:
         form(state,frozen,changes,project['id'],engine);promise['status']='formed'
+        if followup and followup.get('status')=='pending':
+            require(followup['country']==frozen['country'],'후속 태도 상대국 불일치')
+            register_initial_attitude(state,{'country':followup['country'],'value':followup['value'],'reason':followup['reason']},changes,engine)
+            followup['status']='applied';followup['applied_quarter']=state['quarter_index']
     else:
         promise['status']='failed';changes.append({'label':'외교 협력 미성립','country':frozen['country'],'name':frozen['record']['name']})
     promise['completion_grade']=grade;promise['completion_quarter']=state['quarter_index']

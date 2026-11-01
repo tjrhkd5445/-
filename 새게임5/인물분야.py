@@ -102,7 +102,14 @@ def validate_event(state,event,slot):
     require(all(fid in FIELDS for fid in event['field_ids']),'구형·신규 분야 혼합 금지')
     kind=slot.get('kind','central')
     if kind=='special':kind='central' if slot.get('node_id') is None else 'regional'
-    def publication_available(fid):return available(state,FIELDS[fid],kind)
+    def publication_available(fid):
+        field=FIELDS[fid]
+        if available(state,field,kind):return True
+        # 최초 수교 특별사건은 태도 점수를 만들지 않고 접촉한 국가의 분야를 보존한다.
+        country=field.get('country')
+        profile=state.get('diplomacy_registry',{}).get('countries',{}).get(country,{})
+        initial=any(c.get('cooperation_spec',{}).get('initial_relation') is True and c['cooperation_spec'].get('country')==country and c.get('mode')=='project' and c.get('project_spec',{}).get('project_type')=='objective' for c in event['choices'])
+        return slot.get('kind')=='special' and kind in field['slots'] and bool(country) and initial and profile.get('appeared') is True and profile.get('contact') is True
     # 자유행동의 미사용 논의 분야는 실제 제안자나 자동 가산 역량이 아니다.
     checked_fields=event['field_ids']
     if event.get('free_action') is True:
