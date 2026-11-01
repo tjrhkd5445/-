@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "grades": {
+    "징집병": {"multiplier": "0.5", "annual_upkeep_per_10000": "0", "war_basis_per_10000": "0.10"},
+    "예비군": {"multiplier": "0.8", "annual_upkeep_per_10000": "0", "war_basis_per_10000": "0.16"},
+    "상비군": {"multiplier": "1.0", "annual_upkeep_per_10000": "0.20", "war_basis_per_10000": "0.20"},
+    "정예군": {"multiplier": "1.2", "annual_upkeep_per_10000": "0.24", "war_basis_per_10000": "0.24"},
+    "특임군": {"multiplier": "1.5", "annual_upkeep_per_10000": "0.30", "war_basis_per_10000": "0.30"}
+  },
+  "recruit": {"target": "징집병", "cash_per_10000": "0.20", "duration": 0},
+  "special": {"target": "특임군", "cash_per_10000": "5.00", "duration": 12},
+  "train": {
+    "징집병": {"target": "예비군", "cash_per_10000": "0.40", "duration": 2},
+    "예비군": {"target": "상비군", "cash_per_10000": "0.60", "duration": 3},
+    "상비군": {"target": "정예군", "cash_per_10000": "1.00", "duration": 4}
+  },
+  "quantity_multiplier": {"성공": 1, "대성공": 2, "초성공": 2},
+  "failure_delay": {"실패": 1, "대실패": 2, "초실패": 3},
+  "training_capacity_limit": null,
+  "decay": false,
+  "random_core_weight": 0
+}

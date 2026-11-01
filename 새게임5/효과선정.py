@@ -83,7 +83,7 @@ def validate_choice(choice,event):
         require(event['type'] in ('policy_competition','actual_opposition') and not event.get('opponent',{}).get('country'),'정치 영향력 확대는 국내 D10 대항만 지원')
         present.add('political_influence')
     if 'military_asset' in kinds:
-        require(bool(choice.get('project_spec',{}).get('military_asset')),'군사 자산 사업 명세 필요')
+        require(bool(choice.get('project_spec',{}).get('military_asset') or choice.get('army_action')),'군사 자산 사업 명세 필요')
         present.add('military_asset')
     require(not choice.get('project_spec',{}).get('military_asset') or kinds=={'military_asset'},'군사 자산은 독립 효과로 선정 필요')
     if 'facility' in kinds:

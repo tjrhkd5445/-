@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 670,
+  "revision": 671,
   "quarter_index": 22,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -1302,7 +1302,20 @@
   "reserve": null,
   "army": {
     "personnel": 60000,
-    "division_equivalents": 6
+    "division_equivalents": 6,
+    "training_version": 1,
+    "cohorts": {
+      "legacy": {
+        "id": "legacy",
+        "name": "기존 육군",
+        "grade": "상비군",
+        "quantity": 60000,
+        "origin_node_id": null,
+        "deployed": false
+      }
+    },
+    "pending_recruits": {},
+    "migration_quarter": 22
   },
   "ships": {
     "슬루프": 100,
@@ -16870,6 +16883,11 @@
       "id": "prepare-free-action:military-exempt-estates-burden-expansion",
       "quarter": 22,
       "revision": 670
+    },
+    {
+      "id": "activate-army-training",
+      "quarter": 22,
+      "revision": 671
     }
   ],
   "settlements": [],
