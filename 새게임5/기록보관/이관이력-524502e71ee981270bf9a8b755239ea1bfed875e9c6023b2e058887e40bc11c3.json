@@ -1,0 +1,1345 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "automatic_faction_transfer": true,
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              130
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "노동·고용 역량": 0,
+              "왕권파": 4,
+              "조선 산업": 3,
+              "조선 행정": 5
+            },
+            "source_field_id": 130,
+            "total": 12
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              133
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-13",
+              "q18-slot-1-event:component"
+            ],
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-13",
+              "q18-slot-1-event:component"
+            ],
+            "excluded": [],
+            "parts": {
+              "농업·식량 역량": 0,
+              "안동김씨파": 2,
+              "조선 농림수산": 5,
+              "조선 상업": 4
+            },
+            "source_field_id": 133,
+            "total": 11
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              115
+            ],
+            "applied_modifier_ids": [
+              "1838q3-event-2:component",
+              "joseon1836-modifier-05"
+            ],
+            "automatic_modifier_ids": [
+              "1838q3-event-2:component",
+              "joseon1836-modifier-05"
+            ],
+            "excluded": [],
+            "parts": {
+              "교통·물류 역량": 2,
+              "왕권파": 4,
+              "조선 교통·통신": 4,
+              "조선 산업": 3
+            },
+            "source_field_id": 115,
+            "total": 13
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "산업",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q24-slot-2-event-1"
+            },
+            "burden_reason": "기존 담당자·인력·기구·장부·약정 안에서 운영을 조정한다. 신규 구입·추가 무상 동원·기존 대금 면제·새 비용·특권을 약속하지 않는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "주문별 교대·인계 약정의 혼선",
+              "field_id": 130,
+              "success_name": "주문별 교대·인계 약정의 숙련"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자·인력·기구·장부·약정 안에서 운영을 조정한다. 신규 구입·추가 무상 동원·기존 대금 면제·새 비용·특권을 약속하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 산업 −2.22%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 산업 −0.56%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 산업 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 산업 +0.56%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 산업 +2.22%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 산업 +3.89%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 산업 (한성 공방의 노동 배치와 생산 운영 개선의 직접 성과 분야)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "한성 공방의 노동 배치와 생산 운영 개선",
+              "nonduplication": "기존 장기사업·시설·현금·새 기술 도입·조약 완료를 중복 지급하지 않는다.",
+              "primary": "growth",
+              "reason": "행동의 직접 성과에 해당하는 운영비 계수 개선 또는 국정 성장만 선택한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "한성 공방의 노동 배치와 생산 운영 개선",
+            "extra_burden": "1",
+            "growth_distribution": {
+              "basis": "사업 성장 보상 총량을 고정 수혜거점에 균등 배분. 비용·기간은 사업 전체값.",
+              "coverage": "affected_regions",
+              "method": "equal",
+              "node_ids": [
+                "joseon-node-01"
+              ],
+              "version": 4
+            },
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "한성 공방의 노동 배치와 생산 운영 개선의 직접 성과 분야",
+                "scope": "node",
+                "score": "산업"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q24-slot-2-event-1",
+            "proposer_id": "person-26-royal-consort-hong-yejin-30",
+            "relative_forecast": {
+              "advantage": -0.40582962947563883,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": 1.5604133507369697,
+                "base": 64.5600440123523,
+                "budget": 0.0,
+                "development_log2": 0.20521335073696978,
+                "expert": 2.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "산업",
+                    "상업"
+                  ],
+                  "initial_national_scores": {
+                    "산업": 210.0,
+                    "상업": 350.0
+                  },
+                  "initial_scores": {
+                    "산업": 40.0,
+                    "상업": 65.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 7,
+                  "node_id": "joseon-node-01",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "산업": 52.39602977078421,
+                  "상업": 79.5479982187681
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": 0.6887543611741787,
+                "base": 62.490207002257215,
+                "budget": 0.0,
+                "development_log2": 0.21475436117417868,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "산업",
+                    "행정"
+                  ],
+                  "initial_national_scores": {
+                    "산업": 210.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "산업": 40.0,
+                    "행정": 60.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 7,
+                  "node_id": "joseon-node-01",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "산업": 52.39602977078421,
+                  "행정": 74.52904329332185
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.11773889691630157,
+                "대실패": 0.2422611030836985,
+                "성공": 0.2777388969163015,
+                "실패": 0.27556527577092466,
+                "초성공": 0.004434724229075315,
+                "초실패": 0.08226110308369847
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": 0.6887543611741787,
+              "base": 62.490207002257215,
+              "budget": 0.0,
+              "development_log2": 0.21475436117417868,
+              "expert": 0.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "산업",
+                  "행정"
+                ],
+                "initial_national_scores": {
+                  "산업": 210.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "산업": 40.0,
+                  "행정": 60.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 7,
+                "node_id": "joseon-node-01",
+                "quarter": 0
+              },
+              "national_scores": {
+                "산업": 52.39602977078421,
+                "행정": 74.52904329332185
+              },
+              "political": 4.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "기존 기술과 기록으로 할 수 있으나 당사자의 권리 확인과 작업·연락·부담의 합의가 필요하다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "납기 계획과 공정별 교대·인계를 함께 합의",
+              "burden": "주인과 일꾼이 기존 주문의 실제 작업량을 확인하고 교대 시간을 나눈다.",
+              "observable_result": "한성 공방의 노동 배치와 생산 운영 개선"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 주문마다 남은 일과 납기를 먼저 장인·주인과 함께 살피겠사옵니다. 쉬는 사람의 일을 다른 조에 무리하게 떠넘기지 않도록 공정별 인계를 정하고, 주인이 받아들일 납기 계획을 함께 적어 교대 변경 거부를 풀겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1",
+              "version": 3
+            },
+            "title": "주문별 교대·인계 약정",
+            "total_terms_version": 1,
+            "workload_reference": {
+              "base": "53.84736534218629916961059955667662616555",
+              "fields": {
+                "산업": {
+                  "growth_multiplier": "5.962459016393442622950819672131147540985",
+                  "initial": "40",
+                  "trend_field": "산업",
+                  "value": "44.52311235348456842273440159307308051072"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "60",
+                  "trend_field": "행정",
+                  "value": "65.12435005159642578583135959455315996580"
+                }
+              },
+              "node_id": "joseon-node-01",
+              "quarter": 24,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "상업",
+                "농림수산"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q24-slot-2-event-2"
+            },
+            "burden_reason": "기존 담당자·인력·기구·장부·약정 안에서 운영을 조정한다. 신규 구입·추가 무상 동원·기존 대금 면제·새 비용·특권을 약속하지 않는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "농산 원료 납품과 주문 차례 맞추기의 혼선",
+              "field_id": 133,
+              "success_name": "농산 원료 납품과 주문 차례 맞추기의 숙련"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자·인력·기구·장부·약정 안에서 운영을 조정한다. 신규 구입·추가 무상 동원·기존 대금 면제·새 비용·특권을 약속하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 상업 −1.48%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 상업 −0.37%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 상업 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 상업 +0.37%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 상업 +1.48%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 상업 +2.59%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 상업 (한성 공방 원료·제품 거래의 개선의 직접 성과 분야)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "한성 공방 원료·제품 거래의 개선",
+              "nonduplication": "기존 장기사업·시설·현금·새 기술 도입·조약 완료를 중복 지급하지 않는다.",
+              "primary": "growth",
+              "reason": "행동의 직접 성과에 해당하는 운영비 계수 개선 또는 국정 성장만 선택한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "한성 공방 원료·제품 거래의 개선",
+            "extra_burden": "1",
+            "growth_distribution": {
+              "basis": "사업 성장 보상 총량을 고정 수혜거점에 균등 배분. 비용·기간은 사업 전체값.",
+              "coverage": "affected_regions",
+              "method": "equal",
+              "node_ids": [
+                "joseon-node-01"
+              ],
+              "version": 4
+            },
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "한성 공방 원료·제품 거래의 개선의 직접 성과 분야",
+                "scope": "node",
+                "score": "상업"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q24-slot-2-event-2",
+            "proposer_id": "person-32-farmers-coop-chair-seo-bokhee-33",
+            "relative_forecast": {
+              "advantage": -0.36755888207827114,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": 1.5604133507369697,
+                "base": 64.5600440123523,
+                "budget": 0.0,
+                "development_log2": 0.20521335073696978,
+                "expert": 2.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "산업",
+                    "상업"
+                  ],
+                  "initial_national_scores": {
+                    "산업": 210.0,
+                    "상업": 350.0
+                  },
+                  "initial_scores": {
+                    "산업": 40.0,
+                    "상업": 65.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 7,
+                  "node_id": "joseon-node-01",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "산업": 52.39602977078421,
+                  "상업": 79.5479982187681
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": 0.7437568725242327,
+                "base": 45.94611056694429,
+                "budget": 0.0,
+                "development_log2": 0.09015687252423277,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "상업",
+                    "농림수산"
+                  ],
+                  "initial_national_scores": {
+                    "농림수산": 415.0,
+                    "상업": 350.0
+                  },
+                  "initial_scores": {
+                    "농림수산": 25.0,
+                    "상업": 65.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 9,
+                  "node_id": "joseon-node-01",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "농림수산": 26.538003765025,
+                  "상업": 79.5479982187681
+                },
+                "political": 2.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.12183600584407728,
+                "대실패": 0.23816399415592282,
+                "성공": 0.2818360058440771,
+                "실패": 0.27454099853898073,
+                "초성공": 0.005459001461019297,
+                "초실패": 0.07816399415592279
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": 0.7437568725242327,
+              "base": 45.94611056694429,
+              "budget": 0.0,
+              "development_log2": 0.09015687252423277,
+              "expert": 0.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "상업",
+                  "농림수산"
+                ],
+                "initial_national_scores": {
+                  "농림수산": 415.0,
+                  "상업": 350.0
+                },
+                "initial_scores": {
+                  "농림수산": 25.0,
+                  "상업": 65.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 9,
+                "node_id": "joseon-node-01",
+                "quarter": 0
+              },
+              "national_scores": {
+                "농림수산": 26.538003765025,
+                "상업": 79.5479982187681
+              },
+              "political": 2.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "기존 기술과 기록으로 할 수 있으나 당사자의 권리 확인과 작업·연락·부담의 합의가 필요하다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "농산 원료 입고·공방 주문·출하 차례를 연결한 납기 합의",
+              "burden": "기존 원료와 거래 약정 안에서 순서를 조정하며 신규 구매를 약속하지 않는다.",
+              "observable_result": "한성 공방 원료·제품 거래의 개선"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 삼·실 등 농가에서 들어오는 원료의 받을 날과 공방이 내보낼 물건의 납기를 함께 맞추겠사옵니다. 원료를 기다리며 일꾼을 붙들어 두는 시간을 줄이고 상인과 출하 차례를 합의하여, 주인이 주문을 마칠 전망을 얻은 뒤 교대를 바꾸도록 하겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1",
+              "version": 3
+            },
+            "title": "농산 원료 납품과 주문 차례 맞추기",
+            "total_terms_version": 1,
+            "workload_reference": {
+              "base": "43.16272252945603333295698143651299722617",
+              "fields": {
+                "농림수산": {
+                  "growth_multiplier": "2.559202637889688249400479616306954436450",
+                  "initial": "25",
+                  "trend_field": "농림수산",
+                  "value": "26.45003732065673013720831935436936648132"
+                },
+                "상업": {
+                  "growth_multiplier": "3.813293650793650793650793650793650793651",
+                  "initial": "65",
+                  "trend_field": "상업",
+                  "value": "70.43546266378403526617345973371966773991"
+                }
+              },
+              "node_id": "joseon-node-01",
+              "quarter": 24,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "교통·통신",
+                "산업"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q24-slot-2-event-3"
+            },
+            "burden_reason": "기존 담당자·인력·기구·장부·약정 안에서 운영을 조정한다. 신규 구입·추가 무상 동원·기존 대금 면제·새 비용·특권을 약속하지 않는다.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "인수 시각에 맞춘 작업·운송 분담의 혼선",
+              "field_id": 115,
+              "success_name": "인수 시각에 맞춘 작업·운송 분담의 숙련"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자·인력·기구·장부·약정 안에서 운영을 조정한다. 신규 구입·추가 무상 동원·기존 대금 면제·새 비용·특권을 약속하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 교통·통신 −1.47%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 교통·통신 −0.37%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 교통·통신 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 교통·통신 +0.37%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 교통·통신 +1.47%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 교통·통신 +2.57%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 교통·통신 (한성 공방 제품 운송·연락의 개선의 직접 성과 분야)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "한성 공방 제품 운송·연락의 개선",
+              "nonduplication": "기존 장기사업·시설·현금·새 기술 도입·조약 완료를 중복 지급하지 않는다.",
+              "primary": "growth",
+              "reason": "행동의 직접 성과에 해당하는 운영비 계수 개선 또는 국정 성장만 선택한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "한성 공방 제품 운송·연락의 개선",
+            "extra_burden": "1",
+            "growth_distribution": {
+              "basis": "사업 성장 보상 총량을 고정 수혜거점에 균등 배분. 비용·기간은 사업 전체값.",
+              "coverage": "affected_regions",
+              "method": "equal",
+              "node_ids": [
+                "joseon-node-01"
+              ],
+              "version": 4
+            },
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "한성 공방 제품 운송·연락의 개선의 직접 성과 분야",
+                "scope": "node",
+                "score": "교통·통신"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q24-slot-2-event-3",
+            "proposer_id": "person-11-railway-director-15",
+            "relative_forecast": {
+              "advantage": 0.17445810584431237,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": 1.5604133507369697,
+                "base": 64.5600440123523,
+                "budget": 0.0,
+                "development_log2": 0.20521335073696978,
+                "expert": 2.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "산업",
+                    "상업"
+                  ],
+                  "initial_national_scores": {
+                    "산업": 210.0,
+                    "상업": 350.0
+                  },
+                  "initial_scores": {
+                    "산업": 40.0,
+                    "상업": 65.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 7,
+                  "node_id": "joseon-node-01",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "산업": 52.39602977078421,
+                  "상업": 79.5479982187681
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": 1.5227407585871582,
+                "base": 58.03133432532668,
+                "budget": 0.0,
+                "development_log2": 0.16754075858715822,
+                "expert": 2.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "교통·통신",
+                    "산업"
+                  ],
+                  "initial_national_scores": {
+                    "교통·통신": 300.0,
+                    "산업": 210.0
+                  },
+                  "initial_scores": {
+                    "교통·통신": 55.0,
+                    "산업": 40.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 7,
+                  "node_id": "joseon-node-01",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "교통·통신": 64.27272788243997,
+                  "산업": 52.39602977078421
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.17740169698807096,
+                "대실패": 0.182598303011929,
+                "성공": 0.337401696988071,
+                "실패": 0.24194872725894678,
+                "초성공": 0.028700848494035536,
+                "초실패": 0.03194872725894674
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": 1.5227407585871582,
+              "base": 58.03133432532668,
+              "budget": 0.0,
+              "development_log2": 0.16754075858715822,
+              "expert": 2.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "교통·통신",
+                  "산업"
+                ],
+                "initial_national_scores": {
+                  "교통·통신": 300.0,
+                  "산업": 210.0
+                },
+                "initial_scores": {
+                  "교통·통신": 55.0,
+                  "산업": 40.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 7,
+                "node_id": "joseon-node-01",
+                "quarter": 0
+              },
+              "national_scores": {
+                "교통·통신": 64.27272788243997,
+                "산업": 52.39602977078421
+              },
+              "political": 4.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "기존 기술과 기록으로 할 수 있으나 당사자의 권리 확인과 작업·연락·부담의 합의가 필요하다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "공방 작업 인계와 기존 배차·반출 시각의 공동 합의",
+              "burden": "기존 운임·운송편을 유지하고 추가 무상 운송을 강요하지 않는다.",
+              "observable_result": "한성 공방 제품 운송·연락의 개선"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 수레와 인편이 오는 때와 공방의 완성 시각을 맞춰 헛되이 기다리는 시간을 줄이겠사옵니다. 약정된 납기 안에서 반출할 물량과 작업 인계를 주인·운송인과 함께 정해, 주인이 받아들일 배차 계획을 갖춘 뒤 교대를 조정하겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1",
+              "version": 3
+            },
+            "title": "인수 시각에 맞춘 작업·운송 분담",
+            "total_terms_version": 1,
+            "workload_reference": {
+              "base": "51.66872712064507459568741333829077199100",
+              "fields": {
+                "교통·통신": {
+                  "growth_multiplier": "4.218149825540125771072653289743359027424",
+                  "initial": "55",
+                  "trend_field": "교통·통신",
+                  "value": "59.96115772572995122413034100775532180954"
+                },
+                "산업": {
+                  "growth_multiplier": "5.962459016393442622950819672131147540985",
+                  "initial": "40",
+                  "trend_field": "산업",
+                  "value": "44.52311235348456842273440159307308051072"
+                }
+              },
+              "node_id": "joseon-node-01",
+              "quarter": 24,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_target": "산업",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "891136ce98dfc407348b076b8a1c7ff049eff8094404ad4c06f9673dcf0c99d8",
+        "effect_selection_version": 1,
+        "field_ids": [
+          130,
+          133,
+          115
+        ],
+        "generation_version": 2,
+        "id": "q24-slot-2-event",
+        "opponent": {
+          "action": "주문을 마칠 작업 배치가 합의되기 전까지 기존 교대 변경을 거부한다.",
+          "basis": {
+            "attitude_countries": [],
+            "country": "조선",
+            "fields": [
+              "산업",
+              "상업"
+            ],
+            "modifier_reviews": []
+          },
+          "capacity_field_ids": [
+            137
+          ],
+          "faction": "왕권파",
+          "faction_basis_reason": "고정 상황에서 상대가 왕권파 관원에게 중재를 청한 연결이다. 파벌 전체의 부정·반왕 행동을 뜻하지 않는다.",
+          "failure_effect": "공개된 내역 제출·교대 변경·교습 시간 보류가 남아 해당 운영 개선을 이루지 못한다. 새로운 범죄·몰수·무상 동원은 발생시키지 않는다.",
+          "name": "납기 대책 없는 교대 변경을 거부한 한성 공방 주인 대표들",
+          "relative_power": {
+            "advantage": 1.5604133507369697,
+            "base": 64.5600440123523,
+            "budget": 0.0,
+            "development_log2": 0.20521335073696978,
+            "expert": 2.0,
+            "initial_anchor": {
+              "country": "조선",
+              "fields": [
+                "산업",
+                "상업"
+              ],
+              "initial_national_scores": {
+                "산업": 210.0,
+                "상업": 350.0
+              },
+              "initial_scores": {
+                "산업": 40.0,
+                "상업": 65.0
+              },
+              "log2_relative": 0.0,
+              "national_bonus": 7,
+              "node_id": "joseon-node-01",
+              "quarter": 0
+            },
+            "national_scores": {
+              "산업": 52.39602977078421,
+              "상업": 79.5479982187681
+            },
+            "political": 4.0,
+            "royal": 0.0
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "상대는 자기 집단의 기존 거래 내역 제출과 작업 시간·교대 배정을 보류할 수 있으며 다른 집단이나 관청 전체를 통제하지 않는다."
+          },
+          "requirement_value": 0,
+          "workload_reference": {
+            "base": "56.00005373077175956693959102196743504953",
+            "fields": {
+              "산업": {
+                "growth_multiplier": "5.962459016393442622950819672131147540985",
+                "initial": "40",
+                "trend_field": "산업",
+                "value": "44.52311235348456842273440159307308051072"
+              },
+              "상업": {
+                "growth_multiplier": "3.813293650793650793650793650793650793651",
+                "initial": "65",
+                "trend_field": "상업",
+                "value": "70.43546266378403526617345973371966773991"
+              }
+            },
+            "node_id": "joseon-node-01",
+            "quarter": 24,
+            "version": "era-workload-v1"
+          }
+        },
+        "opponent_bonus": {
+          "applied_capacity_field_ids": [],
+          "applied_modifier_ids": [],
+          "automatic_modifier_ids": [],
+          "excluded": [],
+          "parts": {
+            "공업·기술 역량": 2,
+            "왕권파": 4,
+            "조선 산업": 3,
+            "조선 상업": 4
+          },
+          "source_field_id": null,
+          "total": 13
+        },
+        "person_field_catalog_hash": "2a8ea23abe6555bc8dd79070cfe302ebaab923ae708186cab589b23be9a2d812",
+        "person_field_version": 2,
+        "quarter": 24,
+        "relative_node_id": "joseon-node-01",
+        "relative_rule": {
+          "anchor_quarter": 0,
+          "calibration": {
+            "held_out": false,
+            "historical_cases": 63,
+            "success_mae_pp": 2.77581,
+            "success_max_error_pp": 5.20336
+          },
+          "coefficients": {
+            "agreed_start_royal": 0.2,
+            "budget": 0.553,
+            "completion_expert": 0.2,
+            "expert": 0.4406,
+            "initial_national": 0.5638,
+            "nonopposed_intercept": 0.4935,
+            "opposed_contrast": 0.6958,
+            "opposed_difficulty": 0.7268,
+            "opposed_tie": 0.20067069546215124,
+            "relative_development": 1.0,
+            "roleplay": 0.5077,
+            "royal": 0.4345,
+            "support": 0.474
+          },
+          "completion_conditions": false,
+          "difficulty": {
+            "극한": {
+              "completion": 2.1972245773362196,
+              "nonopposed": 2.9444389791664403,
+              "opposed": 1.4,
+              "reward": "1.75"
+            },
+            "다소어려움": {
+              "completion": 0.4054651081081644,
+              "nonopposed": 0.8472978603872037,
+              "opposed": 0.35,
+              "reward": "1.15"
+            },
+            "매우쉬움": {
+              "completion": -0.8472978603872037,
+              "nonopposed": -1.3862943611198906,
+              "opposed": -0.7,
+              "reward": "0.60"
+            },
+            "매우어려움": {
+              "completion": 1.3862943611198906,
+              "nonopposed": 2.1972245773362196,
+              "opposed": 1.05,
+              "reward": "1.50"
+            },
+            "보통": {
+              "completion": 0,
+              "nonopposed": 0.4054651081081644,
+              "opposed": 0,
+              "reward": "1.00"
+            },
+            "쉬움": {
+              "completion": -0.4054651081081644,
+              "nonopposed": -0.4054651081081644,
+              "opposed": -0.35,
+              "reward": "0.80"
+            },
+            "어려움": {
+              "completion": 0.8472978603872037,
+              "nonopposed": 1.3862943611198906,
+              "opposed": 0.7,
+              "reward": "1.30"
+            }
+          },
+          "draw_sides": 9007199254740992,
+          "national_floor": 1,
+          "national_reference": 7,
+          "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+          "support_knee": 5,
+          "support_reference": 3,
+          "version": "integrated-v2"
+        },
+        "reporter_id": "person-26-royal-consort-hong-yejin-30",
+        "response_allocation_audit": [
+          {
+            "count_before": 3,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "상업",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건"
+            ],
+            "field_id": 133,
+            "least_used_scores": [
+              "상업",
+              "교통·통신"
+            ],
+            "number": 2,
+            "score": "상업"
+          },
+          {
+            "count_before": 3,
+            "eligible_scores": [
+              "행정",
+              "재정",
+              "민심",
+              "농림수산",
+              "교통·통신",
+              "교육",
+              "기술",
+              "보건"
+            ],
+            "field_id": 115,
+            "least_used_scores": [
+              "교통·통신"
+            ],
+            "number": 3,
+            "score": "교통·통신"
+          }
+        ],
+        "response_allocation_version": 1,
+        "response_growth_targets": [
+          "상업",
+          "교통·통신"
+        ],
+        "result_speech": {
+          "대성공": "전하, 정한 방식으로 당사자와 업무를 맞추어 당면한 개선을 이루었사옵니다.",
+          "대실패": "전하, 당사자의 요구와 업무를 충분히 맞추지 못하여 기대한 개선에 이르지 못하였사옵니다.",
+          "성공": "전하, 정한 방식으로 당사자와 업무를 맞추어 당면한 개선을 이루었사옵니다.",
+          "실패": "전하, 당사자의 요구와 업무를 충분히 맞추지 못하여 기대한 개선에 이르지 못하였사옵니다.",
+          "초성공": "전하, 정한 방식으로 당사자와 업무를 맞추어 당면한 개선을 이루었사옵니다.",
+          "초실패": "전하, 당사자의 요구와 업무를 충분히 맞추지 못하여 기대한 개선에 이르지 못하였사옵니다."
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "1842년 1분기 기존 거래·공방·고용·공식 연락의 운영 개선 현안. 기존 시설 사업·조약의 완료를 대신하지 않는다.",
+          "fact_status": "현재 논의할 필요와 공개된 상대 행동만 사건 사실로 설정한다. 범죄·부당한 계약·새 시설·특권 변경을 미리 확정하지 않는다.",
+          "problem": "전하, 한성의 기존 민간 공방에서 일꾼의 교대와 작업 차례를 바꾸려 하나, 공방 주인 대표들이 맡은 물건의 납기를 맞출 방안 없이 교대부터 줄일 수 없다며 교대 변경을 거부하고 있사옵니다. 왕권파 관원에게 중재를 청한 이들도 장인의 생업과 납품 약속을 함께 지켜야 한다고 하옵니다. 별도의 사람을 억지로 동원하지 않고도 무리한 작업과 납품 차질을 함께 줄일 방도를 정하여 주시옵소서.",
+          "stakeholders": [
+            {
+              "action": "주문을 마칠 작업 배치가 합의되기 전까지 기존 교대 변경을 거부한다.",
+              "actor": "납기 대책 없는 교대 변경을 거부한 한성 공방 주인 대표들",
+              "demand": "기존 주문을 마칠 작업 배치와 교대 전환 방안을 함께 정할 것",
+              "interest": "이미 맡은 주문의 납기와 생산 유지"
+            }
+          ],
+          "stakes": "이미 맡은 주문의 납기와 생산 유지"
+        },
+        "situation_hash": "ae2a3d2d841d267e80a6d769344f036e3935dc0f239dac82363a8546bb196c3f",
+        "slot_id": "q24-slot-2",
+        "speech": "전하, 한성의 기존 민간 공방에서 일꾼의 교대와 작업 차례를 바꾸려 하나, 공방 주인 대표들이 맡은 물건의 납기를 맞출 방안 없이 교대부터 줄일 수 없다며 교대 변경을 거부하고 있사옵니다. 왕권파 관원에게 중재를 청한 이들도 장인의 생업과 납품 약속을 함께 지켜야 한다고 하옵니다. 별도의 사람을 억지로 동원하지 않고도 무리한 작업과 납품 차질을 함께 줄일 방도를 정하여 주시옵소서.",
+        "stakeholder_review": [
+          {
+            "action": "주문을 마칠 작업 배치가 합의되기 전까지 기존 교대 변경을 거부한다.",
+            "actor": "납기 대책 없는 교대 변경을 거부한 한성 공방 주인 대표들",
+            "demand": "기존 주문을 마칠 작업 배치와 교대 전환 방안을 함께 정할 것",
+            "interest": "이미 맡은 주문의 납기와 생산 유지"
+          }
+        ],
+        "status": "published",
+        "title": "한성 · 공방의 납기와 교대 조정",
+        "type": "actual_opposition",
+        "type_reason": "상대가 자신의 내역 제출·교대 변경·교습 시간 배정을 실제로 보류하여 합의·확인으로 당면 저지를 해소해야 한다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "ceiling",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "event_id": "q24-slot-2-event",
+      "player_text": "한: 1 왕권보정 내무행정 공업·기술 주민협의",
+      "quarter": 24,
+      "reason": "사용자 명시 요청 역량의 행동 관련성을 검토하여 선택안에만 적용. 기본 출처 역량·상대 스냅샷·공개 효과는 유지."
+    }
+  ]
+}
