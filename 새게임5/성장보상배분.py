@@ -8,22 +8,21 @@ VERSION=1
 def prepare(choice, state=None, slot=None):
     """신규 다거점 동일 분야 안은 비용 한 번·성장 총량 균등 배분으로 고정한다."""
     rows=choice.get('growth_targets',[])
-    if state is not None and slot and slot.get('kind')=='central' and rows and all(t.get('scope')=='node' and t.get('country')=='조선' for t in rows):
-        require(len({t['score'] for t in rows})==1,'중앙 공통 국정은 한 분야 총량만 배분')
-        if choice.get('growth_distribution',{}).get('version')==3:return
-        choice['growth_targets']=[copy.deepcopy(rows[0])]
-        choice['growth_distribution']={'version':3,'method':'equal','coverage':'nationwide',
-            'node_ids':list(state['countries']['조선']['nodes']),
-            'basis':'중앙 사건 공통 국정 성장 총량을 전국 거점에 균등 배분하며 비용·기간 참여거점은 1개로 계산합니다.'}
-        return
-    if choice.get('growth_distribution'):return
-    if len(rows)<2 or any(t.get('scope')!='node' for t in rows):return
-    if len({(t['country'],t['score']) for t in rows})!=1:return
-    ids=[t['node_id'] for t in rows]
-    require(len(ids)==len(set(ids)),'다거점 성장 대상 중복')
+    # 공개 경로에서만 새 계약을 고정한다. 기존 저장 선택지는 변경하지 않는다.
+    choice['total_terms_version']=1
+    if not rows:return
+    if any(t.get('scope')!='node' for t in rows):return
+    require(len({(t['country'],t['score']) for t in rows})==1,'한 사업 성장 총량은 동일 국가·한 분야여야 함')
+    country=rows[0]['country']
+    central=bool(slot and slot.get('kind')=='central' and country=='조선')
+    previous=choice.get('growth_distribution',{})
+    ids=(list(state['countries'][country]['nodes']) if central else
+         previous.get('node_ids') or [t['node_id'] for t in rows])
+    require(len(ids)==len(set(ids)),'수혜거점 중복')
     choice['growth_targets']=[copy.deepcopy(rows[0])]
-    choice['growth_distribution']={'version':2,'method':'equal','coverage':'affected_regions',
-        'node_ids':ids,'basis':'동일 사업의 비용은 한 번 지출하고 성장 총량은 참여거점 수로 나눈다. 기간의 기존 거점 배수는 유지한다.'}
+    choice['growth_distribution']={'version':4,'method':'equal',
+        'coverage':'nationwide' if central or previous.get('coverage')=='nationwide' else 'affected_regions',
+        'node_ids':list(ids),'basis':previous.get('basis') or '사업 성장 보상 총량을 고정 수혜거점에 균등 배분. 비용·기간은 사업 전체값.'}
 
 def require(ok,message):
     if not ok:raise ValueError(message)
@@ -31,10 +30,13 @@ def require(ok,message):
 
 def validate(state,choice,*,publication=False):
     spec=choice.get('growth_distribution')
-    if spec is None:return
+    if spec is None:
+        require(not (choice.get('total_terms_version')==1 and any(t.get('scope')=='node' for t in choice.get('growth_targets',[]))),'신규 지역 성장 보상의 수혜거점 누락')
+        return
     require(isinstance(spec,dict) and set(spec)=={'version','method','coverage','node_ids','basis'},'성장 배분 입력: version/method/coverage/node_ids/basis 필요')
-    require(type(spec['version']) is int and spec['version'] in (1,2,3) and spec['method']=='equal','성장 총량 배분은 version1/2/3·균등 배분만 지원')
+    require(type(spec['version']) is int and spec['version'] in (1,2,3,4) and spec['method']=='equal','성장 총량 배분은 version1/2/3/4·균등 배분만 지원')
     require(spec['coverage'] in ('nationwide','affected_regions') and isinstance(spec['basis'],str) and bool(spec['basis'].strip()),'성장 적용 범위와 배분 근거 필요')
+    if spec['version']==4:require(choice.get('total_terms_version')==1,'신규 수혜거점 배분의 총사업 조건 버전 누락')
     project=choice.get('project_spec',{})
     if spec['version']==1:
         require(choice.get('mode')=='project' and project.get('project_type')=='objective' and project.get('negative_removal_reward_version')==1,'version1 총량 배분은 부정치 해소 장기 목표형만 지원')

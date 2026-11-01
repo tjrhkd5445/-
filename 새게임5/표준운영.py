@@ -1018,10 +1018,12 @@ def compatibility_signature():
 
 
 def participants(choice):
+    if choice.get('total_terms_version')==1:return 1
     return max(1,len({(t['country'],t['node_id']) for t in choice['growth_targets'] if t['scope']=='node'}))
 
 
 def duration_participants(choice):
+    if choice.get('total_terms_version')==1:return 1
     distribution=choice.get('growth_distribution',{})
     return len(distribution['node_ids']) if distribution.get('version')==2 else participants(choice)
 
@@ -1139,7 +1141,10 @@ def apply_growth(s,choice,result_grade,key,changes,deferred):
             for e in existing:e['end']=effect['start']
             s['effects'].append(effect)
             location='중앙' if t['scope']=='central' else s['countries'][t['country']]['nodes'][t['node_id']]['name']
-            changes.append({'label':t['country']+' '+location+' '+t['score']+' 연성장 보정','annual_pp':effect['annual_pp'],'start':effect['start'],'end':effect['end'],'reward_die':die})
+            change={'label':t['country']+' '+location+' '+t['score']+' 연성장 보정','annual_pp':effect['annual_pp'],'start':effect['start'],'end':effect['end'],'reward_die':die}
+            if choice.get('total_terms_version')==1 and choice.get('growth_distribution'):
+                change['growth_pool']={'id':choice['policy_id'],'field':t['score'],'total':str(pool),'count':len(applicable),'nodes':[s['countries'][x['country']]['nodes'][x['node_id']]['name'] for x in applicable]}
+            changes.append(change)
     if targets:
         s['opportunities'].append({'opportunity_id':key,'quarter':s['quarter_index'],'grade':result_grade,'stage':'completion' if choice['mode']=='project' else 'immediate','targets':copy.deepcopy(targets)})
 
