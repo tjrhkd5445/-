@@ -20,6 +20,9 @@ generation_category=importlib.util.module_from_spec(spec_category);spec_category
 spec_relative=importlib.util.spec_from_file_location('relative_display',ROOT/'상대판정.py')
 relative=importlib.util.module_from_spec(spec_relative);spec_relative.loader.exec_module(relative)
 
+spec_workload=importlib.util.spec_from_file_location('scoreboard_workload',ROOT/'시대작업량.py')
+workload=importlib.util.module_from_spec(spec_workload);spec_workload.loader.exec_module(workload)
+
 
 def esc(value):return html.escape(str(value),quote=False).replace('|','&#124;').replace('\n','<br>')
 
@@ -465,14 +468,28 @@ def markdown_table(headers,rows):
     return '| '+' | '.join(headers)+' |\n|'+'---|'*len(headers)+'\n'+'\n'.join('| '+' | '.join(esc(v) for v in row)+' |' for row in rows)+'\n'
 
 
+def era_comparison(state, field, value):
+    if field=='현금':return '—'
+    if field=='공군' or 1836+state['quarter_index']//4>1936:return '기준 미정'
+    companion='재정' if field=='행정' else '행정'
+    reference=workload.reference(state,{'country':'조선','fields':[field,companion]},None)
+    benchmark=g.number(reference['fields'][field]['value'])
+    if benchmark<=0:return '기준 미정'
+    delta=(g.number(value)/benchmark-1)*100
+    percent=g.format_score(abs(delta)).rstrip('0').rstrip('.')
+    if percent=='0':return '동일'
+    return percent+'% '+('높음' if delta>0 else '낮음')
+
+
 def render_scoreboard(s):
     """정산 완료 원장의 저장합계만 사용. 불명인 편제/수치는 미정 유지."""
     q=s['quarter_index'];year,quarter=1836+q//4,q%4+1
     status='진행 중' if s['phase']=='open' else '시작 전' if not s['started'] else '다음 분기 개시 전'
     lines=[f'# 점수표 — {year}년 {quarter}분기 조선',f'\n{q+1}턴 {status}.\n','## 조선 국정표\n']
     nation=s['countries']['조선'];local=s['national_totals']['조선'];central=nation['central']
-    pairs=[['현금',g.format_score(s['cash'])],['왕권',g.format_score(central['왕권'])]]+[[f,g.format_score(local[f])] for f in g.RULE['fields']]+[[f,g.format_score(central[f])] for f in ['외교','육군','해군','공군']]
-    lines.append(markdown_table(['항목','현재'],pairs));lines.append('비상준비금: '+('미정' if s['reserve'] is None else g.format_score(s['reserve']))+'\n')
+    values=[('현금',s['cash']),('왕권',central['왕권'])]+[(f,local[f]) for f in g.RULE['fields']]+[(f,central[f]) for f in ['외교','육군','해군','공군']]
+    pairs=[[f,g.format_score(value),era_comparison(s,f,value)] for f,value in values]
+    lines.append(markdown_table(['항목','현재','시대 기준 대비'],pairs));lines.append('비상준비금: '+('미정' if s['reserve'] is None else g.format_score(s['reserve']))+'\n')
     ref=s['finance_reference'];lines.append(markdown_table(['재정 참고 ('+str(ref['reference'])+')','금액'],[['총징세',g.format_score(ref['gross'])],*([['공공시설 순수익',g.format_score(ref['public_facility_income'])]] if 'public_facility_income' in ref else []),['평시비',g.format_score(ref['upkeep'])],['순수입',g.format_score(ref['net'])]]))
     lines.append('### 거점별 국정점수\n');lines.append(markdown_table(['거점','인구(명)']+list(g.RULE['fields']),[[n['name'],format(n['population'],',') if 'population' in n else '미등록']+[g.format_score(n['scores'][f]) for f in g.RULE['fields']] for n in nation['nodes'].values()]))
     if s.get('population_tracking'):
