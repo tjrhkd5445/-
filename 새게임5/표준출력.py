@@ -112,8 +112,24 @@ def report_results(s):
 def changes_text(record):
     lines=[]
     if 'cash_before' in record:lines.append('현금 '+g.format_score(record['cash_before'])+' → '+g.format_score(record['cash_after']))
+    # 표시값이 같은 조선 9개 지역 보상만 전국 한 줄로 묶는다.
+    nationwide={'한성','경기도','충청도','전라도','경상도','강원도','황해도','평안도','함경도'}
+    groups={}
+    for index,change in enumerate(record['changes']):
+        match=re.fullmatch(r'조선 (.+) (.+) 연성장 보정',change.get('label',''))
+        if match and 'annual_pp' in change:
+            key=(match[2],change['start'],change['end'],g.format_score(change['annual_pp'],change=True))
+            groups.setdefault(key,[]).append((index,match[1]))
+    collapsed={};hidden=set()
+    for (field,start,end,value),rows in groups.items():
+        if len(rows)==len(nationwide) and {node for _,node in rows}==nationwide:
+            collapsed[rows[0][0]]='전국 '+field+' 연성장 보정 '+value+'%p · '+quarter_label(start)+'~'+quarter_label(end-1)+' · 10년'
+            hidden.update(index for index,_ in rows[1:])
     shown_pools=set()
-    for c in record['changes']:
+    for index,c in enumerate(record['changes']):
+        if index in hidden:continue
+        if index in collapsed:
+            lines.append(esc(collapsed[index]));continue
         pool=c.get('growth_pool')
         if pool:
             key=(pool['id'],pool['field'],c['start'],c['end'])
