@@ -124,9 +124,19 @@ class PoliticalEventsTests(unittest.TestCase):
             self.assertNotIn('아직 발견되지 않은 비공개 참여자',body)
             self.assertNotIn('**1.',body)
             if kind=='actual_opposition':
-                self.assertIn('실패 피해',body);self.assertIn('인계 보류 지속',body)
+                self.assertNotIn('**대응 행동:**',body)
+                self.assertNotIn('**실패 피해:**',body)
+                self.assertNotIn('인계 보류 지속',body)
+                self.assertIn('**실제 상대:** 인사 추천을 요구한 대신들',body)
+                self.assertIn('**상대 보정 기준:**',body)
+                opponent=s['event_drafts'][0]['opponent']
+                self.assertEqual(opponent['action'],'담당자 인계를 보류한다.')
+                self.assertEqual(opponent['failure_effect'],'인계 보류 지속')
             record=self.e.publish_event(s,self.completed(s,s['event_drafts'][0]))['events']['political-event']
             self.assertIn('성공 이상',self.e.dependency('표준출력').event_block(s,record))
+            if kind=='actual_opposition':
+                self.assertEqual(record['opponent']['failure_effect'],'인계 보류 지속')
+                self.assertEqual(record['opponent']['action'],'담당자 인계를 보류한다.')
 
 
 if __name__=='__main__':unittest.main()
