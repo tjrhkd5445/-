@@ -201,7 +201,7 @@ def event_block(s,event):
         pooled=c.get('growth_distribution',{}).get('version')==2
         if central_pool:cost='총현금 **'+g.format_score(c['cash_cost'])+'** · 참여거점 **1개** · 성장 총량 ÷ 수혜거점 **'+str(len(c['growth_distribution']['node_ids']))+'개**'
         if pooled:cost='총현금 **'+g.format_score(c['cash_cost'])+'** · 효과 ÷ 참여거점 **'+str(len(c['growth_distribution']['node_ids']))+'개**'
-        if c.get('task_reward') and not c.get('army_action'):
+        if c.get('task_reward') and c.get('growth_targets') and not c.get('army_action'):
             cost+=' · 성장 보상 **'+g.format_score(c['task_reward']['multiplier'])+'배**'
             if c['task_reward']['version']==2:cost+=' (통합 난이도 '+esc(c['task_reward']['difficulty'])+')'
             else:cost+=' (과업 '+g.format_score(c['task_reward']['task_factor'])+' × 범위 '+g.format_score(c['task_reward']['scale_factor'])+')'
