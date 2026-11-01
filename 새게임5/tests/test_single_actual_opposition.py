@@ -15,7 +15,7 @@ def engine():
 class SingleActualOppositionTests(unittest.TestCase):
  def setUp(self):
   self.m=engine();current,event=isolated.published(self.m,single=True)
-  c=event['choices'][0];c['growth_targets']=[]
+  c=event['choices'][0];c['growth_targets']=[];c.pop('growth_distribution',None)
   c['effect_review'].update(primary='dedicated',dedicated_basis='검증용 조사단 설치 경로')
   effect={'kind':'investigation_unit','unit_id':'test-investigation','name':'검증 조사단','mandate':'기록 확인',
           'head_id':event['reporter_id'],'local_investigator_id':event['reporter_id'],'delta':0,'reason':'검증용 조직 설치'}

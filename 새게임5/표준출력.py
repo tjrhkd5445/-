@@ -112,7 +112,16 @@ def report_results(s):
 def changes_text(record):
     lines=[]
     if 'cash_before' in record:lines.append('현금 '+g.format_score(record['cash_before'])+' → '+g.format_score(record['cash_after']))
+    shown_pools=set()
     for c in record['changes']:
+        pool=c.get('growth_pool')
+        if pool:
+            key=(pool['id'],pool['field'],c['start'],c['end'])
+            if key in shown_pools:continue
+            shown_pools.add(key)
+            lines.append(esc('성장 보상: '+pool['field']+' 연성장 보정 총량 '+g.format_score(pool['total'],change=True)+'%p ÷ 수혜거점 '+str(pool['count'])+'개 = 거점당 '+g.format_score(c['annual_pp'],change=True)+'%p · '+quarter_label(c['start'])+'~'+quarter_label(c['end']-1)+' · 10년'))
+            lines.append(esc('수혜거점: '+' · '.join(pool['nodes'])))
+            continue
         if c['label']=='최초 외교태도 확정':line=c['country']+' 최초 대조선태도 '+str(c['value'])+' 확정'
         elif c['label'] in ('외교 협력 성립','외교 협력 약속','외교 협력 미성립'):line=c['country']+' '+c['name']+' · '+c['label']
         elif c['label']=='외교 통보 집행':
@@ -167,7 +176,7 @@ def compact_effects(s,c):
     if c.get('growth_distribution'):
         distribution=c['growth_distribution'];base=c['growth_targets'][0]
         area='전국' if distribution['coverage']=='nationwide' else '적용 지역'
-        if distribution['version'] in (2,3) and not c.get('project_spec',{}).get('negative_removal_reward_version'):
+        if distribution['version'] in (2,3,4) and not c.get('project_spec',{}).get('negative_removal_reward_version'):
             facility=c.get('project_spec',{}).get('facility_capacity')
             suffix=(' 준공 시설 역량은 사업 전체 +'+str(facility['modifier'])+'로 한 번 등록.') if facility else ''
             return base['country']+' '+area+' '+base['score']+' 성장 보상 총량을 '+str(len(distribution['node_ids']))+'개 지역에 균등 배분.'+suffix
@@ -199,19 +208,25 @@ def event_block(s,event):
         pooled=c.get('growth_distribution',{}).get('version')==2
         if central_pool:cost='총현금 **'+g.format_score(c['cash_cost'])+'** · 참여거점 **1개** · 성장 총량 ÷ 수혜거점 **'+str(len(c['growth_distribution']['node_ids']))+'개**'
         if pooled:cost='총현금 **'+g.format_score(c['cash_cost'])+'** · 효과 ÷ 참여거점 **'+str(len(c['growth_distribution']['node_ids']))+'개**'
-        if c.get('task_reward') and not c.get('army_action'):
+        total_terms=c.get('total_terms_version')==1
+        if total_terms:
+            cost=('총사업비' if c['mode']=='project' else '총비용')+' **'+g.format_score(c['project_spec']['cash']['base'] if c['mode']=='project' else c['cash_cost'])+'**'
+            if c['mode']=='immediate':cost+=' · 시행 시점 **이번 턴**'
+        if c.get('task_reward') and c.get('growth_targets') and not c.get('army_action'):
             cost+=' · 성장 보상 **'+g.format_score(c['task_reward']['multiplier'])+'배**'
             if c['task_reward']['version']==2:cost+=' (통합 난이도 '+esc(c['task_reward']['difficulty'])+')'
             else:cost+=' (과업 '+g.format_score(c['task_reward']['task_factor'])+' × 범위 '+g.format_score(c['task_reward']['scale_factor'])+')'
         if c['mode']=='project':
             spec=c['project_spec']
             preview=c.get('workload_duration',{}).get('converted',spec['duration'])
-            cost+=' · 기간 **'+str(preview['base'])+'분기**'+(' (확정)' if c.get('army_action') else ' × 1개 참여거점' if central_pool else ' × '+(str(len(c['growth_distribution']['node_ids']))+'개 거점' if pooled else '참여거점수'))
+            cost+=(' · 총기간 **' if total_terms else ' · 기간 **')+str(preview['base'])+'분기**'+('' if total_terms else (' (확정)' if c.get('army_action') else ' × 1개 참여거점' if central_pool else ' × '+(str(len(c['growth_distribution']['node_ids']))+'개 거점' if pooled else '참여거점수')))
             if c.get('workload_duration') and not c.get('army_action'):
                 cost+=' · 예상 범위 '+str(preview['min'])+'~'+str(preview['max'])+'분기 · 착수 직전 확정'
             if event.get('relative_rule'):
                 cost+=' · 완료 '+('난이도 **'+esc(spec['completion_level']) if relative.is_integrated(event) else '요구 수준 **'+str(spec['completion_requirement']))+'** · 착수 전문 역량 고정'
             else:cost+=' · 완료: D20+착수 때 적용한 역량 합계 / 완료 DC **'+str(spec['completion_dc'])+'**'
+        if total_terms and c.get('growth_distribution'):
+            cost+='<br>**성장 배분:** 보상 총량 ÷ 수혜거점 **'+str(len(c['growth_distribution']['node_ids']))+'개**'
         if c['mode']=='project' and c['project_spec'].get('project_type')=='objective':
             cost+=' · 완료 실패/대실패/초실패는 1/2/3분기 보완 후 자동 완료·추가 비용/판정 없음'
         income=c.get('project_spec',{}).get('public_facility')
