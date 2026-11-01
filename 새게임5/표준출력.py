@@ -420,7 +420,7 @@ def render_report(s):
     periodic=[]
     for r in (s['settlements'] if show_turn_start else []):
         if r['quarter']!=q:continue
-        if r['kind']=='finance':content=fill('periodic',speech='올해 세입과 평시 운영비를 정산했습니다.',changes='총징세 '+g.format_score(r['gross'])+' · 공공시설 순수익 '+g.format_score(r.get('public_facility_income',0))+' · 운영비 '+g.format_score(r['upkeep'])+' · 현금 '+g.format_score(r['before'])+' → '+g.format_score(r['after']))
+        if r['kind']=='finance':content=fill('periodic',speech='올해 세입과 평시 운영비를 정산했습니다.',changes='총징세 '+g.format_score(r['gross'])+(' · 관세 순수입 '+g.format_score(r['customs_income']) if 'customs_income' in r else '')+' · 공공시설 순수익 '+g.format_score(r.get('public_facility_income',0))+' · 운영비 '+g.format_score(r['upkeep'])+' · 현금 '+g.format_score(r['before'])+' → '+g.format_score(r['after']))
         else:
             content='“직전 연도의 조선과 외국 국정 점수 정기정산을 마쳤사옵니다.”'
         periodic.append(fill('row',reporter='정기정산',content=content))
@@ -519,7 +519,7 @@ def render_scoreboard(s):
     values=[('현금',s['cash']),('왕권',central['왕권'])]+[(f,local[f]) for f in g.RULE['fields']]+[(f,central[f]) for f in ['외교','육군','해군','공군']]
     pairs=[[f,g.format_score(value),era_comparison(s,f,value)] for f,value in values]
     lines.append(markdown_table(['항목','현재','시대 기준 대비'],pairs));lines.append('비상준비금: '+('미정' if s['reserve'] is None else g.format_score(s['reserve']))+'\n')
-    ref=s['finance_reference'];lines.append(markdown_table(['재정 참고 ('+str(ref['reference'])+')','금액'],[['총징세',g.format_score(ref['gross'])],*([['공공시설 순수익',g.format_score(ref['public_facility_income'])]] if 'public_facility_income' in ref else []),['평시비',g.format_score(ref['upkeep'])],['순수입',g.format_score(ref['net'])]]))
+    ref=s['finance_reference'];lines.append(markdown_table(['재정 참고 ('+str(ref['reference'])+')','금액'],[['총징세',g.format_score(ref['gross'])],*([['관세 순수입',g.format_score(ref['customs_income'])]] if 'customs_income' in ref else []),*([['공공시설 순수익',g.format_score(ref['public_facility_income'])]] if 'public_facility_income' in ref else []),['평시비',g.format_score(ref['upkeep'])],['순수입',g.format_score(ref['net'])]]))
     lines.append('### 거점별 국정점수\n');lines.append(markdown_table(['거점','인구(명)']+list(g.RULE['fields']),[[n['name'],format(n['population'],',') if 'population' in n else '미등록']+[g.format_score(n['scores'][f]) for f in g.RULE['fields']] for n in nation['nodes'].values()]))
     if s.get('population_tracking'):
         lines.append('조선 총인구: **'+format(sum(n['population'] for n in nation['nodes'].values()),',')+'명**. 1837년 자료 기반 게임용 추정값이며, 인구 성장·징세·복무 상한은 승인 기본식과 유효한 정책을 적용.\n')

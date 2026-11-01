@@ -134,6 +134,7 @@ def valid_state(s):
     dependency('육군훈련').validate_state(s)
     require(type(s['quarter_index']) is int and s['quarter_index']>=0,'분기 오류')
     FINANCE.FACILITY.validate_registry(s.get('public_facilities',{}))
+    dependency('교역시설재정').validate(s)
     require(s['phase'] in ('ready','open'),'단계 오류')
     floor=num(s.get('authorized_cash_floor',0))
     require(floor<=0 and num(s['cash'])>=floor,'승인된 음수현금 한도 초과')
@@ -380,13 +381,15 @@ def begin_quarter(state):
             cost=FINANCE.annual_upkeep(s['army']['personnel'],s['ships'],totals(s['countries']['조선'])['행정'],civil_multiplier=fiscal.get('civil_multiplier',1),army_grades=dependency('육군훈련').totals(s['army']) if s['army'].get('training_version') else None)
             cost+=dependency('군사자산').aircraft_upkeep(s)
             facility=FINANCE.public_facility_settlement(s.get('public_facilities',{}),q)
-            facility_income=facility['total'];net=gross+facility_income-cost
+            expanded=dependency('교역시설재정').settle(s,q,facility)
+            facility=expanded['facility'];customs_income=expanded['customs_income']
+            facility_income=facility['total'];net=gross+customs_income+facility_income-cost
             before=num(s['cash']);after=before+net
             require(after>=0,'평시비 현금 부족·정책결정 필요·자동차입 없음')
             s['cash']=after;s['settled'].append(key)
             update_economy(s, net)
-            s['finance_reference']={'gross':gross,'public_facility_income':facility_income,'upkeep':cost,'net':net,'reference':str(year)+'Q2'}
-            s['settlements'].append({'id':key,'quarter':q,'kind':'finance','gross':gross,'public_facility_income':facility_income,'facility_settlement':facility,'upkeep':cost,'before':before,'after':after})
+            s['finance_reference']={'gross':gross,'public_facility_income':facility_income,'customs_income':customs_income,'upkeep':cost,'net':net,'reference':str(year)+'Q2'}
+            s['settlements'].append({'id':key,'quarter':q,'kind':'finance','gross':gross,'public_facility_income':facility_income,'facility_settlement':facility,'customs_income':customs_income,'customs_settlement':expanded.get('customs_quarters',[]),'upkeep':cost,'before':before,'after':after})
         s.pop('report_result_ids',None)
         s['phase']='open';s['started']=True;s['royal_used']=False
         dependency('육군훈련').begin(s,SimpleNamespace(**globals()))
@@ -667,6 +670,9 @@ def validate_choice(s,c,event):
             require('winner' not in c['execution_by_grade'].values(),'비대항은 상대안 집행 없음')
         else:require(all(c['execution_by_grade'][g]=='winner' for g in GRADES[:3]),'대항 패배는 1번 안 집행')
     else:require('winner' not in c['execution_by_grade'].values(),'실제대항은 국내 상대안 자동 채택 없음')
+    income=c.get('project_spec',{}).get('public_facility')
+    if income and s.get('trade_facility_finance'):
+        dependency('교역시설재정').facility_baseline(s,{'name':income['name'],'net_yield_rate':income.get('net_yield_rate',FINANCE.FACILITY.RULE['default_net_yield_rate'])},income.get('usage_basis'))
     dependency('성장보상배분').validate(s,c,publication=True)
     checked=LINKS.validate_growth_targets(event['field_ids'],c['growth_targets'],aviation_introduced=s['aviation_introduced'])
     for t in checked:target(s,t)
@@ -1434,7 +1440,10 @@ def register_public_facility(s,project):
     existing=registry.get(entry['facility_id'])
     require(existing is None or existing['source_project_id']==project['id'],'공공시설ID 중복 등록')
     require(not any(f['source_project_id']==project['id'] and ident!=entry['facility_id'] for ident,f in registry.items()),'동일 사업 수입 중복 등록')
-    if existing is None:registry[entry['facility_id']]=entry
+    if existing is None:
+        if s.get('trade_facility_finance'):
+            dependency('교역시설재정').facility_baseline(s,entry,project['choice']['project_spec']['public_facility'].get('usage_basis'))
+        registry[entry['facility_id']]=entry
     FINANCE.FACILITY.validate_registry(registry)
 
 
@@ -1622,6 +1631,7 @@ def close_quarter(state):
                         ctx.prec=40;delta=num(value)*rate/4
                     entry['delta']=num(entry['delta'])+delta;entry['quarters'].append(q)
                     s['growth_audit'].append({'year':year,'quarter':q,'country':country,'node_id':ident,'field':field,'opening_score':value,'annual_rate':rate,'accrued':delta})
+        dependency('교역시설재정').accrue(s)
         accrue_central(s,q,year)
         dependency('인구계산').accrue(s)
         SPECIAL.finish_quarter(s)
@@ -1673,13 +1683,13 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','finalize-output','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','draft-capacity-review','check-capacity-review','batch-stage','draft-event','check-event-draft','generate-outcomes','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields','update-political-issue','activate-army-training','army-deployment'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','finalize-output','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','draft-capacity-review','check-capacity-review','batch-stage','draft-event','check-event-draft','generate-outcomes','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields','update-political-issue','activate-army-training','army-deployment','activate-trade-finance'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int);parser.add_argument('--country',default='조선')
     parser.add_argument('--defer-output',action='store_true',help='원장 저장·검수는 유지하고 출력 파일 갱신만 작업 끝으로 미룸')
     args=parser.parse_args();p=safe_path(args.state)
     deferred_commands={'init','begin','plan','publish','resolve','complete','close','request-modifier','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','batch-stage','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields'}
-    deferred_commands.update(('update-political-issue','activate-army-training','army-deployment'))
+    deferred_commands.update(('update-political-issue','activate-army-training','army-deployment','activate-trade-finance'))
     require(not args.defer_output or args.command in deferred_commands,'--defer-output은 원장 변경 명령에서만 사용 가능')
     if args.command=='backup-verify':
         # Git 백업 확인은 원장/출력 조회·원장 잠금 없이 수행한다.
@@ -1695,6 +1705,7 @@ def main():
         if args.command=='init':
             require(not p.exists(),'기존 원장 초기화 금지');state=fresh_state()
             state=dependency('인물분야').activate(state,{'player_text':'확정된43명·43분야 시작 설정 적용'},SimpleNamespace(**globals()))
+            state=atomic(state,'activate-trade-finance',lambda s:dependency('교역시설재정').activate(s,{'player_text':'신규 게임 관세·시설 이용량 재정 기본 적용'}))
             save_state(p,state)
         else:
             state=read_state(p);before=state['revision']
@@ -1769,6 +1780,7 @@ def main():
             elif args.command=='authorize-project-overdraft':state=authorize_project_overdraft(state,payload)
             elif args.command=='prepare-free-action':state=prepare_free_action(state,payload)
             elif args.command=='activate-army-training':state=atomic(state,'activate-army-training',lambda s:dependency('육군훈련').activate(s))
+            elif args.command=='activate-trade-finance':state=atomic(state,args.command,lambda s:dependency('교역시설재정').activate(s,payload))
             elif args.command=='army-deployment':state=atomic(state,'army-deployment',lambda s:dependency('육군훈련').deployment(s,payload))
             elif args.command=='update-political-issue':state=dependency('정치사건').update_issue(state,payload,SimpleNamespace(**globals()))
             elif args.command=='defer-free-action':state=defer_free_action(state,payload)
