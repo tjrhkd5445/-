@@ -85,9 +85,15 @@ def on_completion(state,project,grade,changes,engine):
     if frozen is None:return
     if project.get('status')=='delayed' and project['choice']['project_spec'].get('project_type')=='objective':return
     promise=state['diplomacy_registry'].get('promises',{}).get(project['id'])
-    require(promise is not None and promise['status']=='promised' and promise['spec']==frozen,'장기 협력 약속 불일치/중복 완료')
+    followup=state.get('diplomacy_completion_followups',{}).get(project['id'])
+    remediation=bool(followup and followup.get('allow_remediation') is True and project.get('status')=='completed' and promise and promise['status']=='failed')
+    require(promise is not None and (promise['status']=='promised' or remediation) and promise['spec']==frozen,'장기 협력 약속 불일치/중복 완료')
     if grade in engine.SUCCESS:
         form(state,frozen,changes,project['id'],engine);promise['status']='formed'
+        if followup and followup.get('status')=='pending':
+            require(followup['country']==frozen['country'],'후속 태도 상대국 불일치')
+            register_initial_attitude(state,{'country':followup['country'],'value':followup['value'],'reason':followup['reason']},changes,engine)
+            followup['status']='applied';followup['applied_quarter']=state['quarter_index']
     else:
         promise['status']='failed';changes.append({'label':'외교 협력 미성립','country':frozen['country'],'name':frozen['record']['name']})
     promise['completion_grade']=grade;promise['completion_quarter']=state['quarter_index']

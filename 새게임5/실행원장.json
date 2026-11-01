@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 641,
+  "revision": 650,
   "quarter_index": 21,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "126.1212060120",
         "외교": "168.942640567812500000",
         "공군": "0",
-        "왕권": "206.7790913587458100551727428993785460932"
+        "왕권": "210.9146731859207262562761977573661170151"
       }
     },
     "일본": {
@@ -1298,7 +1298,7 @@
       }
     }
   },
-  "cash": "12.38701849430591427765426054142267578959",
+  "cash": "6.38701849430591427765426054142267578959",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -1316,7 +1316,8 @@
   },
   "attitudes": {
     "일본": 55,
-    "청나라": 65
+    "청나라": 65,
+    "영국": 60
   },
   "factions": {
     "왕권파": "53",
@@ -5717,6 +5718,491 @@
         "net_basis": "유지·보수비와 징수비를 차감한 순수익·공공시설 기본 순수익률 연5%",
         "no_double_counting": "건설 규모 총6 유지·출자금6을 건설비에 다시 더하지 않음·출자자 몫을 국고 수입에 포함하거나 별도 국고 비용으로 중복 정산하지 않음",
         "player_text": "좋아. 그럼 ai야 이내용대로 현금 6회복하고 공공시설비 추가해줘."
+      }
+    },
+    "military-service-burden-equalization:project": {
+      "id": "military-service-burden-equalization:project",
+      "source_event": "military-service-burden-equalization",
+      "title": "군적·납부 대조와 독립 감사에 따른 군역 부담 시정",
+      "choice": {
+        "number": 1,
+        "policy_id": "military-service-burden-equalization-1",
+        "proposer_id": "person-07-war-minister-8",
+        "title": "군적·납부 대조와 독립 감사에 따른 군역 부담 시정",
+        "speech": "전하, 군부는 실제 병력과 필수 경비를 밝히고 내무부는 군적과 면역 근거를 대조하겠사옵니다. 감사원은 원장부와 실제 납부를 독립하여 살피고, 담당 관청이 잘못을 고치면 다시 확인하겠사옵니다. 진술한 백성을 보호하고 관원의 소명도 듣되, 남의 몫을 다른 집에 떠넘겨 시정한 것으로 삼지 않겠사옵니다. 필요한 임시 보급은 재원과 한도를 심사하여 재가를 청하고, 군영별 경비는 대신들이 함께 심의한 뒤 재가에 따라 바꾸겠사옵니다. 적법한 면역은 유지하며 새 부담은 따로 논하겠사옵니다.",
+        "expected_effect": "장기 완료 시 군역 부담의 불균등 부정치(-1) 제거. 완료 추가 성과의 성장 대상은 중앙 육군 한 분야이며 병력·징세·면역층 부담을 자동 변경하지 않는다.",
+        "mode": "project",
+        "cost_profile": "통합사업",
+        "cash_cost": "4.00",
+        "reward_kind": "유료즉시",
+        "extra_burden": 1,
+        "burden_reason": "군적·납부·군영 경비를 중앙 공통 기준으로 대조·시정하는 단일 제도 정비 사업이다. 지방은 기존 관청으로 집행하며 신규 시설·조직을 지역별로 설치하지 않는다. 사업비는 조사·대조·통지·재감사 업무 비용이며 향후 임시 보급액은 포함하거나 자동 승인하지 않는다.",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "육군",
+            "행정"
+          ],
+          "policy_id": "military-service-burden-equalization-1",
+          "capacity_reviews": [
+            {
+              "field_id": 102,
+              "request_id": "military-service-burden-equalization-capacity-102",
+              "applies": true,
+              "reason": "군적·면역 근거의 정정과 지방 관청의 시정 집행·재감사 인계를 담당한다. 통계 자료 대조와 구별되는 행정 집행 기여다."
+            },
+            {
+              "field_id": 111,
+              "request_id": "military-service-burden-equalization-capacity-111",
+              "applies": true,
+              "reason": "군적·실제 복무·납부·군영 수령 자료의 누락·중복과 불일치를 대조하는 핵심 과업을 수행한다."
+            },
+            {
+              "field_id": 118,
+              "request_id": "military-service-burden-equalization-capacity-118",
+              "applies": false,
+              "reason": "현재 합의안은 독립 진술·소명 청취이며 주민들 사이의 부담·이해·일정을 협의하여 조정하는 구체 행동은 없다. 소명 청취만으로 협의 기여를 중복 인정하지 않는다."
+            },
+            {
+              "field_id": 140,
+              "request_id": "military-service-burden-equalization-capacity-140",
+              "applies": false,
+              "reason": "이번 안에는 구휼 대상 선정·지원 연계·돌봄 등 사회보장 행동이 없다. 과중 부과의 시정은 군역·행정 과업이며 이를 별도 구휼 기여로 중복 인정하지 않는다."
+            }
+          ]
+        },
+        "requirement": {
+          "difficulty": "다소어려움",
+          "reason": "전국 군적·면역·실제 납부와 군영 경비를 복수 부처가 대조·시정해야 한다. 감사 접근·집행 책임·소명·재원 심의는 합의됐으나 현장 검증과 부담 전가 시정은 남아 있다. 신분별 면역 전면 개편은 제외한다."
+        },
+        "component_spec": {
+          "field_id": 108,
+          "success_name": "군역 부담 대조·시정 실무 정착",
+          "failure_name": "군역 부담 대조·시정 혼선"
+        },
+        "growth_targets": [
+          {
+            "country": "조선",
+            "scope": "central",
+            "node_id": null,
+            "score": "육군",
+            "reason": "군역 편성과 군영 군수 경비의 신뢰성·지속성을 정비하는 국방정책의 직접 성과"
+          }
+        ],
+        "outcome_profile": {
+          "version": 1,
+          "type": "negative_removal",
+          "target": "joseon1836-modifier-12"
+        },
+        "effects_by_grade": {
+          "초실패": [],
+          "대실패": [],
+          "실패": [],
+          "성공": [],
+          "대성공": [],
+          "초성공": []
+        },
+        "execution_by_grade": {
+          "초실패": "none",
+          "대실패": "none",
+          "실패": "none",
+          "성공": "choice",
+          "대성공": "choice",
+          "초성공": "choice"
+        },
+        "effect_review": {
+          "primary": "negative_removal",
+          "direct_result": "군역 부담의 불균등 시정",
+          "reason": "현행 군역 의무의 누락·허위 면역·과중·중복 부과를 시정하고 장부·복무·납부 대조와 독립 재감사로 부담 전가를 막는다. 적법한 면역 폐지와 면역층 신규 부담은 포함하지 않는다.",
+          "nonduplication": "기존 인사·정보·문중 특혜 사업과 별개인 군역 부과·납부·복무 시정이다. 착수 시 제거·현금·파벌 보상과 신규 면역층 부담을 추가하지 않는다.",
+          "version": 1
+        },
+        "response": {
+          "action": "현행 군역 의무의 누락·허위 면역·과중·중복 부과를 시정하고 장부·복무·납부 대조와 독립 재감사로 부담 전가를 막는다. 적법한 면역 폐지와 면역층 신규 부담은 포함하지 않는다.",
+          "burden": "기존 관청의 조사·대조·소명·독립 감사·시정과 재감사, 경비 재심의에 시간과 업무비가 든다.",
+          "observable_result": "누락 의무와 부당·중복 부담을 시정하고 군영별 경비를 재가된 기준으로 조정한다."
+        },
+        "project_spec": {
+          "project_type": "objective",
+          "cash": {
+            "min": "3.00",
+            "base": "4.00",
+            "max": "6.00"
+          },
+          "duration": {
+            "min": 3,
+            "base": 4,
+            "max": 6
+          },
+          "completion_dc": 13,
+          "completion_level": "다소어려움",
+          "completion_reason": "현행 면역을 유지하면서 누락·과중 부과의 실제 시정과 재감사를 전국에 정착시키는 과업이다. 군영별 재원·지급 기준을 함께 맞춰야 한다.",
+          "completion_field_ids": [
+            108
+          ],
+          "completion_effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [
+              {
+                "kind": "retire_negative_modifier",
+                "modifier_id": "joseon1836-modifier-12",
+                "delta": 0,
+                "reason": "현행 군역 의무의 누락·허위 면역·과중·중복 부과를 시정하고 장부·복무·납부 대조와 독립 재감사로 부담 전가를 막는다. 적법한 면역 폐지와 면역층 신규 부담은 포함하지 않는다."
+              }
+            ],
+            "대성공": [
+              {
+                "kind": "retire_negative_modifier",
+                "modifier_id": "joseon1836-modifier-12",
+                "delta": 0,
+                "reason": "현행 군역 의무의 누락·허위 면역·과중·중복 부과를 시정하고 장부·복무·납부 대조와 독립 재감사로 부담 전가를 막는다. 적법한 면역 폐지와 면역층 신규 부담은 포함하지 않는다."
+              }
+            ],
+            "초성공": [
+              {
+                "kind": "retire_negative_modifier",
+                "modifier_id": "joseon1836-modifier-12",
+                "delta": 0,
+                "reason": "현행 군역 의무의 누락·허위 면역·과중·중복 부과를 시정하고 장부·복무·납부 대조와 독립 재감사로 부담 전가를 막는다. 적법한 면역 폐지와 면역층 신규 부담은 포함하지 않는다."
+              }
+            ]
+          },
+          "result_speech": {
+            "초실패": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다.",
+            "대실패": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다.",
+            "실패": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다.",
+            "성공": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다.",
+            "대성공": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다.",
+            "초성공": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다."
+          },
+          "negative_removal_reward_version": 1,
+          "completion_requirement": 0.4054651081081644
+        },
+        "integration": {
+          "representative_player_text": "정유진 군부대신",
+          "roles": {
+            "정유진": "대표·병력과 필수 경비 보고",
+            "민서하": "군적 대조·시정 집행",
+            "최은재": "독립 감사·소명·재감사",
+            "한도연": "부처 조정·재가 상신",
+            "서윤경": "임시 지급 재원·한도와 최종 경비 심의"
+          },
+          "excluded_scope": "적법한 신분별 면역 폐지·면역층 신규 부과·신분제 개편은 다음 분기 별도 논의"
+        },
+        "outcome_profile_version": 1,
+        "effect_selection_version": 1,
+        "economy_multiplier": "1.00",
+        "base_cash_cost": 4,
+        "task_reward": {
+          "version": 2,
+          "difficulty": "다소어려움",
+          "multiplier": "1.15"
+        },
+        "workload_reference": {
+          "version": "era-workload-v1",
+          "quarter": 21,
+          "node_id": null,
+          "fields": {
+            "육군": {
+              "initial": "180",
+              "trend_field": "육군",
+              "growth_multiplier": "5.22727272727272727272727272727272727273",
+              "value": "196.3278682441992311190959150687352883675"
+            },
+            "행정": {
+              "initial": "390",
+              "trend_field": "행정",
+              "growth_multiplier": "3.919246031746031746031746031746031746032",
+              "value": "418.9939380632383769897952604728815311030"
+            }
+          },
+          "base": "286.8103670845906456401488642978842109583"
+        },
+        "workload_duration": {
+          "version": "era-workload-v1",
+          "phase": "start",
+          "fixed_quarter": 21,
+          "reference": "286.8103670845906456401488642978842109583",
+          "current_base": "283.7967647981196848414927775070218114636",
+          "ratio": "1.010618874702869507939246886033691597779",
+          "original": {
+            "min": 3,
+            "base": 4,
+            "max": 6
+          },
+          "converted": {
+            "min": 4,
+            "base": 5,
+            "max": 7
+          }
+        },
+        "disclosure": {
+          "participant_count": 1,
+          "rows": [
+            {
+              "grade": "초실패",
+              "growth": [
+                "조선 중앙 육군 −0.86~−0.60%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "대실패",
+              "growth": [
+                "조선 중앙 육군 −0.86~−0.60%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "실패",
+              "growth": [
+                "조선 중앙 육군 0.00%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "성공",
+              "growth": [
+                "조선 중앙 육군 0.00%p"
+              ],
+              "direct": [
+                "부정 역량 구성 해소: joseon1836-modifier-12 (성공 이상에만 제거·과거 판정 유지; 현행 군역 의무의 누락·허위 면역·과중·중복 부과를 시정하고 장부·복무·납부 대조와 독립 재감사로 부담 전가를 막는다. 적법한 면역 폐지와 면역층 신규 부담은 포함하지 않는다.)"
+              ],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "4.00",
+              "duration": 5
+            },
+            {
+              "grade": "대성공",
+              "growth": [
+                "조선 중앙 육군 +0.60~+0.86%p"
+              ],
+              "direct": [
+                "부정 역량 구성 해소: joseon1836-modifier-12 (성공 이상에만 제거·과거 판정 유지; 현행 군역 의무의 누락·허위 면역·과중·중복 부과를 시정하고 장부·복무·납부 대조와 독립 재감사로 부담 전가를 막는다. 적법한 면역 폐지와 면역층 신규 부담은 포함하지 않는다.)"
+              ],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "4.00",
+              "duration": 4
+            },
+            {
+              "grade": "초성공",
+              "growth": [
+                "조선 중앙 육군 +0.60~+0.86%p"
+              ],
+              "direct": [
+                "부정 역량 구성 해소: joseon1836-modifier-12 (성공 이상에만 제거·과거 판정 유지; 현행 군역 의무의 누락·허위 면역·과중·중복 부과를 시정하고 장부·복무·납부 대조와 독립 재감사로 부담 전가를 막는다. 적법한 면역 폐지와 면역층 신규 부담은 포함하지 않는다.)"
+              ],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "3.00",
+              "duration": 4
+            }
+          ],
+          "burden_reason": "군적·납부·군영 경비를 중앙 공통 기준으로 대조·시정하는 단일 제도 정비 사업이다. 지방은 기존 관청으로 집행하며 신규 시설·조직을 지역별로 설치하지 않는다. 사업비는 조사·대조·통지·재감사 업무 비용이며 향후 임시 보급액은 포함하거나 자동 승인하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+          "targets": [
+            "조선 중앙 육군 (군역 편성과 군영 군수 경비의 신뢰성·지속성을 정비하는 국방정책의 직접 성과)"
+          ]
+        },
+        "requirement_value": 0.8472978603872037,
+        "relative_power": {
+          "base": 283.7967647981197,
+          "national_scores": {
+            "육군": 191.7689120431875,
+            "행정": 419.98780121222694
+          },
+          "expert": 2.0,
+          "political": 2.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -0.1718390296419673,
+          "development_log2": -0.015239029641967328,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "육군",
+              "행정"
+            ],
+            "initial_scores": {
+              "육군": 180.0,
+              "행정": 390.0
+            },
+            "initial_national_scores": {
+              "육군": 180.0,
+              "행정": 390.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "relative_forecast": {
+          "version": "integrated-v2",
+          "advantage": -0.525636890029171,
+          "distribution_kind": "nonopposed",
+          "ours": {
+            "base": 283.7967647981197,
+            "national_scores": {
+              "육군": 191.7689120431875,
+              "행정": 419.98780121222694
+            },
+            "expert": 2.0,
+            "political": 2.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": -0.1718390296419673,
+            "development_log2": -0.015239029641967328,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "육군",
+                "행정"
+              ],
+              "initial_scores": {
+                "육군": 180.0,
+                "행정": 390.0
+              },
+              "initial_national_scores": {
+                "육군": 180.0,
+                "행정": 390.0
+              },
+              "national_bonus": 6,
+              "log2_relative": 0.0
+            }
+          },
+          "opponent": null,
+          "requirement": 0.8472978603872037,
+          "probabilities": {
+            "초실패": 0,
+            "대실패": 0.3284649122209545,
+            "실패": 0.3,
+            "성공": 0.37153508777904554,
+            "대성공": 0,
+            "초성공": 0
+          }
+        },
+        "reward_duration": 3
+      },
+      "reporter_id": "person-07-war-minister-8",
+      "started": 21,
+      "due": 25,
+      "status": "active",
+      "paid": "4.00",
+      "duration": 4,
+      "completion_dc": 13,
+      "completion_bonus": {
+        "parts": {
+          "국방정책 역량": -1,
+          "내무행정 역량": 2,
+          "통계·정책평가 역량": 1
+        },
+        "excluded": [],
+        "total": 2,
+        "source_field_id": 108,
+        "applied_capacity_field_ids": [
+          102,
+          108,
+          111
+        ],
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "rule": "start-capacities"
+      },
+      "start_grade": "대성공",
+      "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+      "relative_rule": {
+        "version": "integrated-v2",
+        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+        "draw_sides": 9007199254740992,
+        "national_floor": 1,
+        "anchor_quarter": 0,
+        "national_reference": 7,
+        "support_reference": 3,
+        "support_knee": 5,
+        "coefficients": {
+          "initial_national": 0.5638,
+          "relative_development": 1.0,
+          "expert": 0.4406,
+          "support": 0.474,
+          "royal": 0.4345,
+          "budget": 0.553,
+          "nonopposed_intercept": 0.4935,
+          "opposed_contrast": 0.6958,
+          "opposed_difficulty": 0.7268,
+          "opposed_tie": 0.20067069546215124,
+          "roleplay": 0.5077,
+          "completion_expert": 0.2,
+          "agreed_start_royal": 0.2
+        },
+        "difficulty": {
+          "매우쉬움": {
+            "nonopposed": -1.3862943611198906,
+            "opposed": -0.7,
+            "completion": -0.8472978603872037,
+            "reward": "0.60"
+          },
+          "쉬움": {
+            "nonopposed": -0.4054651081081644,
+            "opposed": -0.35,
+            "completion": -0.4054651081081644,
+            "reward": "0.80"
+          },
+          "보통": {
+            "nonopposed": 0.4054651081081644,
+            "opposed": 0,
+            "completion": 0,
+            "reward": "1.00"
+          },
+          "다소어려움": {
+            "nonopposed": 0.8472978603872037,
+            "opposed": 0.35,
+            "completion": 0.4054651081081644,
+            "reward": "1.15"
+          },
+          "어려움": {
+            "nonopposed": 1.3862943611198906,
+            "opposed": 0.7,
+            "completion": 0.8472978603872037,
+            "reward": "1.30"
+          },
+          "매우어려움": {
+            "nonopposed": 2.1972245773362196,
+            "opposed": 1.05,
+            "completion": 1.3862943611198906,
+            "reward": "1.50"
+          },
+          "극한": {
+            "nonopposed": 2.9444389791664403,
+            "opposed": 1.4,
+            "completion": 2.1972245773362196,
+            "reward": "1.75"
+          }
+        },
+        "calibration": {
+          "historical_cases": 63,
+          "success_mae_pp": 2.77581,
+          "success_max_error_pp": 5.20336,
+          "held_out": false
+        },
+        "completion_conditions": false
       }
     }
   },
@@ -11029,6 +11515,788 @@
         }
       },
       "disclosure_hash": "a30b12445a455b068957178ad63e3b30456baa24fe55009b6d1602918ddb3281"
+    },
+    "military-service-burden-equalization": {
+      "id": "military-service-burden-equalization",
+      "slot_id": "q21-special-military-service-burden-equalization",
+      "field_ids": [
+        108,
+        102,
+        118
+      ],
+      "reporter_id": "person-07-war-minister-8",
+      "type": "policy_competition",
+      "title": "자유행동 · 군역 부담의 불균등 해소 논의",
+      "speech": "전하, 군역의 이름은 같아도 고을과 집의 형편에 따라 실제로 지는 수고가 다르고, 몸으로 맡는 일과 대신 마련하는 몫이 서로 맞지 않는 사정부터 살펴야 하옵니다. 군영의 필요한 인원과 백성의 생업을 함께 지키려면 누가 어느 근거로 역을 맡고 면하며, 대역의 부담은 누구에게 돌아가는지 밝혀야 하옵니다. 다만 장부에 이름이 있다는 까닭만으로 실제 복무까지 인정하거나, 면역을 받은 이를 모두 잘못된 자로 단정해서는 아니 되옵니다. 기존 군역 장부와 군영의 복무 내역, 고을의 징발과 백성의 소명을 함께 살펴 차이를 확인하고, 생업과 방비를 해치지 않으면서 부담을 고르게 나눌 방도를 의논하고자 하옵니다. 무엇을 조사하고 어떤 범위부터 고칠지 전하의 뜻을 청하옵니다.",
+      "type_reason": "사용자 요청에 따른 군역 부담 불균등의 원인 확인과 제도 개선 논의다. 실제 집행을 저지하는 상대나 범죄를 사전 확정하지 않고 정책경쟁형 자유행동으로 공개한다. 실행안·범위·기간·비용·효과는 역할극에서 정한다. 역할극 합의 후에도 최초 정책경쟁형·비대항 단일1번을 유지한다. 정유진을 대표로 하며 현행 의무의 누락·부당 면역·과중 부담 시정만 포함하고 면역층 신규 부담은 별도 다음 분기 논의다.",
+      "stakeholder_review": [
+        {
+          "actor": "정유진 군부대신",
+          "interest": "실제 병력·필수 보급과 지휘권 유지",
+          "demand": "경비 확정 전 필수 보급 보호·확정 후 조정",
+          "action": "병력·실제 수령·필수 경비를 제출하고 재정 심사를 받는 데 동의했다."
+        },
+        {
+          "actor": "민서하 내무대신",
+          "interest": "지방 집행 책임·적법 면역 보호",
+          "demand": "감사와 집행 분리·소명 보장",
+          "action": "군적·면역 근거·부담 대조와 담당 관청 시정·재감사에 동의했다."
+        },
+        {
+          "actor": "최은재 감사원장",
+          "interest": "독립 검증과 자료 접근",
+          "demand": "원장부 직접 대조·독립 소명·보복 방지",
+          "action": "자료와 실제 납부를 독립 대조하고 시정 이행을 재감사하기로 동의했다."
+        },
+        {
+          "actor": "한도연 총리대신·서윤경 재정대신",
+          "interest": "공통 기준과 재원 있는 경비 조정",
+          "demand": "지방 임의 확정 금지·임시 지급 한도 심사",
+          "action": "조정되지 않는 사안은 왕에게 올리고 재원·한도를 갖춰 임시 지급과 최종 경비를 심의하기로 동의했다."
+        }
+      ],
+      "free_action": true,
+      "free_action_version": 2,
+      "free_action_origin": {
+        "type": "policy_competition",
+        "opponent": null
+      },
+      "difficulty": "다소어려움",
+      "situation": {
+        "problem": "전하, 군역의 이름은 같아도 고을과 집의 형편에 따라 실제로 지는 수고가 다르고, 몸으로 맡는 일과 대신 마련하는 몫이 서로 맞지 않는 사정부터 살펴야 하옵니다. 군영의 필요한 인원과 백성의 생업을 함께 지키려면 누가 어느 근거로 역을 맡고 면하며, 대역의 부담은 누구에게 돌아가는지 밝혀야 하옵니다. 다만 장부에 이름이 있다는 까닭만으로 실제 복무까지 인정하거나, 면역을 받은 이를 모두 잘못된 자로 단정해서는 아니 되옵니다. 기존 군역 장부와 군영의 복무 내역, 고을의 징발과 백성의 소명을 함께 살펴 차이를 확인하고, 생업과 방비를 해치지 않으면서 부담을 고르게 나눌 방도를 의논하고자 하옵니다. 무엇을 조사하고 어떤 범위부터 고칠지 전하의 뜻을 청하옵니다.",
+        "context_basis": "사용자가 진행한 군역 역할극의 최종 조사·시정 합의 및 정유진 대표 지정",
+        "fact_status": "조사·시정 방안 합의만 확인. 특정 범죄·전국 조사 완료·추정 신분 비율을 사실로 확정하지 않는다. 적법 면역 폐지·신규 군포 부과는 제외한다.",
+        "stakes": "과중·중복 부담을 시정하면서 필수 방비와 합법적 면역을 보전한다.",
+        "stakeholders": [
+          {
+            "actor": "정유진 군부대신",
+            "interest": "실제 병력·필수 보급과 지휘권 유지",
+            "demand": "경비 확정 전 필수 보급 보호·확정 후 조정",
+            "action": "병력·실제 수령·필수 경비를 제출하고 재정 심사를 받는 데 동의했다."
+          },
+          {
+            "actor": "민서하 내무대신",
+            "interest": "지방 집행 책임·적법 면역 보호",
+            "demand": "감사와 집행 분리·소명 보장",
+            "action": "군적·면역 근거·부담 대조와 담당 관청 시정·재감사에 동의했다."
+          },
+          {
+            "actor": "최은재 감사원장",
+            "interest": "독립 검증과 자료 접근",
+            "demand": "원장부 직접 대조·독립 소명·보복 방지",
+            "action": "자료와 실제 납부를 독립 대조하고 시정 이행을 재감사하기로 동의했다."
+          },
+          {
+            "actor": "한도연 총리대신·서윤경 재정대신",
+            "interest": "공통 기준과 재원 있는 경비 조정",
+            "demand": "지방 임의 확정 금지·임시 지급 한도 심사",
+            "action": "조정되지 않는 사안은 왕에게 올리고 재원·한도를 갖춰 임시 지급과 최종 경비를 심의하기로 동의했다."
+          }
+        ]
+      },
+      "situation_hash": "782dd685d60a15246bc1948dcb34f00ad10f542c1346f950349438f99b6c5bac",
+      "result_speech": {
+        "초실패": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다.",
+        "대실패": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다.",
+        "실패": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다.",
+        "성공": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다.",
+        "대성공": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다.",
+        "초성공": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다."
+      },
+      "choices": [
+        {
+          "number": 1,
+          "policy_id": "military-service-burden-equalization-1",
+          "proposer_id": "person-07-war-minister-8",
+          "title": "군적·납부 대조와 독립 감사에 따른 군역 부담 시정",
+          "speech": "전하, 군부는 실제 병력과 필수 경비를 밝히고 내무부는 군적과 면역 근거를 대조하겠사옵니다. 감사원은 원장부와 실제 납부를 독립하여 살피고, 담당 관청이 잘못을 고치면 다시 확인하겠사옵니다. 진술한 백성을 보호하고 관원의 소명도 듣되, 남의 몫을 다른 집에 떠넘겨 시정한 것으로 삼지 않겠사옵니다. 필요한 임시 보급은 재원과 한도를 심사하여 재가를 청하고, 군영별 경비는 대신들이 함께 심의한 뒤 재가에 따라 바꾸겠사옵니다. 적법한 면역은 유지하며 새 부담은 따로 논하겠사옵니다.",
+          "expected_effect": "장기 완료 시 군역 부담의 불균등 부정치(-1) 제거. 완료 추가 성과의 성장 대상은 중앙 육군 한 분야이며 병력·징세·면역층 부담을 자동 변경하지 않는다.",
+          "mode": "project",
+          "cost_profile": "통합사업",
+          "cash_cost": "4.00",
+          "reward_kind": "유료즉시",
+          "extra_burden": 1,
+          "burden_reason": "군적·납부·군영 경비를 중앙 공통 기준으로 대조·시정하는 단일 제도 정비 사업이다. 지방은 기존 관청으로 집행하며 신규 시설·조직을 지역별로 설치하지 않는다. 사업비는 조사·대조·통지·재감사 업무 비용이며 향후 임시 보급액은 포함하거나 자동 승인하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "육군",
+              "행정"
+            ],
+            "policy_id": "military-service-burden-equalization-1",
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "military-service-burden-equalization-capacity-102",
+                "applies": true,
+                "reason": "군적·면역 근거의 정정과 지방 관청의 시정 집행·재감사 인계를 담당한다. 통계 자료 대조와 구별되는 행정 집행 기여다."
+              },
+              {
+                "field_id": 111,
+                "request_id": "military-service-burden-equalization-capacity-111",
+                "applies": true,
+                "reason": "군적·실제 복무·납부·군영 수령 자료의 누락·중복과 불일치를 대조하는 핵심 과업을 수행한다."
+              },
+              {
+                "field_id": 118,
+                "request_id": "military-service-burden-equalization-capacity-118",
+                "applies": false,
+                "reason": "현재 합의안은 독립 진술·소명 청취이며 주민들 사이의 부담·이해·일정을 협의하여 조정하는 구체 행동은 없다. 소명 청취만으로 협의 기여를 중복 인정하지 않는다."
+              },
+              {
+                "field_id": 140,
+                "request_id": "military-service-burden-equalization-capacity-140",
+                "applies": false,
+                "reason": "이번 안에는 구휼 대상 선정·지원 연계·돌봄 등 사회보장 행동이 없다. 과중 부과의 시정은 군역·행정 과업이며 이를 별도 구휼 기여로 중복 인정하지 않는다."
+              }
+            ]
+          },
+          "requirement": {
+            "difficulty": "다소어려움",
+            "reason": "전국 군적·면역·실제 납부와 군영 경비를 복수 부처가 대조·시정해야 한다. 감사 접근·집행 책임·소명·재원 심의는 합의됐으나 현장 검증과 부담 전가 시정은 남아 있다. 신분별 면역 전면 개편은 제외한다."
+          },
+          "component_spec": {
+            "field_id": 108,
+            "success_name": "군역 부담 대조·시정 실무 정착",
+            "failure_name": "군역 부담 대조·시정 혼선"
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "central",
+              "node_id": null,
+              "score": "육군",
+              "reason": "군역 편성과 군영 군수 경비의 신뢰성·지속성을 정비하는 국방정책의 직접 성과"
+            }
+          ],
+          "outcome_profile": {
+            "version": 1,
+            "type": "negative_removal",
+            "target": "joseon1836-modifier-12"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "none",
+            "대실패": "none",
+            "실패": "none",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effect_review": {
+            "primary": "negative_removal",
+            "direct_result": "군역 부담의 불균등 시정",
+            "reason": "현행 군역 의무의 누락·허위 면역·과중·중복 부과를 시정하고 장부·복무·납부 대조와 독립 재감사로 부담 전가를 막는다. 적법한 면역 폐지와 면역층 신규 부담은 포함하지 않는다.",
+            "nonduplication": "기존 인사·정보·문중 특혜 사업과 별개인 군역 부과·납부·복무 시정이다. 착수 시 제거·현금·파벌 보상과 신규 면역층 부담을 추가하지 않는다.",
+            "version": 1
+          },
+          "response": {
+            "action": "현행 군역 의무의 누락·허위 면역·과중·중복 부과를 시정하고 장부·복무·납부 대조와 독립 재감사로 부담 전가를 막는다. 적법한 면역 폐지와 면역층 신규 부담은 포함하지 않는다.",
+            "burden": "기존 관청의 조사·대조·소명·독립 감사·시정과 재감사, 경비 재심의에 시간과 업무비가 든다.",
+            "observable_result": "누락 의무와 부당·중복 부담을 시정하고 군영별 경비를 재가된 기준으로 조정한다."
+          },
+          "project_spec": {
+            "project_type": "objective",
+            "cash": {
+              "min": "3.00",
+              "base": "4.00",
+              "max": "6.00"
+            },
+            "duration": {
+              "min": 3,
+              "base": 4,
+              "max": 6
+            },
+            "completion_dc": 13,
+            "completion_level": "다소어려움",
+            "completion_reason": "현행 면역을 유지하면서 누락·과중 부과의 실제 시정과 재감사를 전국에 정착시키는 과업이다. 군영별 재원·지급 기준을 함께 맞춰야 한다.",
+            "completion_field_ids": [
+              108
+            ],
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-12",
+                  "delta": 0,
+                  "reason": "현행 군역 의무의 누락·허위 면역·과중·중복 부과를 시정하고 장부·복무·납부 대조와 독립 재감사로 부담 전가를 막는다. 적법한 면역 폐지와 면역층 신규 부담은 포함하지 않는다."
+                }
+              ],
+              "대성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-12",
+                  "delta": 0,
+                  "reason": "현행 군역 의무의 누락·허위 면역·과중·중복 부과를 시정하고 장부·복무·납부 대조와 독립 재감사로 부담 전가를 막는다. 적법한 면역 폐지와 면역층 신규 부담은 포함하지 않는다."
+                }
+              ],
+              "초성공": [
+                {
+                  "kind": "retire_negative_modifier",
+                  "modifier_id": "joseon1836-modifier-12",
+                  "delta": 0,
+                  "reason": "현행 군역 의무의 누락·허위 면역·과중·중복 부과를 시정하고 장부·복무·납부 대조와 독립 재감사로 부담 전가를 막는다. 적법한 면역 폐지와 면역층 신규 부담은 포함하지 않는다."
+                }
+              ]
+            },
+            "result_speech": {
+              "초실패": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다.",
+              "대실패": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다.",
+              "실패": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다.",
+              "성공": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다.",
+              "대성공": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다.",
+              "초성공": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다."
+            },
+            "negative_removal_reward_version": 1,
+            "completion_requirement": 0.4054651081081644
+          },
+          "integration": {
+            "representative_player_text": "정유진 군부대신",
+            "roles": {
+              "정유진": "대표·병력과 필수 경비 보고",
+              "민서하": "군적 대조·시정 집행",
+              "최은재": "독립 감사·소명·재감사",
+              "한도연": "부처 조정·재가 상신",
+              "서윤경": "임시 지급 재원·한도와 최종 경비 심의"
+            },
+            "excluded_scope": "적법한 신분별 면역 폐지·면역층 신규 부과·신분제 개편은 다음 분기 별도 논의"
+          },
+          "outcome_profile_version": 1,
+          "effect_selection_version": 1,
+          "economy_multiplier": "1.00",
+          "base_cash_cost": 4,
+          "task_reward": {
+            "version": 2,
+            "difficulty": "다소어려움",
+            "multiplier": "1.15"
+          },
+          "workload_reference": {
+            "version": "era-workload-v1",
+            "quarter": 21,
+            "node_id": null,
+            "fields": {
+              "육군": {
+                "initial": "180",
+                "trend_field": "육군",
+                "growth_multiplier": "5.22727272727272727272727272727272727273",
+                "value": "196.3278682441992311190959150687352883675"
+              },
+              "행정": {
+                "initial": "390",
+                "trend_field": "행정",
+                "growth_multiplier": "3.919246031746031746031746031746031746032",
+                "value": "418.9939380632383769897952604728815311030"
+              }
+            },
+            "base": "286.8103670845906456401488642978842109583"
+          },
+          "workload_duration": {
+            "version": "era-workload-v1",
+            "phase": "preview",
+            "fixed_quarter": 21,
+            "reference": "286.8103670845906456401488642978842109583",
+            "current_base": "283.7967647981196848414927775070218114636",
+            "ratio": "1.010618874702869507939246886033691597779",
+            "original": {
+              "min": 3,
+              "base": 4,
+              "max": 6
+            },
+            "converted": {
+              "min": 4,
+              "base": 5,
+              "max": 7
+            }
+          },
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [
+                  "조선 중앙 육군 −0.86~−0.60%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [
+                  "조선 중앙 육군 −0.86~−0.60%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [
+                  "조선 중앙 육군 0.00%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [
+                  "조선 중앙 육군 0.00%p"
+                ],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-12 (성공 이상에만 제거·과거 판정 유지; 현행 군역 의무의 누락·허위 면역·과중·중복 부과를 시정하고 장부·복무·납부 대조와 독립 재감사로 부담 전가를 막는다. 적법한 면역 폐지와 면역층 신규 부담은 포함하지 않는다.)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "4.00",
+                "duration": 5
+              },
+              {
+                "grade": "대성공",
+                "growth": [
+                  "조선 중앙 육군 +0.60~+0.86%p"
+                ],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-12 (성공 이상에만 제거·과거 판정 유지; 현행 군역 의무의 누락·허위 면역·과중·중복 부과를 시정하고 장부·복무·납부 대조와 독립 재감사로 부담 전가를 막는다. 적법한 면역 폐지와 면역층 신규 부담은 포함하지 않는다.)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "4.00",
+                "duration": 4
+              },
+              {
+                "grade": "초성공",
+                "growth": [
+                  "조선 중앙 육군 +0.60~+0.86%p"
+                ],
+                "direct": [
+                  "부정 역량 구성 해소: joseon1836-modifier-12 (성공 이상에만 제거·과거 판정 유지; 현행 군역 의무의 누락·허위 면역·과중·중복 부과를 시정하고 장부·복무·납부 대조와 독립 재감사로 부담 전가를 막는다. 적법한 면역 폐지와 면역층 신규 부담은 포함하지 않는다.)"
+                ],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "3.00",
+                "duration": 4
+              }
+            ],
+            "burden_reason": "군적·납부·군영 경비를 중앙 공통 기준으로 대조·시정하는 단일 제도 정비 사업이다. 지방은 기존 관청으로 집행하며 신규 시설·조직을 지역별로 설치하지 않는다. 사업비는 조사·대조·통지·재감사 업무 비용이며 향후 임시 보급액은 포함하거나 자동 승인하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": [
+              "조선 중앙 육군 (군역 편성과 군영 군수 경비의 신뢰성·지속성을 정비하는 국방정책의 직접 성과)"
+            ]
+          },
+          "requirement_value": 0.8472978603872037,
+          "relative_power": {
+            "base": 283.7967647981197,
+            "national_scores": {
+              "육군": 191.7689120431875,
+              "행정": 419.98780121222694
+            },
+            "expert": 2.0,
+            "political": 2.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": -0.1718390296419673,
+            "development_log2": -0.015239029641967328,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "육군",
+                "행정"
+              ],
+              "initial_scores": {
+                "육군": 180.0,
+                "행정": 390.0
+              },
+              "initial_national_scores": {
+                "육군": 180.0,
+                "행정": 390.0
+              },
+              "national_bonus": 6,
+              "log2_relative": 0.0
+            }
+          },
+          "relative_forecast": {
+            "version": "integrated-v2",
+            "advantage": -0.525636890029171,
+            "distribution_kind": "nonopposed",
+            "ours": {
+              "base": 283.7967647981197,
+              "national_scores": {
+                "육군": 191.7689120431875,
+                "행정": 419.98780121222694
+              },
+              "expert": 2.0,
+              "political": 2.0,
+              "royal": 0.0,
+              "budget": 0.0,
+              "advantage": -0.1718390296419673,
+              "development_log2": -0.015239029641967328,
+              "initial_anchor": {
+                "quarter": 0,
+                "country": "조선",
+                "node_id": null,
+                "fields": [
+                  "육군",
+                  "행정"
+                ],
+                "initial_scores": {
+                  "육군": 180.0,
+                  "행정": 390.0
+                },
+                "initial_national_scores": {
+                  "육군": 180.0,
+                  "행정": 390.0
+                },
+                "national_bonus": 6,
+                "log2_relative": 0.0
+              }
+            },
+            "opponent": null,
+            "requirement": 0.8472978603872037,
+            "probabilities": {
+              "초실패": 0,
+              "대실패": 0.3284649122209545,
+              "실패": 0.3,
+              "성공": 0.37153508777904554,
+              "대성공": 0,
+              "초성공": 0
+            }
+          }
+        }
+      ],
+      "effect_selection_version": 1,
+      "numbered_policy": {
+        "version": 1,
+        "nonopposed_dc": {
+          "매우쉬움": 13,
+          "쉬움": 15,
+          "보통": 17,
+          "다소어려움": 18,
+          "어려움": 19,
+          "매우어려움": 20,
+          "극한": 21
+        },
+        "selection": "1번 비대항, 2·3번은 1번과 대항",
+        "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+        "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+        "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
+      },
+      "quarter": 21,
+      "status": "resolved",
+      "type_validation_version": 2,
+      "dialogue_validation_version": 1,
+      "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "조선 육군": 2,
+            "조선 행정": 5,
+            "풍양조씨파": 2,
+            "국방정책 역량": -1,
+            "내무행정 역량": 2,
+            "통계·정책평가 역량": 1
+          },
+          "excluded": [
+            "주민협의 역량: 현재 합의안은 독립 진술·소명 청취이며 주민들 사이의 부담·이해·일정을 협의하여 조정하는 구체 행동은 없다. 소명 청취만으로 협의 기여를 중복 인정하지 않는다.",
+            "구휼·사회보장 역량: 이번 안에는 구휼 대상 선정·지원 연계·돌봄 등 사회보장 행동이 없다. 과중 부과의 시정은 군역·행정 과업이며 이를 별도 구휼 기여로 중복 인정하지 않는다."
+          ],
+          "total": 11,
+          "source_field_id": 108,
+          "automatic_modifier_ids": [
+            "joseon1836-modifier-12"
+          ],
+          "applied_modifier_ids": [
+            "joseon1836-modifier-12"
+          ],
+          "applied_capacity_field_ids": [
+            102,
+            108,
+            111
+          ]
+        }
+      },
+      "completion_bonuses": {
+        "1": {
+          "parts": {
+            "국방정책 역량": -1,
+            "내무행정 역량": 2,
+            "통계·정책평가 역량": 1
+          },
+          "excluded": [],
+          "total": 2,
+          "source_field_id": 108,
+          "applied_capacity_field_ids": [
+            102,
+            108,
+            111
+          ],
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "start-capacities"
+        }
+      },
+      "baseline_bonus": {
+        "parts": {
+          "조선 육군": 2,
+          "조선 행정": 5,
+          "풍양조씨파": 2,
+          "국방정책 역량": -1
+        },
+        "excluded": [],
+        "total": 8,
+        "source_field_id": 108,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-12"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-12"
+        ],
+        "applied_capacity_field_ids": [
+          108
+        ]
+      },
+      "relative_rule": {
+        "version": "integrated-v2",
+        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+        "draw_sides": 9007199254740992,
+        "national_floor": 1,
+        "anchor_quarter": 0,
+        "national_reference": 7,
+        "support_reference": 3,
+        "support_knee": 5,
+        "coefficients": {
+          "initial_national": 0.5638,
+          "relative_development": 1.0,
+          "expert": 0.4406,
+          "support": 0.474,
+          "royal": 0.4345,
+          "budget": 0.553,
+          "nonopposed_intercept": 0.4935,
+          "opposed_contrast": 0.6958,
+          "opposed_difficulty": 0.7268,
+          "opposed_tie": 0.20067069546215124,
+          "roleplay": 0.5077,
+          "completion_expert": 0.2,
+          "agreed_start_royal": 0.2
+        },
+        "difficulty": {
+          "매우쉬움": {
+            "nonopposed": -1.3862943611198906,
+            "opposed": -0.7,
+            "completion": -0.8472978603872037,
+            "reward": "0.60"
+          },
+          "쉬움": {
+            "nonopposed": -0.4054651081081644,
+            "opposed": -0.35,
+            "completion": -0.4054651081081644,
+            "reward": "0.80"
+          },
+          "보통": {
+            "nonopposed": 0.4054651081081644,
+            "opposed": 0,
+            "completion": 0,
+            "reward": "1.00"
+          },
+          "다소어려움": {
+            "nonopposed": 0.8472978603872037,
+            "opposed": 0.35,
+            "completion": 0.4054651081081644,
+            "reward": "1.15"
+          },
+          "어려움": {
+            "nonopposed": 1.3862943611198906,
+            "opposed": 0.7,
+            "completion": 0.8472978603872037,
+            "reward": "1.30"
+          },
+          "매우어려움": {
+            "nonopposed": 2.1972245773362196,
+            "opposed": 1.05,
+            "completion": 1.3862943611198906,
+            "reward": "1.50"
+          },
+          "극한": {
+            "nonopposed": 2.9444389791664403,
+            "opposed": 1.4,
+            "completion": 2.1972245773362196,
+            "reward": "1.75"
+          }
+        },
+        "calibration": {
+          "historical_cases": 63,
+          "success_mae_pp": 2.77581,
+          "success_max_error_pp": 5.20336,
+          "held_out": false
+        },
+        "completion_conditions": false
+      },
+      "relative_node_id": null,
+      "workload_rule": {
+        "version": "era-workload-v1",
+        "activation_quarter": 17,
+        "baseline_year": 1836,
+        "comparison_year": 1936,
+        "quarter_count": 400,
+        "task_normalizer": 30,
+        "minimum_duration": 1,
+        "duration_rounding": "ceiling",
+        "royal_trend_field": "행정",
+        "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+        "after_1936": "deferred-block-new-publication",
+        "median_growth_multipliers": {
+          "교육": "5.539545454545454545454545454545454545455",
+          "교통·통신": "4.218149825540125771072653289743359027424",
+          "기술": "4.634979480164158686730506155950752393981",
+          "농림수산": "2.559202637889688249400479616306954436450",
+          "민심": "4.278301886792452830188679245283018867924",
+          "보건": "7.09883720930232558139534883720930232558",
+          "산업": "5.962459016393442622950819672131147540985",
+          "상업": "3.813293650793650793650793650793650793651",
+          "재정": "3.770696548435608700436489014415141400432",
+          "행정": "3.919246031746031746031746031746031746032",
+          "외교": "5.657142857142857142857142857142857142855",
+          "육군": "5.22727272727272727272727272727272727273",
+          "해군": "5.535714285714285714285714285714285714285"
+        },
+        "comparison_countries": {
+          "교육": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "교통·통신": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "기술": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "농림수산": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "민심": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "보건": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "산업": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "상업": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "재정": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "행정": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "외교": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ],
+          "육군": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ],
+          "해군": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ]
+        },
+        "reference_sources": [
+          "1836거점추정.json",
+          "1836외교군종추정.json",
+          "1836왕권외교추정.json",
+          "외국성장률.json",
+          "외국중앙성장률.json"
+        ]
+      },
+      "relative_baseline_power": {
+        "base": 283.7967647981197,
+        "national_scores": {
+          "육군": 191.7689120431875,
+          "행정": 419.98780121222694
+        },
+        "expert": -1.0,
+        "political": 2.0,
+        "royal": 0.0,
+        "budget": 0.0,
+        "advantage": -1.4936390296419673,
+        "development_log2": -0.015239029641967328,
+        "initial_anchor": {
+          "quarter": 0,
+          "country": "조선",
+          "node_id": null,
+          "fields": [
+            "육군",
+            "행정"
+          ],
+          "initial_scores": {
+            "육군": 180.0,
+            "행정": 390.0
+          },
+          "initial_national_scores": {
+            "육군": 180.0,
+            "행정": 390.0
+          },
+          "national_bonus": 6,
+          "log2_relative": 0.0
+        }
+      },
+      "disclosure_hash": "28032096f2b2a183046da4cf7ff2bcf56f1c31e4378ad260043f425a9c6eedc5"
     }
   },
   "schedule": [
@@ -16578,6 +17846,16 @@
       "node_id": "joseon-node-01",
       "score": "기술",
       "reason": "물산을 확인하고 설명하는 실무 기술이 정착한다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+    },
+    {
+      "event_id": "military-service-burden-equalization",
+      "choice": 1,
+      "quarter": 21,
+      "country": "조선",
+      "scope": "central",
+      "node_id": null,
+      "score": "육군",
+      "reason": "군역 편성과 군영 군수 경비의 신뢰성·지속성을 정비하는 국방정책의 직접 성과"
     }
   ],
   "selected_opportunities": [
@@ -16634,6 +17912,20 @@
           "node_id": "joseon-node-01",
           "score": "기술",
           "reason": "물산을 확인하고 설명하는 실무 기술이 정착한다. 직접 수혜 범위는 해당 지역 기존 실무에 한정한다."
+        }
+      ]
+    },
+    {
+      "event_id": "military-service-burden-equalization",
+      "quarter": 21,
+      "stage": "start",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "node_id": null,
+          "score": "육군",
+          "reason": "군역 편성과 군영 군수 경비의 신뢰성·지속성을 정비하는 국방정책의 직접 성과"
         }
       ]
     }
@@ -16746,6 +18038,10 @@
     "q21-slot-4-event:faction": {
       "sides": 2,
       "value": 1
+    },
+    "military-service-burden-equalization:relative": {
+      "sides": 9007199254740992,
+      "value": 7789607636391316
     }
   },
   "transactions": [
@@ -16888,6 +18184,51 @@
       "id": "resolve:q21-slot-4-event",
       "quarter": 21,
       "revision": 641
+    },
+    {
+      "id": "register-uk-attitude-and-russia-completion-followup",
+      "quarter": 21,
+      "revision": 642
+    },
+    {
+      "id": "reserve-exempt-estates-burden-discussion",
+      "quarter": 21,
+      "revision": 643
+    },
+    {
+      "id": "prepare-policy:military-service-burden-equalization",
+      "quarter": 21,
+      "revision": 644
+    },
+    {
+      "id": "player-capacity-request:military-service-burden-equalization-capacity-102",
+      "quarter": 21,
+      "revision": 645
+    },
+    {
+      "id": "player-capacity-request:military-service-burden-equalization-capacity-111",
+      "quarter": 21,
+      "revision": 646
+    },
+    {
+      "id": "player-capacity-request:military-service-burden-equalization-capacity-118",
+      "quarter": 21,
+      "revision": 647
+    },
+    {
+      "id": "player-capacity-request:military-service-burden-equalization-capacity-140",
+      "quarter": 21,
+      "revision": 648
+    },
+    {
+      "id": "publish:military-service-burden-equalization",
+      "quarter": 21,
+      "revision": 649
+    },
+    {
+      "id": "resolve:military-service-burden-equalization",
+      "quarter": 21,
+      "revision": 650
     }
   ],
   "settlements": [
@@ -17692,6 +19033,127 @@
         "draw": 2929207734617205,
         "sides": 9007199254740992,
         "z": 4.988649643669786,
+        "grade": "대성공"
+      }
+    },
+    {
+      "id": "military-service-burden-equalization",
+      "kind": "event",
+      "quarter": 21,
+      "reporter_id": "person-07-war-minister-8",
+      "title": "자유행동 · 군역 부담의 불균등 해소 논의",
+      "speech": "전하, 군역 장부와 실제 부담을 대조하여 시정한 경과를 아뢰옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "대성공",
+      "player_die": 7789607636391316,
+      "player_bonus": 13,
+      "player_final": 4.559711287256346,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 4.559711287256346,
+      "bonuses": {
+        "parts": {
+          "조선 육군": 2,
+          "조선 행정": 5,
+          "풍양조씨파": 2,
+          "국방정책 역량": -1,
+          "내무행정 역량": 2,
+          "통계·정책평가 역량": 1,
+          "추가예산": 2
+        },
+        "excluded": [
+          "주민협의 역량: 현재 합의안은 독립 진술·소명 청취이며 주민들 사이의 부담·이해·일정을 협의하여 조정하는 구체 행동은 없다. 소명 청취만으로 협의 기여를 중복 인정하지 않는다.",
+          "구휼·사회보장 역량: 이번 안에는 구휼 대상 선정·지원 연계·돌봄 등 사회보장 행동이 없다. 과중 부과의 시정은 군역·행정 과업이며 이를 별도 구휼 기여로 중복 인정하지 않는다."
+        ],
+        "total": 13,
+        "source_field_id": 108,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-12"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-12"
+        ],
+        "applied_capacity_field_ids": [
+          102,
+          108,
+          111
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "12.38701849430591427765426054142267578959",
+      "cash_after": "6.38701849430591427765426054142267578959",
+      "extra_budget": 2,
+      "extra_budget_cost": "2.00",
+      "changes": [
+        {
+          "label": "장기 착수",
+          "project_id": "military-service-burden-equalization:project",
+          "paid": "4.00",
+          "duration": 4,
+          "due": 25
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "206.7790913587458100551727428993785460932",
+          "after": "210.9146731859207262562761977573661170151"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 0.5803631099708291,
+        "distribution_kind": "nonopposed",
+        "ours": {
+          "base": 283.7967647981197,
+          "national_scores": {
+            "육군": 191.7689120431875,
+            "행정": 419.98780121222694
+          },
+          "expert": 2.0,
+          "political": 2.0,
+          "royal": 0.0,
+          "budget": 2.0,
+          "advantage": 0.9341609703580328,
+          "development_log2": -0.015239029641967328,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "육군",
+              "행정"
+            ],
+            "initial_scores": {
+              "육군": 180.0,
+              "행정": 390.0
+            },
+            "initial_national_scores": {
+              "육군": 180.0,
+              "행정": 390.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": null,
+        "requirement": 0.8472978603872037,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.058849046346123667,
+          "실패": 0.30000000000000004,
+          "성공": 0.4,
+          "대성공": 0.2411509536538763,
+          "초성공": 0
+        },
+        "draw": 7789607636391316,
+        "sides": 9007199254740992,
+        "z": 4.559711287256346,
         "grade": "대성공"
       }
     }
@@ -18881,6 +20343,24 @@
       "player_text": "다음턴 시작하고 자유행동사건으로 군역 부담의 불균등을 제거하는 논의를 추가한다.",
       "status": "scheduled",
       "requested_at": 20,
+      "source": "player_request"
+    },
+    {
+      "id": "military-exempt-estates-burden-expansion",
+      "quarter": 22,
+      "node_id": "joseon-node-01",
+      "title": "자유행동 · 면역층의 군역·군사재정 부담 확대 논의",
+      "field_ids": [
+        108,
+        102,
+        103
+      ],
+      "player_text": "우선은 총리대신이 말했던 조정안으로 군역 부담 불균등 해소를 우선시하고, 면역층의 부담 확대와 관련된 이야기는 다음 분기에 논합시다. (ai야 다음턴 자유행동사건으로 추가해줘.)",
+      "event_format": "free_action",
+      "choices_at_open": false,
+      "discussion_context": "이번 장면의 합의는 현행 군역 의무의 누락·허위 면역·과중·중복 부담의 조사와 시정을 우선하는 것이다. 적법한 면역 폐지·양반에 대한 신규 군포 부과는 이번 합의에 포함하지 않는다. 다음 분기에는 면역층에도 군역 또는 군사재정 부담을 넓힐지, 대상·기준·재원·기존 부담 감면·전가 방지를 별도로 논의한다. 도입·인물 동의·집행·효과는 미확정이며 선택지 없이 공개한다.",
+      "status": "queued",
+      "requested_at": 21,
       "source": "player_request"
     }
   ],
@@ -20651,6 +22131,38 @@
       "field_id": 106,
       "player_text": "중2: 3 내무행정 통계·정책평가 주민협의로 설명을 뭐라할 지 협의한다. 이를 교육·인력양성역량으로 교육해서 요령을 익힌다.",
       "quarter": 21
+    },
+    {
+      "id": "military-service-burden-equalization-capacity-102",
+      "policy_id": "military-service-burden-equalization-1",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "내무행정 통계·정책평가 주민협의 구휼·사회보장역량 보정. 현금 2 더 투입해서 지원한다. 판정해줘.",
+      "quarter": 21
+    },
+    {
+      "id": "military-service-burden-equalization-capacity-111",
+      "policy_id": "military-service-burden-equalization-1",
+      "country": "조선",
+      "field_id": 111,
+      "player_text": "내무행정 통계·정책평가 주민협의 구휼·사회보장역량 보정. 현금 2 더 투입해서 지원한다. 판정해줘.",
+      "quarter": 21
+    },
+    {
+      "id": "military-service-burden-equalization-capacity-118",
+      "policy_id": "military-service-burden-equalization-1",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "내무행정 통계·정책평가 주민협의 구휼·사회보장역량 보정. 현금 2 더 투입해서 지원한다. 판정해줘.",
+      "quarter": 21
+    },
+    {
+      "id": "military-service-burden-equalization-capacity-140",
+      "policy_id": "military-service-burden-equalization-1",
+      "country": "조선",
+      "field_id": 140,
+      "player_text": "내무행정 통계·정책평가 주민협의 구휼·사회보장역량 보정. 현금 2 더 투입해서 지원한다. 판정해줘.",
+      "quarter": 21
     }
   ],
   "opportunity_counts": {
@@ -21488,6 +23000,14 @@
       "due": 74,
       "status": "pending",
       "source_event": "national-road-network-improvement"
+    },
+    {
+      "id": "military-service-burden-equalization:project",
+      "kind": "project",
+      "title": "군적·납부 대조와 독립 감사에 따른 군역 부담 시정",
+      "due": 25,
+      "status": "pending",
+      "source_event": "military-service-burden-equalization"
     }
   ],
   "active_commitments": [
@@ -22003,45 +23523,7 @@
       "quarter": 6
     }
   ],
-  "event_drafts": [
-    {
-      "id": "military-service-burden-equalization",
-      "slot_id": "q21-special-military-service-burden-equalization",
-      "field_ids": [
-        108,
-        102,
-        118
-      ],
-      "reporter_id": "person-07-war-minister-8",
-      "type": "policy_competition",
-      "title": "자유행동 · 군역 부담의 불균등 해소 논의",
-      "speech": "전하, 군역의 이름은 같아도 고을과 집의 형편에 따라 실제로 지는 수고가 다르고, 몸으로 맡는 일과 대신 마련하는 몫이 서로 맞지 않는 사정부터 살펴야 하옵니다. 군영의 필요한 인원과 백성의 생업을 함께 지키려면 누가 어느 근거로 역을 맡고 면하며, 대역의 부담은 누구에게 돌아가는지 밝혀야 하옵니다. 다만 장부에 이름이 있다는 까닭만으로 실제 복무까지 인정하거나, 면역을 받은 이를 모두 잘못된 자로 단정해서는 아니 되옵니다. 기존 군역 장부와 군영의 복무 내역, 고을의 징발과 백성의 소명을 함께 살펴 차이를 확인하고, 생업과 방비를 해치지 않으면서 부담을 고르게 나눌 방도를 의논하고자 하옵니다. 무엇을 조사하고 어떤 범위부터 고칠지 전하의 뜻을 청하옵니다.",
-      "type_reason": "사용자 요청에 따른 군역 부담 불균등의 원인 확인과 제도 개선 논의다. 실제 집행을 저지하는 상대나 범죄를 사전 확정하지 않고 정책경쟁형 자유행동으로 공개한다. 실행안·범위·기간·비용·효과는 역할극에서 정한다.",
-      "stakeholder_review": [
-        {
-          "actor": "군부와 각 군영 담당자",
-          "interest": "필요 병력과 복무의 연속성",
-          "demand": "실제 복무와 대역의 부담을 확인하면서 방비 공백을 막을 것",
-          "action": "군역 부담의 확인 범위와 개선 방안을 논의한다."
-        },
-        {
-          "actor": "고을의 군역 담당자와 역을 지는 가구",
-          "interest": "납득할 부담과 생업 유지",
-          "demand": "부과·면역 근거와 실제 부담을 확인하고 소명할 길을 마련할 것",
-          "action": "군역 장부와 실제 부과의 차이를 설명할 기회를 요청한다."
-        }
-      ],
-      "choices": [],
-      "quarter": 21,
-      "free_action": true,
-      "free_action_version": 2,
-      "status": "awaiting_player_free_action",
-      "free_action_origin": {
-        "type": "policy_competition",
-        "opponent": null
-      }
-    }
-  ],
+  "event_drafts": [],
   "project_types_version": 1,
   "public_facilities": {
     "facility:한성대공방": {
@@ -33632,6 +35114,13 @@
         "event_id": "q21-slot-4-event",
         "quarter": 21,
         "grade": "대성공"
+      },
+      {
+        "kind": "initial_attitude",
+        "country": "영국",
+        "quarter": 21,
+        "value": 60,
+        "reason": "사용자 확정: 제한적 통상과 상호 보호 조건에 합의한 실익을 인정하되 실제 이행 실적과 추가 협력은 미확인이므로 신중한 우호 60. 합의한 제한을 중복 감점하지 않는다."
       }
     ],
     "active": {},
@@ -35567,5 +37056,15 @@
     "q21-slot-2-event",
     "q21-slot-3-event",
     "q21-slot-4-event"
-  ]
+  ],
+  "diplomacy_completion_followups": {
+    "russia-treaty-ratification-reconsideration:project": {
+      "country": "러시아",
+      "value": 60,
+      "reason": "사용자 확정: 제한적 통상과 상호 보호 조건에 합의한 실익을 인정하되 실제 이행 실적과 추가 협력은 미확인이므로 신중한 우호 60. 합의한 제한을 중복 감점하지 않는다.",
+      "allow_remediation": true,
+      "status": "pending",
+      "authorization": "사용자가 러시아 수교 장기사업 완료 시 수교·태도 확정·외교사건 후보 등록의 자동 후속 처리를 명시 요청함"
+    }
+  }
 }
