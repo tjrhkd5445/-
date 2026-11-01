@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 715,
+  "revision": 720,
   "quarter_index": 23,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -13435,6 +13435,32 @@
           "field_id": 137
         }
       ]
+    },
+    {
+      "id": "q23-special-q23-qing-formal-treaty-ratification",
+      "kind": "special",
+      "node_id": null,
+      "field_ids": [
+        104,
+        126,
+        103
+      ],
+      "history_id": null,
+      "special_request_id": "q23-qing-formal-treaty-ratification",
+      "requested_title": "조청 수교·통상조약 비준·시행"
+    },
+    {
+      "id": "q23-special-q23-japan-formal-treaty-ratification",
+      "kind": "special",
+      "node_id": null,
+      "field_ids": [
+        104,
+        127,
+        103
+      ],
+      "history_id": null,
+      "special_request_id": "q23-japan-formal-treaty-ratification",
+      "requested_title": "조일 수교·통상조약 비준·시행"
     }
   ],
   "history_review": [],
@@ -20223,6 +20249,31 @@
       "id": "activate-trade-finance",
       "quarter": 23,
       "revision": 715
+    },
+    {
+      "id": "reserve-current-free-actions:qing-japan-treaties",
+      "quarter": 23,
+      "revision": 716
+    },
+    {
+      "id": "prepare-free-action:q23-qing-formal-treaty-ratification-event",
+      "quarter": 23,
+      "revision": 717
+    },
+    {
+      "id": "prepare-policy:q23-qing-formal-treaty-ratification-event",
+      "quarter": 23,
+      "revision": 718
+    },
+    {
+      "id": "prepare-free-action:q23-japan-formal-treaty-ratification-event",
+      "quarter": 23,
+      "revision": 719
+    },
+    {
+      "id": "prepare-policy:q23-japan-formal-treaty-ratification-event",
+      "quarter": 23,
+      "revision": 720
     }
   ],
   "settlements": [],
@@ -22296,7 +22347,38 @@
       "공군": "0"
     }
   },
-  "special_events": [],
+  "special_events": [
+    {
+      "id": "q23-qing-formal-treaty-ratification",
+      "quarter": 23,
+      "node_id": null,
+      "title": "조청 수교·통상조약 비준·시행",
+      "field_ids": [
+        104,
+        126,
+        103
+      ],
+      "player_text": "ai야 이 자유행동 사건 판정하자. 사건생성-선택지까지 줘. / 대표: 윤태희 외무대신",
+      "status": "scheduled",
+      "requested_at": 23,
+      "source": "player_request"
+    },
+    {
+      "id": "q23-japan-formal-treaty-ratification",
+      "quarter": 23,
+      "node_id": null,
+      "title": "조일 수교·통상조약 비준·시행",
+      "field_ids": [
+        104,
+        127,
+        103
+      ],
+      "player_text": "ai야 이 자유행동 사건 판정하자. 사건생성-선택지까지 줘. / 대표: 윤태희 외무대신",
+      "status": "scheduled",
+      "requested_at": 23,
+      "source": "player_request"
+    }
+  ],
   "completion_rule_version": 1,
   "economy": {
     "stage": 0,
@@ -25460,7 +25542,1882 @@
       "quarter": 6
     }
   ],
-  "event_drafts": [],
+  "event_drafts": [
+    {
+      "id": "q23-qing-formal-treaty-ratification-event",
+      "slot_id": "q23-special-q23-qing-formal-treaty-ratification",
+      "field_ids": [
+        104,
+        126,
+        103
+      ],
+      "reporter_id": "person-03-foreign-minister-4",
+      "title": "자유행동 · 조청 수교·통상조약 비준·시행",
+      "speech": "전하, 청나라 공사와 조약의 본문과 세목에 뜻을 모았사옵니다. 합의한 권리와 의무를 바꾸지 않고 비준 문서의 상호교환과 관세·영사·왕래 절차를 관계 관청의 집행으로 잇고자 하옵니다. 아직 비준과 발효를 마친 것은 아니옵니다.",
+      "type": "policy_competition",
+      "type_reason": "사용자 지정 조약 시행 논의로 양국 대표가 본문·세목에 합의했으며 실제 집행 저지 상대가 없다. 자유행동 단일1번 비대항으로 준비한다.",
+      "stakeholder_review": [
+        {
+          "actor": "윤태희 외무대신",
+          "interest": "합의한 조약의 일관된 집행",
+          "demand": "관계 관청의 분장과 문안 통일",
+          "action": "대표 집행자로 비준 문서와 시행 업무를 총괄한다."
+        },
+        {
+          "actor": "청나라 공사",
+          "interest": "상호 합의한 권리와 의무의 보존",
+          "demand": "새 특권 없이 합의한 본문·세목 이행",
+          "action": "현장 전권으로 조약 본문과 세목에 합의하였다."
+        },
+        {
+          "actor": "서윤경 재정대신",
+          "interest": "관세와 기존 세입의 중복 방지",
+          "demand": "5% 관세와 시설수입 구분",
+          "action": "관세 시행과 기존 조달·의전 비용 범위를 대조한다."
+        }
+      ],
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-03-foreign-minister-4",
+          "title": "조청 수교·통상조약 비준·시행 추진",
+          "speech": "전하, 합의한 조약의 정본과 비준 문서를 마련하고 상호교환 절차를 진행하겠사옵니다. 재정·통상·재판 담당자가 관세와 영사 절차, 기존 교역과 새 통상구역의 인계를 맡도록 하되 새 시설이나 인원을 청하지 않겠사옵니다.",
+          "expected_effect": "완료 시 청나라와 정식 수교·통상조약 발효. 중앙 외교 실무 기반 강화.",
+          "expected_effect_short": "완료 시 청나라와 정식 수교·통상조약 발효 및 중앙 외교 기반 강화. 착수만으로 관계를 변경하지 않는다.",
+          "policy_id": "q23-qing-formal-treaty-ratification-event-policy",
+          "mode": "project",
+          "cash_cost": "0.00",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 관청 인력·왕래·의전 업무 안에서 집행하며 신규 건축·채용·전비와 예물 추가 현금지출 없음",
+          "effect_review": {
+            "primary": "growth",
+            "direct_result": "합의한 조약의 비준·시행을 담당하는 외교 실무 정착",
+            "reason": "외교와 관청 행정을 연결하는 독립된 상대국별 시행 사업",
+            "nonduplication": "관세는 기존 활성화한 관세식에서만 지급. 별도 현금·시설·추가 태도 보상 없음",
+            "version": 1
+          },
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "외교",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "policy_id": "q23-qing-formal-treaty-ratification-event-policy"
+          },
+          "requirement": {
+            "difficulty": "어려움",
+            "reason": "책봉 없는 새 관계와 정기 의전·통상·재판의 권한 경계를 여러 관청에 시행하는 상당한 권한 조정"
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "central",
+              "score": "외교",
+              "reason": "해당국 조약의 비준 문서·상호교환·관계관청 시행을 통한 외교 실무 기반 개선"
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "none",
+            "대실패": "none",
+            "실패": "none",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 104,
+            "success_name": "청나라 조약 비준·시행 경험",
+            "failure_name": "청나라 조약 비준·시행 혼선"
+          },
+          "project_spec": {
+            "project_type": "objective",
+            "cash": {
+              "min": "0.00",
+              "base": "0.00",
+              "max": "0.00"
+            },
+            "duration": {
+              "min": 4,
+              "base": 4,
+              "max": 4
+            },
+            "completion_dc": 13,
+            "completion_level": "다소어려움",
+            "completion_reason": "합의한 정본과 관세·영사·통상 절차를 상호교환과 실제 발효로 연결",
+            "completion_field_ids": [
+              104
+            ],
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "result_speech": {
+              "초실패": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+              "대실패": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+              "실패": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+              "성공": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+              "대성공": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+              "초성공": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다."
+            },
+            "completion_requirement": 0.4054651081081644
+          },
+          "cooperation_spec": {
+            "country": "청나라",
+            "collection": "treaties",
+            "operation": "create",
+            "record": {
+              "id": "joseon-qing-formal-friendship-commerce",
+              "name": "조청 수교·통상조약",
+              "type": "수교·통상",
+              "terms": "제1조 정기 친선 진헌과 답례 예우: 군신의 복종 의무·책봉 승인·출병·군량·전비 요구권과 내정·대외교섭 지휘권을 두지 않는다. 즉위는 조선이 정하고 사절로 통고하며 청의 축하 회답은 효력 요건이 아니다. 정기 사절은 연1회, 예물과 답례는 토산품 각1함으로 한정하며 기존 의전 운영 범위에서 처리한다. 접견은 기립 경례로 하고 황제 칭호에 의전상 존중을 표하되 신하의 배례를 요구하지 않는다. 어느 쪽도 예물·사절 규모를 일방적으로 늘리지 않으며 충돌하는 종전 관행은 적용하지 않는다. 기존 적법 접경교역과 계약을 유지하고 해상 통상은 조선 제물포와 청 광저우의 지정 통상구역에서 행한다. 제물포 구역은 기존 조영 조약의 합의 경계를 준용하고 광저우는 항구의 기존 통상·거류 구역을 사용하며 내륙 자유 통상은 허용하지 않는다. 상호 법과 재판권을 존중하고 영사의 통지·접견·변론 지원·재심 청구를 보장한다. 토지는 매각하지 않고 소유자 동의로 5년 등록 임대 후 갱신 심사하며 무허가 전대·구역 확대를 금한다. 일반 관세는 상품가액의5%로 상호 적용하고 일반 인상은60일 전에 통지한다. 일반 관세·부두료·창고료·일반 이용절차에 상호 최혜국대우를 적용하되 군사·포교·재판권·독점권은 확대하지 않는다. 아편·밀수는 금지하고 긴급 금지는 통지 예외로 한다. 소수 영사경비는 호위만 하며 독자 순찰·수색·체포를 금한다. 실제 조난은 개항장 밖에서도 현지 관아 즉시 통지 아래 구호·필수 수리만 허용하고 항해 불능 선박에 기한만으로 출항을 강요하지 않는다. 수도 공관은 별도 합의한다. 개정·종료는6개월 전 서면 통지와 협의로 처리하며 진행 중 재판·적법 계약은 보호한다. 비준문서 상호교환일에 발효하고 그 전에는 기존의 적법한 교역만 유지한다. 신규 시설·함선·병력·토지매각·즉시 현금 보상은 없다.",
+              "end_quarter": null
+            },
+            "facts": {
+              "relation": "established",
+              "trade_active": true
+            }
+          },
+          "response": {
+            "action": "조약 정본과 비준문서 상호교환 및 관세·영사·통상 시행 분장",
+            "burden": "기존 담당자의 문안 대조·인계 업무와 일정을 조정",
+            "observable_result": "해당국 조약 비준·발효와 정식 외교관계 확립"
+          },
+          "total_terms_version": 1,
+          "effect_selection_version": 1,
+          "cooperation_frozen": {
+            "country": "청나라",
+            "collection": "treaties",
+            "operation": "create",
+            "record": {
+              "id": "joseon-qing-formal-friendship-commerce",
+              "name": "조청 수교·통상조약",
+              "type": "수교·통상",
+              "terms": "제1조 정기 친선 진헌과 답례 예우: 군신의 복종 의무·책봉 승인·출병·군량·전비 요구권과 내정·대외교섭 지휘권을 두지 않는다. 즉위는 조선이 정하고 사절로 통고하며 청의 축하 회답은 효력 요건이 아니다. 정기 사절은 연1회, 예물과 답례는 토산품 각1함으로 한정하며 기존 의전 운영 범위에서 처리한다. 접견은 기립 경례로 하고 황제 칭호에 의전상 존중을 표하되 신하의 배례를 요구하지 않는다. 어느 쪽도 예물·사절 규모를 일방적으로 늘리지 않으며 충돌하는 종전 관행은 적용하지 않는다. 기존 적법 접경교역과 계약을 유지하고 해상 통상은 조선 제물포와 청 광저우의 지정 통상구역에서 행한다. 제물포 구역은 기존 조영 조약의 합의 경계를 준용하고 광저우는 항구의 기존 통상·거류 구역을 사용하며 내륙 자유 통상은 허용하지 않는다. 상호 법과 재판권을 존중하고 영사의 통지·접견·변론 지원·재심 청구를 보장한다. 토지는 매각하지 않고 소유자 동의로 5년 등록 임대 후 갱신 심사하며 무허가 전대·구역 확대를 금한다. 일반 관세는 상품가액의5%로 상호 적용하고 일반 인상은60일 전에 통지한다. 일반 관세·부두료·창고료·일반 이용절차에 상호 최혜국대우를 적용하되 군사·포교·재판권·독점권은 확대하지 않는다. 아편·밀수는 금지하고 긴급 금지는 통지 예외로 한다. 소수 영사경비는 호위만 하며 독자 순찰·수색·체포를 금한다. 실제 조난은 개항장 밖에서도 현지 관아 즉시 통지 아래 구호·필수 수리만 허용하고 항해 불능 선박에 기한만으로 출항을 강요하지 않는다. 수도 공관은 별도 합의한다. 개정·종료는6개월 전 서면 통지와 협의로 처리하며 진행 중 재판·적법 계약은 보호한다. 비준문서 상호교환일에 발효하고 그 전에는 기존의 적법한 교역만 유지한다. 신규 시설·함선·병력·토지매각·즉시 현금 보상은 없다.",
+              "end_quarter": null
+            },
+            "facts": {
+              "relation": "established",
+              "trade_active": true
+            },
+            "previous_record": null,
+            "previous_facts": {
+              "relation": "traditional",
+              "trade_active": null
+            }
+          },
+          "cooperation_frozen_hash": "e2c35edb7f1d72c3f3f1b8671c7c3820b01d0ae38a8b30323cc57684bebea83e",
+          "economy_multiplier": "1.00",
+          "base_cash_cost": 0,
+          "task_reward": {
+            "version": 2,
+            "difficulty": "어려움",
+            "multiplier": "1.30"
+          },
+          "workload_reference": {
+            "version": "era-workload-v1",
+            "quarter": 23,
+            "node_id": null,
+            "fields": {
+              "외교": {
+                "initial": "160",
+                "trend_field": "외교",
+                "growth_multiplier": "5.657142857142857142857142857142857142855",
+                "value": "176.7642026427950998728252888764862248182"
+              },
+              "행정": {
+                "initial": "390",
+                "trend_field": "행정",
+                "growth_multiplier": "3.919246031746031746031746031746031746032",
+                "value": "421.8652493341588993431480045094294020629"
+              }
+            },
+            "base": "273.0763161119186920803653646954685711100"
+          },
+          "workload_duration": {
+            "version": "era-workload-v1",
+            "phase": "preview",
+            "fixed_quarter": 23,
+            "reference": "273.0763161119186920803653646954685711100",
+            "current_base": "266.3716353951057280286163708512094875749",
+            "ratio": "1.025170400395177191741308102494216914913",
+            "original": {
+              "min": 4,
+              "base": 4,
+              "max": 4
+            },
+            "converted": {
+              "min": 5,
+              "base": 5,
+              "max": 5
+            }
+          },
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [
+                  "조선 중앙 외교 −2.60%p"
+                ],
+                "direct": [
+                  "완료 실패 시 협력 미성립: 조청 수교·통상조약"
+                ],
+                "start_direct": [
+                  "협력 약속만 등록·완료 전 미성립"
+                ],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [
+                  "조선 중앙 외교 −0.65%p"
+                ],
+                "direct": [
+                  "완료 실패 시 협력 미성립: 조청 수교·통상조약"
+                ],
+                "start_direct": [
+                  "협력 약속만 등록·완료 전 미성립"
+                ],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [
+                  "조선 중앙 외교 0.00%p"
+                ],
+                "direct": [
+                  "완료 실패 시 협력 미성립: 조청 수교·통상조약"
+                ],
+                "start_direct": [
+                  "협력 약속만 등록·완료 전 미성립"
+                ],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [
+                  "조선 중앙 외교 +0.81~+0.98%p"
+                ],
+                "direct": [
+                  "완료 성공 이상이면 협력 성립: 조청 수교·통상조약"
+                ],
+                "start_direct": [
+                  "협력 약속만 등록·완료 전 미성립"
+                ],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 5
+              },
+              {
+                "grade": "대성공",
+                "growth": [
+                  "조선 중앙 외교 +3.25~+3.90%p"
+                ],
+                "direct": [
+                  "완료 성공 이상이면 협력 성립: 조청 수교·통상조약"
+                ],
+                "start_direct": [
+                  "협력 약속만 등록·완료 전 미성립"
+                ],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 5
+              },
+              {
+                "grade": "초성공",
+                "growth": [
+                  "조선 중앙 외교 +5.69~+6.83%p"
+                ],
+                "direct": [
+                  "완료 성공 이상이면 협력 성립: 조청 수교·통상조약"
+                ],
+                "start_direct": [
+                  "협력 약속만 등록·완료 전 미성립"
+                ],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 5
+              }
+            ],
+            "burden_reason": "기존 관청 인력·왕래·의전 업무 안에서 집행하며 신규 건축·채용·전비와 예물 추가 현금지출 없음 · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": [
+              "조선 중앙 외교 (해당국 조약의 비준 문서·상호교환·관계관청 시행을 통한 외교 실무 기반 개선)",
+              "조청 수교·통상조약 · 제1조 정기 친선 진헌과 답례 예우: 군신의 복종 의무·책봉 승인·출병·군량·전비 요구권과 내정·대외교섭 지휘권을 두지 않는다. 즉위는 조선이 정하고 사절로 통고하며 청의 축하 회답은 효력 요건이 아니다. 정기 사절은 연1회, 예물과 답례는 토산품 각1함으로 한정하며 기존 의전 운영 범위에서 처리한다. 접견은 기립 경례로 하고 황제 칭호에 의전상 존중을 표하되 신하의 배례를 요구하지 않는다. 어느 쪽도 예물·사절 규모를 일방적으로 늘리지 않으며 충돌하는 종전 관행은 적용하지 않는다. 기존 적법 접경교역과 계약을 유지하고 해상 통상은 조선 제물포와 청 광저우의 지정 통상구역에서 행한다. 제물포 구역은 기존 조영 조약의 합의 경계를 준용하고 광저우는 항구의 기존 통상·거류 구역을 사용하며 내륙 자유 통상은 허용하지 않는다. 상호 법과 재판권을 존중하고 영사의 통지·접견·변론 지원·재심 청구를 보장한다. 토지는 매각하지 않고 소유자 동의로 5년 등록 임대 후 갱신 심사하며 무허가 전대·구역 확대를 금한다. 일반 관세는 상품가액의5%로 상호 적용하고 일반 인상은60일 전에 통지한다. 일반 관세·부두료·창고료·일반 이용절차에 상호 최혜국대우를 적용하되 군사·포교·재판권·독점권은 확대하지 않는다. 아편·밀수는 금지하고 긴급 금지는 통지 예외로 한다. 소수 영사경비는 호위만 하며 독자 순찰·수색·체포를 금한다. 실제 조난은 개항장 밖에서도 현지 관아 즉시 통지 아래 구호·필수 수리만 허용하고 항해 불능 선박에 기한만으로 출항을 강요하지 않는다. 수도 공관은 별도 합의한다. 개정·종료는6개월 전 서면 통지와 협의로 처리하며 진행 중 재판·적법 계약은 보호한다. 비준문서 상호교환일에 발효하고 그 전에는 기존의 적법한 교역만 유지한다. 신규 시설·함선·병력·토지매각·즉시 현금 보상은 없다. · 별도 종료 전까지 · 수교 관계 확립, 교역 허용"
+            ]
+          },
+          "requirement_value": 1.3862943611198906,
+          "relative_power": {
+            "base": 266.37163539510567,
+            "national_scores": {
+              "외교": 168.9426405678125,
+              "행정": 419.98780121222694
+            },
+            "expert": 0.0,
+            "political": 1.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": -1.5476637296067728,
+            "development_log2": -0.035863729606772754,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "외교",
+                "행정"
+              ],
+              "initial_scores": {
+                "외교": 160.0,
+                "행정": 390.0
+              },
+              "initial_national_scores": {
+                "외교": 160.0,
+                "행정": 390.0
+              },
+              "national_bonus": 6,
+              "log2_relative": 0.0
+            }
+          },
+          "relative_forecast": {
+            "version": "integrated-v2",
+            "advantage": -2.440458090726663,
+            "distribution_kind": "nonopposed",
+            "ours": {
+              "base": 266.37163539510567,
+              "national_scores": {
+                "외교": 168.9426405678125,
+                "행정": 419.98780121222694
+              },
+              "expert": 0.0,
+              "political": 1.0,
+              "royal": 0.0,
+              "budget": 0.0,
+              "advantage": -1.5476637296067728,
+              "development_log2": -0.035863729606772754,
+              "initial_anchor": {
+                "quarter": 0,
+                "country": "조선",
+                "node_id": null,
+                "fields": [
+                  "외교",
+                  "행정"
+                ],
+                "initial_scores": {
+                  "외교": 160.0,
+                  "행정": 390.0
+                },
+                "initial_national_scores": {
+                  "외교": 160.0,
+                  "행정": 390.0
+                },
+                "national_bonus": 6,
+                "log2_relative": 0.0
+              }
+            },
+            "opponent": null,
+            "requirement": 1.3862943611198906,
+            "probabilities": {
+              "초실패": 0.21986086333066446,
+              "대실패": 0.4,
+              "실패": 0.29999999999999993,
+              "성공": 0.08013913666933559,
+              "대성공": 0,
+              "초성공": 0
+            }
+          }
+        }
+      ],
+      "situation": {
+        "problem": "전하, 청나라 공사와 조약의 본문과 세목에 뜻을 모았사옵니다. 합의한 권리와 의무를 바꾸지 않고 비준 문서의 상호교환과 관세·영사·왕래 절차를 관계 관청의 집행으로 잇고자 하옵니다. 아직 비준과 발효를 마친 것은 아니옵니다.",
+        "context_basis": "이번 회의에서 국왕과 양국 전권대표가 합의하고 각 부가 정리한 조건",
+        "fact_status": "조약 문안·세목 합의는 확인되었으나 비준·발효는 아직 미완료",
+        "stakes": "기존 교역을 보호하며 정식 외교관계와 조약 시행 확립",
+        "stakeholders": [
+          {
+            "actor": "윤태희 외무대신",
+            "interest": "합의한 조약의 일관된 집행",
+            "demand": "관계 관청의 분장과 문안 통일",
+            "action": "대표 집행자로 비준 문서와 시행 업무를 총괄한다."
+          },
+          {
+            "actor": "청나라 공사",
+            "interest": "상호 합의한 권리와 의무의 보존",
+            "demand": "새 특권 없이 합의한 본문·세목 이행",
+            "action": "현장 전권으로 조약 본문과 세목에 합의하였다."
+          },
+          {
+            "actor": "서윤경 재정대신",
+            "interest": "관세와 기존 세입의 중복 방지",
+            "demand": "5% 관세와 시설수입 구분",
+            "action": "관세 시행과 기존 조달·의전 비용 범위를 대조한다."
+          }
+        ]
+      },
+      "situation_hash": "a143a5228c76fbd373c55f9d66203683e4957cbb51053f97f1ca262d1aa1cf3c",
+      "free_action": true,
+      "free_action_version": 2,
+      "difficulty": "어려움",
+      "result_speech": {
+        "초실패": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+        "대실패": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+        "실패": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+        "성공": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+        "대성공": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+        "초성공": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다."
+      },
+      "free_action_origin": {
+        "type": "policy_competition",
+        "opponent": null
+      },
+      "effect_selection_version": 1,
+      "numbered_policy": {
+        "version": 1,
+        "nonopposed_dc": {
+          "매우쉬움": 13,
+          "쉬움": 15,
+          "보통": 17,
+          "다소어려움": 18,
+          "어려움": 19,
+          "매우어려움": 20,
+          "극한": 21
+        },
+        "selection": "1번 비대항, 2·3번은 1번과 대항",
+        "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+        "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+        "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
+      },
+      "quarter": 23,
+      "status": "awaiting_player_free_action",
+      "type_validation_version": 2,
+      "dialogue_validation_version": 1,
+      "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "조선 외교": 2,
+            "조선 행정": 5,
+            "풍양조씨파": 1,
+            "외교총괄 역량": 0
+          },
+          "excluded": [],
+          "total": 8,
+          "source_field_id": 104,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "applied_capacity_field_ids": [
+            104
+          ]
+        }
+      },
+      "completion_bonuses": {
+        "1": {
+          "parts": {
+            "외교총괄 역량": 0
+          },
+          "excluded": [],
+          "total": 0,
+          "source_field_id": 104,
+          "applied_capacity_field_ids": [
+            104
+          ],
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "start-capacities"
+        }
+      },
+      "baseline_bonus": {
+        "parts": {
+          "조선 외교": 2,
+          "조선 행정": 5,
+          "풍양조씨파": 1,
+          "외교총괄 역량": 0
+        },
+        "excluded": [],
+        "total": 8,
+        "source_field_id": 104,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          104
+        ]
+      },
+      "relative_rule": {
+        "version": "integrated-v2",
+        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+        "draw_sides": 9007199254740992,
+        "national_floor": 1,
+        "anchor_quarter": 0,
+        "national_reference": 7,
+        "support_reference": 3,
+        "support_knee": 5,
+        "coefficients": {
+          "initial_national": 0.5638,
+          "relative_development": 1.0,
+          "expert": 0.4406,
+          "support": 0.474,
+          "royal": 0.4345,
+          "budget": 0.553,
+          "nonopposed_intercept": 0.4935,
+          "opposed_contrast": 0.6958,
+          "opposed_difficulty": 0.7268,
+          "opposed_tie": 0.20067069546215124,
+          "roleplay": 0.5077,
+          "completion_expert": 0.2,
+          "agreed_start_royal": 0.2
+        },
+        "difficulty": {
+          "매우쉬움": {
+            "nonopposed": -1.3862943611198906,
+            "opposed": -0.7,
+            "completion": -0.8472978603872037,
+            "reward": "0.60"
+          },
+          "쉬움": {
+            "nonopposed": -0.4054651081081644,
+            "opposed": -0.35,
+            "completion": -0.4054651081081644,
+            "reward": "0.80"
+          },
+          "보통": {
+            "nonopposed": 0.4054651081081644,
+            "opposed": 0,
+            "completion": 0,
+            "reward": "1.00"
+          },
+          "다소어려움": {
+            "nonopposed": 0.8472978603872037,
+            "opposed": 0.35,
+            "completion": 0.4054651081081644,
+            "reward": "1.15"
+          },
+          "어려움": {
+            "nonopposed": 1.3862943611198906,
+            "opposed": 0.7,
+            "completion": 0.8472978603872037,
+            "reward": "1.30"
+          },
+          "매우어려움": {
+            "nonopposed": 2.1972245773362196,
+            "opposed": 1.05,
+            "completion": 1.3862943611198906,
+            "reward": "1.50"
+          },
+          "극한": {
+            "nonopposed": 2.9444389791664403,
+            "opposed": 1.4,
+            "completion": 2.1972245773362196,
+            "reward": "1.75"
+          }
+        },
+        "calibration": {
+          "historical_cases": 63,
+          "success_mae_pp": 2.77581,
+          "success_max_error_pp": 5.20336,
+          "held_out": false
+        },
+        "completion_conditions": false
+      },
+      "relative_node_id": null,
+      "workload_rule": {
+        "version": "era-workload-v1",
+        "activation_quarter": 17,
+        "baseline_year": 1836,
+        "comparison_year": 1936,
+        "quarter_count": 400,
+        "task_normalizer": 30,
+        "minimum_duration": 1,
+        "duration_rounding": "ceiling",
+        "royal_trend_field": "행정",
+        "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+        "after_1936": "deferred-block-new-publication",
+        "median_growth_multipliers": {
+          "교육": "5.539545454545454545454545454545454545455",
+          "교통·통신": "4.218149825540125771072653289743359027424",
+          "기술": "4.634979480164158686730506155950752393981",
+          "농림수산": "2.559202637889688249400479616306954436450",
+          "민심": "4.278301886792452830188679245283018867924",
+          "보건": "7.09883720930232558139534883720930232558",
+          "산업": "5.962459016393442622950819672131147540985",
+          "상업": "3.813293650793650793650793650793650793651",
+          "재정": "3.770696548435608700436489014415141400432",
+          "행정": "3.919246031746031746031746031746031746032",
+          "외교": "5.657142857142857142857142857142857142855",
+          "육군": "5.22727272727272727272727272727272727273",
+          "해군": "5.535714285714285714285714285714285714285"
+        },
+        "comparison_countries": {
+          "교육": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "교통·통신": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "기술": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "농림수산": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "민심": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "보건": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "산업": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "상업": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "재정": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "행정": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "외교": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ],
+          "육군": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ],
+          "해군": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ]
+        },
+        "reference_sources": [
+          "1836거점추정.json",
+          "1836외교군종추정.json",
+          "1836왕권외교추정.json",
+          "외국성장률.json",
+          "외국중앙성장률.json"
+        ]
+      },
+      "relative_baseline_power": {
+        "base": 266.37163539510567,
+        "national_scores": {
+          "외교": 168.9426405678125,
+          "행정": 419.98780121222694
+        },
+        "expert": 0.0,
+        "political": 1.0,
+        "royal": 0.0,
+        "budget": 0.0,
+        "advantage": -1.5476637296067728,
+        "development_log2": -0.035863729606772754,
+        "initial_anchor": {
+          "quarter": 0,
+          "country": "조선",
+          "node_id": null,
+          "fields": [
+            "외교",
+            "행정"
+          ],
+          "initial_scores": {
+            "외교": 160.0,
+            "행정": 390.0
+          },
+          "initial_national_scores": {
+            "외교": 160.0,
+            "행정": 390.0
+          },
+          "national_bonus": 6,
+          "log2_relative": 0.0
+        }
+      },
+      "disclosure_hash": "2721a585bc397fae8ada85623ce17a83ec91dc6dd69f13c17405155c44e6980c",
+      "raw_input": {
+        "id": "q23-qing-formal-treaty-ratification-event",
+        "slot_id": "q23-special-q23-qing-formal-treaty-ratification",
+        "field_ids": [
+          104,
+          126,
+          103
+        ],
+        "reporter_id": "person-03-foreign-minister-4",
+        "title": "자유행동 · 조청 수교·통상조약 비준·시행",
+        "speech": "전하, 청나라 공사와 조약의 본문과 세목에 뜻을 모았사옵니다. 합의한 권리와 의무를 바꾸지 않고 비준 문서의 상호교환과 관세·영사·왕래 절차를 관계 관청의 집행으로 잇고자 하옵니다. 아직 비준과 발효를 마친 것은 아니옵니다.",
+        "type": "policy_competition",
+        "type_reason": "사용자 지정 조약 시행 논의로 양국 대표가 본문·세목에 합의했으며 실제 집행 저지 상대가 없다. 자유행동 단일1번 비대항으로 준비한다.",
+        "stakeholder_review": [
+          {
+            "actor": "윤태희 외무대신",
+            "interest": "합의한 조약의 일관된 집행",
+            "demand": "관계 관청의 분장과 문안 통일",
+            "action": "대표 집행자로 비준 문서와 시행 업무를 총괄한다."
+          },
+          {
+            "actor": "청나라 공사",
+            "interest": "상호 합의한 권리와 의무의 보존",
+            "demand": "새 특권 없이 합의한 본문·세목 이행",
+            "action": "현장 전권으로 조약 본문과 세목에 합의하였다."
+          },
+          {
+            "actor": "서윤경 재정대신",
+            "interest": "관세와 기존 세입의 중복 방지",
+            "demand": "5% 관세와 시설수입 구분",
+            "action": "관세 시행과 기존 조달·의전 비용 범위를 대조한다."
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "proposer_id": "person-03-foreign-minister-4",
+            "title": "조청 수교·통상조약 비준·시행 추진",
+            "speech": "전하, 합의한 조약의 정본과 비준 문서를 마련하고 상호교환 절차를 진행하겠사옵니다. 재정·통상·재판 담당자가 관세와 영사 절차, 기존 교역과 새 통상구역의 인계를 맡도록 하되 새 시설이나 인원을 청하지 않겠사옵니다.",
+            "expected_effect": "완료 시 청나라와 정식 수교·통상조약 발효. 중앙 외교 실무 기반 강화.",
+            "expected_effect_short": "완료 시 청나라와 정식 수교·통상조약 발효 및 중앙 외교 기반 강화. 착수만으로 관계를 변경하지 않는다.",
+            "policy_id": "q23-qing-formal-treaty-ratification-event-policy",
+            "mode": "project",
+            "cash_cost": 0,
+            "reward_kind": "무료즉시",
+            "extra_burden": "1",
+            "burden_reason": "기존 관청 인력·왕래·의전 업무 안에서 집행하며 신규 건축·채용·전비와 예물 추가 현금지출 없음",
+            "effect_review": {
+              "primary": "growth",
+              "direct_result": "합의한 조약의 비준·시행을 담당하는 외교 실무 정착",
+              "reason": "외교와 관청 행정을 연결하는 독립된 상대국별 시행 사업",
+              "nonduplication": "관세는 기존 활성화한 관세식에서만 지급. 별도 현금·시설·추가 태도 보상 없음"
+            },
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "외교",
+                "행정"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": []
+            },
+            "requirement": {
+              "difficulty": "어려움",
+              "reason": "책봉 없는 새 관계와 정기 의전·통상·재판의 권한 경계를 여러 관청에 시행하는 상당한 권한 조정"
+            },
+            "growth_targets": [
+              {
+                "country": "조선",
+                "scope": "central",
+                "score": "외교",
+                "reason": "해당국 조약의 비준 문서·상호교환·관계관청 시행을 통한 외교 실무 기반 개선"
+              }
+            ],
+            "execution_by_grade": {
+              "초실패": "none",
+              "대실패": "none",
+              "실패": "none",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "component_spec": {
+              "field_id": 104,
+              "success_name": "청나라 조약 비준·시행 경험",
+              "failure_name": "청나라 조약 비준·시행 혼선"
+            },
+            "project_spec": {
+              "project_type": "objective",
+              "cash": {
+                "min": 0,
+                "base": 0,
+                "max": 0
+              },
+              "duration": {
+                "min": 4,
+                "base": 4,
+                "max": 4
+              },
+              "completion_dc": 13,
+              "completion_level": "다소어려움",
+              "completion_reason": "합의한 정본과 관세·영사·통상 절차를 상호교환과 실제 발효로 연결",
+              "completion_field_ids": [
+                104
+              ],
+              "completion_effects_by_grade": {
+                "초실패": [],
+                "대실패": [],
+                "실패": [],
+                "성공": [],
+                "대성공": [],
+                "초성공": []
+              },
+              "result_speech": {
+                "초실패": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+                "대실패": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+                "실패": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+                "성공": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+                "대성공": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+                "초성공": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다."
+              }
+            },
+            "cooperation_spec": {
+              "country": "청나라",
+              "collection": "treaties",
+              "operation": "create",
+              "record": {
+                "id": "joseon-qing-formal-friendship-commerce",
+                "name": "조청 수교·통상조약",
+                "type": "수교·통상",
+                "terms": "제1조 정기 친선 진헌과 답례 예우: 군신의 복종 의무·책봉 승인·출병·군량·전비 요구권과 내정·대외교섭 지휘권을 두지 않는다. 즉위는 조선이 정하고 사절로 통고하며 청의 축하 회답은 효력 요건이 아니다. 정기 사절은 연1회, 예물과 답례는 토산품 각1함으로 한정하며 기존 의전 운영 범위에서 처리한다. 접견은 기립 경례로 하고 황제 칭호에 의전상 존중을 표하되 신하의 배례를 요구하지 않는다. 어느 쪽도 예물·사절 규모를 일방적으로 늘리지 않으며 충돌하는 종전 관행은 적용하지 않는다. 기존 적법 접경교역과 계약을 유지하고 해상 통상은 조선 제물포와 청 광저우의 지정 통상구역에서 행한다. 제물포 구역은 기존 조영 조약의 합의 경계를 준용하고 광저우는 항구의 기존 통상·거류 구역을 사용하며 내륙 자유 통상은 허용하지 않는다. 상호 법과 재판권을 존중하고 영사의 통지·접견·변론 지원·재심 청구를 보장한다. 토지는 매각하지 않고 소유자 동의로 5년 등록 임대 후 갱신 심사하며 무허가 전대·구역 확대를 금한다. 일반 관세는 상품가액의5%로 상호 적용하고 일반 인상은60일 전에 통지한다. 일반 관세·부두료·창고료·일반 이용절차에 상호 최혜국대우를 적용하되 군사·포교·재판권·독점권은 확대하지 않는다. 아편·밀수는 금지하고 긴급 금지는 통지 예외로 한다. 소수 영사경비는 호위만 하며 독자 순찰·수색·체포를 금한다. 실제 조난은 개항장 밖에서도 현지 관아 즉시 통지 아래 구호·필수 수리만 허용하고 항해 불능 선박에 기한만으로 출항을 강요하지 않는다. 수도 공관은 별도 합의한다. 개정·종료는6개월 전 서면 통지와 협의로 처리하며 진행 중 재판·적법 계약은 보호한다. 비준문서 상호교환일에 발효하고 그 전에는 기존의 적법한 교역만 유지한다. 신규 시설·함선·병력·토지매각·즉시 현금 보상은 없다.",
+                "end_quarter": null
+              },
+              "facts": {
+                "relation": "established",
+                "trade_active": true
+              }
+            },
+            "response": {
+              "action": "조약 정본과 비준문서 상호교환 및 관세·영사·통상 시행 분장",
+              "burden": "기존 담당자의 문안 대조·인계 업무와 일정을 조정",
+              "observable_result": "해당국 조약 비준·발효와 정식 외교관계 확립"
+            }
+          }
+        ],
+        "situation": {
+          "problem": "전하, 청나라 공사와 조약의 본문과 세목에 뜻을 모았사옵니다. 합의한 권리와 의무를 바꾸지 않고 비준 문서의 상호교환과 관세·영사·왕래 절차를 관계 관청의 집행으로 잇고자 하옵니다. 아직 비준과 발효를 마친 것은 아니옵니다.",
+          "context_basis": "이번 회의에서 국왕과 양국 전권대표가 합의하고 각 부가 정리한 조건",
+          "fact_status": "조약 문안·세목 합의는 확인되었으나 비준·발효는 아직 미완료",
+          "stakes": "기존 교역을 보호하며 정식 외교관계와 조약 시행 확립",
+          "stakeholders": [
+            {
+              "actor": "윤태희 외무대신",
+              "interest": "합의한 조약의 일관된 집행",
+              "demand": "관계 관청의 분장과 문안 통일",
+              "action": "대표 집행자로 비준 문서와 시행 업무를 총괄한다."
+            },
+            {
+              "actor": "청나라 공사",
+              "interest": "상호 합의한 권리와 의무의 보존",
+              "demand": "새 특권 없이 합의한 본문·세목 이행",
+              "action": "현장 전권으로 조약 본문과 세목에 합의하였다."
+            },
+            {
+              "actor": "서윤경 재정대신",
+              "interest": "관세와 기존 세입의 중복 방지",
+              "demand": "5% 관세와 시설수입 구분",
+              "action": "관세 시행과 기존 조달·의전 비용 범위를 대조한다."
+            }
+          ]
+        },
+        "situation_hash": "a143a5228c76fbd373c55f9d66203683e4957cbb51053f97f1ca262d1aa1cf3c",
+        "free_action": true,
+        "free_action_version": 2,
+        "difficulty": "어려움",
+        "result_speech": {
+          "초실패": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+          "대실패": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+          "실패": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+          "성공": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+          "대성공": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+          "초성공": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다."
+        }
+      }
+    },
+    {
+      "id": "q23-japan-formal-treaty-ratification-event",
+      "slot_id": "q23-special-q23-japan-formal-treaty-ratification",
+      "field_ids": [
+        104,
+        127,
+        103
+      ],
+      "reporter_id": "person-03-foreign-minister-4",
+      "title": "자유행동 · 조일 수교·통상조약 비준·시행",
+      "speech": "전하, 일본 공사와 조약의 본문과 세목에 뜻을 모았사옵니다. 합의한 권리와 의무를 바꾸지 않고 비준 문서의 상호교환과 관세·영사·왕래 절차를 관계 관청의 집행으로 잇고자 하옵니다. 아직 비준과 발효를 마친 것은 아니옵니다.",
+      "type": "policy_competition",
+      "type_reason": "사용자 지정 조약 시행 논의로 양국 대표가 본문·세목에 합의했으며 실제 집행 저지 상대가 없다. 자유행동 단일1번 비대항으로 준비한다.",
+      "stakeholder_review": [
+        {
+          "actor": "윤태희 외무대신",
+          "interest": "합의한 조약의 일관된 집행",
+          "demand": "관계 관청의 분장과 문안 통일",
+          "action": "대표 집행자로 비준 문서와 시행 업무를 총괄한다."
+        },
+        {
+          "actor": "일본 공사",
+          "interest": "상호 합의한 권리와 의무의 보존",
+          "demand": "새 특권 없이 합의한 본문·세목 이행",
+          "action": "현장 전권으로 조약 본문과 세목에 합의하였다."
+        },
+        {
+          "actor": "서윤경 재정대신",
+          "interest": "관세와 기존 세입의 중복 방지",
+          "demand": "5% 관세와 시설수입 구분",
+          "action": "관세 시행과 기존 조달·의전 비용 범위를 대조한다."
+        }
+      ],
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-03-foreign-minister-4",
+          "title": "조일 수교·통상조약 비준·시행 추진",
+          "speech": "전하, 합의한 조약의 정본과 비준 문서를 마련하고 상호교환 절차를 진행하겠사옵니다. 재정·통상·재판 담당자가 관세와 영사 절차, 기존 교역과 새 통상구역의 인계를 맡도록 하되 새 시설이나 인원을 청하지 않겠사옵니다.",
+          "expected_effect": "완료 시 일본와 정식 수교·통상조약 발효. 중앙 외교 실무 기반 강화.",
+          "expected_effect_short": "완료 시 일본와 정식 수교·통상조약 발효 및 중앙 외교 기반 강화. 착수만으로 관계를 변경하지 않는다.",
+          "policy_id": "q23-japan-formal-treaty-ratification-event-policy",
+          "mode": "project",
+          "cash_cost": "0.00",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 관청 인력·왕래·의전 업무 안에서 집행하며 신규 건축·채용·전비와 예물 추가 현금지출 없음",
+          "effect_review": {
+            "primary": "growth",
+            "direct_result": "합의한 조약의 비준·시행을 담당하는 외교 실무 정착",
+            "reason": "외교와 관청 행정을 연결하는 독립된 상대국별 시행 사업",
+            "nonduplication": "관세는 기존 활성화한 관세식에서만 지급. 별도 현금·시설·추가 태도 보상 없음",
+            "version": 1
+          },
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "외교",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "policy_id": "q23-japan-formal-treaty-ratification-event-policy"
+          },
+          "requirement": {
+            "difficulty": "다소어려움",
+            "reason": "기존 왜관과 제물포·나가사키의 교역, 관세·영사·재판 절차를 잇는 새 조약 시행 업무의 의존관계"
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "central",
+              "score": "외교",
+              "reason": "해당국 조약의 비준 문서·상호교환·관계관청 시행을 통한 외교 실무 기반 개선"
+            }
+          ],
+          "execution_by_grade": {
+            "초실패": "none",
+            "대실패": "none",
+            "실패": "none",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "component_spec": {
+            "field_id": 104,
+            "success_name": "일본 조약 비준·시행 경험",
+            "failure_name": "일본 조약 비준·시행 혼선"
+          },
+          "project_spec": {
+            "project_type": "objective",
+            "cash": {
+              "min": "0.00",
+              "base": "0.00",
+              "max": "0.00"
+            },
+            "duration": {
+              "min": 4,
+              "base": 4,
+              "max": 4
+            },
+            "completion_dc": 13,
+            "completion_level": "다소어려움",
+            "completion_reason": "합의한 정본과 관세·영사·통상 절차를 상호교환과 실제 발효로 연결",
+            "completion_field_ids": [
+              104
+            ],
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "result_speech": {
+              "초실패": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+              "대실패": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+              "실패": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+              "성공": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+              "대성공": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+              "초성공": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다."
+            },
+            "completion_requirement": 0.4054651081081644
+          },
+          "cooperation_spec": {
+            "country": "일본",
+            "collection": "treaties",
+            "operation": "create",
+            "record": {
+              "id": "joseon-japan-formal-friendship-commerce",
+              "name": "조일 수교·통상조약",
+              "type": "수교·통상",
+              "terms": "왜관의 기존 허용 거래·왕래를 유지하고 기존 허용범위 안의 거래량을 동결하거나 줄이지 않는다. 제물포를 추가 통상항으로 하고 조선 상인은 일본 나가사키의 지정 통상구역에서 같은 통상 권리를 갖는다. 제물포는 조영 조약의 합의 경계, 나가사키는 기존 항구의 통상·거류 구역을 사용하며 내륙 자유 통상과 무허가 구역 확대는 허용하지 않는다. 상호 대등한 외교관계를 명시하고 기존 왜관의 적법 계약은 보호한다. 상호 법과 재판권을 존중하고 영사의 통지·접견·변론 지원·재심 청구를 보장한다. 토지는 매각하지 않고 소유자 동의로 5년 등록 임대 후 갱신 심사하며 무허가 전대·구역 확대를 금한다. 일반 관세는 상품가액의5%로 상호 적용하고 일반 인상은60일 전에 통지한다. 일반 관세·부두료·창고료·일반 이용절차에 상호 최혜국대우를 적용하되 군사·포교·재판권·독점권은 확대하지 않는다. 아편·밀수는 금지하고 긴급 금지는 통지 예외로 한다. 소수 영사경비는 호위만 하며 독자 순찰·수색·체포를 금한다. 실제 조난은 개항장 밖에서도 현지 관아 즉시 통지 아래 구호·필수 수리만 허용하고 항해 불능 선박에 기한만으로 출항을 강요하지 않는다. 수도 공관은 별도 합의한다. 개정·종료는6개월 전 서면 통지와 협의로 처리하며 진행 중 재판·적법 계약은 보호한다. 비준문서 상호교환일에 발효하고 그 전에는 기존의 적법한 교역만 유지한다. 신규 시설·함선·병력·토지매각·즉시 현금 보상은 없다.",
+              "end_quarter": null
+            },
+            "facts": {
+              "relation": "established",
+              "trade_active": true
+            }
+          },
+          "response": {
+            "action": "조약 정본과 비준문서 상호교환 및 관세·영사·통상 시행 분장",
+            "burden": "기존 담당자의 문안 대조·인계 업무와 일정을 조정",
+            "observable_result": "해당국 조약 비준·발효와 정식 외교관계 확립"
+          },
+          "total_terms_version": 1,
+          "effect_selection_version": 1,
+          "cooperation_frozen": {
+            "country": "일본",
+            "collection": "treaties",
+            "operation": "create",
+            "record": {
+              "id": "joseon-japan-formal-friendship-commerce",
+              "name": "조일 수교·통상조약",
+              "type": "수교·통상",
+              "terms": "왜관의 기존 허용 거래·왕래를 유지하고 기존 허용범위 안의 거래량을 동결하거나 줄이지 않는다. 제물포를 추가 통상항으로 하고 조선 상인은 일본 나가사키의 지정 통상구역에서 같은 통상 권리를 갖는다. 제물포는 조영 조약의 합의 경계, 나가사키는 기존 항구의 통상·거류 구역을 사용하며 내륙 자유 통상과 무허가 구역 확대는 허용하지 않는다. 상호 대등한 외교관계를 명시하고 기존 왜관의 적법 계약은 보호한다. 상호 법과 재판권을 존중하고 영사의 통지·접견·변론 지원·재심 청구를 보장한다. 토지는 매각하지 않고 소유자 동의로 5년 등록 임대 후 갱신 심사하며 무허가 전대·구역 확대를 금한다. 일반 관세는 상품가액의5%로 상호 적용하고 일반 인상은60일 전에 통지한다. 일반 관세·부두료·창고료·일반 이용절차에 상호 최혜국대우를 적용하되 군사·포교·재판권·독점권은 확대하지 않는다. 아편·밀수는 금지하고 긴급 금지는 통지 예외로 한다. 소수 영사경비는 호위만 하며 독자 순찰·수색·체포를 금한다. 실제 조난은 개항장 밖에서도 현지 관아 즉시 통지 아래 구호·필수 수리만 허용하고 항해 불능 선박에 기한만으로 출항을 강요하지 않는다. 수도 공관은 별도 합의한다. 개정·종료는6개월 전 서면 통지와 협의로 처리하며 진행 중 재판·적법 계약은 보호한다. 비준문서 상호교환일에 발효하고 그 전에는 기존의 적법한 교역만 유지한다. 신규 시설·함선·병력·토지매각·즉시 현금 보상은 없다.",
+              "end_quarter": null
+            },
+            "facts": {
+              "relation": "established",
+              "trade_active": true
+            },
+            "previous_record": null,
+            "previous_facts": {
+              "relation": "traditional",
+              "trade_active": true
+            }
+          },
+          "cooperation_frozen_hash": "e5fcf754ea57429e2ba7083b064ed85d2995dcfa0f1f1f1115ba15387fdf528a",
+          "economy_multiplier": "1.00",
+          "base_cash_cost": 0,
+          "task_reward": {
+            "version": 2,
+            "difficulty": "다소어려움",
+            "multiplier": "1.15"
+          },
+          "workload_reference": {
+            "version": "era-workload-v1",
+            "quarter": 23,
+            "node_id": null,
+            "fields": {
+              "외교": {
+                "initial": "160",
+                "trend_field": "외교",
+                "growth_multiplier": "5.657142857142857142857142857142857142855",
+                "value": "176.7642026427950998728252888764862248182"
+              },
+              "행정": {
+                "initial": "390",
+                "trend_field": "행정",
+                "growth_multiplier": "3.919246031746031746031746031746031746032",
+                "value": "421.8652493341588993431480045094294020629"
+              }
+            },
+            "base": "273.0763161119186920803653646954685711100"
+          },
+          "workload_duration": {
+            "version": "era-workload-v1",
+            "phase": "preview",
+            "fixed_quarter": 23,
+            "reference": "273.0763161119186920803653646954685711100",
+            "current_base": "266.3716353951057280286163708512094875749",
+            "ratio": "1.025170400395177191741308102494216914913",
+            "original": {
+              "min": 4,
+              "base": 4,
+              "max": 4
+            },
+            "converted": {
+              "min": 5,
+              "base": 5,
+              "max": 5
+            }
+          },
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [
+                  "조선 중앙 외교 −2.30%p"
+                ],
+                "direct": [
+                  "완료 실패 시 협력 미성립: 조일 수교·통상조약"
+                ],
+                "start_direct": [
+                  "협력 약속만 등록·완료 전 미성립"
+                ],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [
+                  "조선 중앙 외교 −0.58%p"
+                ],
+                "direct": [
+                  "완료 실패 시 협력 미성립: 조일 수교·통상조약"
+                ],
+                "start_direct": [
+                  "협력 약속만 등록·완료 전 미성립"
+                ],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [
+                  "조선 중앙 외교 0.00%p"
+                ],
+                "direct": [
+                  "완료 실패 시 협력 미성립: 조일 수교·통상조약"
+                ],
+                "start_direct": [
+                  "협력 약속만 등록·완료 전 미성립"
+                ],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [
+                  "조선 중앙 외교 +0.72~+0.86%p"
+                ],
+                "direct": [
+                  "완료 성공 이상이면 협력 성립: 조일 수교·통상조약"
+                ],
+                "start_direct": [
+                  "협력 약속만 등록·완료 전 미성립"
+                ],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 5
+              },
+              {
+                "grade": "대성공",
+                "growth": [
+                  "조선 중앙 외교 +2.88~+3.45%p"
+                ],
+                "direct": [
+                  "완료 성공 이상이면 협력 성립: 조일 수교·통상조약"
+                ],
+                "start_direct": [
+                  "협력 약속만 등록·완료 전 미성립"
+                ],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 5
+              },
+              {
+                "grade": "초성공",
+                "growth": [
+                  "조선 중앙 외교 +5.03~+6.04%p"
+                ],
+                "direct": [
+                  "완료 성공 이상이면 협력 성립: 조일 수교·통상조약"
+                ],
+                "start_direct": [
+                  "협력 약속만 등록·완료 전 미성립"
+                ],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 5
+              }
+            ],
+            "burden_reason": "기존 관청 인력·왕래·의전 업무 안에서 집행하며 신규 건축·채용·전비와 예물 추가 현금지출 없음 · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": [
+              "조선 중앙 외교 (해당국 조약의 비준 문서·상호교환·관계관청 시행을 통한 외교 실무 기반 개선)",
+              "조일 수교·통상조약 · 왜관의 기존 허용 거래·왕래를 유지하고 기존 허용범위 안의 거래량을 동결하거나 줄이지 않는다. 제물포를 추가 통상항으로 하고 조선 상인은 일본 나가사키의 지정 통상구역에서 같은 통상 권리를 갖는다. 제물포는 조영 조약의 합의 경계, 나가사키는 기존 항구의 통상·거류 구역을 사용하며 내륙 자유 통상과 무허가 구역 확대는 허용하지 않는다. 상호 대등한 외교관계를 명시하고 기존 왜관의 적법 계약은 보호한다. 상호 법과 재판권을 존중하고 영사의 통지·접견·변론 지원·재심 청구를 보장한다. 토지는 매각하지 않고 소유자 동의로 5년 등록 임대 후 갱신 심사하며 무허가 전대·구역 확대를 금한다. 일반 관세는 상품가액의5%로 상호 적용하고 일반 인상은60일 전에 통지한다. 일반 관세·부두료·창고료·일반 이용절차에 상호 최혜국대우를 적용하되 군사·포교·재판권·독점권은 확대하지 않는다. 아편·밀수는 금지하고 긴급 금지는 통지 예외로 한다. 소수 영사경비는 호위만 하며 독자 순찰·수색·체포를 금한다. 실제 조난은 개항장 밖에서도 현지 관아 즉시 통지 아래 구호·필수 수리만 허용하고 항해 불능 선박에 기한만으로 출항을 강요하지 않는다. 수도 공관은 별도 합의한다. 개정·종료는6개월 전 서면 통지와 협의로 처리하며 진행 중 재판·적법 계약은 보호한다. 비준문서 상호교환일에 발효하고 그 전에는 기존의 적법한 교역만 유지한다. 신규 시설·함선·병력·토지매각·즉시 현금 보상은 없다. · 별도 종료 전까지 · 수교 관계 확립, 교역 허용"
+            ]
+          },
+          "requirement_value": 0.8472978603872037,
+          "relative_power": {
+            "base": 266.37163539510567,
+            "national_scores": {
+              "외교": 168.9426405678125,
+              "행정": 419.98780121222694
+            },
+            "expert": 0.0,
+            "political": 1.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": -1.5476637296067728,
+            "development_log2": -0.035863729606772754,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "외교",
+                "행정"
+              ],
+              "initial_scores": {
+                "외교": 160.0,
+                "행정": 390.0
+              },
+              "initial_national_scores": {
+                "외교": 160.0,
+                "행정": 390.0
+              },
+              "national_bonus": 6,
+              "log2_relative": 0.0
+            }
+          },
+          "relative_forecast": {
+            "version": "integrated-v2",
+            "advantage": -1.9014615899939764,
+            "distribution_kind": "nonopposed",
+            "ours": {
+              "base": 266.37163539510567,
+              "national_scores": {
+                "외교": 168.9426405678125,
+                "행정": 419.98780121222694
+              },
+              "expert": 0.0,
+              "political": 1.0,
+              "royal": 0.0,
+              "budget": 0.0,
+              "advantage": -1.5476637296067728,
+              "development_log2": -0.035863729606772754,
+              "initial_anchor": {
+                "quarter": 0,
+                "country": "조선",
+                "node_id": null,
+                "fields": [
+                  "외교",
+                  "행정"
+                ],
+                "initial_scores": {
+                  "외교": 160.0,
+                  "행정": 390.0
+                },
+                "initial_national_scores": {
+                  "외교": 160.0,
+                  "행정": 390.0
+                },
+                "national_bonus": 6,
+                "log2_relative": 0.0
+              }
+            },
+            "opponent": null,
+            "requirement": 0.8472978603872037,
+            "probabilities": {
+              "초실패": 0.17005685935769374,
+              "대실패": 0.4,
+              "실패": 0.29999999999999993,
+              "성공": 0.12994314064230628,
+              "대성공": 0,
+              "초성공": 0
+            }
+          }
+        }
+      ],
+      "situation": {
+        "problem": "전하, 일본 공사와 조약의 본문과 세목에 뜻을 모았사옵니다. 합의한 권리와 의무를 바꾸지 않고 비준 문서의 상호교환과 관세·영사·왕래 절차를 관계 관청의 집행으로 잇고자 하옵니다. 아직 비준과 발효를 마친 것은 아니옵니다.",
+        "context_basis": "이번 회의에서 국왕과 양국 전권대표가 합의하고 각 부가 정리한 조건",
+        "fact_status": "조약 문안·세목 합의는 확인되었으나 비준·발효는 아직 미완료",
+        "stakes": "기존 교역을 보호하며 정식 외교관계와 조약 시행 확립",
+        "stakeholders": [
+          {
+            "actor": "윤태희 외무대신",
+            "interest": "합의한 조약의 일관된 집행",
+            "demand": "관계 관청의 분장과 문안 통일",
+            "action": "대표 집행자로 비준 문서와 시행 업무를 총괄한다."
+          },
+          {
+            "actor": "일본 공사",
+            "interest": "상호 합의한 권리와 의무의 보존",
+            "demand": "새 특권 없이 합의한 본문·세목 이행",
+            "action": "현장 전권으로 조약 본문과 세목에 합의하였다."
+          },
+          {
+            "actor": "서윤경 재정대신",
+            "interest": "관세와 기존 세입의 중복 방지",
+            "demand": "5% 관세와 시설수입 구분",
+            "action": "관세 시행과 기존 조달·의전 비용 범위를 대조한다."
+          }
+        ]
+      },
+      "situation_hash": "a17a51899a80baabeeab59bee9744006602c75761e2488812f27e0da4f48fe6b",
+      "free_action": true,
+      "free_action_version": 2,
+      "difficulty": "다소어려움",
+      "result_speech": {
+        "초실패": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+        "대실패": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+        "실패": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+        "성공": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+        "대성공": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+        "초성공": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다."
+      },
+      "free_action_origin": {
+        "type": "policy_competition",
+        "opponent": null
+      },
+      "effect_selection_version": 1,
+      "numbered_policy": {
+        "version": 1,
+        "nonopposed_dc": {
+          "매우쉬움": 13,
+          "쉬움": 15,
+          "보통": 17,
+          "다소어려움": 18,
+          "어려움": 19,
+          "매우어려움": 20,
+          "극한": 21
+        },
+        "selection": "1번 비대항, 2·3번은 1번과 대항",
+        "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+        "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+        "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
+      },
+      "quarter": 23,
+      "status": "awaiting_player_free_action",
+      "type_validation_version": 2,
+      "dialogue_validation_version": 1,
+      "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "조선 외교": 2,
+            "조선 행정": 5,
+            "풍양조씨파": 1,
+            "외교총괄 역량": 0
+          },
+          "excluded": [],
+          "total": 8,
+          "source_field_id": 104,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "applied_capacity_field_ids": [
+            104
+          ]
+        }
+      },
+      "completion_bonuses": {
+        "1": {
+          "parts": {
+            "외교총괄 역량": 0
+          },
+          "excluded": [],
+          "total": 0,
+          "source_field_id": 104,
+          "applied_capacity_field_ids": [
+            104
+          ],
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "start-capacities"
+        }
+      },
+      "baseline_bonus": {
+        "parts": {
+          "조선 외교": 2,
+          "조선 행정": 5,
+          "풍양조씨파": 1,
+          "외교총괄 역량": 0
+        },
+        "excluded": [],
+        "total": 8,
+        "source_field_id": 104,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          104
+        ]
+      },
+      "relative_rule": {
+        "version": "integrated-v2",
+        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+        "draw_sides": 9007199254740992,
+        "national_floor": 1,
+        "anchor_quarter": 0,
+        "national_reference": 7,
+        "support_reference": 3,
+        "support_knee": 5,
+        "coefficients": {
+          "initial_national": 0.5638,
+          "relative_development": 1.0,
+          "expert": 0.4406,
+          "support": 0.474,
+          "royal": 0.4345,
+          "budget": 0.553,
+          "nonopposed_intercept": 0.4935,
+          "opposed_contrast": 0.6958,
+          "opposed_difficulty": 0.7268,
+          "opposed_tie": 0.20067069546215124,
+          "roleplay": 0.5077,
+          "completion_expert": 0.2,
+          "agreed_start_royal": 0.2
+        },
+        "difficulty": {
+          "매우쉬움": {
+            "nonopposed": -1.3862943611198906,
+            "opposed": -0.7,
+            "completion": -0.8472978603872037,
+            "reward": "0.60"
+          },
+          "쉬움": {
+            "nonopposed": -0.4054651081081644,
+            "opposed": -0.35,
+            "completion": -0.4054651081081644,
+            "reward": "0.80"
+          },
+          "보통": {
+            "nonopposed": 0.4054651081081644,
+            "opposed": 0,
+            "completion": 0,
+            "reward": "1.00"
+          },
+          "다소어려움": {
+            "nonopposed": 0.8472978603872037,
+            "opposed": 0.35,
+            "completion": 0.4054651081081644,
+            "reward": "1.15"
+          },
+          "어려움": {
+            "nonopposed": 1.3862943611198906,
+            "opposed": 0.7,
+            "completion": 0.8472978603872037,
+            "reward": "1.30"
+          },
+          "매우어려움": {
+            "nonopposed": 2.1972245773362196,
+            "opposed": 1.05,
+            "completion": 1.3862943611198906,
+            "reward": "1.50"
+          },
+          "극한": {
+            "nonopposed": 2.9444389791664403,
+            "opposed": 1.4,
+            "completion": 2.1972245773362196,
+            "reward": "1.75"
+          }
+        },
+        "calibration": {
+          "historical_cases": 63,
+          "success_mae_pp": 2.77581,
+          "success_max_error_pp": 5.20336,
+          "held_out": false
+        },
+        "completion_conditions": false
+      },
+      "relative_node_id": null,
+      "workload_rule": {
+        "version": "era-workload-v1",
+        "activation_quarter": 17,
+        "baseline_year": 1836,
+        "comparison_year": 1936,
+        "quarter_count": 400,
+        "task_normalizer": 30,
+        "minimum_duration": 1,
+        "duration_rounding": "ceiling",
+        "royal_trend_field": "행정",
+        "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+        "after_1936": "deferred-block-new-publication",
+        "median_growth_multipliers": {
+          "교육": "5.539545454545454545454545454545454545455",
+          "교통·통신": "4.218149825540125771072653289743359027424",
+          "기술": "4.634979480164158686730506155950752393981",
+          "농림수산": "2.559202637889688249400479616306954436450",
+          "민심": "4.278301886792452830188679245283018867924",
+          "보건": "7.09883720930232558139534883720930232558",
+          "산업": "5.962459016393442622950819672131147540985",
+          "상업": "3.813293650793650793650793650793650793651",
+          "재정": "3.770696548435608700436489014415141400432",
+          "행정": "3.919246031746031746031746031746031746032",
+          "외교": "5.657142857142857142857142857142857142855",
+          "육군": "5.22727272727272727272727272727272727273",
+          "해군": "5.535714285714285714285714285714285714285"
+        },
+        "comparison_countries": {
+          "교육": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "교통·통신": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "기술": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "농림수산": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "민심": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "보건": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "산업": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "상업": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "재정": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "행정": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "외교": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ],
+          "육군": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ],
+          "해군": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ]
+        },
+        "reference_sources": [
+          "1836거점추정.json",
+          "1836외교군종추정.json",
+          "1836왕권외교추정.json",
+          "외국성장률.json",
+          "외국중앙성장률.json"
+        ]
+      },
+      "relative_baseline_power": {
+        "base": 266.37163539510567,
+        "national_scores": {
+          "외교": 168.9426405678125,
+          "행정": 419.98780121222694
+        },
+        "expert": 0.0,
+        "political": 1.0,
+        "royal": 0.0,
+        "budget": 0.0,
+        "advantage": -1.5476637296067728,
+        "development_log2": -0.035863729606772754,
+        "initial_anchor": {
+          "quarter": 0,
+          "country": "조선",
+          "node_id": null,
+          "fields": [
+            "외교",
+            "행정"
+          ],
+          "initial_scores": {
+            "외교": 160.0,
+            "행정": 390.0
+          },
+          "initial_national_scores": {
+            "외교": 160.0,
+            "행정": 390.0
+          },
+          "national_bonus": 6,
+          "log2_relative": 0.0
+        }
+      },
+      "disclosure_hash": "fb181d80da4d32db4cd4994b58e305ee85ef28230a2cc3b6ef39009f506b22f6",
+      "raw_input": {
+        "id": "q23-japan-formal-treaty-ratification-event",
+        "slot_id": "q23-special-q23-japan-formal-treaty-ratification",
+        "field_ids": [
+          104,
+          127,
+          103
+        ],
+        "reporter_id": "person-03-foreign-minister-4",
+        "title": "자유행동 · 조일 수교·통상조약 비준·시행",
+        "speech": "전하, 일본 공사와 조약의 본문과 세목에 뜻을 모았사옵니다. 합의한 권리와 의무를 바꾸지 않고 비준 문서의 상호교환과 관세·영사·왕래 절차를 관계 관청의 집행으로 잇고자 하옵니다. 아직 비준과 발효를 마친 것은 아니옵니다.",
+        "type": "policy_competition",
+        "type_reason": "사용자 지정 조약 시행 논의로 양국 대표가 본문·세목에 합의했으며 실제 집행 저지 상대가 없다. 자유행동 단일1번 비대항으로 준비한다.",
+        "stakeholder_review": [
+          {
+            "actor": "윤태희 외무대신",
+            "interest": "합의한 조약의 일관된 집행",
+            "demand": "관계 관청의 분장과 문안 통일",
+            "action": "대표 집행자로 비준 문서와 시행 업무를 총괄한다."
+          },
+          {
+            "actor": "일본 공사",
+            "interest": "상호 합의한 권리와 의무의 보존",
+            "demand": "새 특권 없이 합의한 본문·세목 이행",
+            "action": "현장 전권으로 조약 본문과 세목에 합의하였다."
+          },
+          {
+            "actor": "서윤경 재정대신",
+            "interest": "관세와 기존 세입의 중복 방지",
+            "demand": "5% 관세와 시설수입 구분",
+            "action": "관세 시행과 기존 조달·의전 비용 범위를 대조한다."
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "proposer_id": "person-03-foreign-minister-4",
+            "title": "조일 수교·통상조약 비준·시행 추진",
+            "speech": "전하, 합의한 조약의 정본과 비준 문서를 마련하고 상호교환 절차를 진행하겠사옵니다. 재정·통상·재판 담당자가 관세와 영사 절차, 기존 교역과 새 통상구역의 인계를 맡도록 하되 새 시설이나 인원을 청하지 않겠사옵니다.",
+            "expected_effect": "완료 시 일본와 정식 수교·통상조약 발효. 중앙 외교 실무 기반 강화.",
+            "expected_effect_short": "완료 시 일본와 정식 수교·통상조약 발효 및 중앙 외교 기반 강화. 착수만으로 관계를 변경하지 않는다.",
+            "policy_id": "q23-japan-formal-treaty-ratification-event-policy",
+            "mode": "project",
+            "cash_cost": 0,
+            "reward_kind": "무료즉시",
+            "extra_burden": "1",
+            "burden_reason": "기존 관청 인력·왕래·의전 업무 안에서 집행하며 신규 건축·채용·전비와 예물 추가 현금지출 없음",
+            "effect_review": {
+              "primary": "growth",
+              "direct_result": "합의한 조약의 비준·시행을 담당하는 외교 실무 정착",
+              "reason": "외교와 관청 행정을 연결하는 독립된 상대국별 시행 사업",
+              "nonduplication": "관세는 기존 활성화한 관세식에서만 지급. 별도 현금·시설·추가 태도 보상 없음"
+            },
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "외교",
+                "행정"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": []
+            },
+            "requirement": {
+              "difficulty": "다소어려움",
+              "reason": "기존 왜관과 제물포·나가사키의 교역, 관세·영사·재판 절차를 잇는 새 조약 시행 업무의 의존관계"
+            },
+            "growth_targets": [
+              {
+                "country": "조선",
+                "scope": "central",
+                "score": "외교",
+                "reason": "해당국 조약의 비준 문서·상호교환·관계관청 시행을 통한 외교 실무 기반 개선"
+              }
+            ],
+            "execution_by_grade": {
+              "초실패": "none",
+              "대실패": "none",
+              "실패": "none",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "component_spec": {
+              "field_id": 104,
+              "success_name": "일본 조약 비준·시행 경험",
+              "failure_name": "일본 조약 비준·시행 혼선"
+            },
+            "project_spec": {
+              "project_type": "objective",
+              "cash": {
+                "min": 0,
+                "base": 0,
+                "max": 0
+              },
+              "duration": {
+                "min": 4,
+                "base": 4,
+                "max": 4
+              },
+              "completion_dc": 13,
+              "completion_level": "다소어려움",
+              "completion_reason": "합의한 정본과 관세·영사·통상 절차를 상호교환과 실제 발효로 연결",
+              "completion_field_ids": [
+                104
+              ],
+              "completion_effects_by_grade": {
+                "초실패": [],
+                "대실패": [],
+                "실패": [],
+                "성공": [],
+                "대성공": [],
+                "초성공": []
+              },
+              "result_speech": {
+                "초실패": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+                "대실패": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+                "실패": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+                "성공": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+                "대성공": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다.",
+                "초성공": "전하, 합의한 조약의 비준과 시행 절차를 마무리한 결과를 아뢰옵니다."
+              }
+            },
+            "cooperation_spec": {
+              "country": "일본",
+              "collection": "treaties",
+              "operation": "create",
+              "record": {
+                "id": "joseon-japan-formal-friendship-commerce",
+                "name": "조일 수교·통상조약",
+                "type": "수교·통상",
+                "terms": "왜관의 기존 허용 거래·왕래를 유지하고 기존 허용범위 안의 거래량을 동결하거나 줄이지 않는다. 제물포를 추가 통상항으로 하고 조선 상인은 일본 나가사키의 지정 통상구역에서 같은 통상 권리를 갖는다. 제물포는 조영 조약의 합의 경계, 나가사키는 기존 항구의 통상·거류 구역을 사용하며 내륙 자유 통상과 무허가 구역 확대는 허용하지 않는다. 상호 대등한 외교관계를 명시하고 기존 왜관의 적법 계약은 보호한다. 상호 법과 재판권을 존중하고 영사의 통지·접견·변론 지원·재심 청구를 보장한다. 토지는 매각하지 않고 소유자 동의로 5년 등록 임대 후 갱신 심사하며 무허가 전대·구역 확대를 금한다. 일반 관세는 상품가액의5%로 상호 적용하고 일반 인상은60일 전에 통지한다. 일반 관세·부두료·창고료·일반 이용절차에 상호 최혜국대우를 적용하되 군사·포교·재판권·독점권은 확대하지 않는다. 아편·밀수는 금지하고 긴급 금지는 통지 예외로 한다. 소수 영사경비는 호위만 하며 독자 순찰·수색·체포를 금한다. 실제 조난은 개항장 밖에서도 현지 관아 즉시 통지 아래 구호·필수 수리만 허용하고 항해 불능 선박에 기한만으로 출항을 강요하지 않는다. 수도 공관은 별도 합의한다. 개정·종료는6개월 전 서면 통지와 협의로 처리하며 진행 중 재판·적법 계약은 보호한다. 비준문서 상호교환일에 발효하고 그 전에는 기존의 적법한 교역만 유지한다. 신규 시설·함선·병력·토지매각·즉시 현금 보상은 없다.",
+                "end_quarter": null
+              },
+              "facts": {
+                "relation": "established",
+                "trade_active": true
+              }
+            },
+            "response": {
+              "action": "조약 정본과 비준문서 상호교환 및 관세·영사·통상 시행 분장",
+              "burden": "기존 담당자의 문안 대조·인계 업무와 일정을 조정",
+              "observable_result": "해당국 조약 비준·발효와 정식 외교관계 확립"
+            }
+          }
+        ],
+        "situation": {
+          "problem": "전하, 일본 공사와 조약의 본문과 세목에 뜻을 모았사옵니다. 합의한 권리와 의무를 바꾸지 않고 비준 문서의 상호교환과 관세·영사·왕래 절차를 관계 관청의 집행으로 잇고자 하옵니다. 아직 비준과 발효를 마친 것은 아니옵니다.",
+          "context_basis": "이번 회의에서 국왕과 양국 전권대표가 합의하고 각 부가 정리한 조건",
+          "fact_status": "조약 문안·세목 합의는 확인되었으나 비준·발효는 아직 미완료",
+          "stakes": "기존 교역을 보호하며 정식 외교관계와 조약 시행 확립",
+          "stakeholders": [
+            {
+              "actor": "윤태희 외무대신",
+              "interest": "합의한 조약의 일관된 집행",
+              "demand": "관계 관청의 분장과 문안 통일",
+              "action": "대표 집행자로 비준 문서와 시행 업무를 총괄한다."
+            },
+            {
+              "actor": "일본 공사",
+              "interest": "상호 합의한 권리와 의무의 보존",
+              "demand": "새 특권 없이 합의한 본문·세목 이행",
+              "action": "현장 전권으로 조약 본문과 세목에 합의하였다."
+            },
+            {
+              "actor": "서윤경 재정대신",
+              "interest": "관세와 기존 세입의 중복 방지",
+              "demand": "5% 관세와 시설수입 구분",
+              "action": "관세 시행과 기존 조달·의전 비용 범위를 대조한다."
+            }
+          ]
+        },
+        "situation_hash": "a17a51899a80baabeeab59bee9744006602c75761e2488812f27e0da4f48fe6b",
+        "free_action": true,
+        "free_action_version": 2,
+        "difficulty": "다소어려움",
+        "result_speech": {
+          "초실패": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+          "대실패": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+          "실패": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+          "성공": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+          "대성공": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다.",
+          "초성공": "전하, 조약 비준과 시행을 맡을 업무의 착수 결과를 아뢰옵니다."
+        }
+      }
+    }
+  ],
   "project_types_version": 1,
   "public_facilities": {
     "facility:한성대공방": {
