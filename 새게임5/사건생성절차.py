@@ -26,13 +26,82 @@ def matches_growth_target(target, score, slot):
 
 
 def initial_slot(seed, quarter, slot_id, kind, aviation):
-    return {'event_type_draw_version':1,'numbered_policy_version':1,'generation_version':VERSION,'generation_stage':'awaiting_opportunity','field_ids':[],'response_allocation_version':1,'political_event_version':1,'concept_review_required':1}
+    return {'event_type_draw_version':1,'numbered_policy_version':1,'generation_version':VERSION,'generation_stage':'awaiting_opportunity','field_ids':[],'response_allocation_version':1,'political_event_version':1,'concept_review_required':1,'choice_opportunity_version':OPPORTUNITY['choice_selection']['version']}
+
+
+
+def draw_choice(state, slot, number, reviews, used_fields, rng, e):
+    """효과 가중 추첨 → 공통 분야 최소 배정 우선 → 연결 대상 추첨."""
+    registry=e.dependency('인물분야')
+    e.require(isinstance(reviews,dict) and set(reviews)==set(OPPORTUNITY['weights']),'선택지별 6계열 실행가능성 검토 필요')
+    reviews=copy.deepcopy(reviews)
+    if e.num(state['cash'])<0:
+        reviews['facility']={'eligible':False,'reason':'현금 음수: 신규 일반 사건의 시설 확충 제외'}
+    allowed=[fid for fid in registry.pool(state,slot['kind']) if fid not in used_fields]
+    candidates={};weights={}
+    for kind,weight in OPPORTUNITY['weights'].items():
+        review=reviews[kind]
+        e.require(type(review.get('eligible')) is bool and isinstance(review.get('reason'),str) and bool(review['reason'].strip()),'계열별 가능 여부·근거 필요')
+        if not review['eligible']:continue
+        supplied=review.get('field_ids')
+        # 상황 고정 후 추가안은 성장도 실제 상황에 연결되는 후보를 명시한다.
+        if kind!='growth' or number>1:
+            e.require(isinstance(supplied,list) and bool(supplied),'효과·고정 상황에 연결되는 분야 후보 필요')
+        if supplied is not None:
+            e.require(isinstance(supplied,list) and all(type(fid) is int and fid in registry.FIELDS for fid in supplied) and len(set(supplied))==len(supplied),'연결 분야 후보 오류')
+        if kind!='growth':
+            e.require(isinstance(review.get('target'),str) and bool(review['target'].strip()),'실행 가능한 구체 대상 필요')
+        if kind=='diplomatic_attitude':
+            e.require(review['target'] in state['attitudes'] and bool(review.get('contact_basis','').strip()),'등록 상대국·실제 접촉 경로 필요')
+        fields=[fid for fid in allowed if (supplied is None or fid in supplied) and kind in registry.FIELDS[fid]['effect_types']]
+        targets={}
+        if kind=='growth':
+            scores=growth_scores(state,slot['kind'])
+            for fid in fields:
+                recommendations={score for values in registry.FIELDS[fid]['growth_recommendations'].values() for score in values}
+                targets[fid]=[score for score in scores if score in recommendations]
+            fields=[fid for fid in fields if targets[fid]]
+        if fields:
+            weights[kind]=weight;candidates[kind]=(fields,targets)
+    e.require(bool(weights),'효과·상황에 맞는 서로 다른 전문 분야 부족·플레이어 결정 필요')
+    draw=rng.randrange(sum(weights.values()))
+    for kind,weight in weights.items():
+        draw-=weight
+        if draw<0:break
+    fields,targets=candidates[kind]
+    # 지역·중앙과 선택지 번호를 구분하지 않는 공통 분야 통계. 과거 기록은 소급 집계하지 않는다.
+    counts=state.setdefault('choice_field_allocations',{})
+    lowest=min(counts.get(str(fid),0) for fid in fields)
+    least=[fid for fid in fields if counts.get(str(fid),0)==lowest]
+    fid=rng.choice(least)
+    target=rng.choice(targets[fid]) if kind=='growth' else reviews[kind]['target']
+    row={'number':number,'effect':kind,'target':target,'field_id':fid,'reviews':reviews,
+         'weights':weights,'eligible_fields':fields,'least_used_fields':least,'count_before':lowest}
+    counts[str(fid)]=lowest+1
+    effect_counts=state.setdefault('choice_effect_allocations',{})
+    effect_counts[kind]=effect_counts.get(kind,0)+1
+    return row
+
+
+def draw_primary(state, slot, payload, e):
+    rng=random.Random(f'{state["seed"]}:choice-opportunity-v1:{state["quarter_index"]}:{slot["id"]}:1')
+    row=draw_choice(state,slot,1,payload['reviews'],[],rng,e)
+    slot.update(opportunity_review=copy.deepcopy(row['reviews']),opportunity_weights=row['weights'],
+                core_effect=row['effect'],core_target=row['target'],primary_field_id=row['field_id'],
+                field_ids=[row['field_id']],choice_opportunities=[row],
+                drawn_type=('policy_competition','actual_opposition')[rng.randrange(2)],generation_stage='awaiting_situation')
+    slot['reporter_id']=e.dependency('인물분야').FIELDS[row['field_id']]['person_id']
+    e.dependency('정치사건').draw(state,slot)
+    e.dependency('외교사건').prepare_slot(state,slot)
 
 
 def draw_opportunity(state, payload, e):
     def action(s):
         slot=slot_for(s,payload['slot_id'],e)
         e.require(slot['generation_version']==2 and slot['generation_stage']=='awaiting_opportunity','핵심효과 검토 후 최초1회 추첨')
+        if slot.get('choice_opportunity_version')==1 and slot.get('person_field_version')==2:
+            draw_primary(s,slot,payload,e)
+            return
         reviews=copy.deepcopy(payload['reviews']);weights=OPPORTUNITY['weights']
         if e.num(s['cash'])<0:
             reviews['facility']={'eligible':False,'reason':'현금 음수: 신규 일반 사건은 무료안만 허용하며 시설 확충은 재원 확보 후 제시'}
@@ -136,7 +205,14 @@ def draw_responses(state, payload, e):
         rng=random.Random(f'{s["seed"]}:responses-v1:{s["quarter_index"]}:{slot["id"]}')
         pool=GENERAL if slot['generation_version']==2 else tuple(list(range(1,18))+list(range(22,26)))
         if slot.get('person_field_version')==2:pool=e.dependency('인물분야').pool(s,slot['kind'])
-        if slot.get('response_allocation_version')==1 and slot.get('person_field_version')==2:
+        if slot.get('choice_opportunity_version')==1 and slot.get('person_field_version')==2:
+            reviews=payload.get('reviews')
+            e.require(isinstance(reviews,dict) and set(reviews)=={'2','3'},'2·3번 각각의 효과 실행가능성 reviews 필요')
+            for number in (2,3):
+                row=draw_choice(s,slot,number,reviews[str(number)],slot['field_ids'],rng,e)
+                slot['choice_opportunities'].append(row)
+                slot['field_ids'].append(row['field_id'])
+        elif slot.get('response_allocation_version')==1 and slot.get('person_field_version')==2:
             allocate_responses(s,slot,e.dependency('인물분야'),rng,e)
         else:
             slot['field_ids']=[slot['primary_field_id']]+rng.sample([i for i in pool if i!=slot['primary_field_id']],2)
@@ -182,6 +258,22 @@ def hydrate(event, slot, e):
         out.update(generation_version=2,core_effect=slot['core_effect'],core_target=slot['core_target'])
         if slot.get('person_field_version')==2:out.update(person_field_version=2,person_field_catalog_hash=e.dependency('인물분야').signature())
         e.require(all('negative_removal' not in {c['effect_review']['primary'],*c['effect_review'].get('secondary',[])} for c in out['choices']),'부정치 해소는 사용자 지정 특별사건만')
+    if slot.get('choice_opportunity_version')==1 and slot.get('person_field_version')==2:
+        rows=slot['choice_opportunities']
+        e.require(len(rows)==3 and len(set(slot['field_ids']))==3,'선택지별 효과·분야 추첨 완료 필요')
+        for choice,row in zip(out['choices'],rows):
+            e.require(choice['number']==row['number'] and choice['component_spec']['field_id']==row['field_id'],'선택지 추첨 순서·분야 변경 금지')
+            review=choice['effect_review']
+            e.require(review['primary']==row['effect'],'선택지별 추첨 효과 변경 금지')
+            if row['effect']=='growth':
+                targets=choice.get('growth_targets',[])
+                e.require(len(targets)==1 and matches_growth_target(targets[0],row['target'],slot),'선택지별 추첨 성장 대상 변경 금지')
+            else:
+                key='country' if row['effect']=='diplomatic_attitude' else 'target'
+                e.require(review.get(key)==row['target'],'선택지별 추첨 효과 대상 변경 금지')
+        for key in ('choice_opportunity_version','choice_opportunities'):
+            e.require(key not in out or out[key]==slot[key],'선택지별 추첨 기록 변경 금지')
+            out[key]=copy.deepcopy(slot[key])
     if slot.get('response_growth_targets'):
         for choice,score in zip(out['choices'][1:],slot['response_growth_targets']):
             e.require(choice['effect_review']['primary']=='growth','2·3번 균등 배정 성장 효과 변경 금지')

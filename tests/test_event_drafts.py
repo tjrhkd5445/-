@@ -9,6 +9,8 @@ class EventDrafts(unittest.TestCase):
         self.api=SimpleNamespace(**vars(e));self.m=e.dependency('사건입력틀');self.g=e.dependency('사건생성절차')
         s=e.dependency('인물분야').activate(e.fresh_state('draft-test'),{'player_text':'43분야 검증'},self.api)
         s=e.plan_quarter(e.begin_quarter(s),reviews(s));self.sid=s['schedule'][0]['id']
+        # 종전 공개 입력틀·성장 대상 배정의 호환 경로를 검증한다.
+        s['schedule'][0].pop('choice_opportunity_version',None)
         rows={k:{'eligible':k=='growth','reason':'검증용 성장'} for k in self.g.OPPORTUNITY['weights']}
         self.s=self.g.draw_opportunity(s,{'slot_id':self.sid,'reviews':rows},self.api)
         self.s=approve(self.s,self.sid,e,self.api)

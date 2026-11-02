@@ -58,6 +58,12 @@ def build(state,slot_id,e):
             if n==1 and slot['core_effect']!='growth':review['country' if slot['core_effect']=='diplomatic_attitude' else 'target']=slot['core_target']
             assigned=slot.get('response_growth_targets',[])[n-2] if n>1 and slot.get('response_growth_targets') else None
             if assigned:review['primary']='growth'
+            if slot.get('choice_opportunities'):
+                opportunity=slot['choice_opportunities'][n-1]
+                review['primary']=opportunity['effect']
+                assigned=opportunity['target'] if opportunity['effect']=='growth' else None
+                if opportunity['effect']!='growth':
+                    review['country' if opportunity['effect']=='diplomatic_attitude' else 'target']=opportunity['target']
             payload['choices'].append({'number':n,'proposer_id':pid,'policy_id':payload['id']+'-'+str(n),
                 'title':None,'speech':None,'expected_effect':None,'response':{k:None for k in ('action','burden','observable_result')},
                 'mode':None,'cash_cost':None,'reward_kind':None,'extra_burden':None,'burden_reason':None,
