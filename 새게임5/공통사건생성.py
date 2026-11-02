@@ -3,6 +3,20 @@ import copy
 import random
 
 
+def growth_counts(state):
+    """현행 공통 효과 v2의 저장 추첨을 1회 집계한다. 과거 결과는 바꾸지 않는다."""
+    if 'growth_target_allocations' not in state:
+        counts={};seen=set()
+        for row in [*state.get('events',{}).values(),*state.get('schedule',[])]:
+            if row.get('choice_opportunity_version')!=2 or row.get('core_effect')!='growth':continue
+            key=(row.get('quarter',state['quarter_index']),row.get('slot_id',row.get('id')))
+            if key in seen:continue
+            seen.add(key);target=row['core_target'];counts[target]=counts.get(target,0)+1
+        state['growth_target_allocations']=counts
+        state['growth_target_allocation_version']=1
+    return state['growth_target_allocations']
+
+
 def draw(state,slot,payload,e):
     g=e.dependency('사건생성절차');registry=e.dependency('인물분야')
     rng=random.Random(f'{state["seed"]}:common-opportunity-v2:{state["quarter_index"]}:{slot["id"]}')
@@ -26,7 +40,13 @@ def draw(state,slot,payload,e):
     for kind,w in eligible.items():
         roll-=w
         if roll<0:break
-    target=rng.choice(reviews[kind].get('eligible_targets',g.growth_scores(state,slot['kind']))) if kind=='growth' else reviews[kind]['target']
+    if kind=='growth':
+        targets=reviews[kind].get('eligible_targets',g.growth_scores(state,slot['kind']))
+        counts=growth_counts(state);lowest=min(counts.get(target,0) for target in targets)
+        least=[target for target in targets if counts.get(target,0)==lowest];target=rng.choice(least)
+        slot['growth_target_selection']={'version':1,'eligible_targets':list(targets),'least_used_targets':least,'count_before':lowest}
+        counts[target]=lowest+1
+    else:target=reviews[kind]['target']
     slot.update(core_effect=kind,core_target=target,opportunity_review=reviews,opportunity_weights=eligible,
                 field_ids=[],choice_opportunities=[],generation_stage='awaiting_situation')
     counts=state.setdefault('choice_effect_event_allocations',{});counts[kind]=counts.get(kind,0)+1
@@ -43,10 +63,9 @@ def draw(state,slot,payload,e):
         if not fields:
             slot.update(generation_stage='awaiting_player_decision',generation_block={'reason':'자격을 충족하는 서로 다른 분야 부족','alternatives':'추첨·배정 예약 보존, 사용자에게 보류 보고'})
             return
-        counts=state.setdefault('choice_field_allocations',{});low=min(counts.get(str(fid),0) for fid in fields)
-        least=[fid for fid in fields if counts.get(str(fid),0)==low];fid=rng.choice(least)
-        counts[str(fid)]=low+1
-        slot['field_ids'].append(fid);slot['choice_opportunities'].append(dict(number=number,effect=kind,target=target,field_id=fid,eligible_fields=fields,least_used_fields=least,count_before=low))
+        counts=state.setdefault('choice_field_allocations',{});fid=rng.choice(fields)
+        before=counts.get(str(fid),0);counts[str(fid)]=before+1
+        slot['field_ids'].append(fid);slot['choice_opportunities'].append(dict(number=number,effect=kind,target=target,field_id=fid,eligible_fields=fields,selection_method='uniform',count_before=before))
         if number==1:
             slot.update(primary_field_id=fid,reporter_id=registry.FIELDS[fid]['person_id'])
             # 정치 자유행동 전환은 1번만 예약하고 후속 두 분야를 뽑지 않는다.
@@ -76,4 +95,5 @@ def validate(event,slot,e):
         if r['primary']=='growth':
             e.require(len(c.get('growth_targets',[]))==1 and e.dependency('사건생성절차').matches_growth_target(c['growth_targets'][0],slot['core_target'],slot),'공통 성장 대상 변경 금지')
         else:e.require(r.get('country' if r['primary']=='diplomatic_attitude' else 'target')==slot['core_target'],'공통 핵심 대상 변경 금지')
+    if slot.get('growth_target_selection'):event['growth_target_selection']=copy.deepcopy(slot['growth_target_selection'])
     event.update(choice_opportunity_version=2,choice_opportunities=copy.deepcopy(slot['choice_opportunities']),core_effect=slot['core_effect'],core_target=slot['core_target'],person_field_version=2,person_field_catalog_hash=registry.signature())

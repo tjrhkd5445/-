@@ -20,6 +20,29 @@ class CommonEventV2(unittest.TestCase):
         self.assertEqual(sum(s['choice_field_allocations'].values()),3)
         self.assertEqual(s['choice_effect_event_allocations'],{'growth':1})
         self.assertNotIn('choice_effect_allocations',s)
+    def test_growth_targets_use_shared_minimum_counts(self):
+        s=self.state();rows=self.reviews('growth');rows['growth']['eligible_targets']=['행정','기술','보건']
+        for i in range(12):
+            slot={**self.slot(),'id':'balanced-'+str(i),'kind':'central' if i%2 else 'regional'}
+            m.draw(s,slot,{'reviews':rows},api)
+            self.assertEqual(slot['growth_target_selection']['count_before'],i//3)
+        self.assertEqual(s['growth_target_allocations'],{'행정':4,'기술':4,'보건':4})
+    def test_field_counts_do_not_affect_uniform_draw(self):
+        a=self.state();b=copy.deepcopy(a)
+        b['choice_field_allocations']={str(fid):1000+fid for fid in r.pool(b,'regional')}
+        first=self.slot();second=self.slot()
+        m.draw(a,first,{'reviews':self.reviews('growth')},api);m.draw(b,second,{'reviews':self.reviews('growth')},api)
+        self.assertEqual(first['field_ids'],second['field_ids'])
+        self.assertTrue(all(row['selection_method']=='uniform' for row in second['choice_opportunities']))
+    def test_seed_growth_counts_preserves_and_deduplicates_existing_draws(self):
+        s=self.state();s['quarter_index']=25
+        rows=[dict(id='one',quarter=25,choice_opportunity_version=2,core_effect='growth',core_target='행정'),dict(id='two',quarter=25,choice_opportunity_version=2,core_effect='growth',core_target='행정')]
+        s['schedule']=copy.deepcopy(rows);s['events']={'event-one':{**rows[0],'id':'event-one','slot_id':'one'}}
+        before=copy.deepcopy((s['schedule'],s['events']))
+        self.assertEqual(m.growth_counts(s),{'행정':2})
+        self.assertEqual((s['schedule'],s['events']),before)
+        self.assertEqual(m.growth_counts(s),{'행정':2})
+
     def test_type_first_deterministic(self):
         a=g.initial_slot('seed',3,'a','regional',False)
         self.assertIn(a['drawn_type'],('policy_competition','actual_opposition'))

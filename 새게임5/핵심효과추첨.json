@@ -174,13 +174,16 @@
     "version": 2,
     "apply_to": "new_43_field_general_slots_only",
     "effect_draw": "once_per_event",
-    "field_selection": "least_allocated_all_available_then_uniform_tie",
+    "field_selection": "uniform_all_available",
     "shared_counts": "all_three_choices_and_both_slot_kinds",
     "count_from": "new_version_reservations_only",
     "preserve_existing": true,
     "response_reviews": "세 분야는 상황 작성 전 배정",
     "distinct_fields_within_event": true,
-    "effect_counts": "versioned_event_draws_only"
+    "effect_counts": "versioned_event_draws_only",
+    "growth_target_selection": "least_allocated_then_uniform_tie",
+    "growth_target_counts": "shared_regional_central_common_v2_reservations",
+    "field_counts": "audit_only"
   },
   "event_weights": {
     "growth": 50,
