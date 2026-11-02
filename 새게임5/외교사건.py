@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parent
 RULE=json.loads((ROOT/'외교사건규칙.json').read_text())
 SETTINGS=json.loads((ROOT/'외교설정.json').read_text())
 RELATIONS={'traditional','established','unregistered','severed'}
-FACTS={'representative_present','legation_present','trade_active','contact','appeared'}
+FACTS={'resident_presence','representative_present','legation_present','trade_active','contact','appeared'}
 
 
 def require(ok,message):
@@ -135,7 +135,7 @@ def condition(profile,rule):
     return ok,'' if ok else '조건 불충족: '+rule['path']
 
 
-def candidates(state,country,core_effect=None):
+def candidates(state,country,core_effect=None, *, event_type=None, modern=False):
     require(country in SETTINGS['countries'],'등록 국가 필요')
     data=registry(state);profile=copy.deepcopy(data['countries'][country]);q=state['quarter_index']
     for key in ('treaties','cooperations','disputes','crises'):
@@ -150,7 +150,8 @@ def candidates(state,country,core_effect=None):
     if level=='unregistered':
         return {'country':country,'attitude':None,'band':level,'eligible':[],'excluded':[],
                 'blocked_reason':'대조선태도 미등록: 최초 수교·개항·조약은 특별사건으로 처리하고 태도 확정 후 일반 후보 검토'}
-    for row in RULE['candidates']:
+    for row in RULE['event_candidates_v2'] if modern else RULE['candidates']:
+        if event_type and event_type not in row.get('allowed_types',[row['judgment_type']]):continue
         if level not in row['bands']:continue
         reasons=runtime_reasons(row)
         for check in ({'path':'appeared','op':'true'},{'path':'contact','op':'true'},*row['requires']):
@@ -191,14 +192,17 @@ def draw(state,payload,e):
     def action(s):
         require(registry(s)['enabled'],'구현 완료 후보의 외교 자동편성 명시 활성화 필요')
         slot=e.dependency('사건생성절차').slot_for(s,payload['slot_id'],e)
-        require(slot['generation_stage']=='awaiting_diplomacy' and slot['kind']=='central' and is_diplomatic(slot),'최초 외교 분야 확정 후 한 번만 후보 추첨')
+        modern=slot.get('choice_opportunity_version')==2
+        require((slot['generation_stage'] in ('awaiting_diplomacy','awaiting_situation') and 'diplomacy_selection' not in slot) if modern else (slot['generation_stage']=='awaiting_diplomacy' and slot['kind']=='central' and is_diplomatic(slot)),'상황 작성 전 외교 후보 최초1회 추첨')
+        if modern:require(slot.get('core_effect')!='political_influence','정치 영향력은 국내 실제대항 전용')
         require(slot.get('player_hold',{}).get('status')!='pending','사용자 명시 보류는 별도 해제 전 추첨 금지')
         require(set(payload)=={'slot_id'},'상대국·후보 임의 지정/재추첨 금지')
-        fixed=RULE['new_country_field_ids'].get(str(slot['primary_field_id']))
+        fixed=None if modern else RULE['new_country_field_ids'].get(str(slot['primary_field_id']))
         if slot.get('core_effect')=='diplomatic_attitude':
             require(fixed is None or fixed==slot['core_target'],'핵심 효과 상대국과 국가별 분야 불일치')
             fixed=slot['core_target']
-        pool={c:candidates(s,c,slot.get('core_effect')) for c in ([fixed] if fixed else SETTINGS['countries'])}
+        effect=None if modern and slot['drawn_type']=='actual_opposition' else slot.get('core_effect')
+        pool={c:candidates(s,c,effect,event_type=slot['drawn_type'] if modern else None,modern=modern) for c in ([fixed] if fixed else SETTINGS['countries'])}
         available={c:r for c,r in pool.items() if r['eligible']}
         slot['diplomacy_candidate_review']=copy.deepcopy(pool)
         if not available:
@@ -206,13 +210,17 @@ def draw(state,payload,e):
             return
         rng=random.Random(f'{s["seed"]}:diplomacy-v1:{s["quarter_index"]}:{slot["id"]}')
         country=rng.choice(list(available));selected=rng.choice(available[country]['eligible'])
-        row=next(x for x in RULE['candidates'] if x['id']==selected['id'])
+        row=next(x for x in (RULE['event_candidates_v2'] if modern else RULE['candidates']) if x['id']==selected['id'])
         snapshot={'country':country,'candidate_id':row['id'],'name':row['name'],'attitude':s['attitudes'].get(country),
                   'band':available[country]['band'],'rule':copy.deepcopy(row),'profile':copy.deepcopy(registry(s)['countries'][country])}
         if row.get('withdrawal_outcome_rule'):snapshot['reward_profile']=copy.deepcopy(RULE['withdrawal_reward_profile'])
         slot['diplomacy_selection']=snapshot;slot['diplomacy_selection_hash']=signature(snapshot)
         require(not runtime_reasons(row),'미구현 외교 후보 추첨 차단')
-        slot.update(drawn_type=row['judgment_type'],generation_stage='awaiting_situation')
+        if modern:
+            require(slot['drawn_type'] in row['allowed_types'],'최초 유형 변경 금지')
+            slot['generation_stage']='awaiting_situation'
+            slot.pop('concept_review',None)
+        else:slot.update(drawn_type=row['judgment_type'],generation_stage='awaiting_situation')
     return e.atomic(state,'draw-diplomatic-event:'+payload['slot_id'],action)
 
 
@@ -225,7 +233,7 @@ def validate_publication(state,event):
     require(signature(selected)==slot['diplomacy_selection_hash'],'외교 추첨 결과 변경 금지')
     require(event.get('diplomacy_selection')==selected,'외교 후보·상대국 스냅샷 누락/변경')
     require(not runtime_reasons(selected['rule']) and event['type']==selected['rule']['judgment_type'],'외교 후보 판정·실행 연결 확정 필요')
-    require(selected['rule'].get('cooperation_lifecycle_rule') or not any(c['mode']=='project' for c in event['choices']),'장기 외교 후보의 완료·관계 갱신 규칙 확정 전 공개 금지')
+    require(selected['rule'].get('generation_basis_required') or selected['rule'].get('cooperation_lifecycle_rule') or not any(c['mode']=='project' for c in event['choices']),'장기 외교 후보의 완료·관계 갱신 규칙 확정 전 공개 금지')
     if selected['rule'].get('withdrawal_outcome_rule'):
         prepare_withdrawal(state,event,selected)
     elif selected['rule'].get('cooperation_lifecycle_rule'):
@@ -296,7 +304,7 @@ def on_resolution(state,event,record):
     selected=event.get('diplomacy_selection')
     if not selected:return
     # 장기 협력의 완료·파기는 별도 결과 규칙이 필요하므로 미확정 경로를 우회하지 않는다.
-    require(selected['rule'].get('cooperation_lifecycle_rule') or not any(c['mode']=='project' for c in event['choices']),'장기 외교 후보의 완료·관계 갱신 규칙 확정 전 판정 금지')
+    require(selected['rule'].get('generation_basis_required') or selected['rule'].get('cooperation_lifecycle_rule') or not any(c['mode']=='project' for c in event['choices']),'장기 외교 후보의 완료·관계 갱신 규칙 확정 전 판정 금지')
     data=state['diplomacy_registry'];key=selected['country']+':'+selected['candidate_id']
     require(data['active'].get(key,{}).get('event_id')==event['id'],'외교 안건 등록 불일치')
     apply_withdrawal(state,event,record)

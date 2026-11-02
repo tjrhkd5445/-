@@ -81,7 +81,7 @@ class PersonFieldsTests(unittest.TestCase):
         base=self.e.begin_quarter(self.migrate())
         slot={'id':'central-candidate-test','kind':'central','node_id':None,
               'person_field_version':2,**g.initial_slot('test',0,'central-candidate-test','central',False)}
-        reviews={k:{'eligible':k=='growth','reason':'성장 후보 검증'} for k in g.OPPORTUNITY['weights']}
+        reviews={k:{'eligible':k=='growth','reason':'성장 후보 검증'} for k in g.OPPORTUNITY['event_weights']}
         for seed in range(200):
             state=copy.deepcopy(base);state['seed']=str(seed);state['schedule']=[copy.deepcopy(slot)]
             out=g.draw_opportunity(state,{'slot_id':slot['id'],'reviews':reviews},self.api)

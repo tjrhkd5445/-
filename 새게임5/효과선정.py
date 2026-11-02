@@ -3,7 +3,7 @@ import copy
 from decimal import Decimal
 
 VERSION=1
-COMMON={'growth','cash','finance_rule','negative_removal','political_influence','facility','diplomatic_attitude','military_asset'}
+COMMON={'population_inflow','growth','cash','finance_rule','negative_removal','political_influence','facility','diplomatic_attitude','military_asset'}
 
 
 def require(ok,message):
@@ -80,6 +80,12 @@ def validate_choice(choice,event):
         present.discard('growth')
     for kind,label in [('cash','cash'),('finance_rule','finance_rule'),('retire_negative_modifier','negative_removal')]:
         if any(e['kind']==kind for e in effects):present.add(label)
+    if 'population_inflow' in kinds:
+        require(any(e['kind']=='population_inflow' for e in effects),'실제 외부 인구 유입 효과 필요')
+        require(not choice['growth_targets'],'인구 주효과에 성장 보상 추가 금지')
+        for table in (immediate,completion):
+            require(not any(e['kind']=='population_inflow' for grade,group in table.items() if grade not in ('성공','대성공','초성공') for e in group),'실패계열 외부 인구 지급 금지')
+        present.add('population_inflow')
     if 'political_influence' in kinds:
         require(event['type'] in ('policy_competition','actual_opposition') and not event.get('opponent',{}).get('country'),'정치 영향력 확대는 국내 D10 대항만 지원')
         present.add('political_influence')
@@ -114,7 +120,7 @@ def validate_choice(choice,event):
         require(any(e['kind'] in ('dismissal','investigation_unit','score','register_attitude') for e in all_effects) or 'public_facility' in choice.get('project_spec',{}),'전용 효과의 실제 지원 경로 필요')
     else:
         require(kinds==present,'선정 효과와 실제 지급 경로 불일치·자동 효과를 별도 보상으로 중복 지정 금지')
-        require(all(e['kind'] in ('cash','finance_rule','retire_negative_modifier','attitude') for e in effects),'전용 효과/외국태도는 공통 보상으로 추가 금지')
+        require(all(e['kind'] in ('cash','finance_rule','retire_negative_modifier','attitude','population_inflow') for e in effects),'전용 효과/외국태도는 공통 보상으로 추가 금지')
     require(not any(e['kind']=='attitude' for e in effects) or 'diplomatic_attitude' in kinds,'태도 개선 효과 선정 필요')
     if 'cash' in kinds:
         require(nonempty(review.get('cash_source')) and review.get('cash_not_already_counted') is True,'현금 재원·기존 현금/정산에 미포함 확인 필요')

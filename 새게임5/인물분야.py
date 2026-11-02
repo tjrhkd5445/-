@@ -100,6 +100,11 @@ def validate_event(state,event,slot):
         require(all(not foreign_country(c['proposer_id']) for c in event['choices']),'외국 대표안은 국가별 신규 전담 분야 필요')
         return
     require(all(fid in FIELDS for fid in event['field_ids']),'구형·신규 분야 혼합 금지')
+    if slot.get('choice_opportunity_version')==2 and slot.get('choice_factions'):
+        require(event['type']=='actual_opposition' and not event.get('opponent',{}).get('country'),'정치 영향력은 국내 실제대항 전용')
+        require(event['opponent'].get('faction')==slot['opponent_faction'],'추첨 상대 파벌 변경 금지')
+        for c, faction in zip(event['choices'],slot['choice_factions']):
+            require(not foreign_country(c['proposer_id']) and proposer_faction(state,c['proposer_id'])==faction and faction!=slot['opponent_faction'],'정치 효과 배정 파벌 변경/동일 파벌 금지')
     kind=slot.get('kind','central')
     if kind=='special':kind='central' if slot.get('node_id') is None else 'regional'
     def publication_available(fid):
