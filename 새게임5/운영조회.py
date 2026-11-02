@@ -59,11 +59,12 @@ def event_view(state,event_id,choice_number=None):
         draft=next((d for d in state.get('event_drafts',[]) if d['id']==event_id and d['status']=='awaiting_player_free_action'),None)
         if draft is None:raise ValueError('현재 사건 없음·과거는 연도/분기/사건ID를 지정해 조회')
         if choice_number is not None:raise ValueError('자유행동 실행안 미확정·선택지 없음')
-        return dict(context(state),event=pick(draft,('id','title','speech','type','status','field_ids','political_issue_id')),choices=[],
+        return dict(context(state),event=pick(draft,('id','title','speech','type','status','field_ids','political_issue_id','political_alignment_review')),choices=[],
                     opponent=pick(draft.get('opponent',{}),('name','action','failure_effect','faction','bonus_text','relative_power')))
     if choice_number is not None and choice_number not in [c['number'] for c in event['choices']]:raise ValueError('선택 번호 오류')
     selected=[c for c in event['choices'] if choice_number is None or c['number']==choice_number]
     out=dict(context(state),event=pick(event,('id','title','type','status','difficulty','field_ids','type_reason','start_dc','agreed_project')),choices=[choice_view(state,event,c) for c in selected])
+    if event.get('political_alignment_review'):out['political_alignment_review']=event['political_alignment_review']
     if event_id in state.get('roleplay_dc_reviews',{}):out['roleplay_dc_review']=state['roleplay_dc_reviews'][event_id]
     if 'stakeholder_review' in event:
         out['stakeholder_review']=[pick(r,('actor','interest','demand','action')) for r in event['stakeholder_review']]

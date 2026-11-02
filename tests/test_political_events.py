@@ -39,6 +39,7 @@ class PoliticalEventsTests(unittest.TestCase):
                    'demands':'추천 기회','conflict':'임명 절차','current_action':'추천 절차 협의','resolution_condition':'절차 합의',
                    'visibility':'공개 요구·비공개 접촉 구분','execution_basis':['해당 부처 인계 권한'],'status':'제기'}}
         if slot['drawn_type']=='actual_opposition':
+            draft['political_alignment_review']={'version':1,'initiator':{'name':'인계 절차를 조정하는 조정','interest':'공무 인계','position':'추천과 인계를 분리','action':'인계 절차 검토'},'opponent_interest':'인사 참여권','conflict':'추천권과 인계 책임의 범위','affiliation_faction':'안동김씨파','affiliation_basis':'대항 대신들의 소속만 확인','transfer_faction':None,'faction_interest':None,'transfer_basis':None}
             draft['opponent']={'name':'인사 추천을 요구한 대신들','action':'담당자 인계를 보류한다.','failure_effect':'인계 보류 지속',
                 'faction':'안동김씨파','faction_basis_reason':'인계를 주도한 대신들의 소속',
                 'basis':{'country':'조선','fields':['행정','왕권']},'capacity_field_ids':[102],
@@ -58,6 +59,38 @@ class PoliticalEventsTests(unittest.TestCase):
         c['requirement']={'difficulty':'보통','reason':'기존 추천 절차와 인계 책임을 조정한다.'}
         c['growth_targets']=[{'country':'조선','node_id':next(iter(s['countries']['조선']['nodes'])),'scope':'node','score':'행정','reason':'추천·인계 실무 개선'}]
         return event
+
+    def test_affiliation_does_not_automatically_transfer_influence(self):
+        s=self.state('actual_opposition');s=self.e.prepare_free_action(s,self.draft(s))
+        published=self.e.publish_event(s,self.completed(s,s['event_drafts'][0]));event=published['events']['political-event']
+        self.assertFalse(event['automatic_faction_transfer'])
+        changes=[];before=copy.deepcopy(published['factions'])
+        self.e.actual_faction_transfer(published,event,event['choices'][0],'성공',changes)
+        self.assertEqual(published['factions'],before);self.assertEqual(changes,[])
+    def test_political_alignment_requires_both_sides_and_real_transfer_basis(self):
+        s=self.state('actual_opposition');d=self.draft(s)
+        missing=copy.deepcopy(d);missing.pop('political_alignment_review')
+        with self.assertRaisesRegex(ValueError,'정치 실제대항'):self.e.prepare_free_action(s,missing)
+        bad=copy.deepcopy(d);bad['political_alignment_review']['transfer_faction']='안동김씨파'
+        with self.assertRaisesRegex(ValueError,'실제 이해'):self.e.prepare_free_action(s,bad)
+        d['political_alignment_review'].update(transfer_faction='안동김씨파',faction_interest='관서 인사 추천권',transfer_basis='공개한 추천권과 감독권 배분의 실제 이동')
+        s=self.e.prepare_free_action(s,d);out=self.e.publish_event(s,self.completed(s,s['event_drafts'][0]))
+        self.assertTrue(out['events']['political-event']['automatic_faction_transfer'])
+    def test_nonpolitical_actual_opposition_is_out_of_scope(self):
+        s=self.state('actual_opposition')
+        self.p.validate_alignment(s,{'type':'actual_opposition','opponent':{'name':'일반 납품상'}},self.api)
+    def test_revise_preserves_opponent_snapshot_and_does_not_judge(self):
+        s=self.state('actual_opposition');s=self.e.prepare_free_action(s,self.draft(s));before=copy.deepcopy(s)
+        payload={'id':'political-event','player_text':'내용 유지·양측 구도 보완','political_alignment_review':copy.deepcopy(s['event_drafts'][0]['political_alignment_review']),'speech':'전하, 인계와 추천의 책임을 구분하여 의논하여 주시옵소서.'}
+        out=self.p.revise_opposition(s,payload,self.api)
+        self.assertEqual(out['draws'],before['draws']);self.assertEqual(out['factions'],before['factions']);self.assertEqual(out['cash'],before['cash'])
+        self.assertEqual(out['event_drafts'][0]['opponent'],before['event_drafts'][0]['opponent'])
+        self.assertEqual(out['event_drafts'][0]['free_action_origin']['opponent_bonus'],before['event_drafts'][0]['free_action_origin']['opponent_bonus'])
+        self.assertEqual(out['events'],before['events'])
+        body=self.e.dependency('표준출력').render_report(out)
+        self.assertIn('대항자 소속',body);self.assertIn('영향력 이전 상대',body)
+        self.assertNotIn('**상대 파벌 연결:**',body)
+        self.e.publish_event(out,self.completed(out,out['event_drafts'][0]))
 
     def test_category_draw_independent_and_old_slots_untouched(self):
         s=self.state();seen=set()
