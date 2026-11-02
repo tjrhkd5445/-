@@ -68,11 +68,11 @@ class CommonEventV2(unittest.TestCase):
                 if effect=='growth':c['growth_targets'][0]['score']='보건'
                 else:
                     c['growth_targets']=[]
-                    for grade in e.SUCCESS:c['effects_by_grade'][grade]=[dict(kind='population_inflow',country='조선',node_id=nid,delta=100,inflow_id='group-'+str(c['number']),source_country='청나라',source_basis='국외 귀환민',settlement_basis='확보된 거처',reason='정착')]
+                    c['population_settlement']=dict(node_ids=[nid],source_country='청나라',source_basis='국외 귀환민',settlement_basis='확보된 거처')
             before=s['countries']['조선']['nodes'][nid]['population'];s=e.publish_event(s,p)
             with patch.object(e,'grade',return_value='성공'):out=e.resolve_event(s,p['id'],1)
             self.assertEqual(out['events'][p['id']]['choice_opportunity_version'],2)
-            if effect=='population_inflow':self.assertEqual(out['countries']['조선']['nodes'][nid]['population'],before+100)
+            if effect=='population_inflow':self.assertEqual(out['countries']['조선']['nodes'][nid]['population'],before+before//1000)
 
     def test_diplomacy_has_both_types_in_all_bands(self):
         d=e.dependency('외교사건');rows=d.RULE['event_candidates_v2']

@@ -882,6 +882,8 @@ def publish_event(state,event):
     else:
         event=dependency('표준성과표').expand(event,SimpleNamespace(**globals()),state)
     event=copy.deepcopy(event)
+    population_slot=next((r for r in state['schedule'] if r['id']==event.get('slot_id')),None)
+    event=dependency('인구정착보상').prepare(state,event,population_slot,SimpleNamespace(**globals()))
     review_free_action_origin(state,event)
     distribution_slot=next((r for r in state['schedule'] if r['id']==event.get('slot_id')),None)
     for choice in event.get('choices',[]):dependency('성장보상배분').prepare(choice,state,distribution_slot)

@@ -27,6 +27,9 @@ def fill_table(owner,key,expected):
 
 def expand(event,e,state=None):
     out=copy.deepcopy(event)
+    if state is not None:
+        slot=next((s for s in state.get('schedule',[]) if s['id']==out.get('slot_id')),None)
+        out=e.dependency('인구정착보상').prepare(state,out,slot,e)
     for c in out.get('choices',[]):
         profile=c.get('outcome_profile')
         if profile is None:continue
