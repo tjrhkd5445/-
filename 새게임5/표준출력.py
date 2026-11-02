@@ -314,7 +314,11 @@ def event_block(s,event):
         failure_notice=''
         if event.get('automatic_faction_transfer'):
             failure_notice+='<br>**파벌 이전:** 선택안 제안자↔상대 파벌'
-        if not o.get('country') and o.get('faction') and o.get('faction_basis_reason'):
+        alignment=event.get('political_alignment_review')
+        if alignment:
+            failure_notice+='<br>**대항자 소속:** '+esc(alignment['affiliation_faction'])
+            failure_notice+='<br>**영향력 이전 상대:** '+esc(alignment.get('transfer_faction') or '없음 · 소속만으로 파벌 간 대립을 인정하지 않음')
+        elif not o.get('country') and o.get('faction') and o.get('faction_basis_reason'):
             failure_notice+='<br>**상대 파벌 연결:** '+esc(o['faction'])
         if event.get('relative_rule'):
             opponent=fill('relative_actual_opponent',name=esc(o['name']),requirement=requirement_formula(event,o),failure_notice=failure_notice,bonuses=bonus_text(b))
@@ -460,7 +464,13 @@ def render_report(s):
                     content+='<br>**상대 요구 수준:** 통합 난이도 **'+esc(opponent['requirement']['difficulty'])+'**'
                 else:
                     content+='<br>**상대 보정:** '+esc(opponent.get('bonus_text',opponent.get('bonus','사전 공개 보정 참조')))
-                if not opponent.get('country') and opponent.get('faction'):
+                if draft.get('political_alignment_review'):
+                    alignment=draft['political_alignment_review']
+                    content+='<br>**추진 측:** '+esc(alignment['initiator']['name'])
+                    content+='<br>**대립 쟁점:** '+esc(alignment['conflict'])
+                    content+='<br>**대항자 소속:** '+esc(alignment['affiliation_faction'])
+                    content+='<br>**영향력 이전 상대:** '+esc(alignment.get('transfer_faction') or '없음 · 소속만으로 파벌 간 대립을 인정하지 않음')
+                elif not opponent.get('country') and opponent.get('faction'):
                     content+='<br>**상대 파벌 연결:** '+esc(opponent['faction'])
                 saved_bonus=draft.get('opponent_bonus') or draft.get('free_action_origin',{}).get('opponent_bonus')
                 content+='<br>**상대 보정 기준:** '+(bonus_text(saved_bonus) if saved_bonus else esc(opponent.get('bonus_text','사전 공개 보정 참조')))

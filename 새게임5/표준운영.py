@@ -559,8 +559,10 @@ def actual_faction_transfer(s,event,choice,outcome,changes):
     opponent=event['opponent']
     if opponent.get('country'):return
     transfer=event.get('faction_transfer')
+    political_review=event.get('political_alignment_review') if dependency('정치사건').political_opposition(event) else None
+    if political_review is not None and political_review.get('transfer_faction') is None:return
     ours=transfer['ours'] if transfer else person(s,choice['proposer_id'])['faction']
-    other=transfer['other'] if transfer else opponent.get('faction')
+    other=transfer['other'] if transfer else political_review['transfer_faction'] if political_review is not None else opponent.get('faction')
     require(ours in s['factions'] and other in s['factions'],'실제대항 파벌 이전 대상 필요')
     if ours==other:return
     sides=3 if outcome in ('초성공','초실패') else 2 if outcome in ('대성공','대실패') else 1
@@ -806,6 +808,7 @@ def prepare_free_action(state,event):
         require(all(text(event.get(k)) for k in ('id','title','speech','type_reason')),'초안 제목·대사·유형 근거 필요')
         person(s,event['reporter_id'])
         dependency('사건유형검수').validate_event(event)
+        dependency('정치사건').validate_alignment(s,event,SimpleNamespace(**globals()))
         if event['type']=='actual_opposition':
             require(text(event['opponent'].get('bonus_text')),'상대 보정 공개 문구 필요')
             opponent=event['opponent']
@@ -849,6 +852,9 @@ def review_free_action_origin(state,event):
     event['free_action_origin']=copy.deepcopy(origin)
     if prior.get('political_event_version'):
         event['political_issue_id']=prior['political_issue_id']
+    if prior.get('political_alignment_review'):
+        require('political_alignment_review' not in event or event['political_alignment_review']==prior['political_alignment_review'],'정치 대립·이전 근거 변경 금지')
+        event['political_alignment_review']=copy.deepcopy(prior['political_alignment_review'])
 
 
 def defer_free_action(state,payload):
@@ -894,6 +900,7 @@ def publish_event(state,event):
         event=dependency('사건생성절차').hydrate(event,slot,SimpleNamespace(**globals()))
     event=copy.deepcopy(event)
     dependency('인물분야').validate_event(state,event,slot or {})
+    dependency('정치사건').validate_alignment(state,event,SimpleNamespace(**globals()))
     dependency('외교사건').validate_publication(state,event)
     if dependency('외교사건').registry(state)['enabled'] or dependency('인물분야').active(state):
         bases=[c['basis'] for c in event['choices']]+([event['opponent']['basis']] if event.get('opponent') else [])
@@ -962,9 +969,9 @@ def publish_event(state,event):
                 require(not opponent.get('country'),'외국상대 국내파벌 이전 금지')
                 require(set(transfer)=={'ours','other'} and all(v in s['factions'] for v in transfer.values()) and transfer['ours']!=transfer['other'],'파벌 이전 대상 오류')
                 require(all(person(s,c['proposer_id'])['faction']==transfer['ours'] for c in choices),'선택지 제안자와 수혜파벌 불일치')
-                require(opponent.get('faction')==transfer['other'],'상대 파벌 불일치')
+                require((record.get('political_alignment_review',{}).get('transfer_faction') if record.get('political_alignment_review') else opponent.get('faction'))==transfer['other'],'상대 파벌 불일치')
             require(not opponent.get('country') or not opponent.get('faction'),'외국상대 국내 파벌 보정 금지')
-            record['automatic_faction_transfer']=not bool(opponent.get('country'))
+            record['automatic_faction_transfer']=not bool(opponent.get('country')) and (not record.get('political_alignment_review') or record['political_alignment_review'].get('transfer_faction') is not None)
             if not opponent.get('country'):
                 require(opponent.get('faction') in s['factions'] and text(opponent.get('faction_basis_reason')),'국내 실제 상대의 지지기반 연결 파벌과 근거 필요')
             record['opponent_bonus']=copy.deepcopy(record['free_action_origin']['opponent_bonus']) if record.get('free_action_version')==2 else basis(s,opponent['basis'],record['field_ids'],faction_id=opponent.get('faction'),include_capacity=False)
@@ -1706,13 +1713,13 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','finalize-output','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','draft-capacity-review','check-capacity-review','batch-stage','draft-event','check-event-design','check-event-draft','generate-outcomes','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','generation-context','review-event-concept','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields','update-political-issue','activate-army-training','army-deployment','activate-trade-finance','remove-difficulty-growth','activate-treaty-presence'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','finalize-output','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','draft-capacity-review','check-capacity-review','batch-stage','draft-event','check-event-design','check-event-draft','generate-outcomes','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','generation-context','review-event-concept','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields','revise-political-opposition','update-political-issue','activate-army-training','army-deployment','activate-trade-finance','remove-difficulty-growth','activate-treaty-presence'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int);parser.add_argument('--country',default='조선')
     parser.add_argument('--defer-output',action='store_true',help='원장 저장·검수는 유지하고 출력 파일 갱신만 작업 끝으로 미룸')
     args=parser.parse_args();p=safe_path(args.state)
     deferred_commands={'init','begin','plan','publish','resolve','complete','close','request-modifier','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','batch-stage','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','review-event-concept','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields'}
-    deferred_commands.update(('update-political-issue','activate-army-training','army-deployment','activate-trade-finance','remove-difficulty-growth','activate-treaty-presence'))
+    deferred_commands.update(('revise-political-opposition','update-political-issue','activate-army-training','army-deployment','activate-trade-finance','remove-difficulty-growth','activate-treaty-presence'))
     require(not args.defer_output or args.command in deferred_commands,'--defer-output은 원장 변경 명령에서만 사용 가능')
     if args.command=='backup-verify':
         # Git 백업 확인은 원장/출력 조회·원장 잠금 없이 수행한다.
@@ -1817,6 +1824,7 @@ def main():
             elif args.command=='remove-difficulty-growth':state=dependency('과업보상').remove_difficulty_rewards(state,payload,SimpleNamespace(**globals()))
             elif args.command=='activate-trade-finance':state=atomic(state,args.command,lambda s:dependency('교역시설재정').activate(s,payload))
             elif args.command=='army-deployment':state=atomic(state,'army-deployment',lambda s:dependency('육군훈련').deployment(s,payload))
+            elif args.command=='revise-political-opposition':state=dependency('정치사건').revise_opposition(state,payload,SimpleNamespace(**globals()))
             elif args.command=='update-political-issue':state=dependency('정치사건').update_issue(state,payload,SimpleNamespace(**globals()))
             elif args.command=='defer-free-action':state=defer_free_action(state,payload)
             elif args.command=='prepare-policy':state=prepare_policy(state,payload)

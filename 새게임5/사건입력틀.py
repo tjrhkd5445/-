@@ -19,6 +19,8 @@ def build(state,slot_id,e):
                  'political_issue':{k:None for k in ('id','title','basis','participants','demands','conflict','current_action','resolution_condition','visibility','execution_basis','status')}}
         if slot.get('diplomacy_selection'):payload['diplomacy_selection']=copy.deepcopy(slot['diplomacy_selection'])
         if slot['drawn_type']=='actual_opposition':
+            payload['political_alignment_review']={'version':1,'initiator':{k:None for k in ('name','interest','position','action')},'opponent_interest':None,'conflict':None,'affiliation_faction':None,'affiliation_basis':None,'transfer_faction':None,'faction_interest':None,'transfer_basis':None}
+        if slot['drawn_type']=='actual_opposition':
             payload['opponent']={k:None for k in ('name','action','failure_effect','faction','faction_basis_reason','bonus_text')}
             payload['opponent'].update(basis={'country':'조선','fields':[None,None]},capacity_field_ids=[],requirement={'difficulty':None,'reason':None})
         return {'draft_version':VERSION,'command':'prepare-free-action','context':{'politics':copy.deepcopy(slot['political_context']),
@@ -92,6 +94,8 @@ def build(state,slot_id,e):
         for choice in payload['choices']:
             if choice['effect_review']['primary']=='population_inflow':
                 choice['population_settlement']={'node_ids':[slot['node_id']] if slot['kind']=='regional' else list(state['countries']['조선']['nodes'])}
+        if slot.get('core_effect')=='political_influence' and slot['drawn_type']=='actual_opposition':
+            payload['political_alignment_review']={'version':1,'initiator':{k:None for k in ('name','interest','position','action')},'opponent_interest':None,'conflict':None,'affiliation_faction':slot.get('opponent_faction'),'affiliation_basis':None,'transfer_faction':slot.get('opponent_faction'),'faction_interest':None,'transfer_basis':None}
         context['design_review']={'command':'check-event-design','input':'같은 payload를 사용한다. 대사·제목·등급별 효과표는 아직 비워도 된다.',
             'order':'행동·효과·대상·비용·사업 유형 설계 → 설계 검수 → 대사·성과표 작성 → check-event-draft → publish',
             'notice':'설계 통과는 최종 공개 검수를 대체하지 않는다. 실패한 경로만 수정하고 고정 상황·추첨은 보존한다.'}
