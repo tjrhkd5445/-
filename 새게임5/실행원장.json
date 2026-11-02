@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 800,
+  "revision": 804,
   "quarter_index": 25,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "127.382418072120",
         "외교": "177.72765787733875000000000000",
         "공군": "0",
-        "왕권": "275.7697837245036659444683420911175212468"
+        "왕권": "270.2543880500135926255789752492951708219"
       }
     },
     "일본": {
@@ -2478,7 +2478,7 @@
     }
   ],
   "aviation_introduced": false,
-  "royal_used": false,
+  "royal_used": true,
   "effects": [
     {
       "source_id": "1836q1-한성-14-1",
@@ -4404,6 +4404,16 @@
         "count": 9,
         "total_annual_pp": "0.292500"
       },
+      "country": "조선"
+    },
+    {
+      "source_id": "q25-slot-4-event-support-mobilization",
+      "node_id": null,
+      "field": "왕권",
+      "scope": "central",
+      "annual_pp": "-0.3750",
+      "start": 26,
+      "end": 66,
       "country": "조선"
     }
   ],
@@ -13118,6 +13128,791 @@
         ]
       },
       "disclosure_hash": "fdd4970c76b56cd47706f8d59cb0842218f749f927dd7a17c7e4e595b227c407"
+    },
+    "q25-slot-4-event": {
+      "id": "q25-slot-4-event",
+      "slot_id": "q25-slot-4",
+      "title": "중앙 · 파벌 지지와 직역 단체의 독립된 의견",
+      "type": "actual_opposition",
+      "reporter_id": "person-00-prime-minister-1",
+      "speech": "전하, 조정에서 공적 정책을 알릴 공동 지지문을 검토하면서 상공회의소와 공업직종연합회의 이름을 함께 넣는 방안이 제안되었사옵니다. 단체 명의로 정책에 대한 지지와 협력 의사를 확인하려는 취지이오나, 박진아와 권세린은 자신이 왕권파라는 이유만으로 단체 구성원 모두가 검토하지 않은 정책까지 지지한 것은 아니라며 단체명·직인 사용을 거부하고 그 표현의 철회를 요구하고 있사옵니다. 조정이 구하는 공동 지지와 두 대표가 요구하는 단체의 사전 검토·동의를 어떻게 조정할지 의논하여 주시옵소서. 두 대표의 개인적 지지나 왕권파 전체의 입장이 바뀌었다는 보고는 아니옵니다.",
+      "situation": {
+        "problem": "전하, 조정에서 공적 정책을 알릴 공동 지지문을 검토하면서 상공회의소와 공업직종연합회의 이름을 함께 넣는 방안이 제안되었사옵니다. 단체 명의로 정책에 대한 지지와 협력 의사를 확인하려는 취지이오나, 박진아와 권세린은 자신이 왕권파라는 이유만으로 단체 구성원 모두가 검토하지 않은 정책까지 지지한 것은 아니라며 단체명·직인 사용을 거부하고 그 표현의 철회를 요구하고 있사옵니다. 조정이 구하는 공동 지지와 두 대표가 요구하는 단체의 사전 검토·동의를 어떻게 조정할지 의논하여 주시옵소서. 두 대표의 개인적 지지나 왕권파 전체의 입장이 바뀌었다는 보고는 아니옵니다.",
+        "context_basis": "1842년 2분기 승인된 내부 구상에 따른 현재 행정·기술·정치 현안. 진행사업이나 이미 해소한 제도 문제를 재설치하지 않는다.",
+        "fact_status": "상황에 적은 요구·행동만 현재 사건으로 확정한다. 범죄·반역·새 시설·파벌 이탈·기술 도입은 미확정이다.",
+        "stakes": "대표자의 파벌 소속과 단체 구성원의 독립된 의견 형성",
+        "stakeholders": [
+          {
+            "actor": "단체명·직인 사용을 거부한 박진아·권세린과 상공인·장인 단체",
+            "interest": "대표자의 파벌 소속과 단체 구성원의 독립된 의견 형성",
+            "demand": "검토하지 않은 정책을 단체 전체가 지지한 것으로 표현하지 말 것",
+            "action": "공동 지지문에 단체명·직인을 쓰지 못하게 하고 단체 전체의 지지를 뜻하는 초안 표현의 철회를 요구한다."
+          },
+          {
+            "actor": "공동 지지문을 검토하는 조정",
+            "interest": "대표 단체 명의로 정책에 대한 지지와 협력 의사를 확인",
+            "demand": "공동 지지문에 상공회의소·공업직종연합회의 이름을 함께 넣는 방안을 검토",
+            "action": "두 단체의 이름을 넣는 공동 지지문 초안을 검토하고 있다."
+          }
+        ]
+      },
+      "situation_hash": "3412122d4a34c105810d80519d231ced390e9e9aaa15b2660ce9d4dcf63f98e1",
+      "stakeholder_review": [
+        {
+          "actor": "단체명·직인 사용을 거부한 박진아·권세린과 상공인·장인 단체",
+          "interest": "대표자의 파벌 소속과 단체 구성원의 독립된 의견 형성",
+          "demand": "검토하지 않은 정책을 단체 전체가 지지한 것으로 표현하지 말 것",
+          "action": "공동 지지문에 단체명·직인을 쓰지 못하게 하고 단체 전체의 지지를 뜻하는 초안 표현의 철회를 요구한다."
+        },
+        {
+          "actor": "공동 지지문을 검토하는 조정",
+          "interest": "대표 단체 명의로 정책에 대한 지지와 협력 의사를 확인",
+          "demand": "공동 지지문에 상공회의소·공업직종연합회의 이름을 함께 넣는 방안을 검토",
+          "action": "두 단체의 이름을 넣는 공동 지지문 초안을 검토하고 있다."
+        }
+      ],
+      "opponent": {
+        "name": "단체명·직인 사용을 거부한 박진아·권세린과 상공인·장인 단체",
+        "action": "공동 지지문에 단체명·직인을 쓰지 못하게 하고 단체 전체의 지지를 뜻하는 초안 표현의 철회를 요구한다.",
+        "failure_effect": "검토하지 않은 공동 지지문의 단체명·직인 사용이 성립하지 않고 정치적 조정이 미결로 남는다. 기존 공무·왕에 대한 개인의 지지·단체 구성원의 파벌은 자동 변경하지 않는다.",
+        "faction": "왕권파",
+        "faction_basis_reason": "현재 왕권파 소속인 박진아·권세린이 자기 대표 단체의 명칭·직인 사용을 거부하는 사안이다. 왕권파 전체의 이탈·반역을 뜻하지 않는다.",
+        "bonus_text": "조선 상업·산업 기반, 왕권파 정치 지원과 상공인·장인 단체의 독립된 실무 기반",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "상업",
+            "산업"
+          ],
+          "attitude_countries": [],
+          "modifier_reviews": []
+        },
+        "capacity_field_ids": [
+          119,
+          137
+        ],
+        "requirement": {
+          "difficulty": "보통",
+          "reason": "두 대표는 자기 단체의 명칭·직인 사용을 통제할 수 있으나 왕의 공무나 다른 단체의 발언을 중지하지 않는다."
+        },
+        "relative_power": {
+          "base": 301.3236945008265,
+          "national_scores": {
+            "상업": 387.87391336289124,
+            "산업": 234.08629902542464
+          },
+          "expert": 3.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.8073999646417331,
+          "development_log2": 0.011599964641733074,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "상업",
+              "산업"
+            ],
+            "initial_scores": {
+              "상업": 350.0,
+              "산업": 210.0
+            },
+            "initial_national_scores": {
+              "상업": 350.0,
+              "산업": 210.0
+            },
+            "national_bonus": 7,
+            "log2_relative": 0.0
+          }
+        },
+        "workload_reference": {
+          "version": "era-workload-v1",
+          "quarter": 25,
+          "node_id": null,
+          "fields": {
+            "상업": {
+              "initial": "350",
+              "trend_field": "상업",
+              "growth_multiplier": "3.813293650793650793650793650793650793651",
+              "value": "380.5391204044085354048999856804256445660"
+            },
+            "산업": {
+              "initial": "210",
+              "trend_field": "산업",
+              "growth_multiplier": "5.962459016393442622950819672131147540985",
+              "value": "234.7920472656548743040745942528096973940"
+            }
+          },
+          "base": "298.9106206618002057150481744936038208447"
+        },
+        "requirement_value": 0
+      },
+      "political_event_version": 1,
+      "political_alignment_review": {
+        "version": 1,
+        "initiator": {
+          "name": "공동 지지문을 검토하는 조정",
+          "interest": "대표 단체 명의로 정책에 대한 지지와 협력 의사를 확인",
+          "position": "공동 지지문에 상공회의소·공업직종연합회의 이름을 함께 넣는 방안을 검토",
+          "action": "두 단체의 이름을 넣는 공동 지지문 초안을 검토하고 있다."
+        },
+        "opponent_interest": "대표 개인의 파벌 지지와 단체 구성원의 동의를 구분하고 단체 명칭·직인 사용 권한을 지킴",
+        "conflict": "조정이 구하는 단체 명의의 공동 지지와 두 대표가 요구하는 사전 검토·단체 동의의 범위",
+        "affiliation_faction": "왕권파",
+        "affiliation_basis": "박진아·권세린의 현재 소속만 표시하며 왕권파 전체의 입장이나 반대 파벌을 뜻하지 않음",
+        "transfer_faction": null,
+        "faction_interest": null,
+        "transfer_basis": null
+      },
+      "free_action": true,
+      "free_action_version": 2,
+      "field_ids": [
+        101
+      ],
+      "difficulty": "보통",
+      "type_reason": "대표들의 협력 약속을 바탕으로 구성원들을 설득하여 기존 단체명·직인 사용 거부를 해소한다. 대표의 약속만으로 구성원 전체의 동의를 확정하지 않고, 기존 실제대항 유형과 상대 스냅샷을 유지한다.",
+      "result_speech": {
+        "초실패": "지지 범위와 명칭 사용 책임을 크게 혼동하여 협력 조정에 혼선이 생겼사옵니다.",
+        "대실패": "설득과 지지 범위의 설명이 미흡하여 협력 기반이 약해졌사옵니다.",
+        "실패": "대표들이 설득에 나섰으나 단체 명의의 지지를 충분히 모으지 못하였사옵니다.",
+        "성공": "동의한 범위를 분명히 하여 단체의 협력과 공동 지지를 모았사옵니다.",
+        "대성공": "두 단체의 의견을 조정하여 공동 지지와 시행 협력이 넓게 이어졌사옵니다.",
+        "초성공": "대표의 책임 있는 설득과 정확한 지지 범위 확인이 정착하여 공적 협력의 신뢰를 크게 높였사옵니다."
+      },
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-04-agriculture-commerce-minister-5",
+          "policy_id": "q25-slot-4-event-support-mobilization",
+          "title": "대표가 직접 설득하고 동의 범위에 한해 공동 지지를 모은다",
+          "speech": "전하, 신이 정책의 내용과 시행 방침을 설명하고 두 대표가 각 단체의 구성원을 직접 설득하도록 조정하겠사옵니다. 박진아 회장은 상공인을, 권세린 회장은 장인과 직공을 맡아 협력을 모으게 하되, 단체 이름과 직인은 실제 동의를 얻은 범위에서만 쓰겠사옵니다. 모인 지지와 남은 이견을 구분하여 아뢰고 기존 담당자와 연락 창구 안에서 시행하겠사옵니다.",
+          "expected_effect": "대표들의 설득과 정책 설명·시행 조정으로 공동 지지의 범위를 명확히 하고 조정의 공적 협력 기반을 강화한다. 단체 전원의 찬성·파벌 변경·새 권한이나 예산을 자동 생성하지 않는다.",
+          "response": {
+            "action": "김서령이 정책 설명과 시행 협의를 총괄하고 박진아·권세린이 각 단체의 지지를 직접 모은다. 동의 주체와 범위를 확인하여 허용된 명칭·직인만 사용하고 결과와 남은 이견을 조정에 보고한다.",
+            "burden": "기존 인력의 설명·설득·협의 시간을 사용하며 새 시설·인력·지출은 추가하지 않는다.",
+            "observable_result": "실제로 모인 지지의 주체·범위와 단체명·직인 사용에 동의한 내용이 구분되어 회답된다."
+          },
+          "mode": "immediate",
+          "cash_cost": "0.00",
+          "cost_profile": "무료운영",
+          "reward_kind": "무료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 연락·협의 업무 안에서 시행하며 별도의 희생이나 신규 지출을 보상하지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "왕권"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "capacity_reviews": [
+              {
+                "field_id": 137,
+                "request_id": "capacity-review-37103fa0a8696fd6ac5f8e56",
+                "applies": false,
+                "reason": "장인 단체의 참여와 정치적 지지 결집은 공업 기술 작업이 아니며 공개안에 기술 검증·공정 개선이 없어 직접 전문 기여를 인정하지 않는다."
+              },
+              {
+                "field_id": 118,
+                "request_id": "capacity-review-f3b6315b569593eb8884c945",
+                "applies": true,
+                "reason": "국무·정치조정 출처가 담당하는 조정 측의 정책 설명·공동 보고 책임과 구분하여, 상공인·장인 구성원 당사자의 이해와 참여 조건을 조율해 명칭 사용 거부를 풀고 실제 동의를 얻는 직접 기여이다."
+              }
+            ],
+            "policy_id": "q25-slot-4-event-support-mobilization"
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "대표의 협조는 확인했으나 두 단체 구성원의 지지를 모으고 명칭 사용 범위를 조정하는 복수 집단 협의가 남아 있다."
+          },
+          "growth_targets": [
+            {
+              "country": "조선",
+              "scope": "central",
+              "node_id": null,
+              "score": "왕권",
+              "reason": "책임 있는 정책 설명과 실제 동의에 근거한 공동 지지로 조정의 협력·집행 기반을 강화한다."
+            }
+          ],
+          "effect_review": {
+            "primary": "growth",
+            "direct_result": "단체 명의의 지지와 집행 협력을 연결하는 공적 조정 기반 강화",
+            "reason": "개인 소속과 단체 동의를 구분하면서도 대표가 지지를 실제로 모으게 하는 정치 조정의 성과",
+            "nonduplication": "파벌 영향력 이전·단체의 자동 전향·현금·시설·추가 역량을 보조 효과로 지급하지 않는다.",
+            "version": 1
+          },
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "choice",
+            "대실패": "choice",
+            "실패": "choice",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 101,
+            "success_name": "단체 지지 결집의 책임 있는 조정 경험",
+            "failure_name": "단체 지지 범위와 집행 책임의 혼선",
+            "condition": "대표가 구성원을 설득하고 실제 동의 범위를 확인하여 공적 협력을 조정할 때"
+          },
+          "total_terms_version": 1,
+          "effect_selection_version": 1,
+          "economy_multiplier": "1.00",
+          "base_cash_cost": "0",
+          "task_reward": {
+            "version": 3,
+            "difficulty": "보통",
+            "multiplier": "1"
+          },
+          "workload_reference": {
+            "version": "era-workload-v1",
+            "quarter": 25,
+            "node_id": null,
+            "fields": {
+              "행정": {
+                "initial": "390",
+                "trend_field": "행정",
+                "growth_multiplier": "3.919246031746031746031746031746031746032",
+                "value": "424.7562373298850939474787546196206472402"
+              },
+              "왕권": {
+                "initial": "120",
+                "trend_field": "행정",
+                "growth_multiplier": "3.919246031746031746031746031746031746032",
+                "value": "130.6942268707338750607626937291140453047"
+              }
+            },
+            "base": "235.6123681947772526757692886533203533593"
+          },
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [
+                  "조선 중앙 왕권 −1.50%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [
+                  "조선 중앙 왕권 −0.38%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [
+                  "조선 중앙 왕권 0.00%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [
+                  "조선 중앙 왕권 +0.38%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "대성공",
+                "growth": [
+                  "조선 중앙 왕권 +1.50%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              },
+              {
+                "grade": "초성공",
+                "growth": [
+                  "조선 중앙 왕권 +2.63%p"
+                ],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "0.00",
+                "duration": 0
+              }
+            ],
+            "burden_reason": "기존 연락·협의 업무 안에서 시행하며 별도의 희생이나 신규 지출을 보상하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": [
+              "조선 중앙 왕권 (책임 있는 정책 설명과 실제 동의에 근거한 공동 지지로 조정의 협력·집행 기반을 강화한다.)"
+            ]
+          },
+          "requirement_value": 0.4054651081081644,
+          "relative_power": {
+            "base": 344.5537219626403,
+            "national_scores": {
+              "행정": 430.49410894453945,
+              "왕권": 275.76978372450367
+            },
+            "expert": 2.0,
+            "political": 4.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": 0.7759136681644503,
+            "development_log2": 0.5483136681644503,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "행정",
+                "왕권"
+              ],
+              "initial_scores": {
+                "행정": 390.0,
+                "왕권": 120.0
+              },
+              "initial_national_scores": {
+                "행정": 390.0,
+                "왕권": 120.0
+              },
+              "national_bonus": 5,
+              "log2_relative": 0.0
+            }
+          },
+          "relative_forecast": {
+            "version": "integrated-v2",
+            "advantage": -0.5170374696267421,
+            "distribution_kind": "opposed",
+            "ours": {
+              "base": 344.5537219626403,
+              "national_scores": {
+                "행정": 430.49410894453945,
+                "왕권": 275.76978372450367
+              },
+              "expert": 2.0,
+              "political": 4.0,
+              "royal": 0.0,
+              "budget": 0.0,
+              "advantage": 0.7759136681644503,
+              "development_log2": 0.5483136681644503,
+              "initial_anchor": {
+                "quarter": 0,
+                "country": "조선",
+                "node_id": null,
+                "fields": [
+                  "행정",
+                  "왕권"
+                ],
+                "initial_scores": {
+                  "행정": 390.0,
+                  "왕권": 120.0
+                },
+                "initial_national_scores": {
+                  "행정": 390.0,
+                  "왕권": 120.0
+                },
+                "national_bonus": 5,
+                "log2_relative": 0.0
+              }
+            },
+            "opponent": {
+              "base": 301.3236945008265,
+              "national_scores": {
+                "상업": 387.87391336289124,
+                "산업": 234.08629902542464
+              },
+              "expert": 3.0,
+              "political": 4.0,
+              "royal": 0.0,
+              "budget": 0.0,
+              "advantage": 1.8073999646417331,
+              "development_log2": 0.011599964641733074,
+              "initial_anchor": {
+                "quarter": 0,
+                "country": "조선",
+                "node_id": null,
+                "fields": [
+                  "상업",
+                  "산업"
+                ],
+                "initial_scores": {
+                  "상업": 350.0,
+                  "산업": 210.0
+                },
+                "initial_national_scores": {
+                  "상업": 350.0,
+                  "산업": 210.0
+                },
+                "national_bonus": 7,
+                "log2_relative": 0.0
+              }
+            },
+            "requirement": 0,
+            "probabilities": {
+              "초실패": 0.09397989648758535,
+              "대실패": 0.25397989648758534,
+              "실패": 0.27849497412189633,
+              "성공": 0.2660201035124147,
+              "대성공": 0.10602010351241464,
+              "초성공": 0.0015050258781036385
+            }
+          }
+        }
+      ],
+      "free_action_origin": {
+        "type": "actual_opposition",
+        "opponent": {
+          "name": "단체명·직인 사용을 거부한 박진아·권세린과 상공인·장인 단체",
+          "action": "공동 지지문에 단체명·직인을 쓰지 못하게 하고 단체 전체의 지지를 뜻하는 초안 표현의 철회를 요구한다.",
+          "failure_effect": "검토하지 않은 공동 지지문의 단체명·직인 사용이 성립하지 않고 정치적 조정이 미결로 남는다. 기존 공무·왕에 대한 개인의 지지·단체 구성원의 파벌은 자동 변경하지 않는다.",
+          "faction": "왕권파",
+          "faction_basis_reason": "현재 왕권파 소속인 박진아·권세린이 자기 대표 단체의 명칭·직인 사용을 거부하는 사안이다. 왕권파 전체의 이탈·반역을 뜻하지 않는다.",
+          "bonus_text": "조선 상업·산업 기반, 왕권파 정치 지원과 상공인·장인 단체의 독립된 실무 기반",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "상업",
+              "산업"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "capacity_field_ids": [
+            119,
+            137
+          ],
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "두 대표는 자기 단체의 명칭·직인 사용을 통제할 수 있으나 왕의 공무나 다른 단체의 발언을 중지하지 않는다."
+          },
+          "relative_power": {
+            "base": 301.3236945008265,
+            "national_scores": {
+              "상업": 387.87391336289124,
+              "산업": 234.08629902542464
+            },
+            "expert": 3.0,
+            "political": 4.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": 1.8073999646417331,
+            "development_log2": 0.011599964641733074,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "상업",
+                "산업"
+              ],
+              "initial_scores": {
+                "상업": 350.0,
+                "산업": 210.0
+              },
+              "initial_national_scores": {
+                "상업": 350.0,
+                "산업": 210.0
+              },
+              "national_bonus": 7,
+              "log2_relative": 0.0
+            }
+          }
+        },
+        "opponent_bonus": {
+          "parts": {
+            "조선 상업": 4,
+            "조선 산업": 3,
+            "왕권파": 4,
+            "통상·상공업 역량": 1,
+            "공업·기술 역량": 2
+          },
+          "excluded": [],
+          "total": 14,
+          "source_field_id": null,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "applied_capacity_field_ids": []
+        },
+        "political_alignment_review": {
+          "version": 1,
+          "initiator": {
+            "name": "공동 지지문을 검토하는 조정",
+            "interest": "대표 단체 명의로 정책에 대한 지지와 협력 의사를 확인",
+            "position": "공동 지지문에 상공회의소·공업직종연합회의 이름을 함께 넣는 방안을 검토",
+            "action": "두 단체의 이름을 넣는 공동 지지문 초안을 검토하고 있다."
+          },
+          "opponent_interest": "대표 개인의 파벌 지지와 단체 구성원의 동의를 구분하고 단체 명칭·직인 사용 권한을 지킴",
+          "conflict": "조정이 구하는 단체 명의의 공동 지지와 두 대표가 요구하는 사전 검토·단체 동의의 범위",
+          "affiliation_faction": "왕권파",
+          "affiliation_basis": "박진아·권세린의 현재 소속만 표시하며 왕권파 전체의 입장이나 반대 파벌을 뜻하지 않음",
+          "transfer_faction": null,
+          "faction_interest": null,
+          "transfer_basis": null
+        }
+      },
+      "political_issue_id": "q25-professional-association-endorsement",
+      "effect_selection_version": 1,
+      "quarter": 25,
+      "status": "resolved",
+      "type_validation_version": 2,
+      "dialogue_validation_version": 1,
+      "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "조선 행정": 5,
+            "조선 왕권": 3,
+            "왕권파": 4,
+            "국무·정치조정 역량": 0,
+            "주민협의 역량": 2
+          },
+          "excluded": [
+            "공업·기술 역량: 장인 단체의 참여와 정치적 지지 결집은 공업 기술 작업이 아니며 공개안에 기술 검증·공정 개선이 없어 직접 전문 기여를 인정하지 않는다."
+          ],
+          "total": 14,
+          "source_field_id": 101,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "applied_capacity_field_ids": [
+            101,
+            118
+          ]
+        }
+      },
+      "completion_bonuses": {},
+      "automatic_faction_transfer": false,
+      "opponent_bonus": {
+        "parts": {
+          "조선 상업": 4,
+          "조선 산업": 3,
+          "왕권파": 4,
+          "통상·상공업 역량": 1,
+          "공업·기술 역량": 2
+        },
+        "excluded": [],
+        "total": 14,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "relative_rule": {
+        "version": "integrated-v2",
+        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+        "draw_sides": 9007199254740992,
+        "national_floor": 1,
+        "anchor_quarter": 0,
+        "national_reference": 7,
+        "support_reference": 3,
+        "support_knee": 5,
+        "coefficients": {
+          "initial_national": 0.5638,
+          "relative_development": 1.0,
+          "expert": 0.4406,
+          "support": 0.474,
+          "royal": 0.4345,
+          "budget": 0.553,
+          "nonopposed_intercept": 0.4935,
+          "opposed_contrast": 0.6958,
+          "opposed_difficulty": 0.7268,
+          "opposed_tie": 0.20067069546215124,
+          "roleplay": 0.5077,
+          "completion_expert": 0.2,
+          "agreed_start_royal": 0.2
+        },
+        "difficulty": {
+          "매우쉬움": {
+            "nonopposed": -1.3862943611198906,
+            "opposed": -0.7,
+            "completion": -0.8472978603872037,
+            "reward": "0.60"
+          },
+          "쉬움": {
+            "nonopposed": -0.4054651081081644,
+            "opposed": -0.35,
+            "completion": -0.4054651081081644,
+            "reward": "0.80"
+          },
+          "보통": {
+            "nonopposed": 0.4054651081081644,
+            "opposed": 0,
+            "completion": 0,
+            "reward": "1.00"
+          },
+          "다소어려움": {
+            "nonopposed": 0.8472978603872037,
+            "opposed": 0.35,
+            "completion": 0.4054651081081644,
+            "reward": "1.15"
+          },
+          "어려움": {
+            "nonopposed": 1.3862943611198906,
+            "opposed": 0.7,
+            "completion": 0.8472978603872037,
+            "reward": "1.30"
+          },
+          "매우어려움": {
+            "nonopposed": 2.1972245773362196,
+            "opposed": 1.05,
+            "completion": 1.3862943611198906,
+            "reward": "1.50"
+          },
+          "극한": {
+            "nonopposed": 2.9444389791664403,
+            "opposed": 1.4,
+            "completion": 2.1972245773362196,
+            "reward": "1.75"
+          }
+        },
+        "calibration": {
+          "historical_cases": 63,
+          "success_mae_pp": 2.77581,
+          "success_max_error_pp": 5.20336,
+          "held_out": false
+        },
+        "completion_conditions": false
+      },
+      "relative_node_id": null,
+      "workload_rule": {
+        "version": "era-workload-v1",
+        "activation_quarter": 17,
+        "baseline_year": 1836,
+        "comparison_year": 1936,
+        "quarter_count": 400,
+        "task_normalizer": 30,
+        "minimum_duration": 1,
+        "duration_rounding": "ceiling",
+        "royal_trend_field": "행정",
+        "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+        "after_1936": "deferred-block-new-publication",
+        "median_growth_multipliers": {
+          "교육": "5.539545454545454545454545454545454545455",
+          "교통·통신": "4.218149825540125771072653289743359027424",
+          "기술": "4.634979480164158686730506155950752393981",
+          "농림수산": "2.559202637889688249400479616306954436450",
+          "민심": "4.278301886792452830188679245283018867924",
+          "보건": "7.09883720930232558139534883720930232558",
+          "산업": "5.962459016393442622950819672131147540985",
+          "상업": "3.813293650793650793650793650793650793651",
+          "재정": "3.770696548435608700436489014415141400432",
+          "행정": "3.919246031746031746031746031746031746032",
+          "외교": "5.657142857142857142857142857142857142855",
+          "육군": "5.22727272727272727272727272727272727273",
+          "해군": "5.535714285714285714285714285714285714285"
+        },
+        "comparison_countries": {
+          "교육": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "교통·통신": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "기술": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "농림수산": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "민심": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "보건": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "산업": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "상업": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "재정": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "행정": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "외교": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ],
+          "육군": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ],
+          "해군": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ]
+        },
+        "reference_sources": [
+          "1836거점추정.json",
+          "1836외교군종추정.json",
+          "1836왕권외교추정.json",
+          "외국성장률.json",
+          "외국중앙성장률.json"
+        ]
+      },
+      "disclosure_hash": "3d0bd8b8929325b8206233c91737b972857896043f739bcd05993e1a1d3eedad"
     }
   },
   "schedule": [
@@ -18963,6 +19758,21 @@
           "reason": "전국 공적 출석의 정당한 대체 처리와 행정 개선"
         }
       ]
+    },
+    {
+      "opportunity_id": "q25-slot-4-event:immediate",
+      "quarter": 25,
+      "grade": "대실패",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "node_id": null,
+          "score": "왕권",
+          "reason": "책임 있는 정책 설명과 실제 동의에 근거한 공동 지지로 조정의 협력·집행 기반을 강화한다."
+        }
+      ]
     }
   ],
   "offered_opportunities": [
@@ -19055,6 +19865,16 @@
       "node_id": "joseon-node-01",
       "score": "행정",
       "reason": "전국 공적 출석의 정당한 대체 처리와 행정 개선"
+    },
+    {
+      "event_id": "q25-slot-4-event",
+      "choice": 1,
+      "quarter": 25,
+      "country": "조선",
+      "scope": "central",
+      "node_id": null,
+      "score": "왕권",
+      "reason": "책임 있는 정책 설명과 실제 동의에 근거한 공동 지지로 조정의 협력·집행 기반을 강화한다."
     }
   ],
   "selected_opportunities": [
@@ -19097,6 +19917,20 @@
           "node_id": "joseon-node-01",
           "score": "행정",
           "reason": "전국 공적 출석의 정당한 대체 처리와 행정 개선"
+        }
+      ]
+    },
+    {
+      "event_id": "q25-slot-4-event",
+      "quarter": 25,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "node_id": null,
+          "score": "왕권",
+          "reason": "책임 있는 정책 설명과 실제 동의에 근거한 공동 지지로 조정의 협력·집행 기반을 강화한다."
         }
       ]
     }
@@ -19225,6 +20059,10 @@
     "q25-slot-3-event:faction": {
       "sides": 1,
       "value": 1
+    },
+    "q25-slot-4-event:relative": {
+      "sides": 9007199254740992,
+      "value": 1384872749485193
     }
   },
   "transactions": [
@@ -19357,6 +20195,26 @@
       "id": "prepare-opposition",
       "quarter": 25,
       "revision": 800
+    },
+    {
+      "id": "player-capacity-request:capacity-review-37103fa0a8696fd6ac5f8e56",
+      "quarter": 25,
+      "revision": 801
+    },
+    {
+      "id": "player-capacity-request:capacity-review-f3b6315b569593eb8884c945",
+      "quarter": 25,
+      "revision": 802
+    },
+    {
+      "id": "publish:q25-slot-4-event",
+      "quarter": 25,
+      "revision": 803
+    },
+    {
+      "id": "resolve:q25-slot-4-event",
+      "quarter": 25,
+      "revision": 804
     }
   ],
   "settlements": [
@@ -20423,6 +21281,177 @@
         "sides": 9007199254740992,
         "z": 1.6216196306213018,
         "grade": "성공"
+      }
+    },
+    {
+      "id": "q25-slot-4-event",
+      "kind": "event",
+      "quarter": 25,
+      "reporter_id": "person-00-prime-minister-1",
+      "title": "중앙 · 파벌 지지와 직역 단체의 독립된 의견",
+      "speech": "설득과 지지 범위의 설명이 미흡하여 협력 기반이 약해졌사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "대실패",
+      "player_die": 1384872749485193,
+      "player_bonus": 17,
+      "player_final": -3.9233847218512112,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": null,
+        "bonus": 14,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": null,
+          "bonus": 14,
+          "final": null
+        }
+      ],
+      "opponent_name": "단체명·직인 사용을 거부한 박진아·권세린과 상공인·장인 단체",
+      "margin": -3.9233847218512112,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 왕권": 3,
+          "왕권파": 4,
+          "국무·정치조정 역량": 0,
+          "주민협의 역량": 2,
+          "왕권보정": 3
+        },
+        "excluded": [
+          "공업·기술 역량: 장인 단체의 참여와 정치적 지지 결집은 공업 기술 작업이 아니며 공개안에 기술 검증·공정 개선이 없어 직접 전문 기여를 인정하지 않는다."
+        ],
+        "total": 17,
+        "source_field_id": 101,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          101,
+          118
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 상업": 4,
+          "조선 산업": 3,
+          "왕권파": 4,
+          "통상·상공업 역량": 1,
+          "공업·기술 역량": 2
+        },
+        "excluded": [],
+        "total": 14,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "11.01032188850902516673581079323601069625",
+      "cash_after": "11.01032188850902516673581079323601069625",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 중앙 왕권 연성장 보정",
+          "annual_pp": "-0.3750",
+          "start": 26,
+          "end": 66,
+          "reward_die": null
+        },
+        {
+          "label": "직접 선택안 대항 패배 왕권",
+          "before": "275.7697837245036659444683420911175212468",
+          "after": "270.2543880500135926255789752492951708219"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 0.389937830373258,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 344.5537219626403,
+          "national_scores": {
+            "행정": 430.49410894453945,
+            "왕권": 275.76978372450367
+          },
+          "expert": 2.0,
+          "political": 4.0,
+          "royal": 3.0,
+          "budget": 0.0,
+          "advantage": 2.0794136681644506,
+          "development_log2": 0.5483136681644503,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "왕권"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "왕권": 120.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "왕권": 120.0
+            },
+            "national_bonus": 5,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 301.3236945008265,
+          "national_scores": {
+            "상업": 387.87391336289124,
+            "산업": 234.08629902542464
+          },
+          "expert": 3.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.8073999646417331,
+          "development_log2": 0.011599964641733074,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "상업",
+              "산업"
+            ],
+            "initial_scores": {
+              "상업": 350.0,
+              "산업": 210.0
+            },
+            "initial_national_scores": {
+              "상업": 350.0,
+              "산업": 210.0
+            },
+            "national_bonus": 7,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0.019718281525504436,
+          "대실패": 0.15943656305100895,
+          "실패": 0.22457742228825667,
+          "성공": 0.3502817184744955,
+          "대성공": 0.20056343694899115,
+          "초성공": 0.045422577711743295
+        },
+        "draw": 1384872749485193,
+        "sides": 9007199254740992,
+        "z": -3.9233847218512112,
+        "grade": "대실패"
       }
     }
   ],
@@ -23362,6 +24391,44 @@
       "field_id": 118,
       "player_text": "중1: 1 내무행정 통계·정책평가 교육·인력양성 주민협의",
       "quarter": 25
+    },
+    {
+      "id": "capacity-review-37103fa0a8696fd6ac5f8e56",
+      "policy_id": "q25-slot-4-event-support-mobilization",
+      "country": "조선",
+      "field_id": 137,
+      "player_text": "왕권보정 공업·기술 주민협의로 보정. 판정해줘",
+      "event_id": "q25-slot-4-event",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "공업·기술",
+          "action": "장인·직공의 지지 결집과 단체명 사용 동의 확보. 기술 검증·공정 개선은 공개 과업에 없음.",
+          "decision": "exclude",
+          "reason": "장인 단체의 참여와 정치적 지지 결집은 공업 기술 작업이 아니며 공개안에 기술 검증·공정 개선이 없어 직접 전문 기여를 인정하지 않는다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 25
+    },
+    {
+      "id": "capacity-review-f3b6315b569593eb8884c945",
+      "policy_id": "q25-slot-4-event-support-mobilization",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "왕권보정 공업·기술 주민협의로 보정. 판정해줘",
+      "event_id": "q25-slot-4-event",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "주민협의",
+          "action": "실제 단체 구성원의 의견·협력 부담을 조정하고 지지 및 명칭 사용에 동의하는 범위를 확인한다.",
+          "decision": "apply",
+          "reason": "국무·정치조정 출처가 담당하는 조정 측의 정책 설명·공동 보고 책임과 구분하여, 상공인·장인 구성원 당사자의 이해와 참여 조건을 조율해 명칭 사용 거부를 풀고 실제 동의를 얻는 직접 기여이다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 25
     }
   ],
   "opportunity_counts": {
@@ -25047,978 +26114,7 @@
       "quarter": 6
     }
   ],
-  "event_drafts": [
-    {
-      "id": "q25-slot-4-event",
-      "slot_id": "q25-slot-4",
-      "title": "중앙 · 파벌 지지와 직역 단체의 독립된 의견",
-      "type": "actual_opposition",
-      "reporter_id": "person-00-prime-minister-1",
-      "speech": "전하, 조정에서 공적 정책을 알릴 공동 지지문을 검토하면서 상공회의소와 공업직종연합회의 이름을 함께 넣는 방안이 제안되었사옵니다. 단체 명의로 정책에 대한 지지와 협력 의사를 확인하려는 취지이오나, 박진아와 권세린은 자신이 왕권파라는 이유만으로 단체 구성원 모두가 검토하지 않은 정책까지 지지한 것은 아니라며 단체명·직인 사용을 거부하고 그 표현의 철회를 요구하고 있사옵니다. 조정이 구하는 공동 지지와 두 대표가 요구하는 단체의 사전 검토·동의를 어떻게 조정할지 의논하여 주시옵소서. 두 대표의 개인적 지지나 왕권파 전체의 입장이 바뀌었다는 보고는 아니옵니다.",
-      "situation": {
-        "problem": "전하, 조정에서 공적 정책을 알릴 공동 지지문을 검토하면서 상공회의소와 공업직종연합회의 이름을 함께 넣는 방안이 제안되었사옵니다. 단체 명의로 정책에 대한 지지와 협력 의사를 확인하려는 취지이오나, 박진아와 권세린은 자신이 왕권파라는 이유만으로 단체 구성원 모두가 검토하지 않은 정책까지 지지한 것은 아니라며 단체명·직인 사용을 거부하고 그 표현의 철회를 요구하고 있사옵니다. 조정이 구하는 공동 지지와 두 대표가 요구하는 단체의 사전 검토·동의를 어떻게 조정할지 의논하여 주시옵소서. 두 대표의 개인적 지지나 왕권파 전체의 입장이 바뀌었다는 보고는 아니옵니다.",
-        "context_basis": "1842년 2분기 승인된 내부 구상에 따른 현재 행정·기술·정치 현안. 진행사업이나 이미 해소한 제도 문제를 재설치하지 않는다.",
-        "fact_status": "상황에 적은 요구·행동만 현재 사건으로 확정한다. 범죄·반역·새 시설·파벌 이탈·기술 도입은 미확정이다.",
-        "stakes": "대표자의 파벌 소속과 단체 구성원의 독립된 의견 형성",
-        "stakeholders": [
-          {
-            "actor": "단체명·직인 사용을 거부한 박진아·권세린과 상공인·장인 단체",
-            "interest": "대표자의 파벌 소속과 단체 구성원의 독립된 의견 형성",
-            "demand": "검토하지 않은 정책을 단체 전체가 지지한 것으로 표현하지 말 것",
-            "action": "공동 지지문에 단체명·직인을 쓰지 못하게 하고 단체 전체의 지지를 뜻하는 초안 표현의 철회를 요구한다."
-          },
-          {
-            "actor": "공동 지지문을 검토하는 조정",
-            "interest": "대표 단체 명의로 정책에 대한 지지와 협력 의사를 확인",
-            "demand": "공동 지지문에 상공회의소·공업직종연합회의 이름을 함께 넣는 방안을 검토",
-            "action": "두 단체의 이름을 넣는 공동 지지문 초안을 검토하고 있다."
-          }
-        ]
-      },
-      "situation_hash": "3412122d4a34c105810d80519d231ced390e9e9aaa15b2660ce9d4dcf63f98e1",
-      "stakeholder_review": [
-        {
-          "actor": "단체명·직인 사용을 거부한 박진아·권세린과 상공인·장인 단체",
-          "interest": "대표자의 파벌 소속과 단체 구성원의 독립된 의견 형성",
-          "demand": "검토하지 않은 정책을 단체 전체가 지지한 것으로 표현하지 말 것",
-          "action": "공동 지지문에 단체명·직인을 쓰지 못하게 하고 단체 전체의 지지를 뜻하는 초안 표현의 철회를 요구한다."
-        },
-        {
-          "actor": "공동 지지문을 검토하는 조정",
-          "interest": "대표 단체 명의로 정책에 대한 지지와 협력 의사를 확인",
-          "demand": "공동 지지문에 상공회의소·공업직종연합회의 이름을 함께 넣는 방안을 검토",
-          "action": "두 단체의 이름을 넣는 공동 지지문 초안을 검토하고 있다."
-        }
-      ],
-      "opponent": {
-        "name": "단체명·직인 사용을 거부한 박진아·권세린과 상공인·장인 단체",
-        "action": "공동 지지문에 단체명·직인을 쓰지 못하게 하고 단체 전체의 지지를 뜻하는 초안 표현의 철회를 요구한다.",
-        "failure_effect": "검토하지 않은 공동 지지문의 단체명·직인 사용이 성립하지 않고 정치적 조정이 미결로 남는다. 기존 공무·왕에 대한 개인의 지지·단체 구성원의 파벌은 자동 변경하지 않는다.",
-        "faction": "왕권파",
-        "faction_basis_reason": "현재 왕권파 소속인 박진아·권세린이 자기 대표 단체의 명칭·직인 사용을 거부하는 사안이다. 왕권파 전체의 이탈·반역을 뜻하지 않는다.",
-        "bonus_text": "조선 상업·산업 기반, 왕권파 정치 지원과 상공인·장인 단체의 독립된 실무 기반",
-        "basis": {
-          "country": "조선",
-          "fields": [
-            "상업",
-            "산업"
-          ],
-          "attitude_countries": [],
-          "modifier_reviews": []
-        },
-        "capacity_field_ids": [
-          119,
-          137
-        ],
-        "requirement": {
-          "difficulty": "보통",
-          "reason": "두 대표는 자기 단체의 명칭·직인 사용을 통제할 수 있으나 왕의 공무나 다른 단체의 발언을 중지하지 않는다."
-        },
-        "relative_power": {
-          "base": 301.3236945008265,
-          "national_scores": {
-            "상업": 387.87391336289124,
-            "산업": 234.08629902542464
-          },
-          "expert": 3.0,
-          "political": 4.0,
-          "royal": 0.0,
-          "budget": 0.0,
-          "advantage": 1.8073999646417331,
-          "development_log2": 0.011599964641733074,
-          "initial_anchor": {
-            "quarter": 0,
-            "country": "조선",
-            "node_id": null,
-            "fields": [
-              "상업",
-              "산업"
-            ],
-            "initial_scores": {
-              "상업": 350.0,
-              "산업": 210.0
-            },
-            "initial_national_scores": {
-              "상업": 350.0,
-              "산업": 210.0
-            },
-            "national_bonus": 7,
-            "log2_relative": 0.0
-          }
-        },
-        "workload_reference": {
-          "version": "era-workload-v1",
-          "quarter": 25,
-          "node_id": null,
-          "fields": {
-            "상업": {
-              "initial": "350",
-              "trend_field": "상업",
-              "growth_multiplier": "3.813293650793650793650793650793650793651",
-              "value": "380.5391204044085354048999856804256445660"
-            },
-            "산업": {
-              "initial": "210",
-              "trend_field": "산업",
-              "growth_multiplier": "5.962459016393442622950819672131147540985",
-              "value": "234.7920472656548743040745942528096973940"
-            }
-          },
-          "base": "298.9106206618002057150481744936038208447"
-        },
-        "requirement_value": 0
-      },
-      "political_event_version": 1,
-      "political_alignment_review": {
-        "version": 1,
-        "initiator": {
-          "name": "공동 지지문을 검토하는 조정",
-          "interest": "대표 단체 명의로 정책에 대한 지지와 협력 의사를 확인",
-          "position": "공동 지지문에 상공회의소·공업직종연합회의 이름을 함께 넣는 방안을 검토",
-          "action": "두 단체의 이름을 넣는 공동 지지문 초안을 검토하고 있다."
-        },
-        "opponent_interest": "대표 개인의 파벌 지지와 단체 구성원의 동의를 구분하고 단체 명칭·직인 사용 권한을 지킴",
-        "conflict": "조정이 구하는 단체 명의의 공동 지지와 두 대표가 요구하는 사전 검토·단체 동의의 범위",
-        "affiliation_faction": "왕권파",
-        "affiliation_basis": "박진아·권세린의 현재 소속만 표시하며 왕권파 전체의 입장이나 반대 파벌을 뜻하지 않음",
-        "transfer_faction": null,
-        "faction_interest": null,
-        "transfer_basis": null
-      },
-      "free_action": true,
-      "free_action_version": 2,
-      "field_ids": [
-        101
-      ],
-      "difficulty": "보통",
-      "type_reason": "대표들의 협력 약속을 바탕으로 구성원들을 설득하여 기존 단체명·직인 사용 거부를 해소한다. 대표의 약속만으로 구성원 전체의 동의를 확정하지 않고, 기존 실제대항 유형과 상대 스냅샷을 유지한다.",
-      "result_speech": {
-        "초실패": "지지 범위와 명칭 사용 책임을 크게 혼동하여 협력 조정에 혼선이 생겼사옵니다.",
-        "대실패": "설득과 지지 범위의 설명이 미흡하여 협력 기반이 약해졌사옵니다.",
-        "실패": "대표들이 설득에 나섰으나 단체 명의의 지지를 충분히 모으지 못하였사옵니다.",
-        "성공": "동의한 범위를 분명히 하여 단체의 협력과 공동 지지를 모았사옵니다.",
-        "대성공": "두 단체의 의견을 조정하여 공동 지지와 시행 협력이 넓게 이어졌사옵니다.",
-        "초성공": "대표의 책임 있는 설득과 정확한 지지 범위 확인이 정착하여 공적 협력의 신뢰를 크게 높였사옵니다."
-      },
-      "choices": [
-        {
-          "number": 1,
-          "proposer_id": "person-04-agriculture-commerce-minister-5",
-          "policy_id": "q25-slot-4-event-support-mobilization",
-          "title": "대표가 직접 설득하고 동의 범위에 한해 공동 지지를 모은다",
-          "speech": "전하, 신이 정책의 내용과 시행 방침을 설명하고 두 대표가 각 단체의 구성원을 직접 설득하도록 조정하겠사옵니다. 박진아 회장은 상공인을, 권세린 회장은 장인과 직공을 맡아 협력을 모으게 하되, 단체 이름과 직인은 실제 동의를 얻은 범위에서만 쓰겠사옵니다. 모인 지지와 남은 이견을 구분하여 아뢰고 기존 담당자와 연락 창구 안에서 시행하겠사옵니다.",
-          "expected_effect": "대표들의 설득과 정책 설명·시행 조정으로 공동 지지의 범위를 명확히 하고 조정의 공적 협력 기반을 강화한다. 단체 전원의 찬성·파벌 변경·새 권한이나 예산을 자동 생성하지 않는다.",
-          "response": {
-            "action": "김서령이 정책 설명과 시행 협의를 총괄하고 박진아·권세린이 각 단체의 지지를 직접 모은다. 동의 주체와 범위를 확인하여 허용된 명칭·직인만 사용하고 결과와 남은 이견을 조정에 보고한다.",
-            "burden": "기존 인력의 설명·설득·협의 시간을 사용하며 새 시설·인력·지출은 추가하지 않는다.",
-            "observable_result": "실제로 모인 지지의 주체·범위와 단체명·직인 사용에 동의한 내용이 구분되어 회답된다."
-          },
-          "mode": "immediate",
-          "cash_cost": "0.00",
-          "cost_profile": "무료운영",
-          "reward_kind": "무료즉시",
-          "extra_burden": "1",
-          "burden_reason": "기존 연락·협의 업무 안에서 시행하며 별도의 희생이나 신규 지출을 보상하지 않는다.",
-          "basis": {
-            "country": "조선",
-            "fields": [
-              "행정",
-              "왕권"
-            ],
-            "attitude_countries": [],
-            "modifier_reviews": [],
-            "policy_id": "q25-slot-4-event-support-mobilization"
-          },
-          "requirement": {
-            "difficulty": "보통",
-            "reason": "대표의 협조는 확인했으나 두 단체 구성원의 지지를 모으고 명칭 사용 범위를 조정하는 복수 집단 협의가 남아 있다."
-          },
-          "growth_targets": [
-            {
-              "country": "조선",
-              "scope": "central",
-              "node_id": null,
-              "score": "왕권",
-              "reason": "책임 있는 정책 설명과 실제 동의에 근거한 공동 지지로 조정의 협력·집행 기반을 강화한다."
-            }
-          ],
-          "effect_review": {
-            "primary": "growth",
-            "direct_result": "단체 명의의 지지와 집행 협력을 연결하는 공적 조정 기반 강화",
-            "reason": "개인 소속과 단체 동의를 구분하면서도 대표가 지지를 실제로 모으게 하는 정치 조정의 성과",
-            "nonduplication": "파벌 영향력 이전·단체의 자동 전향·현금·시설·추가 역량을 보조 효과로 지급하지 않는다.",
-            "version": 1
-          },
-          "effects_by_grade": {
-            "초실패": [],
-            "대실패": [],
-            "실패": [],
-            "성공": [],
-            "대성공": [],
-            "초성공": []
-          },
-          "execution_by_grade": {
-            "초실패": "choice",
-            "대실패": "choice",
-            "실패": "choice",
-            "성공": "choice",
-            "대성공": "choice",
-            "초성공": "choice"
-          },
-          "component_spec": {
-            "field_id": 101,
-            "success_name": "단체 지지 결집의 책임 있는 조정 경험",
-            "failure_name": "단체 지지 범위와 집행 책임의 혼선",
-            "condition": "대표가 구성원을 설득하고 실제 동의 범위를 확인하여 공적 협력을 조정할 때"
-          },
-          "total_terms_version": 1,
-          "effect_selection_version": 1,
-          "economy_multiplier": "1.00",
-          "base_cash_cost": "0",
-          "task_reward": {
-            "version": 3,
-            "difficulty": "보통",
-            "multiplier": "1"
-          },
-          "workload_reference": {
-            "version": "era-workload-v1",
-            "quarter": 25,
-            "node_id": null,
-            "fields": {
-              "행정": {
-                "initial": "390",
-                "trend_field": "행정",
-                "growth_multiplier": "3.919246031746031746031746031746031746032",
-                "value": "424.7562373298850939474787546196206472402"
-              },
-              "왕권": {
-                "initial": "120",
-                "trend_field": "행정",
-                "growth_multiplier": "3.919246031746031746031746031746031746032",
-                "value": "130.6942268707338750607626937291140453047"
-              }
-            },
-            "base": "235.6123681947772526757692886533203533593"
-          },
-          "disclosure": {
-            "participant_count": 1,
-            "rows": [
-              {
-                "grade": "초실패",
-                "growth": [
-                  "조선 중앙 왕권 −1.50%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "대실패",
-                "growth": [
-                  "조선 중앙 왕권 −0.38%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "실패",
-                "growth": [
-                  "조선 중앙 왕권 0.00%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "성공",
-                "growth": [
-                  "조선 중앙 왕권 +0.38%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "대성공",
-                "growth": [
-                  "조선 중앙 왕권 +1.50%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "초성공",
-                "growth": [
-                  "조선 중앙 왕권 +2.63%p"
-                ],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              }
-            ],
-            "burden_reason": "기존 연락·협의 업무 안에서 시행하며 별도의 희생이나 신규 지출을 보상하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
-            "targets": [
-              "조선 중앙 왕권 (책임 있는 정책 설명과 실제 동의에 근거한 공동 지지로 조정의 협력·집행 기반을 강화한다.)"
-            ]
-          },
-          "requirement_value": 0.4054651081081644,
-          "relative_power": {
-            "base": 344.5537219626403,
-            "national_scores": {
-              "행정": 430.49410894453945,
-              "왕권": 275.76978372450367
-            },
-            "expert": 0.0,
-            "political": 4.0,
-            "royal": 0.0,
-            "budget": 0.0,
-            "advantage": -0.1052863318355497,
-            "development_log2": 0.5483136681644503,
-            "initial_anchor": {
-              "quarter": 0,
-              "country": "조선",
-              "node_id": null,
-              "fields": [
-                "행정",
-                "왕권"
-              ],
-              "initial_scores": {
-                "행정": 390.0,
-                "왕권": 120.0
-              },
-              "initial_national_scores": {
-                "행정": 390.0,
-                "왕권": 120.0
-              },
-              "national_bonus": 5,
-              "log2_relative": 0.0
-            }
-          },
-          "relative_forecast": {
-            "version": "integrated-v2",
-            "advantage": -1.130176429626742,
-            "distribution_kind": "opposed",
-            "ours": {
-              "base": 344.5537219626403,
-              "national_scores": {
-                "행정": 430.49410894453945,
-                "왕권": 275.76978372450367
-              },
-              "expert": 0.0,
-              "political": 4.0,
-              "royal": 0.0,
-              "budget": 0.0,
-              "advantage": -0.1052863318355497,
-              "development_log2": 0.5483136681644503,
-              "initial_anchor": {
-                "quarter": 0,
-                "country": "조선",
-                "node_id": null,
-                "fields": [
-                  "행정",
-                  "왕권"
-                ],
-                "initial_scores": {
-                  "행정": 390.0,
-                  "왕권": 120.0
-                },
-                "initial_national_scores": {
-                  "행정": 390.0,
-                  "왕권": 120.0
-                },
-                "national_bonus": 5,
-                "log2_relative": 0.0
-              }
-            },
-            "opponent": {
-              "base": 301.3236945008265,
-              "national_scores": {
-                "상업": 387.87391336289124,
-                "산업": 234.08629902542464
-              },
-              "expert": 3.0,
-              "political": 4.0,
-              "royal": 0.0,
-              "budget": 0.0,
-              "advantage": 1.8073999646417331,
-              "development_log2": 0.011599964641733074,
-              "initial_anchor": {
-                "quarter": 0,
-                "country": "조선",
-                "node_id": null,
-                "fields": [
-                  "상업",
-                  "산업"
-                ],
-                "initial_scores": {
-                  "상업": 350.0,
-                  "산업": 210.0
-                },
-                "initial_national_scores": {
-                  "상업": 350.0,
-                  "산업": 210.0
-                },
-                "national_bonus": 7,
-                "log2_relative": 0.0
-              }
-            },
-            "requirement": 0,
-            "probabilities": {
-              "초실패": 0.18074696321809236,
-              "대실패": 0.32049797547872827,
-              "실패": 0.25462651839095374,
-              "성공": 0.19950202452127175,
-              "대성공": 0.044626518390953884,
-              "초성공": 0
-            }
-          }
-        }
-      ],
-      "free_action_origin": {
-        "type": "actual_opposition",
-        "opponent": {
-          "name": "단체명·직인 사용을 거부한 박진아·권세린과 상공인·장인 단체",
-          "action": "공동 지지문에 단체명·직인을 쓰지 못하게 하고 단체 전체의 지지를 뜻하는 초안 표현의 철회를 요구한다.",
-          "failure_effect": "검토하지 않은 공동 지지문의 단체명·직인 사용이 성립하지 않고 정치적 조정이 미결로 남는다. 기존 공무·왕에 대한 개인의 지지·단체 구성원의 파벌은 자동 변경하지 않는다.",
-          "faction": "왕권파",
-          "faction_basis_reason": "현재 왕권파 소속인 박진아·권세린이 자기 대표 단체의 명칭·직인 사용을 거부하는 사안이다. 왕권파 전체의 이탈·반역을 뜻하지 않는다.",
-          "bonus_text": "조선 상업·산업 기반, 왕권파 정치 지원과 상공인·장인 단체의 독립된 실무 기반",
-          "basis": {
-            "country": "조선",
-            "fields": [
-              "상업",
-              "산업"
-            ],
-            "attitude_countries": [],
-            "modifier_reviews": []
-          },
-          "capacity_field_ids": [
-            119,
-            137
-          ],
-          "requirement": {
-            "difficulty": "보통",
-            "reason": "두 대표는 자기 단체의 명칭·직인 사용을 통제할 수 있으나 왕의 공무나 다른 단체의 발언을 중지하지 않는다."
-          },
-          "relative_power": {
-            "base": 301.3236945008265,
-            "national_scores": {
-              "상업": 387.87391336289124,
-              "산업": 234.08629902542464
-            },
-            "expert": 3.0,
-            "political": 4.0,
-            "royal": 0.0,
-            "budget": 0.0,
-            "advantage": 1.8073999646417331,
-            "development_log2": 0.011599964641733074,
-            "initial_anchor": {
-              "quarter": 0,
-              "country": "조선",
-              "node_id": null,
-              "fields": [
-                "상업",
-                "산업"
-              ],
-              "initial_scores": {
-                "상업": 350.0,
-                "산업": 210.0
-              },
-              "initial_national_scores": {
-                "상업": 350.0,
-                "산업": 210.0
-              },
-              "national_bonus": 7,
-              "log2_relative": 0.0
-            }
-          }
-        },
-        "opponent_bonus": {
-          "parts": {
-            "조선 상업": 4,
-            "조선 산업": 3,
-            "왕권파": 4,
-            "통상·상공업 역량": 1,
-            "공업·기술 역량": 2
-          },
-          "excluded": [],
-          "total": 14,
-          "source_field_id": null,
-          "automatic_modifier_ids": [],
-          "applied_modifier_ids": [],
-          "applied_capacity_field_ids": []
-        },
-        "political_alignment_review": {
-          "version": 1,
-          "initiator": {
-            "name": "공동 지지문을 검토하는 조정",
-            "interest": "대표 단체 명의로 정책에 대한 지지와 협력 의사를 확인",
-            "position": "공동 지지문에 상공회의소·공업직종연합회의 이름을 함께 넣는 방안을 검토",
-            "action": "두 단체의 이름을 넣는 공동 지지문 초안을 검토하고 있다."
-          },
-          "opponent_interest": "대표 개인의 파벌 지지와 단체 구성원의 동의를 구분하고 단체 명칭·직인 사용 권한을 지킴",
-          "conflict": "조정이 구하는 단체 명의의 공동 지지와 두 대표가 요구하는 사전 검토·단체 동의의 범위",
-          "affiliation_faction": "왕권파",
-          "affiliation_basis": "박진아·권세린의 현재 소속만 표시하며 왕권파 전체의 입장이나 반대 파벌을 뜻하지 않음",
-          "transfer_faction": null,
-          "faction_interest": null,
-          "transfer_basis": null
-        }
-      },
-      "political_issue_id": "q25-professional-association-endorsement",
-      "effect_selection_version": 1,
-      "quarter": 25,
-      "status": "awaiting_capacity_requests",
-      "type_validation_version": 2,
-      "dialogue_validation_version": 1,
-      "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
-      "bonuses": {
-        "1": {
-          "parts": {
-            "조선 행정": 5,
-            "조선 왕권": 3,
-            "왕권파": 4,
-            "국무·정치조정 역량": 0
-          },
-          "excluded": [],
-          "total": 12,
-          "source_field_id": 101,
-          "automatic_modifier_ids": [],
-          "applied_modifier_ids": [],
-          "applied_capacity_field_ids": [
-            101
-          ]
-        }
-      },
-      "completion_bonuses": {},
-      "automatic_faction_transfer": false,
-      "opponent_bonus": {
-        "parts": {
-          "조선 상업": 4,
-          "조선 산업": 3,
-          "왕권파": 4,
-          "통상·상공업 역량": 1,
-          "공업·기술 역량": 2
-        },
-        "excluded": [],
-        "total": 14,
-        "source_field_id": null,
-        "automatic_modifier_ids": [],
-        "applied_modifier_ids": [],
-        "applied_capacity_field_ids": []
-      },
-      "relative_rule": {
-        "version": "integrated-v2",
-        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
-        "draw_sides": 9007199254740992,
-        "national_floor": 1,
-        "anchor_quarter": 0,
-        "national_reference": 7,
-        "support_reference": 3,
-        "support_knee": 5,
-        "coefficients": {
-          "initial_national": 0.5638,
-          "relative_development": 1.0,
-          "expert": 0.4406,
-          "support": 0.474,
-          "royal": 0.4345,
-          "budget": 0.553,
-          "nonopposed_intercept": 0.4935,
-          "opposed_contrast": 0.6958,
-          "opposed_difficulty": 0.7268,
-          "opposed_tie": 0.20067069546215124,
-          "roleplay": 0.5077,
-          "completion_expert": 0.2,
-          "agreed_start_royal": 0.2
-        },
-        "difficulty": {
-          "매우쉬움": {
-            "nonopposed": -1.3862943611198906,
-            "opposed": -0.7,
-            "completion": -0.8472978603872037,
-            "reward": "0.60"
-          },
-          "쉬움": {
-            "nonopposed": -0.4054651081081644,
-            "opposed": -0.35,
-            "completion": -0.4054651081081644,
-            "reward": "0.80"
-          },
-          "보통": {
-            "nonopposed": 0.4054651081081644,
-            "opposed": 0,
-            "completion": 0,
-            "reward": "1.00"
-          },
-          "다소어려움": {
-            "nonopposed": 0.8472978603872037,
-            "opposed": 0.35,
-            "completion": 0.4054651081081644,
-            "reward": "1.15"
-          },
-          "어려움": {
-            "nonopposed": 1.3862943611198906,
-            "opposed": 0.7,
-            "completion": 0.8472978603872037,
-            "reward": "1.30"
-          },
-          "매우어려움": {
-            "nonopposed": 2.1972245773362196,
-            "opposed": 1.05,
-            "completion": 1.3862943611198906,
-            "reward": "1.50"
-          },
-          "극한": {
-            "nonopposed": 2.9444389791664403,
-            "opposed": 1.4,
-            "completion": 2.1972245773362196,
-            "reward": "1.75"
-          }
-        },
-        "calibration": {
-          "historical_cases": 63,
-          "success_mae_pp": 2.77581,
-          "success_max_error_pp": 5.20336,
-          "held_out": false
-        },
-        "completion_conditions": false
-      },
-      "relative_node_id": null,
-      "workload_rule": {
-        "version": "era-workload-v1",
-        "activation_quarter": 17,
-        "baseline_year": 1836,
-        "comparison_year": 1936,
-        "quarter_count": 400,
-        "task_normalizer": 30,
-        "minimum_duration": 1,
-        "duration_rounding": "ceiling",
-        "royal_trend_field": "행정",
-        "air_force": "deferred-until-flight-technology-and-explicit-baseline",
-        "after_1936": "deferred-block-new-publication",
-        "median_growth_multipliers": {
-          "교육": "5.539545454545454545454545454545454545455",
-          "교통·통신": "4.218149825540125771072653289743359027424",
-          "기술": "4.634979480164158686730506155950752393981",
-          "농림수산": "2.559202637889688249400479616306954436450",
-          "민심": "4.278301886792452830188679245283018867924",
-          "보건": "7.09883720930232558139534883720930232558",
-          "산업": "5.962459016393442622950819672131147540985",
-          "상업": "3.813293650793650793650793650793650793651",
-          "재정": "3.770696548435608700436489014415141400432",
-          "행정": "3.919246031746031746031746031746031746032",
-          "외교": "5.657142857142857142857142857142857142855",
-          "육군": "5.22727272727272727272727272727272727273",
-          "해군": "5.535714285714285714285714285714285714285"
-        },
-        "comparison_countries": {
-          "교육": [
-            "일본",
-            "프랑스",
-            "영국",
-            "청나라"
-          ],
-          "교통·통신": [
-            "일본",
-            "프랑스",
-            "영국",
-            "청나라"
-          ],
-          "기술": [
-            "일본",
-            "프랑스",
-            "영국",
-            "청나라"
-          ],
-          "농림수산": [
-            "일본",
-            "프랑스",
-            "영국",
-            "청나라"
-          ],
-          "민심": [
-            "일본",
-            "프랑스",
-            "영국",
-            "청나라"
-          ],
-          "보건": [
-            "일본",
-            "프랑스",
-            "영국",
-            "청나라"
-          ],
-          "산업": [
-            "일본",
-            "프랑스",
-            "영국",
-            "청나라"
-          ],
-          "상업": [
-            "일본",
-            "프랑스",
-            "영국",
-            "청나라"
-          ],
-          "재정": [
-            "일본",
-            "프랑스",
-            "영국",
-            "청나라"
-          ],
-          "행정": [
-            "일본",
-            "프랑스",
-            "영국",
-            "청나라"
-          ],
-          "외교": [
-            "일본",
-            "청나라",
-            "프랑스",
-            "영국"
-          ],
-          "육군": [
-            "일본",
-            "청나라",
-            "프랑스",
-            "영국"
-          ],
-          "해군": [
-            "일본",
-            "청나라",
-            "프랑스",
-            "영국"
-          ]
-        },
-        "reference_sources": [
-          "1836거점추정.json",
-          "1836외교군종추정.json",
-          "1836왕권외교추정.json",
-          "외국성장률.json",
-          "외국중앙성장률.json"
-        ]
-      },
-      "disclosure_hash": "3c38072274bf3a0bc76c2b34036b3145e652b4a5f1d4e4b1949ee17f8909c7b5",
-      "raw_input": {
-        "id": "q25-slot-4-event",
-        "slot_id": "q25-slot-4",
-        "title": "중앙 · 파벌 지지와 직역 단체의 독립된 의견",
-        "type": "actual_opposition",
-        "reporter_id": "person-00-prime-minister-1",
-        "speech": "전하, 조정에서 공적 정책을 알릴 공동 지지문을 검토하면서 상공회의소와 공업직종연합회의 이름을 함께 넣는 방안이 제안되었사옵니다. 단체 명의로 정책에 대한 지지와 협력 의사를 확인하려는 취지이오나, 박진아와 권세린은 자신이 왕권파라는 이유만으로 단체 구성원 모두가 검토하지 않은 정책까지 지지한 것은 아니라며 단체명·직인 사용을 거부하고 그 표현의 철회를 요구하고 있사옵니다. 조정이 구하는 공동 지지와 두 대표가 요구하는 단체의 사전 검토·동의를 어떻게 조정할지 의논하여 주시옵소서. 두 대표의 개인적 지지나 왕권파 전체의 입장이 바뀌었다는 보고는 아니옵니다.",
-        "situation": {
-          "problem": "전하, 조정에서 공적 정책을 알릴 공동 지지문을 검토하면서 상공회의소와 공업직종연합회의 이름을 함께 넣는 방안이 제안되었사옵니다. 단체 명의로 정책에 대한 지지와 협력 의사를 확인하려는 취지이오나, 박진아와 권세린은 자신이 왕권파라는 이유만으로 단체 구성원 모두가 검토하지 않은 정책까지 지지한 것은 아니라며 단체명·직인 사용을 거부하고 그 표현의 철회를 요구하고 있사옵니다. 조정이 구하는 공동 지지와 두 대표가 요구하는 단체의 사전 검토·동의를 어떻게 조정할지 의논하여 주시옵소서. 두 대표의 개인적 지지나 왕권파 전체의 입장이 바뀌었다는 보고는 아니옵니다.",
-          "context_basis": "1842년 2분기 승인된 내부 구상에 따른 현재 행정·기술·정치 현안. 진행사업이나 이미 해소한 제도 문제를 재설치하지 않는다.",
-          "fact_status": "상황에 적은 요구·행동만 현재 사건으로 확정한다. 범죄·반역·새 시설·파벌 이탈·기술 도입은 미확정이다.",
-          "stakes": "대표자의 파벌 소속과 단체 구성원의 독립된 의견 형성",
-          "stakeholders": [
-            {
-              "actor": "단체명·직인 사용을 거부한 박진아·권세린과 상공인·장인 단체",
-              "interest": "대표자의 파벌 소속과 단체 구성원의 독립된 의견 형성",
-              "demand": "검토하지 않은 정책을 단체 전체가 지지한 것으로 표현하지 말 것",
-              "action": "공동 지지문에 단체명·직인을 쓰지 못하게 하고 단체 전체의 지지를 뜻하는 초안 표현의 철회를 요구한다."
-            },
-            {
-              "actor": "공동 지지문을 검토하는 조정",
-              "interest": "대표 단체 명의로 정책에 대한 지지와 협력 의사를 확인",
-              "demand": "공동 지지문에 상공회의소·공업직종연합회의 이름을 함께 넣는 방안을 검토",
-              "action": "두 단체의 이름을 넣는 공동 지지문 초안을 검토하고 있다."
-            }
-          ]
-        },
-        "situation_hash": "3412122d4a34c105810d80519d231ced390e9e9aaa15b2660ce9d4dcf63f98e1",
-        "stakeholder_review": [
-          {
-            "actor": "단체명·직인 사용을 거부한 박진아·권세린과 상공인·장인 단체",
-            "interest": "대표자의 파벌 소속과 단체 구성원의 독립된 의견 형성",
-            "demand": "검토하지 않은 정책을 단체 전체가 지지한 것으로 표현하지 말 것",
-            "action": "공동 지지문에 단체명·직인을 쓰지 못하게 하고 단체 전체의 지지를 뜻하는 초안 표현의 철회를 요구한다."
-          },
-          {
-            "actor": "공동 지지문을 검토하는 조정",
-            "interest": "대표 단체 명의로 정책에 대한 지지와 협력 의사를 확인",
-            "demand": "공동 지지문에 상공회의소·공업직종연합회의 이름을 함께 넣는 방안을 검토",
-            "action": "두 단체의 이름을 넣는 공동 지지문 초안을 검토하고 있다."
-          }
-        ],
-        "opponent": {
-          "name": "단체명·직인 사용을 거부한 박진아·권세린과 상공인·장인 단체",
-          "action": "공동 지지문에 단체명·직인을 쓰지 못하게 하고 단체 전체의 지지를 뜻하는 초안 표현의 철회를 요구한다.",
-          "failure_effect": "검토하지 않은 공동 지지문의 단체명·직인 사용이 성립하지 않고 정치적 조정이 미결로 남는다. 기존 공무·왕에 대한 개인의 지지·단체 구성원의 파벌은 자동 변경하지 않는다.",
-          "faction": "왕권파",
-          "faction_basis_reason": "현재 왕권파 소속인 박진아·권세린이 자기 대표 단체의 명칭·직인 사용을 거부하는 사안이다. 왕권파 전체의 이탈·반역을 뜻하지 않는다.",
-          "bonus_text": "조선 상업·산업 기반, 왕권파 정치 지원과 상공인·장인 단체의 독립된 실무 기반",
-          "basis": {
-            "country": "조선",
-            "fields": [
-              "상업",
-              "산업"
-            ],
-            "attitude_countries": [],
-            "modifier_reviews": []
-          },
-          "capacity_field_ids": [
-            119,
-            137
-          ],
-          "requirement": {
-            "difficulty": "보통",
-            "reason": "두 대표는 자기 단체의 명칭·직인 사용을 통제할 수 있으나 왕의 공무나 다른 단체의 발언을 중지하지 않는다."
-          },
-          "relative_power": {
-            "base": 301.3236945008265,
-            "national_scores": {
-              "상업": 387.87391336289124,
-              "산업": 234.08629902542464
-            },
-            "expert": 3.0,
-            "political": 4.0,
-            "royal": 0.0,
-            "budget": 0.0,
-            "advantage": 1.8073999646417331,
-            "development_log2": 0.011599964641733074,
-            "initial_anchor": {
-              "quarter": 0,
-              "country": "조선",
-              "node_id": null,
-              "fields": [
-                "상업",
-                "산업"
-              ],
-              "initial_scores": {
-                "상업": 350.0,
-                "산업": 210.0
-              },
-              "initial_national_scores": {
-                "상업": 350.0,
-                "산업": 210.0
-              },
-              "national_bonus": 7,
-              "log2_relative": 0.0
-            }
-          }
-        },
-        "political_event_version": 1,
-        "political_alignment_review": {
-          "version": 1,
-          "initiator": {
-            "name": "공동 지지문을 검토하는 조정",
-            "interest": "대표 단체 명의로 정책에 대한 지지와 협력 의사를 확인",
-            "position": "공동 지지문에 상공회의소·공업직종연합회의 이름을 함께 넣는 방안을 검토",
-            "action": "두 단체의 이름을 넣는 공동 지지문 초안을 검토하고 있다."
-          },
-          "opponent_interest": "대표 개인의 파벌 지지와 단체 구성원의 동의를 구분하고 단체 명칭·직인 사용 권한을 지킴",
-          "conflict": "조정이 구하는 단체 명의의 공동 지지와 두 대표가 요구하는 사전 검토·단체 동의의 범위",
-          "affiliation_faction": "왕권파",
-          "affiliation_basis": "박진아·권세린의 현재 소속만 표시하며 왕권파 전체의 입장이나 반대 파벌을 뜻하지 않음",
-          "transfer_faction": null,
-          "faction_interest": null,
-          "transfer_basis": null
-        },
-        "free_action": true,
-        "free_action_version": 2,
-        "field_ids": [
-          101
-        ],
-        "difficulty": "보통",
-        "type_reason": "대표들의 협력 약속을 바탕으로 구성원들을 설득하여 기존 단체명·직인 사용 거부를 해소한다. 대표의 약속만으로 구성원 전체의 동의를 확정하지 않고, 기존 실제대항 유형과 상대 스냅샷을 유지한다.",
-        "result_speech": {
-          "초실패": "지지 범위와 명칭 사용 책임을 크게 혼동하여 협력 조정에 혼선이 생겼사옵니다.",
-          "대실패": "설득과 지지 범위의 설명이 미흡하여 협력 기반이 약해졌사옵니다.",
-          "실패": "대표들이 설득에 나섰으나 단체 명의의 지지를 충분히 모으지 못하였사옵니다.",
-          "성공": "동의한 범위를 분명히 하여 단체의 협력과 공동 지지를 모았사옵니다.",
-          "대성공": "두 단체의 의견을 조정하여 공동 지지와 시행 협력이 넓게 이어졌사옵니다.",
-          "초성공": "대표의 책임 있는 설득과 정확한 지지 범위 확인이 정착하여 공적 협력의 신뢰를 크게 높였사옵니다."
-        },
-        "choices": [
-          {
-            "number": 1,
-            "proposer_id": "person-04-agriculture-commerce-minister-5",
-            "policy_id": "q25-slot-4-event-support-mobilization",
-            "title": "대표가 직접 설득하고 동의 범위에 한해 공동 지지를 모은다",
-            "speech": "전하, 신이 정책의 내용과 시행 방침을 설명하고 두 대표가 각 단체의 구성원을 직접 설득하도록 조정하겠사옵니다. 박진아 회장은 상공인을, 권세린 회장은 장인과 직공을 맡아 협력을 모으게 하되, 단체 이름과 직인은 실제 동의를 얻은 범위에서만 쓰겠사옵니다. 모인 지지와 남은 이견을 구분하여 아뢰고 기존 담당자와 연락 창구 안에서 시행하겠사옵니다.",
-            "expected_effect": "대표들의 설득과 정책 설명·시행 조정으로 공동 지지의 범위를 명확히 하고 조정의 공적 협력 기반을 강화한다. 단체 전원의 찬성·파벌 변경·새 권한이나 예산을 자동 생성하지 않는다.",
-            "response": {
-              "action": "김서령이 정책 설명과 시행 협의를 총괄하고 박진아·권세린이 각 단체의 지지를 직접 모은다. 동의 주체와 범위를 확인하여 허용된 명칭·직인만 사용하고 결과와 남은 이견을 조정에 보고한다.",
-              "burden": "기존 인력의 설명·설득·협의 시간을 사용하며 새 시설·인력·지출은 추가하지 않는다.",
-              "observable_result": "실제로 모인 지지의 주체·범위와 단체명·직인 사용에 동의한 내용이 구분되어 회답된다."
-            },
-            "mode": "immediate",
-            "cash_cost": 0,
-            "cost_profile": "무료운영",
-            "reward_kind": "무료즉시",
-            "extra_burden": "1",
-            "burden_reason": "기존 연락·협의 업무 안에서 시행하며 별도의 희생이나 신규 지출을 보상하지 않는다.",
-            "basis": {
-              "country": "조선",
-              "fields": [
-                "행정",
-                "왕권"
-              ],
-              "attitude_countries": [],
-              "modifier_reviews": []
-            },
-            "requirement": {
-              "difficulty": "보통",
-              "reason": "대표의 협조는 확인했으나 두 단체 구성원의 지지를 모으고 명칭 사용 범위를 조정하는 복수 집단 협의가 남아 있다."
-            },
-            "growth_targets": [
-              {
-                "country": "조선",
-                "scope": "central",
-                "node_id": null,
-                "score": "왕권",
-                "reason": "책임 있는 정책 설명과 실제 동의에 근거한 공동 지지로 조정의 협력·집행 기반을 강화한다."
-              }
-            ],
-            "effect_review": {
-              "primary": "growth",
-              "direct_result": "단체 명의의 지지와 집행 협력을 연결하는 공적 조정 기반 강화",
-              "reason": "개인 소속과 단체 동의를 구분하면서도 대표가 지지를 실제로 모으게 하는 정치 조정의 성과",
-              "nonduplication": "파벌 영향력 이전·단체의 자동 전향·현금·시설·추가 역량을 보조 효과로 지급하지 않는다."
-            },
-            "effects_by_grade": {
-              "초실패": [],
-              "대실패": [],
-              "실패": [],
-              "성공": [],
-              "대성공": [],
-              "초성공": []
-            },
-            "execution_by_grade": {
-              "초실패": "choice",
-              "대실패": "choice",
-              "실패": "choice",
-              "성공": "choice",
-              "대성공": "choice",
-              "초성공": "choice"
-            },
-            "component_spec": {
-              "field_id": 101,
-              "success_name": "단체 지지 결집의 책임 있는 조정 경험",
-              "failure_name": "단체 지지 범위와 집행 책임의 혼선",
-              "condition": "대표가 구성원을 설득하고 실제 동의 범위를 확인하여 공적 협력을 조정할 때"
-            }
-          }
-        ]
-      }
-    }
-  ],
+  "event_drafts": [],
   "project_types_version": 1,
   "public_facilities": {
     "facility:한성대공방": {
