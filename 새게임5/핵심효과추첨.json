@@ -169,5 +169,17 @@
     "central": 2,
     "apply_to": "new_quarter_plans_only",
     "preserve_existing_schedules": true
+  },
+  "choice_selection": {
+    "version": 1,
+    "apply_to": "new_43_field_general_slots_only",
+    "effect_draw": "weighted_per_choice",
+    "field_selection": "least_allocated_eligible_then_uniform_tie",
+    "shared_counts": "all_three_choices_and_both_slot_kinds",
+    "count_from": "new_version_reservations_only",
+    "preserve_existing": true,
+    "response_reviews": "draw-response-fields reviews keys 2 and 3; all six effects, eligible growth also needs field_ids",
+    "distinct_fields_within_event": true,
+    "effect_counts": "audit_only"
   }
 }

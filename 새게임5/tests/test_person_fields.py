@@ -43,7 +43,7 @@ class PersonFieldsTests(unittest.TestCase):
         self.assertIn('초성공',self.e.dependency('표준출력').result_block(out['results'][-1],out))
     def test_primary_owner_and_response_scopes_are_fixed_without_repeated_inference(self):
         s=self.e.begin_quarter(self.migrate());s=self.e.plan_quarter(s,[{'history_id':h['id'],'eligible':False,'reason':'격리 검수'} for h in self.e.history_candidates(s)]);g=self.e.dependency('사건생성절차')
-        slot=s['schedule'][0];reviews={k:{'eligible':k=='growth','reason':'성장만 검수'} for k in g.OPPORTUNITY['weights']}
+        slot=s['schedule'][0];slot.pop('choice_opportunity_version',None);reviews={k:{'eligible':k=='growth','reason':'성장만 검수'} for k in g.OPPORTUNITY['weights']}
         s=g.draw_opportunity(s,{'slot_id':slot['id'],'reviews':reviews},self.api);slot=s['schedule'][0]
         self.assertEqual(slot['reporter_id'],self.m.FIELDS[slot['primary_field_id']]['person_id'])
         payload={'slot_id':slot['id'],'situation':{'problem':'기존 운반과 담당 업무의 개선을 의논합니다.','context_basis':'가상 기존 업무','fact_status':'가상 현안','stakes':'업무 개선','stakeholders':[{'actor':'실무 담당자','interest':'인수 부담','demand':'절차 정리','action':'개선 의견을 제출한다'}]}}

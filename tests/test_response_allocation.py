@@ -30,6 +30,7 @@ class ResponseAllocation(unittest.TestCase):
     def test_new_slots_only(self):
         slot=m.initial_slot('s',1,'id','regional',False)
         self.assertEqual(slot['response_allocation_version'],1)
+        self.assertEqual(slot['choice_opportunity_version'],1)
 
     def test_template_locks_assigned_target(self):
         from test_event_drafts import EventDrafts
