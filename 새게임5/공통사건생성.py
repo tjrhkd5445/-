@@ -20,7 +20,6 @@ def draw(state,slot,payload,e):
             e.require(bool(targets) and len(targets)==len(set(targets)) and set(targets)<=set(g.growth_scores(state,slot['kind'])),'적격 성장 대상 목록 오류')
         else:e.require(bool(r.get('target','').strip()),'공통 핵심 대상 필요')
         if kind=='diplomatic_attitude':e.require(r['target'] in state['attitudes'] and bool(r.get('contact_basis','').strip()),'등록 국가·접촉 근거 필요')
-        if kind=='population_inflow':e.require(bool(r.get('source_basis','').strip()) and bool(r.get('settlement_basis','').strip()),'외부 인구 출처·정착 근거 필요')
         eligible[kind]=w
     e.require(bool(eligible),'적격 주효과 없음·보류 필요')
     roll=rng.randrange(sum(eligible.values()))
