@@ -29,9 +29,13 @@ def prepare(state,event,slot,e):
         # 기작성 입력에서 출처 근거를 읽을 수 있지만 인원은 표준식과 일치해야 한다.
         raw=[x for table in (c.get('effects_by_grade',{}),c.get('project_spec',{}).get('completion_effects_by_grade',{})) for group in table.values() for x in group if x.get('kind')=='population_inflow']
         source={**(raw[0] if raw else {}),**config}
-        source_country=source.get('source_country');source_basis=source.get('source_basis',c['effect_review'].get('source_basis'));settlement_basis=source.get('settlement_basis',c['effect_review'].get('settlement_basis'))
-        e.require(isinstance(source_country,str) and source_country.strip() and source_country!='조선','정착 인구의 외부 출발국 필요')
-        e.require(all(isinstance(x,str) and x.strip() for x in (source_basis,settlement_basis)),'외부 유입·정착 여건 근거 필요')
+        country_fields={e.dependency('인물분야').FIELDS[fid].get('country') for fid in (slot or {}).get('field_ids',[]) if fid in e.dependency('인물분야').FIELDS}
+        country_fields.discard(None)
+        default_country=next(iter(country_fields)) if len(country_fields)==1 else RULE['default_source_country']
+        source_country=source.get('source_country') or default_country
+        source_basis=source.get('source_basis') or c['effect_review'].get('source_basis') or '외국에서 유입된 이민·귀환 인구'
+        settlement_basis=source.get('settlement_basis') or c['effect_review'].get('settlement_basis') or '공개한 인구 정착 사업'
+        e.require(isinstance(source_country,str) and source_country.strip() and source_country.strip()!='조선','국내 이동은 인구 보상에서 제외')
         bp=BASIS_POINTS[c['mode']];base_population=sum(nodes[i]['population'] for i in ids)
         success=int(Fraction(base_population*bp,len(ids)*10000))
         e.require(success>0,'기준 인구가 작아 성공 유입 인원이 1명 미만')

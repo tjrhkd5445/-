@@ -17,10 +17,6 @@ def build(state,slot_id,e):
     if e.dependency('정치사건').is_political(slot) and slot['generation_stage']=='awaiting_political_action':
         payload={'id':slot_id+'-event','slot_id':slot_id,'title':None,'type_reason':None,
                  'political_issue':{k:None for k in ('id','title','basis','participants','demands','conflict','current_action','resolution_condition','visibility','execution_basis','status')}}
-        for choice in payload['choices']:
-            if choice['effect_review']['primary']=='population_inflow':
-                choice['population_settlement']={'node_ids':[slot['node_id']] if slot['kind']=='regional' else list(state['countries']['조선']['nodes']),
-                    'source_country':None,'source_basis':None,'settlement_basis':None}
         if slot.get('diplomacy_selection'):payload['diplomacy_selection']=copy.deepcopy(slot['diplomacy_selection'])
         if slot['drawn_type']=='actual_opposition':
             payload['opponent']={k:None for k in ('name','action','failure_effect','faction','faction_basis_reason','bonus_text')}
@@ -93,6 +89,9 @@ def build(state,slot_id,e):
                 payload['opponent']['requirement']={key:None for key in ('difficulty','reason')}
             for choice in payload['choices']:
                 choice['requirement']={key:None for key in ('difficulty','reason')}
+        for choice in payload['choices']:
+            if choice['effect_review']['primary']=='population_inflow':
+                choice['population_settlement']={'node_ids':[slot['node_id']] if slot['kind']=='regional' else list(state['countries']['조선']['nodes'])}
         context['design_review']={'command':'check-event-design','input':'같은 payload를 사용한다. 대사·제목·등급별 효과표는 아직 비워도 된다.',
             'order':'행동·효과·대상·비용·사업 유형 설계 → 설계 검수 → 대사·성과표 작성 → check-event-draft → publish',
             'notice':'설계 통과는 최종 공개 검수를 대체하지 않는다. 실패한 경로만 수정하고 고정 상황·추첨은 보존한다.'}

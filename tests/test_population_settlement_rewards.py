@@ -12,6 +12,15 @@ class PopulationSettlementRewards(unittest.TestCase):
         c=dict(number=1,mode=mode,policy_id='settle-1',effect_review=dict(primary='population_inflow',reason='외부 귀환민 정착'),population_settlement=dict(node_ids=ids,source_country='청나라',source_basis='귀환 의사 확인',settlement_basis='확보된 거처'),growth_targets=[],effects_by_grade={g:[] for g in e.GRADES})
         if mode=='project':c['project_spec']=dict(project_type='objective',completion_effects_by_grade={g:[] for g in e.GRADES},result_speech={g:'정착 결과를 아뢰옵니다.' for g in e.GRADES},completion_dc=11,completion_field_ids=[1])
         return dict(id='settlement-event',choices=[c])
+    def test_unspecified_foreign_source_and_no_capacity_cap(self):
+        s=self.state();ev=self.event(s)
+        ev['choices'][0]['population_settlement']={'node_ids':ev['choices'][0]['population_settlement']['node_ids']}
+        c=m.prepare(s,ev,None,api)['choices'][0]
+        self.assertEqual(c['population_reward']['source_country'],'국외')
+        # 경로·수용 상한을 이후 지급 조건으로 추가하지 않는다.
+        changed=copy.deepcopy(s);changed['diplomacy_registry']={'countries':{}}
+        self.assertEqual(c,m.prepare(changed,{'id':ev['id'],'choices':[c]},None,api)['choices'][0])
+
     def test_immediate_percent_and_failure_zero(self):
         s=self.state();event=self.event(s);c=m.prepare(s,event,None,api)['choices'][0];pop=next(iter(s['countries']['조선']['nodes'].values()))['population']
         for grade,mult in [('성공',1),('대성공',2),('초성공',3)]:self.assertEqual(sum(x['delta'] for x in c['effects_by_grade'][grade]),pop*mult//1000)
