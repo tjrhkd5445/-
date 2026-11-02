@@ -114,6 +114,8 @@ class StandardOutcomes(unittest.TestCase):
   from test_standard_runtime import reviews
   state=e.dependency('인물분야').activate(e.fresh_state('civil-draft'),{'player_text':'입력틀 검증'},fixture.api)
   state=e.plan_quarter(e.begin_quarter(state),reviews(state));fixture.sid=state['schedule'][0]['id']
+  # 재정구조 개선의 기편성 v1 입력·정산 호환 검증. 신규 v2 추첨에서는 제외된다.
+  state['schedule'][0].pop('choice_opportunity_version',None)
   registry=e.dependency('인물분야')
   fields=[fid for fid in registry.pool(state,'regional') if 'finance_rule' in registry.FIELDS[fid]['effect_types']]
   rows={k:{'eligible':k in ('growth','finance_rule'),'reason':'검증용 실행 가능성'} for k in fixture.g.OPPORTUNITY['weights']}
@@ -122,6 +124,8 @@ class StandardOutcomes(unittest.TestCase):
    rng.return_value.randrange.side_effect=[fixture.g.OPPORTUNITY['weights']['growth'],0]
    rng.return_value.choice.side_effect=lambda values:values[0]
    fixture.s=fixture.g.draw_opportunity(state,{'slot_id':fixture.sid,'reviews':rows},fixture.api)
+  from generation_concept_fixture import approve
+  fixture.s=approve(fixture.s,fixture.sid,e,fixture.api)
   state=fixture.frozen()
   state=fixture.g.draw_responses(state,{'slot_id':fixture.sid},fixture.api)
   drafting=e.dependency('사건입력틀');draft=drafting.build(state,fixture.sid,fixture.api)

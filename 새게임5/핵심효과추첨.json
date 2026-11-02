@@ -171,15 +171,31 @@
     "preserve_existing_schedules": true
   },
   "choice_selection": {
-    "version": 1,
+    "version": 2,
     "apply_to": "new_43_field_general_slots_only",
-    "effect_draw": "weighted_per_choice",
-    "field_selection": "least_allocated_eligible_then_uniform_tie",
+    "effect_draw": "once_per_event",
+    "field_selection": "least_allocated_all_available_then_uniform_tie",
     "shared_counts": "all_three_choices_and_both_slot_kinds",
     "count_from": "new_version_reservations_only",
     "preserve_existing": true,
-    "response_reviews": "draw-response-fields reviews keys 2 and 3; all six effects, eligible growth also needs field_ids",
+    "response_reviews": "세 분야는 상황 작성 전 배정",
     "distinct_fields_within_event": true,
-    "effect_counts": "audit_only"
+    "effect_counts": "versioned_event_draws_only"
+  },
+  "event_weights": {
+    "growth": 50,
+    "cash": 10,
+    "population_inflow": 10,
+    "political_influence": 10,
+    "facility": 10,
+    "diplomatic_attitude": 10
+  },
+  "legacy_weights": {
+    "growth": 50,
+    "cash": 10,
+    "finance_rule": 10,
+    "political_influence": 10,
+    "facility": 10,
+    "diplomatic_attitude": 10
   }
 }

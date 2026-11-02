@@ -26,7 +26,7 @@ def matches_growth_target(target, score, slot):
 
 
 def initial_slot(seed, quarter, slot_id, kind, aviation):
-    return {'event_type_draw_version':1,'numbered_policy_version':1,'generation_version':VERSION,'generation_stage':'awaiting_opportunity','field_ids':[],'response_allocation_version':1,'political_event_version':1,'concept_review_required':1,'choice_opportunity_version':OPPORTUNITY['choice_selection']['version']}
+    return {'drawn_type':('policy_competition','actual_opposition')[random.Random(f'{seed}:event-type-v2:{quarter}:{slot_id}').randrange(2)],'event_type_draw_version':1,'numbered_policy_version':1,'generation_version':VERSION,'generation_stage':'awaiting_opportunity','field_ids':[],'response_allocation_version':1,'political_event_version':1,'concept_review_required':1,'choice_opportunity_version':OPPORTUNITY['choice_selection']['version']}
 
 
 
@@ -99,6 +99,9 @@ def draw_opportunity(state, payload, e):
     def action(s):
         slot=slot_for(s,payload['slot_id'],e)
         e.require(slot['generation_version']==2 and slot['generation_stage']=='awaiting_opportunity','핵심효과 검토 후 최초1회 추첨')
+        if slot.get('choice_opportunity_version')==2 and slot.get('person_field_version')==2:
+            e.dependency('공통사건생성').draw(s,slot,payload,e)
+            return
         if slot.get('choice_opportunity_version')==1 and slot.get('person_field_version')==2:
             draw_primary(s,slot,payload,e)
             return
@@ -169,7 +172,7 @@ def freeze(state, payload, e):
         reporter=slot.get('reporter_id') if slot.get('person_field_version')==2 else payload['reporter_id']
         e.require('reporter_id' not in payload or payload['reporter_id']==reporter,'최초 분야 전담 보고자 변경 금지')
         e.person(s,reporter)
-        slot.update(prepared,reporter_id=reporter,generation_stage='situation_fixed')
+        slot.update(prepared,reporter_id=reporter,generation_stage='awaiting_responses' if slot.get('choice_opportunity_version')==2 else 'situation_fixed')
         if e.dependency('정치사건').is_political(slot):
             slot['generation_stage']='awaiting_political_action'
     return e.atomic(state,'freeze-situation:'+payload['slot_id'],action)
@@ -225,7 +228,7 @@ def block(state, payload, e):
         slot=slot_for(s,payload['slot_id'],e)
         e.require(slot['generation_stage']=='awaiting_responses' or (slot['generation_stage']=='awaiting_situation' and slot.get('concept_review_required')==1),'구상 검수 또는 대응안 작성 단계에서만 보류 가능')
         e.require(all(isinstance(payload.get(k),str) and payload[k].strip() for k in ('reason','alternatives')),'연결 불가 이유와 플레이어 처리 대안 필요')
-        slot.update(generation_stage='awaiting_player_decision',generation_block={k:payload[k] for k in ('reason','alternatives')})
+        slot.update(generation_stage='awaiting_player_decision',generation_block={k:payload[k] for k in ('reason','alternatives')},generation_hold_report_required=True)
     return e.atomic(state,'block-generation:'+payload['slot_id'],action)
 
 
@@ -246,6 +249,9 @@ def hydrate(event, slot, e):
         out[key]=copy.deepcopy(value)
     e.require(len(out.get('choices',[]))==3,'신규 일반 사건은 추출분야별3안 필요')
     e.require([c['component_spec']['field_id'] for c in out['choices']]==slot['field_ids'],'최초/추가분야 순서대로 대응안 작성 필요')
+    if slot.get('choice_opportunity_version')==2:
+        e.dependency('공통사건생성').validate(out,slot,e)
+        return out
     if slot.get('generation_version')==2:
         first=out['choices'][0]
         e.require(first['effect_review']['primary']==slot['core_effect'],'1번은 추첨된 핵심 효과를 제공해야 함')

@@ -9,6 +9,12 @@ api=SimpleNamespace(**vars(e))
 g=e.dependency('사건생성절차')
 r=e.dependency('인물분야')
 
+def plan_v1(s,rows):
+    """저장된 choice v1의 선택지별 추첨 호환성을 계속 검증한다."""
+    out=e.plan_quarter(s,rows)
+    for slot in out['schedule']:slot['choice_opportunity_version']=1
+    return out
+
 class ChoiceOpportunities(unittest.TestCase):
     def state(self):
         return e.begin_quarter(r.activate(e.fresh_state('choice-effects'),{'player_text':'43분야 검증'},api))
@@ -19,7 +25,7 @@ class ChoiceOpportunities(unittest.TestCase):
                          contact_basis='기존 공식 연락') for kind in g.OPPORTUNITY['weights']}
 
     def ready(self):
-        s=self.state();s=e.plan_quarter(s,reviews(s));sid=s['schedule'][0]['id']
+        s=self.state();s=plan_v1(s,reviews(s));sid=s['schedule'][0]['id']
         pool=r.pool(s,'regional')
         s=g.draw_opportunity(s,{'slot_id':sid,'reviews':self.rows(pool)},api)
         s=approve(s,sid,e,api)

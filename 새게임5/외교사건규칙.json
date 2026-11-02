@@ -989,5 +989,1647 @@
     "empty": "적격 후보가 없을 때만 해당 슬롯 보류·고정 국가/핵심효과/분야 재추첨 금지",
     "player_hold": "사용자 명시 보류는 별도 해제 전 유지",
     "published": "기공개 규칙·사실·주사위·결과 스냅샷 보존"
-  }
+  },
+  "event_candidates_v2": [
+    {
+      "id": "ultimatum",
+      "name": "최후통첩",
+      "bands": [
+        "rupture"
+      ],
+      "weight": 1,
+      "kind": "pressure",
+      "requires": [],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "pending",
+      "judgment_type": "actual_opposition",
+      "choice_attitude_effects": null,
+      "state_effects": null,
+      "judgment_status": "confirmed",
+      "allowed_types": [
+        "actual_opposition"
+      ]
+    },
+    {
+      "id": "force_demonstration",
+      "name": "무력시위",
+      "bands": [
+        "rupture"
+      ],
+      "weight": 1,
+      "kind": "pressure",
+      "requires": [
+        {
+          "path": "capabilities.military_access",
+          "op": "true"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "pending",
+      "judgment_type": "actual_opposition",
+      "choice_attitude_effects": null,
+      "state_effects": null,
+      "judgment_status": "confirmed",
+      "allowed_types": [
+        "actual_opposition"
+      ]
+    },
+    {
+      "id": "war_outbreak",
+      "name": "전쟁 위기 대응 논의",
+      "bands": [
+        "rupture"
+      ],
+      "weight": 1,
+      "kind": "war",
+      "requires": [
+        {
+          "path": "capabilities.war_ready",
+          "op": "true"
+        },
+        {
+          "path": "capabilities.military_access",
+          "op": "true"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "pending",
+      "judgment_type": "actual_opposition",
+      "choice_attitude_effects": null,
+      "state_effects": {
+        "war_transition": {
+          "status": "confirmed",
+          "trigger_grades": [
+            "실패",
+            "대실패",
+            "초실패"
+          ],
+          "effect": "automatic_war_start",
+          "opponent": "selected_country",
+          "on_success": "no_automatic_war_start",
+          "execution_rule": "기존 전쟁 규칙",
+          "runtime_status": "pending_war_engine_connection",
+          "attacker": "selected_country",
+          "defender": "조선",
+          "player_role": "defender"
+        }
+      },
+      "judgment_status": "confirmed",
+      "state_effects_status": "confirmed",
+      "runtime_block": "자동개전·전쟁 상태 등록·전투·전비의 전용 처리 연결 전 편성 활성화 금지",
+      "allowed_types": [
+        "actual_opposition"
+      ]
+    },
+    {
+      "id": "formal_protest",
+      "name": "공식 항의·시정 요구",
+      "bands": [
+        "hostile"
+      ],
+      "weight": 1,
+      "kind": "pressure",
+      "requires": [],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "pending",
+      "judgment_type": "actual_opposition",
+      "choice_attitude_effects": null,
+      "state_effects": null,
+      "judgment_status": "confirmed",
+      "allowed_types": [
+        "actual_opposition"
+      ]
+    },
+    {
+      "id": "representative_recall",
+      "name": "대표 소환·철수",
+      "bands": [
+        "hostile"
+      ],
+      "weight": 1,
+      "kind": "withdrawal",
+      "requires": [
+        {
+          "path": "representative_present",
+          "op": "true"
+        }
+      ],
+      "core_effects": [
+        "growth"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "actual_opposition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "withdrawal": {
+          "field": "representative_present",
+          "after": false
+        }
+      },
+      "judgment_status": "confirmed",
+      "withdrawal_outcome_rule": {
+        "status": "confirmed",
+        "success_result": "prevent_notice",
+        "failure_result": "execute_notice",
+        "reward_profile": "withdrawal_six_grades_v1",
+        "runtime_status": "connected"
+      },
+      "allowed_types": [
+        "actual_opposition"
+      ]
+    },
+    {
+      "id": "sever_relations",
+      "name": "단교 통보",
+      "bands": [
+        "hostile"
+      ],
+      "weight": 1,
+      "kind": "withdrawal",
+      "requires": [
+        {
+          "path": "relation",
+          "op": "in",
+          "value": [
+            "traditional",
+            "established"
+          ]
+        }
+      ],
+      "core_effects": [
+        "growth"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "actual_opposition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "withdrawal": {
+          "field": "relation",
+          "after": "severed"
+        }
+      },
+      "judgment_status": "confirmed",
+      "withdrawal_outcome_rule": {
+        "status": "confirmed",
+        "success_result": "prevent_notice",
+        "failure_result": "execute_notice",
+        "reward_profile": "withdrawal_six_grades_v1",
+        "runtime_status": "connected"
+      },
+      "allowed_types": [
+        "actual_opposition"
+      ]
+    },
+    {
+      "id": "trade_stop",
+      "name": "교역 중단",
+      "bands": [
+        "hostile"
+      ],
+      "weight": 1,
+      "kind": "withdrawal",
+      "requires": [
+        {
+          "path": "trade_active",
+          "op": "true"
+        }
+      ],
+      "core_effects": [
+        "growth"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "actual_opposition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "withdrawal": {
+          "field": "trade_active",
+          "after": false
+        }
+      },
+      "judgment_status": "confirmed",
+      "withdrawal_outcome_rule": {
+        "status": "confirmed",
+        "success_result": "prevent_notice",
+        "failure_result": "execute_notice",
+        "reward_profile": "withdrawal_six_grades_v1",
+        "runtime_status": "connected"
+      },
+      "allowed_types": [
+        "actual_opposition"
+      ]
+    },
+    {
+      "id": "withdraw_cooperation",
+      "name": "기존 협력 철회",
+      "bands": [
+        "hostile"
+      ],
+      "weight": 1,
+      "kind": "withdrawal",
+      "requires": [
+        {
+          "path": "cooperations",
+          "op": "nonempty"
+        }
+      ],
+      "core_effects": [
+        "growth"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "actual_opposition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "withdrawal": {
+          "field": "cooperations",
+          "after": "ended",
+          "target": "explicit_cooperation_id"
+        }
+      },
+      "judgment_status": "confirmed",
+      "withdrawal_outcome_rule": {
+        "status": "confirmed",
+        "success_result": "prevent_notice",
+        "failure_result": "execute_notice",
+        "reward_profile": "withdrawal_six_grades_v1",
+        "runtime_status": "connected"
+      },
+      "allowed_types": [
+        "actual_opposition"
+      ]
+    },
+    {
+      "id": "explanation",
+      "name": "해명 요구",
+      "bands": [
+        "tense"
+      ],
+      "weight": 1,
+      "kind": "pressure",
+      "requires": [],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "pending",
+      "judgment_type": "actual_opposition",
+      "choice_attitude_effects": null,
+      "state_effects": null,
+      "judgment_status": "confirmed",
+      "allowed_types": [
+        "actual_opposition"
+      ]
+    },
+    {
+      "id": "compensation",
+      "name": "배상·권익 보장 요구",
+      "bands": [
+        "tense"
+      ],
+      "weight": 1,
+      "kind": "pressure",
+      "requires": [
+        {
+          "path": "disputes",
+          "op": "nonempty"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "pending",
+      "judgment_type": "actual_opposition",
+      "choice_attitude_effects": null,
+      "state_effects": null,
+      "judgment_status": "confirmed",
+      "allowed_types": [
+        "actual_opposition"
+      ]
+    },
+    {
+      "id": "trade_restriction",
+      "name": "통상 제한",
+      "bands": [
+        "tense"
+      ],
+      "weight": 1,
+      "kind": "pressure",
+      "requires": [
+        {
+          "path": "trade_active",
+          "op": "true"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "pending",
+      "judgment_type": "actual_opposition",
+      "choice_attitude_effects": null,
+      "state_effects": null,
+      "judgment_status": "confirmed",
+      "allowed_types": [
+        "actual_opposition"
+      ]
+    },
+    {
+      "id": "renegotiate",
+      "name": "불리한 약정 재협상",
+      "bands": [
+        "tense"
+      ],
+      "weight": 1,
+      "kind": "renegotiation",
+      "requires": [
+        {
+          "path": "treaties",
+          "op": "nonempty"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "cooperation": "published_actual_executed_spec"
+      },
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "allowed_types": [
+        "policy_competition"
+      ]
+    },
+    {
+      "id": "routine_talks",
+      "name": "일반 교섭",
+      "bands": [
+        "neutral"
+      ],
+      "weight": 1,
+      "kind": "proposal",
+      "requires": [],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "cooperation": "published_actual_executed_spec"
+      },
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "allowed_types": [
+        "policy_competition"
+      ]
+    },
+    {
+      "id": "trade_agreement",
+      "name": "통상 협정 제안",
+      "bands": [
+        "neutral"
+      ],
+      "weight": 1,
+      "kind": "proposal",
+      "requires": [],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "cooperation": "published_actual_executed_spec"
+      },
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "allowed_types": [
+        "policy_competition"
+      ]
+    },
+    {
+      "id": "legation_offer",
+      "name": "대표부 설치 제안",
+      "bands": [
+        "neutral"
+      ],
+      "weight": 1,
+      "kind": "proposal",
+      "requires": [
+        {
+          "path": "legation_present",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "cooperation": "published_actual_executed_spec"
+      },
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "allowed_types": [
+        "policy_competition"
+      ]
+    },
+    {
+      "id": "agreement_renewal",
+      "name": "기존 약정 갱신",
+      "bands": [
+        "neutral"
+      ],
+      "weight": 1,
+      "kind": "renegotiation",
+      "requires": [
+        {
+          "path": "renewable_treaties",
+          "op": "nonempty"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "cooperation": "published_actual_executed_spec"
+      },
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "allowed_types": [
+        "policy_competition"
+      ]
+    },
+    {
+      "id": "dispute_mediation",
+      "name": "미해결 분쟁 조정",
+      "bands": [
+        "neutral"
+      ],
+      "weight": 1,
+      "kind": "proposal",
+      "requires": [
+        {
+          "path": "disputes",
+          "op": "nonempty"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "cooperation": "published_actual_executed_spec"
+      },
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "allowed_types": [
+        "policy_competition"
+      ]
+    },
+    {
+      "id": "friendly_mission",
+      "name": "친선 사절",
+      "bands": [
+        "friendly"
+      ],
+      "weight": 1,
+      "kind": "proposal",
+      "requires": [],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "cooperation": "published_actual_executed_spec"
+      },
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "allowed_types": [
+        "policy_competition"
+      ]
+    },
+    {
+      "id": "advisor_offer",
+      "name": "기술자·군사고문 파견 제안",
+      "bands": [
+        "friendly"
+      ],
+      "weight": 1,
+      "kind": "proposal",
+      "requires": [
+        {
+          "path": "capabilities",
+          "op": "any_true",
+          "value": [
+            "advisors",
+            "technical_staff"
+          ]
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "cooperation": "published_actual_executed_spec"
+      },
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "allowed_types": [
+        "policy_competition"
+      ]
+    },
+    {
+      "id": "education_exchange",
+      "name": "유학생·견습생 교류",
+      "bands": [
+        "friendly"
+      ],
+      "weight": 1,
+      "kind": "proposal",
+      "requires": [
+        {
+          "path": "capabilities.education_exchange",
+          "op": "true"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "cooperation": "published_actual_executed_spec"
+      },
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "allowed_types": [
+        "policy_competition"
+      ]
+    },
+    {
+      "id": "investment",
+      "name": "투자·공동사업",
+      "bands": [
+        "friendly"
+      ],
+      "weight": 1,
+      "kind": "proposal",
+      "requires": [
+        {
+          "path": "capabilities.investment",
+          "op": "true"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "cash",
+        "finance_rule",
+        "facility"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "cooperation": "published_actual_executed_spec"
+      },
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "allowed_types": [
+        "policy_competition"
+      ]
+    },
+    {
+      "id": "disaster_relief",
+      "name": "재난 구호",
+      "bands": [
+        "friendly"
+      ],
+      "weight": 1,
+      "kind": "proposal",
+      "requires": [
+        {
+          "path": "capabilities.relief",
+          "op": "true"
+        },
+        {
+          "path": "joseon_disasters",
+          "op": "nonempty"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "cash",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "cooperation": "published_actual_executed_spec"
+      },
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "allowed_types": [
+        "policy_competition"
+      ]
+    },
+    {
+      "id": "alliance_offer",
+      "name": "동맹·상호방위 제안",
+      "bands": [
+        "close"
+      ],
+      "weight": 1,
+      "kind": "proposal",
+      "requires": [
+        {
+          "path": "treaties",
+          "op": "no_active_type",
+          "value": "alliance"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "cooperation": "published_actual_executed_spec"
+      },
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "allowed_types": [
+        "policy_competition"
+      ]
+    },
+    {
+      "id": "nonaggression",
+      "name": "불가침 협정 제안",
+      "bands": [
+        "close"
+      ],
+      "weight": 1,
+      "kind": "proposal",
+      "requires": [
+        {
+          "path": "treaties",
+          "op": "no_active_type",
+          "value": "nonaggression"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "cooperation": "published_actual_executed_spec"
+      },
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "allowed_types": [
+        "policy_competition"
+      ]
+    },
+    {
+      "id": "expand_cooperation",
+      "name": "장기 협력 확대",
+      "bands": [
+        "close"
+      ],
+      "weight": 1,
+      "kind": "proposal",
+      "requires": [
+        {
+          "path": "cooperations",
+          "op": "nonempty"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "cooperation": "published_actual_executed_spec"
+      },
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "allowed_types": [
+        "policy_competition"
+      ]
+    },
+    {
+      "id": "joint_position",
+      "name": "공동 외교 입장 요청",
+      "bands": [
+        "close"
+      ],
+      "weight": 1,
+      "kind": "proposal",
+      "requires": [
+        {
+          "path": "third_country_issues",
+          "op": "nonempty"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "cooperation": "published_actual_executed_spec"
+      },
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "allowed_types": [
+        "policy_competition"
+      ]
+    },
+    {
+      "id": "allied_assistance",
+      "name": "동맹국 지원 요청",
+      "bands": [
+        "close"
+      ],
+      "weight": 1,
+      "kind": "proposal",
+      "requires": [
+        {
+          "path": "treaties",
+          "op": "active_type",
+          "value": "alliance"
+        },
+        {
+          "path": "crises",
+          "op": "nonempty"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "cooperation": "published_actual_executed_spec"
+      },
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "allowed_types": [
+        "policy_competition"
+      ]
+    },
+    {
+      "id": "first_contact",
+      "name": "수교 제안",
+      "bands": [
+        "neutral",
+        "friendly",
+        "close"
+      ],
+      "weight": 1,
+      "kind": "proposal",
+      "requires": [
+        {
+          "path": "relation",
+          "op": "eq",
+          "value": "unregistered"
+        },
+        {
+          "path": "contact",
+          "op": "true"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "cooperation": "published_actual_executed_spec"
+      },
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "entry_scope": "general_only_after_attitude_registered",
+      "allowed_types": [
+        "policy_competition"
+      ]
+    },
+    {
+      "id": "reopen_talks",
+      "name": "교섭 재개·복교 제안",
+      "bands": [
+        "neutral",
+        "friendly",
+        "close"
+      ],
+      "weight": 1,
+      "kind": "proposal",
+      "requires": [
+        {
+          "path": "relation",
+          "op": "eq",
+          "value": "severed"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "choice_attitude_effects": {},
+      "state_effects": {
+        "cooperation": "published_actual_executed_spec"
+      },
+      "judgment_status": "confirmed",
+      "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
+      "allowed_types": [
+        "policy_competition"
+      ]
+    },
+    {
+      "id": "v2-rupture-policy_competition-0",
+      "name": "위기 속 공식 연락 유지 방침",
+      "bands": [
+        "rupture"
+      ],
+      "weight": 1,
+      "kind": "response_policy",
+      "requires": [],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "allowed_types": [
+        "policy_competition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-rupture-policy_competition-1",
+      "name": "국경·항구 방비의 우선순위",
+      "bands": [
+        "rupture"
+      ],
+      "weight": 1,
+      "kind": "response_policy",
+      "requires": [],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "allowed_types": [
+        "policy_competition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-rupture-policy_competition-2",
+      "name": "교역 단절에 대비한 물자 운용",
+      "bands": [
+        "rupture"
+      ],
+      "weight": 1,
+      "kind": "response_policy",
+      "requires": [
+        {
+          "path": "trade_active",
+          "op": "true"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "allowed_types": [
+        "policy_competition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-rupture-policy_competition-3",
+      "name": "체류민·상인의 보호와 연락 준비",
+      "bands": [
+        "rupture"
+      ],
+      "weight": 1,
+      "kind": "response_policy",
+      "requires": [
+        {
+          "path": "resident_presence",
+          "op": "true"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "allowed_types": [
+        "policy_competition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-hostile-policy_competition-0",
+      "name": "관계 악화 속 연락 창구 운영",
+      "bands": [
+        "hostile"
+      ],
+      "weight": 1,
+      "kind": "response_policy",
+      "requires": [],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "allowed_types": [
+        "policy_competition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-hostile-policy_competition-1",
+      "name": "교역 의존도 완화 방안",
+      "bands": [
+        "hostile"
+      ],
+      "weight": 1,
+      "kind": "response_policy",
+      "requires": [
+        {
+          "path": "trade_active",
+          "op": "true"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "allowed_types": [
+        "policy_competition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-hostile-policy_competition-2",
+      "name": "체류민·상인의 권익 보호 준비",
+      "bands": [
+        "hostile"
+      ],
+      "weight": 1,
+      "kind": "response_policy",
+      "requires": [
+        {
+          "path": "resident_presence",
+          "op": "true"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "allowed_types": [
+        "policy_competition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-hostile-policy_competition-3",
+      "name": "기존 약정의 국내 이행 정비",
+      "bands": [
+        "hostile"
+      ],
+      "weight": 1,
+      "kind": "response_policy",
+      "requires": [
+        {
+          "path": "treaties",
+          "op": "nonempty"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "allowed_types": [
+        "policy_competition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-tense-policy_competition-0",
+      "name": "관계 회복을 위한 접촉 방침",
+      "bands": [
+        "tense"
+      ],
+      "weight": 1,
+      "kind": "response_policy",
+      "requires": [],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "allowed_types": [
+        "policy_competition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-tense-policy_competition-1",
+      "name": "통상 문의·거래 근거 정비",
+      "bands": [
+        "tense"
+      ],
+      "weight": 1,
+      "kind": "response_policy",
+      "requires": [],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "allowed_types": [
+        "policy_competition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-tense-policy_competition-2",
+      "name": "기존 약정의 이행·설명 개선",
+      "bands": [
+        "tense"
+      ],
+      "weight": 1,
+      "kind": "response_policy",
+      "requires": [
+        {
+          "path": "treaties",
+          "op": "nonempty"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "policy_competition",
+      "allowed_types": [
+        "policy_competition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-rupture-actual_opposition-0",
+      "name": "국경·항구 접근 조건 충돌",
+      "bands": [
+        "rupture"
+      ],
+      "weight": 1,
+      "kind": "interest_conflict",
+      "requires": [],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "actual_opposition",
+      "allowed_types": [
+        "actual_opposition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-tense-actual_opposition-0",
+      "name": "약정 해석·이행 범위 분쟁",
+      "bands": [
+        "tense"
+      ],
+      "weight": 1,
+      "kind": "interest_conflict",
+      "requires": [
+        {
+          "path": "treaties",
+          "op": "nonempty"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "actual_opposition",
+      "allowed_types": [
+        "actual_opposition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-neutral-actual_opposition-0",
+      "name": "통관·거래 조건 충돌",
+      "bands": [
+        "neutral"
+      ],
+      "weight": 1,
+      "kind": "interest_conflict",
+      "requires": [
+        {
+          "path": "trade_active",
+          "op": "true"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "actual_opposition",
+      "allowed_types": [
+        "actual_opposition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-neutral-actual_opposition-1",
+      "name": "약정 해석·적용 범위 충돌",
+      "bands": [
+        "neutral"
+      ],
+      "weight": 1,
+      "kind": "interest_conflict",
+      "requires": [
+        {
+          "path": "treaties",
+          "op": "nonempty"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "actual_opposition",
+      "allowed_types": [
+        "actual_opposition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-neutral-actual_opposition-2",
+      "name": "문서·자료 인계 보류",
+      "bands": [
+        "neutral"
+      ],
+      "weight": 1,
+      "kind": "interest_conflict",
+      "requires": [],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "actual_opposition",
+      "allowed_types": [
+        "actual_opposition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-neutral-actual_opposition-3",
+      "name": "접견·회답 절차의 조건 충돌",
+      "bands": [
+        "neutral"
+      ],
+      "weight": 1,
+      "kind": "interest_conflict",
+      "requires": [],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "actual_opposition",
+      "allowed_types": [
+        "actual_opposition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-friendly-actual_opposition-0",
+      "name": "교류 경비·책임 분담 이견",
+      "bands": [
+        "friendly"
+      ],
+      "weight": 1,
+      "kind": "interest_conflict",
+      "requires": [],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "actual_opposition",
+      "allowed_types": [
+        "actual_opposition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-friendly-actual_opposition-1",
+      "name": "기술자·고문 파견 조건 충돌",
+      "bands": [
+        "friendly"
+      ],
+      "weight": 1,
+      "kind": "interest_conflict",
+      "requires": [
+        {
+          "path": "capabilities",
+          "op": "any_true",
+          "value": [
+            "advisors",
+            "technical_staff"
+          ]
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "actual_opposition",
+      "allowed_types": [
+        "actual_opposition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-friendly-actual_opposition-2",
+      "name": "공동사업 운영·이익 배분 분쟁",
+      "bands": [
+        "friendly"
+      ],
+      "weight": 1,
+      "kind": "interest_conflict",
+      "requires": [
+        {
+          "path": "cooperations",
+          "op": "nonempty"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "actual_opposition",
+      "allowed_types": [
+        "actual_opposition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-friendly-actual_opposition-3",
+      "name": "사절 접견·활동 범위 조건 충돌",
+      "bands": [
+        "friendly"
+      ],
+      "weight": 1,
+      "kind": "interest_conflict",
+      "requires": [],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "actual_opposition",
+      "allowed_types": [
+        "actual_opposition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-close-actual_opposition-0",
+      "name": "동맹 지원 범위·시기 충돌",
+      "bands": [
+        "close"
+      ],
+      "weight": 1,
+      "kind": "interest_conflict",
+      "requires": [
+        {
+          "path": "treaties",
+          "op": "active_type",
+          "value": "alliance"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "actual_opposition",
+      "allowed_types": [
+        "actual_opposition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-close-actual_opposition-1",
+      "name": "공동 외교 입장 채택 요구",
+      "bands": [
+        "close"
+      ],
+      "weight": 1,
+      "kind": "interest_conflict",
+      "requires": [
+        {
+          "path": "third_country_issues",
+          "op": "nonempty"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "actual_opposition",
+      "allowed_types": [
+        "actual_opposition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-close-actual_opposition-2",
+      "name": "협력 의무·부담 분담 분쟁",
+      "bands": [
+        "close"
+      ],
+      "weight": 1,
+      "kind": "interest_conflict",
+      "requires": [
+        {
+          "path": "cooperations",
+          "op": "nonempty"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "actual_opposition",
+      "allowed_types": [
+        "actual_opposition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    },
+    {
+      "id": "v2-close-actual_opposition-3",
+      "name": "협정 적용 범위·자주권 충돌",
+      "bands": [
+        "close"
+      ],
+      "weight": 1,
+      "kind": "interest_conflict",
+      "requires": [
+        {
+          "path": "treaties",
+          "op": "nonempty"
+        }
+      ],
+      "core_effects": [
+        "growth",
+        "cash",
+        "population_inflow",
+        "facility",
+        "diplomatic_attitude"
+      ],
+      "resolution_status": "confirmed",
+      "judgment_type": "actual_opposition",
+      "allowed_types": [
+        "actual_opposition"
+      ],
+      "choice_attitude_effects": {},
+      "state_effects": {},
+      "judgment_status": "confirmed",
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+    }
+  ],
+  "v2_selection": "유형 선추첨 유지·세 분야 후 외교 검토·적격 개별 후보 균등추첨·기존 스냅샷 보존"
 }

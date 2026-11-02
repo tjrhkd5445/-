@@ -17,6 +17,7 @@ def build(state,slot_id,e):
     if e.dependency('정치사건').is_political(slot) and slot['generation_stage']=='awaiting_political_action':
         payload={'id':slot_id+'-event','slot_id':slot_id,'title':None,'type_reason':None,
                  'political_issue':{k:None for k in ('id','title','basis','participants','demands','conflict','current_action','resolution_condition','visibility','execution_basis','status')}}
+        if slot.get('diplomacy_selection'):payload['diplomacy_selection']=copy.deepcopy(slot['diplomacy_selection'])
         if slot['drawn_type']=='actual_opposition':
             payload['opponent']={k:None for k in ('name','action','failure_effect','faction','faction_basis_reason','bonus_text')}
             payload['opponent'].update(basis={'country':'조선','fields':[None,None]},capacity_field_ids=[],requirement={'difficulty':None,'reason':None})
@@ -53,12 +54,14 @@ def build(state,slot_id,e):
             field=registry.FIELDS[fid];pid=field['person_id']
             context['choices'].append({'number':n,'field_id':fid,'field_name':field['name'],'person':copy.deepcopy(e.person(state,pid)),
                 'faction':registry.proposer_faction(state,pid),'capacity':copy.deepcopy(registry.capacity(state,'조선',fid)),
-                'growth_recommendations':field['growth_recommendations'],'effect_types':field['effect_types']})
+                **({} if slot.get('choice_opportunity_version')==2 else {'growth_recommendations':field['growth_recommendations'],'effect_types':field['effect_types']})})
             review={'primary':slot['core_effect'] if n==1 else None,'direct_result':None,'reason':None,'nonduplication':None}
             if n==1 and slot['core_effect']!='growth':review['country' if slot['core_effect']=='diplomatic_attitude' else 'target']=slot['core_target']
             assigned=slot.get('response_growth_targets',[])[n-2] if n>1 and slot.get('response_growth_targets') else None
             if assigned:review['primary']='growth'
-            if slot.get('choice_opportunities'):
+            foreign_exception=slot.get('choice_opportunity_version')==2 and slot['drawn_type']=='actual_opposition' and bool(slot.get('diplomacy_selection'))
+            if foreign_exception:review={'primary':None,'direct_result':None,'reason':None,'nonduplication':None};assigned=None
+            if slot.get('choice_opportunities') and not foreign_exception:
                 opportunity=slot['choice_opportunities'][n-1]
                 review['primary']=opportunity['effect']
                 assigned=opportunity['target'] if opportunity['effect']=='growth' else None
@@ -76,6 +79,10 @@ def build(state,slot_id,e):
             payload['opponent']={k:None for k in ('name','action','failure_effect','faction','faction_basis_reason')}
             payload['opponent']['basis']={'country':'조선','fields':[None,None],'attitude_countries':[],'modifier_reviews':[]}
             payload['opponent']['capacity_field_ids']=[]
+            if slot.get('opponent_faction'):payload['opponent']['faction']=slot['opponent_faction']
+            if slot.get('diplomacy_selection'):
+                payload['opponent']['country']=slot['diplomacy_selection']['country']
+                for choice,action in zip(payload['choices'],('강경','협상','회피')):choice['foreign_action']=action
         if e.dependency('상대판정').active(state):
             context['relative_rule_version']=e.dependency('상대판정').publication_rule()['version']
             if slot['drawn_type']=='actual_opposition':

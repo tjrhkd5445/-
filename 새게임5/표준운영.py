@@ -464,6 +464,9 @@ def plan_quarter(state,reviews):
         if dependency('인물분야').active(s):
             for slot in slots:
                 if slot.get('generation_version')==2:slot['person_field_version']=2
+        if not dependency('인물분야').active(s):
+            for slot in slots:
+                if slot.get('choice_opportunity_version')==2:slot['choice_opportunity_version']=1
         s['schedule_policy']=policy
         s['schedule']=SPECIAL.attach_slots(s,slots)
     return atomic(state,'plan',action)
@@ -597,6 +600,12 @@ def target(s,t):
 
 def validate_direct(s,e):
     require(text(e.get('reason')),'직접 효과 근거 누락')
+    if e['kind']=='population_inflow':
+        require(e.get('country')=='조선' and e.get('node_id') in s['countries']['조선']['nodes'],'인구 정착 대상 오류')
+        require(type(e.get('delta')) is int and e['delta']>0,'외부 유입 인구는 양의 정수')
+        require(text(e.get('inflow_id')) and text(e.get('source_basis')) and text(e.get('settlement_basis')),'유입 식별자·외부 출처·정착 근거 필요')
+        require(text(e.get('source_country')) and e['source_country']!='조선','국내 이동은 인구 보상에서 제외')
+        return
     if e['kind']=='register_attitude':
         dependency('외교협력').validate_initial_attitude(s,e,SimpleNamespace(**globals()));return
     if e['kind']=='retire_negative_modifier':
@@ -712,6 +721,7 @@ def validate_choice(s,c,event):
 
 
 def direct_description(s,e):
+    if e['kind']=='population_inflow':return s['countries']['조선']['nodes'][e['node_id']]['name']+' 외부 인구 유입·정착 +'+str(e['delta'])+'명 ('+e['source_basis']+')'
     if e['kind']=='register_attitude':return dependency('외교협력').initial_disclosure(e)
     if e['kind']=='retire_negative_modifier':return '부정 역량 구성 해소: '+e['modifier_id']+' (성공 이상에만 제거·과거 판정 유지; '+e['reason']+')'
     if e['kind']=='dismissal':return s['people'][e['person_id']]['name']+' '+e['office']+' 파직·관인 회수·업무 인계'
@@ -1067,6 +1077,15 @@ def project_reward_duration(choice,result_grade):
 
 
 def change_direct(s,e,changes,deferred):
+    if e['kind']=='population_inflow':
+        validate_direct(s,e)
+        received=s.setdefault('population_inflows',{})
+        require(e['inflow_id'] not in received,'같은 외부 유입 인구 중복 지급 금지')
+        node=s['countries']['조선']['nodes'][e['node_id']];before=node['population']
+        node['population']+=e['delta']
+        received[e['inflow_id']]={**copy.deepcopy(e),'quarter':s['quarter_index']}
+        changes.append({'label':node['name']+' 외부 인구 유입·정착','before':before,'after':node['population']})
+        return
     if e['kind']=='register_attitude':
         dependency('외교협력').register_initial_attitude(s,e,changes,SimpleNamespace(**globals()));return
     if e['kind']=='retire_negative_modifier':
