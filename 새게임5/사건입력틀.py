@@ -17,6 +17,10 @@ def build(state,slot_id,e):
     if e.dependency('정치사건').is_political(slot) and slot['generation_stage']=='awaiting_political_action':
         payload={'id':slot_id+'-event','slot_id':slot_id,'title':None,'type_reason':None,
                  'political_issue':{k:None for k in ('id','title','basis','participants','demands','conflict','current_action','resolution_condition','visibility','execution_basis','status')}}
+        for choice in payload['choices']:
+            if choice['effect_review']['primary']=='population_inflow':
+                choice['population_settlement']={'node_ids':[slot['node_id']] if slot['kind']=='regional' else list(state['countries']['조선']['nodes']),
+                    'source_country':None,'source_basis':None,'settlement_basis':None}
         if slot.get('diplomacy_selection'):payload['diplomacy_selection']=copy.deepcopy(slot['diplomacy_selection'])
         if slot['drawn_type']=='actual_opposition':
             payload['opponent']={k:None for k in ('name','action','failure_effect','faction','faction_basis_reason','bonus_text')}

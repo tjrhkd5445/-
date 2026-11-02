@@ -28,6 +28,10 @@ def check(state, payload, e):
         return {'valid':False,'stage':'design','state_changed':False,'errors':[{'path':'choices','message':'행동 설계 선택지 목록 필요'}]}
     if payload.get('draft_version') is not None:
         run('draft_version',lambda:need(payload.get('draft_version')==e.dependency('사건입력틀').VERSION and payload.get('command')=='publish','대응안 publish 입력틀 필요·상황/정치 자유행동 최초 공개는 기존 경로 사용'))
+    def population():
+        nonlocal event
+        event=e.dependency('인구정착보상').prepare(snapshot,event,slot,e)
+    run('population_settlement',population)
     # Hydrate reuses the production checks for frozen facts, core target and response allocation.
     def frozen():
         nonlocal event
