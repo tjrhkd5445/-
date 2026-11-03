@@ -138,9 +138,11 @@ def valid_state(s):
     require(s['phase'] in ('ready','open'),'단계 오류')
     floor=num(s.get('authorized_cash_floor',0))
     require(floor<=0 and num(s['cash'])>=floor,'승인된 음수현금 한도 초과')
-    if floor<0:require(bool(s.get('policy_competition_overdrafts') or s.get('numbered_policy_overdrafts') or s.get('original_project_overdrafts')),'음수현금 사용자 승인 누락')
+    if floor<0:require(bool(s.get('policy_competition_overdrafts') or s.get('numbered_policy_overdrafts') or s.get('original_project_overdrafts') or s.get('automatic_cash_overdrafts')),'음수현금 사용자 승인 누락')
     reserved=dependency('장기착수').reserved(s,SimpleNamespace(**globals()))
-    if reserved>0:require(num(s['cash'])>=reserved,'착수 예약 재원 침해 금지')
+    if reserved>0:
+        credit=sum((num(p.get('reserved_cash',0)) for p in s['projects'].values() if p.get('status')=='awaiting_start' and p.get('automatic_deficit_authorized')),Decimal(0))
+        require(reserved-credit==0 or num(s['cash'])>=reserved-credit,'착수 예약 재원 침해 금지')
     for country in s['countries'].values():
         for ident,node in country['nodes'].items():
             require(ident==node['id'] and set(node['scores'])==set(LOCAL),'거점/분야 오류')
@@ -399,6 +401,7 @@ def begin_quarter(state):
         complete_due_projects(s)
         s['followup_review']=[copy.deepcopy(r) for r in s.get('followups',[]) if r.get('status')=='pending' and r.get('due',s['quarter_index'])<=s['quarter_index']]
         s['schedule']=[];s['history_review']=[];s['quarter_opening']=opening(s);s['central_opening']=central_opening(s)
+        dependency('현금운영').begin_turn(s,SimpleNamespace(**globals()))
     return atomic(state,'begin',action)
 
 
@@ -1259,8 +1262,13 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
         project_auth=s.get('original_project_overdrafts',{}).get(event_id)
         allowed_project_cost=max((project_terms(original,g)[0] for g in GRADES if original['execution_by_grade'][g]=='choice'),default=Decimal(0)) if original['mode']=='project' else Decimal(0)
         allow_project_deficit=bool(project_auth and project_auth.get('choice')==choice_number and text(project_auth.get('player_text')) and original['mode']=='project' and extra_budget==0 and allowed_project_cost<=num(project_auth['cost_limit']))
+        cash_policy=dependency('현금운영')
+        policy_choices=possible+([event['choices'][0]] if numbered and not nonopposed else [])
+        allow_auto_deficit=cash_policy.preflight(s,policy_choices,SimpleNamespace(**globals()),extra_budget=extra_budget)
         allow_original_deficit=allow_project_deficit
-        if allow_project_deficit:
+        if allow_auto_deficit:
+            allow_original_deficit=True
+        elif allow_project_deficit:
             require(not any(e['kind']=='cash' and num(e['delta'])<0 for effects in original['effects_by_grade'].values() for e in effects),'승인 사업비 외 현금 손실 별도 승인 필요')
         elif allow_opponent_deficit:
             own_cost=max(project_terms(original,g)[0] for g in GRADES) if original['mode']=='project' else num(original['cash_cost'])*participants(original)
@@ -1326,7 +1334,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
         elif actual['mode']=='project':
             cost,duration=project_terms(actual,outcome)
             s['cash']=num(s['cash'])-cost
-            require(cost==0 or num(s['cash'])>=0 or (allow_opponent_deficit and execution=='winner') or (allow_project_deficit and execution=='choice' and cost<=num(project_auth['cost_limit'])),'장기 착수비 부족')
+            require(cost==0 or num(s['cash'])>=0 or (allow_opponent_deficit and execution=='winner') or allow_auto_deficit or (allow_project_deficit and execution=='choice' and cost<=num(project_auth['cost_limit'])),'장기 착수비 부족')
             for e in actual['effects_by_grade'][outcome]:change_direct(s,e,changes,deferred)
             spec=actual['project_spec']
             require(spec.get('project_type') in PROJECT_TYPES,'장기사업 유형 지정·재공개 필요')
@@ -1369,6 +1377,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             if original.get('effect_review',{}).get('primary')=='diplomatic_attitude' or 'diplomatic_attitude' in original.get('effect_review',{}).get('secondary',[]):delta=0
             if c in s['attitudes'] and delta:change_direct(s,{'kind':'attitude','country':c,'delta':delta,'reason':'공개한 외교 행동 효과'},changes,deferred)
             elif c not in s['attitudes']:deferred.append({'kind':'외교태도','reason':'미수교·관계값 미등록 유지','country':c})
+        if allow_auto_deficit:cash_policy.record(s,before_cash,event_id,SimpleNamespace(**globals()))
         if num(s['cash'])<num(s.get('authorized_cash_floor',0)):
             require((allow_opponent_deficit and execution=='winner') or (allow_original_deficit and execution=='choice'),'사용자 승인 범위 이외 음수현금 금지')
             if numbered:s.setdefault('numbered_policy_overdrafts',[]).append({'event_id':event_id,'adopted':actual['number'],'before':before_cash,'after':num(s['cash'])})
