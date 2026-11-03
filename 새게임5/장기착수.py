@@ -34,7 +34,7 @@ def terms(c,grade,e):
 def publish(state,event,e):
     slot=next((r for r in state['schedule'] if r['id']==event.get('slot_id')),None)
     for choice in event.get('choices',[]):e.dependency('성장보상배분').prepare(choice,state,slot)
-    event=e.dependency('효과선정').prepare(event)
+    event=e.dependency('왕권정책').publication(e.dependency('효과선정').prepare(event))
     def action(s):
         e.require(s['phase']=='open','열린 분기에서 착수안 공개')
         e.require(event.get('type')=='project_start' and event.get('agreed_project') is True,'합의된 단일 장기사업만 D20 착수 가능')
@@ -146,7 +146,7 @@ def resolve(state,event_id,choice_number,extra_budget,royal,e):
         if delay:changes.append({'label':'착수 지연·재판정 없음','due':p['auto_start_quarter']})
         else:start(s,p,e);changes.append({'label':'장기 착수','project_id':pid,'paid':p['paid'],'duration':p['duration'],'due':p['due']})
         e.register_component(s,c,grade,event_id,changes)
-        e.apply_royal_outcome(s,grade,changes,basis=royal_basis)
+        e.apply_royal_outcome(s,grade,changes,basis=royal_basis,event=event)
         s['selected_opportunities'].append({'event_id':event_id,'quarter':s['quarter_index'],'stage':'start','targets':copy.deepcopy(c['growth_targets'])})
         s['results'].append({'id':event_id,'kind':'project_start','quarter':s['quarter_index'],'title':event['title'],
             'reporter_id':event['reporter_id'],'speech':event['result_speech'][grade],'grade':grade,'die':die,'bonus':b,'final':final,'dc':event.get('start_dc'),'margin':margin,

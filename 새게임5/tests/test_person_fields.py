@@ -60,7 +60,7 @@ class PersonFieldsTests(unittest.TestCase):
         import random
         g=self.e.dependency('사건생성절차');state=self.migrate()
         scores=g.growth_scores(state,'central')
-        self.assertEqual(set(scores),set(g.OPPORTUNITY['local_scores'])|{'왕권','외교','육군','해군'})
+        self.assertEqual(set(scores),set(g.OPPORTUNITY['local_scores'])|{'외교','육군','해군'})
         self.assertNotIn('왕권',g.growth_scores(state,'regional'))
         state['aviation_introduced']=True
         self.assertIn('공군',g.growth_scores(state,'central'))
