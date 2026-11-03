@@ -53,7 +53,7 @@ def publish(state,event,e):
         e.require(set(record['result_speech'])==set(e.GRADES) and all(e.text(x) for x in record['result_speech'].values()),'착수 6등급 대사 필요')
         spec=c['project_spec']
         if 'scope_review_offset' in spec:e.require(type(spec['scope_review_offset']) is int and 0<spec['scope_review_offset']<=int(e.num(spec['duration']['base'])),'조사 후 재확정 시점 오류')
-        e.apply_cost_profile(c);e.validate_choice(s,c,record);e.price_choice(s,c);state_share(c,e)
+        e.apply_cost_profile(c);e.dependency('현금운영').validate(s,c,e);e.validate_choice(s,c,record);e.price_choice(s,c);state_share(c,e)
         if e.dependency('상대판정').active(s):e.dependency('과업보상').attach(c,e.dependency('상대판정').publication_rule())
         if e.dependency('상대판정').active(s):e.dependency('시대작업량').attach(s,c,slot.get('node_id'),e,force=e.dependency('상대판정').publication_rule()['version']=='integrated-v2')
         c['disclosure']=e.disclose_choice(s,c)
@@ -85,8 +85,10 @@ def reserved(s,e):return sum((e.num(p.get('reserved_cash',0)) for p in s['projec
 
 def start(s,p,e):
     e.require(p['status']=='awaiting_start' and p['auto_start_quarter']<=s['quarter_index'],'착수 대기 분기 오류')
-    cost=e.num(p['reserved_cash']);e.require(e.num(s['cash'])>=cost,'예약 착수비 부족')
+    cost=e.num(p['reserved_cash']);e.require(cost==0 or p.get('automatic_deficit_authorized') or e.num(s['cash'])>=cost,'예약 착수비 부족')
+    before=e.num(s['cash'])
     s['cash']=e.num(s['cash'])-cost;p['paid']=cost;p['reserved_cash']=0;p['status']='active';p['started']=s['quarter_index'];p['due']=p['started']+p['duration']
+    if p.get('automatic_deficit_authorized'):e.dependency('현금운영').record(s,before,p['id']+':start',e)
     if p['choice']['project_spec'].get('facility_capacity'):
         item=copy.deepcopy(p['choice']['project_spec']['facility_capacity']);item['id']=p['id']+':facility-capacity'
         s.setdefault('facility_modifier_reservations',[]).append({'project_id':p['id'],'status':'pending','modifier':item})
@@ -136,7 +138,8 @@ def resolve(state,event_id,choice_number,extra_budget,royal,e):
         c=copy.deepcopy(event['choices'][0])
         if event.get('workload_rule'):e.dependency('시대작업량').freeze_duration(s,c,event['relative_node_id'],e)
         max_cash=max(terms(c,g,e)[2] for g in e.GRADES)
-        e.require(e.num(s['cash'])-reserved(s,e)>=max_cash,'기본 착수비 예약 재원 부족')
+        allow_auto=e.dependency('현금운영').preflight(s,[c],e)
+        e.require(allow_auto or max_cash==0 or e.num(s['cash'])-reserved(s,e)>=max_cash,'기본 착수비 예약 재원 부족')
         e.require(not royal or not s['royal_used'],'왕권 턴당1회')
         capacity_bonus=bonus(s,c,e) if event.get('relative_rule') else copy.deepcopy(event['bonuses']['1']);b=copy.deepcopy(capacity_bonus)
         if royal:
@@ -161,6 +164,7 @@ def resolve(state,event_id,choice_number,extra_budget,royal,e):
             'started':None,'due':None,'status':'awaiting_start','paid':0,'reserved_cash':state_cash,'duration':duration,'total_project_cost':cost,
             'auto_start_quarter':s['quarter_index']+delay,'completion_dc':c['project_spec']['completion_dc'],
             'completion_bonus':capacity_bonus,'start_grade':grade,'rules_hash':event['rules_hash']}
+        if allow_auto:p['automatic_deficit_authorized']=True
         if event.get('relative_rule'):p['relative_rule']=copy.deepcopy(event['relative_rule'])
         s['projects'][pid]=p;changes=[]
         e.dependency('군사자산').reserve(s,p,e)

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 975,
+  "revision": 976,
   "quarter_index": 29,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -24378,6 +24378,11 @@
       "id": "resolve:q29-slot-4-event",
       "quarter": 29,
       "revision": 975
+    },
+    {
+      "id": "activate:automatic-cash-policy",
+      "quarter": 29,
+      "revision": 976
     }
   ],
   "settlements": [
@@ -48653,5 +48658,13 @@
       "preserve_draws": true,
       "replacement_result_id": "university-establishment-discussion"
     }
-  ]
+  ],
+  "cash_spending_policy": {
+    "version": 1,
+    "activated_quarter": 29,
+    "player_text": "현금이 부족하면 앞으로 허용할까 물어보지 말고 자동으로 음수로 하되, 현금이 음수인 턴에는 현금을 사용하는 선택지를 금지한다. 만약 냈어도 검수에서 걸러서 다시 돌아가서 현금을 사용하지 않는 선택지로 바꾸도록 검수.",
+    "clarification": "도중에 음수가 됐어도 그 턴의 선택지는 유지하되 다음 턴에 유료 사건 생성을 막는거야",
+    "negative_quarters": [],
+    "activation_note": "현재 1843Q2는 양수 현금으로 시작했으므로 공개 선택지를 유지한다. 이후 begin 종료 시 음수 여부를 기록한다."
+  }
 }

@@ -27,7 +27,7 @@ def draw(state,slot,payload,e):
         r=reviews[kind]
         e.require(type(r.get('eligible')) is bool and bool(r.get('reason','').strip()),'효과별 가능 여부·근거 필요')
         if not r['eligible']:continue
-        if kind=='facility' and e.num(state['cash'])<0:continue
+        if kind=='facility' and e.dependency('현금운영').blocked(state,e):continue
         if kind=='political_influence' and slot['drawn_type']!='actual_opposition':continue
         if kind=='growth':
             targets=r.get('eligible_targets',g.growth_scores(state,slot['kind']))

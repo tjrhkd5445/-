@@ -35,7 +35,7 @@ def draw_choice(state, slot, number, reviews, used_fields, rng, e):
     registry=e.dependency('인물분야')
     e.require(isinstance(reviews,dict) and set(reviews)==set(OPPORTUNITY['weights']),'선택지별 6계열 실행가능성 검토 필요')
     reviews=copy.deepcopy(reviews)
-    if e.num(state['cash'])<0:
+    if e.dependency('현금운영').blocked(state,e):
         reviews['facility']={'eligible':False,'reason':'현금 음수: 신규 일반 사건의 시설 확충 제외'}
     allowed=[fid for fid in registry.pool(state,slot['kind']) if fid not in used_fields]
     candidates={};weights={}
@@ -106,7 +106,7 @@ def draw_opportunity(state, payload, e):
             draw_primary(s,slot,payload,e)
             return
         reviews=copy.deepcopy(payload['reviews']);weights=OPPORTUNITY['weights']
-        if e.num(s['cash'])<0:
+        if e.dependency('현금운영').blocked(s,e):
             reviews['facility']={'eligible':False,'reason':'현금 음수: 신규 일반 사건은 무료안만 허용하며 시설 확충은 재원 확보 후 제시'}
         e.require(set(reviews)==set(weights),'6계열 실행가능성 검토 필요')
         eligible={}
@@ -302,8 +302,10 @@ def hydrate(event, slot, e):
 
 
 def validate_deficit_choice(state, choice, slot, e):
-    """신규 일반 사건 공개에만 적용. 기공개 판정과 자유행동은 변경하지 않는다."""
-    if e.num(state['cash'])>=0 or slot.get('kind') not in ('regional','central'):
+    """활성 정책은 모든 신규 선택지에 적용하고 구형 비활성 일반 검수는 유지한다."""
+    policy=e.dependency('현금운영')
+    policy.validate(state,choice,e)
+    if not policy.blocked(state,e) or slot.get('kind') not in ('regional','central'):
         return
     e.require(e.num(choice['cash_cost'])==0,'현금 음수: 일반 사건의 모든 선택지는 무료안이어야 함')
     spec=choice.get('project_spec',{}) if choice.get('mode')=='project' else {}
