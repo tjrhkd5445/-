@@ -779,7 +779,7 @@ def disclose_choice(s,c):
         if c['execution_by_grade'][outcome]=='none':cost=Decimal(0);duration=0
         if c.get('cooperation_frozen'):
             title=c['cooperation_frozen']['record']['name']
-            relation_text=('완료 성공 이상이면 협력 성립: ' if outcome in SUCCESS else '완료 실패 시 협력 미성립: ')+title if c['mode']=='project' else '실제 집행안 기준 협력 성립: '+title
+            relation_text=('완료 성공 이상이면 협력 성립: ' if outcome in SUCCESS else '완료 실패 시 협력 미성립: ')+title if c['mode']=='project' else (('성공 이상이면 협력 성립: ' if outcome in SUCCESS else '실패 시 협력 미성립: ') if c['cooperation_frozen'].get('success_only') else '실제 집행안 기준 협력 성립: ')+title
         else:relation_text=None
         rows.append({'grade':outcome,'growth':growth,'direct':[direct_description(s,e) for e in direct]+([relation_text] if relation_text else [])+(['통보 집행 저지' if c['withdrawal_reward_profile']['grades'][outcome]['relation_result']=='prevent_notice' else '사전 공개한 통보대로 실행'] if c.get('withdrawal_reward_profile') else []),
                      'start_direct':[direct_description(s,e) for e in c['effects_by_grade'][outcome]]+(['협력 약속만 등록·완료 전 미성립'] if c.get('cooperation_frozen') else []) if c['mode']=='project' else [],
@@ -796,6 +796,15 @@ def prepare_free_action(state,event):
     if political:event=politics.hydrate(event,planned,SimpleNamespace(**globals()))
     def action(s):
         require(s['phase']=='open','열린 분기에서만 초안 작성 가능')
+        if event.get('replace_published_event'):
+            prior=s['events'].get(event['id'])
+            require(prior is not None and prior['status']=='published' and prior['quarter']==s['quarter_index'] and prior['slot_id']==event['slot_id'] and text(event.get('migration_player_text')),'기공개 자유행동 전환은 현재 미판정 사건과 사용자 명시 지시 필요')
+            require(prior['type']==event['type'] and prior['field_ids']==event['field_ids'],'전환 전 유형·분야 보존 필요')
+            require(not any(x.get('id')==event['id'] for x in s['results']),'이미 판정한 사건 전환 금지')
+            s.setdefault('free_action_migrations',[]).append({'previous':copy.deepcopy(prior),'player_text':event['migration_player_text'],'type':event['type']})
+            del s['events'][event['id']]
+            slot=next(r for r in s['schedule'] if r['id']==event['slot_id'])
+            slot['free_action_conversion']={'source_event':prior['id'],'player_text':event['migration_player_text']}
         if event.get('replace_typed_draft'):
             prior=next((d for d in s.get('event_drafts',[]) if d['id']==event['id']),None)
             require(prior is not None and prior.get('type') in ('policy_competition','actual_opposition') and not prior.get('choices') and prior['slot_id']==event['slot_id'] and prior['quarter']==s['quarter_index'] and text(event.get('migration_player_text')),'유형 전환은 현재 미등록·선택지 없는 자유행동과 사용자 명시 지시 필요')
@@ -808,7 +817,7 @@ def prepare_free_action(state,event):
             s['event_drafts'].remove(prior)
         require(event['id'] not in s['events'] and not any(d['id']==event['id'] for d in s.get('event_drafts',[])),'초안/사건ID 중복')
         slot=next((r for r in s['schedule'] if r['id']==event['slot_id']),None)
-        require(slot is not None and (slot.get('kind')=='special' or political),'자유행동 특별 슬롯 또는 추첨된 정치 슬롯 필요')
+        require(slot is not None and (slot.get('kind')=='special' or political or slot.get('free_action_conversion')),'자유행동 특별 슬롯 또는 추첨된 정치 슬롯 필요')
         require(not any(d['slot_id']==slot['id'] for d in s.get('event_drafts',[])) and not any(e['slot_id']==slot['id'] for e in s['events'].values()),'기존 초안/사건 덮어쓰기 금지')
         require(event.get('type') in ('policy_competition','actual_opposition'),'생성 유형 확정 필요')
         require(event.get('choices',[])==[],'최초 공개는 선택지 없음')

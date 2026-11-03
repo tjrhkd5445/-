@@ -36,6 +36,17 @@ def validate_spec(state,spec,engine):
         require(value=='established' if key=='relation' else type(value) is bool,'관계 확정 값 오류')
     current=next((x for x in profile.get(spec['collection']) or [] if x['id']==record['id']),None)
     require(current is None if spec['operation']=='create' else current is not None,'신규/갱신 약정 대상 불일치')
+    if 'success_only' in spec:require(type(spec['success_only']) is bool,'협력 성공 조건은 불리언')
+    commitment=spec.get('conditional_commitment')
+    if commitment is not None:
+        require(spec.get('success_only') is True,'조건부 약정은 성공 이상에만 성립')
+        require(set(commitment)=={'id','title','summary','trigger','terms','cash_cap'},'조건부 약정 공개 항목 불일치')
+        require(all(isinstance(commitment[k],str) and commitment[k].strip() for k in ('id','title','summary','terms')),'조건부 약정 명칭·조건 필요')
+        require(commitment['terms']==record['terms'],'조약 본문과 조건부 이행 약속 불일치')
+        trigger=commitment['trigger']
+        require(set(trigger)=={'kind','countries'} and trigger['kind']=='future_foreign_war','조건부 약정은 명시 미래 외국간 전쟁만 지원')
+        require(isinstance(trigger['countries'],list) and len(trigger['countries'])==2 and len(set(trigger['countries']))==2 and all(c in engine.dependency('외교사건').SETTINGS['countries'] for c in trigger['countries']),'전쟁 당사국 둘 명시 필요')
+        require(engine.num(commitment['cash_cap'])>=0,'조건부 지원금 상한 필요')
     frozen=copy.deepcopy(spec);frozen['previous_record']=copy.deepcopy(current)
     effective=dict(facts)
     if spec['collection']=='treaties' and '수교' in record['type'] and facts.get('relation',profile.get('relation'))=='established':
@@ -68,6 +79,11 @@ def form(state,frozen,changes,source,engine):
     require(record['end_quarter'] is None or record['end_quarter']>=state['quarter_index'],'완료 때 유효기간이 지난 약정·기간 재확정 필요')
     if current is None:profile[collection]=[];profile[collection+'_complete']=False
     if previous is not None:profile[collection].remove(previous)
+    commitment=frozen.get('conditional_commitment')
+    if commitment:
+        require(not any(x['id']==commitment['id'] for x in state.get('active_commitments',[])),'조건부 약정 중복 등록 금지')
+        record['conditional_commitment']=copy.deepcopy(commitment)
+        state.setdefault('active_commitments',[]).append({**copy.deepcopy(commitment),'status':'awaiting_trigger','source_event':source,'signed_quarter':state['quarter_index'],'cash_paid':'0','triggered':False})
     profile[collection].append(record);profile.update(copy.deepcopy(frozen.get('facts',{})))
     changes.append({'label':'외교 협력 성립','country':country,'name':record['name'],'collection':collection})
 
@@ -78,6 +94,7 @@ def on_resolution(state,event,record,engine):
     frozen=choice.get('cooperation_frozen')
     if frozen is None:return
     require(digest(frozen)==choice['cooperation_frozen_hash'],'공개 협력 내용 변경 금지')
+    if frozen.get('success_only') and record['grade'] not in engine.SUCCESS:return
     if choice['mode']=='project':
         project=next(p for p in state['projects'].values() if p['source_event']==event['id'])
         data=state.setdefault('diplomacy_registry',engine.dependency('외교사건').initial_registry(state))

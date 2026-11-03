@@ -194,6 +194,9 @@ def effect_text(value, targets):
 
 
 def compact_effects(s,c):
+    pact=c.get('cooperation_frozen',{})
+    if pact.get('conditional_commitment'):
+        return esc(c['expected_effect'])+'<br>**보장 조건:** '+esc(pact['record']['terms'])+'<br>**실패계열:** 조약·조건부 지원 의무 미성립·현금 지출 없음·자동 비밀 누설 없음.'
     if c.get('project_spec',{}).get('service_reform'):return c['expected_effect']
     if c.get('population_reward'):
         reward=c['population_reward']
