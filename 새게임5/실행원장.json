@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 865,
+  "revision": 869,
   "quarter_index": 26,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -8221,6 +8221,42 @@
           "held_out": false
         },
         "completion_conditions": false
+      },
+      "player_start_retry": {
+        "id": "q27-reserve-law-player-start-retry",
+        "status": "scheduled",
+        "quarter": 27,
+        "authorization": "좋소 과인은 재가를 할테니 그럼 다음 분기에 다시 착수에 임하시오. (다음턴 시작시 자동으로 다시 착수 판정할 것. 보정치는 내무행정 주민협의 구휼·사회보장 보정)",
+        "capacity_reviews": [
+          {
+            "request_id": "reserve-law-retry-102",
+            "field_id": 102,
+            "applies": true,
+            "reason": "소집 명부·통지·유예 심사·지방관과 군영의 인계 집행"
+          },
+          {
+            "request_id": "reserve-law-retry-118",
+            "field_id": 118,
+            "applies": true,
+            "reason": "대상자의 생업·부양 사정을 듣고 대체일손 및 소집·유예 절차 협의"
+          },
+          {
+            "request_id": "reserve-law-retry-140",
+            "field_id": 140,
+            "applies": true,
+            "reason": "출정 가구 최소생계·양식·대체일손·복업 지원 절차"
+          }
+        ],
+        "royal": false,
+        "terms": "기존 공개 비용·기간·난이도 유지. 재판정 실패시 해당 등급 지연 뒤 기존 자동 착수. 이전 판정·효과 보존.",
+        "approved_articles": [
+          "군부 소집·지휘, 지방관 명부·통지·집결 지원 및 사적 동원 금지",
+          "지방관 생업 유예 사실확인·군영 대조, 10일 내 처분; 이견시 관찰사·상급 군영 5일 내 심사",
+          "다투는 소집 건은 심사 중 집행 정지·관청 지연을 불응 처벌에 사용 금지·유예 연장 재심사",
+          "실제 생업·부양·대체일손에 따른 심사와 이유 통지·이의 절차",
+          "농번기를 피한 분할 훈련·사전 통지·전시 연장 별도 명령 및 보고",
+          "출정 가구 지원대상·지급 관청·시기·관찰사 이의 경로와 미지급 보고; 무상 이웃 노동 전가 금지; 지급액 재정부 협의"
+        ]
       }
     },
     "q26-russia-officer-school:project": {
@@ -25954,6 +25990,26 @@
       "id": "rename-army-doctrine-experience",
       "quarter": 26,
       "revision": 865
+    },
+    {
+      "id": "reserve-law-retry-capacity-request",
+      "quarter": 26,
+      "revision": 866
+    },
+    {
+      "id": "reserve-law-retry-capacity-request",
+      "quarter": 26,
+      "revision": 867
+    },
+    {
+      "id": "reserve-law-retry-capacity-request",
+      "quarter": 26,
+      "revision": 868
+    },
+    {
+      "id": "schedule-player-reserve-law-start-retry",
+      "quarter": 26,
+      "revision": 869
     }
   ],
   "settlements": [],
@@ -30368,6 +30424,30 @@
       "country": "조선",
       "field_id": 106,
       "player_text": "사용자: 사업4개+러시아운영 한성-제물포 철도 착수 판정. 내무행정 공업·기술 교통·물류 교육·인력양성 보정. 러시아와 계약한걸로 하자.",
+      "quarter": 26
+    },
+    {
+      "id": "reserve-law-retry-102",
+      "policy_id": "q26-russia-reserve-law-policy",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "좋소 과인은 재가를 할테니 그럼 다음 분기에 다시 착수에 임하시오. (다음턴 시작시 자동으로 다시 착수 판정할 것. 보정치는 내무행정 주민협의 구휼·사회보장 보정)",
+      "quarter": 26
+    },
+    {
+      "id": "reserve-law-retry-118",
+      "policy_id": "q26-russia-reserve-law-policy",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "좋소 과인은 재가를 할테니 그럼 다음 분기에 다시 착수에 임하시오. (다음턴 시작시 자동으로 다시 착수 판정할 것. 보정치는 내무행정 주민협의 구휼·사회보장 보정)",
+      "quarter": 26
+    },
+    {
+      "id": "reserve-law-retry-140",
+      "policy_id": "q26-russia-reserve-law-policy",
+      "country": "조선",
+      "field_id": 140,
+      "player_text": "좋소 과인은 재가를 할테니 그럼 다음 분기에 다시 착수에 임하시오. (다음턴 시작시 자동으로 다시 착수 판정할 것. 보정치는 내무행정 주민협의 구휼·사회보장 보정)",
       "quarter": 26
     }
   ],
@@ -47411,6 +47491,37 @@
       "player_text": "좋아. 그럼 ai야 이내용대로 현금 6회복하고 공공시설비 추가해줘.",
       "scope": "기존 시설 보정·성장 보상과 별도로 명시 승인한 민간 출자 및 한시적 공공시설 수익 약정만 추가",
       "no_double_counting": "건설 규모 총6 유지·출자금6을 건설비에 다시 더하지 않음·출자자 몫을 국고 수입에 포함하거나 별도 국고 비용으로 중복 정산하지 않음"
+    },
+    {
+      "project_id": "q26-russia-reserve-law:project",
+      "quarter": 26,
+      "authorization": "좋소 과인은 재가를 할테니 그럼 다음 분기에 다시 착수에 임하시오. (다음턴 시작시 자동으로 다시 착수 판정할 것. 보정치는 내무행정 주민협의 구휼·사회보장 보정)",
+      "change": "이 사업에 한해 다음 턴 시작시 자동 착수 대신 재착수 판정1회. 요청한 세 추가역량으로 교체하고 재판정 역량을 완료 스냅샷으로 저장. 이전 결과 재계산 없음.",
+      "previous": {
+        "auto_start_quarter": 27,
+        "completion_bonus": {
+          "parts": {
+            "국방정책 역량": 0,
+            "내무행정 역량": 3,
+            "교통·물류 역량": 3,
+            "교육·인력양성 역량": 2
+          },
+          "total": 8,
+          "excluded": [
+            "공업·기술 역량: 법제화 사업에 병기 제조·건설의 직접 과업이 없어 공업·기술 제외"
+          ],
+          "source_field_id": 108,
+          "applied_capacity_field_ids": [
+            102,
+            106,
+            108,
+            115
+          ],
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "start-capacities"
+        }
+      }
     }
   ],
   "free_action_scope_amendments": [

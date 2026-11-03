@@ -97,6 +97,28 @@ def start(s,p,e):
 def start_waiting(s,e):
     for p in s['projects'].values():
         if p['status']!='awaiting_start' or p['auto_start_quarter']>s['quarter_index']:continue
+        retry=p.get('player_start_retry')
+        if retry and retry.get('status')=='scheduled':
+            e.require(e.text(retry.get('authorization')) and retry['quarter']==p['auto_start_quarter'], '재착수 판정의 명시 승인·예약 분기 필요')
+            e.require(s['quarter_index']>=retry['quarter'], '예약 전 재착수 판정 금지')
+            choice=copy.deepcopy(p['choice'])
+            choice['basis']['capacity_reviews']=copy.deepcopy(retry['capacity_reviews'])
+            b=bonus(s,choice,e)
+            event={'id':retry['id'],'type':'project_start','relative_rule':copy.deepcopy(p['relative_rule'])}
+            rr=e.dependency('상대판정').integrated().start(s,event,choice,b,e)
+            grade=rr['grade'];cost,duration,paid=terms(choice,grade,e)
+            e.require(e.num(s['cash'])-reserved(s,e)+e.num(p['reserved_cash'])>=paid,'재착수 예약 재원 부족')
+            retry.update(status='resolved',resolved_quarter=s['quarter_index'],grade=grade,previous_completion_bonus=copy.deepcopy(p['completion_bonus']))
+            p.update(choice=choice,completion_bonus=copy.deepcopy(b),start_grade=grade,duration=duration,total_project_cost=cost,reserved_cash=paid,auto_start_quarter=s['quarter_index']+e.COMPLETION_DELAYS.get(grade,0))
+            changes=[]
+            if grade in e.SUCCESS:
+                start(s,p,e)
+                changes.append({'label':'장기 착수','project_id':p['id'],'paid':p['paid'],'duration':p['duration'],'due':p['due']})
+            else:changes.append({'label':'착수 지연·재판정 없음','due':p['auto_start_quarter']})
+            e.register_component(s,choice,grade,retry['id'],changes)
+            e.apply_royal_outcome(s,grade,changes,basis=e.num(s['countries']['조선']['central']['왕권']),event=event)
+            s['results'].append({'id':retry['id'],'kind':'project_start','quarter':s['quarter_index'],'title':p['title']+' 재착수','reporter_id':p['reporter_id'],'speech':'전하, 재가하신 조문으로 다시 착수 준비를 갖추어 아뢰옵니다.','grade':grade,'bonus':b,'relative_result':rr,'status':p['status'],'changes':changes,'deferred':[]})
+            continue
         start(s,p,e)
         s['results'].append({'id':p['id']+':automatic-start','kind':'project_start','quarter':s['quarter_index'],
             'title':p['title'],'reporter_id':p['reporter_id'],'automatic':True,'grade':p['start_grade'],
