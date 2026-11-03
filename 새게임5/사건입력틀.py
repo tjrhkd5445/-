@@ -20,6 +20,10 @@ def build(state,slot_id,e):
         if slot.get('diplomacy_selection'):payload['diplomacy_selection']=copy.deepcopy(slot['diplomacy_selection'])
         if slot['drawn_type']=='actual_opposition':
             payload['political_alignment_review']={'version':1,'initiator':{k:None for k in ('name','interest','position','action')},'opponent_interest':None,'conflict':None,'affiliation_faction':None,'affiliation_basis':None,'transfer_faction':None,'faction_interest':None,'transfer_basis':None}
+        if e.dependency('사건반복검수').linkage_required(slot):
+            context['approved_field_linkage']=copy.deepcopy(slot['concept_review'])
+            for choice in payload['choices']:
+                choice['field_linkage_review']=dict(number=choice['number'],field_id=choice['component_spec']['field_id'],field_action=None,problem_resolution=None,direct_effect=None,concept_review_hash=e.dependency('사건반복검수').digest(slot['concept_review']),action_text=None,speech_text=None)
         if slot['drawn_type']=='actual_opposition':
             payload['opponent']={k:None for k in ('name','action','failure_effect','faction','faction_basis_reason','bonus_text')}
             payload['opponent'].update(basis={'country':'조선','fields':[None,None]},capacity_field_ids=[],requirement={'difficulty':None,'reason':None})
@@ -38,6 +42,9 @@ def build(state,slot_id,e):
         view=e.dependency('사건반복검수').context(state)
         payload={'slot_id':slot_id,'reference_hash':view['reference_hash'],'comparison_hash':view['comparison_hash'],
                  'concept':{k:None for k in ('actor','issue','obstruction','resolution')},'repeated_ids':[],'distinct_reason':None}
+        if e.dependency('사건반복검수').linkage_required(slot):
+            payload['field_linkage_reviews']=[dict(number=n,field_id=fid,field_action=None,problem_resolution=None,direct_effect=None) for n,fid in enumerate(slot['field_ids'],1)]
+            context['field_definitions']=[copy.deepcopy(e.dependency('인물분야').FIELDS[fid]) for fid in slot['field_ids']]
         return {'draft_version':VERSION,'command':'review-event-concept','context':dict(context,generation_context=view),
                 'payload':payload,'missing':missing(payload)}
     if stage=='awaiting_situation':
@@ -77,6 +84,10 @@ def build(state,slot_id,e):
                 'effects_by_grade':{g:[] for g in e.GRADES},
                 'execution_by_grade':{g:'choice' if slot['drawn_type']=='actual_opposition' or n==1 or g not in e.GRADES[:3] else 'winner' for g in e.GRADES},
                 'component_spec':{'field_id':fid,'success_name':None,'failure_name':None}})
+        if e.dependency('사건반복검수').linkage_required(slot):
+            context['approved_field_linkage']=copy.deepcopy(slot['concept_review'])
+            for choice in payload['choices']:
+                choice['field_linkage_review']=dict(number=choice['number'],field_id=choice['component_spec']['field_id'],field_action=None,problem_resolution=None,direct_effect=None,concept_review_hash=e.dependency('사건반복검수').digest(slot['concept_review']),action_text=None,speech_text=None)
         if slot['drawn_type']=='actual_opposition':
             payload['opponent']={k:None for k in ('name','action','failure_effect','faction','faction_basis_reason')}
             payload['opponent']['basis']={'country':'조선','fields':[None,None],'attitude_countries':[],'modifier_reviews':[]}

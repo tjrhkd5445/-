@@ -70,6 +70,7 @@ def review(state,payload,e):
         e.require(isinstance(repeated,list) and not repeated,'의미상 반복 구상·상황 작성 전에 같은 추첨 조건 안에서 다시 구상')
         reason=payload.get('distinct_reason')
         e.require(isinstance(reason,str) and 0<len(reason.strip())<=500,'기존 구상과의 의미상 차이 검토 필요')
+        if linkage_required(slot):validate_linkage(payload.get('field_linkage_reviews'),slot,e)
         rows=[r for r in view['recent_concepts'] if r['slot_id']!=slot['id'] or r['quarter']!=s['quarter_index']]
         e.require(not any(structure(r['concept'])==structure(concept) for r in rows),'동일 갈등 구조 반복·상황 작성 전에 다시 구상')
         record={'slot_id':slot['id'],'quarter':s['quarter_index'],'field_id':slot['primary_field_id'],
@@ -77,4 +78,32 @@ def review(state,payload,e):
         s['recent_event_concepts']=rows+[record]
         slot['concept_review']={'version':1,'concept':copy.deepcopy(concept),'reference_hash':view['reference_hash'],
                                 'comparison_hash':view['comparison_hash'],'distinct_reason':reason}
+        if linkage_required(slot):slot['concept_review']['field_linkage_reviews']=copy.deepcopy(payload['field_linkage_reviews'])
     return e.atomic(state,'review-event-concept:'+payload['slot_id'],action)
+
+
+def linkage_required(slot):
+    return (slot.get('field_linkage_version')==1 and len(slot.get('field_ids',[]))==3
+            and not (slot.get('drawn_type')=='actual_opposition' and slot.get('diplomacy_selection')))
+
+
+def validate_linkage(rows,slot,e):
+    e.require(isinstance(rows,list) and len(rows)==3,'세 분야 연결 검토 3건 필요')
+    for number,(row,fid) in enumerate(zip(rows,slot['field_ids']),1):
+        e.require(isinstance(row,dict) and row.get('number')==number and row.get('field_id')==fid,'연결 검토 분야·순서 불일치')
+        for key in ('field_action','problem_resolution','direct_effect'):
+            e.require(isinstance(row.get(key),str) and bool(row[key].strip()),'분야 기여·문제 해결·직접 성과 개별 검토 필요')
+    e.require(len({tuple(row[k].strip() for k in ('field_action','problem_resolution','direct_effect')) for row in rows})==3,'세 안의 연결 근거 전체 복사 금지')
+
+
+def validate_final_linkage(event,slot,e):
+    if not linkage_required(slot):return
+    concept=slot.get('concept_review',{})
+    validate_linkage(concept.get('field_linkage_reviews'),slot,e)
+    rows=[]
+    for choice in event['choices']:
+        row=choice.get('field_linkage_review',{})
+        e.require(row.get('concept_review_hash')==digest(concept),'승인 구상 연결 검토 불일치')
+        e.require(row.get('action_text')==choice['response']['action'] and row.get('speech_text')==choice['speech'],'최종 행동·대사 변경 후 연결 재검토 필요')
+        rows.append(row)
+    validate_linkage(rows,slot,e)

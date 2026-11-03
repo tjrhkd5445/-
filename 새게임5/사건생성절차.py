@@ -26,7 +26,7 @@ def matches_growth_target(target, score, slot):
 
 
 def initial_slot(seed, quarter, slot_id, kind, aviation):
-    return {'drawn_type':('policy_competition','actual_opposition')[random.Random(f'{seed}:event-type-v2:{quarter}:{slot_id}').randrange(2)],'event_type_draw_version':1,'numbered_policy_version':1,'generation_version':VERSION,'generation_stage':'awaiting_opportunity','field_ids':[],'response_allocation_version':1,'political_event_version':1,'concept_review_required':1,'choice_opportunity_version':OPPORTUNITY['choice_selection']['version']}
+    return {'drawn_type':('policy_competition','actual_opposition')[random.Random(f'{seed}:event-type-v2:{quarter}:{slot_id}').randrange(2)],'event_type_draw_version':1,'numbered_policy_version':1,'generation_version':VERSION,'generation_stage':'awaiting_opportunity','field_ids':[],'response_allocation_version':1,'political_event_version':1,'concept_review_required':1,'field_linkage_version':1,'choice_opportunity_version':OPPORTUNITY['choice_selection']['version']}
 
 
 
@@ -251,6 +251,7 @@ def hydrate(event, slot, e):
     e.require([c['component_spec']['field_id'] for c in out['choices']]==slot['field_ids'],'최초/추가분야 순서대로 대응안 작성 필요')
     if slot.get('choice_opportunity_version')==2:
         e.dependency('공통사건생성').validate(out,slot,e)
+        e.dependency('사건반복검수').validate_final_linkage(out,slot,e)
         return out
     if slot.get('generation_version')==2:
         first=out['choices'][0]
