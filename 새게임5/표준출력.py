@@ -195,6 +195,11 @@ def effect_text(value, targets):
 
 def compact_effects(s,c):
     if c.get('project_spec',{}).get('service_reform'):return c['expected_effect']
+    if c.get('population_reward'):
+        reward=c['population_reward']
+        table=c['project_spec']['completion_effects_by_grade'] if c['mode']=='project' else c['effects_by_grade']
+        amounts=[sum(x['delta'] for x in table[grade] if x['kind']=='population_inflow') for grade in ('성공','대성공','초성공')]
+        return '국외 인구 정착 총량: 성공/대성공/초성공 '+('/'.join(format(n,',') for n in amounts))+'명 · 수혜거점 '+str(len(reward['node_ids']))+'개에 균등 배분(잔여는 마지막 거점). 실패계열 0명 · 국내 이동 제외·같은 인원 중복 지급 없음.'
     attitude_countries=list(dict.fromkeys(effect['country'] for effects in c.get('effects_by_grade',{}).values() for effect in effects if effect.get('kind')=='attitude'))
     if attitude_countries:
         return ' · '.join(esc(country)+' 태도 증감' for country in attitude_countries)
