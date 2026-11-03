@@ -355,7 +355,7 @@ def result_block(record, state):
             content+='<br>적용 전문성 '+g.format_score(rr['ours']['expert'])+' · 집행 지원 '+g.format_score(rr['ours']['political'])+' · 왕권 '+g.format_score(rr['ours']['royal'])
             content+='<br>적용 역량·지원: '+bonus_text(record['bonuses'])
             if rr.get('opponent'):content+='<br>상대 최종 수행력 '+display_power(rr['opponent'])+' · 상대 국정 원점수: '+display_scores(rr['opponent']['national_scores'])+' · 전문성 '+g.format_score(rr['opponent']['expert'])+' · 집행 지원 '+g.format_score(rr['opponent']['political'])
-            content+='<br>미적용 요청 역량: '+(' · '.join(esc(x) for x in record['bonuses']['excluded']) or '없음')
+            content+='<br>미적용 요청 역량: '+(' · '.join(esc(x.split(':',1)[0]) for x in record['bonuses']['excluded']) or '없음')
         if record.get('status'):content+='<br>상태: '+esc(record['status'])
         if record.get('auto_complete_quarter') is not None:content+='<br>'+('추가 성장률 보상 없음 · '+quarter_label(record['auto_complete_quarter'])+' 보완 후 자동 완료 예정' if record.get('project_type')=='objective' else '성장률 보상 없음 · '+quarter_label(record['auto_complete_quarter'])+' 자동 완공 예정')
         return content+'<br>'+changes_text(record)
