@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 804,
+  "revision": 805,
   "quarter_index": 25,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -3031,16 +3031,6 @@
       "country": "조선"
     },
     {
-      "source_id": "q15-slot-4-event-1",
-      "node_id": null,
-      "field": "왕권",
-      "scope": "central",
-      "annual_pp": "0.375000",
-      "start": 16,
-      "end": 56,
-      "country": "조선"
-    },
-    {
       "source_id": "1838q4-special-fiscal-unification-policy",
       "node_id": "joseon-node-01",
       "field": "재정",
@@ -3225,16 +3215,6 @@
       "country": "조선"
     },
     {
-      "source_id": "q17-slot-4-event-3",
-      "node_id": null,
-      "field": "왕권",
-      "scope": "central",
-      "annual_pp": "1.500000",
-      "start": 18,
-      "end": 58,
-      "country": "조선"
-    },
-    {
       "source_id": "q18-slot-1-event-1",
       "node_id": "joseon-node-06",
       "field": "농림수산",
@@ -3255,26 +3235,6 @@
       "country": "조선"
     },
     {
-      "source_id": "q18-slot-3-event-1",
-      "node_id": null,
-      "field": "왕권",
-      "scope": "central",
-      "annual_pp": "-2.175000",
-      "start": 19,
-      "end": 59,
-      "country": "조선"
-    },
-    {
-      "source_id": "q18-slot-4-event-2",
-      "node_id": null,
-      "field": "왕권",
-      "scope": "central",
-      "annual_pp": "2.625000",
-      "start": 19,
-      "end": 59,
-      "country": "조선"
-    },
-    {
       "source_id": "q19-slot-1-event-1",
       "node_id": "joseon-node-08",
       "field": "산업",
@@ -3290,16 +3250,6 @@
       "field": "상업",
       "scope": "node",
       "annual_pp": "2.58750000",
-      "start": 20,
-      "end": 60,
-      "country": "조선"
-    },
-    {
-      "source_id": "q19-slot-3-event-1",
-      "node_id": null,
-      "field": "왕권",
-      "scope": "central",
-      "annual_pp": "0.37500000",
       "start": 20,
       "end": 60,
       "country": "조선"
@@ -4413,7 +4363,7 @@
       "scope": "central",
       "annual_pp": "-0.3750",
       "start": 26,
-      "end": 66,
+      "end": 26,
       "country": "조선"
     }
   ],
@@ -20215,6 +20165,11 @@
       "id": "resolve:q25-slot-4-event",
       "quarter": 25,
       "revision": 804
+    },
+    {
+      "id": "activate-royal-policy",
+      "quarter": 25,
+      "revision": 805
     }
   ],
   "settlements": [
@@ -22494,7 +22449,7 @@
       "quarters": [
         24
       ],
-      "delta": "2.310628646511577369119490772452779859985"
+      "delta": "0"
     },
     "[1842,\"일본\",\"육군\"]": {
       "quarters": [
@@ -41042,5 +40997,78 @@
       },
       "player_text": "정치 실제대항에 한해서 이를 적용한다. 규정 적용하고 푸시도 해줘. 그리고 사건을 다시 내줘. 내용은 같게"
     }
-  ]
+  ],
+  "royal_policy_version": 3,
+  "royal_policy_activation": {
+    "quarter": 25,
+    "stopped_effects": [
+      {
+        "source_id": "q15-slot-4-event-1",
+        "node_id": null,
+        "field": "왕권",
+        "scope": "central",
+        "annual_pp": "0.375000",
+        "start": 16,
+        "end": 56,
+        "country": "조선"
+      },
+      {
+        "source_id": "q17-slot-4-event-3",
+        "node_id": null,
+        "field": "왕권",
+        "scope": "central",
+        "annual_pp": "1.500000",
+        "start": 18,
+        "end": 58,
+        "country": "조선"
+      },
+      {
+        "source_id": "q18-slot-3-event-1",
+        "node_id": null,
+        "field": "왕권",
+        "scope": "central",
+        "annual_pp": "-2.175000",
+        "start": 19,
+        "end": 59,
+        "country": "조선"
+      },
+      {
+        "source_id": "q18-slot-4-event-2",
+        "node_id": null,
+        "field": "왕권",
+        "scope": "central",
+        "annual_pp": "2.625000",
+        "start": 19,
+        "end": 59,
+        "country": "조선"
+      },
+      {
+        "source_id": "q19-slot-3-event-1",
+        "node_id": null,
+        "field": "왕권",
+        "scope": "central",
+        "annual_pp": "0.37500000",
+        "start": 20,
+        "end": 60,
+        "country": "조선"
+      },
+      {
+        "source_id": "q25-slot-4-event-support-mobilization",
+        "node_id": null,
+        "field": "왕권",
+        "scope": "central",
+        "annual_pp": "-0.3750",
+        "start": 26,
+        "end": 66,
+        "country": "조선"
+      }
+    ],
+    "stopped_pending": [
+      {
+        "token": "[1842,\"조선\",\"왕권\"]",
+        "delta": "2.310628646511577369119490772452779859985"
+      }
+    ],
+    "score_preserved": "270.2543880500135926255789752492951708219"
+  }
 }

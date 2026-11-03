@@ -15,7 +15,7 @@ def growth_scores(state, kind):
     scores=list(OPPORTUNITY['local_scores'])
     if kind=='central':
         scores+=OPPORTUNITY['central_scores']
-    return [score for score in scores if score!='공군' or state['aviation_introduced']]
+    return [score for score in scores if score!='왕권' and (score!='공군' or state['aviation_introduced'])]
 
 
 def matches_growth_target(target, score, slot):

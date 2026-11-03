@@ -659,7 +659,7 @@ def render_growth_status(s):
     q=s['quarter_index'];country='조선';c=s['countries'][country]
     central_rows=[]
     for field in c['central']:
-        base=D(0) if field=='공군' and not s['aviation_introduced'] else D(g.CENTRAL_RULE['domestic_base_annual_rate'])
+        base=D(0) if field=='왕권' or (field=='공군' and not s['aviation_introduced']) else D(g.CENTRAL_RULE['domestic_base_annual_rate'])
         bonus=sum((D(str(e['annual_pp']))/100 for e in s['effects'] if e.get('scope')=='central' and (e['country'],e['field'])==(country,field) and e['start']<=q<e['end']),D(0))
         central_rows.append([country,field,g.format_score(base*100)+'%',g.format_score(bonus*100,change=True)+'%p',g.format_score((base+bonus)*100)+'%'])
     central_table='\n### 중앙 점수 연간 성장률\n\n'+markdown_table(['국가','점수','기본','성과 보정','현재 연간 성장률'],central_rows)
@@ -681,7 +681,7 @@ def render_modifiers(s):
             if targets(field)[0]!=score:continue
             row=s['field_capacities']['조선'][str(field['id'])]
             rows.append([row['name'],' · '.join(targets(field)),row['positive'],row['negative'],f"{row['total']:+d}"])
-        summary.append('### '+score+'\n\n'+markdown_table(['분야','주 대상 국정점수','긍정 구성','부정 구성','최종 보정'],rows))
+        summary.append('### '+score+'\n\n'+markdown_table(['분야','성장 추천','긍정 구성','부정 구성','최종 보정'],rows))
     reservations=s.get('facility_modifier_reservations',[])
     if reservations:
         lines.append('## 시설 보정 예약\n\n완공 성공 후 해당 분야 판정에 자동 적용한다. 건설 중에는 합산하지 않는다.\n')

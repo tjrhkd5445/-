@@ -227,6 +227,7 @@ def central_opening(s):
 
 
 def central_active_rate(s,country,field,q):
+    if country=='조선' and field=='왕권':return Decimal(0)
     if field=='공군':
         introduced=s['aviation_introduced'] if country=='조선' else s['countries'][country].get('aviation_introduced',False)
         if not introduced:return Decimal(0)
@@ -264,7 +265,7 @@ def settle_central(s,year,changes):
         for field,value in c['central'].items():
             entry=s['central_growth_accrual'].get(canonical([year,country,field]))
             require(entry is not None and entry['quarters']==expected,'연간 중앙 성장 노출분 누락')
-            before=num(value);delta=num(entry['delta']);after=max(Decimal(0),before+delta)
+            before=num(value);delta=Decimal(0) if country=='조선' and field=='왕권' else num(entry['delta']);after=max(Decimal(0),before+delta)
             c['central'][field]=after
             changes.append({'scope':'central','country':country,'field':field,'before':before,'after':after,'delta':after-before,'raw_delta':delta})
 
@@ -900,7 +901,7 @@ def publish_event(state,event):
     review_free_action_origin(state,event)
     distribution_slot=next((r for r in state['schedule'] if r['id']==event.get('slot_id')),None)
     for choice in event.get('choices',[]):dependency('성장보상배분').prepare(choice,state,distribution_slot)
-    event=dependency('효과선정').prepare(event)
+    event=dependency('왕권정책').publication(dependency('효과선정').prepare(event))
     if event.get('type')=='project_start':return dependency('장기착수').publish(state,event,SimpleNamespace(**globals()))
     slot=next((r for r in state['schedule'] if r['id']==event['slot_id']),None)
     if slot and slot.get('generation_version') in (1,2):
@@ -1395,24 +1396,26 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
                 'cash_before':before_cash,'cash_after':s['cash'],'extra_budget':extra_budget,'extra_budget_cost':budget_cost,'changes':changes,'deferred':deferred}
         if relative_result is not None:record['relative_result']=relative_result
         if roleplay_dc is not None:record['roleplay_dc_review']=roleplay_dc
-        apply_royal_outcome(s,outcome,changes,opposed=not nonopposed,basis=royal_basis)
+        apply_royal_outcome(s,outcome,changes,opposed=not nonopposed,basis=royal_basis,event=event)
         dependency('외교협력').on_resolution(s,event,record,SimpleNamespace(**globals()))
         dependency('외교사건').on_resolution(s,event,record)
         s['events'][event_id]['status']='resolved';s['results'].append(record)
     return atomic(state,'resolve:'+event_id,action)
 
 
-def apply_royal_outcome(state,outcome,changes,*,opposed=False,basis=None):
+def apply_royal_outcome(state,outcome,changes,*,opposed=False,basis=None,event=None):
     """직접 선택 최초 판정의 왕권 효과. 완료·자동 처리에서는 호출하지 않는다."""
-    rule=load('중앙성장규칙.json').get('royal_outcome',{})
-    if outcome in SUCCESS:delta=rule.get('success_by_grade',{}).get(outcome,rule.get('success',1))
+    rule=(event or {}).get('royal_outcome_rule') or load('중앙성장규칙.json').get('royal_outcome',{})
+    if rule.get('version',0)>=3:
+        delta=rule['success_by_grade'].get(outcome,rule['failure_by_grade'].get(outcome,0))
+    elif outcome in SUCCESS:delta=rule.get('success_by_grade',{}).get(outcome,rule.get('success',1))
     elif opposed:delta=rule.get('opposed_failure_by_grade',{}).get(outcome,rule.get('opposed_failure',-1))
     else:delta=rule.get('nonopposed_failure',0)
     if not delta:return
     scores=state['countries']['조선']['central'];before=num(scores['왕권'])
     if rule.get('mode')=='percent':delta=num(before if basis is None else basis)*num(delta)/100
     scores['왕권']=max(Decimal(0),before+num(delta))
-    changes.append({'label':'직접 선택안 '+('성공' if outcome in SUCCESS else '대항 패배')+' 왕권','before':before,'after':scores['왕권']})
+    changes.append({'label':'직접 선택안 '+('성공' if outcome in SUCCESS else '실패')+' 왕권','before':before,'after':scores['왕권']})
 
 
 def compatible_rules_hash(value):
@@ -1723,13 +1726,13 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','finalize-output','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','draft-capacity-review','check-capacity-review','batch-stage','draft-event','check-event-design','check-event-draft','generate-outcomes','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','generation-context','review-event-concept','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields','revise-political-opposition','update-political-issue','activate-army-training','army-deployment','activate-trade-finance','remove-difficulty-growth','activate-treaty-presence'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','finalize-output','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','draft-capacity-review','check-capacity-review','batch-stage','draft-event','check-event-design','check-event-draft','generate-outcomes','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','generation-context','review-event-concept','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields','revise-political-opposition','update-political-issue','activate-army-training','army-deployment','activate-trade-finance','remove-difficulty-growth','activate-treaty-presence','activate-royal-policy'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int);parser.add_argument('--country',default='조선')
     parser.add_argument('--defer-output',action='store_true',help='원장 저장·검수는 유지하고 출력 파일 갱신만 작업 끝으로 미룸')
     args=parser.parse_args();p=safe_path(args.state)
     deferred_commands={'init','begin','plan','publish','resolve','complete','close','request-modifier','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','batch-stage','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','review-event-concept','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields'}
-    deferred_commands.update(('revise-political-opposition','update-political-issue','activate-army-training','army-deployment','activate-trade-finance','remove-difficulty-growth','activate-treaty-presence'))
+    deferred_commands.update(('revise-political-opposition','update-political-issue','activate-army-training','army-deployment','activate-trade-finance','remove-difficulty-growth','activate-treaty-presence','activate-royal-policy'))
     require(not args.defer_output or args.command in deferred_commands,'--defer-output은 원장 변경 명령에서만 사용 가능')
     if args.command=='backup-verify':
         # Git 백업 확인은 원장/출력 조회·원장 잠금 없이 수행한다.
@@ -1818,6 +1821,7 @@ def main():
             elif args.command=='compact-history':state=atomic(state,'compact-history',lambda s:None)
             elif args.command=='activate-completion':state=activate_completion_rule(state)
             elif args.command=='activate-central':state=activate_central_growth(state)
+            elif args.command=='activate-royal-policy':state=dependency('왕권정책').activate(state,SimpleNamespace(**globals()))
             elif args.command=='request-modifier':state=request_modifier(state,payload)
             elif args.command=='begin':state=begin_quarter(state)
             elif args.command=='plan':state=plan_quarter(state,payload)
