@@ -1,0 +1,805 @@
+{
+  "publication_corrections": [
+    {
+      "event_id": "civil-criminal-law-system-discussion",
+      "player_text": "판정해줘 이제",
+      "previous": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            107
+          ],
+          "applied_modifier_ids": [],
+          "automatic_modifier_ids": [],
+          "excluded": [],
+          "parts": {
+            "법제·사법정책 역량": 0,
+            "안동김씨파": 1,
+            "조선 민심": 5,
+            "조선 행정": 5
+          },
+          "source_field_id": 107,
+          "total": 11
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              107,
+              111,
+              118
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [
+              "구휼·사회보장 역량: 법령 대조·재판 절차 정비에 구호 지급·돌봄 연결의 직접 과업이 없다. 보정을 위해 미합의 지원 업무를 추가하지 않으므로 미적용."
+            ],
+            "parts": {
+              "법제·사법정책 역량": 0,
+              "안동김씨파": 1,
+              "조선 민심": 5,
+              "조선 행정": 5,
+              "주민협의 역량": 2,
+              "통계·정책평가 역량": 1
+            },
+            "source_field_id": 107,
+            "total": 14
+          }
+        },
+        "choices": [
+          {
+            "base_cash_cost": 6,
+            "basis": {
+              "attitude_countries": [],
+              "capacity_reviews": [
+                {
+                  "applies": true,
+                  "field_id": 111,
+                  "reason": "법령·선례별 적용 사례와 기간·왕래·비용을 기록·대조하여 절차 초안의 차이와 부담을 평가한다.",
+                  "request_id": "civil-criminal-law-system-discussion-capacity-111"
+                },
+                {
+                  "applies": true,
+                  "field_id": 118,
+                  "reason": "지방 주민·분쟁 당사자의 설명을 듣고 조문 수정과 반영 여부 회답을 협의한다.",
+                  "request_id": "civil-criminal-law-system-discussion-capacity-118"
+                },
+                {
+                  "applies": false,
+                  "field_id": 140,
+                  "reason": "법령 대조·재판 절차 정비에 구호 지급·돌봄 연결의 직접 과업이 없다. 보정을 위해 미합의 지원 업무를 추가하지 않으므로 미적용.",
+                  "request_id": "civil-criminal-law-system-discussion-capacity-140"
+                }
+              ],
+              "country": "조선",
+              "fields": [
+                "행정",
+                "민심"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "civil-criminal-law-system-discussion-1"
+            },
+            "burden_reason": "대규모 제도 정비 자체의 인력·필사·교습·이동 비용이며 동일 희생의 추가 배율을 중복하지 않는다.",
+            "cash_cost": "6.00",
+            "component_spec": {
+              "failure_name": "민형사법 정비·시행의 혼선",
+              "field_id": 107,
+              "success_name": "민형사법 정비·시행의 숙련"
+            },
+            "cost_profile": "대규모",
+            "difficulty_review": {
+              "action_text": "현행 법령·선례를 대조하고 민형사 사건 구분·접수·관할·증거·구금·신문·판결 이유·불복·집행을 공동 심의한다. 첫 두 분기에 초안과 지방 의견 수정을 하고 개별 조문 심의·공포·관원 교습·시행을 잇는다. 사례별 적용·왕래·문서·증인 부담을 대조 평가하고 주민 의견에 회답한다.",
+              "actual_obstacle": "서로 다른 법령·선례의 적용과 기관별 권한 및 당사자 부담을 정리해야 한다.",
+              "adjacent_comparison": "단순 문서 정리인 다소어려움보다 재판 권한·구금·증거·집행의 제도 변경이 크다. 미확보 외국 기술이나 중대한 외부 의존은 없어 매우어려움은 아니다.",
+              "required_change": "현행 법령·선례를 대조하고 민형사 사건 구분·접수·관할·증거·구금·신문·판결 이유·불복·집행을 공동 심의한다. 첫 두 분기에 초안과 지방 의견 수정을 하고 개별 조문 심의·공포·관원 교습·시행을 잇는다. 사례별 적용·왕래·문서·증인 부담을 대조 평가하고 주민 의견에 회답한다.",
+              "requirement": {
+                "difficulty": "어려움",
+                "reason": "전국 민형사 법령과 재판 권한·절차를 정비하고 여러 기관·지방의 적용 관행과 권리 변동을 조정해야 한다."
+              },
+              "self_strength_excluded": true,
+              "situation_hash": "dd440afe8bf22bf4482dd6b44d6f4649ca06607ee86da09463e4387e2832fb7c"
+            },
+            "disclosure": {
+              "burden_reason": "대규모 제도 정비 자체의 인력·필사·교습·이동 비용이며 동일 희생의 추가 배율을 중복하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 한성 행정 −1.58%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 한성 행정 −0.39%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 한성 행정 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 한성 행정 +0.49~+0.59%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 한성 행정 +1.98~+2.37%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "none",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 한성 행정 +3.45~+4.14%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 한성 행정 (민형사법과 재판 절차의 일관된 집행)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "일관된 민형사법과 재판 절차의 실제 시행으로 전국 행정 기반을 강화한다.",
+              "nonduplication": "제도 보정은 완료시 한 번만 등록하며 시설·현금 보상이나 별도 분야 보정을 추가하지 않는다.",
+              "primary": "growth",
+              "reason": "법령·절차 정비와 공포·교습·시행의 직접 성과이며 완료 제도 보정은 사용자 명시 요청의 별도 지원 경로다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "none",
+              "대실패": "none",
+              "성공": "none",
+              "실패": "none",
+              "초성공": "none",
+              "초실패": "none"
+            },
+            "expected_effect": "민형사법체계의 정비·시행과 법제·사법정책 제도 역량 +1. 전국 행정 성장 보상은 총량을 아홉 지역에 균등 배분한다.",
+            "extra_burden": 1,
+            "growth_distribution": {
+              "basis": "사업 성장 보상 총량을 고정 수혜거점에 균등 배분. 비용·기간은 사업 전체값.",
+              "coverage": "affected_regions",
+              "method": "equal",
+              "node_ids": [
+                "joseon-node-01"
+              ],
+              "version": 4
+            },
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": "joseon-node-01",
+                "reason": "민형사법과 재판 절차의 일관된 집행",
+                "scope": "node",
+                "score": "행정"
+              }
+            ],
+            "mode": "project",
+            "number": 1,
+            "player_execution_instructions": "이진아 법무대신으로 하고 왕권보정, 통계·정책평가 주민협의 구휼·사회보장 보정",
+            "policy_id": "civil-criminal-law-system-discussion-1",
+            "project_spec": {
+              "cash": {
+                "base": "6.00",
+                "max": "8.00",
+                "min": "5.00"
+              },
+              "completion_capacity": {
+                "authorization": "민형사법체계를 정비하는 장기목표형 사건/선택지로 만들어주고 완료시 민형사법체계를 역량 보정에 추가해줘",
+                "basis": "현행법 대조와 공동 심의로 민형사법 및 재판 절차를 정비·공포·교습하고 시행한다.",
+                "category": "institution",
+                "country": "조선",
+                "field_id": 107,
+                "field_name": "법제·사법정책",
+                "modifier": 1,
+                "name": "민형사법체계"
+              },
+              "completion_dc": 0,
+              "completion_effects_by_grade": {
+                "대성공": [],
+                "대실패": [],
+                "성공": [],
+                "실패": [],
+                "초성공": [],
+                "초실패": []
+              },
+              "completion_field_ids": [
+                107
+              ],
+              "completion_level": "어려움",
+              "completion_reason": "전국 민형사 법령과 재판 권한·절차를 정비하고 여러 기관·지방의 적용 관행과 권리 변동을 조정해야 한다.",
+              "completion_requirement": 0.8472978603872037,
+              "difficulty_review": {
+                "action_text": "현행 법령·선례를 대조하고 민형사 사건 구분·접수·관할·증거·구금·신문·판결 이유·불복·집행을 공동 심의한다. 첫 두 분기에 초안과 지방 의견 수정을 하고 개별 조문 심의·공포·관원 교습·시행을 잇는다. 사례별 적용·왕래·문서·증인 부담을 대조 평가하고 주민 의견에 회답한다.",
+                "actual_obstacle": "서로 다른 법령·선례의 적용과 기관별 권한 및 당사자 부담을 정리해야 한다.",
+                "adjacent_comparison": "단순 문서 정리인 다소어려움보다 재판 권한·구금·증거·집행의 제도 변경이 크다. 미확보 외국 기술이나 중대한 외부 의존은 없어 매우어려움은 아니다.",
+                "required_change": "현행 법령·선례를 대조하고 민형사 사건 구분·접수·관할·증거·구금·신문·판결 이유·불복·집행을 공동 심의한다. 첫 두 분기에 초안과 지방 의견 수정을 하고 개별 조문 심의·공포·관원 교습·시행을 잇는다. 사례별 적용·왕래·문서·증인 부담을 대조 평가하고 주민 의견에 회답한다.",
+                "requirement": {
+                  "difficulty": "어려움",
+                  "reason": "전국 민형사 법령과 재판 권한·절차를 정비하고 여러 기관·지방의 적용 관행과 권리 변동을 조정해야 한다."
+                },
+                "self_strength_excluded": true,
+                "situation_hash": "dd440afe8bf22bf4482dd6b44d6f4649ca06607ee86da09463e4387e2832fb7c"
+              },
+              "duration": {
+                "base": 6,
+                "max": 8,
+                "min": 4
+              },
+              "implementation_terms": {
+                "draft_quarters": 2,
+                "existing_rights": "기존 계약과 확정판결의 처리 기준 명시",
+                "institution_roles": "법무부 기초 문안·평리원 독립 심리 검토·중추원 수정 심의·민선원 지역 의견과 부담 검토",
+                "interim_order_quarters": 2,
+                "no_retroactive_punishment": true,
+                "torture": "현행법상 허용 사건 한정·원신문 미관여 관원의 사전 심사·자백 단독 판결 금지·모순 조사 우선"
+              },
+              "project_type": "objective",
+              "result_speech": {
+                "대성공": "민형사법과 재판 절차의 정비·공포·교습·시행을 마쳤습니다.",
+                "대실패": "민형사법과 재판 절차의 정비·시행에 남은 부분을 보완하겠습니다.",
+                "성공": "민형사법과 재판 절차의 정비·공포·교습·시행을 마쳤습니다.",
+                "실패": "민형사법과 재판 절차의 정비·시행에 남은 부분을 보완하겠습니다.",
+                "초성공": "민형사법과 재판 절차의 정비·공포·교습·시행을 마쳤습니다.",
+                "초실패": "민형사법과 재판 절차의 정비·시행에 남은 부분을 보완하겠습니다."
+              }
+            },
+            "proposer_id": "person-06-justice-minister-7",
+            "relative_forecast": {
+              "advantage": 0.06915325621784763,
+              "distribution_kind": "nonopposed",
+              "opponent": null,
+              "ours": {
+                "advantage": 0.9619476173377381,
+                "base": 422.08517427901654,
+                "budget": 0.0,
+                "development_log2": 0.024347617337737937,
+                "expert": 3.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "민심"
+                  ],
+                  "initial_national_scores": {
+                    "민심": 360.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "민심": 360.0,
+                    "행정": 390.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "민심": 403.3342247571337,
+                  "행정": 441.70785272046726
+                },
+                "political": 1.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.11728142770544636,
+                "대실패": 0.18271857229455374,
+                "성공": 0.3999999999999999,
+                "실패": 0.3,
+                "초성공": 0,
+                "초실패": 0
+              },
+              "requirement": 1.3862943611198906,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": 0.9619476173377381,
+              "base": 422.08517427901654,
+              "budget": 0.0,
+              "development_log2": 0.024347617337737937,
+              "expert": 3.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "행정",
+                  "민심"
+                ],
+                "initial_national_scores": {
+                  "민심": 360.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "민심": 360.0,
+                  "행정": 390.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 8,
+                "node_id": null,
+                "quarter": 0
+              },
+              "national_scores": {
+                "민심": 403.3342247571337,
+                "행정": 441.70785272046726
+              },
+              "political": 1.0,
+              "royal": 0.0
+            },
+            "requested_royal": true,
+            "requirement": {
+              "difficulty": "어려움",
+              "reason": "전국 민형사 법령과 재판 권한·절차를 정비하고 여러 기관·지방의 적용 관행과 권리 변동을 조정해야 한다."
+            },
+            "requirement_value": 1.3862943611198906,
+            "response": {
+              "action": "현행 법령·선례를 대조하고 민형사 사건 구분·접수·관할·증거·구금·신문·판결 이유·불복·집행을 공동 심의한다. 첫 두 분기에 초안과 지방 의견 수정을 하고 개별 조문 심의·공포·관원 교습·시행을 잇는다. 사례별 적용·왕래·문서·증인 부담을 대조 평가하고 주민 의견에 회답한다.",
+              "burden": "전국 법령·선례 대조, 공동 심의, 지방 의견 수렴·회답, 공포·교습·시행에 필요한 인력과 필사·이동 비용을 부담한다.",
+              "observable_result": "민형사법과 재판 절차의 정비·공포·교습·시행 체계를 갖춘다."
+            },
+            "reward_kind": "유료즉시",
+            "speech": "전하, 법무부가 현행법과 선례를 대조하고 평리원·중추원·민선원이 처음부터 수정에 참여하겠습니다. 구금과 신문·증거·불복·집행의 기준을 세우고 개별 조문을 심의하여 알린 뒤 관원에게 가르쳐 시행하겠습니다. 새 형벌의 소급 적용을 금하고 기존 계약과 판결의 처리 기준을 밝히겠습니다.",
+            "task_reward": {
+              "difficulty": "어려움",
+              "multiplier": "1",
+              "version": 3
+            },
+            "title": "현행법 대조와 재판 절차 정비를 통한 민형사법체계 확립",
+            "total_terms_version": 1,
+            "workload_duration": {
+              "converted": {
+                "base": 6,
+                "max": 8,
+                "min": 4
+              },
+              "current_base": "422.0851742790166251165144052692397396704",
+              "fixed_quarter": 29,
+              "original": {
+                "base": 6,
+                "max": 8,
+                "min": 4
+              },
+              "phase": "preview",
+              "ratio": "0.9832651277708184129198839695171034270458",
+              "reference": "415.0216328176254394850651519783996473193",
+              "version": "era-workload-v1"
+            },
+            "workload_reference": {
+              "base": "415.0216328176254394850651519783996473193",
+              "fields": {
+                "민심": {
+                  "growth_multiplier": "4.278301886792452830188679245283018867924",
+                  "initial": "360",
+                  "trend_field": "민심",
+                  "value": "400.0089229242418211005073734710806295382"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "390",
+                  "trend_field": "행정",
+                  "value": "430.5977837880111917555062014003335916865"
+                }
+              },
+              "node_id": null,
+              "quarter": 29,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              107,
+              111,
+              118
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "법제·사법정책 역량": 0,
+              "주민협의 역량": 2,
+              "통계·정책평가 역량": 1
+            },
+            "rule": "start-capacities",
+            "source_field_id": 107,
+            "total": 3
+          }
+        },
+        "dialogue_validation_version": 1,
+        "difficulty": "어려움",
+        "disclosure_hash": "e36821ea8aa84bf53d77b2422784038c345a9d34c89edb1996f1bb765e1f9f97",
+        "effect_selection_version": 1,
+        "field_ids": [
+          107,
+          113,
+          102
+        ],
+        "free_action": true,
+        "free_action_origin": {
+          "opponent": null,
+          "type": "policy_competition"
+        },
+        "free_action_version": 2,
+        "id": "civil-criminal-law-system-discussion",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "quarter": 29,
+        "relative_baseline_power": {
+          "advantage": -0.35985238266226205,
+          "base": 422.08517427901654,
+          "budget": 0.0,
+          "development_log2": 0.024347617337737937,
+          "expert": 0.0,
+          "initial_anchor": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "initial_national_scores": {
+              "민심": 360.0,
+              "행정": 390.0
+            },
+            "initial_scores": {
+              "민심": 360.0,
+              "행정": 390.0
+            },
+            "log2_relative": 0.0,
+            "national_bonus": 8,
+            "node_id": null,
+            "quarter": 0
+          },
+          "national_scores": {
+            "민심": 403.3342247571337,
+            "행정": 441.70785272046726
+          },
+          "political": 1.0,
+          "royal": 0.0
+        },
+        "relative_node_id": null,
+        "relative_rule": {
+          "anchor_quarter": 0,
+          "calibration": {
+            "held_out": false,
+            "historical_cases": 63,
+            "success_mae_pp": 2.77581,
+            "success_max_error_pp": 5.20336
+          },
+          "coefficients": {
+            "agreed_start_royal": 0.2,
+            "budget": 0.553,
+            "completion_expert": 0.2,
+            "expert": 0.4406,
+            "initial_national": 0.5638,
+            "nonopposed_intercept": 0.4935,
+            "opposed_contrast": 0.6958,
+            "opposed_difficulty": 0.7268,
+            "opposed_tie": 0.20067069546215124,
+            "relative_development": 1.0,
+            "roleplay": 0.5077,
+            "royal": 0.4345,
+            "support": 0.474
+          },
+          "completion_conditions": false,
+          "difficulty": {
+            "극한": {
+              "completion": 2.1972245773362196,
+              "nonopposed": 2.9444389791664403,
+              "opposed": 1.4,
+              "reward": "1.75"
+            },
+            "다소어려움": {
+              "completion": 0.4054651081081644,
+              "nonopposed": 0.8472978603872037,
+              "opposed": 0.35,
+              "reward": "1.15"
+            },
+            "매우쉬움": {
+              "completion": -0.8472978603872037,
+              "nonopposed": -1.3862943611198906,
+              "opposed": -0.7,
+              "reward": "0.60"
+            },
+            "매우어려움": {
+              "completion": 1.3862943611198906,
+              "nonopposed": 2.1972245773362196,
+              "opposed": 1.05,
+              "reward": "1.50"
+            },
+            "보통": {
+              "completion": 0,
+              "nonopposed": 0.4054651081081644,
+              "opposed": 0,
+              "reward": "1.00"
+            },
+            "쉬움": {
+              "completion": -0.4054651081081644,
+              "nonopposed": -0.4054651081081644,
+              "opposed": -0.35,
+              "reward": "0.80"
+            },
+            "어려움": {
+              "completion": 0.8472978603872037,
+              "nonopposed": 1.3862943611198906,
+              "opposed": 0.7,
+              "reward": "1.30"
+            }
+          },
+          "draw_sides": 9007199254740992,
+          "national_floor": 1,
+          "national_reference": 7,
+          "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+          "support_knee": 5,
+          "support_reference": 3,
+          "version": "integrated-v2"
+        },
+        "reporter_id": "person-06-justice-minister-7",
+        "result_speech": {
+          "대성공": "정한 법체계 정비의 시행 범위와 담당을 갖추었습니다.",
+          "대실패": "법체계 정비의 착수 준비가 충분하지 못했습니다.",
+          "성공": "정한 법체계 정비의 시행 범위와 담당을 갖추었습니다.",
+          "실패": "법체계 정비의 착수 준비가 충분하지 못했습니다.",
+          "초성공": "정한 법체계 정비의 시행 범위와 담당을 갖추었습니다.",
+          "초실패": "법체계 정비의 착수 준비가 충분하지 못했습니다."
+        },
+        "royal_outcome_rule": {
+          "failure_by_grade": {
+            "대실패": "-0.4",
+            "실패": "-0.2",
+            "초실패": "-0.6"
+          },
+          "growth": "기본 성장0·활성 성장 보정 종료·미정산 누적분 중단·현재 점수 유지",
+          "legacy": "기공개 사건은 저장 판정 기준과 기존 왕권 증감률 보존",
+          "mode": "percent",
+          "scope": "직접 선택 최초 판정·장기 착수 포함·비대항 실패 포함·완료/자동처리 제외",
+          "score_use": "요청형 왕권보정 전용·신규 국정 입력/성장 보상 금지",
+          "success_by_grade": {
+            "대성공": "0.4",
+            "성공": "0.2",
+            "초성공": "0.6"
+          },
+          "version": 3
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "이번 역할극에서 합의한 현행법 대조 우선·공동 심의·임시 형신 제한 방침",
+          "fact_status": "심의·집행 계획의 합의이며 새 법의 완성이나 시행은 아직 아니다.",
+          "problem": "민사·형사의 적용 근거와 재판 절차를 정리하고 전국 관청의 시행 체계를 갖춘다.",
+          "stakeholders": [
+            {
+              "action": "대표 집행자로 지정되어 공동 심의안을 마련했다.",
+              "actor": "이진아 법무대신",
+              "demand": "법무부가 법령 대조와 기초 문안을 담당한다.",
+              "interest": "법제 심사와 예측 가능한 법 집행"
+            },
+            {
+              "action": "독립된 사전 심사와 자백 외 증거 대조를 조건으로 문안 정리에 참여한다.",
+              "actor": "강혜원 평리원장",
+              "demand": "형신 원칙 중지 의견을 남기되 국왕의 임시 제한 방침에 따른다.",
+              "interest": "개별 사건 판단의 독립성과 소명·이의권"
+            },
+            {
+              "action": "공동 심의와 수정안 제출에 참여한다.",
+              "actor": "유정연 중추원 의장",
+              "demand": "첫 분기 대조·초안과 다음 분기 지방 의견 수렴·수정",
+              "interest": "초안 단계의 실질적 수정 참여"
+            },
+            {
+              "action": "지방 의견 수렴과 부담 조정에 참여한다.",
+              "actor": "배상희 민선원 연합의장",
+              "demand": "지역 의견의 반영 여부 회답과 기존 계약 처리 기준",
+              "interest": "지방 대표 발언권과 왕래·문서·증인 부담 완화"
+            }
+          ],
+          "stakes": "독립 심리·소명·불복과 집행의 일관성"
+        },
+        "situation_hash": "dd440afe8bf22bf4482dd6b44d6f4649ca06607ee86da09463e4387e2832fb7c",
+        "slot_id": "q29-special-civil-criminal-law-system-discussion",
+        "speech": "전하, 민사와 형사의 법체계를 정비하자는 논의를 올립니다. 재산·계약·가족 사이의 다툼을 다루는 법과 죄를 묻고 형벌을 정하는 법을 어디까지 나눌지, 어느 관청이 심리하고 무엇을 증거로 삼을지부터 살펴야 합니다. 기존 법과 선례·향촌 관행을 무엇으로 바꾸고 무엇을 남길지도 정하지 않은 채 새 법의 이름부터 세워서는 안 됩니다. 관료와 백성에게 같은 근거를 알리고, 불복과 집행의 길을 어떻게 둘지 함께 논하되, 새 기준을 지난 일에 거슬러 죄를 묻는 데 쓰는 일에는 저는 이의를 제기하겠습니다. 우선 어느 범위를 손볼지 하교하여 주십시오.",
+        "stakeholder_review": [
+          {
+            "action": "대표 집행자로 지정되어 공동 심의안을 마련했다.",
+            "actor": "이진아 법무대신",
+            "demand": "법무부가 법령 대조와 기초 문안을 담당한다.",
+            "interest": "법제 심사와 예측 가능한 법 집행"
+          },
+          {
+            "action": "독립된 사전 심사와 자백 외 증거 대조를 조건으로 문안 정리에 참여한다.",
+            "actor": "강혜원 평리원장",
+            "demand": "형신 원칙 중지 의견을 남기되 국왕의 임시 제한 방침에 따른다.",
+            "interest": "개별 사건 판단의 독립성과 소명·이의권"
+          },
+          {
+            "action": "공동 심의와 수정안 제출에 참여한다.",
+            "actor": "유정연 중추원 의장",
+            "demand": "첫 분기 대조·초안과 다음 분기 지방 의견 수렴·수정",
+            "interest": "초안 단계의 실질적 수정 참여"
+          },
+          {
+            "action": "지방 의견 수렴과 부담 조정에 참여한다.",
+            "actor": "배상희 민선원 연합의장",
+            "demand": "지역 의견의 반영 여부 회답과 기존 계약 처리 기준",
+            "interest": "지방 대표 발언권과 왕래·문서·증인 부담 완화"
+          }
+        ],
+        "status": "published",
+        "title": "자유행동 · 민형사법체계 정비 논의",
+        "type": "policy_competition",
+        "type_reason": "사용자가 요청한 법체계 정비의 논의 단계다. 특정 세력이 실행을 막는 행동은 제시되지 않았으므로 정책경쟁형으로 공개한다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "ceiling",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "reason": "판정 전 입력 오류 정정: 성공계열 choice 착수와 합의된 전국 아홉 지역 성장 총량 균등 배분 복원. 난이도·역량·확률·비용·기간·주사위 불변."
+    }
+  ]
+}
