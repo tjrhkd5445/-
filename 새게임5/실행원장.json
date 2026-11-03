@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 864,
+  "revision": 865,
   "quarter_index": 26,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -2536,7 +2536,7 @@
       "field_id": 120,
       "field_name": "육군작전",
       "sign": "positive",
-      "name": "육군 표준교리 착수 실무 경험",
+      "name": "육군 교리 시험·훈련 경험",
       "kind": "field_experience",
       "category": "experience",
       "category_basis": null,
@@ -25949,6 +25949,11 @@
       "id": "russian-contract-report-scope",
       "quarter": 26,
       "revision": 864
+    },
+    {
+      "id": "rename-army-doctrine-experience",
+      "quarter": 26,
+      "revision": 865
     }
   ],
   "settlements": [],
@@ -27042,7 +27047,7 @@
         },
         {
           "label": "등록 보정치",
-          "name": "육군 표준교리 착수 실무 경험",
+          "name": "육군 교리 시험·훈련 경험",
           "modifier": 1,
           "field_id": 120,
           "field_name": "육군작전",
@@ -47374,6 +47379,17 @@
       "cash_after": "-5.43126503008053521697916088388300616569",
       "change": "총비용6·성장 총량9등분·준공 시설 전체+1 예약",
       "preserved": "확정 착수 주사위·성공 등급·완료 역량 스냅샷·난이도·기간54·만기74"
+    },
+    {
+      "quarter": 26,
+      "result_id": "q26-russia-army-doctrine",
+      "kind": "modifier_display_name",
+      "before": "육군 표준교리 착수 실무 경험",
+      "after": "육군 교리 시험·훈련 경험",
+      "field_id": 120,
+      "modifier": 1,
+      "authorization": "사용자가 정책 성격의 이름을 지적하고 보정치 명칭 또는 분야 수정 요청",
+      "reason": "육군작전 귀속에 맞게 실제 교리 시험·훈련 경험으로 명칭 구체화. 기존 주사위·등급·효과·완료 역량 스냅샷 유지"
     }
   ],
   "project_rule_exceptions": [
