@@ -45,6 +45,8 @@ def build(state,slot_id,e):
         if e.dependency('사건반복검수').linkage_required(slot):
             payload['field_linkage_reviews']=[dict(number=n,field_id=fid,field_action=None,problem_resolution=None,direct_effect=None) for n,fid in enumerate(slot['field_ids'],1)]
             context['field_definitions']=[copy.deepcopy(e.dependency('인물분야').FIELDS[fid]) for fid in slot['field_ids']]
+        if slot.get('difficulty_review_version')==1:
+            payload['challenge_review']={k:None for k in e.dependency('사건반복검수').CHALLENGE_KEYS}
         return {'draft_version':VERSION,'command':'review-event-concept','context':dict(context,generation_context=view),
                 'payload':payload,'missing':missing(payload)}
     if stage=='awaiting_situation':
@@ -102,6 +104,11 @@ def build(state,slot_id,e):
                 payload['opponent']['requirement']={key:None for key in ('difficulty','reason')}
             for choice in payload['choices']:
                 choice['requirement']={key:None for key in ('difficulty','reason')}
+        if slot.get('difficulty_review_version')==1:
+            context['challenge_review']=copy.deepcopy(slot['concept_review'].get('challenge_review'))
+            context['difficulty_notice']='실제 장애와 필요한 변화로 판정. 인접 단계와 비교하고 자국 역량·국정·왕권 제외. 장기는 project_spec에도 완료 difficulty_review 필요. 상대 요구 수준도 개별 검토.'
+            for owner in payload['choices']+([payload['opponent']] if payload.get('opponent') else []):
+                owner['difficulty_review']=e.dependency('사건반복검수').difficulty_review_template(owner.get('requirement'))
         for choice in payload['choices']:
             if choice['effect_review']['primary']=='population_inflow':
                 choice['population_settlement']={'node_ids':[slot['node_id']] if slot['kind']=='regional' else list(state['countries']['조선']['nodes'])}

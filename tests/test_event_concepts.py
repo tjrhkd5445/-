@@ -16,7 +16,8 @@ class EventConcepts(unittest.TestCase):
         v=self.m.context(state or self.s)
         return {'slot_id':slot_id or self.sid,'reference_hash':v['reference_hash'],'comparison_hash':v['comparison_hash'],
                 'concept':{'actor':'고용주','issue':'품삯 계산 범위','obstruction':'품삯 정산 보류','resolution':'양측 작업량과 지급 약정 대조'},
-                'repeated_ids':[],'distinct_reason':'교습 시간·납기 협의와 구별되는 품삯 산정 다툼'}
+                'repeated_ids':[],'distinct_reason':'교습 시간·납기 협의와 구별되는 품삯 산정 다툼',
+                'challenge_review':{k:'구조 검증용 '+k for k in self.m.CHALLENGE_KEYS}}
     def test_context_reads_full_reference_without_mutation(self):
         before=copy.deepcopy(self.s);view=self.m.context(self.s)
         self.assertIn('소재·행동 참고표',view['reference']);self.assertIn('협상·교환·공동 수행',view['reference'])
@@ -73,3 +74,36 @@ class EventConcepts(unittest.TestCase):
         self.m.validate_final_linkage({'choices':[]},legacy,self.api)
         foreign=dict(slot,diplomacy_selection={'country':'영국'})
         self.assertFalse(self.m.linkage_required(foreign))
+
+    def test_difficulty_review_blocks_missing_stale_and_self_strength(self):
+        from generation_concept_fixture import final_linkage
+        slot=dict(difficulty_review_version=1,concept_review={'challenge_review':{k:'검토 '+k for k in self.m.CHALLENGE_KEYS}})
+        req=dict(difficulty='쉬움',reason='기존 단일 창구의 간단한 전달')
+        choice=dict(number=1,mode='immediate',requirement=req,response={'action':'본인에게 통지를 전달한다'})
+        event=dict(situation_hash='fixed-situation',choices=[choice])
+        with self.assertRaisesRegex(ValueError,'검토 누락'):self.m.validate_difficulty(event,slot,self.api)
+        final_linkage(event,slot,e);self.m.validate_difficulty(event,slot,self.api)
+        for key,value in [('self_strength_excluded',False),('adjacent_comparison',''),('action_text','다른 행동'),('situation_hash','다른 상황'),('requirement',dict(difficulty='보통',reason='변경'))]:
+            altered=copy.deepcopy(event);altered['choices'][0]['difficulty_review'][key]=value
+            with self.assertRaises(ValueError):self.m.validate_difficulty(altered,slot,self.api)
+        self.m.validate_difficulty({'choices':[]},{},self.api)
+        with self.assertRaisesRegex(ValueError,'편중'):self.m.validate_challenge({},self.api)
+
+    def test_difficulty_completion_and_opponent_require_separate_reviews(self):
+        from generation_concept_fixture import final_linkage
+        slot=dict(difficulty_review_version=1,concept_review={'challenge_review':{k:'검토 '+k for k in self.m.CHALLENGE_KEYS}})
+        req=dict(difficulty='다소어려움',reason='권한 범위 조정')
+        event=dict(difficulty='다소어려움',situation_hash='fixed',choices=[dict(number=1,mode='project',requirement=req,response={'action':'권한을 조정한다'},project_spec=dict(completion_level='어려움',completion_reason='여러 관청의 시행 정착'))],opponent=dict(requirement=req,action='승인을 보류한다'))
+        final_linkage(event,slot,e);self.m.validate_difficulty(event,slot,self.api)
+        for owner in (event['choices'][0]['project_spec'],event['opponent']):
+            review=owner.pop('difficulty_review')
+            with self.assertRaisesRegex(ValueError,'검토 누락'):self.m.validate_difficulty(event,slot,self.api)
+            owner['difficulty_review']=review
+
+    def test_difficulty_observation_deduplicates_and_retains_known_only(self):
+        rows=[dict(quarter=10,slot_id='one',difficulty_summary=[dict(number=1,difficulty='보통')]),dict(quarter=10,slot_id='unknown')]
+        state=dict(quarter_index=10,events={'published':dict(quarter=10,slot_id='one',choices=[dict(number=1,requirement=dict(difficulty='쉬움'))])})
+        before=copy.deepcopy(state)
+        view=self.m.difficulty_observation(state,rows)
+        self.assertEqual(view['choice_counts'],{'쉬움':1});self.assertEqual(view['known_choices'],1)
+        self.assertEqual(state,before)
