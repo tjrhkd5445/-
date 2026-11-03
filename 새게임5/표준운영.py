@@ -392,6 +392,7 @@ def begin_quarter(state):
             update_economy(s, net)
             s['finance_reference']={'gross':gross,'public_facility_income':facility_income,'customs_income':customs_income,'upkeep':cost,'net':net,'reference':str(year)+'Q2'}
             s['settlements'].append({'id':key,'quarter':q,'kind':'finance','gross':gross,'public_facility_income':facility_income,'facility_settlement':facility,'customs_income':customs_income,'customs_settlement':expanded.get('customs_quarters',[]),'upkeep':cost,'before':before,'after':after})
+        dependency('대학설립').settle(s,SimpleNamespace(**globals()))
         s.pop('report_result_ids',None)
         s['phase']='open';s['started']=True;s['royal_used']=False
         dependency('육군훈련').begin(s,SimpleNamespace(**globals()))
@@ -654,6 +655,7 @@ def validate_choice(s,c,event):
     dependency('군사자산').validate(s,c,SimpleNamespace(**globals()))
     dependency('육군훈련').validate(s,c,SimpleNamespace(**globals()))
     dependency('군역시범').validate_choice(s,c)
+    dependency('대학설립').validate(s,c,SimpleNamespace(**globals()))
     p=person(s,c['proposer_id'])
     require(text(c.get('policy_id')),'정책/시설 고유ID 누락')
     comp=c['component_spec']
@@ -1158,6 +1160,8 @@ def change_direct(s,e,changes,deferred):
 
 
 def apply_growth(s,choice,result_grade,key,changes,deferred):
+    if choice.get('project_spec',{}).get('university'):
+        return dependency('대학설립').growth(s,choice,result_grade,key,changes,deferred,SimpleNamespace(**globals()))
     targets=dependency('성장보상배분').targets(s,choice)
     growth_grade,growth_sign=dependency('효과선정').completion_growth(choice,result_grade)
     applicable=targets if growth_sign else []
@@ -1275,8 +1279,11 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
         project_auth=s.get('original_project_overdrafts',{}).get(event_id)
         allowed_project_cost=max((project_terms(original,g)[0] for g in GRADES if original['execution_by_grade'][g]=='choice'),default=Decimal(0)) if original['mode']=='project' else Decimal(0)
         allow_project_deficit=bool(project_auth and project_auth.get('choice')==choice_number and text(project_auth.get('player_text')) and original['mode']=='project' and extra_budget==0 and allowed_project_cost<=num(project_auth['cost_limit']))
-        allow_original_deficit=allow_project_deficit
-        if allow_project_deficit:
+        deferred_payment=dependency('대학설립').payment(s,original,SimpleNamespace(**globals()))
+        allow_original_deficit=allow_project_deficit or bool(deferred_payment)
+        if deferred_payment:
+            require(extra_budget==0,'후불 승인은 사업비에만 적용·추가예산 제외')
+        elif allow_project_deficit:
             require(not any(e['kind']=='cash' and num(e['delta'])<0 for effects in original['effects_by_grade'].values() for e in effects),'승인 사업비 외 현금 손실 별도 승인 필요')
         elif allow_opponent_deficit:
             own_cost=max(project_terms(original,g)[0] for g in GRADES) if original['mode']=='project' else num(original['cash_cost'])*participants(original)
@@ -1341,7 +1348,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             deferred.append({'kind':'사업집행','reason':'공개한 미착수/미집행 조건'})
         elif actual['mode']=='project':
             cost,duration=project_terms(actual,outcome)
-            s['cash']=num(s['cash'])-cost
+            s['cash']=num(s['cash'])-(0 if deferred_payment and execution=='choice' else cost)
             require(cost==0 or num(s['cash'])>=0 or (allow_opponent_deficit and execution=='winner') or (allow_project_deficit and execution=='choice' and cost<=num(project_auth['cost_limit'])),'장기 착수비 부족')
             for e in actual['effects_by_grade'][outcome]:change_direct(s,e,changes,deferred)
             spec=actual['project_spec']
@@ -1355,13 +1362,14 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
             if event.get('relative_rule'):
                 s['projects'][ident]['relative_rule']=copy.deepcopy(event['relative_rule'])
                 s['projects'][ident]['completion_bonus']=freeze_start_capacities(event['baseline_bonus'] if execution=='winner' else current_bonus)
+            dependency('대학설립').start(s,s['projects'][ident],deferred_payment,changes,SimpleNamespace(**globals()))
             dependency('군사자산').reserve(s,s['projects'][ident],SimpleNamespace(**globals()))
             dependency('육군훈련').reserve(s,s['projects'][ident],SimpleNamespace(**globals()))
             dependency('군역시범').start(s,s['projects'][ident])
             if spec.get('facility_capacity'):
                 item=copy.deepcopy(spec['facility_capacity']);item['id']=ident+':facility-capacity'
                 s.setdefault('facility_modifier_reservations',[]).append({'project_id':ident,'status':'pending','modifier':item})
-            changes.append({'label':'장기 착수','project_id':ident,'paid':cost,'duration':duration,'due':s['quarter_index']+duration})
+            changes.append({'label':'장기 착수','project_id':ident,'paid':s['projects'][ident]['paid'],'duration':duration,'due':s['quarter_index']+duration})
         else:
             cost=num(actual['cash_cost'])*participants(actual);s['cash']=num(s['cash'])-cost
             for e in actual['effects_by_grade'][outcome]:change_direct(s,e,changes,deferred)

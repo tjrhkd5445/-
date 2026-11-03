@@ -182,6 +182,7 @@ def changes_text(record):
         elif c['label']=='군사 자산 인수':line='군사 자산 '+c['name']+' '+str(c['amount'])+' 인수 · 계획량 ×'+str(c['multiplier'])+' · 연간 유지비 '+g.format_score(c['annual_upkeep'])+' · '+('운용 가능' if c['service_ready'] else '운용 인력·여건 확보 대기')
         elif c['label']=='장기 착수':line='장기 착수 · 현금 '+g.format_score(c['paid'])+' · '+str(c['duration'])+'분기'
         elif c['label']=='시설 보정치 등록':line='시설 보정치 '+c['name']+' · '+c['field_name']+' '+f'{c["modifier"]:+d}'
+        elif c['label']=='대학 사업비 후불 예약':line='사업비 '+f'{float(c["amount"]):.2f}'+' · '+quarter_label(c['due'])+' 세입 정산 후 일괄 지급 예정'
         elif c['label']=='완료 제도 보정치 등록':line='제도 보정치 '+c['name']+' · '+c['field_name']+' '+f'{c["modifier"]:+d}'
         elif c['label']=='착수 지연·재판정 없음':line=quarter_label(c['due'])+' 자동 착수 예정 · 성장률 보상 없음'
         elif c['label']=='준공 지연·성장률 없음':line='성장률 보상 없음 · '+quarter_label(c['due'])+' 자동 완공 예정'
@@ -210,6 +211,7 @@ def compact_effects(s,c):
     pact=c.get('cooperation_frozen',{})
     if pact.get('conditional_commitment'):
         return esc(c['expected_effect'])+'<br>**보장 조건:** '+esc(pact['record']['terms'])+'<br>**실패계열:** 조약·조건부 지원 의무 미성립·현금 지출 없음·자동 비밀 누설 없음.'
+    if c.get('project_spec',{}).get('university'):return c['expected_effect']
     if c.get('project_spec',{}).get('service_reform'):return c['expected_effect']
     if c.get('population_reward'):
         reward=c['population_reward']

@@ -97,6 +97,9 @@ def validate_choice(choice,event):
         require(bool(choice.get('project_spec',{}).get('military_asset') or choice.get('army_action')),'군사 자산 사업 명세 필요')
         present.add('military_asset')
     require(not choice.get('project_spec',{}).get('military_asset') or kinds=={'military_asset'},'군사 자산은 독립 효과로 선정 필요')
+    if choice.get('project_spec',{}).get('university'):
+        require(kinds=={'facility'} and not choice['growth_targets'] and not effects,'대학 공통 기반의 독립 보상 금지')
+        return  # 학부별 시설·성장 경로는 대학설립.validate에서 개별 검수
     if 'facility' in kinds:
         spec=choice.get('project_spec',{});item=spec.get('facility_capacity',{})
         require(choice['mode']=='project' and spec.get('project_type')=='construction','시설은 장기 구축형 필요')
