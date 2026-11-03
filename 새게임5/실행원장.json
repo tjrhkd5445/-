@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 823,
+  "revision": 829,
   "quarter_index": 26,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -22,7 +22,7 @@
             "기술": "32.93154197973906861538037109375000",
             "보건": "21.272180661511475000"
           },
-          "population": 253496
+          "population": 253702
         },
         "joseon-node-02": {
           "id": "joseon-node-02",
@@ -39,7 +39,7 @@
             "기술": "21.230403012020",
             "보건": "10.6152015060100"
           },
-          "population": 1665542
+          "population": 1665748
         },
         "joseon-node-03": {
           "id": "joseon-node-03",
@@ -56,7 +56,7 @@
             "기술": "13.9352833512201907668540000",
             "보건": "10.6152015060100"
           },
-          "population": 2144844
+          "population": 2145050
         },
         "joseon-node-04": {
           "id": "joseon-node-04",
@@ -73,7 +73,7 @@
             "기술": "16.578615046366406214023437500",
             "보건": "11.4591369283600350540960511474609375000"
           },
-          "population": 2778050
+          "population": 2778256
         },
         "joseon-node-05": {
           "id": "joseon-node-05",
@@ -90,7 +90,7 @@
             "기술": "21.230403012020",
             "보건": "10.6152015060100"
           },
-          "population": 3811927
+          "population": 3812133
         },
         "joseon-node-06": {
           "id": "joseon-node-06",
@@ -107,7 +107,7 @@
             "기술": "15.92280225901500",
             "보건": "10.6152015060100"
           },
-          "population": 800069
+          "population": 800275
         },
         "joseon-node-07": {
           "id": "joseon-node-07",
@@ -124,7 +124,7 @@
             "기술": "15.92280225901500",
             "보건": "10.6152015060100"
           },
-          "population": 1392623
+          "population": 1392829
         },
         "joseon-node-08": {
           "id": "joseon-node-08",
@@ -141,7 +141,7 @@
             "기술": "21.230403012020",
             "보건": "10.6152015060100"
           },
-          "population": 2161142
+          "population": 2161348
         },
         "joseon-node-09": {
           "id": "joseon-node-09",
@@ -158,7 +158,7 @@
             "기술": "16.4448984832047045937500",
             "보건": "10.6152015060100"
           },
-          "population": 1752118
+          "population": 1752332
         }
       },
       "central": {
@@ -166,7 +166,7 @@
         "해군": "127.382418072120",
         "외교": "177.72765787733875000000000000",
         "공군": "0",
-        "왕권": "270.2543880500135926255789752492951708219"
+        "왕권": "272.9655887190717465872337475475233079530"
       }
     },
     "일본": {
@@ -1298,7 +1298,7 @@
       }
     }
   },
-  "cash": "11.01032188850902516673581079323601069625",
+  "cash": "10.01032188850902516673581079323601069625",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -4563,6 +4563,38 @@
       "annual_pp": "0.632500",
       "start": 27,
       "end": 67,
+      "country": "조선"
+    },
+    {
+      "source_id": "q26-slot-2-event-1",
+      "node_id": "joseon-node-04",
+      "field": "산업",
+      "scope": "node",
+      "annual_pp": "2.220000",
+      "start": 27,
+      "end": 67,
+      "growth_distribution": {
+        "version": 1,
+        "method": "equal",
+        "count": 1,
+        "total_annual_pp": "2.220000"
+      },
+      "country": "조선"
+    },
+    {
+      "source_id": "q26-slot-3-event-3",
+      "node_id": "joseon-node-05",
+      "field": "보건",
+      "scope": "node",
+      "annual_pp": "2.1300",
+      "start": 27,
+      "end": 67,
+      "growth_distribution": {
+        "version": 1,
+        "method": "equal",
+        "count": 1,
+        "total_annual_pp": "2.1300"
+      },
       "country": "조선"
     }
   ],
@@ -8995,7 +9027,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q26-slot-2-event-1"
+            "policy_id": "q26-slot-2-event-1",
+            "capacity_reviews": [
+              {
+                "field_id": 137,
+                "request_id": "q26-slot-2-event-choice-1-capacity-137",
+                "applies": true,
+                "reason": "이미 가공한 자재의 작업 단계·재사용 가능성을 장인과 확인하여 취소 대가와 생산 재개 방안 마련"
+              },
+              {
+                "field_id": 118,
+                "request_id": "q26-slot-2-event-choice-1-capacity-118",
+                "applies": true,
+                "reason": "주문자·장인이 작업량·대가·재사용 자재의 처리에 합의하도록 중재"
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -9159,11 +9205,11 @@
               "산업": 26.538003765025,
               "상업": 37.902157008877765
             },
-            "expert": 1.0,
+            "expert": 6.0,
             "political": 4.0,
             "royal": 0.0,
             "budget": 0.0,
-            "advantage": 0.8686526800736657,
+            "advantage": 3.071652680073666,
             "development_log2": -0.045947319926334274,
             "initial_anchor": {
               "quarter": 0,
@@ -9187,7 +9233,7 @@
           },
           "relative_forecast": {
             "version": "integrated-v2",
-            "advantage": 0.9566875719655012,
+            "advantage": 3.1596875719655015,
             "distribution_kind": "nonopposed",
             "ours": {
               "base": 31.71510027422531,
@@ -9195,11 +9241,11 @@
                 "산업": 26.538003765025,
                 "상업": 37.902157008877765
               },
-              "expert": 1.0,
+              "expert": 6.0,
               "political": 4.0,
               "royal": 0.0,
               "budget": 0.0,
-              "advantage": 0.8686526800736657,
+              "advantage": 3.071652680073666,
               "development_log2": -0.045947319926334274,
               "initial_anchor": {
                 "quarter": 0,
@@ -9226,12 +9272,13 @@
             "probabilities": {
               "초실패": 0,
               "대실패": 0,
-              "실패": 0.27754188806557256,
-              "성공": 0.4,
-              "대성공": 0.3224581119344274,
-              "초성공": 0
+              "실패": 0.04071125333748271,
+              "성공": 0.39999999999999997,
+              "대성공": 0.39999999999999997,
+              "초성공": 0.15928874666251736
             }
-          }
+          },
+          "player_execution_instructions": "전: 1 공업·기술 주민협의"
         },
         {
           "number": 2,
@@ -10020,7 +10067,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 26,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -10030,10 +10077,12 @@
             "조선 산업": 3,
             "조선 상업": 4,
             "왕권파": 4,
-            "공정거래·소비자보호 역량": 1
+            "공정거래·소비자보호 역량": 1,
+            "공업·기술 역량": 3,
+            "주민협의 역량": 2
           },
           "excluded": [],
-          "total": 12,
+          "total": 17,
           "source_field_id": 143,
           "automatic_modifier_ids": [
             "1838q1-event-2:component"
@@ -10042,6 +10091,8 @@
             "1838q1-event-2:component"
           ],
           "applied_capacity_field_ids": [
+            118,
+            137,
             143
           ]
         },
@@ -10323,7 +10374,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "198239239bb51f226d3c693726636d64c9b85ce0b48181dc8d17d40f2ca3ff74"
+      "disclosure_hash": "85322826e58a5735d08f36b65e956c8445da7bf19dbce74c2f8e44334274c0f9"
     },
     "q26-slot-3-event": {
       "id": "q26-slot-3-event",
@@ -11389,7 +11440,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 26,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -11734,7 +11785,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q26-slot-4-event-1"
+            "policy_id": "q26-slot-4-event-1",
+            "capacity_reviews": [
+              {
+                "field_id": 106,
+                "request_id": "q26-slot-4-event-choice-1-capacity-106",
+                "applies": true,
+                "reason": "국외 귀환·이주 가구에게 거처·생업 약정의 대가·기간·종료 조건과 권리구제 방법을 이해하도록 교육"
+              },
+              {
+                "field_id": 118,
+                "request_id": "q26-slot-4-event-choice-1-capacity-118",
+                "applies": true,
+                "reason": "정착 가구·기존 주민·거래 상대의 의사를 확인하고 첫 거래·생활 관계를 협의"
+              }
+            ]
           },
           "effect_review": {
             "primary": "population_inflow",
@@ -12237,11 +12302,11 @@
               "행정": 430.49410894453945,
               "민심": 396.1620102484206
             },
-            "expert": 1.0,
+            "expert": 5.0,
             "political": 4.0,
             "royal": 0.0,
             "budget": 0.0,
-            "advantage": 1.4865090336962956,
+            "advantage": 3.248909033696296,
             "development_log2": 0.008109033696295675,
             "initial_anchor": {
               "quarter": 0,
@@ -12265,7 +12330,7 @@
           },
           "relative_forecast": {
             "version": "integrated-v2",
-            "advantage": 1.5745439255881313,
+            "advantage": 3.3369439255881312,
             "distribution_kind": "nonopposed",
             "ours": {
               "base": 412.9714416271074,
@@ -12273,11 +12338,11 @@
                 "행정": 430.49410894453945,
                 "민심": 396.1620102484206
               },
-              "expert": 1.0,
+              "expert": 5.0,
               "political": 4.0,
               "royal": 0.0,
               "budget": 0.0,
-              "advantage": 1.4865090336962956,
+              "advantage": 3.248909033696296,
               "development_log2": 0.008109033696295675,
               "initial_anchor": {
                 "quarter": 0,
@@ -12304,12 +12369,13 @@
             "probabilities": {
               "초실패": 0,
               "대실패": 0,
-              "실패": 0.17156958370084174,
-              "성공": 0.4,
-              "대성공": 0.4,
-              "초성공": 0.028430416299158212
+              "실패": 0.03432531361774427,
+              "성공": 0.39999999999999997,
+              "대성공": 0.4000000000000001,
+              "초성공": 0.1656746863822557
             }
-          }
+          },
+          "player_execution_instructions": "중2: 1 교육·인력양성 주민협의"
         },
         {
           "number": 2,
@@ -13781,7 +13847,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 26,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -13791,10 +13857,12 @@
             "조선 행정": 5,
             "조선 민심": 4,
             "왕권파": 4,
-            "공정거래·소비자보호 역량": 1
+            "공정거래·소비자보호 역량": 1,
+            "교육·인력양성 역량": 2,
+            "주민협의 역량": 2
           },
           "excluded": [],
-          "total": 14,
+          "total": 18,
           "source_field_id": 143,
           "automatic_modifier_ids": [
             "1838q1-event-2:component"
@@ -13803,6 +13871,8 @@
             "1838q1-event-2:component"
           ],
           "applied_capacity_field_ids": [
+            106,
+            118,
             143
           ]
         },
@@ -14088,7 +14158,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "8f90a12a1db3d2b85d0f005b01797f048cb4ad99f86a9d06e95a0edfec3cbc94"
+      "disclosure_hash": "e9bf86d90cfe6ad9b89c63469dc00de11f4b1c8171d57e65dcd95abba6d88b06"
     }
   },
   "schedule": [
@@ -20277,6 +20347,36 @@
           "reason": "교습칸 준공·가동과 한성 기술 전수 개선의 직접 수혜 지역과 분야"
         }
       ]
+    },
+    {
+      "opportunity_id": "q26-slot-2-event:immediate",
+      "quarter": 26,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-04",
+          "score": "산업",
+          "reason": "전라 공방의 생산 유지와 산업 개선"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q26-slot-3-event:immediate",
+      "quarter": 26,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-05",
+          "score": "보건",
+          "reason": "경상 장시 식수 위생과 보건 개선"
+        }
+      ]
     }
   ],
   "offered_opportunities": [
@@ -20371,7 +20471,42 @@
       "reason": "경상 장시 식수 위생과 보건 개선"
     }
   ],
-  "selected_opportunities": [],
+  "selected_opportunities": [
+    {
+      "event_id": "q26-slot-2-event",
+      "quarter": 26,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-04",
+          "score": "산업",
+          "reason": "전라 공방의 생산 유지와 산업 개선"
+        }
+      ]
+    },
+    {
+      "event_id": "q26-slot-3-event",
+      "quarter": 26,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-05",
+          "score": "보건",
+          "reason": "경상 장시 식수 위생과 보건 개선"
+        }
+      ]
+    },
+    {
+      "event_id": "q26-slot-4-event",
+      "quarter": 26,
+      "stage": "immediate",
+      "targets": []
+    }
+  ],
   "draws": {
     "1836q1-chungcheong-records:project:completion": {
       "sides": 20,
@@ -20496,6 +20631,18 @@
     "q22-slot-4-event:project:completion:reward": {
       "sides": 4,
       "value": 3
+    },
+    "q26-slot-2-event:relative": {
+      "sides": 9007199254740992,
+      "value": 4242505520303711
+    },
+    "q26-slot-3-event:relative": {
+      "sides": 9007199254740992,
+      "value": 7675062623956845
+    },
+    "q26-slot-4-event:relative": {
+      "sides": 9007199254740992,
+      "value": 2535570558525006
     }
   },
   "transactions": [
@@ -20578,6 +20725,36 @@
       "id": "publish:q26-slot-4-event",
       "quarter": 26,
       "revision": 823
+    },
+    {
+      "id": "player-choice-review:q26-slot-2-event",
+      "quarter": 26,
+      "revision": 824
+    },
+    {
+      "id": "resolve:q26-slot-2-event",
+      "quarter": 26,
+      "revision": 825
+    },
+    {
+      "id": "player-choice-review:q26-slot-3-event",
+      "quarter": 26,
+      "revision": 826
+    },
+    {
+      "id": "resolve:q26-slot-3-event",
+      "quarter": 26,
+      "revision": 827
+    },
+    {
+      "id": "player-choice-review:q26-slot-4-event",
+      "quarter": 26,
+      "revision": 828
+    },
+    {
+      "id": "resolve:q26-slot-4-event",
+      "quarter": 26,
+      "revision": 829
     }
   ],
   "settlements": [],
@@ -20887,6 +21064,471 @@
         "draw": 3606968000887189,
         "sides": 9007199254740992,
         "z": 2.879573517322614,
+        "grade": "성공"
+      }
+    },
+    {
+      "id": "q26-slot-2-event",
+      "kind": "event",
+      "quarter": 26,
+      "reporter_id": "person-34-fair-trade-supervisor-choi-myeonghui-44",
+      "title": "전라도 · 취소된 주문과 남은 생산",
+      "speech": "전하, 정한 방도를 실행하여 당면한 성과를 이루었사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "대성공",
+      "player_die": 4242505520303711,
+      "player_bonus": 17,
+      "player_final": 3.8030147773656817,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 3.8030147773656817,
+      "bonuses": {
+        "parts": {
+          "조선 산업": 3,
+          "조선 상업": 4,
+          "왕권파": 4,
+          "공정거래·소비자보호 역량": 1,
+          "공업·기술 역량": 3,
+          "주민협의 역량": 2
+        },
+        "excluded": [],
+        "total": 17,
+        "source_field_id": 143,
+        "automatic_modifier_ids": [
+          "1838q1-event-2:component"
+        ],
+        "applied_modifier_ids": [
+          "1838q1-event-2:component"
+        ],
+        "applied_capacity_field_ids": [
+          118,
+          137,
+          143
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "11.01032188850902516673581079323601069625",
+      "cash_after": "11.01032188850902516673581079323601069625",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 전라도 산업 연성장 보정",
+          "annual_pp": "2.220000",
+          "start": 27,
+          "end": 67,
+          "reward_die": null,
+          "growth_pool": {
+            "id": "q26-slot-2-event-1",
+            "field": "산업",
+            "total": "2.220000",
+            "count": 1,
+            "nodes": [
+              "전라도"
+            ]
+          }
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "270.2543880500135926255789752492951708219",
+          "after": "271.3354056022136469960812911502923515052"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 3.1596875719655015,
+        "distribution_kind": "nonopposed",
+        "ours": {
+          "base": 31.71510027422531,
+          "national_scores": {
+            "산업": 26.538003765025,
+            "상업": 37.902157008877765
+          },
+          "expert": 6.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 3.071652680073666,
+          "development_log2": -0.045947319926334274,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-04",
+            "fields": [
+              "산업",
+              "상업"
+            ],
+            "initial_scores": {
+              "산업": 25.0,
+              "상업": 35.0
+            },
+            "initial_national_scores": {
+              "산업": 210.0,
+              "상업": 350.0
+            },
+            "national_bonus": 7,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": null,
+        "requirement": 0.4054651081081644,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0,
+          "실패": 0.04071125333748271,
+          "성공": 0.39999999999999997,
+          "대성공": 0.39999999999999997,
+          "초성공": 0.15928874666251736
+        },
+        "draw": 4242505520303711,
+        "sides": 9007199254740992,
+        "z": 3.8030147773656817,
+        "grade": "대성공"
+      }
+    },
+    {
+      "id": "q26-slot-3-event",
+      "kind": "event",
+      "quarter": 26,
+      "reporter_id": "person-36-local-administration-inspector-ryu-jeongmin-37",
+      "title": "경상도 · 장시 식수와 세척수의 혼용 방지",
+      "speech": "전하, 정한 방도를 실행하여 당면한 성과를 이루었사옵니다.",
+      "choice": 3,
+      "adopted": 3,
+      "grade": "대성공",
+      "player_die": 7675062623956845,
+      "player_bonus": 12,
+      "player_final": 7.21662807120711,
+      "adjustment": 0,
+      "judgment_mode": "baseline_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": 1,
+        "die": null,
+        "bonus": 10,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": null,
+          "bonus": 10,
+          "final": null
+        }
+      ],
+      "opponent_name": "류정민",
+      "margin": 7.21662807120711,
+      "bonuses": {
+        "parts": {
+          "조선 보건": 1,
+          "조선 교통·통신": 4,
+          "왕권파": 4,
+          "교통·물류 역량": 3
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": 115,
+        "automatic_modifier_ids": [
+          "1838q3-event-2:component",
+          "joseon1836-modifier-05",
+          "national-road-network-improvement:project:facility-capacity"
+        ],
+        "applied_modifier_ids": [
+          "1838q3-event-2:component",
+          "joseon1836-modifier-05",
+          "national-road-network-improvement:project:facility-capacity"
+        ],
+        "applied_capacity_field_ids": [
+          115
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 보건": 1,
+          "조선 행정": 5,
+          "왕권파": 4,
+          "지방감찰 역량": 0
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": 136,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          136
+        ]
+      },
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "11.01032188850902516673581079323601069625",
+      "cash_after": "10.01032188850902516673581079323601069625",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 경상도 보건 연성장 보정",
+          "annual_pp": "2.1300",
+          "start": 27,
+          "end": 67,
+          "reward_die": null,
+          "growth_pool": {
+            "id": "q26-slot-3-event-3",
+            "field": "보건",
+            "total": "2.1300",
+            "count": 1,
+            "nodes": [
+              "경상도"
+            ]
+          }
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "271.3354056022136469960812911502923515052",
+          "after": "272.4207472246225015840656163148935209112"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.192677502137794,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 21.393346135403025,
+          "national_scores": {
+            "보건": 10.61520150601,
+            "교통·통신": 43.115079691143144
+          },
+          "expert": 3.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.7022984164305215,
+          "development_log2": 0.03409841643052136,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-05",
+            "fields": [
+              "보건",
+              "교통·통신"
+            ],
+            "initial_scores": {
+              "보건": 10.0,
+              "교통·통신": 35.0
+            },
+            "initial_national_scores": {
+              "보건": 100.0,
+              "교통·통신": 300.0
+            },
+            "national_bonus": 5,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 22.518242905683973,
+          "national_scores": {
+            "보건": 10.61520150601,
+            "행정": 47.768406777045
+          },
+          "expert": 0.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -0.7234084054660621,
+          "development_log2": -0.06980840546606215,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-05",
+            "fields": [
+              "보건",
+              "행정"
+            ],
+            "initial_scores": {
+              "보건": 10.0,
+              "행정": 45.0
+            },
+            "initial_national_scores": {
+              "보건": 100.0,
+              "행정": 390.0
+            },
+            "national_bonus": 5,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.07301737639626424,
+          "실패": 0.15976303229719815,
+          "성공": 0.3465086881981321,
+          "대성공": 0.28698262360373583,
+          "초성공": 0.1337282795046697
+        },
+        "draw": 7675062623956845,
+        "sides": 9007199254740992,
+        "z": 7.21662807120711,
+        "grade": "대성공"
+      }
+    },
+    {
+      "id": "q26-slot-4-event",
+      "kind": "event",
+      "quarter": 26,
+      "reporter_id": "person-34-fair-trade-supervisor-choi-myeonghui-44",
+      "title": "중앙 · 국외 귀환·이주 가구의 첫 정착",
+      "speech": "전하, 정한 방도를 실행하여 당면한 성과를 이루었사옵니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "성공",
+      "player_die": 2535570558525006,
+      "player_bonus": 18,
+      "player_final": 1.9717956784586865,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 1.9717956784586865,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 민심": 4,
+          "왕권파": 4,
+          "공정거래·소비자보호 역량": 1,
+          "교육·인력양성 역량": 2,
+          "주민협의 역량": 2
+        },
+        "excluded": [],
+        "total": 18,
+        "source_field_id": 143,
+        "automatic_modifier_ids": [
+          "1838q1-event-2:component"
+        ],
+        "applied_modifier_ids": [
+          "1838q1-event-2:component"
+        ],
+        "applied_capacity_field_ids": [
+          106,
+          118,
+          143
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "10.01032188850902516673581079323601069625",
+      "cash_after": "10.01032188850902516673581079323601069625",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "한성 외부 인구 유입·정착",
+          "before": 253496,
+          "after": 253702
+        },
+        {
+          "label": "경기도 외부 인구 유입·정착",
+          "before": 1665542,
+          "after": 1665748
+        },
+        {
+          "label": "충청도 외부 인구 유입·정착",
+          "before": 2144844,
+          "after": 2145050
+        },
+        {
+          "label": "전라도 외부 인구 유입·정착",
+          "before": 2778050,
+          "after": 2778256
+        },
+        {
+          "label": "경상도 외부 인구 유입·정착",
+          "before": 3811927,
+          "after": 3812133
+        },
+        {
+          "label": "강원도 외부 인구 유입·정착",
+          "before": 800069,
+          "after": 800275
+        },
+        {
+          "label": "황해도 외부 인구 유입·정착",
+          "before": 1392623,
+          "after": 1392829
+        },
+        {
+          "label": "평안도 외부 인구 유입·정착",
+          "before": 2161142,
+          "after": 2161348
+        },
+        {
+          "label": "함경도 외부 인구 유입·정착",
+          "before": 1752118,
+          "after": 1752332
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "272.4207472246225015840656163148935209112",
+          "after": "272.9655887190717465872337475475233079530"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 3.3369439255881312,
+        "distribution_kind": "nonopposed",
+        "ours": {
+          "base": 412.9714416271074,
+          "national_scores": {
+            "행정": 430.49410894453945,
+            "민심": 396.1620102484206
+          },
+          "expert": 5.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 3.248909033696296,
+          "development_log2": 0.008109033696295675,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": null,
+        "requirement": 0.4054651081081644,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0,
+          "실패": 0.03432531361774427,
+          "성공": 0.39999999999999997,
+          "대성공": 0.4000000000000001,
+          "초성공": 0.1656746863822557
+        },
+        "draw": 2535570558525006,
+        "sides": 9007199254740992,
+        "z": 1.9717956784586865,
         "grade": "성공"
       }
     }
@@ -23783,7 +24425,40 @@
     }
   },
   "held_events": [],
-  "capacity_requests": [],
+  "capacity_requests": [
+    {
+      "id": "q26-slot-2-event-choice-1-capacity-137",
+      "policy_id": "q26-slot-2-event-1",
+      "country": "조선",
+      "field_id": 137,
+      "player_text": "전: 1 공업·기술 주민협의",
+      "quarter": 26
+    },
+    {
+      "id": "q26-slot-2-event-choice-1-capacity-118",
+      "policy_id": "q26-slot-2-event-1",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "전: 1 공업·기술 주민협의",
+      "quarter": 26
+    },
+    {
+      "id": "q26-slot-4-event-choice-1-capacity-106",
+      "policy_id": "q26-slot-4-event-1",
+      "country": "조선",
+      "field_id": 106,
+      "player_text": "중2: 1 교육·인력양성 주민협의",
+      "quarter": 26
+    },
+    {
+      "id": "q26-slot-4-event-choice-1-capacity-118",
+      "policy_id": "q26-slot-4-event-1",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "중2: 1 교육·인력양성 주민협의",
+      "quarter": 26
+    }
+  ],
   "opportunity_counts": {
     "joseon-node-01|민심": {
       "offered": 12,
@@ -25485,7 +26160,7 @@
       "report_through_quarter": 26
     }
   ],
-  "report_phase": "turn_start",
+  "report_phase": "judgment",
   "completion_capacity_snapshot_version": 1,
   "preparatory_actions": [
     {
@@ -25705,6 +26380,10 @@
       "free_action_origin": {
         "type": "policy_competition",
         "opponent": null
+      },
+      "player_hold": {
+        "quarter": 26,
+        "player_text": "중1이랑 자유행동은 잠시 보류"
       }
     }
   ],
@@ -35103,7 +35782,11 @@
   ],
   "player_event_holds": {
     "1838q3-event-5": "사용자: 특은 보류.",
-    "1839q1-special-ledger-discussion": "사용자: 특별은 잠시 보류하고 출력하지 말 것."
+    "1839q1-special-ledger-discussion": "사용자: 특별은 잠시 보류하고 출력하지 말 것.",
+    "q26-history-nanjing-treaty-event": {
+      "quarter": 26,
+      "player_text": "중1이랑 자유행동은 잠시 보류"
+    }
   },
   "draft_replacements": [
     {
@@ -40803,5 +41486,120 @@
     "산업": 1,
     "보건": 1
   },
-  "growth_target_allocation_version": 1
+  "growth_target_allocation_version": 1,
+  "report_result_ids": [
+    "q26-slot-2-event",
+    "q26-slot-3-event",
+    "q26-slot-4-event"
+  ],
+  "population_inflows": {
+    "q26-external-settlement:population:joseon-node-01": {
+      "kind": "population_inflow",
+      "country": "조선",
+      "node_id": "joseon-node-01",
+      "delta": 206,
+      "inflow_id": "q26-external-settlement:population:joseon-node-01",
+      "source_country": "미지정 국외",
+      "source_basis": "조선 밖에서 들어온 귀환·이주 인구이며 국내 이동은 제외한다.",
+      "settlement_basis": "정착 가구의 거처·생업 거래 약정 설명·동의 확인·권리구제 연결",
+      "reason": "구체 행동이 공통 핵심 대상의 직접 개선·정착을 지원한다.",
+      "quarter": 26
+    },
+    "q26-external-settlement:population:joseon-node-02": {
+      "kind": "population_inflow",
+      "country": "조선",
+      "node_id": "joseon-node-02",
+      "delta": 206,
+      "inflow_id": "q26-external-settlement:population:joseon-node-02",
+      "source_country": "미지정 국외",
+      "source_basis": "조선 밖에서 들어온 귀환·이주 인구이며 국내 이동은 제외한다.",
+      "settlement_basis": "정착 가구의 거처·생업 거래 약정 설명·동의 확인·권리구제 연결",
+      "reason": "구체 행동이 공통 핵심 대상의 직접 개선·정착을 지원한다.",
+      "quarter": 26
+    },
+    "q26-external-settlement:population:joseon-node-03": {
+      "kind": "population_inflow",
+      "country": "조선",
+      "node_id": "joseon-node-03",
+      "delta": 206,
+      "inflow_id": "q26-external-settlement:population:joseon-node-03",
+      "source_country": "미지정 국외",
+      "source_basis": "조선 밖에서 들어온 귀환·이주 인구이며 국내 이동은 제외한다.",
+      "settlement_basis": "정착 가구의 거처·생업 거래 약정 설명·동의 확인·권리구제 연결",
+      "reason": "구체 행동이 공통 핵심 대상의 직접 개선·정착을 지원한다.",
+      "quarter": 26
+    },
+    "q26-external-settlement:population:joseon-node-04": {
+      "kind": "population_inflow",
+      "country": "조선",
+      "node_id": "joseon-node-04",
+      "delta": 206,
+      "inflow_id": "q26-external-settlement:population:joseon-node-04",
+      "source_country": "미지정 국외",
+      "source_basis": "조선 밖에서 들어온 귀환·이주 인구이며 국내 이동은 제외한다.",
+      "settlement_basis": "정착 가구의 거처·생업 거래 약정 설명·동의 확인·권리구제 연결",
+      "reason": "구체 행동이 공통 핵심 대상의 직접 개선·정착을 지원한다.",
+      "quarter": 26
+    },
+    "q26-external-settlement:population:joseon-node-05": {
+      "kind": "population_inflow",
+      "country": "조선",
+      "node_id": "joseon-node-05",
+      "delta": 206,
+      "inflow_id": "q26-external-settlement:population:joseon-node-05",
+      "source_country": "미지정 국외",
+      "source_basis": "조선 밖에서 들어온 귀환·이주 인구이며 국내 이동은 제외한다.",
+      "settlement_basis": "정착 가구의 거처·생업 거래 약정 설명·동의 확인·권리구제 연결",
+      "reason": "구체 행동이 공통 핵심 대상의 직접 개선·정착을 지원한다.",
+      "quarter": 26
+    },
+    "q26-external-settlement:population:joseon-node-06": {
+      "kind": "population_inflow",
+      "country": "조선",
+      "node_id": "joseon-node-06",
+      "delta": 206,
+      "inflow_id": "q26-external-settlement:population:joseon-node-06",
+      "source_country": "미지정 국외",
+      "source_basis": "조선 밖에서 들어온 귀환·이주 인구이며 국내 이동은 제외한다.",
+      "settlement_basis": "정착 가구의 거처·생업 거래 약정 설명·동의 확인·권리구제 연결",
+      "reason": "구체 행동이 공통 핵심 대상의 직접 개선·정착을 지원한다.",
+      "quarter": 26
+    },
+    "q26-external-settlement:population:joseon-node-07": {
+      "kind": "population_inflow",
+      "country": "조선",
+      "node_id": "joseon-node-07",
+      "delta": 206,
+      "inflow_id": "q26-external-settlement:population:joseon-node-07",
+      "source_country": "미지정 국외",
+      "source_basis": "조선 밖에서 들어온 귀환·이주 인구이며 국내 이동은 제외한다.",
+      "settlement_basis": "정착 가구의 거처·생업 거래 약정 설명·동의 확인·권리구제 연결",
+      "reason": "구체 행동이 공통 핵심 대상의 직접 개선·정착을 지원한다.",
+      "quarter": 26
+    },
+    "q26-external-settlement:population:joseon-node-08": {
+      "kind": "population_inflow",
+      "country": "조선",
+      "node_id": "joseon-node-08",
+      "delta": 206,
+      "inflow_id": "q26-external-settlement:population:joseon-node-08",
+      "source_country": "미지정 국외",
+      "source_basis": "조선 밖에서 들어온 귀환·이주 인구이며 국내 이동은 제외한다.",
+      "settlement_basis": "정착 가구의 거처·생업 거래 약정 설명·동의 확인·권리구제 연결",
+      "reason": "구체 행동이 공통 핵심 대상의 직접 개선·정착을 지원한다.",
+      "quarter": 26
+    },
+    "q26-external-settlement:population:joseon-node-09": {
+      "kind": "population_inflow",
+      "country": "조선",
+      "node_id": "joseon-node-09",
+      "delta": 214,
+      "inflow_id": "q26-external-settlement:population:joseon-node-09",
+      "source_country": "미지정 국외",
+      "source_basis": "조선 밖에서 들어온 귀환·이주 인구이며 국내 이동은 제외한다.",
+      "settlement_basis": "정착 가구의 거처·생업 거래 약정 설명·동의 확인·권리구제 연결",
+      "reason": "구체 행동이 공통 핵심 대상의 직접 개선·정착을 지원한다.",
+      "quarter": 26
+    }
+  }
 }
