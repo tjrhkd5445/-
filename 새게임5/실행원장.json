@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 971,
+  "revision": 975,
   "quarter_index": 29,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "128.65624225284120",
         "외교": "186.7473365146136915625000000000000000",
         "공군": "0",
-        "왕권": "293.8790857144475881224250171743869347968"
+        "왕권": "296.2348204655345999888143761120568204661"
       }
     },
     "일본": {
@@ -1298,7 +1298,7 @@
       }
     }
   },
-  "cash": "-1.12273799705438910331226221482305028944",
+  "cash": "-5.12273799705438910331226221482305028944",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -5014,6 +5014,22 @@
         "method": "equal",
         "count": 9,
         "total_annual_pp": "1.087500"
+      },
+      "country": "조선"
+    },
+    {
+      "source_id": "q29-slot-2-event-1",
+      "node_id": "joseon-node-02",
+      "field": "교통·통신",
+      "scope": "node",
+      "annual_pp": "1.9600",
+      "start": 30,
+      "end": 70,
+      "growth_distribution": {
+        "version": 1,
+        "method": "equal",
+        "count": 1,
+        "total_annual_pp": "1.9600"
       },
       "country": "조선"
     }
@@ -10289,6 +10305,546 @@
         },
         "completion_conditions": false
       }
+    },
+    "q29-slot-4-event:project": {
+      "id": "q29-slot-4-event:project",
+      "source_event": "q29-slot-4-event",
+      "title": "작업대와 계량·분리 비품을 갖춘다",
+      "choice": {
+        "number": 1,
+        "proposer_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+        "policy_id": "q29-slot-4-event-1",
+        "title": "작업대와 계량·분리 비품을 갖춘다",
+        "speech": "전하, 물건을 받는 자리부터 손에 맞아야 합니다. 기존 한 칸에 무게를 재는 작업대와 튼튼한 분리대를 놓고, 지금 쓰는 계량 도구를 갖추겠습니다. 장인과 출납 담당자가 실제로 물건을 옮겨 보며 배치를 잡게 하십시오. 작업 뒤의 불편을 모조리 장인의 탓으로 돌려서는 안 됩니다.",
+        "expected_effect": "공적 곡물·원료의 정확한 출납으로 재정 기반을 개선한다.",
+        "response": {
+          "action": "공업 담당자가 기존 공간에 현재 계량 도구와 튼튼한 작업대·물품 분리대를 제작·비치한다.",
+          "burden": "기존 한 칸을 개수하고 계량 도구와 작업대의 사용 준비를 마친다.",
+          "observable_result": "실물을 계량하며 다른 물량이 뒤섞이지 않도록 처리 공간을 구축한다."
+        },
+        "mode": "project",
+        "cash_cost": "3.00",
+        "reward_kind": "유료즉시",
+        "extra_burden": 1,
+        "burden_reason": "기존 한 칸을 개수하고 계량 도구와 작업대의 사용 준비를 마친다.",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "산업",
+            "재정"
+          ],
+          "attitude_countries": [],
+          "modifier_reviews": [],
+          "policy_id": "q29-slot-4-event-1",
+          "capacity_reviews": [
+            {
+              "field_id": 111,
+              "request_id": "capacity-review-180fb00cc1d8ba1ab223ce4d",
+              "applies": false,
+              "reason": "공개안의 계량은 실물 계량 도구·작업대·분리대 제작과 비치다. 장부 교차 대조·통계 분석·정책평가 행동은 요청되지 않아 단순 계량을 통계 전문 기여로 확대하지 않는다."
+            },
+            {
+              "field_id": 143,
+              "request_id": "capacity-review-8a49f48b973ca6552a8e0cf1",
+              "applies": false,
+              "reason": "오기는 공정거래·소비자보호로 해석한다. 공적 곡물·원료의 계량·출납 공간 구축이며 시장 거래의 불공정 심사나 소비자 피해 구제 행동은 없어 시설 제작과 별도 기여를 인정하지 않는다."
+            }
+          ]
+        },
+        "effect_review": {
+          "primary": "facility",
+          "direct_result": "공적 곡물·원료의 정확한 출납으로 재정 기반을 개선한다.",
+          "reason": "기본 출처 분야의 실제 조치가 위 문제를 직접 처리한다.",
+          "nonduplication": "선정한 공통 효과만 적용하며 별도 현금·외교 태도·부정치 제거를 중복하지 않는다.",
+          "target": "지역 실무·생업의 공동 이용 공간 확충",
+          "version": 1
+        },
+        "growth_targets": [
+          {
+            "country": "조선",
+            "scope": "node",
+            "node_id": "joseon-node-01",
+            "score": "재정",
+            "reason": "공적 곡물·원료의 정확한 출납으로 재정 기반을 개선한다."
+          }
+        ],
+        "effects_by_grade": {
+          "초실패": [],
+          "대실패": [],
+          "실패": [],
+          "성공": [],
+          "대성공": [],
+          "초성공": []
+        },
+        "execution_by_grade": {
+          "초실패": "none",
+          "대실패": "none",
+          "실패": "none",
+          "성공": "choice",
+          "대성공": "choice",
+          "초성공": "choice"
+        },
+        "component_spec": {
+          "field_id": 137,
+          "success_name": "작업대와 계량·분리 비품을 갖춘다의 숙련",
+          "failure_name": "작업대와 계량·분리 비품을 갖춘다의 혼선"
+        },
+        "field_linkage_review": {
+          "number": 1,
+          "field_id": 137,
+          "field_action": "공업 담당자가 기존 공간에 현재 계량 도구와 튼튼한 작업대·물품 분리대를 제작·비치한다.",
+          "problem_resolution": "실물을 계량하며 다른 물량이 뒤섞이지 않도록 처리 공간을 구축한다.",
+          "direct_effect": "공적 곡물·원료의 정확한 출납으로 재정 기반을 개선한다.",
+          "concept_review_hash": "2ec3f83f3cae81be48f6c4b589d848d25cfd76ff99e2569fab11cd21833b6aff",
+          "action_text": "공업 담당자가 기존 공간에 현재 계량 도구와 튼튼한 작업대·물품 분리대를 제작·비치한다.",
+          "speech_text": "전하, 물건을 받는 자리부터 손에 맞아야 합니다. 기존 한 칸에 무게를 재는 작업대와 튼튼한 분리대를 놓고, 지금 쓰는 계량 도구를 갖추겠습니다. 장인과 출납 담당자가 실제로 물건을 옮겨 보며 배치를 잡게 하십시오. 작업 뒤의 불편을 모조리 장인의 탓으로 돌려서는 안 됩니다."
+        },
+        "requirement": {
+          "difficulty": "보통",
+          "reason": "현재 기술로 기존 한 공간의 계량·분리 설비를 제작·설치하고 출납을 준비해야 한다."
+        },
+        "difficulty_review": {
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "현재 기술로 기존 한 공간의 계량·분리 설비를 제작·설치하고 출납을 준비해야 한다."
+          },
+          "actual_obstacle": "공적 곡물·원료를 계량·분리·건조 보관하는 실물 공간 기능이 부족하다.",
+          "required_change": "실물을 계량하며 다른 물량이 뒤섞이지 않도록 처리 공간을 구축한다.",
+          "adjacent_comparison": "비품 하나를 옮기는 쉬움보다 제작·배치가 필요하지만 신규 대형 건물의 다소어려움은 아니다.",
+          "self_strength_excluded": true,
+          "situation_hash": "42c10df6af9f4d1e80956891eaa25713c2efa53c79d7e6a5cfa4667c7b8695fe",
+          "action_text": "공업 담당자가 기존 공간에 현재 계량 도구와 튼튼한 작업대·물품 분리대를 제작·비치한다."
+        },
+        "cost_profile": "소규모",
+        "project_spec": {
+          "project_type": "construction",
+          "cash": {
+            "min": "2.00",
+            "base": "3.00",
+            "max": "4.00"
+          },
+          "duration": {
+            "min": 2,
+            "base": 3,
+            "max": 5
+          },
+          "completion_level": "보통",
+          "completion_reason": "기존 한성 공공 공간 한 칸의 계량·구분·건조 보관 기능과 출납 운영을 갖추는 현재 기술의 소규모 구축이다.",
+          "completion_field_ids": [
+            137
+          ],
+          "facility_capacity": {
+            "kind": "facility",
+            "country": "조선",
+            "field_id": 137,
+            "field_name": "공업·기술",
+            "name": "공적 곡물·원료 계량·출납·건조 보관칸",
+            "modifier": 1
+          },
+          "facility_location": "한성의 기존 공공 공간 한 칸",
+          "facility_scale": "공적 곡물·원료 계량·분리·건조 보관용 한 칸",
+          "facility_technology": "현재 계량 도구·목재 작업대·구획·통풍 보수",
+          "facility_operation": "출납 담당자가 계량·인계와 보관을 맡고 운영 소모품은 기존 공공 운영 범위에서 조달한다.",
+          "difficulty_review": {
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "기존 한성 공공 공간 한 칸의 계량·구분·건조 보관 기능과 출납 운영을 갖추는 현재 기술의 소규모 구축이다."
+            },
+            "actual_obstacle": "계량·분리·건조 기능이 부족한 기존 공간을 실제 사용 가능한 상태로 갖춰야 한다.",
+            "required_change": "실물을 계량하며 다른 물량이 뒤섞이지 않도록 처리 공간을 구축한다.",
+            "adjacent_comparison": "한 비품 배치인 쉬움보다 개수·비품·운영 준비가 필요하나 신규 대형 시설의 다소어려움까지 요구하지 않는다.",
+            "self_strength_excluded": true,
+            "situation_hash": "42c10df6af9f4d1e80956891eaa25713c2efa53c79d7e6a5cfa4667c7b8695fe",
+            "action_text": "공업 담당자가 기존 공간에 현재 계량 도구와 튼튼한 작업대·물품 분리대를 제작·비치한다."
+          },
+          "completion_effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "result_speech": {
+            "초실패": "계량·출납 공간의 보완이 크게 남아 사용 준비를 늦추어야 합니다.",
+            "대실패": "공간과 비품이 아직 충분히 갖추어지지 않아 보완하겠습니다.",
+            "실패": "사용 준비에 부족한 부분을 손본 뒤 마무리하겠습니다.",
+            "성공": "정한 계량·출납·건조 보관 공간을 갖추었습니다.",
+            "대성공": "공간과 비품이 잘 갖추어져 출납에 안정적으로 쓸 수 있습니다.",
+            "초성공": "실물 확인과 보관을 함께 이어 갈 공간이 충실하게 갖추어졌습니다."
+          },
+          "completion_dc": 0,
+          "completion_requirement": 0
+        },
+        "total_terms_version": 1,
+        "growth_distribution": {
+          "version": 4,
+          "method": "equal",
+          "coverage": "nationwide",
+          "node_ids": [
+            "joseon-node-01",
+            "joseon-node-02",
+            "joseon-node-03",
+            "joseon-node-04",
+            "joseon-node-05",
+            "joseon-node-06",
+            "joseon-node-07",
+            "joseon-node-08",
+            "joseon-node-09"
+          ],
+          "basis": "사업 성장 보상 총량을 고정 수혜거점에 균등 배분. 비용·기간은 사업 전체값."
+        },
+        "effect_selection_version": 1,
+        "economy_multiplier": "1.00",
+        "base_cash_cost": 3,
+        "task_reward": {
+          "version": 3,
+          "difficulty": "보통",
+          "multiplier": "1"
+        },
+        "workload_reference": {
+          "version": "era-workload-v1",
+          "quarter": 29,
+          "node_id": null,
+          "fields": {
+            "산업": {
+              "initial": "210",
+              "trend_field": "산업",
+              "growth_multiplier": "5.962459016393442622950819672131147540985",
+              "value": "239.0218683117707172299222388112069759586"
+            },
+            "재정": {
+              "initial": "280",
+              "trend_field": "재정",
+              "growth_multiplier": "3.770696548435608700436489014415141400432",
+              "value": "308.2823040286607911295262386883569879800"
+            }
+          },
+          "base": "271.4520441558468405678269174125610773485"
+        },
+        "workload_duration": {
+          "version": "era-workload-v1",
+          "phase": "start",
+          "fixed_quarter": 29,
+          "reference": "271.4520441558468405678269174125610773485",
+          "current_base": "272.3022962233368696976369589794241373544",
+          "ratio": "0.9968775435268725406731986162744946797248",
+          "original": {
+            "min": 2,
+            "base": 3,
+            "max": 5
+          },
+          "converted": {
+            "min": 2,
+            "base": 3,
+            "max": 5
+          }
+        },
+        "disclosure": {
+          "participant_count": 1,
+          "rows": [
+            {
+              "grade": "초실패",
+              "growth": [
+                "조선 한성 재정 0.00%p",
+                "조선 경기도 재정 0.00%p",
+                "조선 충청도 재정 0.00%p",
+                "조선 전라도 재정 0.00%p",
+                "조선 경상도 재정 0.00%p",
+                "조선 강원도 재정 0.00%p",
+                "조선 황해도 재정 0.00%p",
+                "조선 평안도 재정 0.00%p",
+                "조선 함경도 재정 0.00%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "대실패",
+              "growth": [
+                "조선 한성 재정 0.00%p",
+                "조선 경기도 재정 0.00%p",
+                "조선 충청도 재정 0.00%p",
+                "조선 전라도 재정 0.00%p",
+                "조선 경상도 재정 0.00%p",
+                "조선 강원도 재정 0.00%p",
+                "조선 황해도 재정 0.00%p",
+                "조선 평안도 재정 0.00%p",
+                "조선 함경도 재정 0.00%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "실패",
+              "growth": [
+                "조선 한성 재정 0.00%p",
+                "조선 경기도 재정 0.00%p",
+                "조선 충청도 재정 0.00%p",
+                "조선 전라도 재정 0.00%p",
+                "조선 경상도 재정 0.00%p",
+                "조선 강원도 재정 0.00%p",
+                "조선 황해도 재정 0.00%p",
+                "조선 평안도 재정 0.00%p",
+                "조선 함경도 재정 0.00%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "성공",
+              "growth": [
+                "조선 한성 재정 +0.05~+0.06%p",
+                "조선 경기도 재정 +0.05~+0.06%p",
+                "조선 충청도 재정 +0.05~+0.06%p",
+                "조선 전라도 재정 +0.05~+0.06%p",
+                "조선 경상도 재정 +0.05~+0.06%p",
+                "조선 강원도 재정 +0.05~+0.06%p",
+                "조선 황해도 재정 +0.05~+0.06%p",
+                "조선 평안도 재정 +0.05~+0.06%p",
+                "조선 함경도 재정 +0.05~+0.06%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "3.00",
+              "duration": 3
+            },
+            {
+              "grade": "대성공",
+              "growth": [
+                "조선 한성 재정 +0.22~+0.25%p",
+                "조선 경기도 재정 +0.22~+0.25%p",
+                "조선 충청도 재정 +0.22~+0.25%p",
+                "조선 전라도 재정 +0.22~+0.25%p",
+                "조선 경상도 재정 +0.22~+0.25%p",
+                "조선 강원도 재정 +0.22~+0.25%p",
+                "조선 황해도 재정 +0.22~+0.25%p",
+                "조선 평안도 재정 +0.22~+0.25%p",
+                "조선 함경도 재정 +0.22~+0.25%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "3.00",
+              "duration": 2
+            },
+            {
+              "grade": "초성공",
+              "growth": [
+                "조선 한성 재정 +0.38~+0.43%p",
+                "조선 경기도 재정 +0.38~+0.43%p",
+                "조선 충청도 재정 +0.38~+0.43%p",
+                "조선 전라도 재정 +0.38~+0.43%p",
+                "조선 경상도 재정 +0.38~+0.43%p",
+                "조선 강원도 재정 +0.38~+0.43%p",
+                "조선 황해도 재정 +0.38~+0.43%p",
+                "조선 평안도 재정 +0.38~+0.43%p",
+                "조선 함경도 재정 +0.38~+0.43%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "2.00",
+              "duration": 2
+            }
+          ],
+          "burden_reason": "기존 한 칸을 개수하고 계량 도구와 작업대의 사용 준비를 마친다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+          "targets": [
+            "조선 한성 재정 (공적 곡물·원료의 정확한 출납으로 재정 기반을 개선한다.)",
+            "준공·가동 후 시설 역량 공업·기술 +1 · 한성의 기존 공공 공간 한 칸 · 공적 곡물·원료 계량·분리·건조 보관용 한 칸 · 현재 계량 도구·목재 작업대·구획·통풍 보수 · 운영: 출납 담당자가 계량·인계와 보관을 맡고 운영 소모품은 기존 공공 운영 범위에서 조달한다."
+          ]
+        },
+        "requirement_value": 0.4054651081081644,
+        "relative_power": {
+          "base": 272.302296223337,
+          "national_scores": {
+            "산업": 241.2548707370721,
+            "재정": 307.34525815775777
+          },
+          "expert": 3.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.2365118000903434,
+          "development_log2": 0.004511800090343243,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "산업",
+              "재정"
+            ],
+            "initial_scores": {
+              "산업": 210.0,
+              "재정": 280.0
+            },
+            "initial_national_scores": {
+              "산업": 210.0,
+              "재정": 280.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "relative_forecast": {
+          "version": "integrated-v2",
+          "advantage": 1.3245466919821791,
+          "distribution_kind": "nonopposed",
+          "ours": {
+            "base": 272.302296223337,
+            "national_scores": {
+              "산업": 241.2548707370721,
+              "재정": 307.34525815775777
+            },
+            "expert": 3.0,
+            "political": 4.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": 1.2365118000903434,
+            "development_log2": 0.004511800090343243,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "산업",
+                "재정"
+              ],
+              "initial_scores": {
+                "산업": 210.0,
+                "재정": 280.0
+              },
+              "initial_national_scores": {
+                "산업": 210.0,
+                "재정": 280.0
+              },
+              "national_bonus": 6,
+              "log2_relative": 0.0
+            }
+          },
+          "opponent": null,
+          "requirement": 0.4054651081081644,
+          "probabilities": {
+            "초실패": 0,
+            "대실패": 0,
+            "실패": 0.21006283700673167,
+            "성공": 0.4,
+            "대성공": 0.3899371629932683,
+            "초성공": 0
+          }
+        },
+        "reward_duration": 2
+      },
+      "reporter_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+      "started": 29,
+      "due": 31,
+      "status": "active",
+      "paid": "3.00",
+      "duration": 2,
+      "completion_dc": 0,
+      "completion_bonus": {
+        "parts": {
+          "공업·기술 역량": 3
+        },
+        "excluded": [],
+        "total": 3,
+        "source_field_id": 137,
+        "applied_capacity_field_ids": [
+          137
+        ],
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "rule": "start-capacities"
+      },
+      "start_grade": "대성공",
+      "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+      "relative_rule": {
+        "version": "integrated-v2",
+        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+        "draw_sides": 9007199254740992,
+        "national_floor": 1,
+        "anchor_quarter": 0,
+        "national_reference": 7,
+        "support_reference": 3,
+        "support_knee": 5,
+        "coefficients": {
+          "initial_national": 0.5638,
+          "relative_development": 1.0,
+          "expert": 0.4406,
+          "support": 0.474,
+          "royal": 0.4345,
+          "budget": 0.553,
+          "nonopposed_intercept": 0.4935,
+          "opposed_contrast": 0.6958,
+          "opposed_difficulty": 0.7268,
+          "opposed_tie": 0.20067069546215124,
+          "roleplay": 0.5077,
+          "completion_expert": 0.2,
+          "agreed_start_royal": 0.2
+        },
+        "difficulty": {
+          "매우쉬움": {
+            "nonopposed": -1.3862943611198906,
+            "opposed": -0.7,
+            "completion": -0.8472978603872037,
+            "reward": "0.60"
+          },
+          "쉬움": {
+            "nonopposed": -0.4054651081081644,
+            "opposed": -0.35,
+            "completion": -0.4054651081081644,
+            "reward": "0.80"
+          },
+          "보통": {
+            "nonopposed": 0.4054651081081644,
+            "opposed": 0,
+            "completion": 0,
+            "reward": "1.00"
+          },
+          "다소어려움": {
+            "nonopposed": 0.8472978603872037,
+            "opposed": 0.35,
+            "completion": 0.4054651081081644,
+            "reward": "1.15"
+          },
+          "어려움": {
+            "nonopposed": 1.3862943611198906,
+            "opposed": 0.7,
+            "completion": 0.8472978603872037,
+            "reward": "1.30"
+          },
+          "매우어려움": {
+            "nonopposed": 2.1972245773362196,
+            "opposed": 1.05,
+            "completion": 1.3862943611198906,
+            "reward": "1.50"
+          },
+          "극한": {
+            "nonopposed": 2.9444389791664403,
+            "opposed": 1.4,
+            "completion": 2.1972245773362196,
+            "reward": "1.75"
+          }
+        },
+        "calibration": {
+          "historical_cases": 63,
+          "success_mae_pp": 2.77581,
+          "success_max_error_pp": 5.20336,
+          "held_out": false
+        },
+        "completion_conditions": false
+      }
     }
   },
   "events": {
@@ -12823,7 +13379,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 29,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -16383,7 +16939,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 29,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
@@ -23304,6 +23860,21 @@
           "reason": "생산자가 공적 생업 방침을 믿고 주민의 불안이 줄어 민심이 개선된다."
         }
       ]
+    },
+    {
+      "opportunity_id": "q29-slot-2-event:immediate",
+      "quarter": 29,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-02",
+          "score": "교통·통신",
+          "reason": "기존 나루의 사람·물자 통행 기능이 직접 개선된다."
+        }
+      ]
     }
   ],
   "offered_opportunities": [
@@ -23440,6 +24011,34 @@
           "node_id": "joseon-node-01",
           "score": "민심",
           "reason": "생산자가 공적 생업 방침을 믿고 주민의 불안이 줄어 민심이 개선된다."
+        }
+      ]
+    },
+    {
+      "event_id": "q29-slot-2-event",
+      "quarter": 29,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-02",
+          "score": "교통·통신",
+          "reason": "기존 나루의 사람·물자 통행 기능이 직접 개선된다."
+        }
+      ]
+    },
+    {
+      "event_id": "q29-slot-4-event",
+      "quarter": 29,
+      "stage": "start",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-01",
+          "score": "재정",
+          "reason": "공적 곡물·원료의 정확한 출납으로 재정 기반을 개선한다."
         }
       ]
     }
@@ -23604,6 +24203,14 @@
     "q29-slot-3-event:relative": {
       "sides": 9007199254740992,
       "value": 7269167115681458
+    },
+    "q29-slot-2-event:relative": {
+      "sides": 9007199254740992,
+      "value": 5492959159249070
+    },
+    "q29-slot-4-event:relative": {
+      "sides": 9007199254740992,
+      "value": 7032266123758140
     }
   },
   "transactions": [
@@ -23751,6 +24358,26 @@
       "id": "resolve:q29-slot-3-event",
       "quarter": 29,
       "revision": 971
+    },
+    {
+      "id": "authorize-original-immediate-overdraft:q29-slot-2-event",
+      "quarter": 29,
+      "revision": 972
+    },
+    {
+      "id": "authorize-project-overdraft:q29-slot-4-event",
+      "quarter": 29,
+      "revision": 973
+    },
+    {
+      "id": "resolve:q29-slot-2-event",
+      "quarter": 29,
+      "revision": 974
+    },
+    {
+      "id": "resolve:q29-slot-4-event",
+      "quarter": 29,
+      "revision": 975
     }
   ],
   "settlements": [
@@ -24633,6 +25260,254 @@
         "draw": 7269167115681458,
         "sides": 9007199254740992,
         "z": 6.5412341429162355,
+        "grade": "대성공"
+      }
+    },
+    {
+      "id": "q29-slot-2-event",
+      "kind": "event",
+      "quarter": 29,
+      "reporter_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+      "title": "경기도 · 물높이가 달라지는 나루의 왕래",
+      "speech": "맡은 조치가 안정적으로 작동하고 있습니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "대성공",
+      "player_die": 5492959159249070,
+      "player_bonus": 14,
+      "player_final": 3.657899839414701,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 3.657899839414701,
+      "bonuses": {
+        "parts": {
+          "조선 산업": 3,
+          "조선 교통·통신": 4,
+          "왕권파": 4,
+          "공업·기술 역량": 3
+        },
+        "excluded": [
+          "교통·물류 역량: 공개안의 실제 행동은 기존 발판·고정부의 보수와 수위별 시험이며 기본 공업·기술의 기여다. 별도 운항·동선·운송 배치 조치는 요청되지 않았으므로 교통 개선이라는 효과만으로 가산하지 않는다."
+        ],
+        "total": 14,
+        "source_field_id": 137,
+        "automatic_modifier_ids": [
+          "facility:평안도대공방",
+          "facility:한성대공방",
+          "q22-slot-4-event:project:facility-capacity"
+        ],
+        "applied_modifier_ids": [
+          "facility:평안도대공방",
+          "facility:한성대공방",
+          "q22-slot-4-event:project:facility-capacity"
+        ],
+        "applied_capacity_field_ids": [
+          137
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-1.12273799705438910331226221482305028944",
+      "cash_after": "-2.12273799705438910331226221482305028944",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 경기도 교통·통신 연성장 보정",
+          "annual_pp": "1.9600",
+          "start": 30,
+          "end": 70,
+          "reward_die": null,
+          "growth_pool": {
+            "id": "q29-slot-2-event-1",
+            "field": "교통·통신",
+            "total": "1.9600",
+            "count": 1,
+            "nodes": [
+              "경기도"
+            ]
+          }
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "293.8790857144475881224250171743869347968",
+          "after": "295.0546020573053784749147172430844825360"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.4238995226879736,
+        "distribution_kind": "nonopposed",
+        "ours": {
+          "base": 32.834048803345986,
+          "national_scores": {
+            "산업": 26.819748904997017,
+            "교통·통신": 40.19704899696657
+          },
+          "expert": 3.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.7776973830751774,
+          "development_log2": -0.018102616924822623,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-02",
+            "fields": [
+              "산업",
+              "교통·통신"
+            ],
+            "initial_scores": {
+              "산업": 25.0,
+              "교통·통신": 35.0
+            },
+            "initial_national_scores": {
+              "산업": 210.0,
+              "교통·통신": 300.0
+            },
+            "national_bonus": 7,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": null,
+        "requirement": 0.8472978603872037,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0,
+          "실패": 0.1940509892509259,
+          "성공": 0.4,
+          "대성공": 0.3999999999999999,
+          "초성공": 0.005949010749074168
+        },
+        "draw": 5492959159249070,
+        "sides": 9007199254740992,
+        "z": 3.657899839414701,
+        "grade": "대성공"
+      }
+    },
+    {
+      "id": "q29-slot-4-event",
+      "kind": "event",
+      "quarter": 29,
+      "reporter_id": "person-37-industrial-occupations-union-chair-kwon-serin-38",
+      "title": "중앙 2 · 공적 곡물·원료의 계량·출납 공간",
+      "speech": "맡은 조치가 안정적으로 작동하고 있습니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "대성공",
+      "player_die": 7032266123758140,
+      "player_bonus": 14,
+      "player_final": 5.206755395820472,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 5.206755395820472,
+      "bonuses": {
+        "parts": {
+          "조선 산업": 3,
+          "조선 재정": 4,
+          "왕권파": 4,
+          "공업·기술 역량": 3
+        },
+        "excluded": [
+          "통계·정책평가 역량: 공개안의 계량은 실물 계량 도구·작업대·분리대 제작과 비치다. 장부 교차 대조·통계 분석·정책평가 행동은 요청되지 않아 단순 계량을 통계 전문 기여로 확대하지 않는다.",
+          "공정거래·소비자보호 역량: 오기는 공정거래·소비자보호로 해석한다. 공적 곡물·원료의 계량·출납 공간 구축이며 시장 거래의 불공정 심사나 소비자 피해 구제 행동은 없어 시설 제작과 별도 기여를 인정하지 않는다."
+        ],
+        "total": 14,
+        "source_field_id": 137,
+        "automatic_modifier_ids": [
+          "facility:평안도대공방",
+          "facility:한성대공방",
+          "q22-slot-4-event:project:facility-capacity"
+        ],
+        "applied_modifier_ids": [
+          "facility:평안도대공방",
+          "facility:한성대공방",
+          "q22-slot-4-event:project:facility-capacity"
+        ],
+        "applied_capacity_field_ids": [
+          137
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-2.12273799705438910331226221482305028944",
+      "cash_after": "-5.12273799705438910331226221482305028944",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "장기 착수",
+          "project_id": "q29-slot-4-event:project",
+          "paid": "3.00",
+          "duration": 2,
+          "due": 31
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "295.0546020573053784749147172430844825360",
+          "after": "296.2348204655345999888143761120568204661"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.3245466919821791,
+        "distribution_kind": "nonopposed",
+        "ours": {
+          "base": 272.302296223337,
+          "national_scores": {
+            "산업": 241.2548707370721,
+            "재정": 307.34525815775777
+          },
+          "expert": 3.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.2365118000903434,
+          "development_log2": 0.004511800090343243,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "산업",
+              "재정"
+            ],
+            "initial_scores": {
+              "산업": 210.0,
+              "재정": 280.0
+            },
+            "initial_national_scores": {
+              "산업": 210.0,
+              "재정": 280.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": null,
+        "requirement": 0.4054651081081644,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0,
+          "실패": 0.21006283700673167,
+          "성공": 0.4,
+          "대성공": 0.3899371629932683,
+          "초성공": 0
+        },
+        "draw": 7032266123758140,
+        "sides": 9007199254740992,
+        "z": 5.206755395820472,
         "grade": "대성공"
       }
     }
@@ -26039,6 +26914,19 @@
         "name": "왕립종합대학 법률학부",
         "modifier": 1,
         "id": "university-establishment-discussion:project:faculty:law"
+      }
+    },
+    {
+      "project_id": "q29-slot-4-event:project",
+      "status": "pending",
+      "modifier": {
+        "kind": "facility",
+        "country": "조선",
+        "field_id": 137,
+        "field_name": "공업·기술",
+        "name": "공적 곡물·원료 계량·출납·건조 보관칸",
+        "modifier": 1,
+        "id": "q29-slot-4-event:project:facility-capacity"
       }
     }
   ],
@@ -28726,6 +29614,14 @@
       "due": 34,
       "status": "pending",
       "source_event": "civil-criminal-law-system-discussion"
+    },
+    {
+      "id": "q29-slot-4-event:project",
+      "kind": "project",
+      "title": "작업대와 계량·분리 비품을 갖춘다",
+      "due": 31,
+      "status": "pending",
+      "source_event": "q29-slot-4-event"
     }
   ],
   "active_commitments": [
@@ -29443,6 +30339,14 @@
       "quarter": 12,
       "player_text": "만약 다른 선택지가 골라진다면 현금은 -로 처리하자",
       "source": "기존 사용자 명시 지시. 상대안 비용만 음수 허용, 선택안 자체 비용·추가예산은 제외."
+    },
+    "q29-slot-2-event": {
+      "choice": 1,
+      "player_text": "경기1 비용 1과 중앙2의 1번 착수비 최대 3도 적자 지출을 허용할까요? → 그래",
+      "quarter": 29,
+      "allow_original_cost": true,
+      "original_cost_limit": 1,
+      "scope": "경기1 선택안 즉시 비용1만 적자 허용·추가예산 제외"
     }
   },
   "authorized_cash_floor": "-53.43126503008053521697916088388300616569",
@@ -40528,6 +41432,11 @@
       "choice": 1,
       "cost_limit": "8",
       "player_text": "현금 부족하면 음수로 할것"
+    },
+    "q29-slot-4-event": {
+      "choice": 1,
+      "cost_limit": "3",
+      "player_text": "경기1 비용 1과 중앙2의 1번 착수비 최대 3도 적자 지출을 허용할까요? → 그래"
     }
   },
   "legacy_field_capacities": {
