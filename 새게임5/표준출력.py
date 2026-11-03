@@ -135,9 +135,22 @@ def changes_text(record):
         if len(rows)==len(nationwide) and {node for _,node in rows}==nationwide:
             collapsed[rows[0][0]]='전국 '+field+' 연성장 보정 '+value+'%p · '+quarter_label(start)+'~'+quarter_label(end-1)+' · 10년'
             hidden.update(index for index,_ in rows[1:])
+    population_rows=[c for c in record['changes'] if c.get('label','').endswith(' 외부 인구 유입·정착') and 'before' in c and 'after' in c]
+    population_shown=False
     shown_pools=set()
     for index,c in enumerate(record['changes']):
         if index in hidden:continue
+        if c in population_rows:
+            if population_shown:continue
+            population_shown=True
+            deltas=[g.number(row['after'])-g.number(row['before']) for row in population_rows]
+            each=sum(deltas)//len(deltas)
+            if all(delta==each for delta in deltas[:-1]) and deltas[-1]>=each:
+                line='인구 유입·정착: 거점당 '+format(each,'+,')+'명'
+                remainder=deltas[-1]-each
+                if remainder:line+='(잔여 '+format(remainder,',')+'명은 '+population_rows[-1]['label'].removesuffix(' 외부 인구 유입·정착')+')'
+            else:line='인구 유입·정착: 총 '+format(sum(deltas),'+,')+'명('+str(len(deltas))+'개 거점 배분)'
+            lines.append(esc(line));continue
         if index in collapsed:
             lines.append(esc(collapsed[index]));continue
         pool=c.get('growth_pool')
