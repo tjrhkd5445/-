@@ -1,0 +1,1444 @@
+{
+  "capacity_revalidations": [
+    {
+      "before": {
+        "automatic_faction_transfer": true,
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              104
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "왕권파": 4,
+              "외교총괄 역량": 0,
+              "조선 외교": 2,
+              "조선 해군": 1
+            },
+            "source_field_id": 104,
+            "total": 7
+          },
+          "2": {
+            "applied_capacity_field_ids": [
+              107
+            ],
+            "applied_modifier_ids": [],
+            "automatic_modifier_ids": [],
+            "excluded": [],
+            "parts": {
+              "법제·사법정책 역량": 0,
+              "안동김씨파": 2,
+              "조선 해군": 1,
+              "조선 행정": 5
+            },
+            "source_field_id": 107,
+            "total": 8
+          },
+          "3": {
+            "applied_capacity_field_ids": [
+              140
+            ],
+            "applied_modifier_ids": [
+              "1836q4-event-2:component",
+              "q24-slot-1-event:component"
+            ],
+            "automatic_modifier_ids": [
+              "1836q4-event-2:component",
+              "q24-slot-1-event:component"
+            ],
+            "excluded": [],
+            "parts": {
+              "구휼·사회보장 역량": 2,
+              "왕권파": 4,
+              "조선 보건": 1,
+              "조선 해군": 1
+            },
+            "source_field_id": 140,
+            "total": 8
+          }
+        },
+        "choice_opportunities": [
+          {
+            "count_before": 0,
+            "effect": "growth",
+            "eligible_fields": [
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              119,
+              120,
+              121,
+              122,
+              124,
+              125,
+              126,
+              127,
+              130,
+              131,
+              132,
+              134,
+              136,
+              137,
+              140,
+              141,
+              143
+            ],
+            "field_id": 104,
+            "number": 1,
+            "selection_method": "uniform",
+            "target": "해군"
+          },
+          {
+            "count_before": 0,
+            "effect": "growth",
+            "eligible_fields": [
+              101,
+              102,
+              103,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              119,
+              120,
+              121,
+              122,
+              124,
+              125,
+              126,
+              127,
+              130,
+              131,
+              132,
+              134,
+              136,
+              137,
+              140,
+              141,
+              143
+            ],
+            "field_id": 107,
+            "number": 2,
+            "selection_method": "uniform",
+            "target": "해군"
+          },
+          {
+            "count_before": 1,
+            "effect": "growth",
+            "eligible_fields": [
+              101,
+              102,
+              103,
+              105,
+              106,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              119,
+              120,
+              121,
+              122,
+              124,
+              125,
+              126,
+              127,
+              130,
+              131,
+              132,
+              134,
+              136,
+              137,
+              140,
+              141,
+              143
+            ],
+            "field_id": 140,
+            "number": 3,
+            "selection_method": "uniform",
+            "target": "해군"
+          }
+        ],
+        "choice_opportunity_version": 2,
+        "choices": [
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "해군",
+                "외교"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q27-slot-3-event-1"
+            },
+            "burden_reason": "기존 담당자·인력·기구·공간 안의 운영 조정. 추가희생과 기존 손실의 중복 보상 없음.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "생활권을 구분한 훈련 협의의 혼선",
+              "field_id": 104,
+              "success_name": "생활권을 구분한 훈련 협의의 숙련"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자·인력·기구·공간 안의 운영 조정. 추가희생과 기존 손실의 중복 보상 없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 해군 −1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 해군 −0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 해군 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 해군 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 해군 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 해군 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 해군 (수군의 연안 관측·조난 지원 숙련 개선)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "수군의 연안 관측·조난 지원 숙련 개선",
+              "nonduplication": "진행사업·새 인구·현금·정치 영향력을 독립 보조 효과로 중복 지급하지 않는다.",
+              "primary": "growth",
+              "reason": "구체 행동이 동일한 핵심 대상의 직접 성과를 달성한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "수군의 연안 관측·조난 지원 숙련 개선",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": null,
+                "reason": "수군의 연안 관측·조난 지원 숙련 개선",
+                "scope": "central",
+                "score": "해군"
+              }
+            ],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "q27-slot-3-event-1",
+            "proposer_id": "person-03-foreign-minister-4",
+            "relative_forecast": {
+              "advantage": -1.4205843138353247,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": 0.5000245156621386,
+                "base": 412.9714416271074,
+                "budget": 0.0,
+                "development_log2": 0.0030245156621386826,
+                "expert": 2.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "민심"
+                  ],
+                  "initial_national_scores": {
+                    "민심": 360.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "민심": 360.0,
+                    "행정": 390.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "민심": 396.1620102484206,
+                  "행정": 430.49410894453945
+                },
+                "political": 1.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": -1.830034422678586,
+                "base": 150.4638787839456,
+                "budget": 0.0,
+                "development_log2": -0.048834422678586176,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "해군",
+                    "외교"
+                  ],
+                  "initial_national_scores": {
+                    "외교": 160.0,
+                    "해군": 120.0
+                  },
+                  "initial_scores": {
+                    "외교": 160.0,
+                    "해군": 120.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 3,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "외교": 177.72765787733874,
+                  "해군": 127.38241807212
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.024856665986386584,
+                "대실패": 0.3451433340136134,
+                "성공": 0.16971333197277316,
+                "실패": 0.23228499897957988,
+                "초성공": 0,
+                "초실패": 0.22800166904764693
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -1.830034422678586,
+              "base": 150.4638787839456,
+              "budget": 0.0,
+              "development_log2": -0.048834422678586176,
+              "expert": 0.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "해군",
+                  "외교"
+                ],
+                "initial_national_scores": {
+                  "외교": 160.0,
+                  "해군": 120.0
+                },
+                "initial_scores": {
+                  "외교": 160.0,
+                  "해군": 120.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 3,
+                "node_id": null,
+                "quarter": 0
+              },
+              "national_scores": {
+                "외교": 177.72765787733874,
+                "해군": 127.38241807212
+              },
+              "political": 4.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "현재 권한·기술·인력으로 실행할 수 있으나 당사자의 이해·안전·접근 범위와 실제 작업을 맞추어야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "수군과 주민의 생활권·위험 구역 협상으로 제한된 훈련 진입 합의",
+              "burden": "기존 인력·공적 공간·연락 경로를 사용하고 강제 무상 동원·새 권리 침해·독립 지원 약속은 하지 않는다.",
+              "observable_result": "같은 사건의 공통 성과를 실제 달성함"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 주민 대표와 수군 지휘관이 함께 위험 구역과 생활 동선을 현장에서 정하도록 하겠사옵니다. 조난 지원·관측 연습에서 주민이 쓰는 곳을 제외하고 그 범위를 미리 알려, 진입로를 다시 열어도 생활에 위험이 없다는 조건으로 훈련을 잇겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1",
+              "version": 3
+            },
+            "title": "생활권을 구분한 훈련 협의",
+            "total_terms_version": 1,
+            "workload_reference": {
+              "base": "155.6441776795581531413636595558647970918",
+              "fields": {
+                "외교": {
+                  "growth_multiplier": "5.657142857142857142857142857142857142855",
+                  "initial": "160",
+                  "trend_field": "외교",
+                  "value": "179.8540782373480005873812691697070881061"
+                },
+                "해군": {
+                  "growth_multiplier": "5.535714285714285714285714285714285714285",
+                  "initial": "120",
+                  "trend_field": "해군",
+                  "value": "134.6931372530609040769071748846548550589"
+                }
+              },
+              "node_id": null,
+              "quarter": 27,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "해군",
+                "행정"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q27-slot-3-event-2"
+            },
+            "burden_reason": "기존 담당자·인력·기구·공간 안의 운영 조정. 추가희생과 기존 손실의 중복 보상 없음.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "공적 해안 경계와 제한 사용 처분의 혼선",
+              "field_id": 107,
+              "success_name": "공적 해안 경계와 제한 사용 처분의 숙련"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자·인력·기구·공간 안의 운영 조정. 추가희생과 기존 손실의 중복 보상 없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 해군 −1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 해군 −0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 해군 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 해군 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 해군 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 해군 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 해군 (수군의 연안 관측·조난 지원 숙련 개선)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "수군의 연안 관측·조난 지원 숙련 개선",
+              "nonduplication": "진행사업·새 인구·현금·정치 영향력을 독립 보조 효과로 중복 지급하지 않는다.",
+              "primary": "growth",
+              "reason": "구체 행동이 동일한 핵심 대상의 직접 성과를 달성한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "수군의 연안 관측·조난 지원 숙련 개선",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": null,
+                "reason": "수군의 연안 관측·조난 지원 숙련 개선",
+                "scope": "central",
+                "score": "해군"
+              }
+            ],
+            "mode": "immediate",
+            "number": 2,
+            "policy_id": "q27-slot-3-event-2",
+            "proposer_id": "person-06-justice-minister-7",
+            "relative_forecast": {
+              "advantage": -1.2863421778174275,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": 0.5000245156621386,
+                "base": 412.9714416271074,
+                "budget": 0.0,
+                "development_log2": 0.0030245156621386826,
+                "expert": 2.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "민심"
+                  ],
+                  "initial_national_scores": {
+                    "민심": 360.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "민심": 360.0,
+                    "행정": 390.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "민심": 396.1620102484206,
+                  "행정": 430.49410894453945
+                },
+                "political": 1.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": -1.6371023502182567,
+                "base": 234.17382552957974,
+                "budget": 0.0,
+                "development_log2": -0.03550235021825676,
+                "expert": 0.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "해군",
+                    "행정"
+                  ],
+                  "initial_national_scores": {
+                    "해군": 120.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "해군": 120.0,
+                    "행정": 390.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 5,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "해군": 127.38241807212,
+                  "행정": 430.49410894453945
+                },
+                "political": 2.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.03277396227736551,
+                "대실패": 0.33630138363017953,
+                "성공": 0.18369861636982043,
+                "실패": 0.24277396227736536,
+                "초성공": 0,
+                "초실패": 0.20445207544526917
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -1.6371023502182567,
+              "base": 234.17382552957974,
+              "budget": 0.0,
+              "development_log2": -0.03550235021825676,
+              "expert": 0.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "해군",
+                  "행정"
+                ],
+                "initial_national_scores": {
+                  "해군": 120.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "해군": 120.0,
+                  "행정": 390.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 5,
+                "node_id": null,
+                "quarter": 0
+              },
+              "national_scores": {
+                "해군": 127.38241807212,
+                "행정": 430.49410894453945
+              },
+              "political": 2.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "현재 권한·기술·인력으로 실행할 수 있으나 당사자의 이해·안전·접근 범위와 실제 작업을 맞추어야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "해안의 공적 사용 경계·생활권을 확인한 제한 처분과 적법한 대체 진입",
+              "burden": "기존 인력·공적 공간·연락 경로를 사용하고 강제 무상 동원·새 권리 침해·독립 지원 약속은 하지 않는다.",
+              "observable_result": "같은 사건의 공통 성과를 실제 달성함"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 관아가 공적으로 쓸 수 있는 해안과 주민이 적법하게 쓰는 자리를 먼저 가리겠사옵니다. 공적 구간에서도 주민 통로와 위험 범위를 제한해 사용하도록 처분하고, 사유지를 쓰지 않는 진입로로 관측·구조 연습을 이어가겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1",
+              "version": 3
+            },
+            "title": "공적 해안 경계와 제한 사용 처분",
+            "total_terms_version": 1,
+            "workload_reference": {
+              "base": "240.0079475741729810053411385550411410262",
+              "fields": {
+                "해군": {
+                  "growth_multiplier": "5.535714285714285714285714285714285714285",
+                  "initial": "120",
+                  "trend_field": "해군",
+                  "value": "134.6931372530609040769071748846548550589"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "390",
+                  "trend_field": "행정",
+                  "value": "427.6670368924673505651491017826922277557"
+                }
+              },
+              "node_id": null,
+              "quarter": 27,
+              "version": "era-workload-v1"
+            }
+          },
+          {
+            "base_cash_cost": "0",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "해군",
+                "보건"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "q27-slot-3-event-3"
+            },
+            "burden_reason": "기존 담당자·인력·기구·공간 안의 운영 조정. 추가희생과 기존 손실의 중복 보상 없음.",
+            "cash_cost": "0.00",
+            "component_spec": {
+              "failure_name": "주거지 밖의 기존 공공 해안으로 이전의 혼선",
+              "field_id": 140,
+              "success_name": "주거지 밖의 기존 공공 해안으로 이전의 숙련"
+            },
+            "cost_profile": "무료운영",
+            "disclosure": {
+              "burden_reason": "기존 담당자·인력·기구·공간 안의 운영 조정. 추가희생과 기존 손실의 중복 보상 없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [
+                    "조선 중앙 해군 −1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [
+                    "조선 중앙 해군 −0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [
+                    "조선 중앙 해군 0.00%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [
+                    "조선 중앙 해군 +0.38%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [
+                    "조선 중앙 해군 +1.50%p"
+                  ],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.00",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [
+                    "조선 중앙 해군 +2.63%p"
+                  ],
+                  "start_direct": []
+                }
+              ],
+              "targets": [
+                "조선 중앙 해군 (수군의 연안 관측·조난 지원 숙련 개선)"
+              ]
+            },
+            "economy_multiplier": "1.00",
+            "effect_review": {
+              "direct_result": "수군의 연안 관측·조난 지원 숙련 개선",
+              "nonduplication": "진행사업·새 인구·현금·정치 영향력을 독립 보조 효과로 중복 지급하지 않는다.",
+              "primary": "growth",
+              "reason": "구체 행동이 동일한 핵심 대상의 직접 성과를 달성한다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "수군의 연안 관측·조난 지원 숙련 개선",
+            "extra_burden": "1",
+            "growth_targets": [
+              {
+                "country": "조선",
+                "node_id": null,
+                "reason": "수군의 연안 관측·조난 지원 숙련 개선",
+                "scope": "central",
+                "score": "해군"
+              }
+            ],
+            "mode": "immediate",
+            "number": 3,
+            "policy_id": "q27-slot-3-event-3",
+            "proposer_id": "person-40-princess-lee-myeonghui-41",
+            "relative_forecast": {
+              "advantage": -1.2260329877220386,
+              "distribution_kind": "opposed",
+              "opponent": {
+                "advantage": 0.5000245156621386,
+                "base": 412.9714416271074,
+                "budget": 0.0,
+                "development_log2": 0.0030245156621386826,
+                "expert": 2.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "민심"
+                  ],
+                  "initial_national_scores": {
+                    "민심": 360.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "민심": 360.0,
+                    "행정": 390.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "민심": 396.1620102484206,
+                  "행정": 430.49410894453945
+                },
+                "political": 1.0,
+                "royal": 0.0
+              },
+              "ours": {
+                "advantage": -1.550426308115082,
+                "base": 116.76782362617232,
+                "budget": 0.0,
+                "development_log2": -0.0866263081150822,
+                "expert": 2.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "해군",
+                    "보건"
+                  ],
+                  "initial_national_scores": {
+                    "보건": 100.0,
+                    "해군": 120.0
+                  },
+                  "initial_scores": {
+                    "보건": 100.0,
+                    "해군": 120.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 2,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "보건": 107.0377281319415,
+                  "해군": 127.38241807212
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.037232785614867536,
+                "대실패": 0.3303562858468433,
+                "성공": 0.18964371415315684,
+                "실패": 0.2472327856148675,
+                "초성공": 0,
+                "초실패": 0.19553442877026486
+              },
+              "requirement": 0,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -1.550426308115082,
+              "base": 116.76782362617232,
+              "budget": 0.0,
+              "development_log2": -0.0866263081150822,
+              "expert": 2.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "해군",
+                  "보건"
+                ],
+                "initial_national_scores": {
+                  "보건": 100.0,
+                  "해군": 120.0
+                },
+                "initial_scores": {
+                  "보건": 100.0,
+                  "해군": 120.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 2,
+                "node_id": null,
+                "quarter": 0
+              },
+              "national_scores": {
+                "보건": 107.0377281319415,
+                "해군": 127.38241807212
+              },
+              "political": 4.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "현재 권한·기술·인력으로 실행할 수 있으나 당사자의 이해·안전·접근 범위와 실제 작업을 맞추어야 한다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "생활 취약 주민을 보호하며 주거지 밖 기존 공공 해안으로 동일 훈련 이전",
+              "burden": "기존 인력·공적 공간·연락 경로를 사용하고 강제 무상 동원·새 권리 침해·독립 지원 약속은 하지 않는다.",
+              "observable_result": "같은 사건의 공통 성과를 실제 달성함"
+            },
+            "reward_kind": "무료즉시",
+            "speech": "전하, 아이와 노약자가 드나드는 생활 공간을 고집하지 않고, 기존 공공 해안 중 주거지와 떨어진 곳으로 같은 연습을 옮기겠사옵니다. 수군 담당자가 안전과 왕래를 살피고 주민이 쓰지 않는 진입로를 정하여, 주민의 막은 길을 억지로 열지 않고 관측·조난 지원을 익히게 하겠사옵니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1",
+              "version": 3
+            },
+            "title": "주거지 밖의 기존 공공 해안으로 이전",
+            "total_terms_version": 1,
+            "workload_reference": {
+              "base": "123.9938950619250371735801941969547730794",
+              "fields": {
+                "보건": {
+                  "growth_multiplier": "7.09883720930232558139534883720930232558",
+                  "initial": "100",
+                  "trend_field": "보건",
+                  "value": "114.1445386615515382127078432804809138801"
+                },
+                "해군": {
+                  "growth_multiplier": "5.535714285714285714285714285714285714285",
+                  "initial": "120",
+                  "trend_field": "해군",
+                  "value": "134.6931372530609040769071748846548550589"
+                }
+              },
+              "node_id": null,
+              "quarter": 27,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "growth",
+        "core_target": "해군",
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "29e9979b57be0e2a73b0c98af9cad7e3e8d40753f6ef738331af9a0ee78f6291",
+        "effect_selection_version": 1,
+        "field_ids": [
+          104,
+          107,
+          140
+        ],
+        "growth_target_selection": {
+          "count_before": 0,
+          "eligible_targets": [
+            "행정",
+            "재정",
+            "민심",
+            "농림수산",
+            "산업",
+            "상업",
+            "교통·통신",
+            "교육",
+            "기술",
+            "보건",
+            "외교",
+            "육군",
+            "해군"
+          ],
+          "least_used_targets": [
+            "행정",
+            "재정",
+            "민심",
+            "상업",
+            "교통·통신",
+            "기술",
+            "외교",
+            "육군",
+            "해군"
+          ],
+          "version": 1
+        },
+        "id": "q27-slot-3-event",
+        "opponent": {
+          "action": "현재 장소·방식의 수군 훈련을 거부하고 해당 생활 공간의 진입로를 막는다.",
+          "basis": {
+            "attitude_countries": [],
+            "country": "조선",
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "modifier_reviews": []
+          },
+          "capacity_field_ids": [
+            118
+          ],
+          "faction": "풍양조씨파",
+          "faction_basis_reason": "고정 상황에서 상대가 풍양조씨파 관원에게 지지·중재를 청한 연결이다. 파벌 전체의 불법·반왕을 뜻하지 않는다.",
+          "failure_effect": "해안 훈련의 생활권 충돌이 풀리지 않아 관측·조난 지원 훈련 개선이 지연된다.",
+          "name": "수군의 해안 훈련 장소 진입로를 막은 포구 주민 대표들",
+          "relative_power": {
+            "advantage": 0.5000245156621386,
+            "base": 412.9714416271074,
+            "budget": 0.0,
+            "development_log2": 0.0030245156621386826,
+            "expert": 2.0,
+            "initial_anchor": {
+              "country": "조선",
+              "fields": [
+                "행정",
+                "민심"
+              ],
+              "initial_national_scores": {
+                "민심": 360.0,
+                "행정": 390.0
+              },
+              "initial_scores": {
+                "민심": 360.0,
+                "행정": 390.0
+              },
+              "log2_relative": 0.0,
+              "national_bonus": 8,
+              "node_id": null,
+              "quarter": 0
+            },
+            "national_scores": {
+              "민심": 396.1620102484206,
+              "행정": 430.49410894453945
+            },
+            "political": 1.0,
+            "royal": 0.0
+          },
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "상대는 해당 길목 또는 생활 공간의 출입을 막는 당면 수단을 갖지만 다른 지역·부처 전체를 통제하지 않는다."
+          },
+          "requirement_value": 0,
+          "workload_reference": {
+            "base": "412.1065809264731788848232521325968001600",
+            "fields": {
+              "민심": {
+                "growth_multiplier": "4.278301886792452830188679245283018867924",
+                "initial": "360",
+                "trend_field": "민심",
+                "value": "397.1122845402048682138497617757723200318"
+              },
+              "행정": {
+                "growth_multiplier": "3.919246031746031746031746031746031746032",
+                "initial": "390",
+                "trend_field": "행정",
+                "value": "427.6670368924673505651491017826922277557"
+              }
+            },
+            "node_id": null,
+            "quarter": 27,
+            "version": "era-workload-v1"
+          }
+        },
+        "opponent_bonus": {
+          "applied_capacity_field_ids": [],
+          "applied_modifier_ids": [],
+          "automatic_modifier_ids": [],
+          "excluded": [],
+          "parts": {
+            "조선 민심": 4,
+            "조선 행정": 5,
+            "주민협의 역량": 2,
+            "풍양조씨파": 1
+          },
+          "source_field_id": null,
+          "total": 12
+        },
+        "person_field_catalog_hash": "cc749f80f4d57f96fcb154ef9b31c7ce8446472c1a5cbf51303ab8a9198e0abc",
+        "person_field_version": 2,
+        "quarter": 27,
+        "relative_node_id": null,
+        "relative_rule": {
+          "anchor_quarter": 0,
+          "calibration": {
+            "held_out": false,
+            "historical_cases": 63,
+            "success_mae_pp": 2.77581,
+            "success_max_error_pp": 5.20336
+          },
+          "coefficients": {
+            "agreed_start_royal": 0.2,
+            "budget": 0.553,
+            "completion_expert": 0.2,
+            "expert": 0.4406,
+            "initial_national": 0.5638,
+            "nonopposed_intercept": 0.4935,
+            "opposed_contrast": 0.6958,
+            "opposed_difficulty": 0.7268,
+            "opposed_tie": 0.20067069546215124,
+            "relative_development": 1.0,
+            "roleplay": 0.5077,
+            "royal": 0.4345,
+            "support": 0.474
+          },
+          "completion_conditions": false,
+          "difficulty": {
+            "극한": {
+              "completion": 2.1972245773362196,
+              "nonopposed": 2.9444389791664403,
+              "opposed": 1.4,
+              "reward": "1.75"
+            },
+            "다소어려움": {
+              "completion": 0.4054651081081644,
+              "nonopposed": 0.8472978603872037,
+              "opposed": 0.35,
+              "reward": "1.15"
+            },
+            "매우쉬움": {
+              "completion": -0.8472978603872037,
+              "nonopposed": -1.3862943611198906,
+              "opposed": -0.7,
+              "reward": "0.60"
+            },
+            "매우어려움": {
+              "completion": 1.3862943611198906,
+              "nonopposed": 2.1972245773362196,
+              "opposed": 1.05,
+              "reward": "1.50"
+            },
+            "보통": {
+              "completion": 0,
+              "nonopposed": 0.4054651081081644,
+              "opposed": 0,
+              "reward": "1.00"
+            },
+            "쉬움": {
+              "completion": -0.4054651081081644,
+              "nonopposed": -0.4054651081081644,
+              "opposed": -0.35,
+              "reward": "0.80"
+            },
+            "어려움": {
+              "completion": 0.8472978603872037,
+              "nonopposed": 1.3862943611198906,
+              "opposed": 0.7,
+              "reward": "1.30"
+            }
+          },
+          "draw_sides": 9007199254740992,
+          "national_floor": 1,
+          "national_reference": 7,
+          "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+          "support_knee": 5,
+          "support_reference": 3,
+          "version": "integrated-v2"
+        },
+        "reporter_id": "person-03-foreign-minister-4",
+        "result_speech": {
+          "대성공": "전하, 정한 방도를 실행하여 당면한 성과를 이루었사옵니다.",
+          "대실패": "전하, 정한 방식이 현장에 충분히 맞지 않아 기대한 성과에 이르지 못하였사옵니다.",
+          "성공": "전하, 정한 방도를 실행하여 당면한 성과를 이루었사옵니다.",
+          "실패": "전하, 정한 방식이 현장에 충분히 맞지 않아 기대한 성과에 이르지 못하였사옵니다.",
+          "초성공": "전하, 정한 방도를 실행하여 당면한 성과를 이루었사옵니다.",
+          "초실패": "전하, 정한 방식이 현장에 충분히 맞지 않아 기대한 성과에 이르지 못하였사옵니다."
+        },
+        "royal_outcome_rule": {
+          "failure_by_grade": {
+            "대실패": "-0.4",
+            "실패": "-0.2",
+            "초실패": "-0.6"
+          },
+          "growth": "기본 성장0·활성 성장 보정 종료·미정산 누적분 중단·현재 점수 유지",
+          "legacy": "기공개 사건은 저장 판정 기준과 기존 왕권 증감률 보존",
+          "mode": "percent",
+          "scope": "직접 선택 최초 판정·장기 착수 포함·비대항 실패 포함·완료/자동처리 제외",
+          "score_use": "요청형 왕권보정 전용·신규 국정 입력/성장 보상 금지",
+          "success_by_grade": {
+            "대성공": "0.4",
+            "성공": "0.2",
+            "초성공": "0.6"
+          },
+          "version": 3
+        },
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "situation": {
+          "context_basis": "1842년4분기 승인된 구상에 따른 교육·농가 운반·수군 훈련·공동 열람의 현안. 현재 기술·기존 권한을 이용한다.",
+          "fact_status": "공개된 문제·요구·행동만 사건 사실로 확정한다. 범죄·질병·전투·주민 강제 동원·새 외교 권리는 확정하지 않는다.",
+          "problem": "전하, 수군이 기존 연안의 관측과 조난 지원을 연습하려는 곳이 포구 주민의 생활 공간과 겹쳐, 주민 대표들이 위험과 생활 침해를 이유로 진입로를 막고 있사옵니다. 풍양조씨파 관원에게 중재를 청한 이들은 주민과 물자가 드나드는 곳을 훈련에 그대로 내줄 수 없다고 하옵니다. 주민을 억지로 동원하지 않으면서 연안 관측과 구조의 숙련을 이어갈 방도를 정하여 주시옵소서.",
+          "stakeholders": [
+            {
+              "action": "현재 장소·방식의 수군 훈련을 거부하고 해당 생활 공간의 진입로를 막는다.",
+              "actor": "수군의 해안 훈련 장소 진입로를 막은 포구 주민 대표들",
+              "demand": "주민의 동선·생활권과 훈련의 위험 범위를 분리할 것",
+              "interest": "생활 공간의 안전과 자유로운 왕래"
+            }
+          ],
+          "stakes": "생활 공간의 안전과 자유로운 왕래"
+        },
+        "situation_hash": "448f20d97acdaf5b9af3428d2eff983a676c5ed981b66beaed61c57f4fd68eb9",
+        "slot_id": "q27-slot-3",
+        "speech": "전하, 수군이 기존 연안의 관측과 조난 지원을 연습하려는 곳이 포구 주민의 생활 공간과 겹쳐, 주민 대표들이 위험과 생활 침해를 이유로 진입로를 막고 있사옵니다. 풍양조씨파 관원에게 중재를 청한 이들은 주민과 물자가 드나드는 곳을 훈련에 그대로 내줄 수 없다고 하옵니다. 주민을 억지로 동원하지 않으면서 연안 관측과 구조의 숙련을 이어갈 방도를 정하여 주시옵소서.",
+        "stakeholder_review": [
+          {
+            "action": "현재 장소·방식의 수군 훈련을 거부하고 해당 생활 공간의 진입로를 막는다.",
+            "actor": "수군의 해안 훈련 장소 진입로를 막은 포구 주민 대표들",
+            "demand": "주민의 동선·생활권과 훈련의 위험 범위를 분리할 것",
+            "interest": "생활 공간의 안전과 자유로운 왕래"
+          }
+        ],
+        "status": "published",
+        "title": "중앙 · 포구 생활권과 수군 연안 훈련",
+        "type": "actual_opposition",
+        "type_reason": "경비의 일괄 통제 또는 주민의 물리적 진입로 차단을 실제 해소·우회해야 한다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "ceiling",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "event_id": "q27-slot-3-event",
+      "player_text": "중1: 1 왕권보정 주민협의",
+      "quarter": 27,
+      "reason": "명시 요청 역량의 구체 집행 관련성을 검토해 선택안에만 적용. 기본 출처·상대·공개 효과·기간 기준 보존."
+    }
+  ]
+}
