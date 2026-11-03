@@ -56,3 +56,20 @@ class EventConcepts(unittest.TestCase):
         state=self.m.review(state,self.payload(state),self.api)
         draft=e.dependency('사건입력틀').build(state,self.sid,self.api)
         self.assertEqual(draft['command'],'freeze-situation')
+    def test_field_linkage_missing_wrong_field_and_stale_prose(self):
+        from generation_concept_fixture import linkage_rows,final_linkage
+        slot=dict(field_linkage_version=1,field_ids=[104,107,140],drawn_type='actual_opposition')
+        rows=linkage_rows(slot)
+        for invalid in (None,rows[:2],list(reversed(rows))):
+            with self.assertRaises(ValueError):self.m.validate_linkage(invalid,slot,self.api)
+        copied=[dict(rows[0],number=n,field_id=fid) for n,fid in enumerate(slot['field_ids'],1)]
+        with self.assertRaisesRegex(ValueError,'복사'):self.m.validate_linkage(copied,slot,self.api)
+        slot['concept_review']=dict(field_linkage_reviews=rows)
+        event={'choices':[dict(number=n,component_spec={'field_id':fid},response={'action':f'행동{n}'},speech=f'대사{n}') for n,fid in enumerate(slot['field_ids'],1)]}
+        final_linkage(event,slot,e);self.m.validate_final_linkage(event,slot,self.api)
+        event['choices'][0]['speech']='바뀐 대사'
+        with self.assertRaisesRegex(ValueError,'재검토'):self.m.validate_final_linkage(event,slot,self.api)
+        legacy=dict(slot);legacy.pop('field_linkage_version')
+        self.m.validate_final_linkage({'choices':[]},legacy,self.api)
+        foreign=dict(slot,diplomacy_selection={'country':'영국'})
+        self.assertFalse(self.m.linkage_required(foreign))

@@ -72,7 +72,7 @@ class CommonEventV2(unittest.TestCase):
         with self.assertRaises(ValueError):m.validate(bad,slot,api)
     def test_publish_and_resolve_common_growth_and_inflow(self):
         from test_standard_runtime import event_payload
-        from generation_concept_fixture import approve
+        from generation_concept_fixture import approve,final_linkage
         from unittest.mock import patch
         for effect in ('growth','population_inflow'):
             s=e.begin_quarter(self.state());nid=next(iter(s['countries']['조선']['nodes']))
@@ -92,6 +92,7 @@ class CommonEventV2(unittest.TestCase):
                 else:
                     c['growth_targets']=[]
                     c['population_settlement']=dict(node_ids=[nid],source_country='청나라',source_basis='국외 귀환민',settlement_basis='확보된 거처')
+            final_linkage(p,slot,e)
             before=s['countries']['조선']['nodes'][nid]['population'];s=e.publish_event(s,p)
             with patch.object(e,'grade',return_value='성공'):out=e.resolve_event(s,p['id'],1)
             self.assertEqual(out['events'][p['id']]['choice_opportunity_version'],2)
