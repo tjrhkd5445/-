@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 936,
+  "revision": 940,
   "quarter_index": 28,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "128.65624225284120",
         "외교": "186.7473365146136915625000000000000000",
         "공군": "0",
-        "왕권": "289.8021147828017800650892384668651545734"
+        "왕권": "290.3805621176975920013469016174976199518"
       }
     },
     "일본": {
@@ -2571,7 +2571,7 @@
     }
   ],
   "aviation_introduced": false,
-  "royal_used": false,
+  "royal_used": true,
   "effects": [
     {
       "source_id": "1836q1-한성-14-1",
@@ -10209,7 +10209,14 @@
             "행정"
           ],
           "attitude_countries": [],
-          "capacity_reviews": [],
+          "capacity_reviews": [
+            {
+              "field_id": 137,
+              "request_id": "royal-university-construction-capacity-correction",
+              "applies": true,
+              "reason": "기존 공개안의 강의실·도서관·실습실 개수와 집기 제작·설치에 직접 기여. 기본 교육·인력양성의 교관·교재·교육과정 준비와 중복 없음."
+            }
+          ],
           "policy_id": "royal-university-admin-management-law"
         },
         "requirement": {
@@ -10365,6 +10372,53 @@
           "completion_requirement": 0.4054651081081644
         },
         "total_terms_version": 1,
+        "relative_forecast": {
+          "version": "integrated-v2",
+          "advantage": 0.32497216795965467,
+          "distribution_kind": "nonopposed",
+          "ours": {
+            "base": 296.59242602990355,
+            "national_scores": {
+              "교육": 199.15214691456575,
+              "행정": 441.70785272046726
+            },
+            "expert": 5.0,
+            "political": 1.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": 0.6787700283468583,
+            "development_log2": -0.012429971653141525,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "교육",
+                "행정"
+              ],
+              "initial_scores": {
+                "교육": 185.0,
+                "행정": 390.0
+              },
+              "initial_national_scores": {
+                "교육": 185.0,
+                "행정": 390.0
+              },
+              "national_bonus": 6,
+              "log2_relative": 0.0
+            }
+          },
+          "opponent": null,
+          "requirement": 0.8472978603872037,
+          "probabilities": {
+            "초실패": 0,
+            "대실패": 0.11946447265642375,
+            "실패": 0.3,
+            "성공": 0.40000000000000013,
+            "대성공": 0.18053552734357614,
+            "초성공": 0
+          }
+        },
         "effect_selection_version": 1,
         "economy_multiplier": "1.00",
         "base_cash_cost": 13,
@@ -10479,11 +10533,11 @@
             "교육": 199.15214691456575,
             "행정": 441.70785272046726
           },
-          "expert": 2.0,
+          "expert": 5.0,
           "political": 1.0,
           "royal": 0.0,
           "budget": 0.0,
-          "advantage": -0.6430299716531415,
+          "advantage": 0.6787700283468583,
           "development_log2": -0.012429971653141525,
           "initial_anchor": {
             "quarter": 0,
@@ -10505,53 +10559,6 @@
             "log2_relative": 0.0
           }
         },
-        "relative_forecast": {
-          "version": "integrated-v2",
-          "advantage": -0.9968278320403452,
-          "distribution_kind": "nonopposed",
-          "ours": {
-            "base": 296.59242602990355,
-            "national_scores": {
-              "교육": 199.15214691456575,
-              "행정": 441.70785272046726
-            },
-            "expert": 2.0,
-            "political": 1.0,
-            "royal": 0.0,
-            "budget": 0.0,
-            "advantage": -0.6430299716531415,
-            "development_log2": -0.012429971653141525,
-            "initial_anchor": {
-              "quarter": 0,
-              "country": "조선",
-              "node_id": null,
-              "fields": [
-                "교육",
-                "행정"
-              ],
-              "initial_scores": {
-                "교육": 185.0,
-                "행정": 390.0
-              },
-              "initial_national_scores": {
-                "교육": 185.0,
-                "행정": 390.0
-              },
-              "national_bonus": 6,
-              "log2_relative": 0.0
-            }
-          },
-          "opponent": null,
-          "requirement": 0.8472978603872037,
-          "probabilities": {
-            "초실패": 0.030434435608508715,
-            "대실패": 0.39999999999999997,
-            "실패": 0.30000000000000004,
-            "성공": 0.26956556439149126,
-            "대성공": 0,
-            "초성공": 0
-          }
-        },
         "reward_duration": 6
       },
       "reporter_id": "person-05-education-minister-6",
@@ -10563,19 +10570,21 @@
       "completion_dc": 0,
       "completion_bonus": {
         "parts": {
-          "교육·인력양성 역량": 2
+          "교육·인력양성 역량": 2,
+          "공업·기술 역량": 3
         },
         "excluded": [],
-        "total": 2,
+        "total": 5,
         "source_field_id": 106,
         "applied_capacity_field_ids": [
-          106
+          106,
+          137
         ],
         "automatic_modifier_ids": [],
         "applied_modifier_ids": [],
         "rule": "start-capacities"
       },
-      "start_grade": "성공",
+      "start_grade": "대성공",
       "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
       "relative_rule": {
         "version": "integrated-v2",
@@ -17148,7 +17157,14 @@
               "행정"
             ],
             "attitude_countries": [],
-            "capacity_reviews": [],
+            "capacity_reviews": [
+              {
+                "field_id": 137,
+                "request_id": "royal-university-construction-capacity-correction",
+                "applies": true,
+                "reason": "기존 공개안의 강의실·도서관·실습실 개수와 집기 제작·설치에 직접 기여. 기본 교육·인력양성의 교관·교재·교육과정 준비와 중복 없음."
+              }
+            ],
             "policy_id": "royal-university-admin-management-law"
           },
           "requirement": {
@@ -17304,6 +17320,53 @@
             "completion_requirement": 0.4054651081081644
           },
           "total_terms_version": 1,
+          "relative_forecast": {
+            "version": "integrated-v2",
+            "advantage": 0.32497216795965467,
+            "distribution_kind": "nonopposed",
+            "ours": {
+              "base": 296.59242602990355,
+              "national_scores": {
+                "교육": 199.15214691456575,
+                "행정": 441.70785272046726
+              },
+              "expert": 5.0,
+              "political": 1.0,
+              "royal": 0.0,
+              "budget": 0.0,
+              "advantage": 0.6787700283468583,
+              "development_log2": -0.012429971653141525,
+              "initial_anchor": {
+                "quarter": 0,
+                "country": "조선",
+                "node_id": null,
+                "fields": [
+                  "교육",
+                  "행정"
+                ],
+                "initial_scores": {
+                  "교육": 185.0,
+                  "행정": 390.0
+                },
+                "initial_national_scores": {
+                  "교육": 185.0,
+                  "행정": 390.0
+                },
+                "national_bonus": 6,
+                "log2_relative": 0.0
+              }
+            },
+            "opponent": null,
+            "requirement": 0.8472978603872037,
+            "probabilities": {
+              "초실패": 0,
+              "대실패": 0.11946447265642375,
+              "실패": 0.3,
+              "성공": 0.40000000000000013,
+              "대성공": 0.18053552734357614,
+              "초성공": 0
+            }
+          },
           "effect_selection_version": 1,
           "economy_multiplier": "1.00",
           "base_cash_cost": 13,
@@ -17418,11 +17481,11 @@
               "교육": 199.15214691456575,
               "행정": 441.70785272046726
             },
-            "expert": 2.0,
+            "expert": 5.0,
             "political": 1.0,
             "royal": 0.0,
             "budget": 0.0,
-            "advantage": -0.6430299716531415,
+            "advantage": 0.6787700283468583,
             "development_log2": -0.012429971653141525,
             "initial_anchor": {
               "quarter": 0,
@@ -17442,53 +17505,6 @@
               },
               "national_bonus": 6,
               "log2_relative": 0.0
-            }
-          },
-          "relative_forecast": {
-            "version": "integrated-v2",
-            "advantage": -0.9968278320403452,
-            "distribution_kind": "nonopposed",
-            "ours": {
-              "base": 296.59242602990355,
-              "national_scores": {
-                "교육": 199.15214691456575,
-                "행정": 441.70785272046726
-              },
-              "expert": 2.0,
-              "political": 1.0,
-              "royal": 0.0,
-              "budget": 0.0,
-              "advantage": -0.6430299716531415,
-              "development_log2": -0.012429971653141525,
-              "initial_anchor": {
-                "quarter": 0,
-                "country": "조선",
-                "node_id": null,
-                "fields": [
-                  "교육",
-                  "행정"
-                ],
-                "initial_scores": {
-                  "교육": 185.0,
-                  "행정": 390.0
-                },
-                "initial_national_scores": {
-                  "교육": 185.0,
-                  "행정": 390.0
-                },
-                "national_bonus": 6,
-                "log2_relative": 0.0
-              }
-            },
-            "opponent": null,
-            "requirement": 0.8472978603872037,
-            "probabilities": {
-              "초실패": 0.030434435608508715,
-              "대실패": 0.39999999999999997,
-              "실패": 0.30000000000000004,
-              "성공": 0.26956556439149126,
-              "대성공": 0,
-              "초성공": 0
             }
           }
         }
@@ -17539,10 +17555,11 @@
             "조선 교육": 2,
             "조선 행정": 5,
             "풍양조씨파": 1,
-            "교육·인력양성 역량": 2
+            "교육·인력양성 역량": 2,
+            "공업·기술 역량": 3
           },
           "excluded": [],
-          "total": 10,
+          "total": 13,
           "source_field_id": 106,
           "automatic_modifier_ids": [
             "facility:한성대학당",
@@ -17553,20 +17570,23 @@
             "joseon1836-modifier-03"
           ],
           "applied_capacity_field_ids": [
-            106
+            106,
+            137
           ]
         }
       },
       "completion_bonuses": {
         "1": {
           "parts": {
-            "교육·인력양성 역량": 2
+            "교육·인력양성 역량": 2,
+            "공업·기술 역량": 3
           },
           "excluded": [],
-          "total": 2,
+          "total": 5,
           "source_field_id": 106,
           "applied_capacity_field_ids": [
-            106
+            106,
+            137
           ],
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
@@ -17819,7 +17839,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "a3972f41c63d98624d4c7969d74dcd516c5d59f4c5043d69f60cb51179076fe7"
+      "disclosure_hash": "c6c84752df3087e5ccef953eee70072d60845712f65a87816175d2b132964f73"
     }
   },
   "schedule": [
@@ -19479,6 +19499,26 @@
       "id": "resolve:university-establishment-discussion",
       "quarter": 28,
       "revision": 936
+    },
+    {
+      "id": "authorized-reopen:university-establishment-discussion",
+      "quarter": 28,
+      "revision": 937
+    },
+    {
+      "id": "player-capacity-request:royal-university-construction-capacity-correction",
+      "quarter": 28,
+      "revision": 938
+    },
+    {
+      "id": "publish:university-establishment-discussion",
+      "quarter": 28,
+      "revision": 939
+    },
+    {
+      "id": "resolve:university-establishment-discussion",
+      "quarter": 28,
+      "revision": 940
     }
   ],
   "settlements": [
@@ -27781,26 +27821,28 @@
       "speech": "전하, 재가하신 왕립종합대학과 세 학부의 설립 준비에 착수하였사옵니다.",
       "choice": 1,
       "adopted": 1,
-      "grade": "성공",
+      "grade": "대성공",
       "player_die": 8388246571470025,
-      "player_bonus": 10,
-      "player_final": 1.5084801237939622,
+      "player_bonus": 16,
+      "player_final": 7.172426815810983,
       "adjustment": 0,
       "judgment_mode": "nonopposed",
       "dc": null,
       "opponent": null,
       "opponents": [],
       "opponent_name": "",
-      "margin": 1.5084801237939622,
+      "margin": 7.172426815810983,
       "bonuses": {
         "parts": {
           "조선 교육": 2,
           "조선 행정": 5,
           "풍양조씨파": 1,
-          "교육·인력양성 역량": 2
+          "교육·인력양성 역량": 2,
+          "공업·기술 역량": 3,
+          "왕권보정": 3
         },
         "excluded": [],
-        "total": 10,
+        "total": 16,
         "source_field_id": 106,
         "automatic_modifier_ids": [
           "facility:한성대학당",
@@ -27811,7 +27853,8 @@
           "joseon1836-modifier-03"
         ],
         "applied_capacity_field_ids": [
-          106
+          106,
+          137
         ]
       },
       "opponent_bonuses": null,
@@ -27836,13 +27879,13 @@
         {
           "label": "직접 선택안 성공 왕권",
           "before": "289.2236674479059681288315753162326891950",
-          "after": "289.8021147828017800650892384668651545734"
+          "after": "290.3805621176975920013469016174976199518"
         }
       ],
       "deferred": [],
       "relative_result": {
         "version": "integrated-v2",
-        "advantage": -0.9968278320403452,
+        "advantage": 1.6284721679596548,
         "distribution_kind": "nonopposed",
         "ours": {
           "base": 296.59242602990355,
@@ -27850,11 +27893,11 @@
             "교육": 199.15214691456575,
             "행정": 441.70785272046726
           },
-          "expert": 2.0,
+          "expert": 5.0,
           "political": 1.0,
-          "royal": 0.0,
+          "royal": 3.0,
           "budget": 0.0,
-          "advantage": -0.6430299716531415,
+          "advantage": 1.9822700283468584,
           "development_log2": -0.012429971653141525,
           "initial_anchor": {
             "quarter": 0,
@@ -27879,17 +27922,17 @@
         "opponent": null,
         "requirement": 0.8472978603872037,
         "probabilities": {
-          "초실패": 0.030434435608508715,
-          "대실패": 0.39999999999999997,
-          "실패": 0.30000000000000004,
-          "성공": 0.26956556439149126,
-          "대성공": 0,
-          "초성공": 0
+          "초실패": 0,
+          "대실패": 0,
+          "실패": 0.16403976640680665,
+          "성공": 0.4,
+          "대성공": 0.4,
+          "초성공": 0.035960233593193336
         },
         "draw": 8388246571470025,
         "sides": 9007199254740992,
-        "z": 1.5084801237939622,
-        "grade": "성공"
+        "z": 7.172426815810983,
+        "grade": "대성공"
       }
     }
   ],
@@ -30816,6 +30859,24 @@
       "country": "조선",
       "field_id": 137,
       "player_text": "중2: 2 구휼·사회보장 공업·기술",
+      "quarter": 28
+    },
+    {
+      "id": "royal-university-construction-capacity-correction",
+      "policy_id": "royal-university-admin-management-law",
+      "country": "조선",
+      "field_id": 137,
+      "player_text": "아니 역량 보정 뭐 넣을지 안물어봤잖아. 왕권보정이랑 공업,기술 역량도 추가할거라고. 역량 적합한지 심사해서 다시 판정해",
+      "event_id": "university-establishment-discussion",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "공업,기술 역량도 추가",
+          "action": "한성 관유 공간에 왕립종합대학 공통 기반과 세 학부의 독립 교재·실습실 설치, 교관·관원 겸임 교육과 학사행정 통합",
+          "decision": "apply",
+          "reason": "기존 공개안의 강의실·도서관·실습실 개수와 집기 제작·설치에 직접 기여. 기본 교육·인력양성의 교관·교재·교육과정 준비와 중복 없음."
+        }
+      ],
       "quarter": 28
     }
   ],
@@ -49597,10 +49658,7 @@
     }
   },
   "report_result_ids": [
-    "q28-slot-1-event",
-    "q28-slot-2-event",
-    "q28-slot-3-event",
-    "q28-slot-4-event"
+    "university-establishment-discussion"
   ],
   "deferred_project_payments": [
     {
@@ -49610,6 +49668,1409 @@
       "amount": "13.00",
       "status": "pending",
       "player_text": "착수는 하되 현금은 다음분기에 세입이 들어오면 그때 한번에 정산합시다."
+    }
+  ],
+  "authorized_rejudgments": [
+    {
+      "quarter": 28,
+      "player_text": "아니 역량 보정 뭐 넣을지 안물어봤잖아. 왕권보정이랑 공업,기술 역량도 추가할거라고. 역량 적합한지 심사해서 다시 판정해",
+      "reason": "추가 역량 확정 전 조기 판정 정정. 사용자 명시 재판정 요청. 기존 추첨값 유지, 구 결과·사업·채무·왕권 변동을 이력 보존 후 동일 사건만 재검수.",
+      "previous_event": {
+        "id": "university-establishment-discussion",
+        "slot_id": "q28-special-university-establishment-discussion",
+        "title": "자유행동 · 대학 설립 논의",
+        "type": "policy_competition",
+        "field_ids": [
+          106,
+          101,
+          137
+        ],
+        "reporter_id": "person-05-education-minister-6",
+        "speech": "전하, 대학을 세워 어떠한 학문을 깊이 가르치고 어떤 인재를 길러낼지 먼저 정할 때이옵니다. 기존 한성대학당과 공방의 교습을 어디까지 잇고 무엇을 새로 갖출지, 교원과 학생·입지·운영 주체·재원과 기간을 함께 의논하여 주시옵소서. 아직 대학의 이름·학위·입학 기준이나 새 관직·예산을 확정한 것은 아니옵니다.",
+        "stakeholder_review": [
+          {
+            "actor": "교육 담당자·기존 한성대학당과 공방 교습 관계자·배울 사람들",
+            "interest": "깊이 있는 학문·숙련 교육과 지속 가능한 교원·재정",
+            "demand": "설립 목적·학문 분야·교원·학생·기존 교육과의 관계·운영 주체와 재원을 함께 논의할 것",
+            "action": "현재 교육을 유지하며 새 대학의 역할과 설립 범위를 논의한다."
+          }
+        ],
+        "free_action": true,
+        "free_action_version": 2,
+        "free_action_origin": {
+          "type": "policy_competition",
+          "opponent": null
+        },
+        "situation": {
+          "problem": "전하, 대학을 세워 어떠한 학문을 깊이 가르치고 어떤 인재를 길러낼지 먼저 정할 때이옵니다. 기존 한성대학당과 공방의 교습을 어디까지 잇고 무엇을 새로 갖출지, 교원과 학생·입지·운영 주체·재원과 기간을 함께 의논하여 주시옵소서. 아직 대학의 이름·학위·입학 기준이나 새 관직·예산을 확정한 것은 아니옵니다.",
+          "context_basis": "국왕이 왕립종합대학의 행정·경영·법률학부 설립과 다음 분기 세입 후 일괄 지급을 명령했다.",
+          "fact_status": "설립 방향과 대표·재원 지급시기만 확정하며 준공·학위·관직·성과는 선지급하지 않는다.",
+          "stakes": "세 전문 학부의 공공 교육 기반과 독립된 전문 실습 기능",
+          "stakeholders": [
+            {
+              "actor": "교육 담당자·기존 한성대학당과 공방 교습 관계자·배울 사람들",
+              "interest": "깊이 있는 학문·숙련 교육과 지속 가능한 교원·재정",
+              "demand": "설립 목적·학문 분야·교원·학생·기존 교육과의 관계·운영 주체와 재원을 함께 논의할 것",
+              "action": "현재 교육을 유지하며 새 대학의 역할과 설립 범위를 논의한다."
+            }
+          ]
+        },
+        "situation_hash": "01e40fad3c155bfe907291da46fe0c99276e5955ef6a4a38550c7468b102460a",
+        "type_reason": "최초 공개한 정책경쟁형 자유행동 단일 1번을 유지한다. 실제 집행을 저지한 상대는 없다.",
+        "difficulty": "보통",
+        "result_speech": {
+          "초실패": "전하, 교관·교재와 시설 준비를 맞추지 못해 이번 착수는 이루지 못하였사옵니다.",
+          "대실패": "전하, 교관·교재와 시설 준비를 맞추지 못해 이번 착수는 이루지 못하였사옵니다.",
+          "실패": "전하, 교관·교재와 시설 준비를 맞추지 못해 이번 착수는 이루지 못하였사옵니다.",
+          "성공": "전하, 재가하신 왕립종합대학과 세 학부의 설립 준비에 착수하였사옵니다.",
+          "대성공": "전하, 재가하신 왕립종합대학과 세 학부의 설립 준비에 착수하였사옵니다.",
+          "초성공": "전하, 재가하신 왕립종합대학과 세 학부의 설립 준비에 착수하였사옵니다."
+        },
+        "choices": [
+          {
+            "number": 1,
+            "proposer_id": "person-05-education-minister-6",
+            "policy_id": "royal-university-admin-management-law",
+            "title": "왕립종합대학 공통 기반과 행정·경영·법률학부 설립",
+            "speech": "전하, 공통 강의실·도서관과 학사행정을 갖추고 행정·경영·법률 세 학부를 먼저 열겠사옵니다. 기존 대학당 교관과 관계 관원의 겸임 시간을 배분하여 교재와 실습을 준비하겠습니다. 설립비는 다음 분기 세입을 받은 뒤 한 번에 지급하고, 공통 시설을 거듭 성과로 셈하지 않겠사옵니다.",
+            "expected_effect": "공통 기반 무보상. 세 학부 동시 완공 시 행정학부=전국 행정 성장 총량/9·내무행정 +1, 경영학부=전국 재정 성장 총량/9·재정·조세 +1, 법률학부=전국 행정 성장 총량/9·법제·사법정책 +1. 성장 보상은 학부별 자체 4분기 규모 기준이며 공통 기반 기간 중복 보상 없음.",
+            "response": {
+              "action": "한성 관유 공간에 왕립종합대학 공통 기반과 세 학부의 독립 교재·실습실 설치, 교관·관원 겸임 교육과 학사행정 통합",
+              "burden": "총사업비 13을 다음 분기 세입 후 지급. 강의·도서관은 공유하며 관원 교육시간과 교습 업무를 기존 직무 안에서 배분",
+              "observable_result": "행정·경영·법률학부 개교 준비 완료. 수료로 관직·재판권·취업을 자동 부여하지 않음"
+            },
+            "mode": "project",
+            "cash_cost": "13.00",
+            "reward_kind": "유료즉시",
+            "extra_burden": "1",
+            "burden_reason": "공통 기반 비용4와 독립 학부 추가비3씩. 중복 시설·추가희생 보상 없음.",
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "교육",
+                "행정"
+              ],
+              "attitude_countries": [],
+              "capacity_reviews": [],
+              "policy_id": "royal-university-admin-management-law"
+            },
+            "requirement": {
+              "difficulty": "다소어려움",
+              "reason": "세 전문 교육과정·공동 장서·관원 겸임·학사행정을 함께 신설해야 하므로 통상 한 학과 준비보다 복잡하다. 해외 신기술이나 강한 저지는 없어 어려움보다 낮다."
+            },
+            "effect_review": {
+              "primary": "facility",
+              "direct_result": "공통 기반 무보상·독립 학부 세 곳의 교육·실습 기능 구축",
+              "reason": "행정·재정 실습과 법률 교육은 서로 다른 독립 기능을 갖춘다.",
+              "nonduplication": "공통 시설 비용은 한 번만, 학부 자체 기능에만 각각 성장 한 분야와 역량 한 분야. 교육 성장·교육 역량 추가 없음.",
+              "version": 1
+            },
+            "growth_targets": [],
+            "effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "execution_by_grade": {
+              "초실패": "none",
+              "대실패": "none",
+              "실패": "none",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "component_spec": {
+              "field_id": 106,
+              "success_name": "왕립종합대학 통합 설립 경험",
+              "failure_name": "왕립종합대학 설립 준비 혼선"
+            },
+            "project_spec": {
+              "project_type": "construction",
+              "cash": {
+                "min": "13.00",
+                "base": "13.00",
+                "max": "13.00"
+              },
+              "duration": {
+                "min": 6,
+                "base": 6,
+                "max": 8
+              },
+              "completion_level": "다소어려움",
+              "completion_reason": "세 학부의 교관 겸임·교재·실습 공간을 동시에 갖춰야 하는 기관 간 병목이 있다.",
+              "completion_field_ids": [
+                106
+              ],
+              "facility_location": "한성의 적법 배정 관유 부지·건물. 사유지 매입·기존 대학당 자동 폐지 없음.",
+              "facility_scale": "공통 강의·장서·학사행정 및 행정·경영·법률 세 학부 실습실",
+              "facility_technology": "현재 건축·목공·인쇄·장부·모의 심리 교육 기술",
+              "facility_operation": "기존 대학당 교관·관원 겸임으로 시작하며 기존 교육·민간행정 운영비 안에서 시간을 배분. 신규 상근 정원·기숙사·장학금은 포함하지 않음.",
+              "completion_effects_by_grade": {
+                "초실패": [],
+                "대실패": [],
+                "실패": [],
+                "성공": [],
+                "대성공": [],
+                "초성공": []
+              },
+              "result_speech": {
+                "초실패": "전하, 세 학부의 개교 준비가 미진하여 보완한 뒤 문을 열겠사옵니다.",
+                "대실패": "전하, 세 학부의 개교 준비가 미진하여 보완한 뒤 문을 열겠사옵니다.",
+                "실패": "전하, 세 학부의 개교 준비가 미진하여 보완한 뒤 문을 열겠사옵니다.",
+                "성공": "전하, 왕립종합대학의 공통 기반과 행정·경영·법률학부의 개교 준비를 마쳤사옵니다.",
+                "대성공": "전하, 왕립종합대학의 공통 기반과 행정·경영·법률학부의 개교 준비를 마쳤사옵니다.",
+                "초성공": "전하, 왕립종합대학의 공통 기반과 행정·경영·법률학부의 개교 준비를 마쳤사옵니다."
+              },
+              "university": {
+                "version": 1,
+                "authorization": "국왕: 공통 기반에는 성장·역량 보상 없음. 왕립종합대학에 행정·경영·법률학부를 설치. 대표 박은채. 착수하되 다음 분기 세입 후 비용 일괄 정산.",
+                "foundation_cash": 4,
+                "foundation_reward": false,
+                "faculties": [
+                  {
+                    "id": "administration",
+                    "name": "행정학부",
+                    "cash": 3,
+                    "reward_duration": 4,
+                    "function": "토지·호구·지방행정 사례와 공무 처리 실습",
+                    "facility_capacity": {
+                      "kind": "facility",
+                      "country": "조선",
+                      "field_id": 102,
+                      "field_name": "내무행정",
+                      "name": "왕립종합대학 행정학부",
+                      "modifier": 1
+                    },
+                    "growth_target": {
+                      "country": "조선",
+                      "scope": "node",
+                      "node_id": "joseon-node-01",
+                      "score": "행정",
+                      "reason": "행정학부의 독립 교육·실습 기능 구축"
+                    }
+                  },
+                  {
+                    "id": "management",
+                    "name": "경영학부",
+                    "cash": 3,
+                    "reward_duration": 4,
+                    "function": "산학·회계·원가·거래 및 공공재정 장부 실습",
+                    "facility_capacity": {
+                      "kind": "facility",
+                      "country": "조선",
+                      "field_id": 103,
+                      "field_name": "재정·조세",
+                      "name": "왕립종합대학 경영학부",
+                      "modifier": 1
+                    },
+                    "growth_target": {
+                      "country": "조선",
+                      "scope": "node",
+                      "node_id": "joseon-node-01",
+                      "score": "재정",
+                      "reason": "경영학부의 독립 교육·실습 기능 구축"
+                    }
+                  },
+                  {
+                    "id": "law",
+                    "name": "법률학부",
+                    "cash": 3,
+                    "reward_duration": 4,
+                    "function": "법전·증거·법 해석 및 처분 이유 작성의 모의 실습",
+                    "facility_capacity": {
+                      "kind": "facility",
+                      "country": "조선",
+                      "field_id": 107,
+                      "field_name": "법제·사법정책",
+                      "name": "왕립종합대학 법률학부",
+                      "modifier": 1
+                    },
+                    "growth_target": {
+                      "country": "조선",
+                      "scope": "node",
+                      "node_id": "joseon-node-01",
+                      "score": "행정",
+                      "reason": "법률학부의 독립 교육·실습 기능 구축"
+                    }
+                  }
+                ],
+                "deferred_payment": {
+                  "due": 29,
+                  "player_text": "착수는 하되 현금은 다음분기에 세입이 들어오면 그때 한번에 정산합시다."
+                },
+                "shared_completion": "단일 통합 착수·완료 판정으로 세 학부를 함께 구축. 학부별 성장 보상 주사위와 시설 보정은 각각 구분."
+              },
+              "completion_dc": 0,
+              "completion_requirement": 0.4054651081081644
+            },
+            "total_terms_version": 1,
+            "effect_selection_version": 1,
+            "economy_multiplier": "1.00",
+            "base_cash_cost": 13,
+            "task_reward": {
+              "version": 3,
+              "difficulty": "다소어려움",
+              "multiplier": "1"
+            },
+            "workload_reference": {
+              "version": "era-workload-v1",
+              "quarter": 28,
+              "node_id": null,
+              "fields": {
+                "교육": {
+                  "initial": "185",
+                  "trend_field": "교육",
+                  "growth_multiplier": "5.539545454545454545454545454545454545455",
+                  "value": "208.5522681810221361339050170169844102580"
+                },
+                "행정": {
+                  "initial": "390",
+                  "trend_field": "행정",
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "value": "429.1299084019687178361818870562461611998"
+                }
+              },
+              "base": "299.1588470053072732086559175903933559728"
+            },
+            "workload_duration": {
+              "version": "era-workload-v1",
+              "phase": "preview",
+              "fixed_quarter": 28,
+              "reference": "299.1588470053072732086559175903933559728",
+              "current_base": "296.5924260299036326195346872682824987919",
+              "ratio": "1.008653022633642316204110593193153673253",
+              "original": {
+                "min": 6,
+                "base": 6,
+                "max": 8
+              },
+              "converted": {
+                "min": 7,
+                "base": 7,
+                "max": 9
+              }
+            },
+            "disclosure": {
+              "participant_count": 1,
+              "rows": [
+                {
+                  "grade": "초실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "대실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "none",
+                  "cash": "0",
+                  "duration": 0
+                },
+                {
+                  "grade": "성공",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "13.00",
+                  "duration": 7
+                },
+                {
+                  "grade": "대성공",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "13.00",
+                  "duration": 7
+                },
+                {
+                  "grade": "초성공",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "13.00",
+                  "duration": 7
+                }
+              ],
+              "burden_reason": "공통 기반 비용4와 독립 학부 추가비3씩. 중복 시설·추가희생 보상 없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "targets": []
+            },
+            "requirement_value": 0.8472978603872037,
+            "relative_power": {
+              "base": 296.59242602990355,
+              "national_scores": {
+                "교육": 199.15214691456575,
+                "행정": 441.70785272046726
+              },
+              "expert": 2.0,
+              "political": 1.0,
+              "royal": 0.0,
+              "budget": 0.0,
+              "advantage": -0.6430299716531415,
+              "development_log2": -0.012429971653141525,
+              "initial_anchor": {
+                "quarter": 0,
+                "country": "조선",
+                "node_id": null,
+                "fields": [
+                  "교육",
+                  "행정"
+                ],
+                "initial_scores": {
+                  "교육": 185.0,
+                  "행정": 390.0
+                },
+                "initial_national_scores": {
+                  "교육": 185.0,
+                  "행정": 390.0
+                },
+                "national_bonus": 6,
+                "log2_relative": 0.0
+              }
+            },
+            "relative_forecast": {
+              "version": "integrated-v2",
+              "advantage": -0.9968278320403452,
+              "distribution_kind": "nonopposed",
+              "ours": {
+                "base": 296.59242602990355,
+                "national_scores": {
+                  "교육": 199.15214691456575,
+                  "행정": 441.70785272046726
+                },
+                "expert": 2.0,
+                "political": 1.0,
+                "royal": 0.0,
+                "budget": 0.0,
+                "advantage": -0.6430299716531415,
+                "development_log2": -0.012429971653141525,
+                "initial_anchor": {
+                  "quarter": 0,
+                  "country": "조선",
+                  "node_id": null,
+                  "fields": [
+                    "교육",
+                    "행정"
+                  ],
+                  "initial_scores": {
+                    "교육": 185.0,
+                    "행정": 390.0
+                  },
+                  "initial_national_scores": {
+                    "교육": 185.0,
+                    "행정": 390.0
+                  },
+                  "national_bonus": 6,
+                  "log2_relative": 0.0
+                }
+              },
+              "opponent": null,
+              "requirement": 0.8472978603872037,
+              "probabilities": {
+                "초실패": 0.030434435608508715,
+                "대실패": 0.39999999999999997,
+                "실패": 0.30000000000000004,
+                "성공": 0.26956556439149126,
+                "대성공": 0,
+                "초성공": 0
+              }
+            }
+          }
+        ],
+        "effect_selection_version": 1,
+        "royal_outcome_rule": {
+          "version": 3,
+          "mode": "percent",
+          "success_by_grade": {
+            "성공": "0.2",
+            "대성공": "0.4",
+            "초성공": "0.6"
+          },
+          "failure_by_grade": {
+            "실패": "-0.2",
+            "대실패": "-0.4",
+            "초실패": "-0.6"
+          },
+          "scope": "직접 선택 최초 판정·장기 착수 포함·비대항 실패 포함·완료/자동처리 제외",
+          "score_use": "요청형 왕권보정 전용·신규 국정 입력/성장 보상 금지",
+          "growth": "기본 성장0·활성 성장 보정 종료·미정산 누적분 중단·현재 점수 유지",
+          "legacy": "기공개 사건은 저장 판정 기준과 기존 왕권 증감률 보존"
+        },
+        "numbered_policy": {
+          "version": 1,
+          "nonopposed_dc": {
+            "매우쉬움": 13,
+            "쉬움": 15,
+            "보통": 17,
+            "다소어려움": 18,
+            "어려움": 19,
+            "매우어려움": 20,
+            "극한": 21
+          },
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
+        },
+        "quarter": 28,
+        "status": "resolved",
+        "type_validation_version": 2,
+        "dialogue_validation_version": 1,
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "bonuses": {
+          "1": {
+            "parts": {
+              "조선 교육": 2,
+              "조선 행정": 5,
+              "풍양조씨파": 1,
+              "교육·인력양성 역량": 2
+            },
+            "excluded": [],
+            "total": 10,
+            "source_field_id": 106,
+            "automatic_modifier_ids": [
+              "facility:한성대학당",
+              "joseon1836-modifier-03"
+            ],
+            "applied_modifier_ids": [
+              "facility:한성대학당",
+              "joseon1836-modifier-03"
+            ],
+            "applied_capacity_field_ids": [
+              106
+            ]
+          }
+        },
+        "completion_bonuses": {
+          "1": {
+            "parts": {
+              "교육·인력양성 역량": 2
+            },
+            "excluded": [],
+            "total": 2,
+            "source_field_id": 106,
+            "applied_capacity_field_ids": [
+              106
+            ],
+            "automatic_modifier_ids": [],
+            "applied_modifier_ids": [],
+            "rule": "start-capacities"
+          }
+        },
+        "baseline_bonus": {
+          "parts": {
+            "조선 교육": 2,
+            "조선 행정": 5,
+            "풍양조씨파": 1,
+            "교육·인력양성 역량": 2
+          },
+          "excluded": [],
+          "total": 10,
+          "source_field_id": 106,
+          "automatic_modifier_ids": [
+            "facility:한성대학당",
+            "joseon1836-modifier-03"
+          ],
+          "applied_modifier_ids": [
+            "facility:한성대학당",
+            "joseon1836-modifier-03"
+          ],
+          "applied_capacity_field_ids": [
+            106
+          ]
+        },
+        "relative_rule": {
+          "version": "integrated-v2",
+          "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+          "draw_sides": 9007199254740992,
+          "national_floor": 1,
+          "anchor_quarter": 0,
+          "national_reference": 7,
+          "support_reference": 3,
+          "support_knee": 5,
+          "coefficients": {
+            "initial_national": 0.5638,
+            "relative_development": 1.0,
+            "expert": 0.4406,
+            "support": 0.474,
+            "royal": 0.4345,
+            "budget": 0.553,
+            "nonopposed_intercept": 0.4935,
+            "opposed_contrast": 0.6958,
+            "opposed_difficulty": 0.7268,
+            "opposed_tie": 0.20067069546215124,
+            "roleplay": 0.5077,
+            "completion_expert": 0.2,
+            "agreed_start_royal": 0.2
+          },
+          "difficulty": {
+            "매우쉬움": {
+              "nonopposed": -1.3862943611198906,
+              "opposed": -0.7,
+              "completion": -0.8472978603872037,
+              "reward": "0.60"
+            },
+            "쉬움": {
+              "nonopposed": -0.4054651081081644,
+              "opposed": -0.35,
+              "completion": -0.4054651081081644,
+              "reward": "0.80"
+            },
+            "보통": {
+              "nonopposed": 0.4054651081081644,
+              "opposed": 0,
+              "completion": 0,
+              "reward": "1.00"
+            },
+            "다소어려움": {
+              "nonopposed": 0.8472978603872037,
+              "opposed": 0.35,
+              "completion": 0.4054651081081644,
+              "reward": "1.15"
+            },
+            "어려움": {
+              "nonopposed": 1.3862943611198906,
+              "opposed": 0.7,
+              "completion": 0.8472978603872037,
+              "reward": "1.30"
+            },
+            "매우어려움": {
+              "nonopposed": 2.1972245773362196,
+              "opposed": 1.05,
+              "completion": 1.3862943611198906,
+              "reward": "1.50"
+            },
+            "극한": {
+              "nonopposed": 2.9444389791664403,
+              "opposed": 1.4,
+              "completion": 2.1972245773362196,
+              "reward": "1.75"
+            }
+          },
+          "calibration": {
+            "historical_cases": 63,
+            "success_mae_pp": 2.77581,
+            "success_max_error_pp": 5.20336,
+            "held_out": false
+          },
+          "completion_conditions": false
+        },
+        "relative_node_id": null,
+        "workload_rule": {
+          "version": "era-workload-v1",
+          "activation_quarter": 17,
+          "baseline_year": 1836,
+          "comparison_year": 1936,
+          "quarter_count": 400,
+          "task_normalizer": 30,
+          "minimum_duration": 1,
+          "duration_rounding": "ceiling",
+          "royal_trend_field": "행정",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "after_1936": "deferred-block-new-publication",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "재정": "3.770696548435608700436489014415141400432",
+            "행정": "3.919246031746031746031746031746031746032",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "해군": "5.535714285714285714285714285714285714285"
+          },
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ]
+          },
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ]
+        },
+        "relative_baseline_power": {
+          "base": 296.59242602990355,
+          "national_scores": {
+            "교육": 199.15214691456575,
+            "행정": 441.70785272046726
+          },
+          "expert": 2.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -0.6430299716531415,
+          "development_log2": -0.012429971653141525,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "교육",
+              "행정"
+            ],
+            "initial_scores": {
+              "교육": 185.0,
+              "행정": 390.0
+            },
+            "initial_national_scores": {
+              "교육": 185.0,
+              "행정": 390.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "disclosure_hash": "a3972f41c63d98624d4c7969d74dcd516c5d59f4c5043d69f60cb51179076fe7"
+      },
+      "previous_result": {
+        "id": "university-establishment-discussion",
+        "kind": "event",
+        "quarter": 28,
+        "reporter_id": "person-05-education-minister-6",
+        "title": "자유행동 · 대학 설립 논의",
+        "speech": "전하, 재가하신 왕립종합대학과 세 학부의 설립 준비에 착수하였사옵니다.",
+        "choice": 1,
+        "adopted": 1,
+        "grade": "성공",
+        "player_die": 8388246571470025,
+        "player_bonus": 10,
+        "player_final": 1.5084801237939622,
+        "adjustment": 0,
+        "judgment_mode": "nonopposed",
+        "dc": null,
+        "opponent": null,
+        "opponents": [],
+        "opponent_name": "",
+        "margin": 1.5084801237939622,
+        "bonuses": {
+          "parts": {
+            "조선 교육": 2,
+            "조선 행정": 5,
+            "풍양조씨파": 1,
+            "교육·인력양성 역량": 2
+          },
+          "excluded": [],
+          "total": 10,
+          "source_field_id": 106,
+          "automatic_modifier_ids": [
+            "facility:한성대학당",
+            "joseon1836-modifier-03"
+          ],
+          "applied_modifier_ids": [
+            "facility:한성대학당",
+            "joseon1836-modifier-03"
+          ],
+          "applied_capacity_field_ids": [
+            106
+          ]
+        },
+        "opponent_bonuses": null,
+        "competition_capacity_rule": "baseline-source-v1",
+        "cash_before": "4.01032188850902516673581079323601069625",
+        "cash_after": "4.01032188850902516673581079323601069625",
+        "extra_budget": 0,
+        "extra_budget_cost": "0.00",
+        "changes": [
+          {
+            "label": "대학 사업비 후불 예약",
+            "amount": "13.00",
+            "due": 29
+          },
+          {
+            "label": "장기 착수",
+            "project_id": "university-establishment-discussion:project",
+            "paid": 0,
+            "duration": 7,
+            "due": 35
+          },
+          {
+            "label": "직접 선택안 성공 왕권",
+            "before": "289.2236674479059681288315753162326891950",
+            "after": "289.8021147828017800650892384668651545734"
+          }
+        ],
+        "deferred": [],
+        "relative_result": {
+          "version": "integrated-v2",
+          "advantage": -0.9968278320403452,
+          "distribution_kind": "nonopposed",
+          "ours": {
+            "base": 296.59242602990355,
+            "national_scores": {
+              "교육": 199.15214691456575,
+              "행정": 441.70785272046726
+            },
+            "expert": 2.0,
+            "political": 1.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": -0.6430299716531415,
+            "development_log2": -0.012429971653141525,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "교육",
+                "행정"
+              ],
+              "initial_scores": {
+                "교육": 185.0,
+                "행정": 390.0
+              },
+              "initial_national_scores": {
+                "교육": 185.0,
+                "행정": 390.0
+              },
+              "national_bonus": 6,
+              "log2_relative": 0.0
+            }
+          },
+          "opponent": null,
+          "requirement": 0.8472978603872037,
+          "probabilities": {
+            "초실패": 0.030434435608508715,
+            "대실패": 0.39999999999999997,
+            "실패": 0.30000000000000004,
+            "성공": 0.26956556439149126,
+            "대성공": 0,
+            "초성공": 0
+          },
+          "draw": 8388246571470025,
+          "sides": 9007199254740992,
+          "z": 1.5084801237939622,
+          "grade": "성공"
+        }
+      },
+      "previous_project": {
+        "id": "university-establishment-discussion:project",
+        "source_event": "university-establishment-discussion",
+        "title": "왕립종합대학 공통 기반과 행정·경영·법률학부 설립",
+        "choice": {
+          "number": 1,
+          "proposer_id": "person-05-education-minister-6",
+          "policy_id": "royal-university-admin-management-law",
+          "title": "왕립종합대학 공통 기반과 행정·경영·법률학부 설립",
+          "speech": "전하, 공통 강의실·도서관과 학사행정을 갖추고 행정·경영·법률 세 학부를 먼저 열겠사옵니다. 기존 대학당 교관과 관계 관원의 겸임 시간을 배분하여 교재와 실습을 준비하겠습니다. 설립비는 다음 분기 세입을 받은 뒤 한 번에 지급하고, 공통 시설을 거듭 성과로 셈하지 않겠사옵니다.",
+          "expected_effect": "공통 기반 무보상. 세 학부 동시 완공 시 행정학부=전국 행정 성장 총량/9·내무행정 +1, 경영학부=전국 재정 성장 총량/9·재정·조세 +1, 법률학부=전국 행정 성장 총량/9·법제·사법정책 +1. 성장 보상은 학부별 자체 4분기 규모 기준이며 공통 기반 기간 중복 보상 없음.",
+          "response": {
+            "action": "한성 관유 공간에 왕립종합대학 공통 기반과 세 학부의 독립 교재·실습실 설치, 교관·관원 겸임 교육과 학사행정 통합",
+            "burden": "총사업비 13을 다음 분기 세입 후 지급. 강의·도서관은 공유하며 관원 교육시간과 교습 업무를 기존 직무 안에서 배분",
+            "observable_result": "행정·경영·법률학부 개교 준비 완료. 수료로 관직·재판권·취업을 자동 부여하지 않음"
+          },
+          "mode": "project",
+          "cash_cost": "13.00",
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "공통 기반 비용4와 독립 학부 추가비3씩. 중복 시설·추가희생 보상 없음.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "교육",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "capacity_reviews": [],
+            "policy_id": "royal-university-admin-management-law"
+          },
+          "requirement": {
+            "difficulty": "다소어려움",
+            "reason": "세 전문 교육과정·공동 장서·관원 겸임·학사행정을 함께 신설해야 하므로 통상 한 학과 준비보다 복잡하다. 해외 신기술이나 강한 저지는 없어 어려움보다 낮다."
+          },
+          "effect_review": {
+            "primary": "facility",
+            "direct_result": "공통 기반 무보상·독립 학부 세 곳의 교육·실습 기능 구축",
+            "reason": "행정·재정 실습과 법률 교육은 서로 다른 독립 기능을 갖춘다.",
+            "nonduplication": "공통 시설 비용은 한 번만, 학부 자체 기능에만 각각 성장 한 분야와 역량 한 분야. 교육 성장·교육 역량 추가 없음.",
+            "version": 1
+          },
+          "growth_targets": [],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "none",
+            "대실패": "none",
+            "실패": "none",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 106,
+            "success_name": "왕립종합대학 통합 설립 경험",
+            "failure_name": "왕립종합대학 설립 준비 혼선"
+          },
+          "project_spec": {
+            "project_type": "construction",
+            "cash": {
+              "min": "13.00",
+              "base": "13.00",
+              "max": "13.00"
+            },
+            "duration": {
+              "min": 6,
+              "base": 6,
+              "max": 8
+            },
+            "completion_level": "다소어려움",
+            "completion_reason": "세 학부의 교관 겸임·교재·실습 공간을 동시에 갖춰야 하는 기관 간 병목이 있다.",
+            "completion_field_ids": [
+              106
+            ],
+            "facility_location": "한성의 적법 배정 관유 부지·건물. 사유지 매입·기존 대학당 자동 폐지 없음.",
+            "facility_scale": "공통 강의·장서·학사행정 및 행정·경영·법률 세 학부 실습실",
+            "facility_technology": "현재 건축·목공·인쇄·장부·모의 심리 교육 기술",
+            "facility_operation": "기존 대학당 교관·관원 겸임으로 시작하며 기존 교육·민간행정 운영비 안에서 시간을 배분. 신규 상근 정원·기숙사·장학금은 포함하지 않음.",
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "result_speech": {
+              "초실패": "전하, 세 학부의 개교 준비가 미진하여 보완한 뒤 문을 열겠사옵니다.",
+              "대실패": "전하, 세 학부의 개교 준비가 미진하여 보완한 뒤 문을 열겠사옵니다.",
+              "실패": "전하, 세 학부의 개교 준비가 미진하여 보완한 뒤 문을 열겠사옵니다.",
+              "성공": "전하, 왕립종합대학의 공통 기반과 행정·경영·법률학부의 개교 준비를 마쳤사옵니다.",
+              "대성공": "전하, 왕립종합대학의 공통 기반과 행정·경영·법률학부의 개교 준비를 마쳤사옵니다.",
+              "초성공": "전하, 왕립종합대학의 공통 기반과 행정·경영·법률학부의 개교 준비를 마쳤사옵니다."
+            },
+            "university": {
+              "version": 1,
+              "authorization": "국왕: 공통 기반에는 성장·역량 보상 없음. 왕립종합대학에 행정·경영·법률학부를 설치. 대표 박은채. 착수하되 다음 분기 세입 후 비용 일괄 정산.",
+              "foundation_cash": 4,
+              "foundation_reward": false,
+              "faculties": [
+                {
+                  "id": "administration",
+                  "name": "행정학부",
+                  "cash": 3,
+                  "reward_duration": 4,
+                  "function": "토지·호구·지방행정 사례와 공무 처리 실습",
+                  "facility_capacity": {
+                    "kind": "facility",
+                    "country": "조선",
+                    "field_id": 102,
+                    "field_name": "내무행정",
+                    "name": "왕립종합대학 행정학부",
+                    "modifier": 1
+                  },
+                  "growth_target": {
+                    "country": "조선",
+                    "scope": "node",
+                    "node_id": "joseon-node-01",
+                    "score": "행정",
+                    "reason": "행정학부의 독립 교육·실습 기능 구축"
+                  }
+                },
+                {
+                  "id": "management",
+                  "name": "경영학부",
+                  "cash": 3,
+                  "reward_duration": 4,
+                  "function": "산학·회계·원가·거래 및 공공재정 장부 실습",
+                  "facility_capacity": {
+                    "kind": "facility",
+                    "country": "조선",
+                    "field_id": 103,
+                    "field_name": "재정·조세",
+                    "name": "왕립종합대학 경영학부",
+                    "modifier": 1
+                  },
+                  "growth_target": {
+                    "country": "조선",
+                    "scope": "node",
+                    "node_id": "joseon-node-01",
+                    "score": "재정",
+                    "reason": "경영학부의 독립 교육·실습 기능 구축"
+                  }
+                },
+                {
+                  "id": "law",
+                  "name": "법률학부",
+                  "cash": 3,
+                  "reward_duration": 4,
+                  "function": "법전·증거·법 해석 및 처분 이유 작성의 모의 실습",
+                  "facility_capacity": {
+                    "kind": "facility",
+                    "country": "조선",
+                    "field_id": 107,
+                    "field_name": "법제·사법정책",
+                    "name": "왕립종합대학 법률학부",
+                    "modifier": 1
+                  },
+                  "growth_target": {
+                    "country": "조선",
+                    "scope": "node",
+                    "node_id": "joseon-node-01",
+                    "score": "행정",
+                    "reason": "법률학부의 독립 교육·실습 기능 구축"
+                  }
+                }
+              ],
+              "deferred_payment": {
+                "due": 29,
+                "player_text": "착수는 하되 현금은 다음분기에 세입이 들어오면 그때 한번에 정산합시다."
+              },
+              "shared_completion": "단일 통합 착수·완료 판정으로 세 학부를 함께 구축. 학부별 성장 보상 주사위와 시설 보정은 각각 구분."
+            },
+            "completion_dc": 0,
+            "completion_requirement": 0.4054651081081644
+          },
+          "total_terms_version": 1,
+          "effect_selection_version": 1,
+          "economy_multiplier": "1.00",
+          "base_cash_cost": 13,
+          "task_reward": {
+            "version": 3,
+            "difficulty": "다소어려움",
+            "multiplier": "1"
+          },
+          "workload_reference": {
+            "version": "era-workload-v1",
+            "quarter": 28,
+            "node_id": null,
+            "fields": {
+              "교육": {
+                "initial": "185",
+                "trend_field": "교육",
+                "growth_multiplier": "5.539545454545454545454545454545454545455",
+                "value": "208.5522681810221361339050170169844102580"
+              },
+              "행정": {
+                "initial": "390",
+                "trend_field": "행정",
+                "growth_multiplier": "3.919246031746031746031746031746031746032",
+                "value": "429.1299084019687178361818870562461611998"
+              }
+            },
+            "base": "299.1588470053072732086559175903933559728"
+          },
+          "workload_duration": {
+            "version": "era-workload-v1",
+            "phase": "start",
+            "fixed_quarter": 28,
+            "reference": "299.1588470053072732086559175903933559728",
+            "current_base": "296.5924260299036326195346872682824987919",
+            "ratio": "1.008653022633642316204110593193153673253",
+            "original": {
+              "min": 6,
+              "base": 6,
+              "max": 8
+            },
+            "converted": {
+              "min": 7,
+              "base": 7,
+              "max": 9
+            }
+          },
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "13.00",
+                "duration": 7
+              },
+              {
+                "grade": "대성공",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "13.00",
+                "duration": 7
+              },
+              {
+                "grade": "초성공",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "13.00",
+                "duration": 7
+              }
+            ],
+            "burden_reason": "공통 기반 비용4와 독립 학부 추가비3씩. 중복 시설·추가희생 보상 없음. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": []
+          },
+          "requirement_value": 0.8472978603872037,
+          "relative_power": {
+            "base": 296.59242602990355,
+            "national_scores": {
+              "교육": 199.15214691456575,
+              "행정": 441.70785272046726
+            },
+            "expert": 2.0,
+            "political": 1.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": -0.6430299716531415,
+            "development_log2": -0.012429971653141525,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "교육",
+                "행정"
+              ],
+              "initial_scores": {
+                "교육": 185.0,
+                "행정": 390.0
+              },
+              "initial_national_scores": {
+                "교육": 185.0,
+                "행정": 390.0
+              },
+              "national_bonus": 6,
+              "log2_relative": 0.0
+            }
+          },
+          "relative_forecast": {
+            "version": "integrated-v2",
+            "advantage": -0.9968278320403452,
+            "distribution_kind": "nonopposed",
+            "ours": {
+              "base": 296.59242602990355,
+              "national_scores": {
+                "교육": 199.15214691456575,
+                "행정": 441.70785272046726
+              },
+              "expert": 2.0,
+              "political": 1.0,
+              "royal": 0.0,
+              "budget": 0.0,
+              "advantage": -0.6430299716531415,
+              "development_log2": -0.012429971653141525,
+              "initial_anchor": {
+                "quarter": 0,
+                "country": "조선",
+                "node_id": null,
+                "fields": [
+                  "교육",
+                  "행정"
+                ],
+                "initial_scores": {
+                  "교육": 185.0,
+                  "행정": 390.0
+                },
+                "initial_national_scores": {
+                  "교육": 185.0,
+                  "행정": 390.0
+                },
+                "national_bonus": 6,
+                "log2_relative": 0.0
+              }
+            },
+            "opponent": null,
+            "requirement": 0.8472978603872037,
+            "probabilities": {
+              "초실패": 0.030434435608508715,
+              "대실패": 0.39999999999999997,
+              "실패": 0.30000000000000004,
+              "성공": 0.26956556439149126,
+              "대성공": 0,
+              "초성공": 0
+            }
+          },
+          "reward_duration": 6
+        },
+        "reporter_id": "person-05-education-minister-6",
+        "started": 28,
+        "due": 35,
+        "status": "active",
+        "paid": 0,
+        "duration": 7,
+        "completion_dc": 0,
+        "completion_bonus": {
+          "parts": {
+            "교육·인력양성 역량": 2
+          },
+          "excluded": [],
+          "total": 2,
+          "source_field_id": 106,
+          "applied_capacity_field_ids": [
+            106
+          ],
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "start-capacities"
+        },
+        "start_grade": "성공",
+        "rules_hash": "0ab502ecce42f57b3beb780b830393246995b851eb1a5ea248be7f4514078dd4",
+        "relative_rule": {
+          "version": "integrated-v2",
+          "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+          "draw_sides": 9007199254740992,
+          "national_floor": 1,
+          "anchor_quarter": 0,
+          "national_reference": 7,
+          "support_reference": 3,
+          "support_knee": 5,
+          "coefficients": {
+            "initial_national": 0.5638,
+            "relative_development": 1.0,
+            "expert": 0.4406,
+            "support": 0.474,
+            "royal": 0.4345,
+            "budget": 0.553,
+            "nonopposed_intercept": 0.4935,
+            "opposed_contrast": 0.6958,
+            "opposed_difficulty": 0.7268,
+            "opposed_tie": 0.20067069546215124,
+            "roleplay": 0.5077,
+            "completion_expert": 0.2,
+            "agreed_start_royal": 0.2
+          },
+          "difficulty": {
+            "매우쉬움": {
+              "nonopposed": -1.3862943611198906,
+              "opposed": -0.7,
+              "completion": -0.8472978603872037,
+              "reward": "0.60"
+            },
+            "쉬움": {
+              "nonopposed": -0.4054651081081644,
+              "opposed": -0.35,
+              "completion": -0.4054651081081644,
+              "reward": "0.80"
+            },
+            "보통": {
+              "nonopposed": 0.4054651081081644,
+              "opposed": 0,
+              "completion": 0,
+              "reward": "1.00"
+            },
+            "다소어려움": {
+              "nonopposed": 0.8472978603872037,
+              "opposed": 0.35,
+              "completion": 0.4054651081081644,
+              "reward": "1.15"
+            },
+            "어려움": {
+              "nonopposed": 1.3862943611198906,
+              "opposed": 0.7,
+              "completion": 0.8472978603872037,
+              "reward": "1.30"
+            },
+            "매우어려움": {
+              "nonopposed": 2.1972245773362196,
+              "opposed": 1.05,
+              "completion": 1.3862943611198906,
+              "reward": "1.50"
+            },
+            "극한": {
+              "nonopposed": 2.9444389791664403,
+              "opposed": 1.4,
+              "completion": 2.1972245773362196,
+              "reward": "1.75"
+            }
+          },
+          "calibration": {
+            "historical_cases": 63,
+            "success_mae_pp": 2.77581,
+            "success_max_error_pp": 5.20336,
+            "held_out": false
+          },
+          "completion_conditions": false
+        },
+        "payable": "13.00"
+      },
+      "previous_payments": [
+        {
+          "id": "university-establishment-discussion:project:payment",
+          "project_id": "university-establishment-discussion:project",
+          "due": 29,
+          "amount": "13.00",
+          "status": "pending",
+          "player_text": "착수는 하되 현금은 다음분기에 세입이 들어오면 그때 한번에 정산합시다."
+        }
+      ],
+      "previous_facility_reservations": [
+        {
+          "project_id": "university-establishment-discussion:project",
+          "status": "pending",
+          "modifier": {
+            "kind": "facility",
+            "country": "조선",
+            "field_id": 102,
+            "field_name": "내무행정",
+            "name": "왕립종합대학 행정학부",
+            "modifier": 1,
+            "id": "university-establishment-discussion:project:faculty:administration"
+          }
+        },
+        {
+          "project_id": "university-establishment-discussion:project",
+          "status": "pending",
+          "modifier": {
+            "kind": "facility",
+            "country": "조선",
+            "field_id": 103,
+            "field_name": "재정·조세",
+            "name": "왕립종합대학 경영학부",
+            "modifier": 1,
+            "id": "university-establishment-discussion:project:faculty:management"
+          }
+        },
+        {
+          "project_id": "university-establishment-discussion:project",
+          "status": "pending",
+          "modifier": {
+            "kind": "facility",
+            "country": "조선",
+            "field_id": 107,
+            "field_name": "법제·사법정책",
+            "name": "왕립종합대학 법률학부",
+            "modifier": 1,
+            "id": "university-establishment-discussion:project:faculty:law"
+          }
+        }
+      ],
+      "preserve_draws": true,
+      "replacement_result_id": "university-establishment-discussion"
     }
   ]
 }
