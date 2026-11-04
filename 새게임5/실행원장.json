@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 1034,
+  "revision": 1039,
   "quarter_index": 31,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "128.65624225284120",
         "외교": "186.7473365146136915625000000000000000",
         "공군": "0",
-        "왕권": "299.2006926418099011397743232968230822768"
+        "왕권": "301.5930630250386219703931118759544275763"
       }
     },
     "일본": {
@@ -1931,8 +1931,8 @@
     "오스만": 60
   },
   "factions": {
-    "왕권파": "74",
-    "안동김씨파": "13",
+    "왕권파": "75",
+    "안동김씨파": "12",
     "풍양조씨파": "13"
   },
   "people": {
@@ -3254,6 +3254,23 @@
       "modifier": 1,
       "status": "실제 초등급 결과 등록",
       "source": "q26-russia-russian-railway:project:completion"
+    },
+    {
+      "id": "q31-slot-2-event:component",
+      "field_id": 130,
+      "field_name": "노동·고용",
+      "sign": "positive",
+      "name": "선별의 품과 기존 어획 몫을 나눈다의 숙련",
+      "kind": "field_experience",
+      "category": "experience",
+      "category_basis": null,
+      "country": "조선",
+      "scope": "노동·고용 분야 전체",
+      "condition": null,
+      "no_double_counting": "동일 결과ID 중복등록/자동적용과명시적용 중복가산 금지",
+      "modifier": 1,
+      "status": "실제 초등급 결과 등록",
+      "source": "q31-slot-2-event"
     }
   ],
   "aviation_introduced": false,
@@ -5775,6 +5792,58 @@
         "count": 1,
         "total_annual_pp": "4.630500"
       },
+      "country": "조선"
+    },
+    {
+      "source_id": "q31-slot-1-event-3",
+      "node_id": "joseon-node-05",
+      "field": "교통·통신",
+      "scope": "node",
+      "annual_pp": "1.470000",
+      "start": 32,
+      "end": 72,
+      "growth_distribution": {
+        "version": 1,
+        "method": "equal",
+        "count": 1,
+        "total_annual_pp": "1.470000"
+      },
+      "country": "조선"
+    },
+    {
+      "source_id": "q31-slot-2-event-2",
+      "node_id": "joseon-node-06",
+      "field": "농림수산",
+      "scope": "node",
+      "annual_pp": "2.295000",
+      "start": 32,
+      "end": 72,
+      "growth_distribution": {
+        "version": 1,
+        "method": "equal",
+        "count": 1,
+        "total_annual_pp": "2.295000"
+      },
+      "country": "조선"
+    },
+    {
+      "source_id": "q31-slot-3-event-2",
+      "node_id": null,
+      "field": "육군",
+      "scope": "central",
+      "annual_pp": "0.375000",
+      "start": 32,
+      "end": 72,
+      "country": "조선"
+    },
+    {
+      "source_id": "q31-slot-4-event-2",
+      "node_id": null,
+      "field": "외교",
+      "scope": "central",
+      "annual_pp": "-0.3750",
+      "start": 32,
+      "end": 72,
       "country": "조선"
     }
   ],
@@ -12304,7 +12373,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q31-slot-1-event-3"
+            "policy_id": "q31-slot-1-event-3",
+            "capacity_reviews": [
+              {
+                "field_id": 143,
+                "request_id": "capacity-review-0855469990510ce9fe2d5fe9",
+                "applies": false,
+                "reason": "공개안의 “점포별 판매·짐풀기 위치를 기존 빈자리로 나누고 고객 접근이 유지되도록 좌판 운영 배치를 바꾼다”는 기본 장시·소상공업의 영업 배치다. 불공정 거래 감독·소비자 피해 구제의 별도 전문 행동은 없다. 작은 가게의 접근을 지킨다는 취지만으로 거래 감독을 보충하지 않아 제외한다."
+              },
+              {
+                "field_id": 118,
+                "request_id": "capacity-review-bda96b8723be0959c89758c5",
+                "applies": false,
+                "reason": "공개안의 “고객 접근이 유지되도록 좌판 운영 배치를 바꾼다”와 “작은 가게만 골목 밖으로 밀어내지 않고”는 장시 영업 배치의 기본 기여다. 점포·통행인·운반자 간 별도의 부담·이용 조건 협의 행동은 이 선택안에 명시되지 않았다. 기존 배치 조정을 다시 주민협의로 가산하지 않아 제외한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -12878,7 +12961,7 @@
       "person_field_version": 2,
       "person_field_catalog_hash": "47dd6ece3c49de6986f6f8eee8c873d39485b0e9188d5b384e92bb3173c0ad8e",
       "quarter": 31,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -12928,7 +13011,10 @@
             "왕권파": 4,
             "장시·소상공업 역량": 1
           },
-          "excluded": [],
+          "excluded": [
+            "공정거래·소비자보호 역량: 공개안의 “점포별 판매·짐풀기 위치를 기존 빈자리로 나누고 고객 접근이 유지되도록 좌판 운영 배치를 바꾼다”는 기본 장시·소상공업의 영업 배치다. 불공정 거래 감독·소비자 피해 구제의 별도 전문 행동은 없다. 작은 가게의 접근을 지킨다는 취지만으로 거래 감독을 보충하지 않아 제외한다.",
+            "주민협의 역량: 공개안의 “고객 접근이 유지되도록 좌판 운영 배치를 바꾼다”와 “작은 가게만 골목 밖으로 밀어내지 않고”는 장시 영업 배치의 기본 기여다. 점포·통행인·운반자 간 별도의 부담·이용 조건 협의 행동은 이 선택안에 명시되지 않았다. 기존 배치 조정을 다시 주민협의로 가산하지 않아 제외한다."
+          ],
           "total": 13,
           "source_field_id": 135,
           "automatic_modifier_ids": [
@@ -13150,7 +13236,7 @@
           "외국중앙성장률.json"
         ]
       },
-      "disclosure_hash": "5296ca70f12d3e700dcb9033404b291fd0ba594677a4ec3e6efee00b06e66d14"
+      "disclosure_hash": "a491de5a83b6247f0c79dc731c7eafcf09b2508b8461884909193edcb1ebca69"
     },
     "q31-slot-2-event": {
       "id": "q31-slot-2-event",
@@ -13508,7 +13594,15 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q31-slot-2-event-2"
+            "policy_id": "q31-slot-2-event-2",
+            "capacity_reviews": [
+              {
+                "field_id": 118,
+                "request_id": "capacity-review-0ac4b173baf8591850abdd35",
+                "applies": false,
+                "reason": "공개안의 “선별 작업의 추가 품과 기존 포획 작업을 조원 사이에 나누고 기존 어획 몫의 배분을 협의”는 실제 노동·몫 조정이지만 기본 노동·고용의 핵심 행동 자체다. 노동 당사자 밖의 주민 이용 조건이나 별도 전문 조정 행동은 없어 같은 품·몫 합의를 중복 가산하지 않고 제외한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -14397,7 +14491,7 @@
       "person_field_version": 2,
       "person_field_catalog_hash": "47dd6ece3c49de6986f6f8eee8c873d39485b0e9188d5b384e92bb3173c0ad8e",
       "quarter": 31,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -14425,7 +14519,9 @@
             "왕권파": 4,
             "노동·고용 역량": 0
           },
-          "excluded": [],
+          "excluded": [
+            "주민협의 역량: 공개안의 “선별 작업의 추가 품과 기존 포획 작업을 조원 사이에 나누고 기존 어획 몫의 배분을 협의”는 실제 노동·몫 조정이지만 기본 노동·고용의 핵심 행동 자체다. 노동 당사자 밖의 주민 이용 조건이나 별도 전문 조정 행동은 없어 같은 품·몫 합의를 중복 가산하지 않고 제외한다."
+          ],
           "total": 14,
           "source_field_id": 130,
           "automatic_modifier_ids": [],
@@ -14663,7 +14759,7 @@
           "외국중앙성장률.json"
         ]
       },
-      "disclosure_hash": "61080a4fee6b690a6fa8dd9e84f70e5d29276867a84d465146ef2885ed4dd828"
+      "disclosure_hash": "8484354c62cdf09f03e5c000da3f3c4218a8680a0da32927ac272df5ce38158a"
     },
     "q31-slot-3-event": {
       "id": "q31-slot-3-event",
@@ -14981,7 +15077,15 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q31-slot-3-event-2"
+            "policy_id": "q31-slot-3-event-2",
+            "capacity_reviews": [
+              {
+                "field_id": 118,
+                "request_id": "capacity-review-12d7a2020f6c91d4f3eb1d0c",
+                "applies": false,
+                "reason": "공개안의 “기존 품삯·근무 시간 안에서 취사·운반의 맡은 일과 지시 권한을 약정”하고 작업 배치를 바꾸는 것은 기본 노동·고용의 직무·근무 조건 조정이다. 별도 주민의 이해·부담·이용 조건 조정은 제시되지 않아 동일 약정 행동의 중복 기여로 제외한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -15800,7 +15904,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 31,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -15828,7 +15932,9 @@
             "왕권파": 4,
             "노동·고용 역량": 0
           },
-          "excluded": [],
+          "excluded": [
+            "주민협의 역량: 공개안의 “기존 품삯·근무 시간 안에서 취사·운반의 맡은 일과 지시 권한을 약정”하고 작업 배치를 바꾸는 것은 기본 노동·고용의 직무·근무 조건 조정이다. 별도 주민의 이해·부담·이용 조건 조정은 제시되지 않아 동일 약정 행동의 중복 기여로 제외한다."
+          ],
           "total": 11,
           "source_field_id": 130,
           "automatic_modifier_ids": [],
@@ -16095,7 +16201,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "58bbda66f337f6582da817f40d0c158af3dfe3a1cca008c04a774bec6510ddad"
+      "disclosure_hash": "6f331b56f9f412f0e2bb563b8e15d49d8f53ce4e4a0a2d0fd2aee947d4f49358"
     },
     "q31-slot-4-event": {
       "id": "q31-slot-4-event",
@@ -16444,7 +16550,15 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q31-slot-4-event-2"
+            "policy_id": "q31-slot-4-event-2",
+            "capacity_reviews": [
+              {
+                "field_id": 118,
+                "request_id": "capacity-review-79a580bb6d3a05a7a0b832da",
+                "applies": false,
+                "reason": "공개안의 “기존 고용 약정의 통역·보조 직무와 근무 시간을 확인”하고 접객 전용을 중지하도록 조정하는 것은 기본 노동·고용의 고용 범위 보호다. 별도 주민 이해 조정은 없고 같은 직무·시간 조정을 주민협의로 다시 가산할 수 없어 제외한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -17346,7 +17460,7 @@
       "person_field_version": 2,
       "person_field_catalog_hash": "47dd6ece3c49de6986f6f8eee8c873d39485b0e9188d5b384e92bb3173c0ad8e",
       "quarter": 31,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -17374,7 +17488,9 @@
             "왕권파": 4,
             "노동·고용 역량": 0
           },
-          "excluded": [],
+          "excluded": [
+            "주민협의 역량: 공개안의 “기존 고용 약정의 통역·보조 직무와 근무 시간을 확인”하고 접객 전용을 중지하도록 조정하는 것은 기본 노동·고용의 고용 범위 보호다. 별도 주민 이해 조정은 없고 같은 직무·시간 조정을 주민협의로 다시 가산할 수 없어 제외한다."
+          ],
           "total": 11,
           "source_field_id": 130,
           "automatic_modifier_ids": [],
@@ -17608,7 +17724,7 @@
           "외국중앙성장률.json"
         ]
       },
-      "disclosure_hash": "acf93baf006c95a4e402025391d256ed5891e11114a71bab34d37cbedc31e1b9"
+      "disclosure_hash": "20c07df286ec4163c86eb07259d7d612a5bccdee8b4622564c2b4321f7a5697a"
     }
   },
   "schedule": [
@@ -27086,6 +27202,66 @@
           "reason": "공적 곡물·원료의 정확한 출납으로 재정 기반을 개선한다."
         }
       ]
+    },
+    {
+      "opportunity_id": "q31-slot-1-event:immediate",
+      "quarter": 31,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-05",
+          "score": "교통·통신",
+          "reason": "영업과 운반이 함께 가능한 장시 교통 기능이 개선된다."
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q31-slot-2-event:immediate",
+      "quarter": 31,
+      "grade": "초성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-06",
+          "score": "농림수산",
+          "reason": "선별·방류가 지속되어 어장의 생산 기반이 개선된다."
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q31-slot-3-event:immediate",
+      "quarter": 31,
+      "grade": "성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "node_id": null,
+          "score": "육군",
+          "reason": "정해진 끼니와 운반이 제때 이어져 군영 운영 기반이 개선된다."
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q31-slot-4-event:immediate",
+      "quarter": 31,
+      "grade": "대실패",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "node_id": null,
+          "score": "외교",
+          "reason": "기존 인력으로 양국 실무 문답이 지속되어 외교 운영 기반이 개선된다."
+        }
+      ]
     }
   ],
   "offered_opportunities": [
@@ -27210,7 +27386,64 @@
       "reason": "서로의 예우를 이해하며 공식 교류를 잇는 외교 운영 기반이 개선된다."
     }
   ],
-  "selected_opportunities": [],
+  "selected_opportunities": [
+    {
+      "event_id": "q31-slot-1-event",
+      "quarter": 31,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-05",
+          "score": "교통·통신",
+          "reason": "영업과 운반이 함께 가능한 장시 교통 기능이 개선된다."
+        }
+      ]
+    },
+    {
+      "event_id": "q31-slot-2-event",
+      "quarter": 31,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-06",
+          "score": "농림수산",
+          "reason": "선별·방류가 지속되어 어장의 생산 기반이 개선된다."
+        }
+      ]
+    },
+    {
+      "event_id": "q31-slot-3-event",
+      "quarter": 31,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "node_id": null,
+          "score": "육군",
+          "reason": "정해진 끼니와 운반이 제때 이어져 군영 운영 기반이 개선된다."
+        }
+      ]
+    },
+    {
+      "event_id": "q31-slot-4-event",
+      "quarter": 31,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "node_id": null,
+          "score": "외교",
+          "reason": "기존 인력으로 양국 실무 문답이 지속되어 외교 운영 기반이 개선된다."
+        }
+      ]
+    }
+  ],
   "draws": {
     "1836q1-chungcheong-records:project:completion": {
       "sides": 20,
@@ -27395,6 +27628,34 @@
     "q29-slot-4-event:project:relative-completion": {
       "sides": 9007199254740992,
       "value": 1840225239882756
+    },
+    "q31-slot-1-event:relative": {
+      "sides": 9007199254740992,
+      "value": 6996749485208994
+    },
+    "q31-slot-1-event:faction": {
+      "sides": 2,
+      "value": 2
+    },
+    "q31-slot-2-event:relative": {
+      "sides": 9007199254740992,
+      "value": 7965693354810561
+    },
+    "q31-slot-2-event:faction": {
+      "sides": 3,
+      "value": 1
+    },
+    "q31-slot-3-event:relative": {
+      "sides": 9007199254740992,
+      "value": 2546916923957898
+    },
+    "q31-slot-4-event:relative": {
+      "sides": 9007199254740992,
+      "value": 126824685939159
+    },
+    "q31-slot-4-event:faction": {
+      "sides": 2,
+      "value": 2
     }
   },
   "transactions": [
@@ -27492,6 +27753,31 @@
       "id": "publish:q31-slot-4-event",
       "quarter": 31,
       "revision": 1034
+    },
+    {
+      "id": "revalidate:q31-regular-capacity-requests",
+      "quarter": 31,
+      "revision": 1035
+    },
+    {
+      "id": "resolve:q31-slot-1-event",
+      "quarter": 31,
+      "revision": 1036
+    },
+    {
+      "id": "resolve:q31-slot-2-event",
+      "quarter": 31,
+      "revision": 1037
+    },
+    {
+      "id": "resolve:q31-slot-3-event",
+      "quarter": 31,
+      "revision": 1038
+    },
+    {
+      "id": "resolve:q31-slot-4-event",
+      "quarter": 31,
+      "revision": 1039
     }
   ],
   "settlements": [],
@@ -27995,6 +28281,758 @@
         "sides": 9007199254740992,
         "z": -3.500753011855717,
         "grade": "실패"
+      }
+    },
+    {
+      "id": "q31-slot-1-event",
+      "kind": "event",
+      "quarter": 31,
+      "reporter_id": "person-31-hygiene-director-yu-harin-32",
+      "title": "경상도 · 들것이 돌지 못하는 장시 모퉁이",
+      "speech": "맡은 조치가 안정적으로 작동하고 있습니다.",
+      "choice": 3,
+      "adopted": 3,
+      "grade": "대성공",
+      "player_die": 6996749485208994,
+      "player_bonus": 13,
+      "player_final": 6.211418322458343,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": null,
+        "bonus": 11,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": null,
+          "bonus": 11,
+          "final": null
+        }
+      ],
+      "opponent_name": "장시 골목을 막는 좌판 배치를 고수하는 경상 점포 대표들",
+      "margin": 6.211418322458343,
+      "bonuses": {
+        "parts": {
+          "조선 상업": 4,
+          "조선 교통·통신": 4,
+          "왕권파": 4,
+          "장시·소상공업 역량": 1
+        },
+        "excluded": [
+          "공정거래·소비자보호 역량: 공개안의 “점포별 판매·짐풀기 위치를 기존 빈자리로 나누고 고객 접근이 유지되도록 좌판 운영 배치를 바꾼다”는 기본 장시·소상공업의 영업 배치다. 불공정 거래 감독·소비자 피해 구제의 별도 전문 행동은 없다. 작은 가게의 접근을 지킨다는 취지만으로 거래 감독을 보충하지 않아 제외한다.",
+          "주민협의 역량: 공개안의 “고객 접근이 유지되도록 좌판 운영 배치를 바꾼다”와 “작은 가게만 골목 밖으로 밀어내지 않고”는 장시 영업 배치의 기본 기여다. 점포·통행인·운반자 간 별도의 부담·이용 조건 협의 행동은 이 선택안에 명시되지 않았다. 기존 배치 조정을 다시 주민협의로 가산하지 않아 제외한다."
+        ],
+        "total": 13,
+        "source_field_id": 135,
+        "automatic_modifier_ids": [
+          "q19-slot-2-event:component"
+        ],
+        "applied_modifier_ids": [
+          "q19-slot-2-event:component"
+        ],
+        "applied_capacity_field_ids": [
+          135
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 상업": 4,
+          "조선 행정": 5,
+          "안동김씨파": 1,
+          "장시·소상공업 역량": 1
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "-5.12273799705438910331226221482305028944",
+      "cash_after": "-5.12273799705438910331226221482305028944",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 경상도 교통·통신 연성장 보정",
+          "annual_pp": "1.470000",
+          "start": 32,
+          "end": 72,
+          "reward_die": null,
+          "growth_pool": {
+            "id": "q31-slot-1-event-3",
+            "field": "교통·통신",
+            "total": "1.470000",
+            "count": 1,
+            "nodes": [
+              "경상도"
+            ]
+          }
+        },
+        {
+          "label": "파벌 이전",
+          "from": "안동김씨파",
+          "to": "왕권파",
+          "amount": "2",
+          "faction_before": {
+            "안동김씨파": "13",
+            "왕권파": "74"
+          },
+          "faction_after": {
+            "안동김씨파": "11",
+            "왕권파": "76"
+          }
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "299.2006926418099011397743232968230822768",
+          "after": "300.3974954123771407443334205900103746059"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.2832591490197385,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 44.13880419069227,
+          "national_scores": {
+            "상업": 42.8854140842804,
+            "교통·통신": 45.42882648994629
+          },
+          "expert": 1.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.5614737246574013,
+          "development_log2": 0.08307372465740137,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-05",
+            "fields": [
+              "상업",
+              "교통·통신"
+            ],
+            "initial_scores": {
+              "상업": 40.0,
+              "교통·통신": 35.0
+            },
+            "initial_national_scores": {
+              "상업": 350.0,
+              "교통·통신": 300.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 45.48319130781385,
+          "national_scores": {
+            "상업": 42.8854140842804,
+            "행정": 48.23832847871418
+          },
+          "expert": 1.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.005583449351872272,
+          "development_log2": -0.050816550648127734,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-05",
+            "fields": [
+              "상업",
+              "행정"
+            ],
+            "initial_scores": {
+              "상업": 40.0,
+              "행정": 45.0
+            },
+            "initial_national_scores": {
+              "상업": 350.0,
+              "행정": 390.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.06399768858813701,
+          "실패": 0.15299826644110273,
+          "성공": 0.34199884429406846,
+          "대성공": 0.29600231141186295,
+          "초성공": 0.14500288926482885
+        },
+        "draw": 6996749485208994,
+        "sides": 9007199254740992,
+        "z": 6.211418322458343,
+        "grade": "대성공"
+      }
+    },
+    {
+      "id": "q31-slot-2-event",
+      "kind": "event",
+      "quarter": 31,
+      "reporter_id": "person-39-fisheries-coop-chair-oh-haerin-40",
+      "title": "강원도 · 어린 물고기 혼획과 공동 어장의 생업",
+      "speech": "조치가 충실히 이어져 현장에서 쓸 수 있는 기반이 넓어졌습니다.",
+      "choice": 2,
+      "adopted": 2,
+      "grade": "초성공",
+      "player_die": 7965693354810561,
+      "player_bonus": 14,
+      "player_final": 7.820068362465437,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": null,
+        "bonus": 10,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": null,
+          "bonus": 10,
+          "final": null
+        }
+      ],
+      "opponent_name": "어린 물고기까지 거두는 강원 공동 어로조 대표",
+      "margin": 7.820068362465437,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 농림수산": 5,
+          "왕권파": 4,
+          "노동·고용 역량": 0
+        },
+        "excluded": [
+          "주민협의 역량: 공개안의 “선별 작업의 추가 품과 기존 포획 작업을 조원 사이에 나누고 기존 어획 몫의 배분을 협의”는 실제 노동·몫 조정이지만 기본 노동·고용의 핵심 행동 자체다. 노동 당사자 밖의 주민 이용 조건이나 별도 전문 조정 행동은 없어 같은 품·몫 합의를 중복 가산하지 않고 제외한다."
+        ],
+        "total": 14,
+        "source_field_id": 130,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          130
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 농림수산": 5,
+          "조선 상업": 4,
+          "안동김씨파": 1,
+          "수산·연안생업 역량": 0
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "-5.12273799705438910331226221482305028944",
+      "cash_after": "-5.12273799705438910331226221482305028944",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 강원도 농림수산 연성장 보정",
+          "annual_pp": "2.295000",
+          "start": 32,
+          "end": 72,
+          "reward_die": null,
+          "growth_pool": {
+            "id": "q31-slot-2-event-2",
+            "field": "농림수산",
+            "total": "2.295000",
+            "count": 1,
+            "nodes": [
+              "강원도"
+            ]
+          }
+        },
+        {
+          "label": "파벌 이전",
+          "from": "안동김씨파",
+          "to": "왕권파",
+          "amount": "1",
+          "faction_before": {
+            "안동김씨파": "11",
+            "왕권파": "76"
+          },
+          "faction_after": {
+            "안동김씨파": "10",
+            "왕권파": "77"
+          }
+        },
+        {
+          "label": "등록 보정치",
+          "name": "선별의 품과 기존 어획 몫을 나눈다의 숙련",
+          "modifier": 1,
+          "field_id": 130,
+          "field_name": "노동·고용",
+          "before_summary": 0,
+          "after_summary": 1
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "300.3974954123771407443334205900103746059",
+          "after": "302.1998803848514035887994211135504368535"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.176330195101133,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 38.19275351780444,
+          "national_scores": {
+            "행정": 36.587005163091675,
+            "농림수산": 39.868975740688946
+          },
+          "expert": 0.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.5986510302941683,
+          "development_log2": -0.0029489697058315834,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-06",
+            "fields": [
+              "행정",
+              "농림수산"
+            ],
+            "initial_scores": {
+              "행정": 35.0,
+              "농림수산": 35.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "농림수산": 415.0
+            },
+            "national_bonus": 9,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 32.68980664667865,
+          "national_scores": {
+            "농림수산": 39.868975740688946,
+            "상업": 26.80338380267525
+          },
+          "expert": 0.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.19643846973225165,
+          "development_log2": 0.01683846973225167,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-06",
+            "fields": [
+              "농림수산",
+              "상업"
+            ],
+            "initial_scores": {
+              "농림수산": 35.0,
+              "상업": 25.0
+            },
+            "initial_national_scores": {
+              "농림수산": 415.0,
+              "상업": 350.0
+            },
+            "national_bonus": 9,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.07469295907052573,
+          "실패": 0.1610197193028943,
+          "성공": 0.3473464795352629,
+          "대성공": 0.28530704092947423,
+          "초성공": 0.13163380116184287
+        },
+        "draw": 7965693354810561,
+        "sides": 9007199254740992,
+        "z": 7.820068362465437,
+        "grade": "초성공"
+      }
+    },
+    {
+      "id": "q31-slot-3-event",
+      "kind": "event",
+      "quarter": 31,
+      "reporter_id": "person-31-hygiene-director-yu-harin-32",
+      "title": "중앙 1 · 군영 취사·운반 일꾼의 업무 경계",
+      "speech": "정한 범위의 조치를 시행하였습니다.",
+      "choice": 2,
+      "adopted": 2,
+      "grade": "성공",
+      "player_die": 2546916923957898,
+      "player_bonus": 12,
+      "player_final": 1.5201549607750104,
+      "adjustment": 0,
+      "judgment_mode": "baseline_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": 1,
+        "die": null,
+        "bonus": 7,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": null,
+          "bonus": 7,
+          "final": null
+        }
+      ],
+      "opponent_name": "유하린",
+      "margin": 1.5201549607750104,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 육군": 2,
+          "왕권파": 4,
+          "노동·고용 역량": 1
+        },
+        "excluded": [
+          "주민협의 역량: 공개안의 “기존 품삯·근무 시간 안에서 취사·운반의 맡은 일과 지시 권한을 약정”하고 작업 배치를 바꾸는 것은 기본 노동·고용의 직무·근무 조건 조정이다. 별도 주민의 이해·부담·이용 조건 조정은 제시되지 않아 동일 약정 행동의 중복 기여로 제외한다."
+        ],
+        "total": 12,
+        "source_field_id": 130,
+        "automatic_modifier_ids": [
+          "q31-slot-2-event:component"
+        ],
+        "applied_modifier_ids": [
+          "q31-slot-2-event:component"
+        ],
+        "applied_capacity_field_ids": [
+          130
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 보건": 1,
+          "조선 육군": 2,
+          "왕권파": 4,
+          "의료·보건 역량": 0
+        },
+        "excluded": [],
+        "total": 7,
+        "source_field_id": 132,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          132
+        ]
+      },
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-5.12273799705438910331226221482305028944",
+      "cash_after": "-5.12273799705438910331226221482305028944",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 중앙 육군 연성장 보정",
+          "annual_pp": "0.375000",
+          "start": 32,
+          "end": 72,
+          "reward_die": null
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "302.1998803848514035887994211135504368535",
+          "after": "302.8042801456211063959770199557775377272"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.727839514699521,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 295.7900544440197,
+          "national_scores": {
+            "행정": 441.70785272046726,
+            "육군": 198.07607170471792
+          },
+          "expert": 1.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.34081843951306734,
+          "development_log2": -0.009981560486932661,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "육군"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "육군": 180.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "육군": 180.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 146.7343574244215,
+          "national_scores": {
+            "보건": 108.70051825772869,
+            "육군": 198.07607170471792
+          },
+          "expert": 0.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -1.8540203349010886,
+          "development_log2": -0.07282033490108875,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "보건",
+              "육군"
+            ],
+            "initial_scores": {
+              "보건": 100.0,
+              "육군": 180.0
+            },
+            "initial_national_scores": {
+              "보건": 100.0,
+              "육군": 180.0
+            },
+            "national_bonus": 3,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.03043206908120732,
+          "실패": 0.12043206908120732,
+          "성공": 0.3005760921082764,
+          "대성공": 0.33942390789172355,
+          "초성공": 0.20913586183758537
+        },
+        "draw": 2546916923957898,
+        "sides": 9007199254740992,
+        "z": 1.5201549607750104,
+        "grade": "성공"
+      }
+    },
+    {
+      "id": "q31-slot-4-event",
+      "kind": "event",
+      "quarter": 31,
+      "reporter_id": "person-21-russia-minister-25",
+      "title": "중앙 2 · 조러 공식 문답과 접객 인력의 구분",
+      "speech": "기대한 방식으로 시행하지 못해 바로잡을 부분이 많습니다.",
+      "choice": 2,
+      "adopted": 2,
+      "grade": "대실패",
+      "player_die": 126824685939159,
+      "player_bonus": 12,
+      "player_final": -6.451569764286576,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": null,
+        "bonus": 10,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": null,
+          "bonus": 10,
+          "final": null
+        }
+      ],
+      "opponent_name": "조러 공식 문답의 통역·보조원을 접객 시중으로 돌리는 회합 집행 책임자",
+      "margin": -6.451569764286576,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 외교": 2,
+          "왕권파": 4,
+          "노동·고용 역량": 1
+        },
+        "excluded": [
+          "주민협의 역량: 공개안의 “기존 고용 약정의 통역·보조 직무와 근무 시간을 확인”하고 접객 전용을 중지하도록 조정하는 것은 기본 노동·고용의 고용 범위 보호다. 별도 주민 이해 조정은 없고 같은 직무·시간 조정을 주민협의로 다시 가산할 수 없어 제외한다."
+        ],
+        "total": 12,
+        "source_field_id": 130,
+        "automatic_modifier_ids": [
+          "q31-slot-2-event:component"
+        ],
+        "applied_modifier_ids": [
+          "q31-slot-2-event:component"
+        ],
+        "applied_capacity_field_ids": [
+          130
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 외교": 2,
+          "조선 행정": 5,
+          "안동김씨파": 1,
+          "궁정·의례·왕실사무 역량": 2
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "-5.12273799705438910331226221482305028944",
+      "cash_after": "-5.12273799705438910331226221482305028944",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 중앙 외교 연성장 보정",
+          "annual_pp": "-0.3750",
+          "start": 32,
+          "end": 72,
+          "reward_die": null
+        },
+        {
+          "label": "파벌 이전",
+          "from": "왕권파",
+          "to": "안동김씨파",
+          "amount": "2",
+          "faction_before": {
+            "왕권파": "77",
+            "안동김씨파": "10"
+          },
+          "faction_after": {
+            "왕권파": "75",
+            "안동김씨파": "12"
+          }
+        },
+        {
+          "label": "직접 선택안 실패 왕권",
+          "before": "302.8042801456211063959770199557775377272",
+          "after": "301.5930630250386219703931118759544275763"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 0.8835288154621511,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 287.2068331588517,
+          "national_scores": {
+            "행정": 441.70785272046726,
+            "외교": 186.7473365146137
+          },
+          "expert": 1.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.3788793816946132,
+          "development_log2": 0.028079381694613215,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "외교"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "외교": 160.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "외교": 160.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 287.2068331588517,
+          "national_scores": {
+            "외교": 186.7473365146137,
+            "행정": 441.70785272046726
+          },
+          "expert": 2.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -0.6025206183053867,
+          "development_log2": 0.028079381694613215,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "외교",
+              "행정"
+            ],
+            "initial_scores": {
+              "외교": 160.0,
+              "행정": 390.0
+            },
+            "initial_national_scores": {
+              "외교": 160.0,
+              "행정": 390.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0.0015558819638911636,
+          "대실패": 0.10622352785556465,
+          "실패": 0.18466764589167345,
+          "성공": 0.36,
+          "대성공": 0.25377647214443544,
+          "초성공": 0.0937764721444353
+        },
+        "draw": 126824685939159,
+        "sides": 9007199254740992,
+        "z": -6.451569764286576,
+        "grade": "대실패"
       }
     }
   ],
@@ -30207,10 +31245,12 @@
       },
       "130": {
         "name": "노동·고용",
-        "positive": 0,
+        "positive": 1,
         "negative": 0,
-        "total": 0,
-        "modifier_ids": []
+        "total": 1,
+        "modifier_ids": [
+          "q31-slot-2-event:component"
+        ]
       },
       "131": {
         "name": "통신운영",
@@ -32141,7 +33181,103 @@
     }
   },
   "held_events": [],
-  "capacity_requests": [],
+  "capacity_requests": [
+    {
+      "id": "capacity-review-0855469990510ce9fe2d5fe9",
+      "policy_id": "q31-slot-1-event-3",
+      "country": "조선",
+      "field_id": 143,
+      "player_text": "경: 3 공정거래·소비자보호 주민협의 강: 2 주민협의 중1: 2 주민협의 중2: 2 주민협의",
+      "event_id": "q31-slot-1-event",
+      "choice": 3,
+      "evidence": [
+        {
+          "quote": "공정거래·소비자보호",
+          "action": "장시 담당자가 점포별 판매·짐풀기 위치를 기존 빈자리로 나누고 고객 접근이 유지되도록 좌판 운영 배치를 바꾼다.",
+          "decision": "exclude",
+          "reason": "공개안의 “점포별 판매·짐풀기 위치를 기존 빈자리로 나누고 고객 접근이 유지되도록 좌판 운영 배치를 바꾼다”는 기본 장시·소상공업의 영업 배치다. 불공정 거래 감독·소비자 피해 구제의 별도 전문 행동은 없다. 작은 가게의 접근을 지킨다는 취지만으로 거래 감독을 보충하지 않아 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 31
+    },
+    {
+      "id": "capacity-review-bda96b8723be0959c89758c5",
+      "policy_id": "q31-slot-1-event-3",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "경: 3 공정거래·소비자보호 주민협의 강: 2 주민협의 중1: 2 주민협의 중2: 2 주민협의",
+      "event_id": "q31-slot-1-event",
+      "choice": 3,
+      "evidence": [
+        {
+          "quote": "주민협의",
+          "action": "장시 담당자가 점포별 판매·짐풀기 위치를 기존 빈자리로 나누고 고객 접근이 유지되도록 좌판 운영 배치를 바꾼다.",
+          "decision": "exclude",
+          "reason": "공개안의 “고객 접근이 유지되도록 좌판 운영 배치를 바꾼다”와 “작은 가게만 골목 밖으로 밀어내지 않고”는 장시 영업 배치의 기본 기여다. 점포·통행인·운반자 간 별도의 부담·이용 조건 협의 행동은 이 선택안에 명시되지 않았다. 기존 배치 조정을 다시 주민협의로 가산하지 않아 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 31
+    },
+    {
+      "id": "capacity-review-0ac4b173baf8591850abdd35",
+      "policy_id": "q31-slot-2-event-2",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "경: 3 공정거래·소비자보호 주민협의 강: 2 주민협의 중1: 2 주민협의 중2: 2 주민협의",
+      "event_id": "q31-slot-2-event",
+      "choice": 2,
+      "evidence": [
+        {
+          "quote": "주민협의",
+          "action": "노동 담당자가 선별 작업의 추가 품과 기존 포획 작업을 조원 사이에 나누고 기존 어획 몫의 배분을 협의하여 방류 담당을 정한다.",
+          "decision": "exclude",
+          "reason": "공개안의 “선별 작업의 추가 품과 기존 포획 작업을 조원 사이에 나누고 기존 어획 몫의 배분을 협의”는 실제 노동·몫 조정이지만 기본 노동·고용의 핵심 행동 자체다. 노동 당사자 밖의 주민 이용 조건이나 별도 전문 조정 행동은 없어 같은 품·몫 합의를 중복 가산하지 않고 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 31
+    },
+    {
+      "id": "capacity-review-12d7a2020f6c91d4f3eb1d0c",
+      "policy_id": "q31-slot-3-event-2",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "경: 3 공정거래·소비자보호 주민협의 강: 2 주민협의 중1: 2 주민협의 중2: 2 주민협의",
+      "event_id": "q31-slot-3-event",
+      "choice": 2,
+      "evidence": [
+        {
+          "quote": "주민협의",
+          "action": "노동 담당자가 기존 품삯·근무 시간 안에서 취사·운반의 맡은 일과 지시 권한을 약정하고 추가 잡무는 기존 작업 배치를 바꾸어 승인하도록 정한다.",
+          "decision": "exclude",
+          "reason": "공개안의 “기존 품삯·근무 시간 안에서 취사·운반의 맡은 일과 지시 권한을 약정”하고 작업 배치를 바꾸는 것은 기본 노동·고용의 직무·근무 조건 조정이다. 별도 주민의 이해·부담·이용 조건 조정은 제시되지 않아 동일 약정 행동의 중복 기여로 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 31
+    },
+    {
+      "id": "capacity-review-79a580bb6d3a05a7a0b832da",
+      "policy_id": "q31-slot-4-event-2",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "경: 3 공정거래·소비자보호 주민협의 강: 2 주민협의 중1: 2 주민협의 중2: 2 주민협의",
+      "event_id": "q31-slot-4-event",
+      "choice": 2,
+      "evidence": [
+        {
+          "quote": "주민협의",
+          "action": "노동 담당자가 기존 고용 약정의 통역·보조 직무와 근무 시간을 확인하여 공적 문답을 맡을 시간·지시 책임을 정하고 사적 접객 전용을 중지하도록 조정한다.",
+          "decision": "exclude",
+          "reason": "공개안의 “기존 고용 약정의 통역·보조 직무와 근무 시간을 확인”하고 접객 전용을 중지하도록 조정하는 것은 기본 노동·고용의 고용 범위 보호다. 별도 주민 이해 조정은 없고 같은 직무·시간 조정을 주민협의로 다시 가산할 수 없어 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 31
+    }
+  ],
   "opportunity_counts": {
     "joseon-node-01|민심": {
       "offered": 13,
@@ -34210,7 +35346,7 @@
       "report_through_quarter": 31
     }
   ],
-  "report_phase": "turn_start",
+  "report_phase": "judgment",
   "completion_capacity_snapshot_version": 1,
   "preparatory_actions": [
     {
