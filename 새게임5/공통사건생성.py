@@ -26,9 +26,14 @@ def draw(state,slot,payload,e):
     for kind,w in weights.items():
         r=reviews[kind]
         e.require(type(r.get('eligible')) is bool and bool(r.get('reason','').strip()),'효과별 가능 여부·근거 필요')
-        if not r['eligible']:continue
         if kind=='facility' and e.dependency('현금운영').blocked(state,e):continue
         if kind=='political_influence' and slot['drawn_type']!='actual_opposition':continue
+        if kind=='diplomatic_attitude' and slot['kind']!='central':continue
+        if kind in ('cash','political_influence'):
+            e.require(r['eligible'],'현금·국내 실제대항 정치 영향력은 필수 후보: 기존 재원·현안 미확정으로 제외 금지, 추첨 후 상황 구성')
+        if kind=='diplomatic_attitude' and state['attitudes']:
+            e.require(r['eligible'],'중앙 외교 태도는 등록 국가가 있으면 후보 유지: 추첨 후 교섭·접촉 상황 구성')
+        if not r['eligible']:continue
         if kind=='growth':
             targets=r.get('eligible_targets',g.growth_scores(state,slot['kind']))
             e.require(bool(targets) and len(targets)==len(set(targets)) and set(targets)<=set(g.growth_scores(state,slot['kind'])),'적격 성장 대상 목록 오류')
