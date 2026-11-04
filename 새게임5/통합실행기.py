@@ -1,0 +1,366 @@
+"""모델의 작성/의미 판단 사이에서 기존 운영 명령을 순서대로 묶는다."""
+import argparse
+import copy
+import fcntl
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from types import SimpleNamespace
+
+ROOT = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location('workflow_engine', ROOT / '표준운영.py')
+engine = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(engine)
+
+STAGES = {
+    'prepare': {'begin', 'plan', 'draw-core-opportunity', 'draw-diplomatic-event'},
+    'concept': {'review-event-concept', 'freeze-situation', 'draw-response-fields'},
+    'publish': {'publish', 'prepare-free-action', 'prepare-policy', 'prepare-opposition', 'request-modifier'},
+    'resolve': {'resolve'},
+    'close': {'close', 'defer-free-action'},
+}
+
+
+def api(e):
+    return SimpleNamespace(**vars(e))
+
+
+def assembled(state, command, payload, e=engine):
+    """Fill mechanical fields only; actions, burdens and semantic judgments stay explicit."""
+    if not isinstance(payload, dict) or 'draft_version' in payload:
+        return payload
+    payload = copy.deepcopy(payload)
+    sid = payload.get('slot_id')
+    slot = next((s for s in state['schedule'] if s['id'] == sid), None)
+    if slot is None:
+        return payload
+    if command == 'review-event-concept':
+        context = e.dependency('사건반복검수').context(state)
+        for key in ('reference_hash', 'comparison_hash'):
+            payload.setdefault(key, context[key])
+        for number, row in enumerate(payload.get('field_linkage_reviews', []), 1):
+            row.setdefault('number', number)
+            if number <= len(slot['field_ids']):
+                row.setdefault('field_id', slot['field_ids'][number - 1])
+    elif command == 'freeze-situation':
+        payload.setdefault('reporter_id', slot.get('reporter_id'))
+    elif command == 'publish' and slot.get('person_field_version') == 2:
+        template = e.dependency('사건입력틀').build(state, sid, api(e))
+        e.require(template['command'] == 'publish', '공개 입력 조립 단계 오류')
+        def merge(base, supplied):
+            if isinstance(base, dict) and isinstance(supplied, dict):
+                return {**copy.deepcopy(base), **{k: merge(base.get(k), v) for k, v in supplied.items()}}
+            if isinstance(base, list) and base and isinstance(supplied, list) and len(base) == len(supplied):
+                return [merge(a, b) for a, b in zip(base, supplied)]
+            return copy.deepcopy(supplied)
+        payload = merge(template['payload'], payload)
+        links = slot.get('concept_review', {}).get('field_linkage_reviews', [])
+        for c in payload.get('choices', []):
+            # Empty presentation is accepted at the design gate; final publication still validates it.
+            for key in ('title', 'speech', 'expected_effect'):
+                if c.get(key) is None:
+                    c[key] = ''
+            if 'field_linkage_review' in c and 1 <= c['number'] <= len(links):
+                link = c['field_linkage_review']
+                for key, value in links[c['number'] - 1].items():
+                    if link.get(key) is None:
+                        link[key] = copy.deepcopy(value)
+                link['action_text'] = c.get('response', {}).get('action') if link.get('action_text') is None else link['action_text']
+                link['speech_text'] = c['speech'] if link.get('speech_text') is None else link['speech_text']
+            for owner in (c, c.get('project_spec', {})):
+                review = owner.get('difficulty_review')
+                if isinstance(review, dict):
+                    if review.get('situation_hash') is None:
+                        review['situation_hash'] = slot.get('situation_hash')
+                    if review.get('action_text') is None:
+                        review['action_text'] = c.get('response', {}).get('action')
+                    if owner is c:
+                        if review.get('requirement') is None or review.get('requirement') == {'difficulty': None, 'reason': None}:
+                            review['requirement'] = c.get('requirement')
+    return payload
+
+
+def design_key(state, payload, e=engine):
+    body = copy.deepcopy(payload.get('payload', payload))
+    for key in ('title', 'result_speech', 'command'):
+        body.pop(key, None)
+    for c in body.get('choices', []):
+        for key in ('title', 'speech', 'expected_effect'):
+            c.pop(key, None)
+        c.get('field_linkage_review', {}).pop('speech_text', None)
+        c.get('project_spec', {}).pop('result_speech', None)
+    # Invalidate on rule/code changes as well as any state or non-presentation input change.
+    sources = [(p.name, p.stat().st_mtime_ns, p.stat().st_size)
+               for p in sorted(e.ROOT.iterdir()) if p.suffix in ('.py', '.json') and p.is_file()]
+    return e.digest({'state': state, 'body': body, 'sources': sources,
+                     'draft_version': payload.get('draft_version')})
+
+
+def design_cache(key):
+    folder = Path(tempfile.gettempdir()) / ('codex-game-design-' + str(os.getuid()))
+    return folder / (key + '.json')
+
+
+def remember_design(key, check):
+    path = design_cache(key)
+    path.parent.mkdir(mode=0o700, exist_ok=True)
+    with tempfile.NamedTemporaryFile('w', dir=path.parent, delete=False) as handle:
+        temp = Path(handle.name)
+        try:
+            json.dump({'key': key, 'check': check}, handle, ensure_ascii=False)
+            handle.flush()
+            os.fsync(handle.fileno())
+        except BaseException:
+            temp.unlink(missing_ok=True)
+            raise
+    try:
+        os.replace(temp, path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def checked_design(state, payload, e=engine, *, reuse=False):
+    key = design_key(state, payload, e)
+    path = design_cache(key)
+    if reuse:
+        try:
+            entry = json.loads(path.read_text())
+            if isinstance(entry, dict) and entry.get('key') == key and isinstance(entry.get('check'), dict) and entry['check'].get('valid') is True:
+                return {**entry['check'], 'cache_reused': True}
+        except (OSError, ValueError, TypeError):
+            pass
+    check = e.dependency('사건설계검수').check(state, payload, api(e))
+    if check['valid']:
+        remember_design(key, check)
+    return {**check, 'cache_reused': False}
+
+
+def apply_step(state, step, e):
+    command = step['command']
+    payload = assembled(state, command, step.get('input'), e)
+    runtime = api(e)
+    if command in ('review-event-concept', 'freeze-situation', 'prepare-free-action'):
+        payload = e.dependency('사건입력틀').unwrap(state, payload, command, runtime)
+    if command == 'begin':
+        return e.begin_quarter(state)
+    if command == 'close':
+        return e.close_quarter(state)
+    if command == 'plan':
+        return e.plan_quarter(state, payload)
+    if command == 'review-event-concept':
+        return e.dependency('사건반복검수').review(state, payload, runtime)
+    if command == 'draw-diplomatic-event':
+        return e.dependency('외교사건').draw(state, payload, runtime)
+    if command in ('freeze-situation', 'draw-response-fields', 'draw-core-opportunity'):
+        method = {'freeze-situation': 'freeze', 'draw-response-fields': 'draw_responses',
+                  'draw-core-opportunity': 'draw_opportunity'}[command]
+        return getattr(e.dependency('사건생성절차'), method)(state, payload, runtime)
+    if command == 'publish':
+        # Reuse only an identical-state, identical-design successful check; final checks always run.
+        check = checked_design(state, payload, e, reuse=True)
+        e.require(check['valid'], '설계 검수 실패: ' + e.canonical(check))
+        return e.publish_event(state, payload)
+    if command == 'resolve':
+        e.require(type(step.get('choice')) is int, '선택 번호 필요')
+        e.require(type(step.get('royal', False)) is bool, '왕권 보정은 bool 필요')
+        e.require(type(step.get('extra_budget', 0)) is int, '추가예산은 정수 필요')
+        return e.resolve_event(state, step['event'], step['choice'],
+                               royal=step.get('royal', False), extra_budget=step.get('extra_budget', 0))
+    functions = {'prepare-free-action': e.prepare_free_action, 'prepare-policy': e.prepare_policy,
+                 'prepare-opposition': e.prepare_opposition, 'defer-free-action': e.defer_free_action,
+                 'request-modifier': e.request_modifier}
+    return functions[command](state, payload)
+
+
+def run(state, stage, request, e=engine):
+    """Pure in-memory transaction. Receipt and effects are saved together by execute()."""
+    e.require(stage in STAGES, '변경 단계 오류')
+    e.require(isinstance(request, dict), '요청 객체 필요')
+    ident = request.get('id')
+    e.require(isinstance(ident, str) and bool(ident.strip()), '재시도 식별자 id 필요')
+    fingerprint = e.digest({'stage': stage, 'request': request})
+    old = state.get('workflow_receipts', {}).get(ident)
+    if old is not None:
+        e.require(old['fingerprint'] == fingerprint, '같은 요청ID의 내용 변경 금지')
+        return state, {'replayed': True, **old}
+    e.require(type(request.get('expected_revision')) is int and
+              request['expected_revision'] == state['revision'], '원장 revision 불일치')
+    steps = request.get('steps')
+    if stage == 'concept' and 'items' in request:
+        e.require(not steps and isinstance(request['items'], list) and bool(request['items']), 'concept items/steps 중 하나만 필요')
+        steps = []
+        for item in request['items']:
+            sid = item['slot_id']
+            steps.append({'command': 'review-event-concept', 'input': {**item['review'], 'slot_id': sid}})
+            steps.append({'command': 'freeze-situation', 'input': {'slot_id': sid, 'situation': item['situation']}})
+    e.require(isinstance(steps, list) and bool(steps), '비어 있지 않은 steps 필요')
+    for step in steps:
+        e.require(isinstance(step, dict) and step.get('command') in STAGES[stage], '단계 밖 명령 금지')
+    result = copy.deepcopy(state)
+    for index, step in enumerate(steps, 1):
+        try:
+            result = apply_step(result, step, e)
+        except (ValueError, KeyError, TypeError) as exc:
+            raise ValueError(f'{stage} 항목 {index} ({step["command"]}) 실패·전체 저장 안 함: {exc}') from exc
+    receipt = {'fingerprint': fingerprint, 'stage': stage, 'quarter': result['quarter_index'],
+               'revision': result['revision'] + 1, 'commands': [s['command'] for s in steps]}
+    def remember(s):
+        s.setdefault('workflow_receipts', {})[ident] = receipt
+    result = e.atomic(result, 'workflow:' + ident, remember)
+    return result, {'replayed': False, **receipt}
+
+
+def view(state, *, drafts=False, generation=False, e=engine):
+    query = e.dependency('운영조회')
+    out = {'plan': query.plan_view(state)}
+    if generation:
+        out['generation_context'] = e.dependency('사건반복검수').context(state)
+    if drafts:
+        out['drafts'] = [e.dependency('사건입력틀').build(state, row['id'], api(e))
+                         for row in state['schedule'] if row.get('generation_stage') != 'published']
+    return out
+
+
+def execute(path, stage, request, e=engine):
+    path = e.safe_path(path)
+    # Only changing stages acquire the existing writer lock. Context/design never write.
+    if stage == 'context':
+        state = e.read_state(path)
+        out = view(state, generation=True, e=e)
+        out['history_candidates'] = e.history_candidates(state)
+        query = e.dependency('운영조회')
+        if request.get('selections'):
+            out['selections'] = [query.event_view(state, row['event'], row.get('choice'))
+                                 for row in request['selections']]
+            out['capacities'] = query.capacities_view(state, '조선')
+        return out
+    if stage == 'design':
+        state = e.read_state(path)
+        e.require(request.get('expected_revision') == state['revision'], '원장 revision 불일치')
+        items = request.get('items')
+        e.require(isinstance(items, list) and bool(items), '설계 items 필요')
+        checks = [checked_design(state, assembled(state, 'publish', item, e), e) for item in items]
+        return {'valid': all(c['valid'] for c in checks), 'checks': checks, 'state_changed': False}
+    with path.with_suffix(path.suffix + '.lock').open('a') as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        state = e.read_state(path)
+        result, receipt = run(state, stage, request, e)
+        designs = []
+        if stage == 'concept':
+            for item in request.get('items', []):
+                if 'design' in item:
+                    design = assembled(result, 'publish', {**item['design'], 'slot_id': item['slot_id']}, e)
+                    check = checked_design(result, design, e, reuse=True)
+                    e.require(check['valid'], '묶음 설계 검수 실패·전체 저장 안 함: ' + e.canonical(check))
+                    designs.append((design, check))
+        # Build responses before saving: a bad draft must not hide a committed transition.
+        out = view(result, generation=stage in ('prepare', 'concept'), e=e)
+        slots = request.get('draft_slots')
+        if slots is None:
+            slots = [row['id'] for row in result['schedule']
+                     if stage in ('prepare', 'concept') and row.get('person_field_version') == 2
+                     and row.get('generation_stage') in ('awaiting_situation', 'awaiting_responses')]
+        e.require(isinstance(slots, list), 'draft_slots는 슬롯ID 목록 필요')
+        if slots:
+            out['drafts'] = [e.dependency('사건입력틀').build(result, sid, api(e)) for sid in slots]
+        if stage == 'prepare':
+            out['history_candidates'] = e.history_candidates(result)
+        if designs:
+            out['design_checks'] = [check for _, check in designs]
+        if stage == 'resolve':
+            out['results'] = [e.dependency('운영조회').result_view(result, s['event'])
+                              for s in request['steps']
+                              if any(r['id'] == s['event'] for r in result['results'])]
+        if not receipt['replayed']:
+            e.save_state(path, result, state['revision'])
+        # save_state may compact bookkeeping. Bind successful checks to the saved snapshot too.
+        for design, check in designs:
+            remember_design(design_key(result, design, e), check)
+        return {'receipt': receipt, 'output_status': 'deferred', **out}
+
+
+def finish(path, request, e=engine):
+    """No game transitions here: retries only regenerate output and finish Git backup."""
+    path = e.safe_path(path)
+    state = e.read_state(path)
+    e.require(type(request.get('expected_revision')) is int and
+              request['expected_revision'] == state['revision'], '마감 revision 불일치')
+    backup = request.get('backup')
+    root = e.ROOT.parent.resolve()
+    if backup is not None:
+        e.require(path.resolve() == (e.ROOT / '실행원장.json').resolve(), '별도 원장의 Git 백업 금지')
+        e.require(isinstance(backup, dict) and type(backup.get('push', False)) is bool, 'backup 형식 오류')
+        files = backup.get('files')
+        e.require(isinstance(files, list) and bool(files), '명시적 백업 파일 목록 필요')
+        for name in files:
+            e.require(isinstance(name, str) and bool(name) and not Path(name).is_absolute(), '저장소 상대 파일 경로 필요')
+            target = (root / name).resolve()
+            e.require(target.is_relative_to(root) and target.is_file() and
+                      '왕실.md' not in target.parts and '.git' not in target.parts and
+                      '왕실.md' not in Path(name).parts, '보호 경로·디렉터리·외부 파일 백업 금지')
+        e.require(isinstance(backup.get('message'), str) and bool(backup['message'].strip()), '커밋 메시지 필요')
+    with path.with_suffix(path.suffix + '.lock').open('a') as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        state = e.read_state(path)
+        e.require(state['revision'] == request['expected_revision'], '마감 중 revision 변경')
+        renderer = e.dependency('표준출력')
+        renderer.write_views(state, path.parent)
+        # deliver_report below verifies the generated files once before remote verification.
+        if backup is not None:
+            def git(*args):
+                proc = subprocess.run(['git', '-C', str(root), *args], capture_output=True, text=True, timeout=60)
+                e.require(proc.returncode == 0, 'Git 작업 실패: ' + args[0])
+                return proc.stdout
+            # Never sweep unrelated staged work into this commit.
+            staged = git('diff', '--cached', '--name-only', '-z', '--', '.',
+                         ':(exclude)**/왕실.md', ':(exclude)왕실.md').split('\0')
+            e.require(all(not name or name in files for name in staged), '다른 작업의 staged 변경 존재')
+            git('add', '--', *files)
+            if git('diff', '--cached', '--name-only', '-z', '--', *files):
+                git('commit', '-m', backup['message'], '--only', '--', *files)
+            if backup.get('push'):
+                git('push', 'origin', 'HEAD')
+        # deliver itself checks views and actual remote HEAD; no separate ls-remote call.
+        return {'revision': state['revision'], 'report': renderer.deliver_report(state, path.parent)}
+
+
+def execute_with_finish(path, stage, request, e=engine):
+    if 'finish' in request:
+        e.require(stage in STAGES and isinstance(request['finish'], dict), '변경 단계의 finish 객체 필요')
+    out = execute(path, stage, request, e)
+    if 'finish' in request:
+        revision = out['plan']['revision']
+        e.require(revision == out['receipt']['revision'], '이후 작업 진행됨·현재 revision으로 마감 별도 요청 필요')
+        out['finish'] = finish(path, {**request['finish'], 'expected_revision': revision}, e)
+    return out
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('stage', choices=['context', 'drafts', 'design', 'capacity-review', *STAGES, 'finish'])
+    parser.add_argument('--state', default=str(ROOT / '실행원장.json'))
+    parser.add_argument('--input')
+    args = parser.parse_args()
+    request = json.loads(engine.safe_path(args.input).read_text()) if args.input else {}
+    if args.stage == 'capacity-review':
+        state = engine.read_state(args.state)
+        out = engine.dependency('역량요청검토').review(state, request, api(engine), final=True)
+    elif args.stage == 'drafts':
+        state = engine.read_state(args.state)
+        ids = request.get('slots')
+        engine.require(isinstance(ids, list) and bool(ids), 'slots 목록 필요')
+        out = {'revision': state['revision'], 'drafts': [engine.dependency('사건입력틀').build(state, sid, api(engine)) for sid in ids]}
+    elif args.stage == 'finish':
+        out = finish(args.state, request)
+    else:
+        out = execute_with_finish(args.state, args.stage, request)
+    print(json.dumps(out, ensure_ascii=False, indent=2, default=str))
+    return 1 if out.get('valid') is False else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
