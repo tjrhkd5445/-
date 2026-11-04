@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 1000,
+  "revision": 1001,
   "quarter_index": 30,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -26248,6 +26248,11 @@
       "id": "label-metric-proposal",
       "quarter": 30,
       "revision": 1000
+    },
+    {
+      "id": "preview-metric-proposal",
+      "quarter": 30,
+      "revision": 1001
     }
   ],
   "settlements": [],
@@ -32318,7 +32323,123 @@
           ],
           "rule": "integration: 핵심 범위나 비용이 미정이면 초안으로 유지한다."
         },
-        "player_text": "좋아 그럼 이대로 사건생성하고 선택지 만들어줘. 대표자는 남기연이다."
+        "player_text": "좋아 그럼 이대로 사건생성하고 선택지 만들어줘. 대표자는 남기연이다.",
+        "judgment_preview": {
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "기술"
+            ],
+            "policy_id": "metric-system-and-common-standards-1"
+          },
+          "source_field_id": 111,
+          "requirement": {
+            "difficulty": "어려움",
+            "reason": "외국 원기 확보 의존과 국내 복제 정밀도·다기관 조정·구단위 환산·기존 권리 보존을 수반하는 전국 단위 전환"
+          },
+          "bonus": {
+            "parts": {
+              "조선 행정": 5,
+              "조선 기술": 2,
+              "왕권파": 4,
+              "통계·정책평가 역량": 1
+            },
+            "excluded": [],
+            "total": 12,
+            "source_field_id": 111,
+            "automatic_modifier_ids": [
+              "hanseong-administrative-records-pilot:project:completion:component",
+              "joseon1836-modifier-02",
+              "joseon1836-modifier-11"
+            ],
+            "applied_modifier_ids": [
+              "hanseong-administrative-records-pilot:project:completion:component",
+              "joseon1836-modifier-02",
+              "joseon1836-modifier-11"
+            ],
+            "applied_capacity_field_ids": [
+              111
+            ]
+          },
+          "forecast": {
+            "version": "integrated-v2",
+            "advantage": -0.5521829520563124,
+            "distribution_kind": "nonopposed",
+            "ours": {
+              "base": 280.82068346229954,
+              "national_scores": {
+                "행정": 441.70785272046726,
+                "기술": 178.5348749734352
+              },
+              "expert": 1.0,
+              "political": 4.0,
+              "royal": 0.0,
+              "budget": 0.0,
+              "advantage": 0.3406114090635781,
+              "development_log2": -0.010188590936421882,
+              "initial_anchor": {
+                "quarter": 0,
+                "country": "조선",
+                "node_id": null,
+                "fields": [
+                  "행정",
+                  "기술"
+                ],
+                "initial_scores": {
+                  "행정": 390.0,
+                  "기술": 165.0
+                },
+                "initial_national_scores": {
+                  "행정": 390.0,
+                  "기술": 165.0
+                },
+                "national_bonus": 6,
+                "log2_relative": 0.0
+              }
+            },
+            "opponent": null,
+            "requirement": 1.3862943611198906,
+            "probabilities": {
+              "초실패": 0,
+              "대실패": 0.33464190411726413,
+              "실패": 0.30000000000000004,
+              "성공": 0.3653580958827358,
+              "대성공": 0,
+              "초성공": 0
+            }
+          },
+          "completion_forecast": {
+            "version": "integrated-v2",
+            "advantage": -0.6472978603872037,
+            "distribution_kind": "completion",
+            "ours": {
+              "base": 100,
+              "national_scores": {},
+              "expert": 1.0,
+              "political": 0,
+              "royal": 0.0,
+              "budget": 0,
+              "advantage": 0.2
+            },
+            "opponent": null,
+            "requirement": 0.8472978603872037,
+            "probabilities": {
+              "초실패": 0.2064012836049935,
+              "대실패": 0.25,
+              "실패": 0.2,
+              "성공": 0.25,
+              "대성공": 0.0935987163950065,
+              "초성공": 0
+            }
+          },
+          "completion_level": "어려움",
+          "status": "역량 요청용 사전 예상치·재원 및 범위 확정 전 집행 불가",
+          "state_revision": 1000,
+          "additional_capacity_requests": [],
+          "royal": 0,
+          "budget": 0
+        }
       },
       "proposal_status": "단일 1번 초안"
     }
