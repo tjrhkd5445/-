@@ -812,11 +812,20 @@ def render_army(s):
 
 def render_service_pilots(s):
     from decimal import Decimal as D
-    loader=importlib.util.spec_from_file_location('service_display',ROOT/'군역시범.py')
-    reform=importlib.util.module_from_spec(loader);loader.loader.exec_module(reform)
-    rows=[]
-    for p in s.get('military_service_pilots',{}).values():
-        for ident in p['node_ids']:
-            n=s['countries']['조선']['nodes'][ident];rule=p['rules']
-            rows.append([n['name'],'시행 중',format(int(D(n['population'])*D(rule['obligation_ratio'])),',')+'명 (25%)',format(int(D(n['population'])*D(rule['service_ratio'])),',')+'명 (2.5%)','납부 대상 1만 명당 연간 '+rule['annual_levy_per_10000'],'M/(M+171.132075…)'])
-    return '### 군역·군역세 시범 제도\n\n'+markdown_table(['지역','상태','복무 상한','정책상 확보 한도','군역세 기본 정액','민심 협조계수'],rows)+'\n신규 징집 없이 제도만 적용합니다. 실제 복무 이행분을 공제하며 출신 미상분은 인구 비례로 추계합니다. 기존 군포 1.20 중 시범 지역 인구 비중만 새 군역세로 대체합니다. 다른 지역과 평시 군 유지비·전비는 기존 기준을 유지합니다.\n'
+    nodes={}
+    for policy in s.get('military_service_pilots',{}).values():
+        if policy.get('status')!='active' or policy['start_quarter']>s['quarter_index']:continue
+        for ident in policy['node_ids']:nodes[ident]=policy['rules']
+    obligation=service=0
+    for ident,rule in nodes.items():
+        population=D(s['countries']['조선']['nodes'][ident]['population'])
+        obligation+=int(population*D(rule['obligation_ratio']))
+        service+=int(population*D(rule['service_ratio']))
+    def ratio_label(key):
+        values={D(rule[key]) for rule in nodes.values()}
+        return ' ('+format((next(iter(values))*100).normalize(),'f')+'%)' if len(values)==1 else ' (지역별 기준 합산)'
+    levies={str(rule['annual_levy_per_10000']) for rule in nodes.values()}
+    levy='납부 대상 1만 명당 연간 '+next(iter(levies)) if len(levies)==1 else '지역별 적용 정액'
+    nationwide=set(nodes)==set(s['countries']['조선']['nodes'])
+    rows=[['조선 전체','시행 중' if nationwide else '일부 지역 시행·적용분 합계',format(obligation,',')+'명'+ratio_label('obligation_ratio'),format(service,',')+'명'+ratio_label('service_ratio'),levy,'지역별 M/(M+171.132075…) 적용'] ] if nodes else []
+    return '### 군역·군역세 시범 제도\n\n'+markdown_table(['지역','상태','복무 상한','정책상 확보 한도','군역세 기본 정액','민심 협조계수'],rows)+'\n상한은 적용 거점별 계산값을 합산합니다. 신규 징집 없이 제도만 적용하며, 실제 복무 이행분을 공제하고 출신 미상분은 인구 비례로 추계합니다. 기존 군포 1.20 중 적용 지역 인구 비중만 새 군역세로 대체합니다. 평시 군 유지비·전비는 기존 기준을 유지합니다.\n'
