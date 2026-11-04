@@ -4,7 +4,8 @@ from test_standard_runtime import e
 
 class MidyearCountryGrowthTests(unittest.TestCase):
     def state(self):
-        s=e.fresh_state('midyear');s['quarter_index']=4;s['started']=True
+        s=e.fresh_state('midyear');s.pop('foreign_growth_schedule') # 기공개 연간 정산의 호환 경로 검증
+        s['quarter_index']=4;s['started']=True
         s['countries']['러시아']=copy.deepcopy(s['countries']['프랑스']);s['countries']['러시아']['growth_start_quarter']=2
         for country,data in s['countries'].items():
             quarters=[2,3] if country=='러시아' else [0,1,2,3]

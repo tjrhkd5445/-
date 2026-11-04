@@ -26,12 +26,12 @@ class CentralGrowthTests(unittest.TestCase):
         self.assertNotEqual(pp,0)
         s=e.begin_quarter(s)
         self.assertEqual(s['countries']['조선']['central']['외교'],D(160)*(1+D('.01')+pp/100*D('.75')))
-        self.assertEqual(s['countries']['조선']['central']['왕권'],D('121.20'))
+        self.assertEqual(s['countries']['조선']['central']['왕권'],D('120'))
         self.assertEqual(s['countries']['조선']['central']['공군'],0)
         for country in ['일본','청나라','프랑스','영국']:
             initial=next(x for x in e.load('1836외교군종추정.json')['countries'] if x['country']==country)['scores']
             for f in ['외교','육군','해군']:
-                expected=e.num(initial[f])*(1+e.GROWTH.foreign_central_base_rate(country,f))
+                expected=e.num(initial[f]) # 외국은 1846년 경계 전 성장점수 동결
                 self.assertAlmostEqual(e.num(s['countries'][country]['central'][f]),expected,places=20)
             self.assertNotIn('왕권',s['countries'][country]['central'])
         self.assertIn('중앙 점수 연간 성장률',r.render_scoreboard(s))
@@ -50,9 +50,9 @@ class CentralGrowthTests(unittest.TestCase):
                 effect=branch['effects'][0]
                 self.assertEqual(e.num(effect['annual_pp']),expected)
                 self.assertEqual(effect['node_id'],None)
-                self.assertEqual(e.central_active_rate(branch,'조선','왕권',0),D('.01'))
-                self.assertEqual(e.central_active_rate(branch,'조선','왕권',1),D('.01')+expected/100)
-                self.assertEqual(e.central_active_rate(branch,'조선','왕권',41),D('.01'))
+                self.assertEqual(e.central_active_rate(branch,'조선','왕권',0),D(0))
+                self.assertEqual(e.central_active_rate(branch,'조선','왕권',1),D(0))
+                self.assertEqual(e.central_active_rate(branch,'조선','왕권',41),D(0))
                 with self.assertRaises(ValueError):e.apply_growth(branch,c,grade,'effect-again',[],[])
             else:self.assertFalse(branch['effects'])
         c['growth_targets'][0]['score']='공군'
@@ -63,6 +63,8 @@ class CentralGrowthTests(unittest.TestCase):
         rates=e.load('외국중앙성장률.json')
         for country in rates['countries']:
             for f,value in country['fields'].items():
+                if 'score1836' not in value:
+                    self.assertIn('proxy_country',value);self.assertGreaterEqual(D(value['annual_rate']),0);continue
                 with localcontext() as ctx:
                     ctx.prec=40
                     after=D(value['score1836'])*(1+D(value['annual_rate']))**100
