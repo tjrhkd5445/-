@@ -72,6 +72,39 @@ class EraWorkloadTests(unittest.TestCase):
         self.assertEqual(e.project_reward_duration(c,'성공'),6)
         self.assertEqual(e.project_reward_duration(c,'초성공'),4)
 
+    def duration_at_ratio(self, ratio, rounding):
+        s,event=self.event(project=True)
+        c=event['choices'][0]
+        node_id=s['schedule'][0]['node_id']
+        for field in c['basis']['fields']:
+            s['countries']['조선']['nodes'][node_id]['scores'][field]=100
+        c['project_spec']['duration']={'min':3,'base':4,'max':6}
+        c['workload_reference']={'version':w.RULE['version'],'base':str(Decimal(100)*Decimal(ratio))}
+        if rounding is not None:c['workload_reference']['duration_rounding']=rounding
+        w.freeze_duration(s,c,node_id,e)
+        return c['workload_duration']['converted']
+
+    def test_small_increase_does_not_add_a_quarter(self):
+        self.assertEqual(self.duration_at_ratio('1.0071','half_up'),{'min':3,'base':4,'max':6})
+
+    def test_half_quarter_rounds_up(self):
+        self.assertEqual(self.duration_at_ratio('1.125','half_up')['base'],5)
+        self.assertEqual(self.duration_at_ratio('1.1249','half_up')['base'],4)
+
+    def test_shorter_periods_round_and_keep_minimum(self):
+        self.assertEqual(self.duration_at_ratio('0.625','half_up'),{'min':2,'base':3,'max':4})
+        self.assertEqual(self.duration_at_ratio('0.01','half_up'),{'min':1,'base':1,'max':1})
+
+    def test_old_published_reference_keeps_ceiling(self):
+        expected={'min':4,'base':5,'max':7}
+        self.assertEqual(self.duration_at_ratio('1.0071',None),expected)
+        self.assertEqual(self.duration_at_ratio('1.0071','ceiling'),expected)
+
+    def test_reference_freezes_rounding_mode(self):
+        s,event=self.event(project=True)
+        ref=w.reference(s,event['choices'][0]['basis'],s['schedule'][0]['node_id'])
+        self.assertEqual(ref['duration_rounding'],'half_up')
+
     def test_duration_refreezes_at_start_and_publication_is_not_rewritten(self):
         s,event=self.event(project=True);s=e.publish_event(s,event);ev=copy.deepcopy(s['events'][event['id']])
         for field in ev['choices'][0]['basis']['fields']:
