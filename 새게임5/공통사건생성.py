@@ -17,6 +17,14 @@ def growth_counts(state):
     return state['growth_target_allocations']
 
 
+def attitude_country_pool(state, slot, diplomacy):
+    """현재 사실로 매번 계산하며 입력한 특정 국가로 후보를 제한하지 않는다."""
+    return {country: diplomacy.candidates(
+        state, country, 'diplomatic_attitude',
+        event_type=slot['drawn_type'], modern=True)
+        for country in diplomacy.SETTINGS['countries']}
+
+
 def draw(state,slot,payload,e):
     g=e.dependency('사건생성절차');registry=e.dependency('인물분야')
     rng=random.Random(f'{state["seed"]}:common-opportunity-v2:{state["quarter_index"]}:{slot["id"]}')
@@ -37,8 +45,7 @@ def draw(state,slot,payload,e):
         if kind=='growth':
             targets=r.get('eligible_targets',g.growth_scores(state,slot['kind']))
             e.require(bool(targets) and len(targets)==len(set(targets)) and set(targets)<=set(g.growth_scores(state,slot['kind'])),'적격 성장 대상 목록 오류')
-        else:e.require(bool(r.get('target','').strip()),'공통 핵심 대상 필요')
-        if kind=='diplomatic_attitude':e.require(r['target'] in state['attitudes'] and bool(r.get('contact_basis','').strip()),'등록 국가·접촉 근거 필요')
+        elif kind!='diplomatic_attitude':e.require(bool(r.get('target','').strip()),'공통 핵심 대상 필요')
         eligible[kind]=w
     e.require(bool(eligible),'적격 주효과 없음·보류 필요')
     roll=rng.randrange(sum(eligible.values()))
@@ -51,6 +58,18 @@ def draw(state,slot,payload,e):
         least=[target for target in targets if counts.get(target,0)==lowest];target=rng.choice(least)
         slot['growth_target_selection']={'version':1,'eligible_targets':list(targets),'least_used_targets':least,'count_before':lowest}
         counts[target]=lowest+1
+    elif kind=='diplomatic_attitude':
+        pool=attitude_country_pool(state,slot,e.dependency('외교사건'))
+        countries=[country for country,review in pool.items() if review['eligible']]
+        slot['attitude_country_selection']={'version':1,'selection_method':'uniform',
+                                           'eligible_countries':countries,'reviews':copy.deepcopy(pool)}
+        if not countries:
+            slot.update(core_effect=kind,generation_stage='awaiting_player_decision',
+                        generation_block={'reason':'태도 개선 적격 국가 없음',
+                                          'alternatives':'태도·접촉·유형별 후보 조건 확인 후 예약 보존'})
+            return
+        target=rng.choice(countries)
+        reviews[kind].update(target=target,contact_basis='현재 외교 등록부의 등장·접촉 및 적격 외교 후보')
     else:target=reviews[kind]['target']
     slot.update(core_effect=kind,core_target=target,opportunity_review=reviews,opportunity_weights=eligible,
                 field_ids=[],choice_opportunities=[],generation_stage='awaiting_situation')
