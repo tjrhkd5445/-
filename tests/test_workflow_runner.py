@@ -100,6 +100,12 @@ class WorkflowRunner(unittest.TestCase):
         self.assertNotIn('policy_id', supplied['choices'][0])
 
     def test_three_call_generation_uses_real_gates_and_failed_design_saves_nothing(self):
+        self.three_call_generation(shared=False)
+
+    def test_shared_draft_reuses_validated_actions_and_builds_dialogue_at_publication(self):
+        self.three_call_generation(shared=True)
+
+    def three_call_generation(self, *, shared):
         runtime = w.engine
         state = runtime.dependency('인물분야').activate(runtime.fresh_state('compact-e2e'),
                     {'player_text': '격리 시험'}, w.api(runtime))
@@ -147,6 +153,18 @@ class WorkflowRunner(unittest.TestCase):
                     component_spec=dict(success_name='업무 숙련', failure_name='업무 혼선')))
             request = {'id': 'concept-and-design', 'expected_revision': current['revision'],
                 'items': [{'slot_id': 'compact', 'review': review, 'situation': situation, 'design': design}]}
+            if shared:
+                concept_source = review.pop('concept')
+                review.pop('field_linkage_reviews')
+                source = dict(title='공동 작업 인계', actor=concept_source['actor'], problem=concept_source['issue'],
+                    cause=concept_source['obstruction'], resolution=concept_source['resolution'],
+                    report=situation.pop('problem'), choices=[])
+                for i, choice in enumerate(design['choices'], 1):
+                    response = choice.pop('response')
+                    choice['effect_review'].pop('direct_result')
+                    source['choices'].append(dict(title=f'인계 방법 {i}', action=response['action'],
+                        burden=response['burden'], result=response['observable_result']))
+                request['items'][0]['source'] = source
             before = path.read_bytes()
             bad = copy.deepcopy(request)
             bad['items'][0]['design']['choices'][0]['cash_cost'] = -1
@@ -159,6 +177,17 @@ class WorkflowRunner(unittest.TestCase):
             final.update(title='공동 작업 인계', result_speech={g: '전하, 시행 경과를 아뢰옵니다.' for g in runtime.GRADES})
             for i, choice in enumerate(final['choices'], 1):
                 choice.update(title=f'인계 방법 {i}', speech='전하, 담당자와 인계 순서를 맞추겠습니다.', expected_effect='작업 실무 개선')
+            if shared:
+                saved = runtime.read_state(path)
+                self.assertEqual(saved['schedule'][0]['shared_draft']['source'], source)
+                final = dict(slot_id='compact', shared_draft=True,
+                    result_speech={g: '전하, 시행 경과를 아뢰옵니다.' for g in runtime.GRADES})
+                before = path.read_bytes()
+                bad = {**final, 'choices': [{'number': i, 'response': {'action': 'unreviewed change'}} for i in (1, 2, 3)]}
+                with self.assertRaisesRegex(ValueError, '중복 입력 불일치'):
+                    w.execute(path, 'publish', {'id': 'bad-shared', 'expected_revision': concept['plan']['revision'],
+                        'steps': [{'command': 'publish', 'input': bad}]}, runtime)
+                self.assertEqual(path.read_bytes(), before)
             original = runtime.dependency
             checker = original('사건설계검수')
             with patch.object(runtime, 'dependency', side_effect=lambda name: checker if name == '사건설계검수' else original(name)), \
@@ -168,6 +197,29 @@ class WorkflowRunner(unittest.TestCase):
                     'steps': [{'command': 'publish', 'input': final}]}, runtime)
                 self.assertEqual(check.call_count, 0)
             self.assertEqual(published['plan']['events'][0]['status'], 'published')
+            if shared:
+                event = next(iter(runtime.read_state(path)['events'].values()))
+                self.assertEqual(event['speech'], source['report'])
+                for choice, row in zip(event['choices'], source['choices']):
+                    self.assertEqual(choice['speech'], row['action'] + ' ' + row['burden'])
+                    self.assertEqual(choice['response']['action'], row['action'])
+
+    def test_shared_draft_does_not_invent_cost_or_semantic_reviews(self):
+        source = dict(title='공동 작업', actor='담당자', problem='작업 지연', cause='인계 누락',
+            resolution='책임 연결', report='전하, 작업 인계를 정해 주시옵소서.', choices=[
+                dict(title=f'방안 {i}', action=f'조치 {i}', burden=f'부담 {i}', result=f'성과 {i}') for i in (1, 2, 3)])
+        item = {'slot_id': 's', 'source': source}
+        before = copy.deepcopy(item)
+        expanded = w.shared_item(item, e)
+        self.assertEqual(item, before)
+        self.assertNotIn('challenge_review', expanded['review'])
+        for choice in expanded['design']['choices']:
+            self.assertNotIn('cash_cost', choice)
+            self.assertNotIn('requirement', choice)
+            self.assertNotIn('speech', choice)
+        inconsistent = {**item, 'situation': {'problem': 'different report'}}
+        with self.assertRaisesRegex(ValueError, '중복 입력 불일치'):
+            w.shared_item(inconsistent, e)
 
     def test_finish_has_one_output_check_inside_deliver(self):
         with tempfile.TemporaryDirectory() as tmp:
