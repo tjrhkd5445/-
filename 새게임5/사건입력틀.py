@@ -134,6 +134,8 @@ def build(state,slot_id,e):
 def unwrap(state,draft,command,e):
     if 'draft_version' not in draft:return draft
     e.require(draft['draft_version']==VERSION and draft['command']==command,'입력틀 버전/단계 불일치')
+    if 'generation_context_ref' in draft.get('context',{}):
+        e.dependency('사건반복검수').validate_context_ref(state,draft['context']['generation_context_ref'],e)
     payload=copy.deepcopy(draft['payload']);current=build(state,payload['slot_id'],e)
     e.require(current['command']==command,'슬롯 작성 단계 변경·입력틀 다시 생성 필요')
     # null은 작성란, 나머지 고정 자동값은 현재 원장과 대조한다.
