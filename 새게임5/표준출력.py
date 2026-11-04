@@ -326,8 +326,6 @@ def event_block(s,event):
                     forecast['probabilities']=relative.probabilities(forecast['log_ratio'])
             cost+='<br>**요구 수준:** '+requirement_formula(event,c)
             cost+='<br>'+relative.summary(forecast).split('<br>',1)[0]
-            power=c['relative_power']
-            cost+='<br>최종 수행력 '+display_power(power)+' · 국정 원점수: '+display_scores(power['national_scores'])+' · 전문성 '+g.format_score(power['expert'])+' · 집행 지원 '+g.format_score(power['political'])
             if review:
                 cost+='<br>역할극 요구 수준: '+g.format_score(review.get('base_requirement',review['base_dc']))+' → '+g.format_score(review.get('final_requirement',review['final_dc'])) if review['status']=='final' else '<br>역할극 요구 수준 검토 중·판정 대기'
             label='비대항' if numbered and c['number']==1 else '1번과 정책경쟁' if numbered else '실제대항' if event['type']=='actual_opposition' else '합의 장기착수'
