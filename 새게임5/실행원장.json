@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 1115,
+  "revision": 1120,
   "quarter_index": 34,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "130.42526558381776650000",
         "외교": "209.4604813182035817987890625000000000000",
         "공군": "0",
-        "왕권": "304.0045577037673141542363539567389146764"
+        "왕권": "306.4341329882749392766373453290812272054"
       }
     },
     "일본": {
@@ -1934,9 +1934,9 @@
     "프랑스": 60
   },
   "factions": {
-    "왕권파": "74",
+    "왕권파": "75",
     "안동김씨파": "10",
-    "풍양조씨파": "16"
+    "풍양조씨파": "15"
   },
   "people": {
     "person-00-prime-minister-1": {
@@ -3309,10 +3309,44 @@
       "no_double_counting": "동일 사업 완료시 1회·초등급 경험과 별개",
       "status": "실제 제도 정착 완료",
       "source": "q26-russia-reserve-law:project"
+    },
+    {
+      "id": "q34-slot-1-event:component",
+      "field_id": 140,
+      "field_name": "구휼·사회보장",
+      "sign": "positive",
+      "name": "구호 현물의 취득과 배급을 구분한다의 숙련",
+      "kind": "field_experience",
+      "category": "experience",
+      "category_basis": null,
+      "country": "조선",
+      "scope": "구휼·사회보장 분야 전체",
+      "condition": null,
+      "no_double_counting": "동일 결과ID 중복등록/자동적용과명시적용 중복가산 금지",
+      "modifier": 1,
+      "status": "실제 초등급 결과 등록",
+      "source": "q34-slot-1-event"
+    },
+    {
+      "id": "q34-slot-3-event:component",
+      "field_id": 130,
+      "field_name": "노동·고용",
+      "sign": "positive",
+      "name": "임금·직무와 청구 상대를 명확히 한다의 숙련",
+      "kind": "field_experience",
+      "category": "experience",
+      "category_basis": null,
+      "country": "조선",
+      "scope": "노동·고용 분야 전체",
+      "condition": null,
+      "no_double_counting": "동일 결과ID 중복등록/자동적용과명시적용 중복가산 금지",
+      "modifier": 1,
+      "status": "실제 초등급 결과 등록",
+      "source": "q34-slot-3-event"
     }
   ],
   "aviation_introduced": false,
-  "royal_used": false,
+  "royal_used": true,
   "effects": [
     {
       "source_id": "1836q1-한성-14-1",
@@ -6050,6 +6084,32 @@
       "field": "육군",
       "scope": "central",
       "annual_pp": "2.700000",
+      "start": 35,
+      "end": 75,
+      "country": "조선"
+    },
+    {
+      "source_id": "q34-slot-1-event-1",
+      "node_id": "joseon-node-02",
+      "field": "재정",
+      "scope": "node",
+      "annual_pp": "2.422500",
+      "start": 35,
+      "end": 75,
+      "growth_distribution": {
+        "version": 1,
+        "method": "equal",
+        "count": 1,
+        "total_annual_pp": "2.422500"
+      },
+      "country": "조선"
+    },
+    {
+      "source_id": "q34-slot-3-event-3",
+      "node_id": null,
+      "field": "외교",
+      "scope": "central",
+      "annual_pp": "2.625000",
       "start": 35,
       "end": 75,
       "country": "조선"
@@ -9501,7 +9561,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q34-slot-1-event-1"
+            "policy_id": "q34-slot-1-event-1",
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "capacity-review-81fefeba29d04975a1fc52f5",
+                "applies": false,
+                "reason": "공개 행동: 구휼 담당자가 기존 기부 현물과 구매 물품의 취득 경로·배급 대상을 나누고 무상 제공분에 현금 지출이 있었던 것처럼 정산하지 않도록 구호 실적과 지출을 구분한다. → 취득 경로·배급 대상·구호 실적·지출을 구분하는 기본 구휼 업무다. 별도 관청 간 업무분장·집행 조정은 제시되지 않아 제외한다."
+              },
+              {
+                "field_id": 111,
+                "request_id": "capacity-review-dd21a5886d0bcf9a7a2664e6",
+                "applies": false,
+                "reason": "공개 행동: 구휼 담당자가 기존 기부 현물과 구매 물품의 취득 경로·배급 대상을 나누고 무상 제공분에 현금 지출이 있었던 것처럼 정산하지 않도록 구호 실적과 지출을 구분한다. → 취득·지출 구분은 구휼 정산 자체의 확인이다. 별도 조사 설계·집계·비교 평가와 결과 사용이 없어 제외한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -10694,7 +10768,7 @@
       "person_field_version": 2,
       "person_field_catalog_hash": "47dd6ece3c49de6986f6f8eee8c873d39485b0e9188d5b384e92bb3173c0ad8e",
       "quarter": 34,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -10706,7 +10780,10 @@
             "왕권파": 4,
             "구휼·사회보장 역량": 3
           },
-          "excluded": [],
+          "excluded": [
+            "내무행정 역량: 공개 행동: 구휼 담당자가 기존 기부 현물과 구매 물품의 취득 경로·배급 대상을 나누고 무상 제공분에 현금 지출이 있었던 것처럼 정산하지 않도록 구호 실적과 지출을 구분한다. → 취득 경로·배급 대상·구호 실적·지출을 구분하는 기본 구휼 업무다. 별도 관청 간 업무분장·집행 조정은 제시되지 않아 제외한다.",
+            "통계·정책평가 역량: 공개 행동: 구휼 담당자가 기존 기부 현물과 구매 물품의 취득 경로·배급 대상을 나누고 무상 제공분에 현금 지출이 있었던 것처럼 정산하지 않도록 구호 실적과 지출을 구분한다. → 취득·지출 구분은 구휼 정산 자체의 확인이다. 별도 조사 설계·집계·비교 평가와 결과 사용이 없어 제외한다."
+          ],
           "total": 16,
           "source_field_id": 140,
           "automatic_modifier_ids": [
@@ -10974,7 +11051,7 @@
           "외국중앙성장률.json"
         ]
       },
-      "disclosure_hash": "d1d0123301f140ec213872619236cd2c4f086410aac5a3c099027c868856d0c7"
+      "disclosure_hash": "c2b4c7a2a2f9d008fe4a69ebbf85547beaa310a3b31b19a84c30e5cfdc18ab0f"
     },
     "q34-slot-2-event": {
       "id": "q34-slot-2-event",
@@ -11016,7 +11093,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q34-slot-2-event-1"
+            "policy_id": "q34-slot-2-event-1",
+            "capacity_reviews": [
+              {
+                "field_id": 106,
+                "request_id": "capacity-review-b5dada33aff369aa79f45c9c",
+                "applies": false,
+                "reason": "공개 행동: 자원·동력 담당자가 기존 숯 작업터에서 투입목의 건조 상태와 공기 유입·덮개 조절을 숙련자의 감독 아래 시연하고 잔불 확인을 포함한 제한 실습으로 연소 제어법을 전수한다. → 연소 제어 시연과 제한 실습은 공개된 기본 자원·동력 기술 전수 과업이다. 요청의 전수는 같은 행동이며 별도 숙련 문제 진단·교수 방법·오류 교정 기여가 구분되지 않아 제외한다."
+              },
+              {
+                "field_id": 137,
+                "request_id": "capacity-review-f09f185f17de7f5b9faf3a64",
+                "applies": false,
+                "reason": "공개 행동: 자원·동력 담당자가 기존 숯 작업터에서 투입목의 건조 상태와 공기 유입·덮개 조절을 숙련자의 감독 아래 시연하고 잔불 확인을 포함한 제한 실습으로 연소 제어법을 전수한다. → 건조 상태·공기 유입·덮개 조절과 잔불 확인의 전수는 기본 자원·동력의 연소 운용 과업이다. 별도 제작·공정 설계나 개선 행동을 추가하지 않았으므로 같은 기술 전수를 재가산하지 않는다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -12208,7 +12299,7 @@
       "person_field_version": 2,
       "person_field_catalog_hash": "47dd6ece3c49de6986f6f8eee8c873d39485b0e9188d5b384e92bb3173c0ad8e",
       "quarter": 34,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -12220,7 +12311,10 @@
             "왕권파": 4,
             "자원·동력 역량": 0
           },
-          "excluded": [],
+          "excluded": [
+            "교육·인력양성 역량: 공개 행동: 자원·동력 담당자가 기존 숯 작업터에서 투입목의 건조 상태와 공기 유입·덮개 조절을 숙련자의 감독 아래 시연하고 잔불 확인을 포함한 제한 실습으로 연소 제어법을 전수한다. → 연소 제어 시연과 제한 실습은 공개된 기본 자원·동력 기술 전수 과업이다. 요청의 전수는 같은 행동이며 별도 숙련 문제 진단·교수 방법·오류 교정 기여가 구분되지 않아 제외한다.",
+            "공업·기술 역량: 공개 행동: 자원·동력 담당자가 기존 숯 작업터에서 투입목의 건조 상태와 공기 유입·덮개 조절을 숙련자의 감독 아래 시연하고 잔불 확인을 포함한 제한 실습으로 연소 제어법을 전수한다. → 건조 상태·공기 유입·덮개 조절과 잔불 확인의 전수는 기본 자원·동력의 연소 운용 과업이다. 별도 제작·공정 설계나 개선 행동을 추가하지 않았으므로 같은 기술 전수를 재가산하지 않는다."
+          ],
           "total": 12,
           "source_field_id": 116,
           "automatic_modifier_ids": [],
@@ -12478,7 +12572,7 @@
           "외국중앙성장률.json"
         ]
       },
-      "disclosure_hash": "002d15c405818b60076f737a1071f04e22acbc8be9dae6a5c81d583848dc7e33"
+      "disclosure_hash": "09f669dba1e7e96a731e9c8fc4813816136bfc40963769880c225efd0a82d7a8"
     },
     "q34-slot-3-event": {
       "id": "q34-slot-3-event",
@@ -13136,7 +13230,27 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q34-slot-3-event-3"
+            "policy_id": "q34-slot-3-event-3",
+            "capacity_reviews": [
+              {
+                "field_id": 118,
+                "request_id": "capacity-review-feef4cc5028fcba9b30e7927",
+                "applies": false,
+                "reason": "공개 행동: 노동 담당자가 기존 고용주와 고용인 사이의 임금 지급자·직무 범위·손해 청구 상대를 약정에 명확히 하고 중개인이 조정 보증을 고용 조건인 것처럼 대신 약속하지 못하도록 고용 당사자 확인을 받는다. → 임금 지급자·직무·청구 상대의 약정 명확화와 당사자 확인은 기본 노동·고용 업무다. 별도 이해·부담·일정 협상이 없어 제외한다."
+              },
+              {
+                "field_id": 111,
+                "request_id": "capacity-review-85fd7d4af24dc6aa63fc18a3",
+                "applies": false,
+                "reason": "공개 행동: 노동 담당자가 기존 고용주와 고용인 사이의 임금 지급자·직무 범위·손해 청구 상대를 약정에 명확히 하고 중개인이 조정 보증을 고용 조건인 것처럼 대신 약속하지 못하도록 고용 당사자 확인을 받는다. → 고용 약정 책임 확인에 별도의 조사·집계·분석 과업은 없다. 문안 확인을 통계 분석으로 확대하지 않고 제외한다."
+              },
+              {
+                "field_id": 143,
+                "request_id": "capacity-review-2e02f288e5ceb85902cd4291",
+                "applies": false,
+                "reason": "공개 행동: 노동 담당자가 기존 고용주와 고용인 사이의 임금 지급자·직무 범위·손해 청구 상대를 약정에 명확히 하고 중개인이 조정 보증을 고용 조건인 것처럼 대신 약속하지 못하도록 고용 당사자 확인을 받는다. → 중개인의 무권한 약속을 막는 고용 당사자 확인은 기본 노동·고용 책임 명확화다. 별도 수수료·불공정 약관 심사·구제 조치는 없어 제외한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -13728,7 +13842,7 @@
       "person_field_version": 2,
       "person_field_catalog_hash": "47dd6ece3c49de6986f6f8eee8c873d39485b0e9188d5b384e92bb3173c0ad8e",
       "quarter": 34,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -13776,7 +13890,11 @@
             "왕권파": 4,
             "노동·고용 역량": 1
           },
-          "excluded": [],
+          "excluded": [
+            "주민협의 역량: 공개 행동: 노동 담당자가 기존 고용주와 고용인 사이의 임금 지급자·직무 범위·손해 청구 상대를 약정에 명확히 하고 중개인이 조정 보증을 고용 조건인 것처럼 대신 약속하지 못하도록 고용 당사자 확인을 받는다. → 임금 지급자·직무·청구 상대의 약정 명확화와 당사자 확인은 기본 노동·고용 업무다. 별도 이해·부담·일정 협상이 없어 제외한다.",
+            "통계·정책평가 역량: 공개 행동: 노동 담당자가 기존 고용주와 고용인 사이의 임금 지급자·직무 범위·손해 청구 상대를 약정에 명확히 하고 중개인이 조정 보증을 고용 조건인 것처럼 대신 약속하지 못하도록 고용 당사자 확인을 받는다. → 고용 약정 책임 확인에 별도의 조사·집계·분석 과업은 없다. 문안 확인을 통계 분석으로 확대하지 않고 제외한다.",
+            "공정거래·소비자보호 역량: 공개 행동: 노동 담당자가 기존 고용주와 고용인 사이의 임금 지급자·직무 범위·손해 청구 상대를 약정에 명확히 하고 중개인이 조정 보증을 고용 조건인 것처럼 대신 약속하지 못하도록 고용 당사자 확인을 받는다. → 중개인의 무권한 약속을 막는 고용 당사자 확인은 기본 노동·고용 책임 명확화다. 별도 수수료·불공정 약관 심사·구제 조치는 없어 제외한다."
+          ],
           "total": 13,
           "source_field_id": 130,
           "automatic_modifier_ids": [
@@ -13998,7 +14116,7 @@
           "외국중앙성장률.json"
         ]
       },
-      "disclosure_hash": "e218470bebc6161a5782c01304fb800b48602f4268195949095727d460767c3e"
+      "disclosure_hash": "5f79fa815448343c27b650e7aad34ad47173b9726b38b4c157bcd09d6f474848"
     },
     "q34-slot-4-event": {
       "id": "q34-slot-4-event",
@@ -14703,7 +14821,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q34-slot-4-event-2"
+            "policy_id": "q34-slot-4-event-2",
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "capacity-review-d83cd32a22f87a1ab29d26aa",
+                "applies": false,
+                "reason": "공개 행동: 영국 교섭 담당자가 기존 영국 연락 경로로 귀환·이주 가구의 민간 승선·귀환 경위를 대조하고 확인된 설명을 조선 담당자에게 전달해 외국 경유만으로 군사 관계자로 취급하지 않도록 교섭한다. → 확인한 귀환 경위를 국내 담당자에게 전달하는 것은 기본 영국교섭 인계다. 별도 관청 간 업무분장·집행 조정은 없어 제외한다."
+              },
+              {
+                "field_id": 104,
+                "request_id": "capacity-review-d885f83b65821a08c38ce8ae",
+                "applies": false,
+                "reason": "공개 행동: 영국 교섭 담당자가 기존 영국 연락 경로로 귀환·이주 가구의 민간 승선·귀환 경위를 대조하고 확인된 설명을 조선 담당자에게 전달해 외국 경유만으로 군사 관계자로 취급하지 않도록 교섭한다. → 기존 영국 연락 경로의 민간 승선·귀환 경위 대조와 설명 교섭은 기본 영국교섭 업무다. 복수 국가·부처의 외교 방침 조정은 없어 제외한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "population_inflow",
@@ -16287,7 +16419,7 @@
       "person_field_version": 2,
       "person_field_catalog_hash": "47dd6ece3c49de6986f6f8eee8c873d39485b0e9188d5b384e92bb3173c0ad8e",
       "quarter": 34,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -16319,7 +16451,10 @@
             "왕권파": 4,
             "영국교섭 역량": 0
           },
-          "excluded": [],
+          "excluded": [
+            "내무행정 역량: 공개 행동: 영국 교섭 담당자가 기존 영국 연락 경로로 귀환·이주 가구의 민간 승선·귀환 경위를 대조하고 확인된 설명을 조선 담당자에게 전달해 외국 경유만으로 군사 관계자로 취급하지 않도록 교섭한다. → 확인한 귀환 경위를 국내 담당자에게 전달하는 것은 기본 영국교섭 인계다. 별도 관청 간 업무분장·집행 조정은 없어 제외한다.",
+            "외교총괄 역량: 공개 행동: 영국 교섭 담당자가 기존 영국 연락 경로로 귀환·이주 가구의 민간 승선·귀환 경위를 대조하고 확인된 설명을 조선 담당자에게 전달해 외국 경유만으로 군사 관계자로 취급하지 않도록 교섭한다. → 기존 영국 연락 경로의 민간 승선·귀환 경위 대조와 설명 교섭은 기본 영국교섭 업무다. 복수 국가·부처의 외교 방침 조정은 없어 제외한다."
+          ],
           "total": 12,
           "source_field_id": 124,
           "automatic_modifier_ids": [],
@@ -16557,7 +16692,7 @@
           "외국중앙성장률.json"
         ]
       },
-      "disclosure_hash": "321777645b61d49f07686b8bea4e17713870acc3c347f90322d41632eb912bb7"
+      "disclosure_hash": "dccb93cd09839e61505021885cd37b8a64d3bc23674e80484f27671131266f80"
     }
   },
   "schedule": [
@@ -18333,6 +18468,51 @@
           "reason": "소집 대상·연한·유예·연례훈련·출정과 복무 종료를 정하고 가족의 최소생계·대체일손·복업 지원의 담당과 절차를 법제화한다."
         }
       ]
+    },
+    {
+      "opportunity_id": "q34-slot-1-event:immediate",
+      "quarter": 34,
+      "grade": "초성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-02",
+          "score": "재정",
+          "reason": "기존 공적 현물·현금 정산의 정확성이 높아져 재정 운영이 개선된다."
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q34-slot-2-event:immediate",
+      "quarter": 34,
+      "grade": "실패",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-03",
+          "score": "교육",
+          "reason": "안전한 현장 실습이 이어져 교육 기반이 개선된다."
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q34-slot-3-event:immediate",
+      "quarter": 34,
+      "grade": "초성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "node_id": null,
+          "score": "외교",
+          "reason": "공관 상대의 책임 설명과 약정 이행의 신뢰가 개선되어 외교 운영 기반이 강화된다."
+        }
+      ]
     }
   ],
   "offered_opportunities": [
@@ -18427,7 +18607,56 @@
       "reason": "공관 상대의 책임 설명과 약정 이행의 신뢰가 개선되어 외교 운영 기반이 강화된다."
     }
   ],
-  "selected_opportunities": [],
+  "selected_opportunities": [
+    {
+      "event_id": "q34-slot-1-event",
+      "quarter": 34,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-02",
+          "score": "재정",
+          "reason": "기존 공적 현물·현금 정산의 정확성이 높아져 재정 운영이 개선된다."
+        }
+      ]
+    },
+    {
+      "event_id": "q34-slot-2-event",
+      "quarter": 34,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-03",
+          "score": "교육",
+          "reason": "안전한 현장 실습이 이어져 교육 기반이 개선된다."
+        }
+      ]
+    },
+    {
+      "event_id": "q34-slot-3-event",
+      "quarter": 34,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "node_id": null,
+          "score": "외교",
+          "reason": "공관 상대의 책임 설명과 약정 이행의 신뢰가 개선되어 외교 운영 기반이 강화된다."
+        }
+      ]
+    },
+    {
+      "event_id": "q34-slot-4-event",
+      "quarter": 34,
+      "stage": "immediate",
+      "targets": []
+    }
+  ],
   "draws": {
     "1836q1-chungcheong-records:project:completion": {
       "sides": 20,
@@ -18628,6 +18857,34 @@
     "q26-russia-reserve-law:project:completion:reward": {
       "sides": 6,
       "value": 3
+    },
+    "q34-slot-1-event:relative": {
+      "sides": 9007199254740992,
+      "value": 8300117123917480
+    },
+    "q34-slot-1-event:faction": {
+      "sides": 3,
+      "value": 1
+    },
+    "q34-slot-2-event:relative": {
+      "sides": 9007199254740992,
+      "value": 3473224638137103
+    },
+    "q34-slot-2-event:faction": {
+      "sides": 1,
+      "value": 1
+    },
+    "q34-slot-3-event:relative": {
+      "sides": 9007199254740992,
+      "value": 8917350407639019
+    },
+    "q34-slot-3-event:faction": {
+      "sides": 3,
+      "value": 1
+    },
+    "q34-slot-4-event:relative": {
+      "sides": 9007199254740992,
+      "value": 2007065179531136
     }
   },
   "transactions": [
@@ -18720,6 +18977,31 @@
       "id": "publish:q34-slot-4-event",
       "quarter": 34,
       "revision": 1115
+    },
+    {
+      "id": "q34-explicit-capacity-review",
+      "quarter": 34,
+      "revision": 1116
+    },
+    {
+      "id": "resolve:q34-slot-1-event",
+      "quarter": 34,
+      "revision": 1117
+    },
+    {
+      "id": "resolve:q34-slot-2-event",
+      "quarter": 34,
+      "revision": 1118
+    },
+    {
+      "id": "resolve:q34-slot-3-event",
+      "quarter": 34,
+      "revision": 1119
+    },
+    {
+      "id": "resolve:q34-slot-4-event",
+      "quarter": 34,
+      "revision": 1120
     }
   ],
   "settlements": [],
@@ -18872,6 +19154,747 @@
         "sides": 9007199254740992,
         "z": 8.955243657912405,
         "grade": "대성공"
+      }
+    },
+    {
+      "id": "q34-slot-1-event",
+      "kind": "event",
+      "quarter": 34,
+      "reporter_id": "person-40-princess-lee-myeonghui-41",
+      "title": "경기도 · 구호 현물의 장부 가격과 실제 지출",
+      "speech": "맡은 일을 충실히 시행해 실제 활용할 기반이 넓어졌습니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "초성공",
+      "player_die": 8300117123917480,
+      "player_bonus": 16,
+      "player_final": 8.705433471330059,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": null,
+        "bonus": 13,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": null,
+          "bonus": 13,
+          "final": null
+        }
+      ],
+      "opponent_name": "구호 현물의 관행 가격 기재를 고수하는 풍양조씨파계 배분 책임자",
+      "margin": 8.705433471330059,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 재정": 4,
+          "왕권파": 4,
+          "구휼·사회보장 역량": 3
+        },
+        "excluded": [
+          "내무행정 역량: 공개 행동: 구휼 담당자가 기존 기부 현물과 구매 물품의 취득 경로·배급 대상을 나누고 무상 제공분에 현금 지출이 있었던 것처럼 정산하지 않도록 구호 실적과 지출을 구분한다. → 취득 경로·배급 대상·구호 실적·지출을 구분하는 기본 구휼 업무다. 별도 관청 간 업무분장·집행 조정은 제시되지 않아 제외한다.",
+          "통계·정책평가 역량: 공개 행동: 구휼 담당자가 기존 기부 현물과 구매 물품의 취득 경로·배급 대상을 나누고 무상 제공분에 현금 지출이 있었던 것처럼 정산하지 않도록 구호 실적과 지출을 구분한다. → 취득·지출 구분은 구휼 정산 자체의 확인이다. 별도 조사 설계·집계·비교 평가와 결과 사용이 없어 제외한다."
+        ],
+        "total": 16,
+        "source_field_id": 140,
+        "automatic_modifier_ids": [
+          "1836q4-event-2:component",
+          "q24-slot-1-event:component",
+          "q30-slot-2-event:component"
+        ],
+        "applied_modifier_ids": [
+          "1836q4-event-2:component",
+          "q24-slot-1-event:component",
+          "q30-slot-2-event:component"
+        ],
+        "applied_capacity_field_ids": [
+          140
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 재정": 4,
+          "조선 행정": 5,
+          "풍양조씨파": 1,
+          "구휼·사회보장 역량": 3
+        },
+        "excluded": [],
+        "total": 13,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "2.43148766736217670412912897932691188894",
+      "cash_after": "2.43148766736217670412912897932691188894",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 경기도 재정 연성장 보정",
+          "annual_pp": "2.422500",
+          "start": 35,
+          "end": 75,
+          "reward_die": null,
+          "growth_pool": {
+            "id": "q34-slot-1-event-1",
+            "field": "재정",
+            "total": "2.422500",
+            "count": 1,
+            "nodes": [
+              "경기도"
+            ]
+          }
+        },
+        {
+          "label": "파벌 이전",
+          "from": "풍양조씨파",
+          "to": "왕권파",
+          "amount": "1",
+          "faction_before": {
+            "풍양조씨파": "16",
+            "왕권파": "74"
+          },
+          "faction_after": {
+            "풍양조씨파": "15",
+            "왕권파": "75"
+          }
+        },
+        {
+          "label": "등록 보정치",
+          "name": "구호 현물의 취득과 배급을 구분한다의 숙련",
+          "modifier": 1,
+          "field_id": 140,
+          "field_name": "구휼·사회보장",
+          "before_summary": 3,
+          "after_summary": 4
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "304.0045577037673141542363539567389146764",
+          "after": "305.8285850499899180391617720804793481645"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.1900982954621513,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 43.42675813852209,
+          "national_scores": {
+            "행정": 49.61369332232132,
+            "재정": 38.011347193401356
+          },
+          "expert": 3.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.7606144903466003,
+          "development_log2": -0.03518550965339973,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-02",
+            "fields": [
+              "행정",
+              "재정"
+            ],
+            "initial_scores": {
+              "행정": 45.0,
+              "재정": 35.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "재정": 280.0
+            },
+            "national_bonus": 7,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 43.42675813852209,
+          "national_scores": {
+            "재정": 38.011347193401356,
+            "행정": 49.61369332232132
+          },
+          "expert": 3.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.3386144903466004,
+          "development_log2": -0.03518550965339973,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-02",
+            "fields": [
+              "재정",
+              "행정"
+            ],
+            "initial_scores": {
+              "재정": 35.0,
+              "행정": 45.0
+            },
+            "initial_national_scores": {
+              "재정": 280.0,
+              "행정": 390.0
+            },
+            "national_bonus": 7,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.0732807749526696,
+          "실패": 0.15996058121450218,
+          "성공": 0.34664038747633474,
+          "대성공": 0.2867192250473305,
+          "초성공": 0.13339903130916297
+        },
+        "draw": 8300117123917480,
+        "sides": 9007199254740992,
+        "z": 8.705433471330059,
+        "grade": "초성공"
+      }
+    },
+    {
+      "id": "q34-slot-2-event",
+      "kind": "event",
+      "quarter": 34,
+      "reporter_id": "person-12-electricity-director-16",
+      "title": "충청도 · 숯 굽기 교습과 산림의 불 사용 금지",
+      "speech": "현재의 장애를 해소하지 못했습니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "실패",
+      "player_die": 3473224638137103,
+      "player_bonus": 12,
+      "player_final": -1.538826596852945,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": null,
+        "bonus": 11,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": null,
+          "bonus": 11,
+          "final": null
+        }
+      ],
+      "opponent_name": "실습용 불 사용까지 일괄 금지한 안동김씨파계 산림 관리 책임자",
+      "margin": -1.538826596852945,
+      "bonuses": {
+        "parts": {
+          "조선 농림수산": 5,
+          "조선 교육": 3,
+          "왕권파": 4,
+          "자원·동력 역량": 0
+        },
+        "excluded": [
+          "교육·인력양성 역량: 공개 행동: 자원·동력 담당자가 기존 숯 작업터에서 투입목의 건조 상태와 공기 유입·덮개 조절을 숙련자의 감독 아래 시연하고 잔불 확인을 포함한 제한 실습으로 연소 제어법을 전수한다. → 연소 제어 시연과 제한 실습은 공개된 기본 자원·동력 기술 전수 과업이다. 요청의 전수는 같은 행동이며 별도 숙련 문제 진단·교수 방법·오류 교정 기여가 구분되지 않아 제외한다.",
+          "공업·기술 역량: 공개 행동: 자원·동력 담당자가 기존 숯 작업터에서 투입목의 건조 상태와 공기 유입·덮개 조절을 숙련자의 감독 아래 시연하고 잔불 확인을 포함한 제한 실습으로 연소 제어법을 전수한다. → 건조 상태·공기 유입·덮개 조절과 잔불 확인의 전수는 기본 자원·동력의 연소 운용 과업이다. 별도 제작·공정 설계나 개선 행동을 추가하지 않았으므로 같은 기술 전수를 재가산하지 않는다."
+        ],
+        "total": 12,
+        "source_field_id": 116,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          116
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 농림수산": 5,
+          "안동김씨파": 1,
+          "지방제도 역량": 0
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "2.43148766736217670412912897932691188894",
+      "cash_after": "2.43148766736217670412912897932691188894",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "파벌 이전",
+          "from": "왕권파",
+          "to": "안동김씨파",
+          "amount": "1",
+          "faction_before": {
+            "왕권파": "75",
+            "안동김씨파": "10"
+          },
+          "faction_after": {
+            "왕권파": "74",
+            "안동김씨파": "11"
+          }
+        },
+        {
+          "label": "직접 선택안 실패 왕권",
+          "before": "305.8285850499899180391617720804793481645",
+          "after": "305.2169278798899382030834485363183894682"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 0.07069703096255986,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 36.57210719201692,
+          "national_scores": {
+            "농림수산": 61.51216840412353,
+            "교육": 21.743974552760413
+          },
+          "expert": 0.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.45244580978147364,
+          "development_log2": -0.021554190218526337,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-03",
+            "fields": [
+              "농림수산",
+              "교육"
+            ],
+            "initial_scores": {
+              "농림수산": 55.0,
+              "교육": 20.0
+            },
+            "initial_national_scores": {
+              "농림수산": 415.0,
+              "교육": 185.0
+            },
+            "national_bonus": 7,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 58.56726417416901,
+          "national_scores": {
+            "행정": 55.76334767312414,
+            "농림수산": 61.51216840412353
+          },
+          "expert": 0.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.27364969667367167,
+          "development_log2": 0.09404969667367169,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-03",
+            "fields": [
+              "행정",
+              "농림수산"
+            ],
+            "initial_scores": {
+              "행정": 45.0,
+              "농림수산": 55.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "농림수산": 415.0
+            },
+            "national_bonus": 9,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0.35,
+        "probabilities": {
+          "초실패": 0.039699930004094656,
+          "대실패": 0.19293324000545956,
+          "실패": 0.2496999300040946,
+          "성공": 0.3270667599945405,
+          "대성공": 0.16706675999454057,
+          "초성공": 0.02353337999727012
+        },
+        "draw": 3473224638137103,
+        "sides": 9007199254740992,
+        "z": -1.538826596852945,
+        "grade": "실패"
+      }
+    },
+    {
+      "id": "q34-slot-3-event",
+      "kind": "event",
+      "quarter": 34,
+      "reporter_id": "person-06-justice-minister-7",
+      "title": "중앙 1 · 외국 공관 고용인의 약정과 조정의 책임",
+      "speech": "맡은 일을 충실히 시행해 실제 활용할 기반이 넓어졌습니다.",
+      "choice": 3,
+      "adopted": 3,
+      "grade": "초성공",
+      "player_die": 8917350407639019,
+      "player_bonus": 17,
+      "player_final": 12.292537960631751,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": null,
+        "bonus": 12,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": null,
+          "bonus": 12,
+          "final": null
+        }
+      ],
+      "opponent_name": "사적 고용인의 모든 약정을 조정 보증으로 표시하려는 안동김씨파계 국내 고용 중개인",
+      "margin": 12.292537960631751,
+      "bonuses": {
+        "parts": {
+          "조선 외교": 3,
+          "조선 민심": 5,
+          "왕권파": 4,
+          "노동·고용 역량": 1,
+          "왕권보정": 4
+        },
+        "excluded": [
+          "주민협의 역량: 공개 행동: 노동 담당자가 기존 고용주와 고용인 사이의 임금 지급자·직무 범위·손해 청구 상대를 약정에 명확히 하고 중개인이 조정 보증을 고용 조건인 것처럼 대신 약속하지 못하도록 고용 당사자 확인을 받는다. → 임금 지급자·직무·청구 상대의 약정 명확화와 당사자 확인은 기본 노동·고용 업무다. 별도 이해·부담·일정 협상이 없어 제외한다.",
+          "통계·정책평가 역량: 공개 행동: 노동 담당자가 기존 고용주와 고용인 사이의 임금 지급자·직무 범위·손해 청구 상대를 약정에 명확히 하고 중개인이 조정 보증을 고용 조건인 것처럼 대신 약속하지 못하도록 고용 당사자 확인을 받는다. → 고용 약정 책임 확인에 별도의 조사·집계·분석 과업은 없다. 문안 확인을 통계 분석으로 확대하지 않고 제외한다.",
+          "공정거래·소비자보호 역량: 공개 행동: 노동 담당자가 기존 고용주와 고용인 사이의 임금 지급자·직무 범위·손해 청구 상대를 약정에 명확히 하고 중개인이 조정 보증을 고용 조건인 것처럼 대신 약속하지 못하도록 고용 당사자 확인을 받는다. → 중개인의 무권한 약속을 막는 고용 당사자 확인은 기본 노동·고용 책임 명확화다. 별도 수수료·불공정 약관 심사·구제 조치는 없어 제외한다."
+        ],
+        "total": 17,
+        "source_field_id": 130,
+        "automatic_modifier_ids": [
+          "q31-slot-2-event:component"
+        ],
+        "applied_modifier_ids": [
+          "q31-slot-2-event:component"
+        ],
+        "applied_capacity_field_ids": [
+          130
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 상업": 5,
+          "조선 행정": 5,
+          "안동김씨파": 1,
+          "노동·고용 역량": 1
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "2.43148766736217670412912897932691188894",
+      "cash_after": "2.43148766736217670412912897932691188894",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 중앙 외교 연성장 보정",
+          "annual_pp": "2.625000",
+          "start": 35,
+          "end": 75,
+          "reward_die": null
+        },
+        {
+          "label": "파벌 이전",
+          "from": "안동김씨파",
+          "to": "왕권파",
+          "amount": "1",
+          "faction_before": {
+            "안동김씨파": "11",
+            "왕권파": "74"
+          },
+          "faction_after": {
+            "안동김씨파": "10",
+            "왕권파": "75"
+          }
+        },
+        {
+          "label": "등록 보정치",
+          "name": "임금·직무와 청구 상대를 명확히 한다의 숙련",
+          "modifier": 1,
+          "field_id": 130,
+          "field_name": "노동·고용",
+          "before_summary": 1,
+          "after_summary": 2
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "305.2169278798899382030834485363183894682",
+          "after": "307.0482294471692778323019492275362998050"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.6390353376604248,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 293.3802520540765,
+          "national_scores": {
+            "외교": 209.4604813182036,
+            "민심": 410.9222501239101
+          },
+          "expert": 1.0,
+          "political": 4.0,
+          "royal": 4.0,
+          "budget": 0.0,
+          "advantage": 2.1831601027929577,
+          "development_log2": 0.0943601027929577,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "외교",
+              "민심"
+            ],
+            "initial_scores": {
+              "외교": 160.0,
+              "민심": 360.0
+            },
+            "initial_national_scores": {
+              "외교": 160.0,
+              "민심": 360.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 431.9257476949093,
+          "national_scores": {
+            "상업": 410.8576181495374,
+            "행정": 454.07421763786147
+          },
+          "expert": 1.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.11595021173478948,
+          "development_log2": 0.05955021173478947,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "상업",
+              "행정"
+            ],
+            "initial_scores": {
+              "상업": 350.0,
+              "행정": 390.0
+            },
+            "initial_national_scores": {
+              "상업": 350.0,
+              "행정": 390.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.0362981835444565,
+          "실패": 0.12629818354445652,
+          "성공": 0.3083975780592753,
+          "대성공": 0.3316024219407246,
+          "초성공": 0.1974036329110871
+        },
+        "draw": 8917350407639019,
+        "sides": 9007199254740992,
+        "z": 12.292537960631751,
+        "grade": "초성공"
+      }
+    },
+    {
+      "id": "q34-slot-4-event",
+      "kind": "event",
+      "quarter": 34,
+      "reporter_id": "person-07-war-minister-8",
+      "title": "중앙 2 · 옛 군용지 주변 귀환 가구의 정착",
+      "speech": "현재의 장애를 해소하지 못했습니다.",
+      "choice": 2,
+      "adopted": 2,
+      "grade": "실패",
+      "player_die": 2007065179531136,
+      "player_bonus": 12,
+      "player_final": -1.3189601149246424,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": null,
+        "bonus": 10,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": null,
+          "bonus": 10,
+          "final": null
+        }
+      ],
+      "opponent_name": "군용지 주변의 민간 거주를 모두 금지한 풍양조씨파계 경계 책임자",
+      "margin": -1.3189601149246424,
+      "bonuses": {
+        "parts": {
+          "조선 외교": 3,
+          "조선 민심": 5,
+          "왕권파": 4,
+          "영국교섭 역량": 0
+        },
+        "excluded": [
+          "내무행정 역량: 공개 행동: 영국 교섭 담당자가 기존 영국 연락 경로로 귀환·이주 가구의 민간 승선·귀환 경위를 대조하고 확인된 설명을 조선 담당자에게 전달해 외국 경유만으로 군사 관계자로 취급하지 않도록 교섭한다. → 확인한 귀환 경위를 국내 담당자에게 전달하는 것은 기본 영국교섭 인계다. 별도 관청 간 업무분장·집행 조정은 없어 제외한다.",
+          "외교총괄 역량: 공개 행동: 영국 교섭 담당자가 기존 영국 연락 경로로 귀환·이주 가구의 민간 승선·귀환 경위를 대조하고 확인된 설명을 조선 담당자에게 전달해 외국 경유만으로 군사 관계자로 취급하지 않도록 교섭한다. → 기존 영국 연락 경로의 민간 승선·귀환 경위 대조와 설명 교섭은 기본 영국교섭 업무다. 복수 국가·부처의 외교 방침 조정은 없어 제외한다."
+        ],
+        "total": 12,
+        "source_field_id": 124,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          124
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 육군": 3,
+          "조선 행정": 5,
+          "풍양조씨파": 1,
+          "국방정책 역량": 1
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "2.43148766736217670412912897932691188894",
+      "cash_after": "2.43148766736217670412912897932691188894",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "직접 선택안 실패 왕권",
+          "before": "307.0482294471692778323019492275362998050",
+          "after": "306.4341329882749392766373453290812272054"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 0.9435762627313364,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 293.3802520540765,
+          "national_scores": {
+            "외교": 209.4604813182036,
+            "민심": 410.9222501239101
+          },
+          "expert": 0.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.00456010279295771,
+          "development_log2": 0.0943601027929577,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "외교",
+              "민심"
+            ],
+            "initial_scores": {
+              "외교": 160.0,
+              "민심": 360.0
+            },
+            "initial_national_scores": {
+              "외교": 160.0,
+              "민심": 360.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 302.9233357588447,
+          "national_scores": {
+            "육군": 202.08711215673844,
+            "행정": 454.07421763786147
+          },
+          "expert": 1.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -1.0631397639348166,
+          "development_log2": 0.008060236065183357,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "육군",
+              "행정"
+            ],
+            "initial_scores": {
+              "육군": 180.0,
+              "행정": 390.0
+            },
+            "initial_national_scores": {
+              "육군": 180.0,
+              "행정": 390.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 2.2315066944855745e-05,
+          "대실패": 0.10008926026777942,
+          "실패": 0.18006694520083452,
+          "성공": 0.36,
+          "대성공": 0.2599107397322207,
+          "초성공": 0.09991073973222053
+        },
+        "draw": 2007065179531136,
+        "sides": 9007199254740992,
+        "z": -1.3189601149246424,
+        "grade": "실패"
       }
     }
   ],
@@ -20921,11 +21944,12 @@
       },
       "130": {
         "name": "노동·고용",
-        "positive": 1,
+        "positive": 2,
         "negative": 0,
-        "total": 1,
+        "total": 2,
         "modifier_ids": [
-          "q31-slot-2-event:component"
+          "q31-slot-2-event:component",
+          "q34-slot-3-event:component"
         ]
       },
       "131": {
@@ -21005,13 +22029,14 @@
       },
       "140": {
         "name": "구휼·사회보장",
-        "positive": 3,
+        "positive": 4,
         "negative": 0,
-        "total": 3,
+        "total": 4,
         "modifier_ids": [
           "1836q4-event-2:component",
           "q24-slot-1-event:component",
-          "q30-slot-2-event:component"
+          "q30-slot-2-event:component",
+          "q34-slot-1-event:component"
         ]
       },
       "141": {
@@ -22858,7 +23883,179 @@
     }
   },
   "held_events": [],
-  "capacity_requests": [],
+  "capacity_requests": [
+    {
+      "id": "capacity-review-81fefeba29d04975a1fc52f5",
+      "policy_id": "q34-slot-1-event-1",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "경: 1 내무행정  통계·정책평가 충: 1 교육·인력양성으로 전수 공업·기술역량으로 기술 전수 중1: 3 왕권보정 주민협의 통계·정책평가 공정거래·소비자보호 중2: 2 내무행정 외교총괄",
+      "event_id": "q34-slot-1-event",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "내무행정",
+          "action": "구휼 담당자가 기존 기부 현물과 구매 물품의 취득 경로·배급 대상을 나누고 무상 제공분에 현금 지출이 있었던 것처럼 정산하지 않도록 구호 실적과 지출을 구분한다.",
+          "decision": "exclude",
+          "reason": "공개 행동: 구휼 담당자가 기존 기부 현물과 구매 물품의 취득 경로·배급 대상을 나누고 무상 제공분에 현금 지출이 있었던 것처럼 정산하지 않도록 구호 실적과 지출을 구분한다. → 취득 경로·배급 대상·구호 실적·지출을 구분하는 기본 구휼 업무다. 별도 관청 간 업무분장·집행 조정은 제시되지 않아 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 34
+    },
+    {
+      "id": "capacity-review-dd21a5886d0bcf9a7a2664e6",
+      "policy_id": "q34-slot-1-event-1",
+      "country": "조선",
+      "field_id": 111,
+      "player_text": "경: 1 내무행정  통계·정책평가 충: 1 교육·인력양성으로 전수 공업·기술역량으로 기술 전수 중1: 3 왕권보정 주민협의 통계·정책평가 공정거래·소비자보호 중2: 2 내무행정 외교총괄",
+      "event_id": "q34-slot-1-event",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "통계·정책평가",
+          "action": "구휼 담당자가 기존 기부 현물과 구매 물품의 취득 경로·배급 대상을 나누고 무상 제공분에 현금 지출이 있었던 것처럼 정산하지 않도록 구호 실적과 지출을 구분한다.",
+          "decision": "exclude",
+          "reason": "공개 행동: 구휼 담당자가 기존 기부 현물과 구매 물품의 취득 경로·배급 대상을 나누고 무상 제공분에 현금 지출이 있었던 것처럼 정산하지 않도록 구호 실적과 지출을 구분한다. → 취득·지출 구분은 구휼 정산 자체의 확인이다. 별도 조사 설계·집계·비교 평가와 결과 사용이 없어 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 34
+    },
+    {
+      "id": "capacity-review-b5dada33aff369aa79f45c9c",
+      "policy_id": "q34-slot-2-event-1",
+      "country": "조선",
+      "field_id": 106,
+      "player_text": "경: 1 내무행정  통계·정책평가 충: 1 교육·인력양성으로 전수 공업·기술역량으로 기술 전수 중1: 3 왕권보정 주민협의 통계·정책평가 공정거래·소비자보호 중2: 2 내무행정 외교총괄",
+      "event_id": "q34-slot-2-event",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "교육·인력양성으로 전수",
+          "action": "자원·동력 담당자가 기존 숯 작업터에서 투입목의 건조 상태와 공기 유입·덮개 조절을 숙련자의 감독 아래 시연하고 잔불 확인을 포함한 제한 실습으로 연소 제어법을 전수한다.",
+          "decision": "exclude",
+          "reason": "공개 행동: 자원·동력 담당자가 기존 숯 작업터에서 투입목의 건조 상태와 공기 유입·덮개 조절을 숙련자의 감독 아래 시연하고 잔불 확인을 포함한 제한 실습으로 연소 제어법을 전수한다. → 연소 제어 시연과 제한 실습은 공개된 기본 자원·동력 기술 전수 과업이다. 요청의 전수는 같은 행동이며 별도 숙련 문제 진단·교수 방법·오류 교정 기여가 구분되지 않아 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 34
+    },
+    {
+      "id": "capacity-review-f09f185f17de7f5b9faf3a64",
+      "policy_id": "q34-slot-2-event-1",
+      "country": "조선",
+      "field_id": 137,
+      "player_text": "경: 1 내무행정  통계·정책평가 충: 1 교육·인력양성으로 전수 공업·기술역량으로 기술 전수 중1: 3 왕권보정 주민협의 통계·정책평가 공정거래·소비자보호 중2: 2 내무행정 외교총괄",
+      "event_id": "q34-slot-2-event",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "공업·기술역량으로 기술 전수",
+          "action": "자원·동력 담당자가 기존 숯 작업터에서 투입목의 건조 상태와 공기 유입·덮개 조절을 숙련자의 감독 아래 시연하고 잔불 확인을 포함한 제한 실습으로 연소 제어법을 전수한다.",
+          "decision": "exclude",
+          "reason": "공개 행동: 자원·동력 담당자가 기존 숯 작업터에서 투입목의 건조 상태와 공기 유입·덮개 조절을 숙련자의 감독 아래 시연하고 잔불 확인을 포함한 제한 실습으로 연소 제어법을 전수한다. → 건조 상태·공기 유입·덮개 조절과 잔불 확인의 전수는 기본 자원·동력의 연소 운용 과업이다. 별도 제작·공정 설계나 개선 행동을 추가하지 않았으므로 같은 기술 전수를 재가산하지 않는다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 34
+    },
+    {
+      "id": "capacity-review-feef4cc5028fcba9b30e7927",
+      "policy_id": "q34-slot-3-event-3",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "경: 1 내무행정  통계·정책평가 충: 1 교육·인력양성으로 전수 공업·기술역량으로 기술 전수 중1: 3 왕권보정 주민협의 통계·정책평가 공정거래·소비자보호 중2: 2 내무행정 외교총괄",
+      "event_id": "q34-slot-3-event",
+      "choice": 3,
+      "evidence": [
+        {
+          "quote": "주민협의",
+          "action": "노동 담당자가 기존 고용주와 고용인 사이의 임금 지급자·직무 범위·손해 청구 상대를 약정에 명확히 하고 중개인이 조정 보증을 고용 조건인 것처럼 대신 약속하지 못하도록 고용 당사자 확인을 받는다.",
+          "decision": "exclude",
+          "reason": "공개 행동: 노동 담당자가 기존 고용주와 고용인 사이의 임금 지급자·직무 범위·손해 청구 상대를 약정에 명확히 하고 중개인이 조정 보증을 고용 조건인 것처럼 대신 약속하지 못하도록 고용 당사자 확인을 받는다. → 임금 지급자·직무·청구 상대의 약정 명확화와 당사자 확인은 기본 노동·고용 업무다. 별도 이해·부담·일정 협상이 없어 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 34
+    },
+    {
+      "id": "capacity-review-85fd7d4af24dc6aa63fc18a3",
+      "policy_id": "q34-slot-3-event-3",
+      "country": "조선",
+      "field_id": 111,
+      "player_text": "경: 1 내무행정  통계·정책평가 충: 1 교육·인력양성으로 전수 공업·기술역량으로 기술 전수 중1: 3 왕권보정 주민협의 통계·정책평가 공정거래·소비자보호 중2: 2 내무행정 외교총괄",
+      "event_id": "q34-slot-3-event",
+      "choice": 3,
+      "evidence": [
+        {
+          "quote": "통계·정책평가",
+          "action": "노동 담당자가 기존 고용주와 고용인 사이의 임금 지급자·직무 범위·손해 청구 상대를 약정에 명확히 하고 중개인이 조정 보증을 고용 조건인 것처럼 대신 약속하지 못하도록 고용 당사자 확인을 받는다.",
+          "decision": "exclude",
+          "reason": "공개 행동: 노동 담당자가 기존 고용주와 고용인 사이의 임금 지급자·직무 범위·손해 청구 상대를 약정에 명확히 하고 중개인이 조정 보증을 고용 조건인 것처럼 대신 약속하지 못하도록 고용 당사자 확인을 받는다. → 고용 약정 책임 확인에 별도의 조사·집계·분석 과업은 없다. 문안 확인을 통계 분석으로 확대하지 않고 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 34
+    },
+    {
+      "id": "capacity-review-2e02f288e5ceb85902cd4291",
+      "policy_id": "q34-slot-3-event-3",
+      "country": "조선",
+      "field_id": 143,
+      "player_text": "경: 1 내무행정  통계·정책평가 충: 1 교육·인력양성으로 전수 공업·기술역량으로 기술 전수 중1: 3 왕권보정 주민협의 통계·정책평가 공정거래·소비자보호 중2: 2 내무행정 외교총괄",
+      "event_id": "q34-slot-3-event",
+      "choice": 3,
+      "evidence": [
+        {
+          "quote": "공정거래·소비자보호",
+          "action": "노동 담당자가 기존 고용주와 고용인 사이의 임금 지급자·직무 범위·손해 청구 상대를 약정에 명확히 하고 중개인이 조정 보증을 고용 조건인 것처럼 대신 약속하지 못하도록 고용 당사자 확인을 받는다.",
+          "decision": "exclude",
+          "reason": "공개 행동: 노동 담당자가 기존 고용주와 고용인 사이의 임금 지급자·직무 범위·손해 청구 상대를 약정에 명확히 하고 중개인이 조정 보증을 고용 조건인 것처럼 대신 약속하지 못하도록 고용 당사자 확인을 받는다. → 중개인의 무권한 약속을 막는 고용 당사자 확인은 기본 노동·고용 책임 명확화다. 별도 수수료·불공정 약관 심사·구제 조치는 없어 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 34
+    },
+    {
+      "id": "capacity-review-d83cd32a22f87a1ab29d26aa",
+      "policy_id": "q34-slot-4-event-2",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "경: 1 내무행정  통계·정책평가 충: 1 교육·인력양성으로 전수 공업·기술역량으로 기술 전수 중1: 3 왕권보정 주민협의 통계·정책평가 공정거래·소비자보호 중2: 2 내무행정 외교총괄",
+      "event_id": "q34-slot-4-event",
+      "choice": 2,
+      "evidence": [
+        {
+          "quote": "내무행정",
+          "action": "영국 교섭 담당자가 기존 영국 연락 경로로 귀환·이주 가구의 민간 승선·귀환 경위를 대조하고 확인된 설명을 조선 담당자에게 전달해 외국 경유만으로 군사 관계자로 취급하지 않도록 교섭한다.",
+          "decision": "exclude",
+          "reason": "공개 행동: 영국 교섭 담당자가 기존 영국 연락 경로로 귀환·이주 가구의 민간 승선·귀환 경위를 대조하고 확인된 설명을 조선 담당자에게 전달해 외국 경유만으로 군사 관계자로 취급하지 않도록 교섭한다. → 확인한 귀환 경위를 국내 담당자에게 전달하는 것은 기본 영국교섭 인계다. 별도 관청 간 업무분장·집행 조정은 없어 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 34
+    },
+    {
+      "id": "capacity-review-d885f83b65821a08c38ce8ae",
+      "policy_id": "q34-slot-4-event-2",
+      "country": "조선",
+      "field_id": 104,
+      "player_text": "경: 1 내무행정  통계·정책평가 충: 1 교육·인력양성으로 전수 공업·기술역량으로 기술 전수 중1: 3 왕권보정 주민협의 통계·정책평가 공정거래·소비자보호 중2: 2 내무행정 외교총괄",
+      "event_id": "q34-slot-4-event",
+      "choice": 2,
+      "evidence": [
+        {
+          "quote": "외교총괄",
+          "action": "영국 교섭 담당자가 기존 영국 연락 경로로 귀환·이주 가구의 민간 승선·귀환 경위를 대조하고 확인된 설명을 조선 담당자에게 전달해 외국 경유만으로 군사 관계자로 취급하지 않도록 교섭한다.",
+          "decision": "exclude",
+          "reason": "공개 행동: 영국 교섭 담당자가 기존 영국 연락 경로로 귀환·이주 가구의 민간 승선·귀환 경위를 대조하고 확인된 설명을 조선 담당자에게 전달해 외국 경유만으로 군사 관계자로 취급하지 않도록 교섭한다. → 기존 영국 연락 경로의 민간 승선·귀환 경위 대조와 설명 교섭은 기본 영국교섭 업무다. 복수 국가·부처의 외교 방침 조정은 없어 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 34
+    }
+  ],
   "opportunity_counts": {
     "joseon-node-01|민심": {
       "offered": 13,
@@ -24540,7 +25737,7 @@
       "report_through_quarter": 34
     }
   ],
-  "report_phase": "turn_start",
+  "report_phase": "judgment",
   "completion_capacity_snapshot_version": 1,
   "preparatory_actions": [
     {
