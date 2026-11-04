@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 1061,
+  "revision": 1063,
   "quarter_index": 32,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "130.42526558381776650000",
         "외교": "209.4604813182035817987890625000000000000",
         "공군": "0",
-        "왕권": "301.5930630250386219703931118759544275763"
+        "왕권": "302.7994352771387764582746843234582452866"
       }
     },
     "일본": {
@@ -13609,308 +13609,29 @@
     "q32-slot-4-event": {
       "id": "q32-slot-4-event",
       "slot_id": "q32-slot-4",
-      "title": "중앙 2 · 청과의 추가 문서 교류 책임 분담",
-      "difficulty": "보통",
-      "type_reason": "고정 상황의 상대가 국외 연락 전달·약재 출고·추가 교류 접수를 실제로 막고 있어 실제대항이다.",
+      "title": "중앙 2 · 청과 합의한 추가 문서 전달·인계 시행",
+      "difficulty": "쉬움",
+      "type_reason": "사용자가 역할극 합의 후 비대항 집행안 전환을 요청하고 공개안의 보정·판정을 지시했다. 청측의 접수 거부는 해소되었고 운송·인수 절차만 판정한다.",
       "result_speech": {
-        "초실패": "조치가 크게 어긋나 원인과 책임을 살펴야 합니다.",
-        "대실패": "의도한 방식으로 시행하지 못해 바로잡을 부분이 많습니다.",
-        "실패": "정한 조치를 충분히 잇지 못해 보완이 필요합니다.",
-        "성공": "정한 범위의 조치를 시행하였습니다.",
-        "대성공": "맡은 조치가 안정적으로 작동하고 있습니다.",
-        "초성공": "조치가 충실히 이어져 실제로 쓸 수 있는 기반이 넓어졌습니다."
+        "초실패": "문서 전달·인수 절차가 미흡하여 보완이 필요합니다. 이미 성립한 책임 분담 합의는 유지됩니다.",
+        "대실패": "문서 전달·인수 절차가 미흡하여 보완이 필요합니다. 이미 성립한 책임 분담 합의는 유지됩니다.",
+        "실패": "문서 전달·인수 절차가 미흡하여 보완이 필요합니다. 이미 성립한 책임 분담 합의는 유지됩니다.",
+        "성공": "합의한 인계처까지 문서를 운송하고 청측 인수증을 받았습니다. 이후 전달·보관은 청측이 맡습니다.",
+        "대성공": "합의한 인계처까지 문서를 운송하고 청측 인수증을 받았습니다. 이후 전달·보관은 청측이 맡습니다.",
+        "초성공": "합의한 인계처까지 문서를 운송하고 청측 인수증을 받았습니다. 이후 전달·보관은 청측이 맡습니다."
       },
       "choices": [
         {
           "number": 1,
-          "proposer_id": "person-23-japan-minister-27",
-          "policy_id": "q32-slot-4-event-1",
-          "title": "일본 측 연락 협조를 얻어 일방 부담을 거절한다",
-          "speech": "전하, 일본 측의 기존 연락에서 문서를 맡기는 책임을 어떻게 나누는지 실제 확인 답변을 제공하겠습니다. 그 협조를 근거로 조선이 모든 부담을 맡아야 한다는 조건은 거절하고 접수를 요구하는 길이 있습니다. 일본이 청의 결정을 대신한다는 뜻은 아니며, 세 나라 사이에 새 의무를 만들자는 제안도 아닙니다.",
-          "expected_effect": "강경 대응의 기존 태도 규칙을 적용하며 비용·주권·추가 협약을 자동 양보하지 않는다.",
-          "response": {
-            "action": "일본 대표가 기존 양국 연락에서 문서 전달 책임을 나누는 실제 제3자 설명·연락 협조를 제공하고 조선은 그 근거로 청에 일방 부담 조건을 거절한다.",
-            "burden": "확인된 사실과 기존 권한·약정 범위에서 상대·당사자의 실제 확인과 협의를 얻어야 한다.",
-            "observable_result": "일본 측과의 실제 연락 협조를 통해 일방 조건을 수용하지 않고 추가 대조 접수를 요구한다."
-          },
-          "mode": "immediate",
-          "cash_cost": "0.00",
-          "reward_kind": "무료즉시",
-          "extra_burden": "1",
-          "burden_reason": "기존 담당자·인편·증빙·계약·물량 안에서 처리하며 새 현금·시설·보증·운송료를 지급하지 않는다.",
-          "basis": {
-            "country": "조선",
-            "fields": [
-              "외교",
-              "민심"
-            ],
-            "attitude_countries": [],
-            "modifier_reviews": [],
-            "policy_id": "q32-slot-4-event-1"
-          },
-          "effect_review": {
-            "primary": "dedicated",
-            "direct_result": "강경 대응의 기존 태도 규칙을 적용하며 비용·주권·추가 협약을 자동 양보하지 않는다.",
-            "reason": "전담 분야의 실제 조치로 고정 상황의 장애를 처리한다.",
-            "nonduplication": "주효과 한 종류만 적용하며 현금·성장·인구·태도 보상을 중복하지 않는다.",
-            "dedicated_basis": "외국 실제대항의 강경·협상·회피 전용 태도 규칙을 사용한다. 추첨 태도 주효과를 중복 지급하지 않고 새 조약·관계 변경·성장 보상은 없다.",
-            "version": 1
-          },
-          "growth_targets": [],
-          "effects_by_grade": {
-            "초실패": [],
-            "대실패": [],
-            "실패": [],
-            "성공": [],
-            "대성공": [],
-            "초성공": []
-          },
-          "execution_by_grade": {
-            "초실패": "choice",
-            "대실패": "choice",
-            "실패": "choice",
-            "성공": "choice",
-            "대성공": "choice",
-            "초성공": "choice"
-          },
-          "component_spec": {
-            "field_id": 127,
-            "success_name": "일본 측 연락 협조를 얻어 일방 부담을 거절한다의 숙련",
-            "failure_name": "일본 측 연락 협조를 얻어 일방 부담을 거절한다의 혼선"
-          },
-          "foreign_action": "강경",
-          "requirement": {
-            "difficulty": "다소어려움",
-            "reason": "일본 측의 실제 제3자 연락 협조를 얻고 청의 일방 부담 조건 수정을 요구해야 한다."
-          },
-          "difficulty_review": {
-            "requirement": {
-              "difficulty": "다소어려움",
-              "reason": "일본 측의 실제 제3자 연락 협조를 얻고 청의 일방 부담 조건 수정을 요구해야 한다."
-            },
-            "actual_obstacle": "청 담당자는 조선이 전달 경비·운송·인수 책임을 모두 맡지 않으면 이번 추가 문서 대조의 접수를 하지 않겠다고 한다.",
-            "required_change": "일본 측과의 실제 연락 협조를 통해 일방 조건을 수용하지 않고 추가 대조 접수를 요구한다.",
-            "adjacent_comparison": "보통의 확인·협의보다 별개 채권·물량 또는 제3자 외교 협조를 실제로 결합해야 한다. 큰 권한·제도 전환인 어려움까지 요구하지 않는다.",
-            "self_strength_excluded": true,
-            "situation_hash": "3fbdd84ee0a24251ba067a8a6791521d0c9d52f9a728c62866aac8abc1b2c653",
-            "action_text": "일본 대표가 기존 양국 연락에서 문서 전달 책임을 나누는 실제 제3자 설명·연락 협조를 제공하고 조선은 그 근거로 청에 일방 부담 조건을 거절한다."
-          },
-          "cost_profile": "무료운영",
-          "total_terms_version": 1,
-          "foreign_attitude_version": 2,
-          "effect_selection_version": 1,
-          "economy_multiplier": "1.00",
-          "base_cash_cost": "0",
-          "task_reward": {
-            "version": 3,
-            "difficulty": "다소어려움",
-            "multiplier": "1"
-          },
-          "workload_reference": {
-            "version": "era-workload-v1",
-            "quarter": 32,
-            "node_id": null,
-            "fields": {
-              "외교": {
-                "initial": "160",
-                "trend_field": "외교",
-                "growth_multiplier": "5.657142857142857142857142857142857142855",
-                "value": "183.7924869331392964558065482109147754230"
-              },
-              "민심": {
-                "initial": "360",
-                "trend_field": "민심",
-                "growth_multiplier": "4.278301886792452830188679245283018867924",
-                "value": "404.3935451559237321308670704709142621931"
-              }
-            },
-            "base": "272.6251920933133218372769963086636851540"
-          },
-          "disclosure": {
-            "participant_count": 1,
-            "rows": [
-              {
-                "grade": "초실패",
-                "growth": [],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "대실패",
-                "growth": [],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "실패",
-                "growth": [],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "성공",
-                "growth": [],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "대성공",
-                "growth": [],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "초성공",
-                "growth": [],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              }
-            ],
-            "burden_reason": "기존 담당자·인편·증빙·계약·물량 안에서 처리하며 새 현금·시설·보증·운송료를 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
-            "targets": [],
-            "attitude": "청나라 태도: 성공·실패 등급별 −1/−2/−3"
-          },
-          "requirement_value": 0.8472978603872037,
-          "relative_power": {
-            "base": 293.3802520540765,
-            "national_scores": {
-              "외교": 209.4604813182036,
-              "민심": 410.9222501239101
-            },
-            "expert": 1.0,
-            "political": 1.0,
-            "royal": 0.0,
-            "budget": 0.0,
-            "advantage": -0.9653471174842914,
-            "development_log2": 0.10585288251570857,
-            "initial_anchor": {
-              "quarter": 0,
-              "country": "조선",
-              "node_id": null,
-              "fields": [
-                "외교",
-                "민심"
-              ],
-              "initial_scores": {
-                "외교": 160.0,
-                "민심": 360.0
-              },
-              "initial_national_scores": {
-                "외교": 160.0,
-                "민심": 360.0
-              },
-              "national_bonus": 6,
-              "log2_relative": 0.0
-            }
-          },
-          "relative_forecast": {
-            "version": "integrated-v2",
-            "advantage": -24.384029263030286,
-            "distribution_kind": "opposed",
-            "ours": {
-              "base": 293.3802520540765,
-              "national_scores": {
-                "외교": 209.4604813182036,
-                "민심": 410.9222501239101
-              },
-              "expert": 1.0,
-              "political": 1.0,
-              "royal": 0.0,
-              "budget": 0.0,
-              "advantage": -0.9653471174842914,
-              "development_log2": 0.10585288251570857,
-              "initial_anchor": {
-                "quarter": 0,
-                "country": "조선",
-                "node_id": null,
-                "fields": [
-                  "외교",
-                  "민심"
-                ],
-                "initial_scores": {
-                  "외교": 160.0,
-                  "민심": 360.0
-                },
-                "initial_national_scores": {
-                  "외교": 160.0,
-                  "민심": 360.0
-                },
-                "national_bonus": 6,
-                "log2_relative": 0.0
-              }
-            },
-            "opponent": {
-              "base": 2142.461173315335,
-              "national_scores": {
-                "외교": 716.5955428588657,
-                "행정": 6405.482039214631
-              },
-              "expert": 0.0,
-              "political": 0,
-              "royal": 0.0,
-              "budget": 0.0,
-              "advantage": 34.002057249420616,
-              "development_log2": -0.09534275057938713,
-              "initial_anchor": {
-                "quarter": 0,
-                "country": "청나라",
-                "node_id": null,
-                "fields": [
-                  "외교",
-                  "행정"
-                ],
-                "initial_scores": {
-                  "외교": 650.0,
-                  "행정": 6290.0
-                },
-                "initial_national_scores": {
-                  "외교": 650.0,
-                  "행정": 6290.0
-                },
-                "national_bonus": 70,
-                "log2_relative": 3.0169409005227474
-              }
-            },
-            "requirement": 0.35,
-            "probabilities": {
-              "초실패": 0.7199999997942973,
-              "대실패": 0.22000000010285137,
-              "실패": 0.06000000007713846,
-              "성공": 2.5712876272621088e-11,
-              "대성공": 0,
-              "초성공": 0
-            }
-          }
-        },
-        {
-          "number": 2,
           "proposer_id": "person-18-engineer-chief-22",
-          "policy_id": "q32-slot-4-event-2",
-          "title": "기존 인편의 포장·인계 책임을 나누어 협상한다",
-          "speech": "전하, 꾸러미를 누가 싸고 어느 인편에 넘기며 어디서 받았다고 확인할지를 나누겠습니다. 기존 포장과 봉인 상태를 살피고 구간마다 인수 책임을 정하면, 양쪽이 쓰던 인편으로 각자 맡은 부분을 처리할 수 있습니다. 새 호위나 운송비를 청하지 않고 이 분담으로 청과 협상하겠습니다.",
-          "expected_effect": "협상의 기존 태도 증감 규칙을 적용하며 추가 성장 보상은 지급하지 않는다.",
+          "policy_id": "q32-slot-4-event-agreed-execution-1",
+          "title": "합의된 인계처까지 문서를 운송하고 인수 확인을 받는다",
+          "speech": "전하, 기존 포장과 인편으로 문서를 보내겠습니다. 청측 담당자와 봉인·목록을 대조하고 인수증을 받아, 어느 시점부터 청이 책임지는지 분명히 남기겠습니다.",
+          "expected_effect": "합의한 문서 전달·인수 확인을 집행한다. 실패 시 절차를 보완하며 기존 합의는 유지한다. 추가 성장·태도 보상 없음.",
           "response": {
-            "action": "군수·공병 담당자가 기존 공문 꾸러미의 포장·봉인·인수 확인과 구간별 인계를 설계하고 각자 기존 인편에 맡는 방식으로 청과 책임 분담을 협상한다.",
-            "burden": "확인된 사실과 기존 권한·약정 범위에서 상대·당사자의 실제 확인과 협의를 얻어야 한다.",
-            "observable_result": "실물 문서가 손상·분실되는 구간과 인수 책임을 나누어 새 지출 없이 일방 부담 요구를 조정한다."
+            "action": "기존 재료로 포장·봉인을 확인하고 기존 운송편·인계 일정을 배치하며 공식 창구로 책임 전환 범위를 맞춘다. 청측 담당자와 인수 문안을 대조해 인수증을 받는다.",
+            "burden": "추가 국고 지출 없이 기존 담당자·재료·인편의 범위에서 시행한다.",
+            "observable_result": "제물포 지정 인계처까지 운송하고 봉인·목록을 대조한 청측 인수증을 확보한다."
           },
           "mode": "immediate",
           "cash_cost": "0.00",
@@ -13925,15 +13646,34 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q32-slot-4-event-2"
+            "policy_id": "q32-slot-4-event-agreed-execution-1",
+            "capacity_reviews": [
+              {
+                "field_id": 115,
+                "request_id": "q32-slot-4-event-agreed-capacity-115",
+                "applies": true,
+                "reason": "기본 군수·공병의 포장·봉인 확인과 구별하여 기존 운송편 배정·인계 일정·수발 동선을 조정한다."
+              },
+              {
+                "field_id": 104,
+                "request_id": "q32-slot-4-event-agreed-capacity-104",
+                "applies": true,
+                "reason": "공식 창구에서 양국의 책임 전환 범위를 조정한다. 운송 배치 및 청측 문안 대조와 구별한다."
+              },
+              {
+                "field_id": 126,
+                "request_id": "q32-slot-4-event-agreed-capacity-126",
+                "applies": true,
+                "reason": "청측 인수 담당자와 봉인·목록 및 인수 문안을 대조하여 청측의 확인 답변과 인수증을 받는다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "dedicated",
-            "direct_result": "협상의 기존 태도 증감 규칙을 적용하며 추가 성장 보상은 지급하지 않는다.",
-            "reason": "전담 분야의 실제 조치로 고정 상황의 장애를 처리한다.",
-            "nonduplication": "주효과 한 종류만 적용하며 현금·성장·인구·태도 보상을 중복하지 않는다.",
-            "dedicated_basis": "외국 실제대항의 강경·협상·회피 전용 태도 규칙을 사용한다. 추첨 태도 주효과를 중복 지급하지 않고 새 조약·관계 변경·성장 보상은 없다.",
-            "version": 1
+            "direct_result": "합의한 문서 전달·인수 확인을 집행한다. 실패 시 절차를 보완하며 기존 합의는 유지한다. 추가 성장·태도 보상 없음.",
+            "reason": "사용자 명시 전환으로 합의 후 집행만 판정",
+            "nonduplication": "성장·태도·현금 보상을 지급하지 않는다.",
+            "dedicated_basis": "명시적 사건 변경 예외: 기존 외국 실제대항의 태도 효과를 폐기하고 무보상 집행안으로 전환한다."
           },
           "growth_targets": [],
           "effects_by_grade": {
@@ -13954,29 +13694,15 @@
           },
           "component_spec": {
             "field_id": 122,
-            "success_name": "기존 인편의 포장·인계 책임을 나누어 협상한다의 숙련",
-            "failure_name": "기존 인편의 포장·인계 책임을 나누어 협상한다의 혼선"
+            "success_name": "합의 문서 포장·운송·인계 집행의 숙련",
+            "failure_name": "합의 문서 포장·운송·인계 집행의 혼선"
           },
-          "foreign_action": "협상",
           "requirement": {
-            "difficulty": "보통",
-            "reason": "기존 문서의 보호 포장·봉인·인수 확인과 운송 구간의 책임을 양측이 합의해야 한다."
-          },
-          "difficulty_review": {
-            "requirement": {
-              "difficulty": "보통",
-              "reason": "기존 문서의 보호 포장·봉인·인수 확인과 운송 구간의 책임을 양측이 합의해야 한다."
-            },
-            "actual_obstacle": "청 담당자는 조선이 전달 경비·운송·인수 책임을 모두 맡지 않으면 이번 추가 문서 대조의 접수를 하지 않겠다고 한다.",
-            "required_change": "실물 문서가 손상·분실되는 구간과 인수 책임을 나누어 새 지출 없이 일방 부담 요구를 조정한다.",
-            "adjacent_comparison": "쉬움의 제한된 한 조직 절차보다 여러 당사자의 책임·확인을 연결해야 한다. 새 제도·복잡한 의존관계를 결합하는 다소어려움은 아니다.",
-            "self_strength_excluded": true,
-            "situation_hash": "3fbdd84ee0a24251ba067a8a6791521d0c9d52f9a728c62866aac8abc1b2c653",
-            "action_text": "군수·공병 담당자가 기존 공문 꾸러미의 포장·봉인·인수 확인과 구간별 인계를 설계하고 각자 기존 인편에 맡는 방식으로 청과 책임 분담을 협상한다."
+            "difficulty": "쉬움",
+            "reason": "합의된 범위에서 기존 인편·포장·지정 인계처의 목록·인수증 절차를 집행한다."
           },
           "cost_profile": "무료운영",
           "total_terms_version": 1,
-          "foreign_attitude_version": 2,
           "effect_selection_version": 1,
           "economy_multiplier": "1.00",
           "base_cash_cost": "0",
@@ -14064,8 +13790,7 @@
               }
             ],
             "burden_reason": "기존 담당자·인편·증빙·계약·물량 안에서 처리하며 새 현금·시설·보증·운송료를 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
-            "targets": [],
-            "attitude": "청나라 태도: 성공계열 +1/+2/+3 · 실패계열 −1/−2/−3"
+            "targets": []
           },
           "requirement_value": 0.4054651081081644,
           "relative_power": {
@@ -14074,11 +13799,11 @@
               "기술": 182.04792054842682,
               "외교": 209.4604813182036
             },
-            "expert": -1.0,
+            "expert": 6.0,
             "political": 4.0,
             "royal": 0.0,
             "budget": 0.0,
-            "advantage": -1.581276257234881,
+            "advantage": 1.502923742765119,
             "development_log2": 0.07672374276511862,
             "initial_anchor": {
               "quarter": 0,
@@ -14178,507 +13903,52 @@
               "초성공": 0
             }
           }
-        },
-        {
-          "number": 3,
-          "proposer_id": "person-41-princess-lee-myeongseo-42",
-          "policy_id": "q32-slot-4-event-3",
-          "title": "추가 대조는 미루고 기존 예우 연락을 유지한다",
-          "speech": "전하, 추가 문서를 지금 대조하지 않는다고 기존 인사와 친선까지 끊는 것은 아닙니다. 이번 조건은 받지 않아 대조를 미룬다고 전하되, 이미 정한 예우 연락은 이어가겠습니다. 상대가 이를 모든 교류의 거절로 받아들이지 않도록 미루는 일과 지키는 일을 분명히 나누겠습니다.",
-          "expected_effect": "회피의 기존 태도 규칙을 적용하며 미합의 추가 대조는 성립시키지 않는다.",
-          "response": {
-            "action": "문화 담당자가 이번 추가 실무 대조는 미루되 정해진 예우·친선 연락은 유지한다는 뜻을 양측이 받아들일 문안과 순서로 전한다.",
-            "burden": "확인된 사실과 기존 권한·약정 범위에서 상대·당사자의 실제 확인과 협의를 얻어야 한다.",
-            "observable_result": "새 경비·책임 조건의 수용을 피하면서 기존 인사·교류 전체를 거절했다는 오해를 줄인다."
-          },
-          "mode": "immediate",
-          "cash_cost": "0.00",
-          "reward_kind": "무료즉시",
-          "extra_burden": "1",
-          "burden_reason": "기존 담당자·인편·증빙·계약·물량 안에서 처리하며 새 현금·시설·보증·운송료를 지급하지 않는다.",
-          "basis": {
-            "country": "조선",
-            "fields": [
-              "교육",
-              "외교"
-            ],
-            "attitude_countries": [],
-            "modifier_reviews": [],
-            "policy_id": "q32-slot-4-event-3"
-          },
-          "effect_review": {
-            "primary": "dedicated",
-            "direct_result": "회피의 기존 태도 규칙을 적용하며 미합의 추가 대조는 성립시키지 않는다.",
-            "reason": "전담 분야의 실제 조치로 고정 상황의 장애를 처리한다.",
-            "nonduplication": "주효과 한 종류만 적용하며 현금·성장·인구·태도 보상을 중복하지 않는다.",
-            "dedicated_basis": "외국 실제대항의 강경·협상·회피 전용 태도 규칙을 사용한다. 추첨 태도 주효과를 중복 지급하지 않고 새 조약·관계 변경·성장 보상은 없다.",
-            "version": 1
-          },
-          "growth_targets": [],
-          "effects_by_grade": {
-            "초실패": [],
-            "대실패": [],
-            "실패": [],
-            "성공": [],
-            "대성공": [],
-            "초성공": []
-          },
-          "execution_by_grade": {
-            "초실패": "choice",
-            "대실패": "choice",
-            "실패": "choice",
-            "성공": "choice",
-            "대성공": "choice",
-            "초성공": "choice"
-          },
-          "component_spec": {
-            "field_id": 141,
-            "success_name": "추가 대조는 미루고 기존 예우 연락을 유지한다의 숙련",
-            "failure_name": "추가 대조는 미루고 기존 예우 연락을 유지한다의 혼선"
-          },
-          "foreign_action": "회피",
-          "requirement": {
-            "difficulty": "쉬움",
-            "reason": "새 교류 조건을 수용하지 않고 기존에 정한 예우 연락만 유지한다는 범위를 명확히 전달한다."
-          },
-          "difficulty_review": {
-            "requirement": {
-              "difficulty": "쉬움",
-              "reason": "새 교류 조건을 수용하지 않고 기존에 정한 예우 연락만 유지한다는 범위를 명확히 전달한다."
-            },
-            "actual_obstacle": "청 담당자는 조선이 전달 경비·운송·인수 책임을 모두 맡지 않으면 이번 추가 문서 대조의 접수를 하지 않겠다고 한다.",
-            "required_change": "새 경비·책임 조건의 수용을 피하면서 기존 인사·교류 전체를 거절했다는 오해를 줄인다.",
-            "adjacent_comparison": "매우쉬움의 단순한 내부 정리보다 외국에 추가 교류와 기존 예우의 범위를 구분해 전해야 한다. 새 분담 합의를 얻어야 하는 보통은 아니다.",
-            "self_strength_excluded": true,
-            "situation_hash": "3fbdd84ee0a24251ba067a8a6791521d0c9d52f9a728c62866aac8abc1b2c653",
-            "action_text": "문화 담당자가 이번 추가 실무 대조는 미루되 정해진 예우·친선 연락은 유지한다는 뜻을 양측이 받아들일 문안과 순서로 전한다."
-          },
-          "cost_profile": "무료운영",
-          "total_terms_version": 1,
-          "foreign_attitude_version": 2,
-          "effect_selection_version": 1,
-          "economy_multiplier": "1.00",
-          "base_cash_cost": "0",
-          "task_reward": {
-            "version": 3,
-            "difficulty": "쉬움",
-            "multiplier": "1"
-          },
-          "workload_reference": {
-            "version": "era-workload-v1",
-            "quarter": 32,
-            "node_id": null,
-            "fields": {
-              "교육": {
-                "initial": "185",
-                "trend_field": "교육",
-                "growth_multiplier": "5.539545454545454545454545454545454545455",
-                "value": "212.1532351823650533349316133286010465779"
-              },
-              "외교": {
-                "initial": "160",
-                "trend_field": "외교",
-                "growth_multiplier": "5.657142857142857142857142857142857142855",
-                "value": "183.7924869331392964558065482109147754230"
-              }
-            },
-            "base": "197.4643529984033779779039763090445861815"
-          },
-          "disclosure": {
-            "participant_count": 1,
-            "rows": [
-              {
-                "grade": "초실패",
-                "growth": [],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "대실패",
-                "growth": [],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "실패",
-                "growth": [],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "성공",
-                "growth": [],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "대성공",
-                "growth": [],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              },
-              {
-                "grade": "초성공",
-                "growth": [],
-                "direct": [],
-                "start_direct": [],
-                "execution": "choice",
-                "cash": "0.00",
-                "duration": 0
-              }
-            ],
-            "burden_reason": "기존 담당자·인편·증빙·계약·물량 안에서 처리하며 새 현금·시설·보증·운송료를 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
-            "targets": [],
-            "attitude": "청나라 태도: 변화 없음"
-          },
-          "requirement_value": -0.4054651081081644,
-          "relative_power": {
-            "base": 205.6658532250352,
-            "national_scores": {
-              "교육": 201.9399693755296,
-              "외교": 209.4604813182036
-            },
-            "expert": 0.0,
-            "political": 4.0,
-            "royal": 0.0,
-            "budget": 0.0,
-            "advantage": -1.158689953531194,
-            "development_log2": 0.05871004646880573,
-            "initial_anchor": {
-              "quarter": 0,
-              "country": "조선",
-              "node_id": null,
-              "fields": [
-                "교육",
-                "외교"
-              ],
-              "initial_scores": {
-                "교육": 185.0,
-                "외교": 160.0
-              },
-              "initial_national_scores": {
-                "교육": 185.0,
-                "외교": 160.0
-              },
-              "national_bonus": 4,
-              "log2_relative": 0.0
-            }
-          },
-          "relative_forecast": {
-            "version": "integrated-v2",
-            "advantage": -24.009797208351717,
-            "distribution_kind": "opposed",
-            "ours": {
-              "base": 205.6658532250352,
-              "national_scores": {
-                "교육": 201.9399693755296,
-                "외교": 209.4604813182036
-              },
-              "expert": 0.0,
-              "political": 4.0,
-              "royal": 0.0,
-              "budget": 0.0,
-              "advantage": -1.158689953531194,
-              "development_log2": 0.05871004646880573,
-              "initial_anchor": {
-                "quarter": 0,
-                "country": "조선",
-                "node_id": null,
-                "fields": [
-                  "교육",
-                  "외교"
-                ],
-                "initial_scores": {
-                  "교육": 185.0,
-                  "외교": 160.0
-                },
-                "initial_national_scores": {
-                  "교육": 185.0,
-                  "외교": 160.0
-                },
-                "national_bonus": 4,
-                "log2_relative": 0.0
-              }
-            },
-            "opponent": {
-              "base": 2142.461173315335,
-              "national_scores": {
-                "외교": 716.5955428588657,
-                "행정": 6405.482039214631
-              },
-              "expert": 0.0,
-              "political": 0,
-              "royal": 0.0,
-              "budget": 0.0,
-              "advantage": 34.002057249420616,
-              "development_log2": -0.09534275057938713,
-              "initial_anchor": {
-                "quarter": 0,
-                "country": "청나라",
-                "node_id": null,
-                "fields": [
-                  "외교",
-                  "행정"
-                ],
-                "initial_scores": {
-                  "외교": 650.0,
-                  "행정": 6290.0
-                },
-                "initial_national_scores": {
-                  "외교": 650.0,
-                  "행정": 6290.0
-                },
-                "national_bonus": 70,
-                "log2_relative": 3.0169409005227474
-              }
-            },
-            "requirement": -0.35,
-            "probabilities": {
-              "초실패": 0.7199999997009331,
-              "대실패": 0.22000000014953347,
-              "실패": 0.06000000011215012,
-              "성공": 3.738331866287581e-11,
-              "대성공": 0,
-              "초성공": 0
-            }
-          }
         }
       ],
-      "type": "actual_opposition",
+      "type": "policy_competition",
       "field_ids": [
         127,
         122,
         141
       ],
-      "reporter_id": "person-23-japan-minister-27",
+      "reporter_id": "person-18-engineer-chief-22",
       "situation": {
-        "problem": "청과의 기존 공식 연락에서 이번에 추가로 대조할 실무 문서의 전달 방식이 문제가 됐습니다. 청 담당자는 조선이 경비와 운송·인수 책임을 모두 맡지 않으면 이번 추가 대조를 접수하지 않겠다고 합니다. 이는 기존 조약이나 정기 사절의 확정 의무가 아닌 새 추가 교류의 조건이며, 조선은 새 지출 없이 어떻게 대응할지 정해야 합니다.",
-        "context_basis": "조러 공식 문답 인력의 사적 전용과 다른 외국 당국의 신규 추가 문서 교류 책임 요구다. 조약의 기존 의무·정기 사절 규모를 바꾸거나 유료 운송·군사 호위·자동 단교를 만들지 않으며 세 안은 외국 실제대항의 강경·협상·회피 예외다.",
-        "fact_status": "현재의 가상 현안이며 범죄·치료 피해·미결 대금 액수·불확인 과거 약정은 확정하지 않는다. 기존 확정 제도와 실제 조약은 유지한다.",
-        "stakes": "일본 측의 실제 제3자 연락 협조를 통한 일방 부담 거절·기존 공문 인편의 포장·인계 분담 협상·추가 대조를 미루고 기존 예우 연락만 유지하는 회피로 대응한다.",
+        "problem": "합의한 문서의 운송·인수 절차를 실제로 집행해야 한다.",
+        "context_basis": "이번 대화에서 사용자가 제물포 인계처까지 조선 부담과 청측 인수 이후 책임 분담안을 수용했다.",
+        "fact_status": "역할극에서 성립한 합의를 사용자가 비대항 공개안 및 판정 지시로 채택했다. 실제 운송과 대조는 미실행이다.",
+        "stakes": "문서 전달과 책임 전환의 명확성. 추가 국고 지출·성장·태도 보상 없음.",
         "stakeholders": [
           {
-            "actor": "교류 문서 운송·인수 책임을 조선에 모두 맡기려는 청 교섭 담당자",
-            "interest": "자신이 관리하는 거처·채권·추가 교류의 책임을 지키기",
-            "demand": "자기 책임 해석·부담 조건에 따라 처리하기를 요구한다.",
-            "action": "청 담당자는 조선이 전달 경비·운송·인수 책임을 모두 맡지 않으면 이번 추가 문서 대조의 접수를 하지 않겠다고 한다."
+            "actor": "조선 문서 운송 담당자",
+            "interest": "기존 인편으로 문서를 안전하게 인계",
+            "demand": "제물포 지정 인계처까지 책임 범위를 명확히 함",
+            "action": "문서를 포장·봉인하고 기존 인편에 배정한다."
           },
           {
-            "actor": "조선 담당자와 기존 공문 연락 인력",
-            "interest": "기존 약속을 지키면서 추가 교류의 부담을 한쪽에 몰지 않기",
-            "demand": "추가 교류 조건의 상호 책임을 정하기를 원한다.",
-            "action": "현재 쓰는 인편·문답과 기존 약조 범위를 확인한다."
+            "actor": "청측 인수 담당자",
+            "interest": "책임 범위가 분명한 문서 접수",
+            "demand": "봉인·목록을 확인한 뒤 인수",
+            "action": "제물포 지정 인계처에서 인수증을 내주고 이후 전달·보관을 맡기로 동의했다."
           }
         ]
       },
-      "situation_hash": "3fbdd84ee0a24251ba067a8a6791521d0c9d52f9a728c62866aac8abc1b2c653",
-      "speech": "청과의 기존 공식 연락에서 이번에 추가로 대조할 실무 문서의 전달 방식이 문제가 됐습니다. 청 담당자는 조선이 경비와 운송·인수 책임을 모두 맡지 않으면 이번 추가 대조를 접수하지 않겠다고 합니다. 이는 기존 조약이나 정기 사절의 확정 의무가 아닌 새 추가 교류의 조건이며, 조선은 새 지출 없이 어떻게 대응할지 정해야 합니다.",
+      "situation_hash": "f96c86c7d1116e900b35dd51f0473715ec8039e1b59883886804b2bd6fc52d43",
+      "speech": "청측이 제물포 지정 인계처에서 문서를 받고 이후 전달·보관을 맡기로 합의했습니다. 기존 인편으로 운송하고 봉인·목록을 함께 확인하여 인수증을 받겠습니다. 추가 대조 완료는 아직 확정하지 않습니다.",
       "stakeholder_review": [
         {
-          "actor": "교류 문서 운송·인수 책임을 조선에 모두 맡기려는 청 교섭 담당자",
-          "interest": "자신이 관리하는 거처·채권·추가 교류의 책임을 지키기",
-          "demand": "자기 책임 해석·부담 조건에 따라 처리하기를 요구한다.",
-          "action": "청 담당자는 조선이 전달 경비·운송·인수 책임을 모두 맡지 않으면 이번 추가 문서 대조의 접수를 하지 않겠다고 한다."
+          "actor": "조선 문서 운송 담당자",
+          "interest": "기존 인편으로 문서를 안전하게 인계",
+          "demand": "제물포 지정 인계처까지 책임 범위를 명확히 함",
+          "action": "문서를 포장·봉인하고 기존 인편에 배정한다."
         },
         {
-          "actor": "조선 담당자와 기존 공문 연락 인력",
-          "interest": "기존 약속을 지키면서 추가 교류의 부담을 한쪽에 몰지 않기",
-          "demand": "추가 교류 조건의 상호 책임을 정하기를 원한다.",
-          "action": "현재 쓰는 인편·문답과 기존 약조 범위를 확인한다."
+          "actor": "청측 인수 담당자",
+          "interest": "책임 범위가 분명한 문서 접수",
+          "demand": "봉인·목록을 확인한 뒤 인수",
+          "action": "제물포 지정 인계처에서 인수증을 내주고 이후 전달·보관을 맡기로 동의했다."
         }
       ],
-      "opponent": {
-        "name": "교류 문서 운송·인수 책임을 조선에 모두 맡기려는 청 교섭 담당자",
-        "action": "청 담당자는 조선이 전달 경비·운송·인수 책임을 모두 맡지 않으면 이번 추가 문서 대조의 접수를 하지 않겠다고 한다.",
-        "failure_effect": "청의 추가 대조 조건은 미합의로 남으며 이번 추가 문서 대조는 접수되지 않는다. 기존 조약·정기 연락은 철회하지 않는다.",
-        "faction": null,
-        "faction_basis_reason": "외국 상대는 국내 파벌에 연결하지 않는다.",
-        "basis": {
-          "country": "청나라",
-          "fields": [
-            "외교",
-            "행정"
-          ],
-          "attitude_countries": [],
-          "modifier_reviews": []
-        },
-        "capacity_field_ids": [
-          126
-        ],
-        "country": "청나라",
-        "requirement": {
-          "difficulty": "보통",
-          "reason": "기존 거처·유치 물량·추가 문서 접수의 현재 관리 권한과 조건을 유지하는 집행이다."
-        },
-        "difficulty_review": {
-          "requirement": {
-            "difficulty": "보통",
-            "reason": "기존 거처·유치 물량·추가 문서 접수의 현재 관리 권한과 조건을 유지하는 집행이다."
-          },
-          "actual_obstacle": "당사자와 다른 담당자가 기존 연락·인수·분담의 근거를 제시한다.",
-          "required_change": "현재 관리하는 전달·물량·접수 조건을 집행한다.",
-          "adjacent_comparison": "단순 발언인 쉬움보다 실제 전달·출고·접수 통제가 필요하나 새 인력이나 제도 동원인 다소어려움은 아니다.",
-          "self_strength_excluded": true,
-          "situation_hash": "3fbdd84ee0a24251ba067a8a6791521d0c9d52f9a728c62866aac8abc1b2c653",
-          "action_text": "청 담당자는 조선이 전달 경비·운송·인수 책임을 모두 맡지 않으면 이번 추가 문서 대조의 접수를 하지 않겠다고 한다."
-        },
-        "workload_reference": {
-          "version": "era-workload-v1",
-          "quarter": 32,
-          "node_id": null,
-          "fields": {
-            "외교": {
-              "initial": "160",
-              "trend_field": "외교",
-              "growth_multiplier": "5.657142857142857142857142857142857142855",
-              "value": "183.7924869331392964558065482109147754230"
-            },
-            "행정": {
-              "initial": "390",
-              "trend_field": "행정",
-              "growth_multiplier": "3.919246031746031746031746031746031746032",
-              "value": "435.0316046601795549383146361213443321652"
-            }
-          },
-          "base": "282.7641075437416104255976306183883562924"
-        },
-        "requirement_value": 0,
-        "relative_power": {
-          "base": 2142.461173315335,
-          "national_scores": {
-            "외교": 716.5955428588657,
-            "행정": 6405.482039214631
-          },
-          "expert": 0.0,
-          "political": 0,
-          "royal": 0.0,
-          "budget": 0.0,
-          "advantage": 34.002057249420616,
-          "development_log2": -0.09534275057938713,
-          "initial_anchor": {
-            "quarter": 0,
-            "country": "청나라",
-            "node_id": null,
-            "fields": [
-              "외교",
-              "행정"
-            ],
-            "initial_scores": {
-              "외교": 650.0,
-              "행정": 6290.0
-            },
-            "initial_national_scores": {
-              "외교": 650.0,
-              "행정": 6290.0
-            },
-            "national_bonus": 70,
-            "log2_relative": 3.0169409005227474
-          }
-        }
-      },
-      "diplomacy_selection": {
-        "country": "청나라",
-        "candidate_id": "v2-friendly-actual_opposition-0",
-        "name": "교류 경비·책임 분담 이견",
-        "attitude": 65,
-        "band": "friendly",
-        "rule": {
-          "id": "v2-friendly-actual_opposition-0",
-          "name": "교류 경비·책임 분담 이견",
-          "bands": [
-            "friendly"
-          ],
-          "weight": 1,
-          "kind": "interest_conflict",
-          "requires": [],
-          "core_effects": [
-            "growth",
-            "cash",
-            "population_inflow",
-            "facility",
-            "diplomatic_attitude"
-          ],
-          "resolution_status": "confirmed",
-          "judgment_type": "actual_opposition",
-          "allowed_types": [
-            "actual_opposition"
-          ],
-          "choice_attitude_effects": {},
-          "state_effects": {},
-          "judgment_status": "confirmed",
-          "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
-        },
-        "profile": {
-          "representative_id": "person-22-qing-minister-26",
-          "supporting_faction": "안동김씨파",
-          "appeared": true,
-          "contact": true,
-          "relation": "established",
-          "representative_present": true,
-          "legation_present": true,
-          "trade_active": true,
-          "treaties": [
-            {
-              "id": "joseon-qing-formal-friendship-commerce",
-              "name": "조청 수교·통상조약",
-              "type": "수교·통상",
-              "terms": "제1조 정기 친선 진헌과 답례 예우: 군신의 복종 의무·책봉 승인·출병·군량·전비 요구권과 내정·대외교섭 지휘권을 두지 않는다. 즉위는 조선이 정하고 사절로 통고하며 청의 축하 회답은 효력 요건이 아니다. 정기 사절은 연1회, 예물과 답례는 토산품 각1함으로 한정하며 기존 의전 운영 범위에서 처리한다. 접견은 기립 경례로 하고 황제 칭호에 의전상 존중을 표하되 신하의 배례를 요구하지 않는다. 어느 쪽도 예물·사절 규모를 일방적으로 늘리지 않으며 충돌하는 종전 관행은 적용하지 않는다. 기존 적법 접경교역과 계약을 유지하고 해상 통상은 조선 제물포와 청 광저우의 지정 통상구역에서 행한다. 제물포 구역은 기존 조영 조약의 합의 경계를 준용하고 광저우는 항구의 기존 통상·거류 구역을 사용하며 내륙 자유 통상은 허용하지 않는다. 상호 법과 재판권을 존중하고 영사의 통지·접견·변론 지원·재심 청구를 보장한다. 토지는 매각하지 않고 소유자 동의로 5년 등록 임대 후 갱신 심사하며 무허가 전대·구역 확대를 금한다. 일반 관세는 상품가액의5%로 상호 적용하고 일반 인상은60일 전에 통지한다. 일반 관세·부두료·창고료·일반 이용절차에 상호 최혜국대우를 적용하되 군사·포교·재판권·독점권은 확대하지 않는다. 아편·밀수는 금지하고 긴급 금지는 통지 예외로 한다. 소수 영사경비는 호위만 하며 독자 순찰·수색·체포를 금한다. 실제 조난은 개항장 밖에서도 현지 관아 즉시 통지 아래 구호·필수 수리만 허용하고 항해 불능 선박에 기한만으로 출항을 강요하지 않는다. 수도 공관은 별도 합의한다. 개정·종료는6개월 전 서면 통지와 협의로 처리하며 진행 중 재판·적법 계약은 보호한다. 비준문서 상호교환일에 발효하고 그 전에는 기존의 적법한 교역만 유지한다. 신규 시설·함선·병력·토지매각·즉시 현금 보상은 없다. / 추가 확정: 조약 발효 시 교역·양국 대표 주재·공관 설치를 자동 시행한다. 이 합의는 앞선 공관 별도 합의 문구보다 우선하며 군사·치외법권·별도 수익·현금 지출을 자동 생성하지 않는다.",
-              "end_quarter": null,
-              "status": "active",
-              "start_quarter": 28,
-              "source": "q23-qing-formal-treaty-ratification-event:project"
-            }
-          ],
-          "cooperations": [
-            {
-              "id": "q16-qing-courtesy-correspondence",
-              "name": "친선 사절 검토 예우 문서 교환",
-              "type": "official_courtesy_correspondence",
-              "terms": "1840년 1분기 기존 공식 공문 연락 경로에서 기존 담당자가 예우 문서와 친선 사절 검토 의제를 교환한다. 신규 조약·사절 여행·파견 일정·경비·군사 지원·자산 이전은 포함하지 않는다.",
-              "end_quarter": 16,
-              "status": "active",
-              "start_quarter": 16,
-              "source": "q16-slot-4-event"
-            }
-          ],
-          "disputes": null,
-          "crises": null,
-          "capabilities": {
-            "military_access": null,
-            "war_ready": null,
-            "advisors": null,
-            "technical_staff": null,
-            "education_exchange": null,
-            "investment": null,
-            "relief": null
-          },
-          "basis": "1836왕권외교추정.json·시작설정.json·정부인물.json의 승인 초기값만 사용. 미확정은 없음/가능으로 해석하지 않음.",
-          "unconfirmed": [
-            "공관·대표 실제 파견",
-            "교역 상세",
-            "협정·협력·분쟁·위기 목록",
-            "지원 능력"
-          ],
-          "cooperations_complete": false,
-          "treaties_complete": false
-        }
-      },
-      "effect_selection_version": 1,
+      "effect_selection_version": 0,
       "royal_outcome_rule": {
         "version": 3,
         "mode": "percent",
@@ -14837,40 +14107,23 @@
       "person_field_version": 2,
       "person_field_catalog_hash": "47dd6ece3c49de6986f6f8eee8c873d39485b0e9188d5b384e92bb3173c0ad8e",
       "quarter": 32,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
       "bonuses": {
         "1": {
           "parts": {
-            "조선 외교": 3,
-            "조선 민심": 5,
-            "안동김씨파": 1,
-            "일본교섭 역량": 1
-          },
-          "excluded": [],
-          "total": 10,
-          "source_field_id": 127,
-          "automatic_modifier_ids": [
-            "joseon1836-modifier-08"
-          ],
-          "applied_modifier_ids": [
-            "joseon1836-modifier-08"
-          ],
-          "applied_capacity_field_ids": [
-            127
-          ]
-        },
-        "2": {
-          "parts": {
             "조선 기술": 2,
             "조선 외교": 3,
             "왕권파": 4,
-            "군수·공병 역량": -1
+            "군수·공병 역량": -1,
+            "교통·물류 역량": 4,
+            "외교총괄 역량": 2,
+            "청나라교섭 역량": 1
           },
           "excluded": [],
-          "total": 8,
+          "total": 15,
           "source_field_id": 122,
           "automatic_modifier_ids": [
             "1836q1-chungcheong-records:project:completion:component"
@@ -14879,41 +14132,15 @@
             "1836q1-chungcheong-records:project:completion:component"
           ],
           "applied_capacity_field_ids": [
-            122
-          ]
-        },
-        "3": {
-          "parts": {
-            "조선 교육": 3,
-            "조선 외교": 3,
-            "왕권파": 4,
-            "문화·종교 역량": 0
-          },
-          "excluded": [],
-          "total": 10,
-          "source_field_id": 141,
-          "automatic_modifier_ids": [],
-          "applied_modifier_ids": [],
-          "applied_capacity_field_ids": [
-            141
+            104,
+            115,
+            122,
+            126
           ]
         }
       },
       "completion_bonuses": {},
       "automatic_faction_transfer": false,
-      "opponent_bonus": {
-        "parts": {
-          "청나라 외교": 8,
-          "청나라 행정": 65,
-          "청나라교섭 역량": 0
-        },
-        "excluded": [],
-        "total": 73,
-        "source_field_id": null,
-        "automatic_modifier_ids": [],
-        "applied_modifier_ids": [],
-        "applied_capacity_field_ids": []
-      },
       "relative_rule": {
         "version": "integrated-v2",
         "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
@@ -15106,7 +14333,51 @@
           "외국중앙성장률.json"
         ]
       },
-      "disclosure_hash": "4745e659cbc6ae965b2b2f61dd4f4196b348bbf2335f3fa1b4d1401a41444223"
+      "disclosure_hash": "7b13857363658afb7da58d69de1a707c965425bbaab1462f005d61b7f8597936",
+      "numbered_policy": {
+        "version": 1,
+        "nonopposed_dc": {
+          "매우쉬움": 13,
+          "쉬움": 15,
+          "보통": 17,
+          "다소어려움": 18,
+          "어려움": 19,
+          "매우어려움": 20,
+          "극한": 21
+        },
+        "selection": "1번 비대항, 2·3번은 1번과 대항",
+        "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+        "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+        "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
+      },
+      "baseline_bonus": {
+        "parts": {
+          "조선 기술": 2,
+          "조선 외교": 3,
+          "왕권파": 4,
+          "군수·공병 역량": -1
+        },
+        "excluded": [],
+        "total": 8,
+        "source_field_id": 122,
+        "automatic_modifier_ids": [
+          "1836q1-chungcheong-records:project:completion:component"
+        ],
+        "applied_modifier_ids": [
+          "1836q1-chungcheong-records:project:completion:component"
+        ],
+        "applied_capacity_field_ids": [
+          122
+        ]
+      },
+      "player_amendment": {
+        "player_text": "교통·물류 외교총괄 청나라교섭으로 보정. 판정해줘",
+        "reason": "사용자가 역할극 합의 후 비대항 집행안 전환을 요청하고 공개안의 보정·판정을 지시했다. 청측의 접수 거부는 해소되었고 운송·인수 절차만 판정한다.",
+        "original_disclosure_hash": "4745e659cbc6ae965b2b2f61dd4f4196b348bbf2335f3fa1b4d1401a41444223",
+        "agreed_terms": "제물포 지정 인계처까지 조선이 기존 재료·인편으로 운송하고 청측은 봉인·목록을 대조해 인수증을 발급한다. 그 이후 전달·보관은 청측 책임. 추가 대조 완료는 미확정.",
+        "reward_exception": "기공개 역할극 전환안대로 추가 성장·태도 보상 없음",
+        "roleplay_adjustment": 0
+      }
     }
   },
   "schedule": [
@@ -16312,7 +15583,14 @@
       "reason": "기존 약재 출고가 가능해져 보건 운영 기반이 개선된다."
     }
   ],
-  "selected_opportunities": [],
+  "selected_opportunities": [
+    {
+      "event_id": "q32-slot-4-event",
+      "quarter": 32,
+      "stage": "immediate",
+      "targets": []
+    }
+  ],
   "draws": {
     "1836q1-chungcheong-records:project:completion": {
       "sides": 20,
@@ -16501,6 +15779,10 @@
     "q27-프랑스-friendship-commerce-discussion:project:relative-completion": {
       "sides": 9007199254740992,
       "value": 2922456912416726
+    },
+    "q32-slot-4-event:relative": {
+      "sides": 9007199254740992,
+      "value": 7799901042632933
     }
   },
   "transactions": [
@@ -16608,6 +15890,16 @@
       "id": "activate-foreign-decennial-growth",
       "quarter": 32,
       "revision": 1061
+    },
+    {
+      "id": "amend-agreed-execution:q32-slot-4-event",
+      "quarter": 32,
+      "revision": 1062
+    },
+    {
+      "id": "resolve:q32-slot-4-event",
+      "quarter": 32,
+      "revision": 1063
     }
   ],
   "settlements": [
@@ -27260,6 +26552,118 @@
         "z": -4.010842094720013,
         "grade": "실패"
       }
+    },
+    {
+      "id": "q32-slot-4-event",
+      "kind": "event",
+      "quarter": 32,
+      "reporter_id": "person-18-engineer-chief-22",
+      "title": "중앙 2 · 청과 합의한 추가 문서 전달·인계 시행",
+      "speech": "합의한 인계처까지 문서를 운송하고 청측 인수증을 받았습니다. 이후 전달·보관은 청측이 맡습니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "대성공",
+      "player_die": 7799901042632933,
+      "player_bonus": 15,
+      "player_final": 7.329341972052044,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 7.329341972052044,
+      "bonuses": {
+        "parts": {
+          "조선 기술": 2,
+          "조선 외교": 3,
+          "왕권파": 4,
+          "군수·공병 역량": -1,
+          "교통·물류 역량": 4,
+          "외교총괄 역량": 2,
+          "청나라교섭 역량": 1
+        },
+        "excluded": [],
+        "total": 15,
+        "source_field_id": 122,
+        "automatic_modifier_ids": [
+          "1836q1-chungcheong-records:project:completion:component"
+        ],
+        "applied_modifier_ids": [
+          "1836q1-chungcheong-records:project:completion:component"
+        ],
+        "applied_capacity_field_ids": [
+          104,
+          115,
+          122,
+          126
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-5.12273799705438910331226221482305028944",
+      "cash_after": "-5.12273799705438910331226221482305028944",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "301.5930630250386219703931118759544275763",
+          "after": "302.7994352771387764582746843234582452866"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 2.4018888508732834,
+        "distribution_kind": "nonopposed",
+        "ours": {
+          "base": 195.27376951616301,
+          "national_scores": {
+            "기술": 182.04792054842682,
+            "외교": 209.4604813182036
+          },
+          "expert": 6.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.502923742765119,
+          "development_log2": 0.07672374276511862,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "기술",
+              "외교"
+            ],
+            "initial_scores": {
+              "기술": 165.0,
+              "외교": 160.0
+            },
+            "initial_national_scores": {
+              "기술": 165.0,
+              "외교": 160.0
+            },
+            "national_bonus": 4,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": null,
+        "requirement": -0.4054651081081644,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0,
+          "실패": 0.08302877552768018,
+          "성공": 0.39999999999999997,
+          "대성공": 0.39999999999999997,
+          "초성공": 0.11697122447231989
+        },
+        "draw": 7799901042632933,
+        "sides": 9007199254740992,
+        "z": 7.329341972052044,
+        "grade": "대성공"
+      }
     }
   ],
   "quarter_opening": {
@@ -31194,7 +30598,38 @@
     }
   },
   "held_events": [],
-  "capacity_requests": [],
+  "capacity_requests": [
+    {
+      "id": "q32-slot-4-event-agreed-capacity-115",
+      "policy_id": "q32-slot-4-event-agreed-execution-1",
+      "country": "조선",
+      "field_id": 115,
+      "player_text": "교통·물류 외교총괄 청나라교섭으로 보정. 판정해줘",
+      "quarter": 32,
+      "event_id": "q32-slot-4-event",
+      "choice": 1
+    },
+    {
+      "id": "q32-slot-4-event-agreed-capacity-104",
+      "policy_id": "q32-slot-4-event-agreed-execution-1",
+      "country": "조선",
+      "field_id": 104,
+      "player_text": "교통·물류 외교총괄 청나라교섭으로 보정. 판정해줘",
+      "quarter": 32,
+      "event_id": "q32-slot-4-event",
+      "choice": 1
+    },
+    {
+      "id": "q32-slot-4-event-agreed-capacity-126",
+      "policy_id": "q32-slot-4-event-agreed-execution-1",
+      "country": "조선",
+      "field_id": 126,
+      "player_text": "교통·물류 외교총괄 청나라교섭으로 보정. 판정해줘",
+      "quarter": 32,
+      "event_id": "q32-slot-4-event",
+      "choice": 1
+    }
+  ],
   "opportunity_counts": {
     "joseon-node-01|민심": {
       "offered": 13,
@@ -32841,7 +32276,7 @@
       "report_through_quarter": 32
     }
   ],
-  "report_phase": "turn_start",
+  "report_phase": "judgment",
   "completion_capacity_snapshot_version": 1,
   "preparatory_actions": [
     {
@@ -42487,6 +41922,1515 @@
         },
         "disclosure_hash": "4cdea0ea39a3a3dd1356d54b1d1c124564cc02ccb439fb86f76f747b0a984bf4"
       }
+    },
+    {
+      "event_id": "q32-slot-4-event",
+      "quarter": 32,
+      "player_text": "교통·물류 외교총괄 청나라교섭으로 보정. 판정해줘",
+      "reason": "사용자가 역할극 합의 후 비대항 집행안 전환을 요청하고 공개안의 보정·판정을 지시했다. 청측의 접수 거부는 해소되었고 운송·인수 절차만 판정한다.",
+      "previous": {
+        "id": "q32-slot-4-event",
+        "slot_id": "q32-slot-4",
+        "title": "중앙 2 · 청과의 추가 문서 교류 책임 분담",
+        "difficulty": "보통",
+        "type_reason": "고정 상황의 상대가 국외 연락 전달·약재 출고·추가 교류 접수를 실제로 막고 있어 실제대항이다.",
+        "result_speech": {
+          "초실패": "조치가 크게 어긋나 원인과 책임을 살펴야 합니다.",
+          "대실패": "의도한 방식으로 시행하지 못해 바로잡을 부분이 많습니다.",
+          "실패": "정한 조치를 충분히 잇지 못해 보완이 필요합니다.",
+          "성공": "정한 범위의 조치를 시행하였습니다.",
+          "대성공": "맡은 조치가 안정적으로 작동하고 있습니다.",
+          "초성공": "조치가 충실히 이어져 실제로 쓸 수 있는 기반이 넓어졌습니다."
+        },
+        "choices": [
+          {
+            "number": 1,
+            "proposer_id": "person-23-japan-minister-27",
+            "policy_id": "q32-slot-4-event-1",
+            "title": "일본 측 연락 협조를 얻어 일방 부담을 거절한다",
+            "speech": "전하, 일본 측의 기존 연락에서 문서를 맡기는 책임을 어떻게 나누는지 실제 확인 답변을 제공하겠습니다. 그 협조를 근거로 조선이 모든 부담을 맡아야 한다는 조건은 거절하고 접수를 요구하는 길이 있습니다. 일본이 청의 결정을 대신한다는 뜻은 아니며, 세 나라 사이에 새 의무를 만들자는 제안도 아닙니다.",
+            "expected_effect": "강경 대응의 기존 태도 규칙을 적용하며 비용·주권·추가 협약을 자동 양보하지 않는다.",
+            "response": {
+              "action": "일본 대표가 기존 양국 연락에서 문서 전달 책임을 나누는 실제 제3자 설명·연락 협조를 제공하고 조선은 그 근거로 청에 일방 부담 조건을 거절한다.",
+              "burden": "확인된 사실과 기존 권한·약정 범위에서 상대·당사자의 실제 확인과 협의를 얻어야 한다.",
+              "observable_result": "일본 측과의 실제 연락 협조를 통해 일방 조건을 수용하지 않고 추가 대조 접수를 요구한다."
+            },
+            "mode": "immediate",
+            "cash_cost": "0.00",
+            "reward_kind": "무료즉시",
+            "extra_burden": "1",
+            "burden_reason": "기존 담당자·인편·증빙·계약·물량 안에서 처리하며 새 현금·시설·보증·운송료를 지급하지 않는다.",
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "외교",
+                "민심"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": [],
+              "policy_id": "q32-slot-4-event-1"
+            },
+            "effect_review": {
+              "primary": "dedicated",
+              "direct_result": "강경 대응의 기존 태도 규칙을 적용하며 비용·주권·추가 협약을 자동 양보하지 않는다.",
+              "reason": "전담 분야의 실제 조치로 고정 상황의 장애를 처리한다.",
+              "nonduplication": "주효과 한 종류만 적용하며 현금·성장·인구·태도 보상을 중복하지 않는다.",
+              "dedicated_basis": "외국 실제대항의 강경·협상·회피 전용 태도 규칙을 사용한다. 추첨 태도 주효과를 중복 지급하지 않고 새 조약·관계 변경·성장 보상은 없다.",
+              "version": 1
+            },
+            "growth_targets": [],
+            "effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "execution_by_grade": {
+              "초실패": "choice",
+              "대실패": "choice",
+              "실패": "choice",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "component_spec": {
+              "field_id": 127,
+              "success_name": "일본 측 연락 협조를 얻어 일방 부담을 거절한다의 숙련",
+              "failure_name": "일본 측 연락 협조를 얻어 일방 부담을 거절한다의 혼선"
+            },
+            "foreign_action": "강경",
+            "requirement": {
+              "difficulty": "다소어려움",
+              "reason": "일본 측의 실제 제3자 연락 협조를 얻고 청의 일방 부담 조건 수정을 요구해야 한다."
+            },
+            "difficulty_review": {
+              "requirement": {
+                "difficulty": "다소어려움",
+                "reason": "일본 측의 실제 제3자 연락 협조를 얻고 청의 일방 부담 조건 수정을 요구해야 한다."
+              },
+              "actual_obstacle": "청 담당자는 조선이 전달 경비·운송·인수 책임을 모두 맡지 않으면 이번 추가 문서 대조의 접수를 하지 않겠다고 한다.",
+              "required_change": "일본 측과의 실제 연락 협조를 통해 일방 조건을 수용하지 않고 추가 대조 접수를 요구한다.",
+              "adjacent_comparison": "보통의 확인·협의보다 별개 채권·물량 또는 제3자 외교 협조를 실제로 결합해야 한다. 큰 권한·제도 전환인 어려움까지 요구하지 않는다.",
+              "self_strength_excluded": true,
+              "situation_hash": "3fbdd84ee0a24251ba067a8a6791521d0c9d52f9a728c62866aac8abc1b2c653",
+              "action_text": "일본 대표가 기존 양국 연락에서 문서 전달 책임을 나누는 실제 제3자 설명·연락 협조를 제공하고 조선은 그 근거로 청에 일방 부담 조건을 거절한다."
+            },
+            "cost_profile": "무료운영",
+            "total_terms_version": 1,
+            "foreign_attitude_version": 2,
+            "effect_selection_version": 1,
+            "economy_multiplier": "1.00",
+            "base_cash_cost": "0",
+            "task_reward": {
+              "version": 3,
+              "difficulty": "다소어려움",
+              "multiplier": "1"
+            },
+            "workload_reference": {
+              "version": "era-workload-v1",
+              "quarter": 32,
+              "node_id": null,
+              "fields": {
+                "외교": {
+                  "initial": "160",
+                  "trend_field": "외교",
+                  "growth_multiplier": "5.657142857142857142857142857142857142855",
+                  "value": "183.7924869331392964558065482109147754230"
+                },
+                "민심": {
+                  "initial": "360",
+                  "trend_field": "민심",
+                  "growth_multiplier": "4.278301886792452830188679245283018867924",
+                  "value": "404.3935451559237321308670704709142621931"
+                }
+              },
+              "base": "272.6251920933133218372769963086636851540"
+            },
+            "disclosure": {
+              "participant_count": 1,
+              "rows": [
+                {
+                  "grade": "초실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "대실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "성공",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "대성공",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "초성공",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                }
+              ],
+              "burden_reason": "기존 담당자·인편·증빙·계약·물량 안에서 처리하며 새 현금·시설·보증·운송료를 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "targets": [],
+              "attitude": "청나라 태도: 성공·실패 등급별 −1/−2/−3"
+            },
+            "requirement_value": 0.8472978603872037,
+            "relative_power": {
+              "base": 293.3802520540765,
+              "national_scores": {
+                "외교": 209.4604813182036,
+                "민심": 410.9222501239101
+              },
+              "expert": 1.0,
+              "political": 1.0,
+              "royal": 0.0,
+              "budget": 0.0,
+              "advantage": -0.9653471174842914,
+              "development_log2": 0.10585288251570857,
+              "initial_anchor": {
+                "quarter": 0,
+                "country": "조선",
+                "node_id": null,
+                "fields": [
+                  "외교",
+                  "민심"
+                ],
+                "initial_scores": {
+                  "외교": 160.0,
+                  "민심": 360.0
+                },
+                "initial_national_scores": {
+                  "외교": 160.0,
+                  "민심": 360.0
+                },
+                "national_bonus": 6,
+                "log2_relative": 0.0
+              }
+            },
+            "relative_forecast": {
+              "version": "integrated-v2",
+              "advantage": -24.384029263030286,
+              "distribution_kind": "opposed",
+              "ours": {
+                "base": 293.3802520540765,
+                "national_scores": {
+                  "외교": 209.4604813182036,
+                  "민심": 410.9222501239101
+                },
+                "expert": 1.0,
+                "political": 1.0,
+                "royal": 0.0,
+                "budget": 0.0,
+                "advantage": -0.9653471174842914,
+                "development_log2": 0.10585288251570857,
+                "initial_anchor": {
+                  "quarter": 0,
+                  "country": "조선",
+                  "node_id": null,
+                  "fields": [
+                    "외교",
+                    "민심"
+                  ],
+                  "initial_scores": {
+                    "외교": 160.0,
+                    "민심": 360.0
+                  },
+                  "initial_national_scores": {
+                    "외교": 160.0,
+                    "민심": 360.0
+                  },
+                  "national_bonus": 6,
+                  "log2_relative": 0.0
+                }
+              },
+              "opponent": {
+                "base": 2142.461173315335,
+                "national_scores": {
+                  "외교": 716.5955428588657,
+                  "행정": 6405.482039214631
+                },
+                "expert": 0.0,
+                "political": 0,
+                "royal": 0.0,
+                "budget": 0.0,
+                "advantage": 34.002057249420616,
+                "development_log2": -0.09534275057938713,
+                "initial_anchor": {
+                  "quarter": 0,
+                  "country": "청나라",
+                  "node_id": null,
+                  "fields": [
+                    "외교",
+                    "행정"
+                  ],
+                  "initial_scores": {
+                    "외교": 650.0,
+                    "행정": 6290.0
+                  },
+                  "initial_national_scores": {
+                    "외교": 650.0,
+                    "행정": 6290.0
+                  },
+                  "national_bonus": 70,
+                  "log2_relative": 3.0169409005227474
+                }
+              },
+              "requirement": 0.35,
+              "probabilities": {
+                "초실패": 0.7199999997942973,
+                "대실패": 0.22000000010285137,
+                "실패": 0.06000000007713846,
+                "성공": 2.5712876272621088e-11,
+                "대성공": 0,
+                "초성공": 0
+              }
+            }
+          },
+          {
+            "number": 2,
+            "proposer_id": "person-18-engineer-chief-22",
+            "policy_id": "q32-slot-4-event-2",
+            "title": "기존 인편의 포장·인계 책임을 나누어 협상한다",
+            "speech": "전하, 꾸러미를 누가 싸고 어느 인편에 넘기며 어디서 받았다고 확인할지를 나누겠습니다. 기존 포장과 봉인 상태를 살피고 구간마다 인수 책임을 정하면, 양쪽이 쓰던 인편으로 각자 맡은 부분을 처리할 수 있습니다. 새 호위나 운송비를 청하지 않고 이 분담으로 청과 협상하겠습니다.",
+            "expected_effect": "협상의 기존 태도 증감 규칙을 적용하며 추가 성장 보상은 지급하지 않는다.",
+            "response": {
+              "action": "군수·공병 담당자가 기존 공문 꾸러미의 포장·봉인·인수 확인과 구간별 인계를 설계하고 각자 기존 인편에 맡는 방식으로 청과 책임 분담을 협상한다.",
+              "burden": "확인된 사실과 기존 권한·약정 범위에서 상대·당사자의 실제 확인과 협의를 얻어야 한다.",
+              "observable_result": "실물 문서가 손상·분실되는 구간과 인수 책임을 나누어 새 지출 없이 일방 부담 요구를 조정한다."
+            },
+            "mode": "immediate",
+            "cash_cost": "0.00",
+            "reward_kind": "무료즉시",
+            "extra_burden": "1",
+            "burden_reason": "기존 담당자·인편·증빙·계약·물량 안에서 처리하며 새 현금·시설·보증·운송료를 지급하지 않는다.",
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "기술",
+                "외교"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": [],
+              "policy_id": "q32-slot-4-event-2"
+            },
+            "effect_review": {
+              "primary": "dedicated",
+              "direct_result": "협상의 기존 태도 증감 규칙을 적용하며 추가 성장 보상은 지급하지 않는다.",
+              "reason": "전담 분야의 실제 조치로 고정 상황의 장애를 처리한다.",
+              "nonduplication": "주효과 한 종류만 적용하며 현금·성장·인구·태도 보상을 중복하지 않는다.",
+              "dedicated_basis": "외국 실제대항의 강경·협상·회피 전용 태도 규칙을 사용한다. 추첨 태도 주효과를 중복 지급하지 않고 새 조약·관계 변경·성장 보상은 없다.",
+              "version": 1
+            },
+            "growth_targets": [],
+            "effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "execution_by_grade": {
+              "초실패": "choice",
+              "대실패": "choice",
+              "실패": "choice",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "component_spec": {
+              "field_id": 122,
+              "success_name": "기존 인편의 포장·인계 책임을 나누어 협상한다의 숙련",
+              "failure_name": "기존 인편의 포장·인계 책임을 나누어 협상한다의 혼선"
+            },
+            "foreign_action": "협상",
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "기존 문서의 보호 포장·봉인·인수 확인과 운송 구간의 책임을 양측이 합의해야 한다."
+            },
+            "difficulty_review": {
+              "requirement": {
+                "difficulty": "보통",
+                "reason": "기존 문서의 보호 포장·봉인·인수 확인과 운송 구간의 책임을 양측이 합의해야 한다."
+              },
+              "actual_obstacle": "청 담당자는 조선이 전달 경비·운송·인수 책임을 모두 맡지 않으면 이번 추가 문서 대조의 접수를 하지 않겠다고 한다.",
+              "required_change": "실물 문서가 손상·분실되는 구간과 인수 책임을 나누어 새 지출 없이 일방 부담 요구를 조정한다.",
+              "adjacent_comparison": "쉬움의 제한된 한 조직 절차보다 여러 당사자의 책임·확인을 연결해야 한다. 새 제도·복잡한 의존관계를 결합하는 다소어려움은 아니다.",
+              "self_strength_excluded": true,
+              "situation_hash": "3fbdd84ee0a24251ba067a8a6791521d0c9d52f9a728c62866aac8abc1b2c653",
+              "action_text": "군수·공병 담당자가 기존 공문 꾸러미의 포장·봉인·인수 확인과 구간별 인계를 설계하고 각자 기존 인편에 맡는 방식으로 청과 책임 분담을 협상한다."
+            },
+            "cost_profile": "무료운영",
+            "total_terms_version": 1,
+            "foreign_attitude_version": 2,
+            "effect_selection_version": 1,
+            "economy_multiplier": "1.00",
+            "base_cash_cost": "0",
+            "task_reward": {
+              "version": 3,
+              "difficulty": "보통",
+              "multiplier": "1"
+            },
+            "workload_reference": {
+              "version": "era-workload-v1",
+              "quarter": 32,
+              "node_id": null,
+              "fields": {
+                "기술": {
+                  "initial": "165",
+                  "trend_field": "기술",
+                  "growth_multiplier": "4.634979480164158686730506155950752393981",
+                  "value": "186.5381947400126837400554638514681779417"
+                },
+                "외교": {
+                  "initial": "160",
+                  "trend_field": "외교",
+                  "growth_multiplier": "5.657142857142857142857142857142857142855",
+                  "value": "183.7924869331392964558065482109147754230"
+                }
+              },
+              "base": "185.1602514560972792425181815532413258841"
+            },
+            "disclosure": {
+              "participant_count": 1,
+              "rows": [
+                {
+                  "grade": "초실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "대실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "성공",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "대성공",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "초성공",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                }
+              ],
+              "burden_reason": "기존 담당자·인편·증빙·계약·물량 안에서 처리하며 새 현금·시설·보증·운송료를 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "targets": [],
+              "attitude": "청나라 태도: 성공계열 +1/+2/+3 · 실패계열 −1/−2/−3"
+            },
+            "requirement_value": 0.4054651081081644,
+            "relative_power": {
+              "base": 195.27376951616301,
+              "national_scores": {
+                "기술": 182.04792054842682,
+                "외교": 209.4604813182036
+              },
+              "expert": -1.0,
+              "political": 4.0,
+              "royal": 0.0,
+              "budget": 0.0,
+              "advantage": -1.581276257234881,
+              "development_log2": 0.07672374276511862,
+              "initial_anchor": {
+                "quarter": 0,
+                "country": "조선",
+                "node_id": null,
+                "fields": [
+                  "기술",
+                  "외교"
+                ],
+                "initial_scores": {
+                  "기술": 165.0,
+                  "외교": 160.0
+                },
+                "initial_national_scores": {
+                  "기술": 165.0,
+                  "외교": 160.0
+                },
+                "national_bonus": 4,
+                "log2_relative": 0.0
+              }
+            },
+            "relative_forecast": {
+              "version": "integrated-v2",
+              "advantage": -24.558212758468745,
+              "distribution_kind": "opposed",
+              "ours": {
+                "base": 195.27376951616301,
+                "national_scores": {
+                  "기술": 182.04792054842682,
+                  "외교": 209.4604813182036
+                },
+                "expert": -1.0,
+                "political": 4.0,
+                "royal": 0.0,
+                "budget": 0.0,
+                "advantage": -1.581276257234881,
+                "development_log2": 0.07672374276511862,
+                "initial_anchor": {
+                  "quarter": 0,
+                  "country": "조선",
+                  "node_id": null,
+                  "fields": [
+                    "기술",
+                    "외교"
+                  ],
+                  "initial_scores": {
+                    "기술": 165.0,
+                    "외교": 160.0
+                  },
+                  "initial_national_scores": {
+                    "기술": 165.0,
+                    "외교": 160.0
+                  },
+                  "national_bonus": 4,
+                  "log2_relative": 0.0
+                }
+              },
+              "opponent": {
+                "base": 2142.461173315335,
+                "national_scores": {
+                  "외교": 716.5955428588657,
+                  "행정": 6405.482039214631
+                },
+                "expert": 0.0,
+                "political": 0,
+                "royal": 0.0,
+                "budget": 0.0,
+                "advantage": 34.002057249420616,
+                "development_log2": -0.09534275057938713,
+                "initial_anchor": {
+                  "quarter": 0,
+                  "country": "청나라",
+                  "node_id": null,
+                  "fields": [
+                    "외교",
+                    "행정"
+                  ],
+                  "initial_scores": {
+                    "외교": 650.0,
+                    "행정": 6290.0
+                  },
+                  "initial_national_scores": {
+                    "외교": 650.0,
+                    "행정": 6290.0
+                  },
+                  "national_bonus": 70,
+                  "log2_relative": 3.0169409005227474
+                }
+              },
+              "requirement": 0,
+              "probabilities": {
+                "초실패": 0.7199999998271801,
+                "대실패": 0.22000000008640996,
+                "실패": 0.060000000064807435,
+                "성공": 2.160249756855137e-11,
+                "대성공": 0,
+                "초성공": 0
+              }
+            }
+          },
+          {
+            "number": 3,
+            "proposer_id": "person-41-princess-lee-myeongseo-42",
+            "policy_id": "q32-slot-4-event-3",
+            "title": "추가 대조는 미루고 기존 예우 연락을 유지한다",
+            "speech": "전하, 추가 문서를 지금 대조하지 않는다고 기존 인사와 친선까지 끊는 것은 아닙니다. 이번 조건은 받지 않아 대조를 미룬다고 전하되, 이미 정한 예우 연락은 이어가겠습니다. 상대가 이를 모든 교류의 거절로 받아들이지 않도록 미루는 일과 지키는 일을 분명히 나누겠습니다.",
+            "expected_effect": "회피의 기존 태도 규칙을 적용하며 미합의 추가 대조는 성립시키지 않는다.",
+            "response": {
+              "action": "문화 담당자가 이번 추가 실무 대조는 미루되 정해진 예우·친선 연락은 유지한다는 뜻을 양측이 받아들일 문안과 순서로 전한다.",
+              "burden": "확인된 사실과 기존 권한·약정 범위에서 상대·당사자의 실제 확인과 협의를 얻어야 한다.",
+              "observable_result": "새 경비·책임 조건의 수용을 피하면서 기존 인사·교류 전체를 거절했다는 오해를 줄인다."
+            },
+            "mode": "immediate",
+            "cash_cost": "0.00",
+            "reward_kind": "무료즉시",
+            "extra_burden": "1",
+            "burden_reason": "기존 담당자·인편·증빙·계약·물량 안에서 처리하며 새 현금·시설·보증·운송료를 지급하지 않는다.",
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "교육",
+                "외교"
+              ],
+              "attitude_countries": [],
+              "modifier_reviews": [],
+              "policy_id": "q32-slot-4-event-3"
+            },
+            "effect_review": {
+              "primary": "dedicated",
+              "direct_result": "회피의 기존 태도 규칙을 적용하며 미합의 추가 대조는 성립시키지 않는다.",
+              "reason": "전담 분야의 실제 조치로 고정 상황의 장애를 처리한다.",
+              "nonduplication": "주효과 한 종류만 적용하며 현금·성장·인구·태도 보상을 중복하지 않는다.",
+              "dedicated_basis": "외국 실제대항의 강경·협상·회피 전용 태도 규칙을 사용한다. 추첨 태도 주효과를 중복 지급하지 않고 새 조약·관계 변경·성장 보상은 없다.",
+              "version": 1
+            },
+            "growth_targets": [],
+            "effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "execution_by_grade": {
+              "초실패": "choice",
+              "대실패": "choice",
+              "실패": "choice",
+              "성공": "choice",
+              "대성공": "choice",
+              "초성공": "choice"
+            },
+            "component_spec": {
+              "field_id": 141,
+              "success_name": "추가 대조는 미루고 기존 예우 연락을 유지한다의 숙련",
+              "failure_name": "추가 대조는 미루고 기존 예우 연락을 유지한다의 혼선"
+            },
+            "foreign_action": "회피",
+            "requirement": {
+              "difficulty": "쉬움",
+              "reason": "새 교류 조건을 수용하지 않고 기존에 정한 예우 연락만 유지한다는 범위를 명확히 전달한다."
+            },
+            "difficulty_review": {
+              "requirement": {
+                "difficulty": "쉬움",
+                "reason": "새 교류 조건을 수용하지 않고 기존에 정한 예우 연락만 유지한다는 범위를 명확히 전달한다."
+              },
+              "actual_obstacle": "청 담당자는 조선이 전달 경비·운송·인수 책임을 모두 맡지 않으면 이번 추가 문서 대조의 접수를 하지 않겠다고 한다.",
+              "required_change": "새 경비·책임 조건의 수용을 피하면서 기존 인사·교류 전체를 거절했다는 오해를 줄인다.",
+              "adjacent_comparison": "매우쉬움의 단순한 내부 정리보다 외국에 추가 교류와 기존 예우의 범위를 구분해 전해야 한다. 새 분담 합의를 얻어야 하는 보통은 아니다.",
+              "self_strength_excluded": true,
+              "situation_hash": "3fbdd84ee0a24251ba067a8a6791521d0c9d52f9a728c62866aac8abc1b2c653",
+              "action_text": "문화 담당자가 이번 추가 실무 대조는 미루되 정해진 예우·친선 연락은 유지한다는 뜻을 양측이 받아들일 문안과 순서로 전한다."
+            },
+            "cost_profile": "무료운영",
+            "total_terms_version": 1,
+            "foreign_attitude_version": 2,
+            "effect_selection_version": 1,
+            "economy_multiplier": "1.00",
+            "base_cash_cost": "0",
+            "task_reward": {
+              "version": 3,
+              "difficulty": "쉬움",
+              "multiplier": "1"
+            },
+            "workload_reference": {
+              "version": "era-workload-v1",
+              "quarter": 32,
+              "node_id": null,
+              "fields": {
+                "교육": {
+                  "initial": "185",
+                  "trend_field": "교육",
+                  "growth_multiplier": "5.539545454545454545454545454545454545455",
+                  "value": "212.1532351823650533349316133286010465779"
+                },
+                "외교": {
+                  "initial": "160",
+                  "trend_field": "외교",
+                  "growth_multiplier": "5.657142857142857142857142857142857142855",
+                  "value": "183.7924869331392964558065482109147754230"
+                }
+              },
+              "base": "197.4643529984033779779039763090445861815"
+            },
+            "disclosure": {
+              "participant_count": 1,
+              "rows": [
+                {
+                  "grade": "초실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "대실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "실패",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "성공",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "대성공",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                },
+                {
+                  "grade": "초성공",
+                  "growth": [],
+                  "direct": [],
+                  "start_direct": [],
+                  "execution": "choice",
+                  "cash": "0.00",
+                  "duration": 0
+                }
+              ],
+              "burden_reason": "기존 담당자·인편·증빙·계약·물량 안에서 처리하며 새 현금·시설·보증·운송료를 지급하지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+              "targets": [],
+              "attitude": "청나라 태도: 변화 없음"
+            },
+            "requirement_value": -0.4054651081081644,
+            "relative_power": {
+              "base": 205.6658532250352,
+              "national_scores": {
+                "교육": 201.9399693755296,
+                "외교": 209.4604813182036
+              },
+              "expert": 0.0,
+              "political": 4.0,
+              "royal": 0.0,
+              "budget": 0.0,
+              "advantage": -1.158689953531194,
+              "development_log2": 0.05871004646880573,
+              "initial_anchor": {
+                "quarter": 0,
+                "country": "조선",
+                "node_id": null,
+                "fields": [
+                  "교육",
+                  "외교"
+                ],
+                "initial_scores": {
+                  "교육": 185.0,
+                  "외교": 160.0
+                },
+                "initial_national_scores": {
+                  "교육": 185.0,
+                  "외교": 160.0
+                },
+                "national_bonus": 4,
+                "log2_relative": 0.0
+              }
+            },
+            "relative_forecast": {
+              "version": "integrated-v2",
+              "advantage": -24.009797208351717,
+              "distribution_kind": "opposed",
+              "ours": {
+                "base": 205.6658532250352,
+                "national_scores": {
+                  "교육": 201.9399693755296,
+                  "외교": 209.4604813182036
+                },
+                "expert": 0.0,
+                "political": 4.0,
+                "royal": 0.0,
+                "budget": 0.0,
+                "advantage": -1.158689953531194,
+                "development_log2": 0.05871004646880573,
+                "initial_anchor": {
+                  "quarter": 0,
+                  "country": "조선",
+                  "node_id": null,
+                  "fields": [
+                    "교육",
+                    "외교"
+                  ],
+                  "initial_scores": {
+                    "교육": 185.0,
+                    "외교": 160.0
+                  },
+                  "initial_national_scores": {
+                    "교육": 185.0,
+                    "외교": 160.0
+                  },
+                  "national_bonus": 4,
+                  "log2_relative": 0.0
+                }
+              },
+              "opponent": {
+                "base": 2142.461173315335,
+                "national_scores": {
+                  "외교": 716.5955428588657,
+                  "행정": 6405.482039214631
+                },
+                "expert": 0.0,
+                "political": 0,
+                "royal": 0.0,
+                "budget": 0.0,
+                "advantage": 34.002057249420616,
+                "development_log2": -0.09534275057938713,
+                "initial_anchor": {
+                  "quarter": 0,
+                  "country": "청나라",
+                  "node_id": null,
+                  "fields": [
+                    "외교",
+                    "행정"
+                  ],
+                  "initial_scores": {
+                    "외교": 650.0,
+                    "행정": 6290.0
+                  },
+                  "initial_national_scores": {
+                    "외교": 650.0,
+                    "행정": 6290.0
+                  },
+                  "national_bonus": 70,
+                  "log2_relative": 3.0169409005227474
+                }
+              },
+              "requirement": -0.35,
+              "probabilities": {
+                "초실패": 0.7199999997009331,
+                "대실패": 0.22000000014953347,
+                "실패": 0.06000000011215012,
+                "성공": 3.738331866287581e-11,
+                "대성공": 0,
+                "초성공": 0
+              }
+            }
+          }
+        ],
+        "type": "actual_opposition",
+        "field_ids": [
+          127,
+          122,
+          141
+        ],
+        "reporter_id": "person-23-japan-minister-27",
+        "situation": {
+          "problem": "청과의 기존 공식 연락에서 이번에 추가로 대조할 실무 문서의 전달 방식이 문제가 됐습니다. 청 담당자는 조선이 경비와 운송·인수 책임을 모두 맡지 않으면 이번 추가 대조를 접수하지 않겠다고 합니다. 이는 기존 조약이나 정기 사절의 확정 의무가 아닌 새 추가 교류의 조건이며, 조선은 새 지출 없이 어떻게 대응할지 정해야 합니다.",
+          "context_basis": "조러 공식 문답 인력의 사적 전용과 다른 외국 당국의 신규 추가 문서 교류 책임 요구다. 조약의 기존 의무·정기 사절 규모를 바꾸거나 유료 운송·군사 호위·자동 단교를 만들지 않으며 세 안은 외국 실제대항의 강경·협상·회피 예외다.",
+          "fact_status": "현재의 가상 현안이며 범죄·치료 피해·미결 대금 액수·불확인 과거 약정은 확정하지 않는다. 기존 확정 제도와 실제 조약은 유지한다.",
+          "stakes": "일본 측의 실제 제3자 연락 협조를 통한 일방 부담 거절·기존 공문 인편의 포장·인계 분담 협상·추가 대조를 미루고 기존 예우 연락만 유지하는 회피로 대응한다.",
+          "stakeholders": [
+            {
+              "actor": "교류 문서 운송·인수 책임을 조선에 모두 맡기려는 청 교섭 담당자",
+              "interest": "자신이 관리하는 거처·채권·추가 교류의 책임을 지키기",
+              "demand": "자기 책임 해석·부담 조건에 따라 처리하기를 요구한다.",
+              "action": "청 담당자는 조선이 전달 경비·운송·인수 책임을 모두 맡지 않으면 이번 추가 문서 대조의 접수를 하지 않겠다고 한다."
+            },
+            {
+              "actor": "조선 담당자와 기존 공문 연락 인력",
+              "interest": "기존 약속을 지키면서 추가 교류의 부담을 한쪽에 몰지 않기",
+              "demand": "추가 교류 조건의 상호 책임을 정하기를 원한다.",
+              "action": "현재 쓰는 인편·문답과 기존 약조 범위를 확인한다."
+            }
+          ]
+        },
+        "situation_hash": "3fbdd84ee0a24251ba067a8a6791521d0c9d52f9a728c62866aac8abc1b2c653",
+        "speech": "청과의 기존 공식 연락에서 이번에 추가로 대조할 실무 문서의 전달 방식이 문제가 됐습니다. 청 담당자는 조선이 경비와 운송·인수 책임을 모두 맡지 않으면 이번 추가 대조를 접수하지 않겠다고 합니다. 이는 기존 조약이나 정기 사절의 확정 의무가 아닌 새 추가 교류의 조건이며, 조선은 새 지출 없이 어떻게 대응할지 정해야 합니다.",
+        "stakeholder_review": [
+          {
+            "actor": "교류 문서 운송·인수 책임을 조선에 모두 맡기려는 청 교섭 담당자",
+            "interest": "자신이 관리하는 거처·채권·추가 교류의 책임을 지키기",
+            "demand": "자기 책임 해석·부담 조건에 따라 처리하기를 요구한다.",
+            "action": "청 담당자는 조선이 전달 경비·운송·인수 책임을 모두 맡지 않으면 이번 추가 문서 대조의 접수를 하지 않겠다고 한다."
+          },
+          {
+            "actor": "조선 담당자와 기존 공문 연락 인력",
+            "interest": "기존 약속을 지키면서 추가 교류의 부담을 한쪽에 몰지 않기",
+            "demand": "추가 교류 조건의 상호 책임을 정하기를 원한다.",
+            "action": "현재 쓰는 인편·문답과 기존 약조 범위를 확인한다."
+          }
+        ],
+        "opponent": {
+          "name": "교류 문서 운송·인수 책임을 조선에 모두 맡기려는 청 교섭 담당자",
+          "action": "청 담당자는 조선이 전달 경비·운송·인수 책임을 모두 맡지 않으면 이번 추가 문서 대조의 접수를 하지 않겠다고 한다.",
+          "failure_effect": "청의 추가 대조 조건은 미합의로 남으며 이번 추가 문서 대조는 접수되지 않는다. 기존 조약·정기 연락은 철회하지 않는다.",
+          "faction": null,
+          "faction_basis_reason": "외국 상대는 국내 파벌에 연결하지 않는다.",
+          "basis": {
+            "country": "청나라",
+            "fields": [
+              "외교",
+              "행정"
+            ],
+            "attitude_countries": [],
+            "modifier_reviews": []
+          },
+          "capacity_field_ids": [
+            126
+          ],
+          "country": "청나라",
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "기존 거처·유치 물량·추가 문서 접수의 현재 관리 권한과 조건을 유지하는 집행이다."
+          },
+          "difficulty_review": {
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "기존 거처·유치 물량·추가 문서 접수의 현재 관리 권한과 조건을 유지하는 집행이다."
+            },
+            "actual_obstacle": "당사자와 다른 담당자가 기존 연락·인수·분담의 근거를 제시한다.",
+            "required_change": "현재 관리하는 전달·물량·접수 조건을 집행한다.",
+            "adjacent_comparison": "단순 발언인 쉬움보다 실제 전달·출고·접수 통제가 필요하나 새 인력이나 제도 동원인 다소어려움은 아니다.",
+            "self_strength_excluded": true,
+            "situation_hash": "3fbdd84ee0a24251ba067a8a6791521d0c9d52f9a728c62866aac8abc1b2c653",
+            "action_text": "청 담당자는 조선이 전달 경비·운송·인수 책임을 모두 맡지 않으면 이번 추가 문서 대조의 접수를 하지 않겠다고 한다."
+          },
+          "workload_reference": {
+            "version": "era-workload-v1",
+            "quarter": 32,
+            "node_id": null,
+            "fields": {
+              "외교": {
+                "initial": "160",
+                "trend_field": "외교",
+                "growth_multiplier": "5.657142857142857142857142857142857142855",
+                "value": "183.7924869331392964558065482109147754230"
+              },
+              "행정": {
+                "initial": "390",
+                "trend_field": "행정",
+                "growth_multiplier": "3.919246031746031746031746031746031746032",
+                "value": "435.0316046601795549383146361213443321652"
+              }
+            },
+            "base": "282.7641075437416104255976306183883562924"
+          },
+          "requirement_value": 0,
+          "relative_power": {
+            "base": 2142.461173315335,
+            "national_scores": {
+              "외교": 716.5955428588657,
+              "행정": 6405.482039214631
+            },
+            "expert": 0.0,
+            "political": 0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": 34.002057249420616,
+            "development_log2": -0.09534275057938713,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "청나라",
+              "node_id": null,
+              "fields": [
+                "외교",
+                "행정"
+              ],
+              "initial_scores": {
+                "외교": 650.0,
+                "행정": 6290.0
+              },
+              "initial_national_scores": {
+                "외교": 650.0,
+                "행정": 6290.0
+              },
+              "national_bonus": 70,
+              "log2_relative": 3.0169409005227474
+            }
+          }
+        },
+        "diplomacy_selection": {
+          "country": "청나라",
+          "candidate_id": "v2-friendly-actual_opposition-0",
+          "name": "교류 경비·책임 분담 이견",
+          "attitude": 65,
+          "band": "friendly",
+          "rule": {
+            "id": "v2-friendly-actual_opposition-0",
+            "name": "교류 경비·책임 분담 이견",
+            "bands": [
+              "friendly"
+            ],
+            "weight": 1,
+            "kind": "interest_conflict",
+            "requires": [],
+            "core_effects": [
+              "growth",
+              "cash",
+              "population_inflow",
+              "facility",
+              "diplomatic_attitude"
+            ],
+            "resolution_status": "confirmed",
+            "judgment_type": "actual_opposition",
+            "allowed_types": [
+              "actual_opposition"
+            ],
+            "choice_attitude_effects": {},
+            "state_effects": {},
+            "judgment_status": "confirmed",
+            "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+          },
+          "profile": {
+            "representative_id": "person-22-qing-minister-26",
+            "supporting_faction": "안동김씨파",
+            "appeared": true,
+            "contact": true,
+            "relation": "established",
+            "representative_present": true,
+            "legation_present": true,
+            "trade_active": true,
+            "treaties": [
+              {
+                "id": "joseon-qing-formal-friendship-commerce",
+                "name": "조청 수교·통상조약",
+                "type": "수교·통상",
+                "terms": "제1조 정기 친선 진헌과 답례 예우: 군신의 복종 의무·책봉 승인·출병·군량·전비 요구권과 내정·대외교섭 지휘권을 두지 않는다. 즉위는 조선이 정하고 사절로 통고하며 청의 축하 회답은 효력 요건이 아니다. 정기 사절은 연1회, 예물과 답례는 토산품 각1함으로 한정하며 기존 의전 운영 범위에서 처리한다. 접견은 기립 경례로 하고 황제 칭호에 의전상 존중을 표하되 신하의 배례를 요구하지 않는다. 어느 쪽도 예물·사절 규모를 일방적으로 늘리지 않으며 충돌하는 종전 관행은 적용하지 않는다. 기존 적법 접경교역과 계약을 유지하고 해상 통상은 조선 제물포와 청 광저우의 지정 통상구역에서 행한다. 제물포 구역은 기존 조영 조약의 합의 경계를 준용하고 광저우는 항구의 기존 통상·거류 구역을 사용하며 내륙 자유 통상은 허용하지 않는다. 상호 법과 재판권을 존중하고 영사의 통지·접견·변론 지원·재심 청구를 보장한다. 토지는 매각하지 않고 소유자 동의로 5년 등록 임대 후 갱신 심사하며 무허가 전대·구역 확대를 금한다. 일반 관세는 상품가액의5%로 상호 적용하고 일반 인상은60일 전에 통지한다. 일반 관세·부두료·창고료·일반 이용절차에 상호 최혜국대우를 적용하되 군사·포교·재판권·독점권은 확대하지 않는다. 아편·밀수는 금지하고 긴급 금지는 통지 예외로 한다. 소수 영사경비는 호위만 하며 독자 순찰·수색·체포를 금한다. 실제 조난은 개항장 밖에서도 현지 관아 즉시 통지 아래 구호·필수 수리만 허용하고 항해 불능 선박에 기한만으로 출항을 강요하지 않는다. 수도 공관은 별도 합의한다. 개정·종료는6개월 전 서면 통지와 협의로 처리하며 진행 중 재판·적법 계약은 보호한다. 비준문서 상호교환일에 발효하고 그 전에는 기존의 적법한 교역만 유지한다. 신규 시설·함선·병력·토지매각·즉시 현금 보상은 없다. / 추가 확정: 조약 발효 시 교역·양국 대표 주재·공관 설치를 자동 시행한다. 이 합의는 앞선 공관 별도 합의 문구보다 우선하며 군사·치외법권·별도 수익·현금 지출을 자동 생성하지 않는다.",
+                "end_quarter": null,
+                "status": "active",
+                "start_quarter": 28,
+                "source": "q23-qing-formal-treaty-ratification-event:project"
+              }
+            ],
+            "cooperations": [
+              {
+                "id": "q16-qing-courtesy-correspondence",
+                "name": "친선 사절 검토 예우 문서 교환",
+                "type": "official_courtesy_correspondence",
+                "terms": "1840년 1분기 기존 공식 공문 연락 경로에서 기존 담당자가 예우 문서와 친선 사절 검토 의제를 교환한다. 신규 조약·사절 여행·파견 일정·경비·군사 지원·자산 이전은 포함하지 않는다.",
+                "end_quarter": 16,
+                "status": "active",
+                "start_quarter": 16,
+                "source": "q16-slot-4-event"
+              }
+            ],
+            "disputes": null,
+            "crises": null,
+            "capabilities": {
+              "military_access": null,
+              "war_ready": null,
+              "advisors": null,
+              "technical_staff": null,
+              "education_exchange": null,
+              "investment": null,
+              "relief": null
+            },
+            "basis": "1836왕권외교추정.json·시작설정.json·정부인물.json의 승인 초기값만 사용. 미확정은 없음/가능으로 해석하지 않음.",
+            "unconfirmed": [
+              "공관·대표 실제 파견",
+              "교역 상세",
+              "협정·협력·분쟁·위기 목록",
+              "지원 능력"
+            ],
+            "cooperations_complete": false,
+            "treaties_complete": false
+          }
+        },
+        "effect_selection_version": 1,
+        "royal_outcome_rule": {
+          "version": 3,
+          "mode": "percent",
+          "success_by_grade": {
+            "성공": "0.2",
+            "대성공": "0.4",
+            "초성공": "0.6"
+          },
+          "failure_by_grade": {
+            "실패": "-0.2",
+            "대실패": "-0.4",
+            "초실패": "-0.6"
+          },
+          "scope": "직접 선택 최초 판정·장기 착수 포함·비대항 실패 포함·완료/자동처리 제외",
+          "score_use": "요청형 왕권보정 전용·신규 국정 입력/성장 보상 금지",
+          "growth": "기본 성장0·활성 성장 보정 종료·미정산 누적분 중단·현재 점수 유지",
+          "legacy": "기공개 사건은 저장 판정 기준과 기존 왕권 증감률 보존"
+        },
+        "choice_opportunity_version": 2,
+        "choice_opportunities": [
+          {
+            "number": 1,
+            "effect": "diplomatic_attitude",
+            "target": "청나라",
+            "field_id": 127,
+            "eligible_fields": [
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              119,
+              120,
+              121,
+              122,
+              124,
+              125,
+              126,
+              127,
+              130,
+              131,
+              132,
+              134,
+              136,
+              137,
+              138,
+              140,
+              141,
+              143
+            ],
+            "selection_method": "uniform",
+            "count_before": 2
+          },
+          {
+            "number": 2,
+            "effect": "diplomatic_attitude",
+            "target": "청나라",
+            "field_id": 122,
+            "eligible_fields": [
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              119,
+              120,
+              121,
+              122,
+              124,
+              125,
+              126,
+              130,
+              131,
+              132,
+              134,
+              136,
+              137,
+              138,
+              140,
+              141,
+              143
+            ],
+            "selection_method": "uniform",
+            "count_before": 2
+          },
+          {
+            "number": 3,
+            "effect": "diplomatic_attitude",
+            "target": "청나라",
+            "field_id": 141,
+            "eligible_fields": [
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              119,
+              120,
+              121,
+              124,
+              125,
+              126,
+              130,
+              131,
+              132,
+              134,
+              136,
+              137,
+              138,
+              140,
+              141,
+              143
+            ],
+            "selection_method": "uniform",
+            "count_before": 6
+          }
+        ],
+        "core_effect": "diplomatic_attitude",
+        "core_target": "청나라",
+        "person_field_version": 2,
+        "person_field_catalog_hash": "47dd6ece3c49de6986f6f8eee8c873d39485b0e9188d5b384e92bb3173c0ad8e",
+        "quarter": 32,
+        "status": "published",
+        "type_validation_version": 2,
+        "dialogue_validation_version": 1,
+        "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
+        "bonuses": {
+          "1": {
+            "parts": {
+              "조선 외교": 3,
+              "조선 민심": 5,
+              "안동김씨파": 1,
+              "일본교섭 역량": 1
+            },
+            "excluded": [],
+            "total": 10,
+            "source_field_id": 127,
+            "automatic_modifier_ids": [
+              "joseon1836-modifier-08"
+            ],
+            "applied_modifier_ids": [
+              "joseon1836-modifier-08"
+            ],
+            "applied_capacity_field_ids": [
+              127
+            ]
+          },
+          "2": {
+            "parts": {
+              "조선 기술": 2,
+              "조선 외교": 3,
+              "왕권파": 4,
+              "군수·공병 역량": -1
+            },
+            "excluded": [],
+            "total": 8,
+            "source_field_id": 122,
+            "automatic_modifier_ids": [
+              "1836q1-chungcheong-records:project:completion:component"
+            ],
+            "applied_modifier_ids": [
+              "1836q1-chungcheong-records:project:completion:component"
+            ],
+            "applied_capacity_field_ids": [
+              122
+            ]
+          },
+          "3": {
+            "parts": {
+              "조선 교육": 3,
+              "조선 외교": 3,
+              "왕권파": 4,
+              "문화·종교 역량": 0
+            },
+            "excluded": [],
+            "total": 10,
+            "source_field_id": 141,
+            "automatic_modifier_ids": [],
+            "applied_modifier_ids": [],
+            "applied_capacity_field_ids": [
+              141
+            ]
+          }
+        },
+        "completion_bonuses": {},
+        "automatic_faction_transfer": false,
+        "opponent_bonus": {
+          "parts": {
+            "청나라 외교": 8,
+            "청나라 행정": 65,
+            "청나라교섭 역량": 0
+          },
+          "excluded": [],
+          "total": 73,
+          "source_field_id": null,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "applied_capacity_field_ids": []
+        },
+        "relative_rule": {
+          "version": "integrated-v2",
+          "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+          "draw_sides": 9007199254740992,
+          "national_floor": 1,
+          "anchor_quarter": 0,
+          "national_reference": 7,
+          "support_reference": 3,
+          "support_knee": 5,
+          "coefficients": {
+            "initial_national": 0.5638,
+            "relative_development": 1.0,
+            "expert": 0.4406,
+            "support": 0.474,
+            "royal": 0.4345,
+            "budget": 0.553,
+            "nonopposed_intercept": 0.4935,
+            "opposed_contrast": 0.6958,
+            "opposed_difficulty": 0.7268,
+            "opposed_tie": 0.20067069546215124,
+            "roleplay": 0.5077,
+            "completion_expert": 0.2,
+            "agreed_start_royal": 0.2
+          },
+          "difficulty": {
+            "매우쉬움": {
+              "nonopposed": -1.3862943611198906,
+              "opposed": -0.7,
+              "completion": -0.8472978603872037,
+              "reward": "0.60"
+            },
+            "쉬움": {
+              "nonopposed": -0.4054651081081644,
+              "opposed": -0.35,
+              "completion": -0.4054651081081644,
+              "reward": "0.80"
+            },
+            "보통": {
+              "nonopposed": 0.4054651081081644,
+              "opposed": 0,
+              "completion": 0,
+              "reward": "1.00"
+            },
+            "다소어려움": {
+              "nonopposed": 0.8472978603872037,
+              "opposed": 0.35,
+              "completion": 0.4054651081081644,
+              "reward": "1.15"
+            },
+            "어려움": {
+              "nonopposed": 1.3862943611198906,
+              "opposed": 0.7,
+              "completion": 0.8472978603872037,
+              "reward": "1.30"
+            },
+            "매우어려움": {
+              "nonopposed": 2.1972245773362196,
+              "opposed": 1.05,
+              "completion": 1.3862943611198906,
+              "reward": "1.50"
+            },
+            "극한": {
+              "nonopposed": 2.9444389791664403,
+              "opposed": 1.4,
+              "completion": 2.1972245773362196,
+              "reward": "1.75"
+            }
+          },
+          "calibration": {
+            "historical_cases": 63,
+            "success_mae_pp": 2.77581,
+            "success_max_error_pp": 5.20336,
+            "held_out": false
+          },
+          "completion_conditions": false
+        },
+        "relative_node_id": null,
+        "workload_rule": {
+          "version": "era-workload-v1",
+          "activation_quarter": 17,
+          "baseline_year": 1836,
+          "comparison_year": 1936,
+          "quarter_count": 400,
+          "task_normalizer": 30,
+          "minimum_duration": 1,
+          "duration_rounding": "ceiling",
+          "royal_trend_field": "행정",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "after_1936": "deferred-block-new-publication",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "재정": "3.770696548435608700436489014415141400432",
+            "행정": "3.919246031746031746031746031746031746032",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "해군": "5.535714285714285714285714285714285714285"
+          },
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ]
+          },
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ]
+        },
+        "disclosure_hash": "4745e659cbc6ae965b2b2f61dd4f4196b348bbf2335f3fa1b4d1401a41444223"
+      },
+      "new_disclosure_hash": "7b13857363658afb7da58d69de1a707c965425bbaab1462f005d61b7f8597936"
     }
   ],
   "player_event_holds": {
