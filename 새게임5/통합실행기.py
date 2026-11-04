@@ -29,6 +29,51 @@ def api(e):
     return SimpleNamespace(**vars(e))
 
 
+def shared_item(item, e=engine):
+    """Expand one authored source into review/design fields without new policy judgments."""
+    item = copy.deepcopy(item)
+    if 'source' not in item:
+        return item
+    source = item['source']
+    e.require(isinstance(source, dict), '공통 초안 source 객체 필요')
+    for key in ('title', 'actor', 'problem', 'cause', 'resolution', 'report'):
+        e.require(isinstance(source.get(key), str) and bool(source[key].strip()), '공통 초안 필수 항목: ' + key)
+    rows = source.get('choices')
+    e.require(isinstance(rows, list) and len(rows) == 3, '일반 사건 공통 초안의 선택지 3개 필요')
+
+    def put(target, key, value):
+        e.require(target.get(key) in (None, '') or target[key] == value, '공통 초안과 중복 입력 불일치: ' + key)
+        target[key] = copy.deepcopy(value)
+
+    concept = item.setdefault('review', {}).setdefault('concept', {})
+    for key, origin in (('actor', 'actor'), ('issue', 'problem'), ('obstruction', 'cause'), ('resolution', 'resolution')):
+        put(concept, key, source[origin])
+    put(item.setdefault('situation', {}), 'problem', source['report'])
+    design = item.setdefault('design', {})
+    design.setdefault('title', source['title'])
+    choices = design.setdefault('choices', [{'number': n} for n in (1, 2, 3)])
+    e.require(len(choices) == 3 and [c.get('number') for c in choices] == [1, 2, 3], '공통 초안 선택지 순서 불일치')
+    links = item['review'].setdefault('field_linkage_reviews', [{} for _ in rows])
+    e.require(len(links) == 3, '공통 초안 분야 연결 3개 필요')
+    for number, (row, choice, link) in enumerate(zip(rows, choices, links), 1):
+        e.require(isinstance(row, dict), '공통 초안 선택지 객체 필요')
+        for key in ('title', 'action', 'burden', 'result'):
+            e.require(isinstance(row.get(key), str) and bool(row[key].strip()), '공통 초안 선택지 필수 항목: ' + key)
+        response = choice.setdefault('response', {})
+        for key, origin in (('action', 'action'), ('burden', 'burden'), ('observable_result', 'result')):
+            put(response, key, row[origin])
+        effect = choice.setdefault('effect_review', {})
+        put(effect, 'direct_result', row['result'])
+        effect.setdefault('reason', row.get('route', row['result']))
+        choice.setdefault('burden_reason', row['burden'])
+        choice.setdefault('title', row['title'])
+        choice.setdefault('expected_effect', row['result'])
+        for key, value in (('number', number), ('field_action', row['action']),
+                           ('problem_resolution', row.get('route', row['result'])), ('direct_effect', row['result'])):
+            put(link, key, value)
+    return item
+
+
 def assembled(state, command, payload, e=engine):
     """Fill mechanical fields only; actions, burdens and semantic judgments stay explicit."""
     if not isinstance(payload, dict) or 'draft_version' in payload:
@@ -57,6 +102,15 @@ def assembled(state, command, payload, e=engine):
             if isinstance(base, list) and base and isinstance(supplied, list) and len(base) == len(supplied):
                 return [merge(a, b) for a, b in zip(base, supplied)]
             return copy.deepcopy(supplied)
+        if 'shared_draft' in payload:
+            e.require(payload.pop('shared_draft') is True, 'shared_draft는 true 필요')
+            shared = slot.get('shared_draft')
+            e.require(isinstance(shared, dict), '검수된 공통 초안 없음')
+            payload = shared_item({'source': shared['source'], 'design': merge(shared['design'], payload)}, e)['design']
+            payload['slot_id'] = sid
+            for choice, row in zip(payload['choices'], shared['source']['choices']):
+                if not choice.get('speech'):
+                    choice['speech'] = row.get('speech') or row['action'] + ' ' + row['burden']
         payload = merge(template['payload'], payload)
         links = slot.get('concept_review', {}).get('field_linkage_reviews', [])
         for c in payload.get('choices', []):
@@ -193,7 +247,8 @@ def run(state, stage, request, e=engine):
     if stage == 'concept' and 'items' in request:
         e.require(not steps and isinstance(request['items'], list) and bool(request['items']), 'concept items/steps 중 하나만 필요')
         steps = []
-        for item in request['items']:
+        for raw in request['items']:
+            item = shared_item(raw, e)
             sid = item['slot_id']
             steps.append({'command': 'review-event-concept', 'input': {**item['review'], 'slot_id': sid}})
             steps.append({'command': 'freeze-situation', 'input': {'slot_id': sid, 'situation': item['situation']}})
@@ -210,6 +265,13 @@ def run(state, stage, request, e=engine):
                'revision': result['revision'] + 1, 'commands': [s['command'] for s in steps]}
     def remember(s):
         s.setdefault('workflow_receipts', {})[ident] = receipt
+        if stage == 'concept':
+            for raw in request.get('items', []):
+                if 'source' in raw:
+                    item = shared_item(raw, e)
+                    e.require('design' in item, '공통 초안 설계 필요')
+                    slot = next(row for row in s['schedule'] if row['id'] == item['slot_id'])
+                    slot['shared_draft'] = {'source': copy.deepcopy(item['source']), 'design': copy.deepcopy(item['design'])}
     result = e.atomic(result, 'workflow:' + ident, remember)
     return result, {'replayed': False, **receipt}
 
@@ -251,7 +313,8 @@ def execute(path, stage, request, e=engine):
         result, receipt = run(state, stage, request, e)
         designs = []
         if stage == 'concept':
-            for item in request.get('items', []):
+            for raw in request.get('items', []):
+                item = shared_item(raw, e)
                 if 'design' in item:
                     design = assembled(result, 'publish', {**item['design'], 'slot_id': item['slot_id']}, e)
                     check = checked_design(result, design, e, reuse=True)
