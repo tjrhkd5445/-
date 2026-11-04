@@ -441,7 +441,7 @@ def render_report(s):
         if r['quarter']!=q:continue
         if r['kind']=='finance':content=fill('periodic',speech='올해 세입과 평시 운영비를 정산했습니다.',changes='총징세 '+g.format_score(r['gross'])+(' · 관세 순수입 '+g.format_score(r['customs_income']) if 'customs_income' in r else '')+' · 공공시설 순수익 '+g.format_score(r.get('public_facility_income',0))+' · 운영비 '+g.format_score(r['upkeep'])+' · 현금 '+g.format_score(r['before'])+' → '+g.format_score(r['after']))
         else:
-            content='“직전 연도의 조선과 외국 국정 점수 정기정산을 마쳤사옵니다.”'
+            content=('“조선의 연간 국정 점수와 외국의 십년 국정 점수 정산을 마쳤사옵니다.”' if r.get('foreign_decennial') else '“직전 연도의 조선 국정 점수 정기정산을 마쳤사옵니다.”' if 'foreign_decennial' in r else '“직전 연도의 조선과 외국 국정 점수 정기정산을 마쳤사옵니다.”')
         periodic.append(fill('row',reporter='정기정산',content=content))
     periodic_text='\n\n'+fill('periodic_table',rows='\n'.join(periodic)) if periodic else ''
     result_rows=[fill('row',reporter=report_person(s,r['reporter_id']),content=result_block(r,s)) for r in report_results(s) if r['quarter']==q and r['kind']!='completion' and (not s.get('report_result_ids') or r['id'] in s['report_result_ids'])]
@@ -563,6 +563,11 @@ def render_scoreboard(s):
         if name=='조선':continue
         rows.append([name]+[g.format_score(s['national_totals'][name][f] if f in g.RULE['fields'] else country['central'][f]) for f in fields])
     lines.append('## 외국 국정 — 초기 추정 및 실제 정산\n'+markdown_table(['국가']+fields,rows))
+    if s.get('foreign_growth_schedule'):
+        schedule=s['foreign_growth_schedule'];year=1836+s['quarter_index']//4
+        next_year=schedule['anchor_year']+((year-schedule['anchor_year'])//schedule['interval_years']+1)*schedule['interval_years']
+        if (year-schedule['anchor_year'])%schedule['interval_years']==0 and schedule['last_settled_year']<year-1:next_year=year
+        lines.append('외국 거점·중앙 점수는 10년마다 1분기에 갱신합니다. 다음 정산: **'+str(next_year)+'년 1분기**. 중간 연도의 연간 성장률·유효기간과 연도별 복리는 보존합니다.\n')
     lines.append('### 외교·국가 상태\n'+markdown_table(['국가','왕권/중앙 통제','외교 역량','민심','대조선 태도'],[[c,'미정',g.format_score(v['central']['외교']),g.format_score(s['national_totals'][c]['민심']),g.format_score(s['attitudes'][c]) if c in s['attitudes'] else '미등록'] for c,v in s['countries'].items() if c!='조선']))
     lines.append(render_army(s))
     lines.append('### 전차\n'+markdown_table(['구분','편제','수량','상태'],[['전차','미편성','0대','기술/도입 전']]))

@@ -99,6 +99,7 @@ def fresh_state(seed=None):
             'draws':{},'transactions':[],'settlements':[],'results':[],
             'quarter_opening':None,'started':False,'active_wars':[],
             'completion_rule_version':1,'central_growth_version':1,'central_growth_start':0,'central_opening':None,'central_growth_accrual':{},'central_growth_audit':[]}
+    dependency('외국십년정산').activate(state,SimpleNamespace(**globals()))
     dependency('인구계산').initialize(state,domestic)
     dependency('인구계산').activate(state)
     dependency('육군훈련').activate(state)
@@ -246,6 +247,7 @@ def central_active_rate(s,country,field,q):
 def accrue_central(s,q,year):
     require(s.get('central_growth_version')==1 and s.get('central_opening') is not None,'중앙 성장 활성화/분기 시작점수 누락')
     for country,scores in s['central_opening'].items():
+        if country!='조선' and dependency('외국십년정산').active(s):continue
         require(set(scores)==set(s['countries'][country]['central']),'분기 중 중앙점수 신설은 초기값/시점 전용 처리 필요')
         for field,value in scores.items():
             rate=central_active_rate(s,country,field,q)
@@ -257,12 +259,24 @@ def accrue_central(s,q,year):
             s['central_growth_audit'].append({'year':year,'quarter':q,'country':country,'field':field,'opening_score':value,'annual_rate':rate,'accrued':delta})
 
 
+def growth_expected_quarters(s,country,year,*,central=False):
+    """중간 등록 국가는 명시된 시작 분기 이후만 정산하며 실제 누락 검수는 유지한다."""
+    start=s['countries'][country].get('growth_start_quarter',0)
+    require(type(start) is int and 0<=start<=s['quarter_index'],'국가 성장 시작 분기 오류')
+    start=max((year-1836)*4,start,s['central_growth_start'] if central else 0)
+    return list(range(start,(year-1836+1)*4))
+
+
+
 def settle_central(s,year,changes):
     require(s.get('central_growth_version')==1,'중앙 성장 활성화 필요')
     start=max((year-1836)*4,s['central_growth_start'])
     expected=list(range(start,(year-1836+1)*4))
     if not expected:return
     for country,c in s['countries'].items():
+        if country!='조선' and dependency('외국십년정산').active(s):continue
+        expected=growth_expected_quarters(s,country,year,central=True)
+        if not expected:continue
         for field,value in c['central'].items():
             entry=s['central_growth_accrual'].get(canonical([year,country,field]))
             require(entry is not None and entry['quarters']==expected,'연간 중앙 성장 노출분 누락')
@@ -357,23 +371,27 @@ def begin_quarter(state):
             require(key not in s['settled'],'성장 중복 정산')
             changes=[]
             for country in s['countries']:
+                if country!='조선' and dependency('외국십년정산').active(s):continue
+                expected=growth_expected_quarters(s,country,year-1)
+                if not expected:continue
                 for ident,node in s['countries'][country]['nodes'].items():
                     for field in LOCAL:
                         token=canonical([year-1,country,ident,field])
                         entry=s['growth_accrual'].get(token)
-                        require(entry is not None and len(entry['quarters'])==4,'연간 성장 노출분 누락')
+                        require(entry is not None and entry['quarters']==expected,'연간 성장 노출분 누락')
                         before=num(node['scores'][field]);delta=num(entry['delta'])
                         after=max(Decimal(0),before+delta)
                         node['scores'][field]=after
                         changes.append({'country':country,'node_id':ident,'field':field,'before':before,'after':after,'delta':after-before,'raw_delta':delta})
             settle_central(s,year-1,changes)
+            foreign_settled=dependency('외국십년정산').settle(s,year,changes,SimpleNamespace(**globals()))
             dependency('인구계산').settle(s,year-1)
             s['settled'].append(key)
             summary={}
             for change in changes:
                 label=change['country']+' '+change['field']
                 summary[label]=summary.get(label,Decimal(0))+num(change['delta'])
-            s['settlements'].append({'id':key,'quarter':q,'kind':'growth','changes':changes,'summary':summary})
+            s['settlements'].append({'id':key,'quarter':q,'kind':'growth','changes':changes,'summary':summary,'foreign_decennial':foreign_settled})
         if quarter==2:
             key=f'finance:{year}'
             require(key not in s['settled'],'재정 중복 정산')
@@ -1663,6 +1681,7 @@ def close_quarter(state):
         q=s['quarter_index'];year,_=period(s)
         require(s['quarter_opening'] is not None,'분기 시작 점수 누락')
         for country,nodes in s['quarter_opening'].items():
+            if country!='조선' and dependency('외국십년정산').active(s):continue
             require(set(nodes)==set(s['countries'][country]['nodes']),'분기중영토이관은소유시점/누적성장처리필요·자동정산불가')
             for ident,scores in nodes.items():
                 for field,value in scores.items():
@@ -1675,6 +1694,7 @@ def close_quarter(state):
                     s['growth_audit'].append({'year':year,'quarter':q,'country':country,'node_id':ident,'field':field,'opening_score':value,'annual_rate':rate,'accrued':delta})
         dependency('교역시설재정').accrue(s)
         accrue_central(s,q,year)
+        dependency('외국십년정산').record_quarter(s,q,SimpleNamespace(**globals()))
         dependency('인구계산').accrue(s)
         SPECIAL.finish_quarter(s)
         s['quarter_index']+=1;s['phase']='ready';s['quarter_opening']=None;s['central_opening']=None
@@ -1725,13 +1745,13 @@ def read_state(path):
 def main():
     parser=argparse.ArgumentParser(description='새게임5 표준운영·명령은 해당 단계만 수행')
     parser.add_argument('--state',default=str(ROOT/'실행원장.json'))
-    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','finalize-output','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','draft-capacity-review','check-capacity-review','batch-stage','draft-event','check-event-design','check-event-draft','generate-outcomes','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','generation-context','review-event-concept','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields','revise-political-opposition','update-political-issue','activate-army-training','army-deployment','activate-trade-finance','remove-difficulty-growth','activate-treaty-presence','activate-royal-policy'])
+    parser.add_argument('command',choices=['init','status','begin','plan','publish','resolve','complete','close','render','scoreboard','opportunities','refresh','finalize-output','verify','deliver','request-modifier','backup-verify','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','history-query','draft-capacity-review','check-capacity-review','batch-stage','draft-event','check-event-design','check-event-draft','generate-outcomes','inspect-plan','inspect-event','inspect-result','inspect-capacities','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','generation-context','review-event-concept','inspect-diplomacy','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields','revise-political-opposition','update-political-issue','activate-army-training','army-deployment','activate-trade-finance','remove-difficulty-growth','activate-treaty-presence','activate-royal-policy','activate-foreign-decennial'])
     parser.add_argument('--candidate-body',help='deliver 원문과 문자 단위 비교할 UTF-8 파일');parser.add_argument('--input');parser.add_argument('--event');parser.add_argument('--choice',type=int);parser.add_argument('--extra-budget',type=int,default=0);parser.add_argument('--royal',action='store_true');parser.add_argument('--project')
     parser.add_argument('--year',type=int);parser.add_argument('--quarter',type=int);parser.add_argument('--country',default='조선')
     parser.add_argument('--defer-output',action='store_true',help='원장 저장·검수는 유지하고 출력 파일 갱신만 작업 끝으로 미룸')
     args=parser.parse_args();p=safe_path(args.state)
     deferred_commands={'init','begin','plan','publish','resolve','complete','close','request-modifier','activate-population','activate-population-calculation','population-policy','end-population-policy','activate-central','activate-completion','compact-history','batch-stage','activate-project-types','authorize-project-overdraft','begin-roleplay-dc','finalize-roleplay-dc','prepare-free-action','defer-free-action','prepare-start','prepare-policy','prepare-opposition','freeze-situation','draw-response-fields','block-generation','draw-core-opportunity','review-event-concept','confirm-diplomacy-profile','activate-diplomacy-events','draw-diplomatic-event','activate-person-fields'}
-    deferred_commands.update(('revise-political-opposition','update-political-issue','activate-army-training','army-deployment','activate-trade-finance','remove-difficulty-growth','activate-treaty-presence','activate-royal-policy'))
+    deferred_commands.update(('revise-political-opposition','update-political-issue','activate-army-training','army-deployment','activate-trade-finance','remove-difficulty-growth','activate-treaty-presence','activate-royal-policy','activate-foreign-decennial'))
     require(not args.defer_output or args.command in deferred_commands,'--defer-output은 원장 변경 명령에서만 사용 가능')
     if args.command=='backup-verify':
         # Git 백업 확인은 원장/출력 조회·원장 잠금 없이 수행한다.
@@ -1819,6 +1839,7 @@ def main():
             elif args.command=='activate-project-types':state=activate_project_types(state,**(payload or {}))
             elif args.command=='compact-history':state=atomic(state,'compact-history',lambda s:None)
             elif args.command=='activate-completion':state=activate_completion_rule(state)
+            elif args.command=='activate-foreign-decennial':state=atomic(state,'activate-foreign-decennial-growth',lambda v:dependency('외국십년정산').activate(v,SimpleNamespace(**globals())))
             elif args.command=='activate-central':state=activate_central_growth(state)
             elif args.command=='activate-royal-policy':state=dependency('왕권정책').activate(state,SimpleNamespace(**globals()))
             elif args.command=='request-modifier':state=request_modifier(state,payload)
