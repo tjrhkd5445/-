@@ -58,6 +58,64 @@ def compact_contexts(response, request=None, e=engine):
     return out
 
 
+def compact_response(response, stage, request, e=engine, *, state=None):
+    """Reduce internal transport only; authoritative inputs, state and user report are untouched."""
+    out = compact_contexts(response, request, e)
+    if request.get('full_response') is True:
+        return out
+    out = copy.deepcopy(out)
+    plan = out.get('plan')
+    if plan is not None:
+        touched = {item['slot_id'] for item in request.get('items', []) if 'slot_id' in item}
+        events = set()
+        for step in request.get('steps', []):
+            body = step.get('input') or {}
+            body = body.get('payload', body) if isinstance(body, dict) else {}
+            if body.get('slot_id'):
+                touched.add(body['slot_id'])
+            if body.get('id'):
+                events.add(body['id'])
+            if step.get('event'):
+                events.add(step['event'])
+        if state is not None:
+            events.update(row['id'] for row in state.get('events', {}).values() if row.get('slot_id') in touched)
+        out['plan'] = {key: plan[key] for key in ('revision','phase','cash','royal_used','year','quarter') if key in plan}
+        if stage in ('prepare', 'context') and not request.get('selections'):
+            out['plan'] = plan
+        elif stage == 'concept':
+            out['plan']['schedule'] = [row for row in plan.get('schedule', []) if row['id'] in touched]
+        elif stage in ('publish', 'resolve'):
+            out['plan']['events'] = [row for row in plan.get('events', []) if row['id'] in events]
+        if 'schedule' in out['plan']:
+            for slot in out['plan']['schedule']:
+                for key in ('opportunity_review','opportunity_weights','growth_target_selection','response_allocation_audit'):
+                    slot.pop(key, None)
+                for opportunity in slot.get('choice_opportunities', []):
+                    for key in ('eligible_fields','reviews','weights'):
+                        opportunity.pop(key, None)
+    guidance = {}
+    for draft in out.get('drafts', []):
+        context = draft.get('context', {})
+        notes = {key: context.pop(key) for key in list(context)
+                 if key.endswith('notice') or key == 'design_review'}
+        if notes:
+            ref = e.digest(notes)
+            guidance[ref] = notes
+            context['guidance_ref'] = ref
+        if 'missing' in draft:
+            draft['missing_count'] = len(draft.pop('missing'))
+    if guidance:
+        out['draft_guidance'] = guidance
+    # Per-result cash_before/cash_after and all judgment evidence remain inside result.
+    if 'results' in out:
+        out['results'] = [{'result': row['result']} for row in out['results']]
+    if 'selections' in out:
+        out['selections'] = [{key: value for key, value in row.items()
+                              if key not in ('revision','phase','cash','royal_used','year','quarter')}
+                             for row in out['selections']]
+    return out
+
+
 def shared_item(item, e=engine):
     """Expand one authored source into review/design fields without new policy judgments."""
     item = copy.deepcopy(item)
@@ -329,8 +387,13 @@ def execute(path, stage, request, e=engine):
         if request.get('selections'):
             out['selections'] = [query.event_view(state, row['event'], row.get('choice'))
                                  for row in request['selections']]
-            out['capacities'] = query.capacities_view(state, '조선')
-        return compact_contexts(out, request, e)
+            fields = request.get('capacity_field_ids', [])
+            e.require(isinstance(fields, list) and all(type(fid) is int for fid in fields), 'capacity_field_ids 정수 목록 필요')
+            fields = list(set(fields + [choice['field_id'] for selection in out['selections'] for choice in selection['choices']]))
+            out['capacities'] = query.capacities_view(state, '조선', fields)
+            if request.get('full_response') is True:
+                out['capacities'] = query.capacities_view(state, '조선')
+        return compact_response(out, stage, request, e)
     if stage == 'design':
         state = e.read_state(path)
         e.require(request.get('expected_revision') == state['revision'], '원장 revision 불일치')
@@ -369,7 +432,7 @@ def execute(path, stage, request, e=engine):
             out['results'] = [e.dependency('운영조회').result_view(result, s['event'])
                               for s in request['steps']
                               if any(r['id'] == s['event'] for r in result['results'])]
-        out = compact_contexts({'receipt': receipt, 'output_status': 'deferred', **out}, request, e)
+        out = compact_response({'receipt': receipt, 'output_status': 'deferred', **out}, stage, request, e, state=result)
         if not receipt['replayed']:
             e.save_state(path, result, state['revision'])
         # save_state may compact bookkeeping. Bind successful checks to the saved snapshot too.
@@ -431,6 +494,11 @@ def execute_with_finish(path, stage, request, e=engine):
         revision = out['plan']['revision']
         e.require(revision == out['receipt']['revision'], '이후 작업 진행됨·현재 revision으로 마감 별도 요청 필요')
         out['finish'] = finish(path, {**request['finish'], 'expected_revision': revision}, e)
+        if request.get('full_response') is not True:
+            # The final report already contains the user-visible events/results. Send it once.
+            out = {'receipt': out['receipt'], 'output_status': 'updated',
+                   'plan': {key: out['plan'][key] for key in ('revision','phase','cash','royal_used','year','quarter') if key in out['plan']},
+                   'finish': out['finish']}
     return out
 
 
@@ -454,7 +522,7 @@ def main():
     else:
         out = execute_with_finish(args.state, args.stage, request)
     if args.stage == 'drafts':
-        out = compact_contexts(out, request)
+        out = compact_response(out, args.stage, request)
     print(json.dumps(out, ensure_ascii=False, indent=2, default=str))
     return 1 if out.get('valid') is False else 0
 

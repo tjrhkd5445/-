@@ -21,6 +21,76 @@ class WorkflowRunner(unittest.TestCase):
     def request(self, state, steps, ident='test-operation'):
         return {'id': ident, 'expected_revision': state['revision'], 'steps': steps}
 
+    def test_phase_transport_keeps_relevant_plan_and_shares_draft_guidance(self):
+        packet = {'plan': {'revision': 9, 'cash': 10, 'schedule': [
+            {'id': 'one', 'field_ids': [102], 'opportunity_review': {'large': 'review'},
+             'choice_opportunities': [{'field_id': 102, 'eligible_fields': list(range(43))}]},
+            {'id': 'two'}], 'events': [{'id': 'old'}, {'id': 'new'}], 'projects': [{'id': 'project'}]},
+            'drafts': [{'context': {'bonus_notice': 'shared notice', 'field_id': i},
+                        'payload': {'slot_id': str(i), 'title': None}, 'missing': ['payload.title']}
+                       for i in (1, 2)]}
+        before = copy.deepcopy(packet)
+        compact = w.compact_response(packet, 'concept', {'items': [{'slot_id': 'one'}]}, e)
+        self.assertEqual([row['id'] for row in compact['plan']['schedule']], ['one'])
+        self.assertNotIn('opportunity_review', compact['plan']['schedule'][0])
+        self.assertNotIn('eligible_fields', compact['plan']['schedule'][0]['choice_opportunities'][0])
+        self.assertEqual(len(compact['draft_guidance']), 1)
+        for draft in compact['drafts']:
+            self.assertEqual(draft['missing_count'], 1)
+            self.assertIsNone(draft['payload']['title'])
+            self.assertEqual(compact['draft_guidance'][draft['context']['guidance_ref']]['bonus_notice'], 'shared notice')
+        self.assertEqual(w.compact_response(packet, 'concept', {'full_response': True}, e), packet)
+        self.assertEqual(packet, before)
+
+    def test_result_transport_preserves_every_judgment_field(self):
+        common = dict(revision=8, phase='open', cash=3, royal_used=False, year=1836, quarter=1)
+        result = dict(id='event', grade='성공', cash_before=4, cash_after=3,
+                      changes=[{'before': 1, 'after': 2}], relative_result={'advantage': 1})
+        packet = {'plan': {**common, 'schedule': [{'id': 'unrelated'}], 'events': [{'id': 'event'}]},
+                  'results': [{**common, 'result': result}]}
+        compact = w.compact_response(packet, 'resolve', {'steps': [{'event': 'event'}]}, e)
+        self.assertEqual(compact['results'], [{'result': result}])
+        self.assertEqual(compact['plan']['cash'], 3)
+        self.assertNotIn('schedule', compact['plan'])
+
+    def test_selection_context_filters_capacities_and_has_full_fallback(self):
+        state, event = published(e)
+        chosen = event['choices'][0]['component_spec']['field_id']
+        extra = next(int(fid) for fid in state['field_capacities']['조선'] if int(fid) != chosen)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'state.json'
+            path.write_text(json.dumps(state, default=str))
+            before = path.read_bytes()
+            request = {'selections': [{'event': event['id'], 'choice': 1}], 'capacity_field_ids': [extra]}
+            compact = w.execute(path, 'context', request, e)
+            self.assertEqual({r['field_id'] for r in compact['capacities']['capacities']}, {chosen, extra})
+            self.assertNotIn('revision', compact['selections'][0])
+            self.assertEqual(compact['selections'][0]['choices'][0]['number'], 1)
+            full = w.execute(path, 'context', {**request, 'full_response': True}, e)
+            self.assertGreater(len(full['capacities']['capacities']), 2)
+            self.assertIn('revision', full['selections'][0])
+            with self.assertRaisesRegex(ValueError, '역량ID'):
+                w.execute(path, 'context', {**request, 'capacity_field_ids': [-999]}, e)
+            with self.assertRaisesRegex(ValueError, '역량ID'):
+                w.execute(path, 'context', {**request, 'capacity_field_ids': [-999], 'full_response': True}, e)
+            self.assertEqual(path.read_bytes(), before)
+
+    def test_finish_sends_user_report_once_and_full_mode_restores_summaries(self):
+        report = '<!-- exact report -->\n사용자 보고 원문\n'
+        payload = {'receipt': {'revision': 3}, 'output_status': 'deferred',
+                   'plan': {'revision': 3, 'cash': 9, 'events': [{'id': 'e'}]},
+                   'results': [{'result': {'id': 'e'}}], 'drafts': [{'payload': {}}]}
+        with patch.object(w, 'execute', side_effect=lambda *args: copy.deepcopy(payload)), \
+             patch.object(w, 'finish', return_value={'revision': 3, 'report': report}):
+            compact = w.execute_with_finish('unused', 'resolve', {'finish': {}}, e)
+            self.assertEqual(compact['finish']['report'], report)
+            self.assertNotIn('results', compact)
+            self.assertNotIn('drafts', compact)
+            self.assertNotIn('events', compact['plan'])
+            full = w.execute_with_finish('unused', 'resolve', {'finish': {}, 'full_response': True}, e)
+            self.assertEqual(full['results'], payload['results'])
+            self.assertEqual(full['finish']['report'], report)
+
     def test_context_transport_deduplicates_and_reconstructs_exactly(self):
         module = e.dependency('사건반복검수')
         view = module.context(e.fresh_state('context-transport'))
