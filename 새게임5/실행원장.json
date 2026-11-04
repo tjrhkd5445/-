@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 1091,
+  "revision": 1096,
   "quarter_index": 33,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "130.42526558381776650000",
         "외교": "209.4604813182035817987890625000000000000",
         "공군": "0",
-        "왕권": "304.6174358096666890919310896828790749299"
+        "왕권": "304.0045577037673141542363539567389146764"
       }
     },
     "일본": {
@@ -1896,7 +1896,7 @@
       "growth_start_quarter": 30
     }
   },
-  "cash": "5.43148766736217670412912897932691188894",
+  "cash": "2.43148766736217670412912897932691188894",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -1934,9 +1934,9 @@
     "프랑스": 60
   },
   "factions": {
-    "왕권파": "75",
-    "안동김씨파": "11",
-    "풍양조씨파": "14"
+    "왕권파": "74",
+    "안동김씨파": "10",
+    "풍양조씨파": "16"
   },
   "people": {
     "person-00-prime-minister-1": {
@@ -6010,6 +6010,22 @@
         "total_annual_pp": "0.397500"
       },
       "country": "조선"
+    },
+    {
+      "source_id": "q33-slot-2-event-3",
+      "node_id": "joseon-node-01",
+      "field": "산업",
+      "scope": "node",
+      "annual_pp": "2.220000",
+      "start": 34,
+      "end": 74,
+      "growth_distribution": {
+        "version": 1,
+        "method": "equal",
+        "count": 1,
+        "total_annual_pp": "2.220000"
+      },
+      "country": "조선"
     }
   ],
   "projects": {
@@ -8940,6 +8956,477 @@
         },
         "completion_conditions": false
       }
+    },
+    "q33-slot-1-event:project": {
+      "id": "q33-slot-1-event:project",
+      "source_event": "q33-slot-1-event",
+      "title": "분리 보관과 주인 확인 자리를 갖춘다",
+      "choice": {
+        "number": 1,
+        "proposer_id": "person-29-police-commissioner-10",
+        "policy_id": "q33-slot-1-event-1",
+        "title": "분리 보관과 주인 확인 자리를 갖춘다",
+        "speech": "전하, 맡긴 물건을 안전하게 나누어 두어야 누구의 것인지 확인할 수도 있습니다. 기존 공공 공간 한 칸에 보관함과 대조 작업대, 인계 자리를 갖추겠습니다. 물건을 맡았다는 이유로 관의 소유가 되는 것은 아니며, 주인을 확인하고 돌려줄 수 있는 동선으로 만들겠습니다.",
+        "expected_effect": "습득물 접수와 반환을 처리할 기존 행정 기반이 개선된다.",
+        "response": {
+          "action": "치안 담당자가 기존 공공 공간에 분리 보관함·대조 작업대·인계 자리를 갖추고 물품별 보관과 주인 확인 동선을 구성한다.",
+          "burden": "기존 공공 공간 한 칸의 개수·비품과 운영 준비에 드는 소규모 구축비다.",
+          "observable_result": "타인 물품이 뒤섞이지 않도록 실제 보관·대조 공간을 마련한다."
+        },
+        "mode": "project",
+        "cash_cost": "3.00",
+        "reward_kind": "유료즉시",
+        "extra_burden": 1,
+        "burden_reason": "기존 공공 공간 한 칸의 개수·비품과 운영 준비에 드는 소규모 구축비다.",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "행정",
+            "민심"
+          ],
+          "attitude_countries": [],
+          "modifier_reviews": [],
+          "policy_id": "q33-slot-1-event-1"
+        },
+        "effect_review": {
+          "primary": "facility",
+          "direct_result": "습득물 접수와 반환을 처리할 기존 행정 기반이 개선된다.",
+          "reason": "전담 분야의 실제 조치가 고정 문제를 해결해 추첨된 공통 직접 성과로 이어진다.",
+          "nonduplication": "시설은 기본 시설 역량+성장만, 다른 사건은 공통 성장만 지급한다. 현금·별도 수익·군사 자산·외교 태도는 중복하지 않는다.",
+          "target": "지역 실무·생업의 공동 이용 공간 확충",
+          "version": 1
+        },
+        "growth_targets": [
+          {
+            "country": "조선",
+            "scope": "node",
+            "node_id": "joseon-node-09",
+            "score": "행정",
+            "reason": "습득물 접수와 반환을 처리할 기존 행정 기반이 개선된다."
+          }
+        ],
+        "effects_by_grade": {
+          "초실패": [],
+          "대실패": [],
+          "실패": [],
+          "성공": [],
+          "대성공": [],
+          "초성공": []
+        },
+        "execution_by_grade": {
+          "초실패": "none",
+          "대실패": "none",
+          "실패": "none",
+          "성공": "choice",
+          "대성공": "choice",
+          "초성공": "choice"
+        },
+        "component_spec": {
+          "field_id": 110,
+          "success_name": "분리 보관과 주인 확인 자리를 갖춘다의 숙련",
+          "failure_name": "분리 보관과 주인 확인 자리를 갖춘다의 혼선"
+        },
+        "field_linkage_review": {
+          "number": 1,
+          "field_id": 110,
+          "field_action": "치안 담당자가 기존 공공 공간에 분리 보관함·대조 작업대·인계 자리를 갖추고 물품별 보관과 주인 확인 동선을 구성한다.",
+          "problem_resolution": "타인 물품이 뒤섞이지 않도록 실제 보관·대조 공간을 마련한다.",
+          "direct_effect": "습득물 접수와 반환을 처리할 기존 행정 기반이 개선된다.",
+          "concept_review_hash": "7b3b9ad3f3be95a8ee63e4e86daaee9f1df6b27993f9bbb908d9aad8d75c74cf",
+          "action_text": "치안 담당자가 기존 공공 공간에 분리 보관함·대조 작업대·인계 자리를 갖추고 물품별 보관과 주인 확인 동선을 구성한다.",
+          "speech_text": "전하, 맡긴 물건을 안전하게 나누어 두어야 누구의 것인지 확인할 수도 있습니다. 기존 공공 공간 한 칸에 보관함과 대조 작업대, 인계 자리를 갖추겠습니다. 물건을 맡았다는 이유로 관의 소유가 되는 것은 아니며, 주인을 확인하고 돌려줄 수 있는 동선으로 만들겠습니다."
+        },
+        "requirement": {
+          "difficulty": "보통",
+          "reason": "기존 한 공간에 타인 물품의 안전 보관·대조·인계 비품과 운영 배치를 갖춰야 한다."
+        },
+        "difficulty_review": {
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "기존 한 공간에 타인 물품의 안전 보관·대조·인계 비품과 운영 배치를 갖춰야 한다."
+          },
+          "actual_obstacle": "주운 물건을 임시로 맡길 자리와 대조·인계할 공간이 없어 서로 다른 물건이 섞이거나 주인 확인을 반복한다. 실제 저지 상대는 없다.",
+          "required_change": "타인 물품이 뒤섞이지 않도록 실제 보관·대조 공간을 마련한다.",
+          "adjacent_comparison": "쉬움의 한 조직 단순 정리보다 여러 당사자의 배치·확인이 필요하지만, 기존 수단으로 처리하며 새 운영 방법의 결합이 필요한 다소어려움은 아니다.",
+          "self_strength_excluded": true,
+          "situation_hash": "66a0ddd36bc86319be1037ff10cb92419c19f15db04a05e537c7f36367e94dd6",
+          "action_text": "치안 담당자가 기존 공공 공간에 분리 보관함·대조 작업대·인계 자리를 갖추고 물품별 보관과 주인 확인 동선을 구성한다."
+        },
+        "cost_profile": "소규모",
+        "project_spec": {
+          "project_type": "construction",
+          "cash": {
+            "min": "2.00",
+            "base": "3.00",
+            "max": "4.00"
+          },
+          "duration": {
+            "min": 2,
+            "base": 3,
+            "max": 5
+          },
+          "completion_level": "보통",
+          "completion_reason": "기존 공공 공간 한 칸에 현재 제작할 수 있는 보관·대조 비품을 갖추고 기존 담당자의 이용 준비를 마치는 소규모 구축이다.",
+          "completion_field_ids": [
+            110
+          ],
+          "facility_capacity": {
+            "kind": "facility",
+            "country": "조선",
+            "field_id": 110,
+            "field_name": "치안·수사",
+            "name": "함경 장시 습득물 공동 보관·인계칸",
+            "modifier": 1
+          },
+          "facility_location": "함경도의 기존 공공 공간 한 칸",
+          "facility_scale": "물품 분리 보관·대조·반환용 한 칸",
+          "facility_technology": "현재 목재 보관칸·접수대·구분 표지와 기존 잠금·보관 방식",
+          "facility_operation": "기존 관아·장시 담당자가 접수·반환을 맡고 운영 소모품은 기존 공무 범위에서 배분한다.",
+          "difficulty_review": {
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "기존 공공 공간 한 칸에 현재 제작할 수 있는 보관·대조 비품을 갖추고 기존 담당자의 이용 준비를 마치는 소규모 구축이다."
+            },
+            "actual_obstacle": "분리 보관과 실물 대조를 할 현재 공간·비품 기능이 부족하다.",
+            "required_change": "타인 물품이 뒤섞이지 않도록 실제 보관·대조 공간을 마련한다.",
+            "adjacent_comparison": "비품 하나를 옮기는 쉬움보다 개수·구획·비품·운영 준비가 필요하지만 새 건물이나 새 기술을 요구하는 다소어려움은 아니다.",
+            "self_strength_excluded": true,
+            "situation_hash": "66a0ddd36bc86319be1037ff10cb92419c19f15db04a05e537c7f36367e94dd6",
+            "action_text": "치안 담당자가 기존 공공 공간에 분리 보관함·대조 작업대·인계 자리를 갖추고 물품별 보관과 주인 확인 동선을 구성한다."
+          },
+          "completion_effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "result_speech": {
+            "초실패": "시설의 개수와 이용 준비가 크게 미진해 보완을 이어가겠습니다.",
+            "대실패": "시설과 비품의 이용 준비가 부족해 보완하겠습니다.",
+            "실패": "시설을 쓰기 전에 남은 부분을 손봐야 하겠습니다.",
+            "성공": "정한 공용 공간과 비품의 이용 준비를 마쳤습니다.",
+            "대성공": "공용 공간과 비품이 잘 갖추어져 담당자들이 안정적으로 쓸 수 있습니다.",
+            "초성공": "공용 공간의 배치와 이용 준비를 충실히 마쳐 실제로 쓸 기반을 갖추었습니다."
+          },
+          "completion_dc": 0,
+          "completion_requirement": 0
+        },
+        "total_terms_version": 1,
+        "growth_distribution": {
+          "version": 4,
+          "method": "equal",
+          "coverage": "affected_regions",
+          "node_ids": [
+            "joseon-node-09"
+          ],
+          "basis": "사업 성장 보상 총량을 고정 수혜거점에 균등 배분. 비용·기간은 사업 전체값."
+        },
+        "effect_selection_version": 1,
+        "economy_multiplier": "1.00",
+        "base_cash_cost": 3,
+        "task_reward": {
+          "version": 3,
+          "difficulty": "보통",
+          "multiplier": "1"
+        },
+        "workload_reference": {
+          "version": "era-workload-v1",
+          "quarter": 33,
+          "node_id": "joseon-node-09",
+          "fields": {
+            "행정": {
+              "initial": "35",
+              "trend_field": "행정",
+              "growth_multiplier": "3.919246031746031746031746031746031746032",
+              "value": "39.17484193724404506801305622076514210162"
+            },
+            "민심": {
+              "initial": "40",
+              "trend_field": "민심",
+              "growth_multiplier": "4.278301886792452830188679245283018867924",
+              "value": "45.09619336343659686348596746509226340544"
+            }
+          },
+          "base": "42.03137217584054298661564037555269068980"
+        },
+        "workload_duration": {
+          "version": "era-workload-v1",
+          "phase": "start",
+          "fixed_quarter": 33,
+          "reference": "42.03137217584054298661564037555269068980",
+          "current_base": "40.53893289399964265146587360565978311475",
+          "ratio": "1.036814962193092242545957440466058969540",
+          "original": {
+            "min": 2,
+            "base": 3,
+            "max": 5
+          },
+          "converted": {
+            "min": 3,
+            "base": 4,
+            "max": 6
+          },
+          "duration_rounding": "ceiling"
+        },
+        "disclosure": {
+          "participant_count": 1,
+          "rows": [
+            {
+              "grade": "초실패",
+              "growth": [
+                "조선 함경도 행정 0.00%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "대실패",
+              "growth": [
+                "조선 함경도 행정 0.00%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "실패",
+              "growth": [
+                "조선 함경도 행정 0.00%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "성공",
+              "growth": [
+                "조선 함경도 행정 +0.41~+0.47%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "3.00",
+              "duration": 4
+            },
+            {
+              "grade": "대성공",
+              "growth": [
+                "조선 함경도 행정 +1.66~+1.90%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "3.00",
+              "duration": 3
+            },
+            {
+              "grade": "초성공",
+              "growth": [
+                "조선 함경도 행정 +2.90~+3.31%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "2.00",
+              "duration": 3
+            }
+          ],
+          "burden_reason": "기존 공공 공간 한 칸의 개수·비품과 운영 준비에 드는 소규모 구축비다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+          "targets": [
+            "조선 함경도 행정 (습득물 접수와 반환을 처리할 기존 행정 기반이 개선된다.)",
+            "준공·가동 후 시설 역량 치안·수사 +1 · 함경도의 기존 공공 공간 한 칸 · 물품 분리 보관·대조·반환용 한 칸 · 현재 목재 보관칸·접수대·구분 표지와 기존 잠금·보관 방식 · 운영: 기존 관아·장시 담당자가 접수·반환을 맡고 운영 소모품은 기존 공무 범위에서 배분한다."
+          ]
+        },
+        "requirement_value": 0.4054651081081644,
+        "relative_power": {
+          "base": 40.53893289399964,
+          "national_scores": {
+            "행정": 37.91874306586992,
+            "민심": 43.34017816279913
+          },
+          "expert": 0.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -0.43635844290116854,
+          "development_log2": -0.052158442901168556,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-09",
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "initial_scores": {
+              "행정": 35.0,
+              "민심": 40.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "relative_forecast": {
+          "version": "integrated-v2",
+          "advantage": -0.34832355100933293,
+          "distribution_kind": "nonopposed",
+          "ours": {
+            "base": 40.53893289399964,
+            "national_scores": {
+              "행정": 37.91874306586992,
+              "민심": 43.34017816279913
+            },
+            "expert": 0.0,
+            "political": 1.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": -0.43635844290116854,
+            "development_log2": -0.052158442901168556,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": "joseon-node-09",
+              "fields": [
+                "행정",
+                "민심"
+              ],
+              "initial_scores": {
+                "행정": 35.0,
+                "민심": 40.0
+              },
+              "initial_national_scores": {
+                "행정": 390.0,
+                "민심": 360.0
+              },
+              "national_bonus": 8,
+              "log2_relative": 0.0
+            }
+          },
+          "opponent": null,
+          "requirement": 0.4054651081081644,
+          "probabilities": {
+            "초실패": 0,
+            "대실패": 0.2862109854580151,
+            "실패": 0.3,
+            "성공": 0.4,
+            "대성공": 0.01378901454198489,
+            "초성공": 0
+          }
+        },
+        "reward_duration": 3
+      },
+      "reporter_id": "person-29-police-commissioner-10",
+      "started": 33,
+      "due": 37,
+      "status": "active",
+      "paid": "3.00",
+      "duration": 4,
+      "completion_dc": 0,
+      "completion_bonus": {
+        "parts": {
+          "치안·수사 역량": 0
+        },
+        "excluded": [],
+        "total": 0,
+        "source_field_id": 110,
+        "applied_capacity_field_ids": [
+          110
+        ],
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "rule": "start-capacities"
+      },
+      "start_grade": "실패",
+      "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
+      "relative_rule": {
+        "version": "integrated-v2",
+        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+        "draw_sides": 9007199254740992,
+        "national_floor": 1,
+        "anchor_quarter": 0,
+        "national_reference": 7,
+        "support_reference": 3,
+        "support_knee": 5,
+        "coefficients": {
+          "initial_national": 0.5638,
+          "relative_development": 1.0,
+          "expert": 0.4406,
+          "support": 0.474,
+          "royal": 0.4345,
+          "budget": 0.553,
+          "nonopposed_intercept": 0.4935,
+          "opposed_contrast": 0.6958,
+          "opposed_difficulty": 0.7268,
+          "opposed_tie": 0.20067069546215124,
+          "roleplay": 0.5077,
+          "completion_expert": 0.2,
+          "agreed_start_royal": 0.2
+        },
+        "difficulty": {
+          "매우쉬움": {
+            "nonopposed": -1.3862943611198906,
+            "opposed": -0.7,
+            "completion": -0.8472978603872037,
+            "reward": "0.60"
+          },
+          "쉬움": {
+            "nonopposed": -0.4054651081081644,
+            "opposed": -0.35,
+            "completion": -0.4054651081081644,
+            "reward": "0.80"
+          },
+          "보통": {
+            "nonopposed": 0.4054651081081644,
+            "opposed": 0,
+            "completion": 0,
+            "reward": "1.00"
+          },
+          "다소어려움": {
+            "nonopposed": 0.8472978603872037,
+            "opposed": 0.35,
+            "completion": 0.4054651081081644,
+            "reward": "1.15"
+          },
+          "어려움": {
+            "nonopposed": 1.3862943611198906,
+            "opposed": 0.7,
+            "completion": 0.8472978603872037,
+            "reward": "1.30"
+          },
+          "매우어려움": {
+            "nonopposed": 2.1972245773362196,
+            "opposed": 1.05,
+            "completion": 1.3862943611198906,
+            "reward": "1.50"
+          },
+          "극한": {
+            "nonopposed": 2.9444389791664403,
+            "opposed": 1.4,
+            "completion": 2.1972245773362196,
+            "reward": "1.75"
+          }
+        },
+        "calibration": {
+          "historical_cases": 63,
+          "success_mae_pp": 2.77581,
+          "success_max_error_pp": 5.20336,
+          "held_out": false
+        },
+        "completion_conditions": false
+      }
     }
   },
   "events": {
@@ -9744,7 +10231,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q33-slot-1-event-3"
+            "policy_id": "q33-slot-1-event-3",
+            "capacity_reviews": [
+              {
+                "field_id": 137,
+                "request_id": "capacity-review-958183203e4a6ea3f17b5aaf",
+                "applies": false,
+                "reason": "공개 행동: 장시 담당자가 기존 공공 공간에 상인·주민이 물품을 맡기고 대조·반환할 접수대와 보관칸을 갖추고 담당 순번을 배치한다. → 접수대·보관칸 설치는 공개되어 있으나 별도의 기술 설계·제작 방법과 기술적 장애가 제시되지 않았다. 기본 장시 운영을 위한 비품 배치를 공업 전문 과업으로 확대하지 않고 제외한다."
+              },
+              {
+                "field_id": 118,
+                "request_id": "capacity-review-f954820e57fba580cc2e2e04",
+                "applies": false,
+                "reason": "공개 행동: 장시 담당자가 기존 공공 공간에 상인·주민이 물품을 맡기고 대조·반환할 접수대와 보관칸을 갖추고 담당 순번을 배치한다. → 공개안의 담당 순번 배치는 기본 장시 운영이다. 주민 당사자의 이해·부담·이용 조건을 협의하는 별도 행동은 없어 제외한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "facility",
@@ -10286,7 +10787,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 33,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -10334,7 +10835,10 @@
             "왕권파": 4,
             "장시·소상공업 역량": 1
           },
-          "excluded": [],
+          "excluded": [
+            "공업·기술 역량: 공개 행동: 장시 담당자가 기존 공공 공간에 상인·주민이 물품을 맡기고 대조·반환할 접수대와 보관칸을 갖추고 담당 순번을 배치한다. → 접수대·보관칸 설치는 공개되어 있으나 별도의 기술 설계·제작 방법과 기술적 장애가 제시되지 않았다. 기본 장시 운영을 위한 비품 배치를 공업 전문 과업으로 확대하지 않고 제외한다.",
+            "주민협의 역량: 공개 행동: 장시 담당자가 기존 공공 공간에 상인·주민이 물품을 맡기고 대조·반환할 접수대와 보관칸을 갖추고 담당 순번을 배치한다. → 공개안의 담당 순번 배치는 기본 장시 운영이다. 주민 당사자의 이해·부담·이용 조건을 협의하는 별도 행동은 없어 제외한다."
+          ],
           "total": 15,
           "source_field_id": 135,
           "automatic_modifier_ids": [
@@ -10632,7 +11136,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "73128206d7bbb4c23611c72814ceed35a38999f4e7a566caafd0bb9434d5d0b7"
+      "disclosure_hash": "e56eff643317272644a9c9fc7b0c1a8421b35eea0dccac0fdef261215690eb0d"
     },
     "q33-slot-2-event": {
       "id": "q33-slot-2-event",
@@ -11306,7 +11810,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q33-slot-2-event-3"
+            "policy_id": "q33-slot-2-event-3",
+            "capacity_reviews": [
+              {
+                "field_id": 118,
+                "request_id": "capacity-review-2e4d303ef7f67adbaa51f0c8",
+                "applies": false,
+                "reason": "공개 행동: 교통 담당자가 기존 포장·적재·하역 상태와 손상 흔적을 대조하고 운반 단계의 취급 책임을 정해 제작 단계와 구별한다. → 공개안은 포장·적재·하역 흔적으로 운반 책임을 구분한다. 별도 당사자 이해·부담 조정 행동이 없어 제외한다."
+              },
+              {
+                "field_id": 143,
+                "request_id": "capacity-review-535f8cf4409b7b8d098592ae",
+                "applies": false,
+                "reason": "공개 행동: 교통 담당자가 기존 포장·적재·하역 상태와 손상 흔적을 대조하고 운반 단계의 취급 책임을 정해 제작 단계와 구별한다. → 공개안의 운반 취급 책임 구분은 기본 교통·물류 전문 업무다. 별도의 약정 공정성 심사·소비자 구제 행동은 제시되지 않아 중복 가산하지 않는다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -11876,7 +12394,7 @@
       "person_field_version": 2,
       "person_field_catalog_hash": "47dd6ece3c49de6986f6f8eee8c873d39485b0e9188d5b384e92bb3173c0ad8e",
       "quarter": 33,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -11928,7 +12446,10 @@
             "왕권파": 4,
             "교통·물류 역량": 4
           },
-          "excluded": [],
+          "excluded": [
+            "주민협의 역량: 공개 행동: 교통 담당자가 기존 포장·적재·하역 상태와 손상 흔적을 대조하고 운반 단계의 취급 책임을 정해 제작 단계와 구별한다. → 공개안은 포장·적재·하역 흔적으로 운반 책임을 구분한다. 별도 당사자 이해·부담 조정 행동이 없어 제외한다.",
+            "공정거래·소비자보호 역량: 공개 행동: 교통 담당자가 기존 포장·적재·하역 상태와 손상 흔적을 대조하고 운반 단계의 취급 책임을 정해 제작 단계와 구별한다. → 공개안의 운반 취급 책임 구분은 기본 교통·물류 전문 업무다. 별도의 약정 공정성 심사·소비자 구제 행동은 제시되지 않아 중복 가산하지 않는다."
+          ],
           "total": 15,
           "source_field_id": 115,
           "automatic_modifier_ids": [
@@ -12156,7 +12677,7 @@
           "외국중앙성장률.json"
         ]
       },
-      "disclosure_hash": "4829a264e9a9328596b172712b71089e1bba15b0e4b5c4ac7dacae49dc4e1743"
+      "disclosure_hash": "c0c574bae8ad817edfee1570dc3560714cd6a700090e8e4492dd80518a329c97"
     },
     "q33-slot-3-event": {
       "id": "q33-slot-3-event",
@@ -12505,7 +13026,15 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q33-slot-3-event-2"
+            "policy_id": "q33-slot-3-event-2",
+            "capacity_reviews": [
+              {
+                "field_id": 118,
+                "request_id": "capacity-review-f4010cc8a04be897bdfb1546",
+                "applies": false,
+                "reason": "공개 행동: 상공업 담당자가 기존 납품자와 이미 약정한 보급 물량의 분할 인수·납기·인계 장소를 맞추어 소형 임무 함정 몫도 지연 없이 받게 한다. → 공개안의 납품자와 분할 인수·납기·인계 장소 조정은 기본 통상·상공업의 거래 인계 조건 조정이다. 구분되는 주민 이해·부담 조정 행동이 없어 제외한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -13417,7 +13946,7 @@
       "person_field_version": 2,
       "person_field_catalog_hash": "47dd6ece3c49de6986f6f8eee8c873d39485b0e9188d5b384e92bb3173c0ad8e",
       "quarter": 33,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -13445,7 +13974,9 @@
             "왕권파": 4,
             "통상·상공업 역량": 1
           },
-          "excluded": [],
+          "excluded": [
+            "주민협의 역량: 공개 행동: 상공업 담당자가 기존 납품자와 이미 약정한 보급 물량의 분할 인수·납기·인계 장소를 맞추어 소형 임무 함정 몫도 지연 없이 받게 한다. → 공개안의 납품자와 분할 인수·납기·인계 장소 조정은 기본 통상·상공업의 거래 인계 조건 조정이다. 구분되는 주민 이해·부담 조정 행동이 없어 제외한다."
+          ],
           "total": 11,
           "source_field_id": 119,
           "automatic_modifier_ids": [
@@ -13691,7 +14222,7 @@
           "외국중앙성장률.json"
         ]
       },
-      "disclosure_hash": "530acf7540a991f3c4a218267fcbd4169a733aca6ea5c3c5e4c97ecbb32de252"
+      "disclosure_hash": "5fb725f71878f8dfe38cdc394ee0b054c0aa408cc75c2e1f11849ac3c325ae33"
     },
     "q33-slot-4-event": {
       "id": "q33-slot-4-event",
@@ -13733,7 +14264,33 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q33-slot-4-event-1"
+            "policy_id": "q33-slot-4-event-1",
+            "capacity_reviews": [
+              {
+                "field_id": 118,
+                "request_id": "capacity-review-fc93da40eaa09c5d23f9869f",
+                "applies": false,
+                "reason": "공개 행동: 상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다. → 공개안은 제공에 동의한 견본의 용도 설명과 대조 순서를 정한다. 당사자 사이의 실제 이해·부담·이용 조건 조정은 제시되지 않아 제외한다."
+              },
+              {
+                "field_id": 135,
+                "request_id": "capacity-review-58c5dde46ac1270b8be7ecda",
+                "applies": false,
+                "reason": "공개 행동: 상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다. → 공개안의 교역품 비교 작업대·견본칸 배치는 기본 통상·상공업의 공동 견본 운영이다. 별도 장시 거래·소상인 운영 과업이 없어 제외한다."
+              },
+              {
+                "field_id": 143,
+                "request_id": "capacity-review-dabda5c5974effc985bceaea",
+                "applies": false,
+                "reason": "공개 행동: 상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다. → 공개안의 견본 비교는 통상·상공업 공동 이용 기능이다. 별도의 표시 적정성 심사·분쟁 구제 행동이 없어 제외한다."
+              },
+              {
+                "field_id": 137,
+                "request_id": "capacity-review-72bae4cc5a5a5bd62fd8d887",
+                "applies": false,
+                "reason": "공개 행동: 상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다. → 공개안의 비교 작업대·견본칸 설치에 별도 기술적 장애·설계·검사 방법은 제시되지 않았다. 비품 설치를 독립 기술 과업으로 확대하지 않아 제외한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "facility",
@@ -15243,7 +15800,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 33,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -15255,7 +15812,12 @@
             "왕권파": 4,
             "통상·상공업 역량": 1
           },
-          "excluded": [],
+          "excluded": [
+            "주민협의 역량: 공개 행동: 상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다. → 공개안은 제공에 동의한 견본의 용도 설명과 대조 순서를 정한다. 당사자 사이의 실제 이해·부담·이용 조건 조정은 제시되지 않아 제외한다.",
+            "장시·소상공업 역량: 공개 행동: 상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다. → 공개안의 교역품 비교 작업대·견본칸 배치는 기본 통상·상공업의 공동 견본 운영이다. 별도 장시 거래·소상인 운영 과업이 없어 제외한다.",
+            "공정거래·소비자보호 역량: 공개 행동: 상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다. → 공개안의 견본 비교는 통상·상공업 공동 이용 기능이다. 별도의 표시 적정성 심사·분쟁 구제 행동이 없어 제외한다.",
+            "공업·기술 역량: 공개 행동: 상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다. → 공개안의 비교 작업대·견본칸 설치에 별도 기술적 장애·설계·검사 방법은 제시되지 않았다. 비품 설치를 독립 기술 과업으로 확대하지 않아 제외한다."
+          ],
           "total": 15,
           "source_field_id": 119,
           "automatic_modifier_ids": [
@@ -15599,7 +16161,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "205398dcacf97f7e4790b6f15bef05dc6c1f2545b71dcbdd6f503afe67a8fa64"
+      "disclosure_hash": "2932afc04bc6b50fa73e115ffcbb47461df8415a2a0a3c1464d24ea9c2b0cb0f"
     },
     "official-gazette-operation-discussion": {
       "id": "official-gazette-operation-discussion",
@@ -17920,7 +18482,38 @@
     }
   },
   "growth_audit": [],
-  "opportunities": [],
+  "opportunities": [
+    {
+      "opportunity_id": "q33-slot-2-event:immediate",
+      "quarter": 33,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-01",
+          "score": "산업",
+          "reason": "운반 손상과 불필요한 재수리를 줄여 공방 생산 기반이 개선된다."
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q33-slot-3-event:immediate",
+      "quarter": 33,
+      "grade": "실패",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "node_id": null,
+          "score": "해군",
+          "reason": "약정한 보급품이 실제 임무 함정에 이어져 해군 운영이 개선된다."
+        }
+      ]
+    }
+  ],
   "offered_opportunities": [
     {
       "event_id": "q33-slot-1-event",
@@ -18049,6 +18642,62 @@
       "quarter": 33,
       "stage": "start",
       "targets": []
+    },
+    {
+      "event_id": "q33-slot-1-event",
+      "quarter": 33,
+      "stage": "start",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-09",
+          "score": "행정",
+          "reason": "장시와 관아의 습득물 접수·반환 행정 기반이 개선된다."
+        }
+      ]
+    },
+    {
+      "event_id": "q33-slot-2-event",
+      "quarter": 33,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-01",
+          "score": "산업",
+          "reason": "운반 손상과 불필요한 재수리를 줄여 공방 생산 기반이 개선된다."
+        }
+      ]
+    },
+    {
+      "event_id": "q33-slot-3-event",
+      "quarter": 33,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "central",
+          "node_id": null,
+          "score": "해군",
+          "reason": "약정한 보급품이 실제 임무 함정에 이어져 해군 운영이 개선된다."
+        }
+      ]
+    },
+    {
+      "event_id": "q33-slot-4-event",
+      "quarter": 33,
+      "stage": "start",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-01",
+          "score": "상업",
+          "reason": "확인 가능한 상품 설명을 통해 교역·상업 기반이 개선된다."
+        }
+      ]
     }
   ],
   "draws": {
@@ -18243,6 +18892,34 @@
     "official-gazette-operation-discussion:relative": {
       "sides": 9007199254740992,
       "value": 6812332337511543
+    },
+    "q33-slot-1-event:relative": {
+      "sides": 9007199254740992,
+      "value": 1456885411662679
+    },
+    "q33-slot-1-event:faction": {
+      "sides": 1,
+      "value": 1
+    },
+    "q33-slot-2-event:relative": {
+      "sides": 9007199254740992,
+      "value": 5397955636106820
+    },
+    "q33-slot-2-event:faction": {
+      "sides": 2,
+      "value": 1
+    },
+    "q33-slot-3-event:relative": {
+      "sides": 9007199254740992,
+      "value": 668691464439191
+    },
+    "q33-slot-3-event:faction": {
+      "sides": 1,
+      "value": 1
+    },
+    "q33-slot-4-event:relative": {
+      "sides": 9007199254740992,
+      "value": 69069086685817
     }
   },
   "transactions": [
@@ -18355,6 +19032,31 @@
       "id": "resolve:official-gazette-operation-discussion",
       "quarter": 33,
       "revision": 1091
+    },
+    {
+      "id": "q33-four-explicit-capacity-review",
+      "quarter": 33,
+      "revision": 1092
+    },
+    {
+      "id": "resolve:q33-slot-1-event",
+      "quarter": 33,
+      "revision": 1093
+    },
+    {
+      "id": "resolve:q33-slot-2-event",
+      "quarter": 33,
+      "revision": 1094
+    },
+    {
+      "id": "resolve:q33-slot-3-event",
+      "quarter": 33,
+      "revision": 1095
+    },
+    {
+      "id": "resolve:q33-slot-4-event",
+      "quarter": 33,
+      "revision": 1096
     }
   ],
   "settlements": [
@@ -18823,6 +19525,689 @@
         "sides": 9007199254740992,
         "z": 7.01098439119748,
         "grade": "대성공"
+      }
+    },
+    {
+      "id": "q33-slot-1-event",
+      "kind": "event",
+      "quarter": 33,
+      "reporter_id": "person-29-police-commissioner-10",
+      "title": "함경도 · 주운 물건을 맡기고 돌려줄 공동 자리",
+      "speech": "정한 조치를 충분히 잇지 못해 보완이 필요합니다.",
+      "choice": 3,
+      "adopted": 1,
+      "grade": "실패",
+      "player_die": 1456885411662679,
+      "player_bonus": 15,
+      "player_final": -0.7354376614410487,
+      "adjustment": 0,
+      "judgment_mode": "baseline_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": 1,
+        "die": null,
+        "bonus": 11,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": null,
+          "bonus": 11,
+          "final": null
+        }
+      ],
+      "opponent_name": "조현주",
+      "margin": -0.7354376614410487,
+      "bonuses": {
+        "parts": {
+          "조선 상업": 5,
+          "조선 행정": 5,
+          "왕권파": 4,
+          "장시·소상공업 역량": 1
+        },
+        "excluded": [
+          "공업·기술 역량: 공개 행동: 장시 담당자가 기존 공공 공간에 상인·주민이 물품을 맡기고 대조·반환할 접수대와 보관칸을 갖추고 담당 순번을 배치한다. → 접수대·보관칸 설치는 공개되어 있으나 별도의 기술 설계·제작 방법과 기술적 장애가 제시되지 않았다. 기본 장시 운영을 위한 비품 배치를 공업 전문 과업으로 확대하지 않고 제외한다.",
+          "주민협의 역량: 공개 행동: 장시 담당자가 기존 공공 공간에 상인·주민이 물품을 맡기고 대조·반환할 접수대와 보관칸을 갖추고 담당 순번을 배치한다. → 공개안의 담당 순번 배치는 기본 장시 운영이다. 주민 당사자의 이해·부담·이용 조건을 협의하는 별도 행동은 없어 제외한다."
+        ],
+        "total": 15,
+        "source_field_id": 135,
+        "automatic_modifier_ids": [
+          "q19-slot-2-event:component"
+        ],
+        "applied_modifier_ids": [
+          "q19-slot-2-event:component"
+        ],
+        "applied_capacity_field_ids": [
+          135
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 민심": 5,
+          "풍양조씨파": 1,
+          "치안·수사 역량": 0
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": 110,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          110
+        ]
+      },
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "5.43148766736217670412912897932691188894",
+      "cash_after": "2.43148766736217670412912897932691188894",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "장기 착수",
+          "project_id": "q33-slot-1-event:project",
+          "paid": "3.00",
+          "duration": 4,
+          "due": 37
+        },
+        {
+          "label": "파벌 이전",
+          "from": "왕권파",
+          "to": "풍양조씨파",
+          "amount": "1",
+          "faction_before": {
+            "왕권파": "75",
+            "풍양조씨파": "14"
+          },
+          "faction_after": {
+            "왕권파": "74",
+            "풍양조씨파": "15"
+          }
+        },
+        {
+          "label": "직접 선택안 실패 왕권",
+          "before": "304.6174358096666890919310896828790749299",
+          "after": "304.0082009380473557137472275035133167800"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.5445622762699358,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 36.64904371203606,
+          "national_scores": {
+            "상업": 35.421859914330334,
+            "행정": 37.91874306586992
+          },
+          "expert": 1.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.4950752748450007,
+          "development_log2": 0.016675274845000754,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-09",
+            "fields": [
+              "상업",
+              "행정"
+            ],
+            "initial_scores": {
+              "상업": 30.0,
+              "행정": 35.0
+            },
+            "initial_national_scores": {
+              "상업": 350.0,
+              "행정": 390.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 40.53893289399964,
+          "national_scores": {
+            "행정": 37.91874306586992,
+            "민심": 43.34017816279913
+          },
+          "expert": 0.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -0.43635844290116854,
+          "development_log2": -0.052158442901168556,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-09",
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "initial_scores": {
+              "행정": 35.0,
+              "민심": 40.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.04293651625665171,
+          "실패": 0.1329365162566517,
+          "성공": 0.3172486883422023,
+          "대성공": 0.32275131165779775,
+          "초성공": 0.18412696748669655
+        },
+        "draw": 1456885411662679,
+        "sides": 9007199254740992,
+        "z": -0.7354376614410487,
+        "grade": "실패"
+      }
+    },
+    {
+      "id": "q33-slot-2-event",
+      "kind": "event",
+      "quarter": 33,
+      "reporter_id": "person-34-fair-trade-supervisor-choi-myeonghui-44",
+      "title": "한성 · 모든 반품을 제작 하자로 돌리는 요구",
+      "speech": "맡은 조치가 안정적으로 작동하고 있습니다.",
+      "choice": 3,
+      "adopted": 3,
+      "grade": "대성공",
+      "player_die": 5397955636106820,
+      "player_bonus": 15,
+      "player_final": 4.263524361318629,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": null,
+        "bonus": 12,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": null,
+          "bonus": 12,
+          "final": null
+        }
+      ],
+      "opponent_name": "운반 뒤 파손도 모두 제작 하자로 돌리는 한성 유통상 대표들",
+      "margin": 4.263524361318629,
+      "bonuses": {
+        "parts": {
+          "조선 교통·통신": 4,
+          "조선 산업": 3,
+          "왕권파": 4,
+          "교통·물류 역량": 4
+        },
+        "excluded": [
+          "주민협의 역량: 공개 행동: 교통 담당자가 기존 포장·적재·하역 상태와 손상 흔적을 대조하고 운반 단계의 취급 책임을 정해 제작 단계와 구별한다. → 공개안은 포장·적재·하역 흔적으로 운반 책임을 구분한다. 별도 당사자 이해·부담 조정 행동이 없어 제외한다.",
+          "공정거래·소비자보호 역량: 공개 행동: 교통 담당자가 기존 포장·적재·하역 상태와 손상 흔적을 대조하고 운반 단계의 취급 책임을 정해 제작 단계와 구별한다. → 공개안의 운반 취급 책임 구분은 기본 교통·물류 전문 업무다. 별도의 약정 공정성 심사·소비자 구제 행동은 제시되지 않아 중복 가산하지 않는다."
+        ],
+        "total": 15,
+        "source_field_id": 115,
+        "automatic_modifier_ids": [
+          "1838q3-event-2:component",
+          "joseon1836-modifier-05",
+          "national-road-network-improvement:project:facility-capacity",
+          "q26-russia-russian-railway:project:completion:component"
+        ],
+        "applied_modifier_ids": [
+          "1838q3-event-2:component",
+          "joseon1836-modifier-05",
+          "national-road-network-improvement:project:facility-capacity",
+          "q26-russia-russian-railway:project:completion:component"
+        ],
+        "applied_capacity_field_ids": [
+          115
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 상업": 5,
+          "조선 행정": 5,
+          "안동김씨파": 1,
+          "장시·소상공업 역량": 1
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "2.43148766736217670412912897932691188894",
+      "cash_after": "2.43148766736217670412912897932691188894",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 한성 산업 연성장 보정",
+          "annual_pp": "2.220000",
+          "start": 34,
+          "end": 74,
+          "reward_die": null,
+          "growth_pool": {
+            "id": "q33-slot-2-event-3",
+            "field": "산업",
+            "total": "2.220000",
+            "count": 1,
+            "nodes": [
+              "한성"
+            ]
+          }
+        },
+        {
+          "label": "파벌 이전",
+          "from": "안동김씨파",
+          "to": "왕권파",
+          "amount": "1",
+          "faction_before": {
+            "안동김씨파": "11",
+            "왕권파": "74"
+          },
+          "faction_after": {
+            "안동김씨파": "10",
+            "왕권파": "75"
+          }
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "304.0082009380473557137472275035133167800",
+          "after": "305.2242337417995451366022164135273700471"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.4048295873814527,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 64.04578266163278,
+          "national_scores": {
+            "교통·통신": 68.39535501366835,
+            "산업": 59.97281943958578
+          },
+          "expert": 4.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 2.493871406033726,
+          "development_log2": 0.2574714060337264,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-01",
+            "fields": [
+              "교통·통신",
+              "산업"
+            ],
+            "initial_scores": {
+              "교통·통신": 55.0,
+              "산업": 40.0
+            },
+            "initial_national_scores": {
+              "교통·통신": 300.0,
+              "산업": 210.0
+            },
+            "national_bonus": 7,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 88.4529261372919,
+          "national_scores": {
+            "상업": 90.07713160193815,
+            "행정": 86.85800716683653
+          },
+          "expert": 1.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.3976671922951498,
+          "development_log2": 0.3412671922951498,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-01",
+            "fields": [
+              "상업",
+              "행정"
+            ],
+            "initial_scores": {
+              "상업": 65.0,
+              "행정": 60.0
+            },
+            "initial_national_scores": {
+              "상업": 350.0,
+              "행정": 390.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0.35,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.05352542359747195,
+          "실패": 0.143525423597472,
+          "성공": 0.33136723146329594,
+          "대성공": 0.30863276853670407,
+          "초성공": 0.16294915280505606
+        },
+        "draw": 5397955636106820,
+        "sides": 9007199254740992,
+        "z": 4.263524361318629,
+        "grade": "대성공"
+      }
+    },
+    {
+      "id": "q33-slot-3-event",
+      "kind": "event",
+      "quarter": 33,
+      "reporter_id": "person-07-war-minister-8",
+      "title": "중앙 1 · 큰 배 우선 배급과 임무 함정의 필수 보급",
+      "speech": "정한 조치를 충분히 잇지 못해 보완이 필요합니다.",
+      "choice": 2,
+      "adopted": 2,
+      "grade": "실패",
+      "player_die": 668691464439191,
+      "player_bonus": 11,
+      "player_final": -1.9604286042122823,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": null,
+        "bonus": 6,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": null,
+          "bonus": 6,
+          "final": null
+        }
+      ],
+      "opponent_name": "대형 함정 우선만을 고수하는 풍양조씨파계 수군 배급 책임자",
+      "margin": -1.9604286042122823,
+      "bonuses": {
+        "parts": {
+          "조선 상업": 5,
+          "조선 해군": 1,
+          "왕권파": 4,
+          "통상·상공업 역량": 1
+        },
+        "excluded": [
+          "주민협의 역량: 공개 행동: 상공업 담당자가 기존 납품자와 이미 약정한 보급 물량의 분할 인수·납기·인계 장소를 맞추어 소형 임무 함정 몫도 지연 없이 받게 한다. → 공개안의 납품자와 분할 인수·납기·인계 장소 조정은 기본 통상·상공업의 거래 인계 조건 조정이다. 구분되는 주민 이해·부담 조정 행동이 없어 제외한다."
+        ],
+        "total": 11,
+        "source_field_id": 119,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-04"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-04"
+        ],
+        "applied_capacity_field_ids": [
+          119
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 해군": 1,
+          "조선 행정": 5,
+          "풍양조씨파": 1,
+          "군수·공병 역량": -1
+        },
+        "excluded": [],
+        "total": 6,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "2.43148766736217670412912897932691188894",
+      "cash_after": "2.43148766736217670412912897932691188894",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "파벌 이전",
+          "from": "왕권파",
+          "to": "풍양조씨파",
+          "amount": "1",
+          "faction_before": {
+            "왕권파": "75",
+            "풍양조씨파": "15"
+          },
+          "faction_after": {
+            "왕권파": "74",
+            "풍양조씨파": "16"
+          }
+        },
+        {
+          "label": "직접 선택안 실패 왕권",
+          "before": "305.2242337417995451366022164135273700471",
+          "after": "304.6137852743159460463290119807003153070"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.808487596533614,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 231.48696283870544,
+          "national_scores": {
+            "상업": 410.8576181495374,
+            "해군": 130.42526558381778
+          },
+          "expert": 1.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -0.2187557631572855,
+          "development_log2": -0.005755763157285543,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "상업",
+              "해군"
+            ],
+            "initial_scores": {
+              "상업": 350.0,
+              "해군": 120.0
+            },
+            "initial_national_scores": {
+              "상업": 350.0,
+              "해군": 120.0
+            },
+            "national_bonus": 5,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 243.3572485671679,
+          "national_scores": {
+            "해군": 130.42526558381778,
+            "행정": 454.07421763786147
+          },
+          "expert": -1.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -2.5295015249731274,
+          "development_log2": -0.013301524973127421,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "해군",
+              "행정"
+            ],
+            "initial_scores": {
+              "해군": 120.0,
+              "행정": 390.0
+            },
+            "initial_national_scores": {
+              "해군": 120.0,
+              "행정": 390.0
+            },
+            "national_bonus": 5,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.02632840509378081,
+          "실패": 0.1144926076406712,
+          "성공": 0.2926568101875616,
+          "대성공": 0.34367159490621924,
+          "초성공": 0.22285058217176712
+        },
+        "draw": 668691464439191,
+        "sides": 9007199254740992,
+        "z": -1.9604286042122823,
+        "grade": "실패"
+      }
+    },
+    {
+      "id": "q33-slot-4-event",
+      "kind": "event",
+      "quarter": 33,
+      "reporter_id": "person-16-chamber-commerce-chair-19",
+      "title": "중앙 2 · 국내외 교역품의 공동 견본 자리",
+      "speech": "정한 조치를 충분히 잇지 못해 보완이 필요합니다.",
+      "choice": 1,
+      "adopted": null,
+      "grade": "실패",
+      "player_die": 69069086685817,
+      "player_bonus": 15,
+      "player_final": -2.087326666435932,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": -2.087326666435932,
+      "bonuses": {
+        "parts": {
+          "조선 상업": 5,
+          "조선 민심": 5,
+          "왕권파": 4,
+          "통상·상공업 역량": 1
+        },
+        "excluded": [
+          "주민협의 역량: 공개 행동: 상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다. → 공개안은 제공에 동의한 견본의 용도 설명과 대조 순서를 정한다. 당사자 사이의 실제 이해·부담·이용 조건 조정은 제시되지 않아 제외한다.",
+          "장시·소상공업 역량: 공개 행동: 상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다. → 공개안의 교역품 비교 작업대·견본칸 배치는 기본 통상·상공업의 공동 견본 운영이다. 별도 장시 거래·소상인 운영 과업이 없어 제외한다.",
+          "공정거래·소비자보호 역량: 공개 행동: 상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다. → 공개안의 견본 비교는 통상·상공업 공동 이용 기능이다. 별도의 표시 적정성 심사·분쟁 구제 행동이 없어 제외한다.",
+          "공업·기술 역량: 공개 행동: 상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다. → 공개안의 비교 작업대·견본칸 설치에 별도 기술적 장애·설계·검사 방법은 제시되지 않았다. 비품 설치를 독립 기술 과업으로 확대하지 않아 제외한다."
+        ],
+        "total": 15,
+        "source_field_id": 119,
+        "automatic_modifier_ids": [
+          "joseon1836-modifier-04"
+        ],
+        "applied_modifier_ids": [
+          "joseon1836-modifier-04"
+        ],
+        "applied_capacity_field_ids": [
+          119
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "2.43148766736217670412912897932691188894",
+      "cash_after": "2.43148766736217670412912897932691188894",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "직접 선택안 실패 왕권",
+          "before": "304.6137852743159460463290119807003153070",
+          "after": "304.0045577037673141542363539567389146764"
+        }
+      ],
+      "deferred": [
+        {
+          "kind": "사업집행",
+          "reason": "공개한 미착수/미집행 조건"
+        }
+      ],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.6113528296711392,
+        "distribution_kind": "nonopposed",
+        "ours": {
+          "base": 410.88993286591744,
+          "national_scores": {
+            "상업": 410.8576181495374,
+            "민심": 410.9222501239101
+          },
+          "expert": 1.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.5233179377793038,
+          "development_log2": 0.04491793777930386,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "상업",
+              "민심"
+            ],
+            "initial_scores": {
+              "상업": 350.0,
+              "민심": 360.0
+            },
+            "initial_national_scores": {
+              "상업": 350.0,
+              "민심": 360.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": null,
+        "requirement": 0.4054651081081644,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0,
+          "실패": 0.1664008756764356,
+          "성공": 0.4,
+          "대성공": 0.40000000000000013,
+          "초성공": 0.03359912432356427
+        },
+        "draw": 69069086685817,
+        "sides": 9007199254740992,
+        "z": -2.087326666435932,
+        "grade": "실패"
       }
     }
   ],
@@ -20623,6 +22008,19 @@
         "id": "q29-slot-4-event:project:facility-capacity"
       },
       "activated_quarter": 32
+    },
+    {
+      "project_id": "q33-slot-1-event:project",
+      "status": "pending",
+      "modifier": {
+        "kind": "facility",
+        "country": "조선",
+        "field_id": 110,
+        "field_name": "치안·수사",
+        "name": "함경 장시 습득물 공동 보관·인계칸",
+        "modifier": 1,
+        "id": "q33-slot-1-event:project:facility-capacity"
+      }
     }
   ],
   "field_capacities": {
@@ -22848,6 +24246,177 @@
       "quarter": 33,
       "event_id": "official-gazette-operation-discussion",
       "choice": 1
+    },
+    {
+      "id": "capacity-review-958183203e4a6ea3f17b5aaf",
+      "policy_id": "q33-slot-1-event-3",
+      "country": "조선",
+      "field_id": 137,
+      "player_text": "함: 3 공업·기술 주민협의 한: 3 주민협의 공정거래·소비자보호 중1: 2 주민협의 중2: 1 주민협의 장시·소상공업 공정거래·소비자보호 공업·기술",
+      "event_id": "q33-slot-1-event",
+      "choice": 3,
+      "evidence": [
+        {
+          "quote": "공업·기술",
+          "action": "장시 담당자가 기존 공공 공간에 상인·주민이 물품을 맡기고 대조·반환할 접수대와 보관칸을 갖추고 담당 순번을 배치한다.",
+          "decision": "exclude",
+          "reason": "공개 행동: 장시 담당자가 기존 공공 공간에 상인·주민이 물품을 맡기고 대조·반환할 접수대와 보관칸을 갖추고 담당 순번을 배치한다. → 접수대·보관칸 설치는 공개되어 있으나 별도의 기술 설계·제작 방법과 기술적 장애가 제시되지 않았다. 기본 장시 운영을 위한 비품 배치를 공업 전문 과업으로 확대하지 않고 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 33
+    },
+    {
+      "id": "capacity-review-f954820e57fba580cc2e2e04",
+      "policy_id": "q33-slot-1-event-3",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "함: 3 공업·기술 주민협의 한: 3 주민협의 공정거래·소비자보호 중1: 2 주민협의 중2: 1 주민협의 장시·소상공업 공정거래·소비자보호 공업·기술",
+      "event_id": "q33-slot-1-event",
+      "choice": 3,
+      "evidence": [
+        {
+          "quote": "주민협의",
+          "action": "장시 담당자가 기존 공공 공간에 상인·주민이 물품을 맡기고 대조·반환할 접수대와 보관칸을 갖추고 담당 순번을 배치한다.",
+          "decision": "exclude",
+          "reason": "공개 행동: 장시 담당자가 기존 공공 공간에 상인·주민이 물품을 맡기고 대조·반환할 접수대와 보관칸을 갖추고 담당 순번을 배치한다. → 공개안의 담당 순번 배치는 기본 장시 운영이다. 주민 당사자의 이해·부담·이용 조건을 협의하는 별도 행동은 없어 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 33
+    },
+    {
+      "id": "capacity-review-2e4d303ef7f67adbaa51f0c8",
+      "policy_id": "q33-slot-2-event-3",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "함: 3 공업·기술 주민협의 한: 3 주민협의 공정거래·소비자보호 중1: 2 주민협의 중2: 1 주민협의 장시·소상공업 공정거래·소비자보호 공업·기술",
+      "event_id": "q33-slot-2-event",
+      "choice": 3,
+      "evidence": [
+        {
+          "quote": "주민협의",
+          "action": "교통 담당자가 기존 포장·적재·하역 상태와 손상 흔적을 대조하고 운반 단계의 취급 책임을 정해 제작 단계와 구별한다.",
+          "decision": "exclude",
+          "reason": "공개 행동: 교통 담당자가 기존 포장·적재·하역 상태와 손상 흔적을 대조하고 운반 단계의 취급 책임을 정해 제작 단계와 구별한다. → 공개안은 포장·적재·하역 흔적으로 운반 책임을 구분한다. 별도 당사자 이해·부담 조정 행동이 없어 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 33
+    },
+    {
+      "id": "capacity-review-535f8cf4409b7b8d098592ae",
+      "policy_id": "q33-slot-2-event-3",
+      "country": "조선",
+      "field_id": 143,
+      "player_text": "함: 3 공업·기술 주민협의 한: 3 주민협의 공정거래·소비자보호 중1: 2 주민협의 중2: 1 주민협의 장시·소상공업 공정거래·소비자보호 공업·기술",
+      "event_id": "q33-slot-2-event",
+      "choice": 3,
+      "evidence": [
+        {
+          "quote": "공정거래·소비자보호",
+          "action": "교통 담당자가 기존 포장·적재·하역 상태와 손상 흔적을 대조하고 운반 단계의 취급 책임을 정해 제작 단계와 구별한다.",
+          "decision": "exclude",
+          "reason": "공개 행동: 교통 담당자가 기존 포장·적재·하역 상태와 손상 흔적을 대조하고 운반 단계의 취급 책임을 정해 제작 단계와 구별한다. → 공개안의 운반 취급 책임 구분은 기본 교통·물류 전문 업무다. 별도의 약정 공정성 심사·소비자 구제 행동은 제시되지 않아 중복 가산하지 않는다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 33
+    },
+    {
+      "id": "capacity-review-f4010cc8a04be897bdfb1546",
+      "policy_id": "q33-slot-3-event-2",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "함: 3 공업·기술 주민협의 한: 3 주민협의 공정거래·소비자보호 중1: 2 주민협의 중2: 1 주민협의 장시·소상공업 공정거래·소비자보호 공업·기술",
+      "event_id": "q33-slot-3-event",
+      "choice": 2,
+      "evidence": [
+        {
+          "quote": "주민협의",
+          "action": "상공업 담당자가 기존 납품자와 이미 약정한 보급 물량의 분할 인수·납기·인계 장소를 맞추어 소형 임무 함정 몫도 지연 없이 받게 한다.",
+          "decision": "exclude",
+          "reason": "공개 행동: 상공업 담당자가 기존 납품자와 이미 약정한 보급 물량의 분할 인수·납기·인계 장소를 맞추어 소형 임무 함정 몫도 지연 없이 받게 한다. → 공개안의 납품자와 분할 인수·납기·인계 장소 조정은 기본 통상·상공업의 거래 인계 조건 조정이다. 구분되는 주민 이해·부담 조정 행동이 없어 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 33
+    },
+    {
+      "id": "capacity-review-fc93da40eaa09c5d23f9869f",
+      "policy_id": "q33-slot-4-event-1",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "함: 3 공업·기술 주민협의 한: 3 주민협의 공정거래·소비자보호 중1: 2 주민협의 중2: 1 주민협의 장시·소상공업 공정거래·소비자보호 공업·기술",
+      "event_id": "q33-slot-4-event",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "주민협의",
+          "action": "상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다.",
+          "decision": "exclude",
+          "reason": "공개 행동: 상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다. → 공개안은 제공에 동의한 견본의 용도 설명과 대조 순서를 정한다. 당사자 사이의 실제 이해·부담·이용 조건 조정은 제시되지 않아 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 33
+    },
+    {
+      "id": "capacity-review-58c5dde46ac1270b8be7ecda",
+      "policy_id": "q33-slot-4-event-1",
+      "country": "조선",
+      "field_id": 135,
+      "player_text": "함: 3 공업·기술 주민협의 한: 3 주민협의 공정거래·소비자보호 중1: 2 주민협의 중2: 1 주민협의 장시·소상공업 공정거래·소비자보호 공업·기술",
+      "event_id": "q33-slot-4-event",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "장시·소상공업",
+          "action": "상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다.",
+          "decision": "exclude",
+          "reason": "공개 행동: 상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다. → 공개안의 교역품 비교 작업대·견본칸 배치는 기본 통상·상공업의 공동 견본 운영이다. 별도 장시 거래·소상인 운영 과업이 없어 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 33
+    },
+    {
+      "id": "capacity-review-dabda5c5974effc985bceaea",
+      "policy_id": "q33-slot-4-event-1",
+      "country": "조선",
+      "field_id": 143,
+      "player_text": "함: 3 공업·기술 주민협의 한: 3 주민협의 공정거래·소비자보호 중1: 2 주민협의 중2: 1 주민협의 장시·소상공업 공정거래·소비자보호 공업·기술",
+      "event_id": "q33-slot-4-event",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "공정거래·소비자보호",
+          "action": "상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다.",
+          "decision": "exclude",
+          "reason": "공개 행동: 상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다. → 공개안의 견본 비교는 통상·상공업 공동 이용 기능이다. 별도의 표시 적정성 심사·분쟁 구제 행동이 없어 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 33
+    },
+    {
+      "id": "capacity-review-72bae4cc5a5a5bd62fd8d887",
+      "policy_id": "q33-slot-4-event-1",
+      "country": "조선",
+      "field_id": 137,
+      "player_text": "함: 3 공업·기술 주민협의 한: 3 주민협의 공정거래·소비자보호 중1: 2 주민협의 중2: 1 주민협의 장시·소상공업 공정거래·소비자보호 공업·기술",
+      "event_id": "q33-slot-4-event",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "공업·기술",
+          "action": "상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다.",
+          "decision": "exclude",
+          "reason": "공개 행동: 상공업 담당자가 기존 공공 공간에 비교 작업대·품목별 견본칸을 갖추고 상인들이 제공에 동의한 소량 견본의 용도 설명과 대조 순서를 정한다. → 공개안의 비교 작업대·견본칸 설치에 별도 기술적 장애·설계·검사 방법은 제시되지 않았다. 비품 설치를 독립 기술 과업으로 확대하지 않아 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 33
     }
   ],
   "opportunity_counts": {
@@ -23775,6 +25344,14 @@
       "due": 37,
       "status": "pending",
       "source_event": "official-gazette-operation-discussion"
+    },
+    {
+      "id": "q33-slot-1-event:project",
+      "kind": "project",
+      "title": "분리 보관과 주인 확인 자리를 갖춘다",
+      "due": 37,
+      "status": "pending",
+      "source_event": "q33-slot-1-event"
     }
   ],
   "active_commitments": [
