@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 1009,
+  "revision": 1014,
   "quarter_index": 30,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -73,7 +73,7 @@
             "기술": "17.039396928311352516734451416015625",
             "보건": "11.80233807936441810396622787932739257812"
           },
-          "population": 2794834
+          "population": 2803218
         },
         "joseon-node-05": {
           "id": "joseon-node-05",
@@ -166,7 +166,7 @@
         "해군": "128.65624225284120",
         "외교": "186.7473365146136915625000000000000000",
         "공군": "0",
-        "왕권": "297.4197597473967383887696336165050477480"
+        "왕권": "299.2006926418099011397743232968230822768"
       }
     },
     "일본": {
@@ -1930,8 +1930,8 @@
     "러시아": 60
   },
   "factions": {
-    "왕권파": "70",
-    "안동김씨파": "17",
+    "왕권파": "74",
+    "안동김씨파": "13",
     "풍양조씨파": "13"
   },
   "people": {
@@ -3164,10 +3164,27 @@
       "modifier": 1,
       "status": "실제 초등급 결과 등록",
       "source": "q23-qing-formal-treaty-ratification-event:project:completion"
+    },
+    {
+      "id": "q30-slot-2-event:component",
+      "field_id": 140,
+      "field_name": "구휼·사회보장",
+      "sign": "positive",
+      "name": "기존 구호와 임시 거처 연락을 잇는다의 숙련",
+      "kind": "field_experience",
+      "category": "experience",
+      "category_basis": null,
+      "country": "조선",
+      "scope": "구휼·사회보장 분야 전체",
+      "condition": null,
+      "no_double_counting": "동일 결과ID 중복등록/자동적용과명시적용 중복가산 금지",
+      "modifier": 1,
+      "status": "실제 초등급 결과 등록",
+      "source": "q30-slot-2-event"
     }
   ],
   "aviation_introduced": false,
-  "royal_used": false,
+  "royal_used": true,
   "effects": [
     {
       "source_id": "1836q1-한성-14-1",
@@ -5626,6 +5643,22 @@
         "method": "equal",
         "count": 1,
         "total_annual_pp": "1.9600"
+      },
+      "country": "조선"
+    },
+    {
+      "source_id": "q30-slot-1-event-2",
+      "node_id": "joseon-node-03",
+      "field": "재정",
+      "scope": "node",
+      "annual_pp": "1.387500",
+      "start": 31,
+      "end": 71,
+      "growth_distribution": {
+        "version": 1,
+        "method": "equal",
+        "count": 1,
+        "total_annual_pp": "1.387500"
       },
       "country": "조선"
     }
@@ -12344,7 +12377,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q30-slot-1-event-2"
+            "policy_id": "q30-slot-1-event-2",
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "capacity-review-8b8d122a26417af05ecc100b",
+                "applies": false,
+                "reason": "공개안의 “당사자 확인 답변을 책임자에게 전달”은 기본 공공정보·언론의 정정 전달이다. 별도 업무분장·관청 간 집행체계 조정은 없어 독립적인 내무행정 기여를 확인할 수 없으므로 제외한다."
+              },
+              {
+                "field_id": 140,
+                "request_id": "capacity-review-f65501d035e1b9edf9383e23",
+                "applies": false,
+                "reason": "공개안의 “개인정보를 가린 중복 사유와 정정 경로” 및 당사자 답변은 공공정보·언론의 설명 확인이다. 구휼이 소재이지만 실제 수급 자격·필요량 심사나 지원 전달 조정 행동은 이 선택안에 없어 제외한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -13225,7 +13272,7 @@
       "person_field_version": 2,
       "person_field_catalog_hash": "47dd6ece3c49de6986f6f8eee8c873d39485b0e9188d5b384e92bb3173c0ad8e",
       "quarter": 30,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -13259,7 +13306,10 @@
             "왕권파": 4,
             "공공정보·언론 역량": 0
           },
-          "excluded": [],
+          "excluded": [
+            "내무행정 역량: 공개안의 “당사자 확인 답변을 책임자에게 전달”은 기본 공공정보·언론의 정정 전달이다. 별도 업무분장·관청 간 집행체계 조정은 없어 독립적인 내무행정 기여를 확인할 수 없으므로 제외한다.",
+            "구휼·사회보장 역량: 공개안의 “개인정보를 가린 중복 사유와 정정 경로” 및 당사자 답변은 공공정보·언론의 설명 확인이다. 구휼이 소재이지만 실제 수급 자격·필요량 심사나 지원 전달 조정 행동은 이 선택안에 없어 제외한다."
+          ],
           "total": 14,
           "source_field_id": 134,
           "automatic_modifier_ids": [],
@@ -13499,7 +13549,7 @@
           "외국중앙성장률.json"
         ]
       },
-      "disclosure_hash": "e53e0899d30d87f3b6a996134bb9991b86002d4211d8b249890ae2909a3ec4ca"
+      "disclosure_hash": "10c5ed77c4c14ab86af757168d5f8e9516b77d4dbed9c663b2e1bb9cb61f1b16"
     },
     "q30-slot-2-event": {
       "id": "q30-slot-2-event",
@@ -14249,7 +14299,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q30-slot-2-event-3"
+            "policy_id": "q30-slot-2-event-3",
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "capacity-review-770141727eb9be13cbfe948d",
+                "applies": false,
+                "reason": "공개안의 “기존 구호 연결과 자발적 임시 거처 제공자를 가구별로 연결하고 소재를 치안 담당자에게 알린다”는 기본 구휼·사회보장의 돌봄 연결과 통상적 연락이다. 별도 관청 간 권한·업무분장 조정은 제시되지 않아 제외한다."
+              },
+              {
+                "field_id": 118,
+                "request_id": "capacity-review-49b49791c3b6d9e796a529a8",
+                "applies": false,
+                "reason": "공개안은 이미 자발적인 거처 제공자를 구호 가구와 연결한다. 거처 제공자의 부담·일정·이용 조건을 협상하는 행동이나 실제 이견은 확인되지 않는다. 기본 구휼 연결을 주민이 참여한다는 이유만으로 중복 가산하지 않아 제외한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "population_inflow",
@@ -14833,7 +14897,7 @@
       "person_field_version": 2,
       "person_field_catalog_hash": "47dd6ece3c49de6986f6f8eee8c873d39485b0e9188d5b384e92bb3173c0ad8e",
       "quarter": 30,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -14877,7 +14941,10 @@
             "왕권파": 4,
             "구휼·사회보장 역량": 2
           },
-          "excluded": [],
+          "excluded": [
+            "내무행정 역량: 공개안의 “기존 구호 연결과 자발적 임시 거처 제공자를 가구별로 연결하고 소재를 치안 담당자에게 알린다”는 기본 구휼·사회보장의 돌봄 연결과 통상적 연락이다. 별도 관청 간 권한·업무분장 조정은 제시되지 않아 제외한다.",
+            "주민협의 역량: 공개안은 이미 자발적인 거처 제공자를 구호 가구와 연결한다. 거처 제공자의 부담·일정·이용 조건을 협상하는 행동이나 실제 이견은 확인되지 않는다. 기본 구휼 연결을 주민이 참여한다는 이유만으로 중복 가산하지 않아 제외한다."
+          ],
           "total": 12,
           "source_field_id": 140,
           "automatic_modifier_ids": [
@@ -15101,7 +15168,7 @@
           "외국중앙성장률.json"
         ]
       },
-      "disclosure_hash": "02d96d33b2c81227875629ea292c2e0875baa7b384fc9ab6d4ff3bd8fcba8cd0"
+      "disclosure_hash": "99b3551a02f0abe51fa768aa718f771e3067e9e2c68aefc732fcc18e9ea3f0f4"
     },
     "q30-slot-3-event": {
       "id": "q30-slot-3-event",
@@ -16444,7 +16511,33 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q30-slot-3-event-3"
+            "policy_id": "q30-slot-3-event-3",
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "capacity-review-fa180f706cc6afd420ff8442",
+                "applies": false,
+                "reason": "공개안의 “접수 안내의 예치금 근거와 자산 확인 절차를 점검하고 근거 없는 요구·오안내를 시정”은 기본 중앙감사의 적법성 점검·시정이다. 별도 업무분장이나 집행체계 개편은 없어 제외한다."
+              },
+              {
+                "field_id": 111,
+                "request_id": "capacity-review-41d6e134f035b21f645ba7f0",
+                "applies": false,
+                "reason": "공개안은 예치금 요구의 규정 근거와 실제 접수 절차를 감사한다. 별도 조사 설계·통계 집계·비교 평가와 그 결과의 사용은 제시되지 않았다. 기본 감사의 근거 대조를 정책평가로 다시 가산하지 않아 제외한다."
+              },
+              {
+                "field_id": 119,
+                "request_id": "capacity-review-2a5295db3fd84d68475f9768",
+                "applies": false,
+                "reason": "공개안은 이주 접수의 근거 없는 예치금 안내를 점검·시정하는 중앙감사다. 교역 조건·상공업 계약·상환 약정 협상이나 영업 조정 행동은 없다. 상인·자산이 소재라는 이유로 적용하지 않아 제외한다."
+              },
+              {
+                "field_id": 118,
+                "request_id": "capacity-review-bc2676bcb60b0d2442e4f703",
+                "applies": false,
+                "reason": "공개안은 위법·오안내 여부의 감사와 시정이다. 당사자 간 이해·부담·일정·이용 조건의 조정 행동이나 분쟁은 확인되지 않는다. 문의와 설명을 주민협의로 확대하지 않아 제외한다."
+              }
+            ]
           },
           "effect_review": {
             "primary": "population_inflow",
@@ -17289,7 +17382,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 30,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -17333,7 +17426,12 @@
             "왕권파": 4,
             "중앙감사 역량": 0
           },
-          "excluded": [],
+          "excluded": [
+            "내무행정 역량: 공개안의 “접수 안내의 예치금 근거와 자산 확인 절차를 점검하고 근거 없는 요구·오안내를 시정”은 기본 중앙감사의 적법성 점검·시정이다. 별도 업무분장이나 집행체계 개편은 없어 제외한다.",
+            "통계·정책평가 역량: 공개안은 예치금 요구의 규정 근거와 실제 접수 절차를 감사한다. 별도 조사 설계·통계 집계·비교 평가와 그 결과의 사용은 제시되지 않았다. 기본 감사의 근거 대조를 정책평가로 다시 가산하지 않아 제외한다.",
+            "통상·상공업 역량: 공개안은 이주 접수의 근거 없는 예치금 안내를 점검·시정하는 중앙감사다. 교역 조건·상공업 계약·상환 약정 협상이나 영업 조정 행동은 없다. 상인·자산이 소재라는 이유로 적용하지 않아 제외한다.",
+            "주민협의 역량: 공개안은 위법·오안내 여부의 감사와 시정이다. 당사자 간 이해·부담·일정·이용 조건의 조정 행동이나 분쟁은 확인되지 않는다. 문의와 설명을 주민협의로 확대하지 않아 제외한다."
+          ],
           "total": 13,
           "source_field_id": 112,
           "automatic_modifier_ids": [],
@@ -17584,7 +17682,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "b8cd547756dbb1cb487d3a3a64e133fb62ef56b3494c5ba589feba9d10d8407c"
+      "disclosure_hash": "05076a33650bd5079776baf38afea188691e9efb9060705eb845a3983af8bb4a"
     },
     "q30-slot-4-event": {
       "id": "q30-slot-4-event",
@@ -19772,7 +19870,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 30,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -27307,6 +27405,21 @@
           "reason": "공동 문서 열람 공간 준공·운영과 행정 개선"
         }
       ]
+    },
+    {
+      "opportunity_id": "q30-slot-1-event:immediate",
+      "quarter": 30,
+      "grade": "대성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-03",
+          "score": "재정",
+          "reason": "확인된 중복 배정의 시정으로 같은 양곡의 이중 지급을 막는다."
+        }
+      ]
     }
   ],
   "offered_opportunities": [
@@ -27365,6 +27478,38 @@
           "reason": "도량형·환산·공적 출납 시행의 일관성"
         }
       ]
+    },
+    {
+      "event_id": "q30-slot-1-event",
+      "quarter": 30,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-03",
+          "score": "재정",
+          "reason": "확인된 중복 배정의 시정으로 같은 양곡의 이중 지급을 막는다."
+        }
+      ]
+    },
+    {
+      "event_id": "q30-slot-2-event",
+      "quarter": 30,
+      "stage": "immediate",
+      "targets": []
+    },
+    {
+      "event_id": "q30-slot-3-event",
+      "quarter": 30,
+      "stage": "immediate",
+      "targets": []
+    },
+    {
+      "event_id": "q30-slot-4-event",
+      "quarter": 30,
+      "stage": "immediate",
+      "targets": []
     }
   ],
   "draws": {
@@ -27519,6 +27664,34 @@
     "standard-weights-measures-units-discussion:relative": {
       "sides": 9007199254740992,
       "value": 7361948701689299
+    },
+    "q30-slot-1-event:relative": {
+      "sides": 9007199254740992,
+      "value": 6989908084459502
+    },
+    "q30-slot-1-event:faction": {
+      "sides": 2,
+      "value": 2
+    },
+    "q30-slot-2-event:relative": {
+      "sides": 9007199254740992,
+      "value": 7568748335715574
+    },
+    "q30-slot-2-event:faction": {
+      "sides": 3,
+      "value": 3
+    },
+    "q30-slot-3-event:relative": {
+      "sides": 9007199254740992,
+      "value": 1885776898642729
+    },
+    "q30-slot-3-event:faction": {
+      "sides": 1,
+      "value": 1
+    },
+    "q30-slot-4-event:relative": {
+      "sides": 9007199254740992,
+      "value": 1617592073777641
     }
   },
   "transactions": [
@@ -27676,6 +27849,31 @@
       "id": "add-completion-capacity:metric-system",
       "quarter": 30,
       "revision": 1009
+    },
+    {
+      "id": "revalidate:q30-regular-user-capacity-requests",
+      "quarter": 30,
+      "revision": 1010
+    },
+    {
+      "id": "resolve:q30-slot-1-event",
+      "quarter": 30,
+      "revision": 1011
+    },
+    {
+      "id": "resolve:q30-slot-2-event",
+      "quarter": 30,
+      "revision": 1012
+    },
+    {
+      "id": "resolve:q30-slot-3-event",
+      "quarter": 30,
+      "revision": 1013
+    },
+    {
+      "id": "resolve:q30-slot-4-event",
+      "quarter": 30,
+      "revision": 1014
     }
   ],
   "settlements": [],
@@ -27872,6 +28070,680 @@
         "sides": 9007199254740992,
         "z": 7.3545555245038585,
         "grade": "대성공"
+      }
+    },
+    {
+      "id": "q30-slot-1-event",
+      "kind": "event",
+      "quarter": 30,
+      "reporter_id": "person-40-princess-lee-myeonghui-41",
+      "title": "충청도 · 같은 가구에 잡힌 두 구휼 배정",
+      "speech": "맡은 조치가 안정적으로 작동하고 있습니다.",
+      "choice": 2,
+      "adopted": 2,
+      "grade": "대성공",
+      "player_die": 6989908084459502,
+      "player_bonus": 14,
+      "player_final": 6.945722360764639,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": null,
+        "bonus": 10,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": null,
+          "bonus": 10,
+          "final": null
+        }
+      ],
+      "opponent_name": "충청 구휼 명부를 서로 다른 가구로 계산하는 배분 책임자",
+      "margin": 6.945722360764639,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 민심": 5,
+          "왕권파": 4,
+          "공공정보·언론 역량": 0
+        },
+        "excluded": [
+          "내무행정 역량: 공개안의 “당사자 확인 답변을 책임자에게 전달”은 기본 공공정보·언론의 정정 전달이다. 별도 업무분장·관청 간 집행체계 조정은 없어 독립적인 내무행정 기여를 확인할 수 없으므로 제외한다.",
+          "구휼·사회보장 역량: 공개안의 “개인정보를 가린 중복 사유와 정정 경로” 및 당사자 답변은 공공정보·언론의 설명 확인이다. 구휼이 소재이지만 실제 수급 자격·필요량 심사나 지원 전달 조정 행동은 이 선택안에 없어 제외한다."
+        ],
+        "total": 14,
+        "source_field_id": 134,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          134
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 재정": 4,
+          "조선 행정": 5,
+          "안동김씨파": 1,
+          "재정·조세 역량": 0
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "-5.12273799705438910331226221482305028944",
+      "cash_after": "-5.12273799705438910331226221482305028944",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 충청도 재정 연성장 보정",
+          "annual_pp": "1.387500",
+          "start": 31,
+          "end": 71,
+          "reward_die": null,
+          "growth_pool": {
+            "id": "q30-slot-1-event-2",
+            "field": "재정",
+            "total": "1.387500",
+            "count": 1,
+            "nodes": [
+              "충청도"
+            ]
+          }
+        },
+        {
+          "label": "파벌 이전",
+          "from": "안동김씨파",
+          "to": "왕권파",
+          "amount": "2",
+          "faction_before": {
+            "안동김씨파": "17",
+            "왕권파": "70"
+          },
+          "faction_after": {
+            "안동김씨파": "15",
+            "왕권파": "72"
+          }
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "297.4197597473967383887696336165050477480",
+          "after": "298.6094387863863253423247121509710679390"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.5765316258637845,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 48.13086090868291,
+          "national_scores": {
+            "행정": 54.01789445843593,
+            "민심": 42.8854140842804
+          },
+          "expert": 0.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.0672641870333246,
+          "development_log2": 0.029464187033324762,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-03",
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "initial_scores": {
+              "행정": 45.0,
+              "민심": 40.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 41.72843498428898,
+          "national_scores": {
+            "재정": 32.23491592360836,
+            "행정": 54.01789445843593
+          },
+          "expert": 0.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -0.9101157071915003,
+          "development_log2": 0.0378842928084997,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-03",
+            "fields": [
+              "재정",
+              "행정"
+            ],
+            "initial_scores": {
+              "재정": 30.0,
+              "행정": 45.0
+            },
+            "initial_national_scores": {
+              "재정": 280.0,
+              "행정": 390.0
+            },
+            "national_bonus": 7,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.04064362469336639,
+          "실패": 0.1306436246933664,
+          "성공": 0.31419149959115517,
+          "대성공": 0.32580850040884474,
+          "초성공": 0.1887127506132673
+        },
+        "draw": 6989908084459502,
+        "sides": 9007199254740992,
+        "z": 6.945722360764639,
+        "grade": "대성공"
+      }
+    },
+    {
+      "id": "q30-slot-2-event",
+      "kind": "event",
+      "quarter": 30,
+      "reporter_id": "person-29-police-commissioner-10",
+      "title": "전라도 · 고정 주소 없는 국외 가구의 정착 접수",
+      "speech": "조치가 충실하게 이어져 현장에서 쓰이는 기반이 넓어졌습니다.",
+      "choice": 3,
+      "adopted": 3,
+      "grade": "초성공",
+      "player_die": 7568748335715574,
+      "player_bonus": 15,
+      "player_final": 7.942473349453791,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": null,
+        "bonus": 11,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": null,
+          "bonus": 11,
+          "final": null
+        }
+      ],
+      "opponent_name": "외지 가구의 정착 접수를 막는 전라 길목 치안 책임자",
+      "margin": 7.942473349453791,
+      "bonuses": {
+        "parts": {
+          "조선 보건": 1,
+          "조선 민심": 5,
+          "왕권파": 4,
+          "구휼·사회보장 역량": 2,
+          "왕권보정": 3
+        },
+        "excluded": [
+          "내무행정 역량: 공개안의 “기존 구호 연결과 자발적 임시 거처 제공자를 가구별로 연결하고 소재를 치안 담당자에게 알린다”는 기본 구휼·사회보장의 돌봄 연결과 통상적 연락이다. 별도 관청 간 권한·업무분장 조정은 제시되지 않아 제외한다.",
+          "주민협의 역량: 공개안은 이미 자발적인 거처 제공자를 구호 가구와 연결한다. 거처 제공자의 부담·일정·이용 조건을 협상하는 행동이나 실제 이견은 확인되지 않는다. 기본 구휼 연결을 주민이 참여한다는 이유만으로 중복 가산하지 않아 제외한다."
+        ],
+        "total": 15,
+        "source_field_id": 140,
+        "automatic_modifier_ids": [
+          "1836q4-event-2:component",
+          "q24-slot-1-event:component"
+        ],
+        "applied_modifier_ids": [
+          "1836q4-event-2:component",
+          "q24-slot-1-event:component"
+        ],
+        "applied_capacity_field_ids": [
+          140
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 민심": 5,
+          "안동김씨파": 1,
+          "치안·수사 역량": 0
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "-5.12273799705438910331226221482305028944",
+      "cash_after": "-5.12273799705438910331226221482305028944",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "전라도 외부 인구 유입·정착",
+          "before": 2794834,
+          "after": 2803218
+        },
+        {
+          "label": "파벌 이전",
+          "from": "안동김씨파",
+          "to": "왕권파",
+          "amount": "3",
+          "faction_before": {
+            "안동김씨파": "15",
+            "왕권파": "72"
+          },
+          "faction_after": {
+            "안동김씨파": "12",
+            "왕권파": "75"
+          }
+        },
+        {
+          "label": "등록 보정치",
+          "name": "기존 구호와 임시 거처 연락을 잇는다의 숙련",
+          "modifier": 1,
+          "field_id": 140,
+          "field_name": "구휼·사회보장",
+          "before_summary": 2,
+          "after_summary": 3
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "298.6094387863863253423247121509710679390",
+          "after": "300.4010954191046432943786604238768943466"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.5592696949016072,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 23.015740775888297,
+          "national_scores": {
+            "보건": 11.802338079364418,
+            "민심": 44.88299859746214
+          },
+          "expert": 2.0,
+          "political": 4.0,
+          "royal": 3.0,
+          "budget": 0.0,
+          "advantage": 1.5490475892341373,
+          "development_log2": 0.017947589234137196,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-04",
+            "fields": [
+              "보건",
+              "민심"
+            ],
+            "initial_scores": {
+              "보건": 10.0,
+              "민심": 40.0
+            },
+            "initial_national_scores": {
+              "보건": 100.0,
+              "민심": 360.0
+            },
+            "national_bonus": 5,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 46.530429070169205,
+          "national_scores": {
+            "행정": 48.23832847871418,
+            "민심": 44.88299859746214
+          },
+          "expert": 0.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -0.40352355109276117,
+          "development_log2": -0.019323551092761182,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-04",
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "initial_scores": {
+              "행정": 45.0,
+              "민심": 40.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.041875733011624484,
+          "실패": 0.1318757330116245,
+          "성공": 0.31583431068216594,
+          "대성공": 0.32416568931783396,
+          "초성공": 0.18624853397675112
+        },
+        "draw": 7568748335715574,
+        "sides": 9007199254740992,
+        "z": 7.942473349453791,
+        "grade": "초성공"
+      }
+    },
+    {
+      "id": "q30-slot-3-event",
+      "kind": "event",
+      "quarter": 30,
+      "reporter_id": "person-13-industrial-bank-governor-14",
+      "title": "중앙 1 · 외국 자산 문서와 이주 가구의 정착",
+      "speech": "조치를 충분히 잇지 못하여 보완이 필요합니다.",
+      "choice": 3,
+      "adopted": 1,
+      "grade": "실패",
+      "player_die": 1885776898642729,
+      "player_bonus": 13,
+      "player_final": -0.8534514671845383,
+      "adjustment": 0,
+      "judgment_mode": "baseline_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": 1,
+        "die": null,
+        "bonus": 9,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": null,
+          "bonus": 9,
+          "final": null
+        }
+      ],
+      "opponent_name": "임수현",
+      "margin": -0.8534514671845383,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 재정": 4,
+          "왕권파": 4,
+          "중앙감사 역량": 0
+        },
+        "excluded": [
+          "내무행정 역량: 공개안의 “접수 안내의 예치금 근거와 자산 확인 절차를 점검하고 근거 없는 요구·오안내를 시정”은 기본 중앙감사의 적법성 점검·시정이다. 별도 업무분장이나 집행체계 개편은 없어 제외한다.",
+          "통계·정책평가 역량: 공개안은 예치금 요구의 규정 근거와 실제 접수 절차를 감사한다. 별도 조사 설계·통계 집계·비교 평가와 그 결과의 사용은 제시되지 않았다. 기본 감사의 근거 대조를 정책평가로 다시 가산하지 않아 제외한다.",
+          "통상·상공업 역량: 공개안은 이주 접수의 근거 없는 예치금 안내를 점검·시정하는 중앙감사다. 교역 조건·상공업 계약·상환 약정 협상이나 영업 조정 행동은 없다. 상인·자산이 소재라는 이유로 적용하지 않아 제외한다.",
+          "주민협의 역량: 공개안은 위법·오안내 여부의 감사와 시정이다. 당사자 간 이해·부담·일정·이용 조건의 조정 행동이나 분쟁은 확인되지 않는다. 문의와 설명을 주민협의로 확대하지 않아 제외한다."
+        ],
+        "total": 13,
+        "source_field_id": 112,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          112
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 재정": 4,
+          "조선 상업": 4,
+          "안동김씨파": 1,
+          "금융·통화 역량": 0
+        },
+        "excluded": [],
+        "total": 9,
+        "source_field_id": 114,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          114
+        ]
+      },
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-5.12273799705438910331226221482305028944",
+      "cash_after": "-5.12273799705438910331226221482305028944",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "파벌 이전",
+          "from": "왕권파",
+          "to": "안동김씨파",
+          "amount": "1",
+          "faction_before": {
+            "왕권파": "75",
+            "안동김씨파": "12"
+          },
+          "faction_after": {
+            "왕권파": "74",
+            "안동김씨파": "13"
+          }
+        },
+        {
+          "label": "직접 선택안 실패 왕권",
+          "before": "300.4010954191046432943786604238768943466",
+          "after": "299.8002932282664340077899031030291405579"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.1858678712268038,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 368.45191548515635,
+          "national_scores": {
+            "행정": 441.70785272046726,
+            "재정": 307.34525815775777
+          },
+          "expert": 0.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.48532310853217164,
+          "development_log2": 0.011323108532171666,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "재정"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "재정": 280.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "재정": 280.0
+            },
+            "national_bonus": 7,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 350.1599302484886,
+          "national_scores": {
+            "재정": 307.34525815775777,
+            "상업": 398.9388920023311
+          },
+          "expert": 0.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -0.9305969486173722,
+          "development_log2": 0.017403051382627766,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "재정",
+              "상업"
+            ],
+            "initial_scores": {
+              "재정": 280.0,
+              "상업": 350.0
+            },
+            "initial_national_scores": {
+              "재정": 280.0,
+              "상업": 350.0
+            },
+            "national_bonus": 7,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.07371358749934004,
+          "실패": 0.16028519062450503,
+          "성공": 0.34685679374967004,
+          "대성공": 0.28628641250066,
+          "초성공": 0.1328580156258249
+        },
+        "draw": 1885776898642729,
+        "sides": 9007199254740992,
+        "z": -0.8534514671845383,
+        "grade": "실패"
+      }
+    },
+    {
+      "id": "q30-slot-4-event",
+      "kind": "event",
+      "quarter": 30,
+      "reporter_id": "person-03-foreign-minister-4",
+      "title": "중앙 2 · 국외 약정의 종료와 귀환 가구의 정착",
+      "speech": "조치를 충분히 잇지 못하여 보완이 필요합니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "실패",
+      "player_die": 1617592073777641,
+      "player_bonus": 13,
+      "player_final": -1.593506327007829,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": -1.593506327007829,
+      "bonuses": {
+        "parts": {
+          "조선 외교": 2,
+          "조선 민심": 5,
+          "왕권파": 4,
+          "외교총괄 역량": 2
+        },
+        "excluded": [],
+        "total": 13,
+        "source_field_id": 104,
+        "automatic_modifier_ids": [
+          "q23-japan-formal-treaty-ratification-event:project:completion:component",
+          "q23-qing-formal-treaty-ratification-event:project:completion:component"
+        ],
+        "applied_modifier_ids": [
+          "q23-japan-formal-treaty-ratification-event:project:completion:component",
+          "q23-qing-formal-treaty-ratification-event:project:completion:component"
+        ],
+        "applied_capacity_field_ids": [
+          104
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-5.12273799705438910331226221482305028944",
+      "cash_after": "-5.12273799705438910331226221482305028944",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "직접 선택안 실패 왕권",
+          "before": "299.8002932282664340077899031030291405579",
+          "after": "299.2006926418099011397743232968230822768"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 0.900540538684093,
+        "distribution_kind": "nonopposed",
+        "ours": {
+          "base": 274.4477950331925,
+          "national_scores": {
+            "외교": 186.7473365146137,
+            "민심": 403.3342247571337
+          },
+          "expert": 2.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.8125056467922575,
+          "development_log2": 0.02110564679225746,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "외교",
+              "민심"
+            ],
+            "initial_scores": {
+              "외교": 160.0,
+              "민심": 360.0
+            },
+            "initial_national_scores": {
+              "외교": 160.0,
+              "민심": 360.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": null,
+        "requirement": 0.4054651081081644,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0,
+          "실패": 0.288939429176692,
+          "성공": 0.4,
+          "대성공": 0.31106057082330796,
+          "초성공": 0
+        },
+        "draw": 1617592073777641,
+        "sides": 9007199254740992,
+        "z": -1.593506327007829,
+        "grade": "실패"
       }
     }
   ],
@@ -30107,12 +30979,13 @@
       },
       "140": {
         "name": "구휼·사회보장",
-        "positive": 2,
+        "positive": 3,
         "negative": 0,
-        "total": 2,
+        "total": 3,
         "modifier_ids": [
           "1836q4-event-2:component",
-          "q24-slot-1-event:component"
+          "q24-slot-1-event:component",
+          "q30-slot-2-event:component"
         ]
       },
       "141": {
@@ -31990,6 +32863,158 @@
       "country": "조선",
       "field_id": 104,
       "player_text": "판정해줘. 교육·인력양성, 주민협의로 교습 공업·기술으로 제작 외교총괄으로 외국 원기 받아오기.",
+      "quarter": 30
+    },
+    {
+      "id": "capacity-review-8b8d122a26417af05ecc100b",
+      "policy_id": "q30-slot-1-event-2",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "충: 2 내무행정 구휼·사회보장 전: 3 왕권보정 내무행정 주민협의 중1: 3 내무행정 통계·정책평가 통상·상공업 주민협의 중2: 1",
+      "event_id": "q30-slot-1-event",
+      "choice": 2,
+      "evidence": [
+        {
+          "quote": "내무행정",
+          "action": "공공정보 담당자가 개인정보를 가린 중복 사유와 정정 경로를 알리고 당사자 확인 답변을 책임자에게 전달한다.",
+          "decision": "exclude",
+          "reason": "공개안의 “당사자 확인 답변을 책임자에게 전달”은 기본 공공정보·언론의 정정 전달이다. 별도 업무분장·관청 간 집행체계 조정은 없어 독립적인 내무행정 기여를 확인할 수 없으므로 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 30
+    },
+    {
+      "id": "capacity-review-f65501d035e1b9edf9383e23",
+      "policy_id": "q30-slot-1-event-2",
+      "country": "조선",
+      "field_id": 140,
+      "player_text": "충: 2 내무행정 구휼·사회보장 전: 3 왕권보정 내무행정 주민협의 중1: 3 내무행정 통계·정책평가 통상·상공업 주민협의 중2: 1",
+      "event_id": "q30-slot-1-event",
+      "choice": 2,
+      "evidence": [
+        {
+          "quote": "구휼·사회보장",
+          "action": "공공정보 담당자가 개인정보를 가린 중복 사유와 정정 경로를 알리고 당사자 확인 답변을 책임자에게 전달한다.",
+          "decision": "exclude",
+          "reason": "공개안의 “개인정보를 가린 중복 사유와 정정 경로” 및 당사자 답변은 공공정보·언론의 설명 확인이다. 구휼이 소재이지만 실제 수급 자격·필요량 심사나 지원 전달 조정 행동은 이 선택안에 없어 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 30
+    },
+    {
+      "id": "capacity-review-770141727eb9be13cbfe948d",
+      "policy_id": "q30-slot-2-event-3",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "충: 2 내무행정 구휼·사회보장 전: 3 왕권보정 내무행정 주민협의 중1: 3 내무행정 통계·정책평가 통상·상공업 주민협의 중2: 1",
+      "event_id": "q30-slot-2-event",
+      "choice": 3,
+      "evidence": [
+        {
+          "quote": "내무행정",
+          "action": "구휼 담당자가 기존 구호 연결과 자발적 임시 거처 제공자를 가구별로 연결하고 소재를 치안 담당자에게 알린다.",
+          "decision": "exclude",
+          "reason": "공개안의 “기존 구호 연결과 자발적 임시 거처 제공자를 가구별로 연결하고 소재를 치안 담당자에게 알린다”는 기본 구휼·사회보장의 돌봄 연결과 통상적 연락이다. 별도 관청 간 권한·업무분장 조정은 제시되지 않아 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 30
+    },
+    {
+      "id": "capacity-review-49b49791c3b6d9e796a529a8",
+      "policy_id": "q30-slot-2-event-3",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "충: 2 내무행정 구휼·사회보장 전: 3 왕권보정 내무행정 주민협의 중1: 3 내무행정 통계·정책평가 통상·상공업 주민협의 중2: 1",
+      "event_id": "q30-slot-2-event",
+      "choice": 3,
+      "evidence": [
+        {
+          "quote": "주민협의",
+          "action": "구휼 담당자가 기존 구호 연결과 자발적 임시 거처 제공자를 가구별로 연결하고 소재를 치안 담당자에게 알린다.",
+          "decision": "exclude",
+          "reason": "공개안은 이미 자발적인 거처 제공자를 구호 가구와 연결한다. 거처 제공자의 부담·일정·이용 조건을 협상하는 행동이나 실제 이견은 확인되지 않는다. 기본 구휼 연결을 주민이 참여한다는 이유만으로 중복 가산하지 않아 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 30
+    },
+    {
+      "id": "capacity-review-fa180f706cc6afd420ff8442",
+      "policy_id": "q30-slot-3-event-3",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "충: 2 내무행정 구휼·사회보장 전: 3 왕권보정 내무행정 주민협의 중1: 3 내무행정 통계·정책평가 통상·상공업 주민협의 중2: 1",
+      "event_id": "q30-slot-3-event",
+      "choice": 3,
+      "evidence": [
+        {
+          "quote": "내무행정",
+          "action": "중앙감사가 정착 접수 안내의 예치금 근거와 자산 확인 절차를 점검하고 근거 없는 요구·오안내를 시정한다.",
+          "decision": "exclude",
+          "reason": "공개안의 “접수 안내의 예치금 근거와 자산 확인 절차를 점검하고 근거 없는 요구·오안내를 시정”은 기본 중앙감사의 적법성 점검·시정이다. 별도 업무분장이나 집행체계 개편은 없어 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 30
+    },
+    {
+      "id": "capacity-review-41d6e134f035b21f645ba7f0",
+      "policy_id": "q30-slot-3-event-3",
+      "country": "조선",
+      "field_id": 111,
+      "player_text": "충: 2 내무행정 구휼·사회보장 전: 3 왕권보정 내무행정 주민협의 중1: 3 내무행정 통계·정책평가 통상·상공업 주민협의 중2: 1",
+      "event_id": "q30-slot-3-event",
+      "choice": 3,
+      "evidence": [
+        {
+          "quote": "통계·정책평가",
+          "action": "중앙감사가 정착 접수 안내의 예치금 근거와 자산 확인 절차를 점검하고 근거 없는 요구·오안내를 시정한다.",
+          "decision": "exclude",
+          "reason": "공개안은 예치금 요구의 규정 근거와 실제 접수 절차를 감사한다. 별도 조사 설계·통계 집계·비교 평가와 그 결과의 사용은 제시되지 않았다. 기본 감사의 근거 대조를 정책평가로 다시 가산하지 않아 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 30
+    },
+    {
+      "id": "capacity-review-2a5295db3fd84d68475f9768",
+      "policy_id": "q30-slot-3-event-3",
+      "country": "조선",
+      "field_id": 119,
+      "player_text": "충: 2 내무행정 구휼·사회보장 전: 3 왕권보정 내무행정 주민협의 중1: 3 내무행정 통계·정책평가 통상·상공업 주민협의 중2: 1",
+      "event_id": "q30-slot-3-event",
+      "choice": 3,
+      "evidence": [
+        {
+          "quote": "통상·상공업",
+          "action": "중앙감사가 정착 접수 안내의 예치금 근거와 자산 확인 절차를 점검하고 근거 없는 요구·오안내를 시정한다.",
+          "decision": "exclude",
+          "reason": "공개안은 이주 접수의 근거 없는 예치금 안내를 점검·시정하는 중앙감사다. 교역 조건·상공업 계약·상환 약정 협상이나 영업 조정 행동은 없다. 상인·자산이 소재라는 이유로 적용하지 않아 제외한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 30
+    },
+    {
+      "id": "capacity-review-bc2676bcb60b0d2442e4f703",
+      "policy_id": "q30-slot-3-event-3",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "충: 2 내무행정 구휼·사회보장 전: 3 왕권보정 내무행정 주민협의 중1: 3 내무행정 통계·정책평가 통상·상공업 주민협의 중2: 1",
+      "event_id": "q30-slot-3-event",
+      "choice": 3,
+      "evidence": [
+        {
+          "quote": "주민협의",
+          "action": "중앙감사가 정착 접수 안내의 예치금 근거와 자산 확인 절차를 점검하고 근거 없는 요구·오안내를 시정한다.",
+          "decision": "exclude",
+          "reason": "공개안은 위법·오안내 여부의 감사와 시정이다. 당사자 간 이해·부담·일정·이용 조건의 조정 행동이나 분쟁은 확인되지 않는다. 문의와 설명을 주민협의로 확대하지 않아 제외한다."
+        }
+      ],
+      "review_version": 1,
       "quarter": 30
     }
   ],
@@ -50693,6 +51718,18 @@
       "settlement_basis": "정착 가구의 거처·생업 거래 약정 설명·동의 확인·권리구제 연결",
       "reason": "구체 행동이 공통 핵심 대상의 직접 개선·정착을 지원한다.",
       "quarter": 26
+    },
+    "q30-slot-2-event:population:joseon-node-04": {
+      "kind": "population_inflow",
+      "country": "조선",
+      "node_id": "joseon-node-04",
+      "delta": 8384,
+      "inflow_id": "q30-slot-2-event:population:joseon-node-04",
+      "source_country": "미지정 국외",
+      "source_basis": "다른 두 사건의 영국 거래 이주 가구·청 장기 체류 귀환 가구와 구분되는 국외 생계 가구",
+      "settlement_basis": "집 없이 떠돈다는 우려에 실제 기존 거처와 돌봄 연락망을 제시하여 접수 접근을 허용받는다.",
+      "reason": "배정된 분야의 실제 업무로 공개 장애를 처리하여 공통 직접 성과를 얻는다.",
+      "quarter": 30
     }
   },
   "special_slot_reconciliations": [
