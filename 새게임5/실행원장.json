@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 1008,
+  "revision": 1009,
   "quarter_index": 30,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -11635,7 +11635,17 @@
             "treasury_guarantee": false
           },
           "completion_dc": 0,
-          "completion_requirement": 0.8472978603872037
+          "completion_requirement": 0.8472978603872037,
+          "completion_capacity": {
+            "country": "조선",
+            "field_id": 111,
+            "field_name": "통계·정책평가",
+            "modifier": 1,
+            "category": "institution",
+            "name": "미터법 표준 도량형·검정체계",
+            "basis": "미터·킬로그램·리터의 공통 기준기와 검사·환산 절차를 정착시켜 일관된 수량 측정·비교의 제도적 기반을 확보한다. 실제 완료 때만 활성화한다.",
+            "authorization": "완료되면 통계·정책평가 +1, 미터법 표준 도량형·검정체계를 자동 추가하는 제안에 사용자: 그래 추가해줘."
+          }
         },
         "total_terms_version": 1,
         "growth_distribution": {
@@ -11956,7 +11966,25 @@
           "held_out": false
         },
         "completion_conditions": false
-      }
+      },
+      "player_amendments": [
+        {
+          "quarter": 30,
+          "kind": "completion_capacity",
+          "player_text": "그래 추가해줘.",
+          "item": {
+            "country": "조선",
+            "field_id": 111,
+            "field_name": "통계·정책평가",
+            "modifier": 1,
+            "category": "institution",
+            "name": "미터법 표준 도량형·검정체계",
+            "basis": "미터·킬로그램·리터의 공통 기준기와 검사·환산 절차를 정착시켜 일관된 수량 측정·비교의 제도적 기반을 확보한다. 실제 완료 때만 활성화한다.",
+            "authorization": "완료되면 통계·정책평가 +1, 미터법 표준 도량형·검정체계를 자동 추가하는 제안에 사용자: 그래 추가해줘."
+          },
+          "preserved": "착수 주사위·등급·국고비용·기간·만기·완료 역량 스냅샷·성장 보상 보존"
+        }
+      ]
     }
   },
   "events": {
@@ -27643,6 +27671,11 @@
       "id": "resolve:standard-weights-measures-units-discussion",
       "quarter": 30,
       "revision": 1008
+    },
+    {
+      "id": "add-completion-capacity:metric-system",
+      "quarter": 30,
+      "revision": 1009
     }
   ],
   "settlements": [],
