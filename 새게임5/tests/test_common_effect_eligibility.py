@@ -28,6 +28,8 @@ class CommonEffectEligibilityTests(unittest.TestCase):
             '사건생성절차': SimpleNamespace(OPPORTUNITY={'event_weights': weights},
                                          growth_scores=lambda *args: ['행정']),
             '인물분야': SimpleNamespace(pool=lambda *args: []),
+            '외교사건': SimpleNamespace(SETTINGS={'countries': ['청나라']},
+                                      candidates=lambda *args, **kwargs: {'eligible': ['친선 사절']}),
             '현금운영': SimpleNamespace(blocked=lambda *args: blocked),
         }
         common.draw(state, slot, {'reviews': reviews},
@@ -51,6 +53,30 @@ class CommonEffectEligibilityTests(unittest.TestCase):
         for effect in ('cash', 'political_influence', 'diplomatic_attitude'):
             with self.subTest(effect=effect), self.assertRaises(ValueError):
                 self.draw(kind='central', excluded=effect)
+
+
+class AttitudeCountryPoolTests(unittest.TestCase):
+    def test_current_registry_and_future_registration(self):
+        spec = importlib.util.spec_from_file_location('attitude_pool_diplomacy', ROOT / '외교사건.py')
+        diplomacy = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(diplomacy)
+        state = dict(quarter_index=37, attitudes={}, factions={})
+        import copy
+        state['diplomacy_registry'] = dict(countries=copy.deepcopy(diplomacy.SETTINGS['countries']), active={})
+        for country in ('청나라', '일본', '영국', '프랑스', '러시아', '오스만'):
+            state['attitudes'][country] = 60
+            state['diplomacy_registry']['countries'][country].update(appeared=True, contact=True, relation='established')
+        slot = dict(drawn_type='policy_competition')
+        def eligible():
+            return {c for c, r in common.attitude_country_pool(state, slot, diplomacy).items() if r['eligible']}
+        self.assertEqual(eligible(), set(state['attitudes']))
+        for country in ('미국', '독일'):
+            state['diplomacy_registry']['countries'][country].update(appeared=True, contact=True, relation='unregistered')
+            self.assertNotIn(country, eligible())
+            state['attitudes'][country] = 55
+            self.assertIn(country, eligible())
+        state['diplomacy_registry']['countries']['영국']['contact'] = False
+        self.assertNotIn('영국', eligible())
 
 
 if __name__ == '__main__':
