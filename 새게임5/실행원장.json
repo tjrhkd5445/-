@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 1191,
+  "revision": 1196,
   "quarter_index": 37,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "132.21861298559526078937500000",
         "외교": "240.4737238333800996288722680664062500000",
         "공군": "0",
-        "왕권": "314.4902197526213842851659960961492779106"
+        "왕권": "315.1154137198171184601856503926232669541"
       }
     },
     "일본": {
@@ -1896,7 +1896,7 @@
       "growth_start_quarter": 30
     }
   },
-  "cash": "12.65834002782498936950020967431556055397",
+  "cash": "6.65834002782498936950020967431556055397",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -1927,15 +1927,15 @@
   },
   "attitudes": {
     "일본": 55,
-    "청나라": "66",
+    "청나라": "67",
     "영국": 60,
     "러시아": 60,
     "오스만": 60,
     "프랑스": 60
   },
   "factions": {
-    "왕권파": "76",
-    "안동김씨파": "9",
+    "왕권파": "77",
+    "안동김씨파": "8",
     "풍양조씨파": "15"
   },
   "people": {
@@ -7030,6 +7030,32 @@
         "total_annual_pp": "0.585000"
       },
       "country": "조선"
+    },
+    {
+      "source_id": "q37-slot-1-event-1",
+      "node_id": "joseon-node-08",
+      "field": "기술",
+      "scope": "node",
+      "annual_pp": "-0.55",
+      "start": 38,
+      "end": 78,
+      "growth_distribution": {
+        "version": 1,
+        "method": "equal",
+        "count": 1,
+        "total_annual_pp": "-0.55"
+      },
+      "country": "조선"
+    },
+    {
+      "source_id": "q37-slot-4-event-2",
+      "node_id": null,
+      "field": "해군",
+      "scope": "central",
+      "annual_pp": "0.5000",
+      "start": 38,
+      "end": 78,
+      "country": "조선"
     }
   ],
   "projects": {
@@ -8485,6 +8511,488 @@
       "completion_grade": "실패",
       "remediation_rule_version": 1,
       "auto_complete_quarter": 38
+    },
+    "q37-slot-2-event:project": {
+      "id": "q37-slot-2-event:project",
+      "source_event": "q37-slot-2-event",
+      "title": "온기와 통풍을 맞춘 비교칸을 만든다",
+      "choice": {
+        "number": 1,
+        "proposer_id": "person-12-electricity-director-16",
+        "policy_id": "q37-slot-2-event-1",
+        "title": "온기와 통풍을 맞춘 비교칸을 만든다",
+        "speech": "전하, 종자가 다르기 전에 놓인 자리가 달랐는지부터 가릴 수 있어야 합니다. 기존 방 한 칸의 온기와 통풍을 정비하고 견본을 구별해 놓을 선반과 표식을 마련하겠습니다. 불을 다루는 책임과 기존 운영비 배분을 정하되 새 상근 정원은 두지 않겠습니다.",
+        "expected_effect": "연료·열·통풍의 실제 운용을 중심으로 동일한 종자 비교 기능을 갖춘다.",
+        "response": {
+          "action": "기존 공공 공간 한 칸의 화로·통풍 위치를 안전하게 정비하고 견본 선반·받침·표식을 갖추어 같은 온기와 습기 조건을 유지할 종자 발아 비교칸을 구축한다.",
+          "burden": "명시한 개수·시험·조사·전달의 품을 기본 비용에 포함하고 추가희생 배율을 중복하지 않는다. 무료안은 기존 인력·시간·연락만 사용한다.",
+          "observable_result": "연료·열·통풍의 실제 운용을 중심으로 동일한 종자 비교 기능을 갖춘다."
+        },
+        "mode": "project",
+        "cash_cost": "3.00",
+        "reward_kind": "유료즉시",
+        "extra_burden": "1",
+        "burden_reason": "명시한 개수·시험·조사·전달의 품을 기본 비용에 포함하고 추가희생 배율을 중복하지 않는다. 무료안은 기존 인력·시간·연락만 사용한다.",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "기술",
+            "농림수산"
+          ],
+          "attitude_countries": [],
+          "modifier_reviews": [],
+          "policy_id": "q37-slot-2-event-1",
+          "capacity_reviews": [
+            {
+              "field_id": 137,
+              "request_id": "capacity-review-b49c70729e9d8c467a84022d",
+              "applies": true,
+              "reason": "공개안의 공간 정비와 견본 선반·받침·표식 구축 및 사용자 만들기 → 선반·받침·작업 구획을 실제 제작·설치하는 공작 기술이 시설 구축에 직접 기여 → 기본 자원·동력의 열·화로·통풍 운용과 구별되므로 적용."
+            }
+          ]
+        },
+        "effect_review": {
+          "primary": "facility",
+          "direct_result": "연료·열·통풍의 실제 운용을 중심으로 동일한 종자 비교 기능을 갖춘다.",
+          "reason": "연료·열·통풍의 실제 운용을 중심으로 동일한 종자 비교 기능을 갖춘다.",
+          "nonduplication": "공통 주효과만 지급하고 기존 현금·정산·시설·다른 성장·인구 보상을 중복하지 않는다.",
+          "target": "공동 이용 시설의 실제 기능 확충",
+          "version": 1
+        },
+        "growth_targets": [
+          {
+            "country": "조선",
+            "scope": "node",
+            "node_id": "joseon-node-09",
+            "score": "농림수산",
+            "reason": "종자의 발아 비교 기능으로 지역 생산 기반을 개선한다."
+          }
+        ],
+        "effects_by_grade": {
+          "초실패": [],
+          "대실패": [],
+          "실패": [],
+          "성공": [],
+          "대성공": [],
+          "초성공": []
+        },
+        "execution_by_grade": {
+          "초실패": "none",
+          "대실패": "none",
+          "실패": "none",
+          "성공": "choice",
+          "대성공": "choice",
+          "초성공": "choice"
+        },
+        "component_spec": {
+          "field_id": 116,
+          "success_name": "온기와 통풍을 맞춘 비교칸을 만든다의 실무 경험",
+          "failure_name": "온기와 통풍을 맞춘 비교칸을 만든다의 실무 혼선"
+        },
+        "field_linkage_review": {
+          "number": 1,
+          "field_id": 116,
+          "field_action": "기존 공공 공간 한 칸의 화로·통풍 위치를 안전하게 정비하고 견본 선반·받침·표식을 갖추어 같은 온기와 습기 조건을 유지할 종자 발아 비교칸을 구축한다.",
+          "problem_resolution": "연료·열·통풍의 실제 운용을 중심으로 동일한 종자 비교 기능을 갖춘다.",
+          "direct_effect": "연료·열·통풍의 실제 운용을 중심으로 동일한 종자 비교 기능을 갖춘다. 이를 통해 기존 공공 공간 한 칸에 온기·통풍·견본 선반과 표식을 갖춘 동일 기능의 종자 발아 비교칸을 구축한다.",
+          "concept_review_hash": "6310739a8b26723bee6b51e95b75b6d2aa4814151105a7e5005a5d3b4bdad5f8",
+          "action_text": "기존 공공 공간 한 칸의 화로·통풍 위치를 안전하게 정비하고 견본 선반·받침·표식을 갖추어 같은 온기와 습기 조건을 유지할 종자 발아 비교칸을 구축한다.",
+          "speech_text": "전하, 종자가 다르기 전에 놓인 자리가 달랐는지부터 가릴 수 있어야 합니다. 기존 방 한 칸의 온기와 통풍을 정비하고 견본을 구별해 놓을 선반과 표식을 마련하겠습니다. 불을 다루는 책임과 기존 운영비 배분을 정하되 새 상근 정원은 두지 않겠습니다."
+        },
+        "requirement": {
+          "difficulty": "보통",
+          "reason": "연료·열·통풍의 실제 운용을 중심으로 동일한 종자 비교 기능을 갖춘다."
+        },
+        "difficulty_review": {
+          "requirement": {
+            "difficulty": "보통",
+            "reason": "연료·열·통풍의 실제 운용을 중심으로 동일한 종자 비교 기능을 갖춘다."
+          },
+          "actual_obstacle": "농가마다 놓는 온기·습기·표식이 달라 종자 자체의 차이와 시험 조건의 차이를 가리기 어렵고 공동으로 견본을 둘 자리가 없다. 실제 저지 상대는 없다.",
+          "required_change": "기존 공공 공간 한 칸의 화로·통풍 위치를 안전하게 정비하고 견본 선반·받침·표식을 갖추어 같은 온기와 습기 조건을 유지할 종자 발아 비교칸을 구축한다.",
+          "adjacent_comparison": "쉬움의 한 담당자 전달 수정과 달리 여러 담당자의 자료·작업·협의를 맞춘다. 다소어려움의 기관 간 권한·전달 경로 재배치까지 포함하지 않는다.",
+          "self_strength_excluded": true,
+          "situation_hash": "a72c5e71d22f955e65ebcd4ede83c83f15ea234aaeb2f5bb1f2aa240d83f4370",
+          "action_text": "기존 공공 공간 한 칸의 화로·통풍 위치를 안전하게 정비하고 견본 선반·받침·표식을 갖추어 같은 온기와 습기 조건을 유지할 종자 발아 비교칸을 구축한다."
+        },
+        "cost_profile": "소규모",
+        "project_spec": {
+          "project_type": "construction",
+          "cash": {
+            "min": "2.00",
+            "base": "3.00",
+            "max": "4.00"
+          },
+          "duration": {
+            "min": 2,
+            "base": 3,
+            "max": 5
+          },
+          "completion_dc": 0,
+          "completion_level": "보통",
+          "completion_reason": "종자 발아 비교칸의 온기·통풍·견본 분리·이용 기능을 실제 가동하도록 갖춘다.",
+          "completion_field_ids": [
+            116
+          ],
+          "completion_effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "result_speech": {
+            "초실패": "전하, 비교칸의 정비가 미진하여 보완 뒤 사용을 시작하겠습니다.",
+            "대실패": "전하, 비교칸의 정비가 미진하여 보완 뒤 사용을 시작하겠습니다.",
+            "실패": "전하, 비교칸의 정비가 미진하여 보완 뒤 사용을 시작하겠습니다.",
+            "성공": "전하, 공동 종자 발아 비교칸의 시설과 이용 기능을 갖추었습니다.",
+            "대성공": "전하, 공동 종자 발아 비교칸의 시설과 이용 기능을 갖추었습니다.",
+            "초성공": "전하, 공동 종자 발아 비교칸의 시설과 이용 기능을 갖추었습니다."
+          },
+          "facility_capacity": {
+            "country": "조선",
+            "kind": "facility",
+            "field_id": 116,
+            "field_name": "자원·동력",
+            "name": "함경 공동 종자 발아 비교칸",
+            "modifier": 1
+          },
+          "facility_location": "함경도 기존 공공 공간 한 칸",
+          "facility_scale": "한 곳의 공동 종자 발아 비교 작업칸·견본 선반·표식·작업대·온기·통풍 정비",
+          "facility_technology": "당시의 목공 선반·받침·화로·자연통풍과 기존 농가의 종자 싹틔우기 방법",
+          "facility_operation": "기존 관아·농가 담당자의 교대 관리, 기존 운영비·배정 연료 범위, 무상 이용·수익0·새 상근 정원 없음",
+          "difficulty_review": {
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "종자 발아 비교칸의 온기·통풍·견본 분리·이용 기능을 실제 가동하도록 갖춘다."
+            },
+            "actual_obstacle": "농가마다 놓는 온기·습기·표식이 달라 종자 자체의 차이와 시험 조건의 차이를 가리기 어렵고 공동으로 견본을 둘 자리가 없다. 실제 저지 상대는 없다.",
+            "required_change": "기존 공공 공간 한 칸의 화로·통풍 위치를 안전하게 정비하고 견본 선반·받침·표식을 갖추어 같은 온기와 습기 조건을 유지할 종자 발아 비교칸을 구축한다.",
+            "adjacent_comparison": "쉬움의 한 담당자 전달 수정과 달리 여러 담당자의 자료·작업·협의를 맞춘다. 다소어려움의 기관 간 권한·전달 경로 재배치까지 포함하지 않는다.",
+            "self_strength_excluded": true,
+            "situation_hash": "a72c5e71d22f955e65ebcd4ede83c83f15ea234aaeb2f5bb1f2aa240d83f4370",
+            "action_text": "기존 공공 공간 한 칸의 화로·통풍 위치를 안전하게 정비하고 견본 선반·받침·표식을 갖추어 같은 온기와 습기 조건을 유지할 종자 발아 비교칸을 구축한다."
+          },
+          "completion_requirement": 0
+        },
+        "total_terms_version": 1,
+        "growth_distribution": {
+          "version": 4,
+          "method": "equal",
+          "coverage": "affected_regions",
+          "node_ids": [
+            "joseon-node-09"
+          ],
+          "basis": "사업 성장 보상 총량을 고정 수혜거점에 균등 배분. 비용·기간은 사업 전체값."
+        },
+        "effect_selection_version": 1,
+        "economy_multiplier": "1.00",
+        "base_cash_cost": 3,
+        "task_reward": {
+          "version": 3,
+          "difficulty": "보통",
+          "multiplier": "1"
+        },
+        "workload_reference": {
+          "version": "era-workload-v1",
+          "quarter": 37,
+          "node_id": "joseon-node-09",
+          "duration_rounding": "half_up",
+          "fields": {
+            "기술": {
+              "initial": "15",
+              "trend_field": "기술",
+              "growth_multiplier": "4.634979480164158686730506155950752393981",
+              "value": "17.28624571650985048449522686972411170509"
+            },
+            "농림수산": {
+              "initial": "35",
+              "trend_field": "농림수산",
+              "growth_multiplier": "2.559202637889688249400479616306954436450",
+              "value": "38.17840026016392868672753687030491699624"
+            }
+          },
+          "base": "25.68971015719051030314694357258177905280"
+        },
+        "workload_duration": {
+          "version": "era-workload-v1",
+          "phase": "start",
+          "fixed_quarter": 37,
+          "reference": "25.68971015719051030314694357258177905280",
+          "current_base": "26.47648354558262810037937304704134234191",
+          "ratio": "0.9702840678582717559996243076161492277893",
+          "original": {
+            "min": 2,
+            "base": 3,
+            "max": 5
+          },
+          "converted": {
+            "min": 2,
+            "base": 3,
+            "max": 5
+          },
+          "duration_rounding": "half_up"
+        },
+        "disclosure": {
+          "participant_count": 1,
+          "rows": [
+            {
+              "grade": "초실패",
+              "growth": [
+                "조선 함경도 농림수산 0.00%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "대실패",
+              "growth": [
+                "조선 함경도 농림수산 0.00%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "실패",
+              "growth": [
+                "조선 함경도 농림수산 0.00%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "성공",
+              "growth": [
+                "조선 함경도 농림수산 +0.46~+0.53%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "3.00",
+              "duration": 3
+            },
+            {
+              "grade": "대성공",
+              "growth": [
+                "조선 함경도 농림수산 +1.84~+2.10%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "3.00",
+              "duration": 2
+            },
+            {
+              "grade": "초성공",
+              "growth": [
+                "조선 함경도 농림수산 +3.21~+3.67%p"
+              ],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "2.00",
+              "duration": 2
+            }
+          ],
+          "burden_reason": "명시한 개수·시험·조사·전달의 품을 기본 비용에 포함하고 추가희생 배율을 중복하지 않는다. 무료안은 기존 인력·시간·연락만 사용한다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+          "targets": [
+            "조선 함경도 농림수산 (종자의 발아 비교 기능으로 지역 생산 기반을 개선한다.)",
+            "준공·가동 후 시설 역량 자원·동력 +1 · 함경도 기존 공공 공간 한 칸 · 한 곳의 공동 종자 발아 비교 작업칸·견본 선반·표식·작업대·온기·통풍 정비 · 당시의 목공 선반·받침·화로·자연통풍과 기존 농가의 종자 싹틔우기 방법 · 운영: 기존 관아·농가 담당자의 교대 관리, 기존 운영비·배정 연료 범위, 무상 이용·수익0·새 상근 정원 없음"
+          ]
+        },
+        "requirement_value": 0.4054651081081644,
+        "relative_power": {
+          "base": 26.476483545582628,
+          "national_scores": {
+            "기술": 17.870413663215455,
+            "농림수산": 39.2270819327735
+          },
+          "expert": 5.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 2.7205209112030273,
+          "development_log2": 0.04352091120302726,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-09",
+            "fields": [
+              "기술",
+              "농림수산"
+            ],
+            "initial_scores": {
+              "기술": 15.0,
+              "농림수산": 35.0
+            },
+            "initial_national_scores": {
+              "기술": 165.0,
+              "농림수산": 415.0
+            },
+            "national_bonus": 7,
+            "log2_relative": 0.0
+          }
+        },
+        "relative_forecast": {
+          "version": "integrated-v2",
+          "advantage": 2.8085558030948627,
+          "distribution_kind": "nonopposed",
+          "ours": {
+            "base": 26.476483545582628,
+            "national_scores": {
+              "기술": 17.870413663215455,
+              "농림수산": 39.2270819327735
+            },
+            "expert": 5.0,
+            "political": 4.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": 2.7205209112030273,
+            "development_log2": 0.04352091120302726,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": "joseon-node-09",
+              "fields": [
+                "기술",
+                "농림수산"
+              ],
+              "initial_scores": {
+                "기술": 15.0,
+                "농림수산": 35.0
+              },
+              "initial_national_scores": {
+                "기술": 165.0,
+                "농림수산": 415.0
+              },
+              "national_bonus": 7,
+              "log2_relative": 0.0
+            }
+          },
+          "opponent": null,
+          "requirement": 0.4054651081081644,
+          "probabilities": {
+            "초실패": 0,
+            "대실패": 0,
+            "실패": 0.05686358370767064,
+            "성공": 0.39999999999999997,
+            "대성공": 0.4000000000000001,
+            "초성공": 0.14313641629232932
+          }
+        },
+        "reward_duration": 3
+      },
+      "reporter_id": "person-12-electricity-director-16",
+      "started": 37,
+      "due": 40,
+      "status": "active",
+      "paid": "3.00",
+      "duration": 3,
+      "completion_dc": 0,
+      "completion_bonus": {
+        "parts": {
+          "자원·동력 역량": 0,
+          "공업·기술 역량": 5
+        },
+        "excluded": [],
+        "total": 5,
+        "source_field_id": 116,
+        "applied_capacity_field_ids": [
+          116,
+          137
+        ],
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "rule": "start-capacities"
+      },
+      "start_grade": "성공",
+      "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
+      "relative_rule": {
+        "version": "integrated-v2",
+        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+        "draw_sides": 9007199254740992,
+        "national_floor": 1,
+        "anchor_quarter": 0,
+        "national_reference": 7,
+        "support_reference": 3,
+        "support_knee": 5,
+        "coefficients": {
+          "initial_national": 0.5638,
+          "relative_development": 1.0,
+          "expert": 0.4406,
+          "support": 0.474,
+          "royal": 0.4345,
+          "budget": 0.553,
+          "nonopposed_intercept": 0.4935,
+          "opposed_contrast": 0.6958,
+          "opposed_difficulty": 0.7268,
+          "opposed_tie": 0.20067069546215124,
+          "roleplay": 0.5077,
+          "completion_expert": 0.2,
+          "agreed_start_royal": 0.2
+        },
+        "difficulty": {
+          "매우쉬움": {
+            "nonopposed": -1.3862943611198906,
+            "opposed": -0.7,
+            "completion": -0.8472978603872037,
+            "reward": "0.60"
+          },
+          "쉬움": {
+            "nonopposed": -0.4054651081081644,
+            "opposed": -0.35,
+            "completion": -0.4054651081081644,
+            "reward": "0.80"
+          },
+          "보통": {
+            "nonopposed": 0.4054651081081644,
+            "opposed": 0,
+            "completion": 0,
+            "reward": "1.00"
+          },
+          "다소어려움": {
+            "nonopposed": 0.8472978603872037,
+            "opposed": 0.35,
+            "completion": 0.4054651081081644,
+            "reward": "1.15"
+          },
+          "어려움": {
+            "nonopposed": 1.3862943611198906,
+            "opposed": 0.7,
+            "completion": 0.8472978603872037,
+            "reward": "1.30"
+          },
+          "매우어려움": {
+            "nonopposed": 2.1972245773362196,
+            "opposed": 1.05,
+            "completion": 1.3862943611198906,
+            "reward": "1.50"
+          },
+          "극한": {
+            "nonopposed": 2.9444389791664403,
+            "opposed": 1.4,
+            "completion": 2.1972245773362196,
+            "reward": "1.75"
+          }
+        },
+        "calibration": {
+          "historical_cases": 63,
+          "success_mae_pp": 2.77581,
+          "success_max_error_pp": 5.20336,
+          "held_out": false
+        },
+        "completion_conditions": false
+      }
     }
   },
   "events": {
@@ -8814,7 +9322,15 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q37-slot-1-event-2"
+            "policy_id": "q37-slot-1-event-2",
+            "capacity_reviews": [
+              {
+                "field_id": 111,
+                "request_id": "capacity-review-168fefd82ba95b6a865374ef",
+                "applies": false,
+                "reason": "공개안의 손·옷자락 접촉 위치와 화상 위험 점검 및 사용자 자리 살피기 → 기존 보건 위험·동작 점검을 수행하는 것이다. 별도 조사 설계·집계·비교 평가 과업이 없고 단순 관찰을 통계 전문성으로 확장하지 않으므로 제외."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -9621,7 +10137,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 37,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -9649,7 +10165,9 @@
             "왕권파": 4,
             "의료·보건 역량": 0
           },
-          "excluded": [],
+          "excluded": [
+            "통계·정책평가 역량: 공개안의 손·옷자락 접촉 위치와 화상 위험 점검 및 사용자 자리 살피기 → 기존 보건 위험·동작 점검을 수행하는 것이다. 별도 조사 설계·집계·비교 평가 과업이 없고 단순 관찰을 통계 전문성으로 확장하지 않으므로 제외."
+          ],
           "total": 7,
           "source_field_id": 132,
           "automatic_modifier_ids": [],
@@ -9928,7 +10446,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "73d530746ca8349f37cbf2b48dad197e3f1a699b5829e222f45b27c66dc9caf8"
+      "disclosure_hash": "21ee9a3e6f98fe685eb043b7aff7de680d64973390d435ec0147969f2dbdf3b0"
     },
     "q37-slot-2-event": {
       "id": "q37-slot-2-event",
@@ -9970,7 +10488,15 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q37-slot-2-event-1"
+            "policy_id": "q37-slot-2-event-1",
+            "capacity_reviews": [
+              {
+                "field_id": 137,
+                "request_id": "capacity-review-b49c70729e9d8c467a84022d",
+                "applies": true,
+                "reason": "공개안의 공간 정비와 견본 선반·받침·표식 구축 및 사용자 만들기 → 선반·받침·작업 구획을 실제 제작·설치하는 공작 기술이 시설 구축에 직접 기여 → 기본 자원·동력의 열·화로·통풍 운용과 구별되므로 적용."
+              }
+            ]
           },
           "effect_review": {
             "primary": "facility",
@@ -10238,11 +10764,11 @@
               "기술": 17.870413663215455,
               "농림수산": 39.2270819327735
             },
-            "expert": 0.0,
+            "expert": 5.0,
             "political": 4.0,
             "royal": 0.0,
             "budget": 0.0,
-            "advantage": 0.5175209112030272,
+            "advantage": 2.7205209112030273,
             "development_log2": 0.04352091120302726,
             "initial_anchor": {
               "quarter": 0,
@@ -10266,7 +10792,7 @@
           },
           "relative_forecast": {
             "version": "integrated-v2",
-            "advantage": 0.6055558030948629,
+            "advantage": 2.8085558030948627,
             "distribution_kind": "nonopposed",
             "ours": {
               "base": 26.476483545582628,
@@ -10274,11 +10800,11 @@
                 "기술": 17.870413663215455,
                 "농림수산": 39.2270819327735
               },
-              "expert": 0.0,
+              "expert": 5.0,
               "political": 4.0,
               "royal": 0.0,
               "budget": 0.0,
-              "advantage": 0.5175209112030272,
+              "advantage": 2.7205209112030273,
               "development_log2": 0.04352091120302726,
               "initial_anchor": {
                 "quarter": 0,
@@ -10304,11 +10830,11 @@
             "requirement": 0.4054651081081644,
             "probabilities": {
               "초실패": 0,
-              "대실패": 0.05307364462162374,
-              "실패": 0.3,
-              "성공": 0.40000000000000013,
-              "대성공": 0.24692635537837615,
-              "초성공": 0
+              "대실패": 0,
+              "실패": 0.05686358370767064,
+              "성공": 0.39999999999999997,
+              "대성공": 0.4000000000000001,
+              "초성공": 0.14313641629232932
             }
           }
         },
@@ -11280,7 +11806,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 37,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -11290,15 +11816,17 @@
             "조선 기술": 2,
             "조선 농림수산": 5,
             "왕권파": 4,
-            "자원·동력 역량": 0
+            "자원·동력 역량": 0,
+            "공업·기술 역량": 5
           },
           "excluded": [],
-          "total": 11,
+          "total": 16,
           "source_field_id": 116,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
-            116
+            116,
+            137
           ]
         },
         "2": {
@@ -11343,13 +11871,15 @@
       "completion_bonuses": {
         "1": {
           "parts": {
-            "자원·동력 역량": 0
+            "자원·동력 역량": 0,
+            "공업·기술 역량": 5
           },
           "excluded": [],
-          "total": 0,
+          "total": 5,
           "source_field_id": 116,
           "applied_capacity_field_ids": [
-            116
+            116,
+            137
           ],
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
@@ -11624,7 +12154,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "a285942f5f9bc27bc618f3374eb4d97b1d95aaf8ca1175fa44231344d646e918"
+      "disclosure_hash": "bc1b3ccde8e7199d396788b3d63ab98914399884951d16934f9e345b327da678"
     },
     "q37-slot-3-event": {
       "id": "q37-slot-3-event",
@@ -11993,7 +12523,27 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q37-slot-3-event-2"
+            "policy_id": "q37-slot-3-event-2",
+            "capacity_reviews": [
+              {
+                "field_id": 126,
+                "request_id": "capacity-review-ec205976854de443c14a287c",
+                "applies": true,
+                "reason": "공개안의 청 측 창구와 전달안·수신 확인·지연 회답 설명을 맞추는 친선 문답 → 청 측과 인계 조건·연락 책임의 이해를 맞추는 상대국 교섭 → 기본 교통·물류의 국내 전달안 구성과 구별되므로 적용."
+              },
+              {
+                "field_id": 104,
+                "request_id": "capacity-review-ee5075c1989abfd9e72dc87e",
+                "applies": false,
+                "reason": "공개안의 청 측 창구와 친선 문답 및 사용자 조정 → 실제 외국 교섭은 청나라교섭에 반영했다. 별도 대외 방침 통일·관계 조정은 명시되지 않았으며 동일 문답을 외교총괄로 다시 세지 않아 제외."
+              },
+              {
+                "field_id": 102,
+                "request_id": "capacity-review-c97807cfd2210b8ff22d2987",
+                "applies": false,
+                "reason": "공개안의 공식 인편 전달·인계 지점·수신 확인 및 사용자 조정 → 기본 물류 전달 책임과 상대국 교섭이다. 별도 국내 관청의 업무분장·집행체계 개편이 없어 그런 행동을 보충하지 않고 제외."
+              }
+            ]
           },
           "effect_review": {
             "primary": "diplomatic_attitude",
@@ -12221,11 +12771,11 @@
               "교통·통신": 377.2483356312097,
               "외교": 240.4737238333801
             },
-            "expert": 4.0,
+            "expert": 5.0,
             "political": 4.0,
             "royal": 0.0,
             "budget": 0.0,
-            "advantage": 1.9201080634829875,
+            "advantage": 2.3607080634829876,
             "development_log2": 0.2475080634829876,
             "initial_anchor": {
               "quarter": 0,
@@ -12249,7 +12799,7 @@
           },
           "relative_forecast": {
             "version": "integrated-v2",
-            "advantage": 2.6364506852331013,
+            "advantage": 2.943020165233101,
             "distribution_kind": "opposed",
             "ours": {
               "base": 301.19480752360556,
@@ -12257,11 +12807,11 @@
                 "교통·통신": 377.2483356312097,
                 "외교": 240.4737238333801
               },
-              "expert": 4.0,
+              "expert": 5.0,
               "political": 4.0,
               "royal": 0.0,
               "budget": 0.0,
-              "advantage": 1.9201080634829875,
+              "advantage": 2.3607080634829876,
               "development_log2": 0.2475080634829876,
               "initial_anchor": {
                 "quarter": 0,
@@ -12318,11 +12868,11 @@
             "requirement": 0,
             "probabilities": {
               "초실패": 0,
-              "대실패": 0.0017072602975513717,
-              "실패": 0.06512178089265411,
-              "성공": 0.22682904119020547,
-              "대성공": 0.36000000000000004,
-              "초성공": 0.346341917619589
+              "대실패": 0,
+              "실패": 0.050067436706583424,
+              "성공": 0.20675658227544458,
+              "대성공": 0.35337829113772223,
+              "초성공": 0.38979768988024976
             }
           }
         },
@@ -12991,7 +13541,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 37,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -13023,10 +13573,14 @@
             "조선 교통·통신": 4,
             "조선 외교": 3,
             "왕권파": 4,
-            "교통·물류 역량": 4
+            "교통·물류 역량": 4,
+            "청나라교섭 역량": 1
           },
-          "excluded": [],
-          "total": 15,
+          "excluded": [
+            "외교총괄 역량: 공개안의 청 측 창구와 친선 문답 및 사용자 조정 → 실제 외국 교섭은 청나라교섭에 반영했다. 별도 대외 방침 통일·관계 조정은 명시되지 않았으며 동일 문답을 외교총괄로 다시 세지 않아 제외.",
+            "내무행정 역량: 공개안의 공식 인편 전달·인계 지점·수신 확인 및 사용자 조정 → 기본 물류 전달 책임과 상대국 교섭이다. 별도 국내 관청의 업무분장·집행체계 개편이 없어 그런 행동을 보충하지 않고 제외."
+          ],
+          "total": 16,
           "source_field_id": 115,
           "automatic_modifier_ids": [
             "1838q3-event-2:component",
@@ -13041,7 +13595,8 @@
             "q26-russia-russian-railway:project:completion:component"
           ],
           "applied_capacity_field_ids": [
-            115
+            115,
+            126
           ]
         },
         "3": {
@@ -13308,7 +13863,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "20419291cd60f0e1b5aa2ee5d246002469ad912ffe44f7cce5e8768571a9319f"
+      "disclosure_hash": "387ba4e9cad83740bb5a3279b24c991823a1da1464bea15352a55474c2ca3674"
     },
     "q37-slot-4-event": {
       "id": "q37-slot-4-event",
@@ -13627,7 +14182,21 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q37-slot-4-event-2"
+            "policy_id": "q37-slot-4-event-2",
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "capacity-review-faa90008f4c35ebe5d02e0da",
+                "applies": false,
+                "reason": "공개안의 관측 시각순 보고 묶음·인계·오류 교정 및 사용자 이어 보내기 → 기존 전달 운용이다. 관청의 별도 업무분장·집행체계 조정이 없고 일반적인 보고 처리를 내무행정으로 추가하지 않으므로 제외."
+              },
+              {
+                "field_id": 131,
+                "request_id": "capacity-review-94028ff7c4c19363704f10ff",
+                "applies": true,
+                "reason": "공개안의 관측 시각순 보고·최신 위치와 지난 위치 구분·전달 오류 교정 및 사용자 이어 보내기 → 보고 내용의 시점·순서·정확성을 유지하는 통신 운용 → 기본 교통·물류의 물리적 인편 인계와 구별되는 메시지 전달 품질 관리로 적용."
+              }
+            ]
           },
           "effect_review": {
             "primary": "growth",
@@ -13805,11 +14374,11 @@
               "교통·통신": 377.2483356312097,
               "해군": 132.21861298559526
             },
-            "expert": 4.0,
+            "expert": 5.0,
             "political": 4.0,
             "royal": 0.0,
             "budget": 0.0,
-            "advantage": 1.1337976405963035,
+            "advantage": 1.5743976405963034,
             "development_log2": 0.024997640596303494,
             "initial_anchor": {
               "quarter": 0,
@@ -13833,7 +14402,7 @@
           },
           "relative_forecast": {
             "version": "integrated-v2",
-            "advantage": 1.5408133140777371,
+            "advantage": 1.847382794077737,
             "distribution_kind": "opposed",
             "ours": {
               "base": 223.33663310859444,
@@ -13841,11 +14410,11 @@
                 "교통·통신": 377.2483356312097,
                 "해군": 132.21861298559526
               },
-              "expert": 4.0,
+              "expert": 5.0,
               "political": 4.0,
               "royal": 0.0,
               "budget": 0.0,
-              "advantage": 1.1337976405963035,
+              "advantage": 1.5743976405963034,
               "development_log2": 0.024997640596303494,
               "initial_anchor": {
                 "quarter": 0,
@@ -13902,11 +14471,11 @@
             "requirement": 0,
             "probabilities": {
               "초실패": 0,
-              "대실패": 0.04320853697469944,
-              "실패": 0.13320853697469942,
-              "성공": 0.31761138263293265,
-              "대성공": 0.3223886173670674,
-              "초성공": 0.18358292605060111
+              "대실패": 0.024472191963384286,
+              "실패": 0.11170828794507642,
+              "성공": 0.2889443839267685,
+              "대성공": 0.3455278080366158,
+              "초성공": 0.22934732812815495
             }
           }
         },
@@ -14460,7 +15029,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 37,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -14496,10 +15065,13 @@
             "조선 교통·통신": 4,
             "조선 해군": 1,
             "왕권파": 4,
-            "교통·물류 역량": 4
+            "교통·물류 역량": 4,
+            "통신운영 역량": 1
           },
-          "excluded": [],
-          "total": 13,
+          "excluded": [
+            "내무행정 역량: 공개안의 관측 시각순 보고 묶음·인계·오류 교정 및 사용자 이어 보내기 → 기존 전달 운용이다. 관청의 별도 업무분장·집행체계 조정이 없고 일반적인 보고 처리를 내무행정으로 추가하지 않으므로 제외."
+          ],
+          "total": 14,
           "source_field_id": 115,
           "automatic_modifier_ids": [
             "1838q3-event-2:component",
@@ -14514,7 +15086,8 @@
             "q26-russia-russian-railway:project:completion:component"
           ],
           "applied_capacity_field_ids": [
-            115
+            115,
+            131
           ]
         },
         "3": {
@@ -14785,7 +15358,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "07c703a2a9e4f043510145d52afe0c4d90d5505347267de923fe2fe4f0ab1958"
+      "disclosure_hash": "1dfb7d1b90ab2609bfab54a08583d6c65f3eb326c092fb720857b47e8323e285"
     }
   },
   "schedule": [
@@ -15975,7 +16548,13 @@
       "requested_title": "자유행동 · 백성들의 권리구제 개선 논의",
       "free_action": true,
       "requested_type": "policy_competition",
-      "context_summary": "현행 민형사법체계 아래 백성들이 권리 침해를 호소하고 실제 시정·구제를 받을 방법을 국왕·대신이 논의한다. 구체 범위·집행안·대표·비용은 미확정. 실제 저지 상대를 임의 생성하지 않는다."
+      "context_summary": "현행 민형사법체계 아래 백성들이 권리 침해를 호소하고 실제 시정·구제를 받을 방법을 국왕·대신이 논의한다. 구체 범위·집행안·대표·비용은 미확정. 실제 저지 상대를 임의 생성하지 않는다.",
+      "title": "자유행동 · 백성들의 권리구제 개선 논의",
+      "player_hold": {
+        "status": "pending",
+        "player_text": "자유행동은 잠시 보류.",
+        "quarter": 37
+      }
     }
   ],
   "history_review": [],
@@ -16574,6 +17153,36 @@
           "reason": "도량형·환산·공적 출납 시행의 일관성"
         }
       ]
+    },
+    {
+      "opportunity_id": "q37-slot-1-event:immediate",
+      "quarter": 37,
+      "grade": "대실패",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "reason": "수사적 경위 재구성으로 확인하지 않은 원인 단정을 걷어내고 검증된 사용법을 남긴다.",
+          "scope": "node",
+          "node_id": "joseon-node-08",
+          "score": "기술"
+        }
+      ]
+    },
+    {
+      "opportunity_id": "q37-slot-4-event:immediate",
+      "quarter": 37,
+      "grade": "성공",
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "reason": "보고 운송과 인계 순서를 고쳐 옛 관측을 새 위치로 오인하지 않게 한다.",
+          "scope": "central",
+          "node_id": null,
+          "score": "해군"
+        }
+      ]
     }
   ],
   "offered_opportunities": [
@@ -16668,7 +17277,56 @@
       "score": "해군"
     }
   ],
-  "selected_opportunities": [],
+  "selected_opportunities": [
+    {
+      "event_id": "q37-slot-1-event",
+      "quarter": 37,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "reason": "신체 접촉 위험과 작업 동작을 연결해 등잔의 안전한 이용 기술을 정한다.",
+          "scope": "node",
+          "node_id": "joseon-node-08",
+          "score": "기술"
+        }
+      ]
+    },
+    {
+      "event_id": "q37-slot-2-event",
+      "quarter": 37,
+      "stage": "start",
+      "targets": [
+        {
+          "country": "조선",
+          "scope": "node",
+          "node_id": "joseon-node-09",
+          "score": "농림수산",
+          "reason": "종자의 발아 비교 기능으로 지역 생산 기반을 개선한다."
+        }
+      ]
+    },
+    {
+      "event_id": "q37-slot-3-event",
+      "quarter": 37,
+      "stage": "immediate",
+      "targets": []
+    },
+    {
+      "event_id": "q37-slot-4-event",
+      "quarter": 37,
+      "stage": "immediate",
+      "targets": [
+        {
+          "country": "조선",
+          "reason": "보고 운송과 인계 순서를 고쳐 옛 관측을 새 위치로 오인하지 않게 한다.",
+          "scope": "central",
+          "node_id": null,
+          "score": "해군"
+        }
+      ]
+    }
+  ],
   "draws": {
     "1836q1-chungcheong-records:project:completion": {
       "sides": 20,
@@ -16909,6 +17567,34 @@
     "standard-weights-measures-units-discussion:project:completion:reward": {
       "sides": 6,
       "value": 6
+    },
+    "q37-slot-1-event:relative": {
+      "sides": 9007199254740992,
+      "value": 1856926838458633
+    },
+    "q37-slot-1-event:faction": {
+      "sides": 2,
+      "value": 1
+    },
+    "q37-slot-2-event:relative": {
+      "sides": 9007199254740992,
+      "value": 831876607188522
+    },
+    "q37-slot-3-event:relative": {
+      "sides": 9007199254740992,
+      "value": 930519355941896
+    },
+    "q37-slot-3-event:faction": {
+      "sides": 1,
+      "value": 1
+    },
+    "q37-slot-4-event:relative": {
+      "sides": 9007199254740992,
+      "value": 2006158651190574
+    },
+    "q37-slot-4-event:faction": {
+      "sides": 1,
+      "value": 1
     }
   },
   "transactions": [
@@ -17011,6 +17697,31 @@
       "id": "prepare-free-action:public-rights-remedies-discussion",
       "quarter": 37,
       "revision": 1191
+    },
+    {
+      "id": "revalidate:q37-capacities-and-hold-rights-discussion",
+      "quarter": 37,
+      "revision": 1192
+    },
+    {
+      "id": "resolve:q37-slot-1-event",
+      "quarter": 37,
+      "revision": 1193
+    },
+    {
+      "id": "resolve:q37-slot-2-event",
+      "quarter": 37,
+      "revision": 1194
+    },
+    {
+      "id": "resolve:q37-slot-3-event",
+      "quarter": 37,
+      "revision": 1195
+    },
+    {
+      "id": "resolve:q37-slot-4-event",
+      "quarter": 37,
+      "revision": 1196
     }
   ],
   "settlements": [
@@ -17626,6 +18337,720 @@
         "draw": 2516603041790057,
         "sides": 9007199254740992,
         "z": 0.2880638342405826,
+        "grade": "성공"
+      }
+    },
+    {
+      "id": "q37-slot-1-event",
+      "kind": "event",
+      "quarter": 37,
+      "reporter_id": "person-29-police-commissioner-10",
+      "title": "평안도 · 넘어지는 등잔의 원인과 안전한 사용법",
+      "speech": "전하, 원인과 취급법을 충분히 가리지 못해 위험을 줄이는 기술 개선이 미흡했습니다.",
+      "choice": 2,
+      "adopted": 1,
+      "grade": "대실패",
+      "player_die": 1856926838458633,
+      "player_bonus": 7,
+      "player_final": -4.229864909985992,
+      "adjustment": 0,
+      "judgment_mode": "baseline_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": 1,
+        "die": null,
+        "bonus": 8,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": null,
+          "bonus": 8,
+          "final": null
+        }
+      ],
+      "opponent_name": "조현주",
+      "margin": -4.229864909985992,
+      "bonuses": {
+        "parts": {
+          "조선 보건": 1,
+          "조선 기술": 2,
+          "왕권파": 4,
+          "의료·보건 역량": 0
+        },
+        "excluded": [
+          "통계·정책평가 역량: 공개안의 손·옷자락 접촉 위치와 화상 위험 점검 및 사용자 자리 살피기 → 기존 보건 위험·동작 점검을 수행하는 것이다. 별도 조사 설계·집계·비교 평가 과업이 없고 단순 관찰을 통계 전문성으로 확장하지 않으므로 제외."
+        ],
+        "total": 7,
+        "source_field_id": 132,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          132
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 기술": 2,
+          "풍양조씨파": 1,
+          "치안·수사 역량": 0
+        },
+        "excluded": [],
+        "total": 8,
+        "source_field_id": 110,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          110
+        ]
+      },
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "12.65834002782498936950020967431556055397",
+      "cash_after": "11.65834002782498936950020967431556055397",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 평안도 기술 연성장 보정",
+          "annual_pp": "-0.55",
+          "start": 38,
+          "end": 78,
+          "reward_die": null,
+          "growth_pool": {
+            "id": "q37-slot-1-event-1",
+            "field": "기술",
+            "total": "-0.55",
+            "count": 1,
+            "nodes": [
+              "평안도"
+            ]
+          }
+        },
+        {
+          "label": "파벌 이전",
+          "from": "왕권파",
+          "to": "풍양조씨파",
+          "amount": "1",
+          "faction_before": {
+            "왕권파": "76",
+            "풍양조씨파": "15"
+          },
+          "faction_after": {
+            "왕권파": "75",
+            "풍양조씨파": "16"
+          }
+        },
+        {
+          "label": "직접 선택안 실패 왕권",
+          "before": "314.4902197526213842851659960961492779106",
+          "after": "313.2322588736108987480253321117646807990"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": -0.06637227302917734,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 15.563349768525335,
+          "national_scores": {
+            "보건": 10.940439689681002,
+            "기술": 22.139682031784975
+          },
+          "expert": 0.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -1.8761541264239125,
+          "development_log2": -0.09495412642391265,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-08",
+            "fields": [
+              "보건",
+              "기술"
+            ],
+            "initial_scores": {
+              "보건": 10.0,
+              "기술": 20.0
+            },
+            "initial_national_scores": {
+              "보건": 100.0,
+              "기술": 165.0
+            },
+            "national_bonus": 3,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 32.782111188422654,
+          "national_scores": {
+            "행정": 48.54030028196671,
+            "기술": 22.139682031784975
+          },
+          "expert": 0.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -1.4923614151687694,
+          "development_log2": 0.01943858483123062,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-08",
+            "fields": [
+              "행정",
+              "기술"
+            ],
+            "initial_scores": {
+              "행정": 40.0,
+              "기술": 20.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "기술": 165.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0.04997609385463842,
+          "대실패": 0.20663479180618455,
+          "실패": 0.25997609385463843,
+          "성공": 0.3133652081938154,
+          "대성공": 0.1533652081938155,
+          "초성공": 0.016682604096907694
+        },
+        "draw": 1856926838458633,
+        "sides": 9007199254740992,
+        "z": -4.229864909985992,
+        "grade": "대실패"
+      }
+    },
+    {
+      "id": "q37-slot-2-event",
+      "kind": "event",
+      "quarter": 37,
+      "reporter_id": "person-12-electricity-director-16",
+      "title": "함경도 · 공동 종자 발아 비교칸 마련",
+      "speech": "전하, 종자 발아 비교칸을 마련하는 공사에 착수했습니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "성공",
+      "player_die": 831876607188522,
+      "player_bonus": 16,
+      "player_final": -0.1450672741289527,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": -0.1450672741289527,
+      "bonuses": {
+        "parts": {
+          "조선 기술": 2,
+          "조선 농림수산": 5,
+          "왕권파": 4,
+          "자원·동력 역량": 0,
+          "공업·기술 역량": 5
+        },
+        "excluded": [],
+        "total": 16,
+        "source_field_id": 116,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          116,
+          137
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "11.65834002782498936950020967431556055397",
+      "cash_after": "8.65834002782498936950020967431556055397",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "장기 착수",
+          "project_id": "q37-slot-2-event:project",
+          "paid": "3.00",
+          "duration": 3,
+          "due": 40
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "313.2322588736108987480253321117646807990",
+          "after": "313.8587233913581205455213827759882101606"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 2.8085558030948627,
+        "distribution_kind": "nonopposed",
+        "ours": {
+          "base": 26.476483545582628,
+          "national_scores": {
+            "기술": 17.870413663215455,
+            "농림수산": 39.2270819327735
+          },
+          "expert": 5.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 2.7205209112030273,
+          "development_log2": 0.04352091120302726,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-09",
+            "fields": [
+              "기술",
+              "농림수산"
+            ],
+            "initial_scores": {
+              "기술": 15.0,
+              "농림수산": 35.0
+            },
+            "initial_national_scores": {
+              "기술": 165.0,
+              "농림수산": 415.0
+            },
+            "national_bonus": 7,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": null,
+        "requirement": 0.4054651081081644,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0,
+          "실패": 0.05686358370767064,
+          "성공": 0.39999999999999997,
+          "대성공": 0.4000000000000001,
+          "초성공": 0.14313641629232932
+        },
+        "draw": 831876607188522,
+        "sides": 9007199254740992,
+        "z": -0.1450672741289527,
+        "grade": "성공"
+      }
+    },
+    {
+      "id": "q37-slot-3-event",
+      "kind": "event",
+      "quarter": 37,
+      "reporter_id": "person-17-army-chief-20",
+      "title": "중앙 1 · 청 친선 사절 연락의 호위·인계 범위",
+      "speech": "전하, 현행 예우 안에서 청 측과 호위·연락 범위의 설명을 교환했습니다.",
+      "choice": 2,
+      "adopted": 2,
+      "grade": "성공",
+      "player_die": 930519355941896,
+      "player_bonus": 16,
+      "player_final": 0.8972534707660138,
+      "adjustment": 0,
+      "judgment_mode": "baseline_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": 1,
+        "die": null,
+        "bonus": 9,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": null,
+          "bonus": 9,
+          "final": null
+        }
+      ],
+      "opponent_name": "이태연",
+      "margin": 0.8972534707660138,
+      "bonuses": {
+        "parts": {
+          "조선 교통·통신": 4,
+          "조선 외교": 3,
+          "왕권파": 4,
+          "교통·물류 역량": 4,
+          "청나라교섭 역량": 1
+        },
+        "excluded": [
+          "외교총괄 역량: 공개안의 청 측 창구와 친선 문답 및 사용자 조정 → 실제 외국 교섭은 청나라교섭에 반영했다. 별도 대외 방침 통일·관계 조정은 명시되지 않았으며 동일 문답을 외교총괄로 다시 세지 않아 제외.",
+          "내무행정 역량: 공개안의 공식 인편 전달·인계 지점·수신 확인 및 사용자 조정 → 기본 물류 전달 책임과 상대국 교섭이다. 별도 국내 관청의 업무분장·집행체계 개편이 없어 그런 행동을 보충하지 않고 제외."
+        ],
+        "total": 16,
+        "source_field_id": 115,
+        "automatic_modifier_ids": [
+          "1838q3-event-2:component",
+          "joseon1836-modifier-05",
+          "national-road-network-improvement:project:facility-capacity",
+          "q26-russia-russian-railway:project:completion:component"
+        ],
+        "applied_modifier_ids": [
+          "1838q3-event-2:component",
+          "joseon1836-modifier-05",
+          "national-road-network-improvement:project:facility-capacity",
+          "q26-russia-russian-railway:project:completion:component"
+        ],
+        "applied_capacity_field_ids": [
+          115,
+          126
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 육군": 3,
+          "조선 외교": 3,
+          "풍양조씨파": 1,
+          "육군작전 역량": 2
+        },
+        "excluded": [],
+        "total": 9,
+        "source_field_id": 120,
+        "automatic_modifier_ids": [
+          "q26-russia-army-doctrine:component",
+          "q26-russia-army-doctrine:project:completion-capacity"
+        ],
+        "applied_modifier_ids": [
+          "q26-russia-army-doctrine:component",
+          "q26-russia-army-doctrine:project:completion-capacity"
+        ],
+        "applied_capacity_field_ids": [
+          120
+        ]
+      },
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "8.65834002782498936950020967431556055397",
+      "cash_after": "7.65834002782498936950020967431556055397",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "청나라 태도",
+          "before": "66",
+          "after": "67"
+        },
+        {
+          "label": "파벌 이전",
+          "from": "풍양조씨파",
+          "to": "왕권파",
+          "amount": "1",
+          "faction_before": {
+            "풍양조씨파": "16",
+            "왕권파": "75"
+          },
+          "faction_after": {
+            "풍양조씨파": "15",
+            "왕권파": "76"
+          }
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "313.8587233913581205455213827759882101606",
+          "after": "314.4864408381408367866124255415401865809"
+        },
+        {
+          "label": "외교 협력 성립",
+          "country": "청나라",
+          "name": "친선 사절 호위·연락 범위 설명 교환",
+          "collection": "cooperations"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 2.943020165233101,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 301.19480752360556,
+          "national_scores": {
+            "교통·통신": 377.2483356312097,
+            "외교": 240.4737238333801
+          },
+          "expert": 5.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 2.3607080634829876,
+          "development_log2": 0.2475080634829876,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "교통·통신",
+              "외교"
+            ],
+            "initial_scores": {
+              "교통·통신": 300.0,
+              "외교": 160.0
+            },
+            "initial_national_scores": {
+              "교통·통신": 300.0,
+              "외교": 160.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 224.487674703602,
+          "national_scores": {
+            "육군": 209.56433530653777,
+            "외교": 240.4737238333801
+          },
+          "expert": 2.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -1.5805817752220286,
+          "development_log2": 0.17761822477797118,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "육군",
+              "외교"
+            ],
+            "initial_scores": {
+              "육군": 180.0,
+              "외교": 160.0
+            },
+            "initial_national_scores": {
+              "육군": 180.0,
+              "외교": 160.0
+            },
+            "national_bonus": 4,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0,
+          "실패": 0.050067436706583424,
+          "성공": 0.20675658227544458,
+          "대성공": 0.35337829113772223,
+          "초성공": 0.38979768988024976
+        },
+        "draw": 930519355941896,
+        "sides": 9007199254740992,
+        "z": 0.8972534707660138,
+        "grade": "성공"
+      }
+    },
+    {
+      "id": "q37-slot-4-event",
+      "kind": "event",
+      "quarter": 37,
+      "reporter_id": "person-01-interior-minister-2",
+      "title": "중앙 2 · 연안 관측 보고와 수군의 출항 판단",
+      "speech": "전하, 관측한 시각과 전달된 때를 구별하여 수군의 상황 판단을 개선했습니다.",
+      "choice": 2,
+      "adopted": 2,
+      "grade": "성공",
+      "player_die": 2006158651190574,
+      "player_bonus": 14,
+      "player_final": 0.9582240098346753,
+      "adjustment": 0,
+      "judgment_mode": "baseline_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": 1,
+        "die": null,
+        "bonus": 10,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": null,
+          "bonus": 10,
+          "final": null
+        }
+      ],
+      "opponent_name": "민서하",
+      "margin": 0.9582240098346753,
+      "bonuses": {
+        "parts": {
+          "조선 교통·통신": 4,
+          "조선 해군": 1,
+          "왕권파": 4,
+          "교통·물류 역량": 4,
+          "통신운영 역량": 1
+        },
+        "excluded": [
+          "내무행정 역량: 공개안의 관측 시각순 보고 묶음·인계·오류 교정 및 사용자 이어 보내기 → 기존 전달 운용이다. 관청의 별도 업무분장·집행체계 조정이 없고 일반적인 보고 처리를 내무행정으로 추가하지 않으므로 제외."
+        ],
+        "total": 14,
+        "source_field_id": 115,
+        "automatic_modifier_ids": [
+          "1838q3-event-2:component",
+          "joseon1836-modifier-05",
+          "national-road-network-improvement:project:facility-capacity",
+          "q26-russia-russian-railway:project:completion:component"
+        ],
+        "applied_modifier_ids": [
+          "1838q3-event-2:component",
+          "joseon1836-modifier-05",
+          "national-road-network-improvement:project:facility-capacity",
+          "q26-russia-russian-railway:project:completion:component"
+        ],
+        "applied_capacity_field_ids": [
+          115,
+          131
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 해군": 1,
+          "안동김씨파": 0,
+          "내무행정 역량": 4
+        },
+        "excluded": [],
+        "total": 10,
+        "source_field_id": 102,
+        "automatic_modifier_ids": [
+          "interior-administration-positive-foundation:project:completion-capacity",
+          "joseon1836-modifier-01",
+          "royal-order-confusion-remedy-accountability:project:completion:component",
+          "university-establishment-discussion:project:faculty:administration"
+        ],
+        "applied_modifier_ids": [
+          "interior-administration-positive-foundation:project:completion-capacity",
+          "joseon1836-modifier-01",
+          "royal-order-confusion-remedy-accountability:project:completion:component",
+          "university-establishment-discussion:project:faculty:administration"
+        ],
+        "applied_capacity_field_ids": [
+          102
+        ]
+      },
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "7.65834002782498936950020967431556055397",
+      "cash_after": "6.65834002782498936950020967431556055397",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "조선 중앙 해군 연성장 보정",
+          "annual_pp": "0.5000",
+          "start": 38,
+          "end": 78,
+          "reward_die": null
+        },
+        {
+          "label": "파벌 이전",
+          "from": "안동김씨파",
+          "to": "왕권파",
+          "amount": "1",
+          "faction_before": {
+            "안동김씨파": "9",
+            "왕권파": "76"
+          },
+          "faction_after": {
+            "안동김씨파": "8",
+            "왕권파": "77"
+          }
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "314.4864408381408367866124255415401865809",
+          "after": "315.1154137198171184601856503926232669541"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 1.847382794077737,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 223.33663310859444,
+          "national_scores": {
+            "교통·통신": 377.2483356312097,
+            "해군": 132.21861298559526
+          },
+          "expert": 5.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.5743976405963034,
+          "development_log2": 0.024997640596303494,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "교통·통신",
+              "해군"
+            ],
+            "initial_scores": {
+              "교통·통신": 300.0,
+              "해군": 120.0
+            },
+            "initial_national_scores": {
+              "교통·통신": 300.0,
+              "해군": 120.0
+            },
+            "national_bonus": 5,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 248.54824407882194,
+          "national_scores": {
+            "행정": 467.22793591395464,
+            "해군": 132.21861298559526
+          },
+          "expert": 4.0,
+          "political": 0.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -0.7922480889460735,
+          "development_log2": -0.005048088946073559,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "해군"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "해군": 120.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "해군": 120.0
+            },
+            "national_bonus": 5,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.024472191963384286,
+          "실패": 0.11170828794507642,
+          "성공": 0.2889443839267685,
+          "대성공": 0.3455278080366158,
+          "초성공": 0.22934732812815495
+        },
+        "draw": 2006158651190574,
+        "sides": 9007199254740992,
+        "z": 0.9582240098346753,
         "grade": "성공"
       }
     }
@@ -19443,6 +20868,19 @@
         "name": "함경 장시 습득물 공동 보관·인계칸",
         "modifier": 1,
         "id": "q33-slot-1-event:project:facility-capacity"
+      }
+    },
+    {
+      "project_id": "q37-slot-2-event:project",
+      "status": "pending",
+      "modifier": {
+        "country": "조선",
+        "kind": "facility",
+        "field_id": 116,
+        "field_name": "자원·동력",
+        "name": "함경 공동 종자 발아 비교칸",
+        "modifier": 1,
+        "id": "q37-slot-2-event:project:facility-capacity"
       }
     }
   ],
@@ -21644,7 +23082,141 @@
     }
   },
   "held_events": [],
-  "capacity_requests": [],
+  "capacity_requests": [
+    {
+      "id": "capacity-review-168fefd82ba95b6a865374ef",
+      "policy_id": "q37-slot-1-event-2",
+      "country": "조선",
+      "field_id": 111,
+      "player_text": "평: 2 통계·정책평가로 자리 살피기. 함: 1 공업·기술역량으로 만들기 중1: 2 청나라교섭 외교총괄 내무행정역량으로 조정. 중2: 2 내무행정, 통신운영역량으로 이어 보내기 자유행동은 잠시 보류.",
+      "event_id": "q37-slot-1-event",
+      "choice": 2,
+      "evidence": [
+        {
+          "quote": "통계·정책평가",
+          "action": "기존 사용자의 손·옷자락이 뜨거운 부분에 닿기 쉬운 위치와 화상 위험을 보건 관점에서 살펴, 불을 붙이지 않은 동작 점검으로 안전거리를 정하고 기존 작업대의 물건 배치를 바꾸어 안전한 사용 방법을 익히게 한다.",
+          "decision": "exclude",
+          "reason": "공개안의 손·옷자락 접촉 위치와 화상 위험 점검 및 사용자 자리 살피기 → 기존 보건 위험·동작 점검을 수행하는 것이다. 별도 조사 설계·집계·비교 평가 과업이 없고 단순 관찰을 통계 전문성으로 확장하지 않으므로 제외."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 37
+    },
+    {
+      "id": "capacity-review-b49c70729e9d8c467a84022d",
+      "policy_id": "q37-slot-2-event-1",
+      "country": "조선",
+      "field_id": 137,
+      "player_text": "평: 2 통계·정책평가로 자리 살피기. 함: 1 공업·기술역량으로 만들기 중1: 2 청나라교섭 외교총괄 내무행정역량으로 조정. 중2: 2 내무행정, 통신운영역량으로 이어 보내기 자유행동은 잠시 보류.",
+      "event_id": "q37-slot-2-event",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "공업·기술",
+          "action": "기존 공공 공간 한 칸의 화로·통풍 위치를 안전하게 정비하고 견본 선반·받침·표식을 갖추어 같은 온기와 습기 조건을 유지할 종자 발아 비교칸을 구축한다.",
+          "decision": "apply",
+          "reason": "공개안의 공간 정비와 견본 선반·받침·표식 구축 및 사용자 만들기 → 선반·받침·작업 구획을 실제 제작·설치하는 공작 기술이 시설 구축에 직접 기여 → 기본 자원·동력의 열·화로·통풍 운용과 구별되므로 적용."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 37
+    },
+    {
+      "id": "capacity-review-ec205976854de443c14a287c",
+      "policy_id": "q37-slot-3-event-2",
+      "country": "조선",
+      "field_id": 126,
+      "player_text": "평: 2 통계·정책평가로 자리 살피기. 함: 1 공업·기술역량으로 만들기 중1: 2 청나라교섭 외교총괄 내무행정역량으로 조정. 중2: 2 내무행정, 통신운영역량으로 이어 보내기 자유행동은 잠시 보류.",
+      "event_id": "q37-slot-3-event",
+      "choice": 2,
+      "evidence": [
+        {
+          "quote": "청나라교섭",
+          "action": "기존 공식 인편을 이용해 사절 관련 연락의 출발·인계 지점·수신 확인과 지연 회답을 구분한 전달안을 작성하고 청 측 창구와 설명을 맞추어 무제한 운송 제공으로 오해하지 않는 친선 문답을 교환한다.",
+          "decision": "apply",
+          "reason": "공개안의 청 측 창구와 전달안·수신 확인·지연 회답 설명을 맞추는 친선 문답 → 청 측과 인계 조건·연락 책임의 이해를 맞추는 상대국 교섭 → 기본 교통·물류의 국내 전달안 구성과 구별되므로 적용."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 37
+    },
+    {
+      "id": "capacity-review-ee5075c1989abfd9e72dc87e",
+      "policy_id": "q37-slot-3-event-2",
+      "country": "조선",
+      "field_id": 104,
+      "player_text": "평: 2 통계·정책평가로 자리 살피기. 함: 1 공업·기술역량으로 만들기 중1: 2 청나라교섭 외교총괄 내무행정역량으로 조정. 중2: 2 내무행정, 통신운영역량으로 이어 보내기 자유행동은 잠시 보류.",
+      "event_id": "q37-slot-3-event",
+      "choice": 2,
+      "evidence": [
+        {
+          "quote": "외교총괄",
+          "action": "기존 공식 인편을 이용해 사절 관련 연락의 출발·인계 지점·수신 확인과 지연 회답을 구분한 전달안을 작성하고 청 측 창구와 설명을 맞추어 무제한 운송 제공으로 오해하지 않는 친선 문답을 교환한다.",
+          "decision": "exclude",
+          "reason": "공개안의 청 측 창구와 친선 문답 및 사용자 조정 → 실제 외국 교섭은 청나라교섭에 반영했다. 별도 대외 방침 통일·관계 조정은 명시되지 않았으며 동일 문답을 외교총괄로 다시 세지 않아 제외."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 37
+    },
+    {
+      "id": "capacity-review-c97807cfd2210b8ff22d2987",
+      "policy_id": "q37-slot-3-event-2",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "평: 2 통계·정책평가로 자리 살피기. 함: 1 공업·기술역량으로 만들기 중1: 2 청나라교섭 외교총괄 내무행정역량으로 조정. 중2: 2 내무행정, 통신운영역량으로 이어 보내기 자유행동은 잠시 보류.",
+      "event_id": "q37-slot-3-event",
+      "choice": 2,
+      "evidence": [
+        {
+          "quote": "내무행정",
+          "action": "기존 공식 인편을 이용해 사절 관련 연락의 출발·인계 지점·수신 확인과 지연 회답을 구분한 전달안을 작성하고 청 측 창구와 설명을 맞추어 무제한 운송 제공으로 오해하지 않는 친선 문답을 교환한다.",
+          "decision": "exclude",
+          "reason": "공개안의 공식 인편 전달·인계 지점·수신 확인 및 사용자 조정 → 기본 물류 전달 책임과 상대국 교섭이다. 별도 국내 관청의 업무분장·집행체계 개편이 없어 그런 행동을 보충하지 않고 제외."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 37
+    },
+    {
+      "id": "capacity-review-faa90008f4c35ebe5d02e0da",
+      "policy_id": "q37-slot-4-event-2",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "평: 2 통계·정책평가로 자리 살피기. 함: 1 공업·기술역량으로 만들기 중1: 2 청나라교섭 외교총괄 내무행정역량으로 조정. 중2: 2 내무행정, 통신운영역량으로 이어 보내기 자유행동은 잠시 보류.",
+      "event_id": "q37-slot-4-event",
+      "choice": 2,
+      "evidence": [
+        {
+          "quote": "내무행정",
+          "action": "기존 연안 인편의 보고 묶음을 관측 시각 순으로 정리하고 다음 포구 관측과 연결하여 출발·도착 시각을 함께 인계하며, 전달 오류를 교정하는 품을 투입해 수군에 최신 위치와 지난 위치를 구분해 보낸다.",
+          "decision": "exclude",
+          "reason": "공개안의 관측 시각순 보고 묶음·인계·오류 교정 및 사용자 이어 보내기 → 기존 전달 운용이다. 관청의 별도 업무분장·집행체계 조정이 없고 일반적인 보고 처리를 내무행정으로 추가하지 않으므로 제외."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 37
+    },
+    {
+      "id": "capacity-review-94028ff7c4c19363704f10ff",
+      "policy_id": "q37-slot-4-event-2",
+      "country": "조선",
+      "field_id": 131,
+      "player_text": "평: 2 통계·정책평가로 자리 살피기. 함: 1 공업·기술역량으로 만들기 중1: 2 청나라교섭 외교총괄 내무행정역량으로 조정. 중2: 2 내무행정, 통신운영역량으로 이어 보내기 자유행동은 잠시 보류.",
+      "event_id": "q37-slot-4-event",
+      "choice": 2,
+      "evidence": [
+        {
+          "quote": "통신운영",
+          "action": "기존 연안 인편의 보고 묶음을 관측 시각 순으로 정리하고 다음 포구 관측과 연결하여 출발·도착 시각을 함께 인계하며, 전달 오류를 교정하는 품을 투입해 수군에 최신 위치와 지난 위치를 구분해 보낸다.",
+          "decision": "apply",
+          "reason": "공개안의 관측 시각순 보고·최신 위치와 지난 위치 구분·전달 오류 교정 및 사용자 이어 보내기 → 보고 내용의 시점·순서·정확성을 유지하는 통신 운용 → 기본 교통·물류의 물리적 인편 인계와 구별되는 메시지 전달 품질 관리로 적용."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 37
+    }
+  ],
   "opportunity_counts": {
     "joseon-node-01|민심": {
       "offered": 13,
@@ -22536,6 +24108,14 @@
       "due": 38,
       "status": "pending",
       "source_event": "q33-slot-1-event"
+    },
+    {
+      "id": "q37-slot-2-event:project",
+      "kind": "project",
+      "title": "온기와 통풍을 맞춘 비교칸을 만든다",
+      "due": 40,
+      "status": "pending",
+      "source_event": "q37-slot-2-event"
     }
   ],
   "active_commitments": [
@@ -23406,7 +24986,7 @@
       "report_through_quarter": 37
     }
   ],
-  "report_phase": "turn_start",
+  "report_phase": "judgment",
   "completion_capacity_snapshot_version": 1,
   "preparatory_actions": [
     {
@@ -23653,6 +25233,11 @@
       "free_action_origin": {
         "type": "policy_competition",
         "opponent": null
+      },
+      "player_hold": {
+        "status": "pending",
+        "player_text": "자유행동은 잠시 보류.",
+        "quarter": 37
       }
     }
   ],
@@ -37823,6 +39408,16 @@
             "status": "active",
             "start_quarter": 36,
             "source": "q36-slot-4-event"
+          },
+          {
+            "id": "q37-qing-mission-handover-explanation",
+            "name": "친선 사절 호위·연락 범위 설명 교환",
+            "type": "official_courtesy_correspondence",
+            "terms": "1845년 2분기 기존 공식 연락으로 연락과 공문을 넘기는 지점을 맞춘다에 관한 설명을 교환한다. 현행 조약의 예우와 제한된 보호·안내 범위를 유지한다. 새 여행·파병·증원·지휘권 이전·무제한 운송·추가 예물은 약속하지 않는다. 선택지의 총비용은 국내 문답 준비·전달 품이며 별도 청 지원금은 없다.",
+            "end_quarter": 37,
+            "status": "active",
+            "start_quarter": 37,
+            "source": "q37-slot-3-event"
           }
         ],
         "disputes": null,
@@ -38372,16 +39967,20 @@
         "event_id": "q36-slot-4-event",
         "quarter": 36,
         "grade": "성공"
+      },
+      {
+        "kind": "outcome",
+        "country": "청나라",
+        "candidate_id": "friendly_mission",
+        "event_id": "q37-slot-3-event",
+        "quarter": 37,
+        "grade": "성공"
       }
     ],
     "active": {
       "청나라:v2-friendly-actual_opposition-0": {
         "event_id": "q32-slot-4-event",
         "quarter": 32
-      },
-      "청나라:friendly_mission": {
-        "event_id": "q37-slot-3-event",
-        "quarter": 37
       }
     },
     "promises": {
