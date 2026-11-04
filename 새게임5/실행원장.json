@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 1001,
+  "revision": 1002,
   "quarter_index": 30,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -26253,6 +26253,11 @@
       "id": "preview-metric-proposal",
       "quarter": 30,
       "revision": 1001
+    },
+    {
+      "id": "fix-metric-proposal-budget-duration",
+      "quarter": 30,
+      "revision": 1002
     }
   ],
   "settlements": [],
@@ -32299,27 +32304,31 @@
           "서복희 농업협동조합 조합장": "농한기 시범·구단위 환산과 농가 부담 검토"
         },
         "funding": {
-          "state_cash_commitment": null,
+          "state_cash_commitment": "0.00",
           "foreign_originals_confirmed": false,
           "private_contributions_confirmed": false,
           "private_cash_amount": null,
-          "material_and_labor_estimate": null,
-          "basis": "외국 원기 무상확보·단체 전체 기부·공방의 무급노동을 가정하지 않음. 국고0이나 민간 부담 총액을 아직 확정하지 않음."
+          "material_and_labor_estimate": "총액6.00 안에서 견적·계약",
+          "basis": "전국 제도 정비 대규모 기준의 기본 총사업비6을 채택. 중앙 원기 확보와 기존 담당 인력 활용을 전제로 공동 기준기 복제·수선·보관·대조의 재료와 품삯 예산을 민간 자발적 조달 목표6으로 고정한다. 기부·출자·현물·품 제공은 중복 없이 실제 동의액만 모집 장부에 기록. 아직 모금·외국 원기 제공·민간 전체 동의를 확보한 것은 아니다. 국고 보증·적자 대납·강제 할당·모금 성공 자동 확정 없음.",
+          "total_project_budget": "6.00",
+          "private_funding_target": "6.00"
         },
         "duration": {
-          "status": "미확정",
-          "basis": "원기 확보 경로·공동 기준기 수량·제작 품·시행 범위 확정 후 기존 규모·시대 작업량 규정으로 산정"
+          "status": "확정 계획기간",
+          "quarters": 6,
+          "min": 6,
+          "base": 6,
+          "max": 6,
+          "basis": "전국 공동 기준·복제·교습·구단위 이행의 대규모 기본6분기. 외부 원기·자발적 자원 조달과 전국 단계 이행 일정 때문에 단순 반복 제작의 수행력 환산이나 착수 등급으로 기간을 단축하지 않는 개별 고정 일정안. 1~2분기 원기·모금·견적 및 대조안, 3~4분기 확보 재원 내 복제·검사·교습, 5~6분기 신계약·공적 출납의 단계 이행. 미확보 자원을 확보된 것으로 서술하지 않는다."
         },
         "expected_effect": "미터법과 공동 계량·대조·환산 운영체계 정비. 제도/성장 보상·완료 난이도는 범위·비용 확정 후 공개. 아직 역량·성장·시설·원기·재원 획득 없음.",
         "additional_capacity_requests": [],
         "royal_requested": false,
         "publication_review": {
-          "status": "draft_pending_scope_and_funding",
+          "status": "비용·기간 초안 조건 확정·추가 역량 요청 대기",
           "blockers": [
-            "외국 원기 제공 조건 미확정",
-            "공동 기준기 설치 대상·수량 및 제작 재료·품삯 미견적",
-            "민간 자발적 분담의 실제 동의·총액 미확정",
-            "음수로 시작한 현재 턴 유료 선택지 금지; 제작비를0으로 표기하여 우회하지 않음"
+            "국가 현금 지출0; 실제 민간 조달·외국 원기 확보는 사업 내 협의 대상으로 남고 확보 사실을 선기재하지 않음",
+            "추가 역량 요청 반영 후 정식 공개·판정 검수 필요"
           ],
           "rule": "integration: 핵심 범위나 비용이 미정이면 초안으로 유지한다."
         },
@@ -32439,9 +32448,19 @@
           "additional_capacity_requests": [],
           "royal": 0,
           "budget": 0
+        },
+        "financial_scope_confirmation": {
+          "player_text": "뭐해 확정안하고?",
+          "total_budget": "6.00",
+          "treasury_cash": "0.00",
+          "private_target": "6.00",
+          "cash_received": "0.00",
+          "private_commitments_confirmed": false,
+          "duration_quarters": 6,
+          "basis": "사용자의 비용·기간 확정 위임에 따라 진행자가 제안 규모와 상한을 확정; 제3자의 동의·기부·조약 제공은 별도 실제 조달 대상"
         }
       },
-      "proposal_status": "단일 1번 초안"
+      "proposal_status": "총사업비6·국고0·민간조달목표6·6분기 확정안"
     }
   ],
   "project_types_version": 1,
