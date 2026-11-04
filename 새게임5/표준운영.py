@@ -258,12 +258,19 @@ def accrue_central(s,q,year):
             s['central_growth_audit'].append({'year':year,'quarter':q,'country':country,'field':field,'opening_score':value,'annual_rate':rate,'accrued':delta})
 
 
+def growth_expected_quarters(s,country,year,*,central=False):
+    """중간 등록 국가는 명시된 시작 분기 이후만 정산하며 실제 누락 검수는 유지한다."""
+    start=s['countries'][country].get('growth_start_quarter',0)
+    require(type(start) is int and 0<=start<=s['quarter_index'],'국가 성장 시작 분기 오류')
+    start=max((year-1836)*4,start,s['central_growth_start'] if central else 0)
+    return list(range(start,(year-1836+1)*4))
+
+
 def settle_central(s,year,changes):
     require(s.get('central_growth_version')==1,'중앙 성장 활성화 필요')
-    start=max((year-1836)*4,s['central_growth_start'])
-    expected=list(range(start,(year-1836+1)*4))
-    if not expected:return
     for country,c in s['countries'].items():
+        expected=growth_expected_quarters(s,country,year,central=True)
+        if not expected:continue
         for field,value in c['central'].items():
             entry=s['central_growth_accrual'].get(canonical([year,country,field]))
             require(entry is not None and entry['quarters']==expected,'연간 중앙 성장 노출분 누락')
@@ -358,11 +365,13 @@ def begin_quarter(state):
             require(key not in s['settled'],'성장 중복 정산')
             changes=[]
             for country in s['countries']:
+                expected=growth_expected_quarters(s,country,year-1)
+                if not expected:continue
                 for ident,node in s['countries'][country]['nodes'].items():
                     for field in LOCAL:
                         token=canonical([year-1,country,ident,field])
                         entry=s['growth_accrual'].get(token)
-                        require(entry is not None and len(entry['quarters'])==4,'연간 성장 노출분 누락')
+                        require(entry is not None and entry['quarters']==expected,'연간 성장 노출분 누락')
                         before=num(node['scores'][field]);delta=num(entry['delta'])
                         after=max(Decimal(0),before+delta)
                         node['scores'][field]=after
