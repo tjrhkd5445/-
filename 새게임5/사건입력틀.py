@@ -14,6 +14,15 @@ def missing(value,path='payload'):
 def build(state,slot_id,e):
     slot=e.dependency('사건생성절차').slot_for(state,slot_id,e)
     e.require(slot.get('person_field_version')==2,'입력틀은 신규43분야 일반 슬롯 지원·기존/지정 사건은 기존 입력 사용')
+    if e.dependency('외교사건').is_free_action(slot) and slot['generation_stage']=='awaiting_diplomatic_action':
+        payload=e.dependency('외교사건').hydrate_free_action(
+            {'id':slot_id+'-event','slot_id':slot_id,'title':None,'type_reason':None,'choices':[],
+             'opponent':{'country':slot['diplomacy_selection']['country'],'name':None,'action':None,
+                         'failure_effect':None,'bonus_text':None,
+                         'basis':{'country':slot['diplomacy_selection']['country'],'fields':[None,None]}}},slot)
+        return {'draft_version':VERSION,'command':'prepare-free-action',
+                'context':{'notice':'상황만 공개·선택지 없음·실행안 논의 후 단일1번 판정·실제 결과 처리는 판정 뒤 구현하며 재판정 금지'},
+                'payload':payload,'missing':missing(payload)}
     if e.dependency('정치사건').is_political(slot) and slot['generation_stage']=='awaiting_political_action':
         payload={'id':slot_id+'-event','slot_id':slot_id,'title':None,'type_reason':None,
                  'political_issue':{k:None for k in ('id','title','basis','participants','demands','conflict','current_action','resolution_condition','visibility','execution_basis','status')}}

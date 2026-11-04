@@ -173,7 +173,9 @@ def freeze(state, payload, e):
         e.require('reporter_id' not in payload or payload['reporter_id']==reporter,'최초 분야 전담 보고자 변경 금지')
         e.person(s,reporter)
         slot.update(prepared,reporter_id=reporter,generation_stage='awaiting_responses' if slot.get('choice_opportunity_version')==2 else 'situation_fixed')
-        if e.dependency('정치사건').is_political(slot):
+        if e.dependency('외교사건').is_free_action(slot):
+            slot['generation_stage']='awaiting_diplomatic_action'
+        elif e.dependency('정치사건').is_political(slot):
             slot['generation_stage']='awaiting_political_action'
     return e.atomic(state,'freeze-situation:'+payload['slot_id'],action)
 
@@ -234,6 +236,10 @@ def block(state, payload, e):
 
 def hydrate(event, slot, e):
     """고정 원문을 재사용하고 호출자가 다른 사본을 보내면 거부한다."""
+    if e.dependency('외교사건').is_free_action(slot):
+        out=e.dependency('외교사건').hydrate_free_action(event,slot)
+        e.require(out.get('free_action_version')==2 and [c['number'] for c in out.get('choices',[])]==[1],'외교 자유행동 논의 후 단일안 필요')
+        return out
     if e.dependency('정치사건').is_political(slot):
         out=e.dependency('정치사건').hydrate(event,slot,e)
         e.require(out.get('free_action_version')==2 and out.get('free_action') is True,'정치 사건은 최초 자유행동 공개 후 단일안 완성 필요')

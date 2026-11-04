@@ -812,6 +812,8 @@ def prepare_free_action(state,event):
     planned=next((r for r in state['schedule'] if r['id']==event['slot_id']),None)
     politics=dependency('정치사건')
     political=planned is not None and politics.is_political(planned)
+    diplomatic=planned is not None and dependency('외교사건').is_free_action(planned)
+    if diplomatic:event=dependency('외교사건').hydrate_free_action(event,planned)
     if political:event=politics.hydrate(event,planned,SimpleNamespace(**globals()))
     def action(s):
         require(s['phase']=='open','열린 분기에서만 초안 작성 가능')
@@ -836,13 +838,15 @@ def prepare_free_action(state,event):
             s['event_drafts'].remove(prior)
         require(event['id'] not in s['events'] and not any(d['id']==event['id'] for d in s.get('event_drafts',[])),'초안/사건ID 중복')
         slot=next((r for r in s['schedule'] if r['id']==event['slot_id']),None)
-        require(slot is not None and (slot.get('kind')=='special' or political or slot.get('free_action_conversion')),'자유행동 특별 슬롯 또는 추첨된 정치 슬롯 필요')
+        require(slot is not None and (slot.get('kind')=='special' or political or diplomatic or slot.get('free_action_conversion')),'자유행동 특별 슬롯 또는 추첨된 정치 슬롯 필요')
         require(not any(d['slot_id']==slot['id'] for d in s.get('event_drafts',[])) and not any(e['slot_id']==slot['id'] for e in s['events'].values()),'기존 초안/사건 덮어쓰기 금지')
         require(event.get('type') in ('policy_competition','actual_opposition'),'생성 유형 확정 필요')
         require(event.get('choices',[])==[],'최초 공개는 선택지 없음')
         require(event.get('field_ids')==slot['field_ids'],'슬롯 분야 불일치')
         require(all(text(event.get(k)) for k in ('id','title','speech','type_reason')),'초안 제목·대사·유형 근거 필요')
         person(s,event['reporter_id'])
+        if diplomatic:
+            require(event.get('opponent',{}).get('country')==slot['diplomacy_selection']['country'],'추첨 상대국 보존 필요')
         dependency('사건유형검수').validate_event(event)
         dependency('정치사건').validate_alignment(s,event,SimpleNamespace(**globals()))
         if event['type']=='actual_opposition':

@@ -1004,14 +1004,21 @@
         "growth",
         "diplomatic_attitude"
       ],
-      "resolution_status": "pending",
+      "resolution_status": "confirmed",
       "judgment_type": "actual_opposition",
-      "choice_attitude_effects": null,
-      "state_effects": null,
+      "choice_attitude_effects": {},
+      "state_effects": {},
       "judgment_status": "confirmed",
       "allowed_types": [
         "actual_opposition"
-      ]
+      ],
+      "free_action_discussion": true,
+      "result_implementation": "after_judgment_without_reroll",
+      "background_generation": {
+        "authorized": true,
+        "conditions": [],
+        "rule": "상대 행동에 필요한 배경은 고정 사실과 충돌하지 않는 범위에서 상황 작성 시 구성한다."
+      }
     },
     {
       "id": "force_demonstration",
@@ -1021,24 +1028,31 @@
       ],
       "weight": 1,
       "kind": "pressure",
-      "requires": [
-        {
-          "path": "capabilities.military_access",
-          "op": "true"
-        }
-      ],
+      "requires": [],
       "core_effects": [
         "growth",
         "diplomatic_attitude"
       ],
-      "resolution_status": "pending",
+      "resolution_status": "confirmed",
       "judgment_type": "actual_opposition",
-      "choice_attitude_effects": null,
-      "state_effects": null,
+      "choice_attitude_effects": {},
+      "state_effects": {},
       "judgment_status": "confirmed",
       "allowed_types": [
         "actual_opposition"
-      ]
+      ],
+      "free_action_discussion": true,
+      "result_implementation": "after_judgment_without_reroll",
+      "background_generation": {
+        "authorized": true,
+        "conditions": [
+          {
+            "path": "capabilities.military_access",
+            "op": "true"
+          }
+        ],
+        "rule": "상대 행동에 필요한 배경은 고정 사실과 충돌하지 않는 범위에서 상황 작성 시 구성한다."
+      }
     },
     {
       "id": "war_outbreak",
@@ -1048,47 +1062,36 @@
       ],
       "weight": 1,
       "kind": "war",
-      "requires": [
-        {
-          "path": "capabilities.war_ready",
-          "op": "true"
-        },
-        {
-          "path": "capabilities.military_access",
-          "op": "true"
-        }
-      ],
+      "requires": [],
       "core_effects": [
         "growth",
         "diplomatic_attitude"
       ],
-      "resolution_status": "pending",
+      "resolution_status": "confirmed",
       "judgment_type": "actual_opposition",
-      "choice_attitude_effects": null,
-      "state_effects": {
-        "war_transition": {
-          "status": "confirmed",
-          "trigger_grades": [
-            "실패",
-            "대실패",
-            "초실패"
-          ],
-          "effect": "automatic_war_start",
-          "opponent": "selected_country",
-          "on_success": "no_automatic_war_start",
-          "execution_rule": "기존 전쟁 규칙",
-          "runtime_status": "pending_war_engine_connection",
-          "attacker": "selected_country",
-          "defender": "조선",
-          "player_role": "defender"
-        }
-      },
+      "choice_attitude_effects": {},
+      "state_effects": {},
       "judgment_status": "confirmed",
       "state_effects_status": "confirmed",
-      "runtime_block": "자동개전·전쟁 상태 등록·전투·전비의 전용 처리 연결 전 편성 활성화 금지",
       "allowed_types": [
         "actual_opposition"
-      ]
+      ],
+      "free_action_discussion": true,
+      "result_implementation": "after_judgment_without_reroll",
+      "background_generation": {
+        "authorized": true,
+        "conditions": [
+          {
+            "path": "capabilities.war_ready",
+            "op": "true"
+          },
+          {
+            "path": "capabilities.military_access",
+            "op": "true"
+          }
+        ],
+        "rule": "상대 행동에 필요한 배경은 고정 사실과 충돌하지 않는 범위에서 상황 작성 시 구성한다."
+      }
     },
     {
       "id": "formal_protest",
@@ -1103,14 +1106,21 @@
         "growth",
         "diplomatic_attitude"
       ],
-      "resolution_status": "pending",
+      "resolution_status": "confirmed",
       "judgment_type": "actual_opposition",
-      "choice_attitude_effects": null,
-      "state_effects": null,
+      "choice_attitude_effects": {},
+      "state_effects": {},
       "judgment_status": "confirmed",
       "allowed_types": [
         "actual_opposition"
-      ]
+      ],
+      "free_action_discussion": true,
+      "result_implementation": "after_judgment_without_reroll",
+      "background_generation": {
+        "authorized": true,
+        "conditions": [],
+        "rule": "상대 행동에 필요한 배경은 고정 사실과 충돌하지 않는 범위에서 상황 작성 시 구성한다."
+      }
     },
     {
       "id": "representative_recall",
@@ -1282,14 +1292,21 @@
         "growth",
         "diplomatic_attitude"
       ],
-      "resolution_status": "pending",
+      "resolution_status": "confirmed",
       "judgment_type": "actual_opposition",
-      "choice_attitude_effects": null,
-      "state_effects": null,
+      "choice_attitude_effects": {},
+      "state_effects": {},
       "judgment_status": "confirmed",
       "allowed_types": [
         "actual_opposition"
-      ]
+      ],
+      "free_action_discussion": true,
+      "result_implementation": "after_judgment_without_reroll",
+      "background_generation": {
+        "authorized": true,
+        "conditions": [],
+        "rule": "상대 행동에 필요한 배경은 고정 사실과 충돌하지 않는 범위에서 상황 작성 시 구성한다."
+      }
     },
     {
       "id": "compensation",
@@ -1299,24 +1316,31 @@
       ],
       "weight": 1,
       "kind": "pressure",
-      "requires": [
-        {
-          "path": "disputes",
-          "op": "nonempty"
-        }
-      ],
+      "requires": [],
       "core_effects": [
         "growth",
         "diplomatic_attitude"
       ],
-      "resolution_status": "pending",
+      "resolution_status": "confirmed",
       "judgment_type": "actual_opposition",
-      "choice_attitude_effects": null,
-      "state_effects": null,
+      "choice_attitude_effects": {},
+      "state_effects": {},
       "judgment_status": "confirmed",
       "allowed_types": [
         "actual_opposition"
-      ]
+      ],
+      "free_action_discussion": true,
+      "result_implementation": "after_judgment_without_reroll",
+      "background_generation": {
+        "authorized": true,
+        "conditions": [
+          {
+            "path": "disputes",
+            "op": "nonempty"
+          }
+        ],
+        "rule": "상대 행동에 필요한 배경은 고정 사실과 충돌하지 않는 범위에서 상황 작성 시 구성한다."
+      }
     },
     {
       "id": "trade_restriction",
@@ -1326,24 +1350,31 @@
       ],
       "weight": 1,
       "kind": "pressure",
-      "requires": [
-        {
-          "path": "trade_active",
-          "op": "true"
-        }
-      ],
+      "requires": [],
       "core_effects": [
         "growth",
         "diplomatic_attitude"
       ],
-      "resolution_status": "pending",
+      "resolution_status": "confirmed",
       "judgment_type": "actual_opposition",
-      "choice_attitude_effects": null,
-      "state_effects": null,
+      "choice_attitude_effects": {},
+      "state_effects": {},
       "judgment_status": "confirmed",
       "allowed_types": [
         "actual_opposition"
-      ]
+      ],
+      "free_action_discussion": true,
+      "result_implementation": "after_judgment_without_reroll",
+      "background_generation": {
+        "authorized": true,
+        "conditions": [
+          {
+            "path": "trade_active",
+            "op": "true"
+          }
+        ],
+        "rule": "상대 행동에 필요한 배경은 고정 사실과 충돌하지 않는 범위에서 상황 작성 시 구성한다."
+      }
     },
     {
       "id": "renegotiate",
@@ -1433,13 +1464,7 @@
       ],
       "weight": 1,
       "kind": "proposal",
-      "requires": [
-        {
-          "path": "legation_present",
-          "op": "eq",
-          "value": false
-        }
-      ],
+      "requires": [],
       "core_effects": [
         "growth",
         "diplomatic_attitude"
@@ -1454,7 +1479,18 @@
       "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
       "allowed_types": [
         "policy_competition"
-      ]
+      ],
+      "background_generation": {
+        "authorized": true,
+        "conditions": [
+          {
+            "path": "legation_present",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "rule": "필요 배경은 사건 구상에서 구성한다. 기존 확정 사실과 충돌하지 않게 신규 대상·범위를 정하고 지원·조약·투자·구호의 실제 성립은 선택·집행 결과로 처리한다."
+      }
     },
     {
       "id": "agreement_renewal",
@@ -1464,12 +1500,7 @@
       ],
       "weight": 1,
       "kind": "renegotiation",
-      "requires": [
-        {
-          "path": "renewable_treaties",
-          "op": "nonempty"
-        }
-      ],
+      "requires": [],
       "core_effects": [
         "growth",
         "diplomatic_attitude"
@@ -1484,7 +1515,17 @@
       "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
       "allowed_types": [
         "policy_competition"
-      ]
+      ],
+      "background_generation": {
+        "authorized": true,
+        "conditions": [
+          {
+            "path": "renewable_treaties",
+            "op": "nonempty"
+          }
+        ],
+        "rule": "필요 배경은 사건 구상에서 구성한다. 기존 확정 사실과 충돌하지 않게 신규 대상·범위를 정하고 지원·조약·투자·구호의 실제 성립은 선택·집행 결과로 처리한다."
+      }
     },
     {
       "id": "dispute_mediation",
@@ -1494,12 +1535,7 @@
       ],
       "weight": 1,
       "kind": "proposal",
-      "requires": [
-        {
-          "path": "disputes",
-          "op": "nonempty"
-        }
-      ],
+      "requires": [],
       "core_effects": [
         "growth",
         "diplomatic_attitude"
@@ -1514,7 +1550,17 @@
       "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
       "allowed_types": [
         "policy_competition"
-      ]
+      ],
+      "background_generation": {
+        "authorized": true,
+        "conditions": [
+          {
+            "path": "disputes",
+            "op": "nonempty"
+          }
+        ],
+        "rule": "필요 배경은 사건 구상에서 구성한다. 기존 확정 사실과 충돌하지 않게 신규 대상·범위를 정하고 지원·조약·투자·구호의 실제 성립은 선택·집행 결과로 처리한다."
+      }
     },
     {
       "id": "friendly_mission",
@@ -1549,16 +1595,7 @@
       ],
       "weight": 1,
       "kind": "proposal",
-      "requires": [
-        {
-          "path": "capabilities",
-          "op": "any_true",
-          "value": [
-            "advisors",
-            "technical_staff"
-          ]
-        }
-      ],
+      "requires": [],
       "core_effects": [
         "growth",
         "diplomatic_attitude"
@@ -1573,7 +1610,21 @@
       "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
       "allowed_types": [
         "policy_competition"
-      ]
+      ],
+      "background_generation": {
+        "authorized": true,
+        "conditions": [
+          {
+            "path": "capabilities",
+            "op": "any_true",
+            "value": [
+              "advisors",
+              "technical_staff"
+            ]
+          }
+        ],
+        "rule": "필요 배경은 사건 구상에서 구성한다. 기존 확정 사실과 충돌하지 않게 신규 대상·범위를 정하고 지원·조약·투자·구호의 실제 성립은 선택·집행 결과로 처리한다."
+      }
     },
     {
       "id": "education_exchange",
@@ -1583,12 +1634,7 @@
       ],
       "weight": 1,
       "kind": "proposal",
-      "requires": [
-        {
-          "path": "capabilities.education_exchange",
-          "op": "true"
-        }
-      ],
+      "requires": [],
       "core_effects": [
         "growth",
         "diplomatic_attitude"
@@ -1603,7 +1649,17 @@
       "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
       "allowed_types": [
         "policy_competition"
-      ]
+      ],
+      "background_generation": {
+        "authorized": true,
+        "conditions": [
+          {
+            "path": "capabilities.education_exchange",
+            "op": "true"
+          }
+        ],
+        "rule": "필요 배경은 사건 구상에서 구성한다. 기존 확정 사실과 충돌하지 않게 신규 대상·범위를 정하고 지원·조약·투자·구호의 실제 성립은 선택·집행 결과로 처리한다."
+      }
     },
     {
       "id": "investment",
@@ -1613,12 +1669,7 @@
       ],
       "weight": 1,
       "kind": "proposal",
-      "requires": [
-        {
-          "path": "capabilities.investment",
-          "op": "true"
-        }
-      ],
+      "requires": [],
       "core_effects": [
         "growth",
         "cash",
@@ -1635,7 +1686,17 @@
       "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
       "allowed_types": [
         "policy_competition"
-      ]
+      ],
+      "background_generation": {
+        "authorized": true,
+        "conditions": [
+          {
+            "path": "capabilities.investment",
+            "op": "true"
+          }
+        ],
+        "rule": "필요 배경은 사건 구상에서 구성한다. 기존 확정 사실과 충돌하지 않게 신규 대상·범위를 정하고 지원·조약·투자·구호의 실제 성립은 선택·집행 결과로 처리한다."
+      }
     },
     {
       "id": "disaster_relief",
@@ -1645,16 +1706,7 @@
       ],
       "weight": 1,
       "kind": "proposal",
-      "requires": [
-        {
-          "path": "capabilities.relief",
-          "op": "true"
-        },
-        {
-          "path": "joseon_disasters",
-          "op": "nonempty"
-        }
-      ],
+      "requires": [],
       "core_effects": [
         "growth",
         "cash",
@@ -1670,7 +1722,21 @@
       "cooperation_lifecycle_rule": "adopted_cooperation_lifecycle_v1",
       "allowed_types": [
         "policy_competition"
-      ]
+      ],
+      "background_generation": {
+        "authorized": true,
+        "conditions": [
+          {
+            "path": "capabilities.relief",
+            "op": "true"
+          },
+          {
+            "path": "joseon_disasters",
+            "op": "nonempty"
+          }
+        ],
+        "rule": "필요 배경은 사건 구상에서 구성한다. 기존 확정 사실과 충돌하지 않게 신규 대상·범위를 정하고 지원·조약·투자·구호의 실제 성립은 선택·집행 결과로 처리한다."
+      }
     },
     {
       "id": "alliance_offer",
@@ -2421,16 +2487,7 @@
       ],
       "weight": 1,
       "kind": "interest_conflict",
-      "requires": [
-        {
-          "path": "capabilities",
-          "op": "any_true",
-          "value": [
-            "advisors",
-            "technical_staff"
-          ]
-        }
-      ],
+      "requires": [],
       "core_effects": [
         "growth",
         "cash",
@@ -2446,7 +2503,21 @@
       "choice_attitude_effects": {},
       "state_effects": {},
       "judgment_status": "confirmed",
-      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지"
+      "generation_basis_required": "실제 현재 여건·접점. 실제대항은 상대·요구·행동을 공개 전에 확정. 정책경쟁은 상대 행동 저지/자동개전/관계 철회 효과 금지",
+      "background_generation": {
+        "authorized": true,
+        "conditions": [
+          {
+            "path": "capabilities",
+            "op": "any_true",
+            "value": [
+              "advisors",
+              "technical_staff"
+            ]
+          }
+        ],
+        "rule": "필요 배경은 사건 구상에서 구성한다. 기존 확정 사실과 충돌하지 않게 신규 대상·범위를 정하고 지원·조약·투자·구호의 실제 성립은 선택·집행 결과로 처리한다."
+      }
     },
     {
       "id": "v2-friendly-actual_opposition-2",
