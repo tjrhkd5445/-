@@ -29,6 +29,35 @@ def api(e):
     return SimpleNamespace(**vars(e))
 
 
+def compact_contexts(response, request=None, e=engine):
+    """Transport only: keep one full shared context, or acknowledge a known exact version."""
+    request = request or {}
+    if request.get('full_generation_context') is True:
+        return response
+    out = copy.deepcopy(response)
+    module = e.dependency('사건반복검수')
+    contexts = []
+    if 'generation_context' in out:
+        contexts.append(out['generation_context'])
+    for draft in out.get('drafts', []):
+        context = draft.get('context', {})
+        if 'generation_context' in context:
+            contexts.append(context.pop('generation_context'))
+            context['generation_context_ref'] = module.context_ref(contexts[-1])
+    if not contexts:
+        return out
+    view = contexts[0]
+    ref = module.context_ref(view)
+    e.require(all(module.context_ref(c)==ref for c in contexts), '응답 내 공통 생성자료 버전 불일치')
+    out['generation_context_ref'] = ref
+    if request.get('known_generation_context_ref') == ref:
+        out.pop('generation_context', None)
+    else:
+        # Missing/stale acknowledgement means resend, never silently omit needed context.
+        out['generation_context'] = view
+    return out
+
+
 def shared_item(item, e=engine):
     """Expand one authored source into review/design fields without new policy judgments."""
     item = copy.deepcopy(item)
@@ -243,6 +272,8 @@ def run(state, stage, request, e=engine):
         return state, {'replayed': True, **old}
     e.require(type(request.get('expected_revision')) is int and
               request['expected_revision'] == state['revision'], '원장 revision 불일치')
+    if 'generation_context_ref' in request:
+        e.dependency('사건반복검수').validate_context_ref(state, request['generation_context_ref'], e)
     steps = request.get('steps')
     if stage == 'concept' and 'items' in request:
         e.require(not steps and isinstance(request['items'], list) and bool(request['items']), 'concept items/steps 중 하나만 필요')
@@ -299,7 +330,7 @@ def execute(path, stage, request, e=engine):
             out['selections'] = [query.event_view(state, row['event'], row.get('choice'))
                                  for row in request['selections']]
             out['capacities'] = query.capacities_view(state, '조선')
-        return out
+        return compact_contexts(out, request, e)
     if stage == 'design':
         state = e.read_state(path)
         e.require(request.get('expected_revision') == state['revision'], '원장 revision 불일치')
@@ -338,12 +369,13 @@ def execute(path, stage, request, e=engine):
             out['results'] = [e.dependency('운영조회').result_view(result, s['event'])
                               for s in request['steps']
                               if any(r['id'] == s['event'] for r in result['results'])]
+        out = compact_contexts({'receipt': receipt, 'output_status': 'deferred', **out}, request, e)
         if not receipt['replayed']:
             e.save_state(path, result, state['revision'])
         # save_state may compact bookkeeping. Bind successful checks to the saved snapshot too.
         for design, check in designs:
             remember_design(design_key(result, design, e), check)
-        return {'receipt': receipt, 'output_status': 'deferred', **out}
+        return out
 
 
 def finish(path, request, e=engine):
@@ -421,6 +453,8 @@ def main():
         out = finish(args.state, request)
     else:
         out = execute_with_finish(args.state, args.stage, request)
+    if args.stage == 'drafts':
+        out = compact_contexts(out, request)
     print(json.dumps(out, ensure_ascii=False, indent=2, default=str))
     return 1 if out.get('valid') is False else 0
 

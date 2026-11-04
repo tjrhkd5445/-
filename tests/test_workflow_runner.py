@@ -21,6 +21,68 @@ class WorkflowRunner(unittest.TestCase):
     def request(self, state, steps, ident='test-operation'):
         return {'id': ident, 'expected_revision': state['revision'], 'steps': steps}
 
+    def test_context_transport_deduplicates_and_reconstructs_exactly(self):
+        module = e.dependency('사건반복검수')
+        view = module.context(e.fresh_state('context-transport'))
+        packet = {'generation_context': view, 'drafts': [
+            {'context': {'generation_context': copy.deepcopy(view)}, 'payload': {'slot_id': str(i)}}
+            for i in range(4)]}
+        before = copy.deepcopy(packet)
+        compact = w.compact_contexts(packet, e=e)
+        ref = compact['generation_context_ref']
+        for draft in compact['drafts']:
+            self.assertNotIn('generation_context', draft['context'])
+            self.assertEqual(draft['context']['generation_context_ref'], ref)
+        restored = copy.deepcopy(compact)
+        restored.pop('generation_context_ref')
+        for draft in restored['drafts']:
+            draft['context'].pop('generation_context_ref')
+            draft['context']['generation_context'] = view
+        self.assertEqual(restored, packet)
+        known = w.compact_contexts(packet, {'known_generation_context_ref': ref}, e)
+        self.assertNotIn('generation_context', known)
+        changed = copy.deepcopy(packet)
+        changed['generation_context']['notice'] += ' updated'
+        for draft in changed['drafts']:
+            draft['context']['generation_context'] = copy.deepcopy(changed['generation_context'])
+        self.assertIn('generation_context', w.compact_contexts(changed, {'known_generation_context_ref': ref}, e))
+        self.assertEqual(w.compact_contexts(packet, {'full_generation_context': True}, e), packet)
+        self.assertEqual(packet, before)
+
+    def test_reference_validation_rejects_wrong_stale_and_malformed_refs(self):
+        state = e.fresh_state('reference-validation')
+        module = e.dependency('사건반복검수')
+        ref = module.context_ref(module.context(state))
+        module.validate_context_ref(state, ref, e)
+        for bad in (None, {}, {**ref, 'context_hash': 'wrong'}, {**ref, 'comparison_hash': 'wrong'}):
+            with self.assertRaisesRegex(ValueError, '공통 생성자료 참조'):
+                module.validate_context_ref(state, bad, e)
+        changed = copy.deepcopy(state)
+        changed['recent_event_concepts'] = [{'quarter': 0, 'slot_id': 'new', 'concept': {
+            'actor': 'new', 'issue': 'new', 'obstruction': 'new', 'resolution': 'new'}}]
+        with self.assertRaisesRegex(ValueError, '참조 불일치'):
+            module.validate_context_ref(changed, ref, e)
+
+    def test_compact_wrapper_unwrap_matches_full_and_checks_its_reference(self):
+        import test_generation_stages as fixture
+        state = fixture.GenerationStages().planned()
+        slot = state['schedule'][0]
+        slot['person_field_version'] = 2
+        # The current builder normally uses 43-field slots; isolate its fixed payload check here.
+        payload = {'slot_id': slot['id'], 'value': 'filled'}
+        drafting = e.dependency('사건입력틀')
+        module = e.dependency('사건반복검수')
+        full = {'draft_version': drafting.VERSION, 'command': 'review-event-concept',
+                'payload': payload, 'context': {'generation_context': module.context(state)}}
+        compact = copy.deepcopy(full)
+        compact['context'] = {'generation_context_ref': module.context_ref(module.context(state))}
+        with patch.object(drafting, 'build', return_value={'command': 'review-event-concept', 'payload': {'slot_id': slot['id'], 'value': None}}):
+            self.assertEqual(drafting.unwrap(state, full, 'review-event-concept', e),
+                             drafting.unwrap(state, compact, 'review-event-concept', e))
+            compact['context']['generation_context_ref']['context_hash'] = 'wrong'
+            with self.assertRaisesRegex(ValueError, '참조 불일치'):
+                drafting.unwrap(state, compact, 'review-event-concept', e)
+
     def test_design_reuse_invalidates_on_state_action_or_rule_change(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -153,6 +215,7 @@ class WorkflowRunner(unittest.TestCase):
                     component_spec=dict(success_name='업무 숙련', failure_name='업무 혼선')))
             request = {'id': 'concept-and-design', 'expected_revision': current['revision'],
                 'items': [{'slot_id': 'compact', 'review': review, 'situation': situation, 'design': design}]}
+            request['generation_context_ref'] = prepared['generation_context_ref']
             if shared:
                 concept_source = review.pop('concept')
                 review.pop('field_linkage_reviews')
@@ -173,6 +236,8 @@ class WorkflowRunner(unittest.TestCase):
             self.assertEqual(path.read_bytes(), before)
             concept = w.execute(path, 'concept', request, runtime)
             self.assertTrue(concept['design_checks'][0]['valid'])
+            # The successful request remains replayable after its own context updates.
+            self.assertTrue(w.execute(path, 'concept', request, runtime)['receipt']['replayed'])
             final = copy.deepcopy(design)
             final.update(title='공동 작업 인계', result_speech={g: '전하, 시행 경과를 아뢰옵니다.' for g in runtime.GRADES})
             for i, choice in enumerate(final['choices'], 1):

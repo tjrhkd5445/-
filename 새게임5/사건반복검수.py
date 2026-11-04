@@ -26,6 +26,17 @@ def context(state):
             'notice':'내부 전용: 추첨 후 짧은 구상만 검수하고 통과 뒤 대사·선택지 작성. 의미상 반복은 진행자가 판단한다.'}
 
 
+def context_ref(view):
+    # Include observations/notices too: an acknowledgement must identify the complete view.
+    return {**{k:view[k] for k in ('reference_hash','comparison_hash')}, 'context_hash':digest(view)}
+
+
+def validate_context_ref(state, ref, e):
+    e.require(isinstance(ref,dict) and set(ref)=={'reference_hash','comparison_hash','context_hash'},
+              '공통 생성자료 참조 형식 오류·원문 재조회 필요')
+    e.require(ref==context_ref(context(state)), '공통 생성자료 참조 불일치·최신 원문 재조회 필요')
+
+
 def structure(concept):
     # 상대 명칭만 바꾸는 우회를 막는다. 의미가 같은 다른 표현은 진행자가 검수한다.
     return tuple(''.join(concept[k].split()).casefold() for k in ('issue','obstruction','resolution'))
