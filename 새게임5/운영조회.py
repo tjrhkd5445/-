@@ -94,9 +94,13 @@ def result_view(state,event_id):
     return dict(context(state),result=result_record(state,record))
 
 
-def capacities_view(state,country='조선'):
+def capacities_view(state,country='조선',field_ids=None):
     if country not in state['field_capacities']:raise ValueError('역량 국가 미등록')
-    return {'country':country,'capacities':[dict(field_id=int(fid),name=row['name'],total=row['total']) for fid,row in state['field_capacities'][country].items()]}
+    if field_ids is not None:
+        if not isinstance(field_ids,list) or any(type(fid) is not int or str(fid) not in state['field_capacities'][country] for fid in field_ids):
+            raise ValueError('조회 역량ID 목록 오류')
+        field_ids=set(field_ids)
+    return {'country':country,'capacities':[dict(field_id=int(fid),name=row['name'],total=row['total']) for fid,row in state['field_capacities'][country].items() if field_ids is None or int(fid) in field_ids]}
 
 
 def history_view(segments,event_id):
