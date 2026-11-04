@@ -78,6 +78,23 @@ def update(state,payload,e):
     return e.atomic(state,'confirm-diplomacy-profile:'+payload['country'],action)
 
 
+def is_free_action(slot):
+    return slot.get('diplomacy_selection',{}).get('rule',{}).get('free_action_discussion') is True
+
+
+def hydrate_free_action(event,slot):
+    require(is_free_action(slot) and slot['generation_stage']=='awaiting_diplomatic_action','외교 자유행동 상황 고정 필요')
+    out=copy.deepcopy(event)
+    fixed={'type':slot['drawn_type'],'field_ids':slot['field_ids'],'reporter_id':slot['reporter_id'],
+           'situation':slot['situation'],'situation_hash':slot['situation_hash'],
+           'speech':slot['situation']['problem'],'stakeholder_review':slot['situation']['stakeholders'],
+           'diplomacy_selection':slot['diplomacy_selection']}
+    for key,value in fixed.items():
+        require(key not in out or out[key]==value,'외교 자유행동 고정 입력 변경 금지: '+key)
+        out[key]=copy.deepcopy(value)
+    return out
+
+
 def runtime_reasons(row):
     """명시 규칙과 실제 연결을 함께 검사한다. confirmed 표식만으로 실행하지 않는다."""
     reasons=[]
@@ -233,7 +250,11 @@ def validate_publication(state,event):
     require(signature(selected)==slot['diplomacy_selection_hash'],'외교 추첨 결과 변경 금지')
     require(event.get('diplomacy_selection')==selected,'외교 후보·상대국 스냅샷 누락/변경')
     require(not runtime_reasons(selected['rule']) and event['type']==selected['rule']['judgment_type'],'외교 후보 판정·실행 연결 확정 필요')
-    require(selected['rule'].get('generation_basis_required') or selected['rule'].get('cooperation_lifecycle_rule') or not any(c['mode']=='project' for c in event['choices']),'장기 외교 후보의 완료·관계 갱신 규칙 확정 전 공개 금지')
+    if selected['rule'].get('free_action_discussion'):
+        require(event.get('free_action_version')==2 and event.get('free_action') is True,'외교 위기 후보는 선택지 없는 자유행동 선공개 필요')
+        require([c['number'] for c in event.get('choices',[])]==[1],'논의 후 단일 실행안만 공개')
+        require(event.get('opponent',{}).get('country')==selected['country'],'외교 자유행동 상대국 보존')
+    require(selected['rule'].get('free_action_discussion') or selected['rule'].get('generation_basis_required') or selected['rule'].get('cooperation_lifecycle_rule') or not any(c['mode']=='project' for c in event['choices']),'장기 외교 후보의 완료·관계 갱신 규칙 확정 전 공개 금지')
     if selected['rule'].get('withdrawal_outcome_rule'):
         prepare_withdrawal(state,event,selected)
     elif selected['rule'].get('cooperation_lifecycle_rule'):
@@ -304,9 +325,11 @@ def on_resolution(state,event,record):
     selected=event.get('diplomacy_selection')
     if not selected:return
     # 장기 협력의 완료·파기는 별도 결과 규칙이 필요하므로 미확정 경로를 우회하지 않는다.
-    require(selected['rule'].get('generation_basis_required') or selected['rule'].get('cooperation_lifecycle_rule') or not any(c['mode']=='project' for c in event['choices']),'장기 외교 후보의 완료·관계 갱신 규칙 확정 전 판정 금지')
+    require(selected['rule'].get('free_action_discussion') or selected['rule'].get('generation_basis_required') or selected['rule'].get('cooperation_lifecycle_rule') or not any(c['mode']=='project' for c in event['choices']),'장기 외교 후보의 완료·관계 갱신 규칙 확정 전 판정 금지')
     data=state['diplomacy_registry'];key=selected['country']+':'+selected['candidate_id']
     require(data['active'].get(key,{}).get('event_id')==event['id'],'외교 안건 등록 불일치')
+    if selected['rule'].get('free_action_discussion'):
+        record['diplomatic_result_implementation']={'status':'pending','policy':'after_judgment_without_reroll','country':selected['country'],'candidate_id':selected['candidate_id']}
     apply_withdrawal(state,event,record)
     del data['active'][key]
     data['history'].append({'kind':'outcome','country':selected['country'],'candidate_id':selected['candidate_id'],
