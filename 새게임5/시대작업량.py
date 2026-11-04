@@ -1,7 +1,7 @@
 """고정 외국 발전 추세에 따른 신규 과업 기준. 판정·저장·난수는 수행하지 않는다."""
 import copy
 import json
-from decimal import Decimal, ROUND_CEILING, localcontext
+from decimal import Decimal, ROUND_CEILING, ROUND_HALF_UP, localcontext
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -51,6 +51,7 @@ def reference(state, basis, node_id):
                              'growth_multiplier':str(multiplier), 'value':str(value)}
         base = (Decimal(scores[basis['fields'][0]]['value'])*Decimal(scores[basis['fields'][1]]['value'])).sqrt()
     return {'version':RULE['version'], 'quarter':q, 'node_id':node_id,
+            'duration_rounding':RULE['duration_rounding'],
             'fields':scores, 'base':str(base)}
 
 
@@ -88,8 +89,13 @@ def freeze_duration(state, choice, node_id, e, *, phase='start'):
         current = (values[0]*values[1]).sqrt()
         ratio = Decimal(ref['base'])/current
         raw = choice['project_spec']['duration']
-        converted = {k:max(RULE['minimum_duration'],int((Decimal(str(v))*ratio).to_integral_value(rounding=ROUND_CEILING))) for k,v in raw.items()}
+        # Old published references have no marker and retain their ceiling contract.
+        rounding_name = ref.get('duration_rounding', 'ceiling')
+        rounding_modes = {'ceiling': ROUND_CEILING, 'half_up': ROUND_HALF_UP}
+        if rounding_name not in rounding_modes:
+            raise ValueError('지원하지 않는 기간 반올림 방식: '+str(rounding_name))
+        converted = {k:max(RULE['minimum_duration'],int((Decimal(str(v))*ratio).to_integral_value(rounding=rounding_modes[rounding_name]))) for k,v in raw.items()}
     choice['workload_duration'] = {'version':ref['version'], 'phase':phase,
         'fixed_quarter':state['quarter_index'], 'reference':ref['base'],
         'current_base':str(current), 'ratio':str(ratio),
-        'original':copy.deepcopy(raw), 'converted':converted}
+        'original':copy.deepcopy(raw), 'converted':converted, 'duration_rounding':rounding_name}
