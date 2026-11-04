@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 1088,
+  "revision": 1091,
   "quarter_index": 33,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "130.42526558381776650000",
         "외교": "209.4604813182035817987890625000000000000",
         "공군": "0",
-        "왕권": "303.4038205275564632389751889271703933565"
+        "왕권": "304.6174358096666890919310896828790749299"
       }
     },
     "일본": {
@@ -1896,7 +1896,7 @@
       "growth_start_quarter": 30
     }
   },
-  "cash": "9.43148766736217670412912897932691188894",
+  "cash": "5.43148766736217670412912897932691188894",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -3295,7 +3295,7 @@
     }
   ],
   "aviation_introduced": false,
-  "royal_used": false,
+  "royal_used": true,
   "effects": [
     {
       "source_id": "1836q1-한성-14-1",
@@ -8504,6 +8504,442 @@
           "preserved": "착수 주사위·등급·국고비용·기간·만기·완료 역량 스냅샷·성장 보상 보존"
         }
       ]
+    },
+    "official-gazette-operation-discussion:project": {
+      "id": "official-gazette-operation-discussion:project",
+      "source_event": "official-gazette-operation-discussion",
+      "title": "공공정책과 공공문서를 알리는 정기 관보 운영체계를 마련한다",
+      "choice": {
+        "number": 1,
+        "proposer_id": "person-33-journalists-association-kim-hyojin-34",
+        "policy_id": "official-gazette-operation-discussion-1",
+        "title": "공공정책과 공공문서를 알리는 정기 관보 운영체계를 마련한다",
+        "speech": "전하, 관청별 담당자와 원문 승인 책임을 정하고 명령·처분 원문과 설명을 나누겠습니다. 정책 수치는 근거와 대조하고 기존 운송편으로 관보와 정정문을 보내, 관아·장시에서 읽고 들을 수 있게 하겠습니다.",
+        "expected_effect": "완료 시 관보 공표·해설·정정체계 제도 보정 공공정보·언론 +1을 한 번 등록한다. 별도 성장 보상 없음.",
+        "mode": "project",
+        "cash_cost": "4.00",
+        "reward_kind": "유료즉시",
+        "extra_burden": "1",
+        "burden_reason": "기존 공간·인편을 활용하며 문안·교정·인출·배포 시험과 담당자 교습의 준비비를 지출한다. 새 인쇄시설·무제한 영구 운영비·새 수입을 만들지 않는다.",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "행정",
+            "교육"
+          ],
+          "policy_id": "official-gazette-operation-discussion-1",
+          "attitude_countries": [],
+          "modifier_reviews": [],
+          "capacity_reviews": [
+            {
+              "field_id": 102,
+              "request_id": "official-gazette-operation-discussion-capacity-102",
+              "applies": true,
+              "reason": "각 관청의 원문 제공·승인 책임과 지방 게시·낭독 담당을 배정하고 관청 간 정정 회신을 집행한다. 편집 자체와 구별되는 행정 업무분장이다."
+            },
+            {
+              "field_id": 111,
+              "request_id": "official-gazette-operation-discussion-capacity-111",
+              "applies": true,
+              "reason": "관보의 정책 수치·집계·비교 근거를 원자료와 대조하고 확인 사실·주장·미확인 정보를 분류한다. 단순 교정과 구별되는 자료 검증이다."
+            },
+            {
+              "field_id": 115,
+              "request_id": "official-gazette-operation-discussion-capacity-115",
+              "applies": true,
+              "reason": "기존 운송편의 노선·발송일·인계 장소와 배포 묶음을 배치한다. 수신처의 문서 인수·회신 관리와 구별한다."
+            },
+            {
+              "field_id": 131,
+              "request_id": "official-gazette-operation-discussion-capacity-131",
+              "applies": true,
+              "reason": "수신처별 호수·인수·회답을 관리하고 정정문이 기존 수신처까지 전달됐는지 확인한다. 실물 운송편 배치와 구별한다."
+            }
+          ]
+        },
+        "growth_targets": [],
+        "effects_by_grade": {
+          "초실패": [],
+          "대실패": [],
+          "실패": [],
+          "성공": [],
+          "대성공": [],
+          "초성공": []
+        },
+        "execution_by_grade": {
+          "초실패": "none",
+          "대실패": "none",
+          "실패": "none",
+          "성공": "choice",
+          "대성공": "choice",
+          "초성공": "choice"
+        },
+        "component_spec": {
+          "field_id": 134,
+          "success_name": "관보 운영체계 착수 실무 경험",
+          "failure_name": "관보 운영체계 착수 혼선"
+        },
+        "project_spec": {
+          "project_type": "objective",
+          "cash": {
+            "min": "3.00",
+            "base": "4.00",
+            "max": "6.00"
+          },
+          "duration": {
+            "min": 3,
+            "base": 4,
+            "max": 6
+          },
+          "completion_level": "다소어려움",
+          "completion_reason": "원문 승인·편집·배포·열람·낭독과 정정 회신이 여러 관청에서 지속 운영되도록 정착시킨다.",
+          "completion_field_ids": [
+            134
+          ],
+          "completion_effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "result_speech": {
+            "초실패": "관보 운영체계의 정착이 미흡하여 보완하겠습니다.",
+            "대실패": "관보 운영체계의 정착이 미흡하여 보완하겠습니다.",
+            "실패": "관보 운영체계의 정착이 미흡하여 보완하겠습니다.",
+            "성공": "관보의 공표·해설·정정과 배포·열람 절차를 정착시켰습니다.",
+            "대성공": "관보의 공표·해설·정정과 배포·열람 절차를 정착시켰습니다.",
+            "초성공": "관보의 공표·해설·정정과 배포·열람 절차를 정착시켰습니다."
+          },
+          "completion_capacity": {
+            "country": "조선",
+            "field_id": 134,
+            "field_name": "공공정보·언론",
+            "modifier": 1,
+            "category": "institution",
+            "name": "관보 공표·해설·정정체계",
+            "basis": "관청별 원문 승인과 편집·교정, 공개 열람·낭독, 오류 신고·회답·정정 전달이 지속되는 공적 정보 운영제도",
+            "authorization": "사용자가 성공 시 공공정보·언론 보정의 장기사업을 요청하고 공개안 및 김효진 대표를 확정했다."
+          },
+          "completion_dc": 0,
+          "completion_requirement": 0.4054651081081644
+        },
+        "cost_profile": "통합사업",
+        "requirement": {
+          "difficulty": "다소어려움",
+          "reason": "각 부의 원문 승인·편집 교정·지방 전달·정정과 낭독을 연결하는 새 운영 절차를 정착한다."
+        },
+        "response": {
+          "action": "조정 명의의 관보를 열흘마다 발행한다. 관청별 원문 담당·승인자와 편집·교정 책임을 나누고 원문·해설·미확인 소식을 구별한다. 정책 수치의 원자료를 대조하며 기존 운송편을 배치하고 수신처별 인수·정정 회답을 관리한다. 관아·장시의 게시·낭독과 오류 신고·회답, 비공개 사유·범위·재검토를 정한다.",
+          "burden": "부수와 기존 인력의 업무를 예산 안에서 배정하여 시험 운영한다. 긴급 명령·정정은 별도 전달한다.",
+          "observable_result": "관청 원문과 설명이 구분되어 공표되고 기존 수신처의 정정까지 이어지는 관보 운영체계 정착"
+        },
+        "effect_review": {
+          "primary": "dedicated",
+          "direct_result": "관보 공표·해설·정정체계 제도 역량 +1",
+          "reason": "사용자가 명시한 장기 목표형 제도 성과",
+          "nonduplication": "별도 성장·현금·태도 보상 없음. 완료 제도 보정 한 번.",
+          "dedicated_basis": "표준운영.activate_completion_capacity의 기존 제도 보정 등록 경로를 사용한다.",
+          "version": 1
+        },
+        "total_terms_version": 1,
+        "effect_selection_version": 1,
+        "economy_multiplier": "1.00",
+        "base_cash_cost": 4,
+        "task_reward": {
+          "version": 3,
+          "difficulty": "다소어려움",
+          "multiplier": "1"
+        },
+        "workload_reference": {
+          "version": "era-workload-v1",
+          "quarter": 33,
+          "node_id": null,
+          "fields": {
+            "행정": {
+              "initial": "390",
+              "trend_field": "행정",
+              "growth_multiplier": "3.919246031746031746031746031746031746032",
+              "value": "436.5196673007193593292883407456687262752"
+            },
+            "교육": {
+              "initial": "185",
+              "trend_field": "교육",
+              "growth_multiplier": "5.539545454545454545454545454545454545455",
+              "value": "213.0631503235783421910963251118369395683"
+            }
+          },
+          "base": "304.9692697523663190431175428799317957638"
+        },
+        "workload_duration": {
+          "version": "era-workload-v1",
+          "phase": "start",
+          "fixed_quarter": 33,
+          "reference": "304.9692697523663190431175428799317957638",
+          "current_base": "302.8130340721933328188892450023510786916",
+          "ratio": "1.007120683185846354199848027181956894012",
+          "original": {
+            "min": 3,
+            "base": 4,
+            "max": 6
+          },
+          "converted": {
+            "min": 4,
+            "base": 5,
+            "max": 7
+          }
+        },
+        "disclosure": {
+          "participant_count": 1,
+          "rows": [
+            {
+              "grade": "초실패",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "대실패",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "실패",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "성공",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "4.00",
+              "duration": 5
+            },
+            {
+              "grade": "대성공",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "4.00",
+              "duration": 4
+            },
+            {
+              "grade": "초성공",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "3.00",
+              "duration": 4
+            }
+          ],
+          "burden_reason": "기존 공간·인편을 활용하며 문안·교정·인출·배포 시험과 담당자 교습의 준비비를 지출한다. 새 인쇄시설·무제한 영구 운영비·새 수입을 만들지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+          "targets": []
+        },
+        "requirement_value": 0.8472978603872037,
+        "relative_power": {
+          "base": 302.81303407219326,
+          "national_scores": {
+            "행정": 454.07421763786147,
+            "교육": 201.9399693755296
+          },
+          "expert": 9.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 3.8653634282723957,
+          "development_log2": -0.010236571727604282,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "교육"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "교육": 185.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "교육": 185.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "relative_forecast": {
+          "version": "integrated-v2",
+          "advantage": 3.5115655678851923,
+          "distribution_kind": "nonopposed",
+          "ours": {
+            "base": 302.81303407219326,
+            "national_scores": {
+              "행정": 454.07421763786147,
+              "교육": 201.9399693755296
+            },
+            "expert": 9.0,
+            "political": 4.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": 3.8653634282723957,
+            "development_log2": -0.010236571727604282,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "행정",
+                "교육"
+              ],
+              "initial_scores": {
+                "행정": 390.0,
+                "교육": 185.0
+              },
+              "initial_national_scores": {
+                "행정": 390.0,
+                "교육": 185.0
+              },
+              "national_bonus": 6,
+              "log2_relative": 0.0
+            }
+          },
+          "opponent": null,
+          "requirement": 0.8472978603872037,
+          "probabilities": {
+            "초실패": 0,
+            "대실패": 0,
+            "실패": 0.028984940712521334,
+            "성공": 0.4,
+            "대성공": 0.4,
+            "초성공": 0.17101505928747862
+          }
+        },
+        "reward_duration": 3
+      },
+      "reporter_id": "person-33-journalists-association-kim-hyojin-34",
+      "started": 33,
+      "due": 37,
+      "status": "active",
+      "paid": "4.00",
+      "duration": 4,
+      "completion_dc": 0,
+      "completion_bonus": {
+        "parts": {
+          "공공정보·언론 역량": 0,
+          "내무행정 역량": 3,
+          "통계·정책평가 역량": 1,
+          "교통·물류 역량": 4,
+          "통신운영 역량": 1
+        },
+        "excluded": [],
+        "total": 9,
+        "source_field_id": 134,
+        "applied_capacity_field_ids": [
+          102,
+          111,
+          115,
+          131,
+          134
+        ],
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "rule": "start-capacities"
+      },
+      "start_grade": "대성공",
+      "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
+      "relative_rule": {
+        "version": "integrated-v2",
+        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+        "draw_sides": 9007199254740992,
+        "national_floor": 1,
+        "anchor_quarter": 0,
+        "national_reference": 7,
+        "support_reference": 3,
+        "support_knee": 5,
+        "coefficients": {
+          "initial_national": 0.5638,
+          "relative_development": 1.0,
+          "expert": 0.4406,
+          "support": 0.474,
+          "royal": 0.4345,
+          "budget": 0.553,
+          "nonopposed_intercept": 0.4935,
+          "opposed_contrast": 0.6958,
+          "opposed_difficulty": 0.7268,
+          "opposed_tie": 0.20067069546215124,
+          "roleplay": 0.5077,
+          "completion_expert": 0.2,
+          "agreed_start_royal": 0.2
+        },
+        "difficulty": {
+          "매우쉬움": {
+            "nonopposed": -1.3862943611198906,
+            "opposed": -0.7,
+            "completion": -0.8472978603872037,
+            "reward": "0.60"
+          },
+          "쉬움": {
+            "nonopposed": -0.4054651081081644,
+            "opposed": -0.35,
+            "completion": -0.4054651081081644,
+            "reward": "0.80"
+          },
+          "보통": {
+            "nonopposed": 0.4054651081081644,
+            "opposed": 0,
+            "completion": 0,
+            "reward": "1.00"
+          },
+          "다소어려움": {
+            "nonopposed": 0.8472978603872037,
+            "opposed": 0.35,
+            "completion": 0.4054651081081644,
+            "reward": "1.15"
+          },
+          "어려움": {
+            "nonopposed": 1.3862943611198906,
+            "opposed": 0.7,
+            "completion": 0.8472978603872037,
+            "reward": "1.30"
+          },
+          "매우어려움": {
+            "nonopposed": 2.1972245773362196,
+            "opposed": 1.05,
+            "completion": 1.3862943611198906,
+            "reward": "1.50"
+          },
+          "극한": {
+            "nonopposed": 2.9444389791664403,
+            "opposed": 1.4,
+            "completion": 2.1972245773362196,
+            "reward": "1.75"
+          }
+        },
+        "calibration": {
+          "historical_cases": 63,
+          "success_mae_pp": 2.77581,
+          "success_max_error_pp": 5.20336,
+          "held_out": false
+        },
+        "completion_conditions": false
+      }
     }
   },
   "events": {
@@ -15164,6 +15600,726 @@
         }
       },
       "disclosure_hash": "205398dcacf97f7e4790b6f15bef05dc6c1f2545b71dcbdd6f503afe67a8fa64"
+    },
+    "official-gazette-operation-discussion": {
+      "id": "official-gazette-operation-discussion",
+      "slot_id": "q33-special-official-gazette-operation-discussion",
+      "title": "자유행동 · 관보 운영 논의",
+      "type": "policy_competition",
+      "field_ids": [
+        134,
+        131,
+        102
+      ],
+      "reporter_id": "person-33-journalists-association-kim-hyojin-34",
+      "speech": "전하, 관보를 운영하는 일을 논의하자 하셨습니다. 먼저 누구의 명의로 무엇을 싣고, 어느 문안이 정식 명령인지 분명히 해야 합니다. 명령과 처분의 원문, 그 뜻을 풀어 쓴 설명, 아직 확인하지 못한 소식을 한데 섞어서는 안 됩니다. 잘못 실었을 때 누가 고치고 이미 전한 곳까지 어떻게 정정할지 정하며, 관청 밖에서는 어디서 읽고 들을 수 있게 할지도 논해야 합니다. 발행을 얼마나 자주 할지와 필사·인출·배포의 품과 비용도 함께 따져야 합니다. 공개를 미룰 사안이라면 그 까닭과 범위를 정하되, 정정해야 할 잘못까지 편의를 위해 숨기지는 않도록 하소서. 우선 관보의 목적과 게재 범위부터 하교하여 주십시오.",
+      "type_reason": "생성 당시 정책경쟁형을 유지하고 김효진 대표의 단일 1번을 비대항 장기 착수로 판정한다.",
+      "stakeholder_review": [
+        {
+          "actor": "관보 집행을 맡은 김효진과 소관 관청",
+          "interest": "정확한 공표·설명·정정과 명확한 소관 책임",
+          "demand": "각 관청이 승인한 원문과 담당자를 두고 비용·품을 배정한다.",
+          "action": "국왕이 논의안을 채택하고 김효진을 대표로 지정했다."
+        },
+        {
+          "actor": "관보의 관원·주민 독자와 청중",
+          "interest": "정책과 공문을 이해하고 오류 정정을 받기",
+          "demand": "공동 열람·낭독과 문의·정정 회답 경로",
+          "action": "운영체계의 이용 대상으로 두며 전국민의 협조가 완료됐다고 간주하지 않는다."
+        }
+      ],
+      "free_action": true,
+      "free_action_version": 2,
+      "free_action_origin": {
+        "type": "policy_competition",
+        "opponent": null
+      },
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-33-journalists-association-kim-hyojin-34",
+          "policy_id": "official-gazette-operation-discussion-1",
+          "title": "공공정책과 공공문서를 알리는 정기 관보 운영체계를 마련한다",
+          "speech": "전하, 관청별 담당자와 원문 승인 책임을 정하고 명령·처분 원문과 설명을 나누겠습니다. 정책 수치는 근거와 대조하고 기존 운송편으로 관보와 정정문을 보내, 관아·장시에서 읽고 들을 수 있게 하겠습니다.",
+          "expected_effect": "완료 시 관보 공표·해설·정정체계 제도 보정 공공정보·언론 +1을 한 번 등록한다. 별도 성장 보상 없음.",
+          "mode": "project",
+          "cash_cost": "4.00",
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "기존 공간·인편을 활용하며 문안·교정·인출·배포 시험과 담당자 교습의 준비비를 지출한다. 새 인쇄시설·무제한 영구 운영비·새 수입을 만들지 않는다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "교육"
+            ],
+            "policy_id": "official-gazette-operation-discussion-1",
+            "attitude_countries": [],
+            "modifier_reviews": [],
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "official-gazette-operation-discussion-capacity-102",
+                "applies": true,
+                "reason": "각 관청의 원문 제공·승인 책임과 지방 게시·낭독 담당을 배정하고 관청 간 정정 회신을 집행한다. 편집 자체와 구별되는 행정 업무분장이다."
+              },
+              {
+                "field_id": 111,
+                "request_id": "official-gazette-operation-discussion-capacity-111",
+                "applies": true,
+                "reason": "관보의 정책 수치·집계·비교 근거를 원자료와 대조하고 확인 사실·주장·미확인 정보를 분류한다. 단순 교정과 구별되는 자료 검증이다."
+              },
+              {
+                "field_id": 115,
+                "request_id": "official-gazette-operation-discussion-capacity-115",
+                "applies": true,
+                "reason": "기존 운송편의 노선·발송일·인계 장소와 배포 묶음을 배치한다. 수신처의 문서 인수·회신 관리와 구별한다."
+              },
+              {
+                "field_id": 131,
+                "request_id": "official-gazette-operation-discussion-capacity-131",
+                "applies": true,
+                "reason": "수신처별 호수·인수·회답을 관리하고 정정문이 기존 수신처까지 전달됐는지 확인한다. 실물 운송편 배치와 구별한다."
+              }
+            ]
+          },
+          "growth_targets": [],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "none",
+            "대실패": "none",
+            "실패": "none",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 134,
+            "success_name": "관보 운영체계 착수 실무 경험",
+            "failure_name": "관보 운영체계 착수 혼선"
+          },
+          "project_spec": {
+            "project_type": "objective",
+            "cash": {
+              "min": "3.00",
+              "base": "4.00",
+              "max": "6.00"
+            },
+            "duration": {
+              "min": 3,
+              "base": 4,
+              "max": 6
+            },
+            "completion_level": "다소어려움",
+            "completion_reason": "원문 승인·편집·배포·열람·낭독과 정정 회신이 여러 관청에서 지속 운영되도록 정착시킨다.",
+            "completion_field_ids": [
+              134
+            ],
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "result_speech": {
+              "초실패": "관보 운영체계의 정착이 미흡하여 보완하겠습니다.",
+              "대실패": "관보 운영체계의 정착이 미흡하여 보완하겠습니다.",
+              "실패": "관보 운영체계의 정착이 미흡하여 보완하겠습니다.",
+              "성공": "관보의 공표·해설·정정과 배포·열람 절차를 정착시켰습니다.",
+              "대성공": "관보의 공표·해설·정정과 배포·열람 절차를 정착시켰습니다.",
+              "초성공": "관보의 공표·해설·정정과 배포·열람 절차를 정착시켰습니다."
+            },
+            "completion_capacity": {
+              "country": "조선",
+              "field_id": 134,
+              "field_name": "공공정보·언론",
+              "modifier": 1,
+              "category": "institution",
+              "name": "관보 공표·해설·정정체계",
+              "basis": "관청별 원문 승인과 편집·교정, 공개 열람·낭독, 오류 신고·회답·정정 전달이 지속되는 공적 정보 운영제도",
+              "authorization": "사용자가 성공 시 공공정보·언론 보정의 장기사업을 요청하고 공개안 및 김효진 대표를 확정했다."
+            },
+            "completion_dc": 0,
+            "completion_requirement": 0.4054651081081644
+          },
+          "cost_profile": "통합사업",
+          "requirement": {
+            "difficulty": "다소어려움",
+            "reason": "각 부의 원문 승인·편집 교정·지방 전달·정정과 낭독을 연결하는 새 운영 절차를 정착한다."
+          },
+          "response": {
+            "action": "조정 명의의 관보를 열흘마다 발행한다. 관청별 원문 담당·승인자와 편집·교정 책임을 나누고 원문·해설·미확인 소식을 구별한다. 정책 수치의 원자료를 대조하며 기존 운송편을 배치하고 수신처별 인수·정정 회답을 관리한다. 관아·장시의 게시·낭독과 오류 신고·회답, 비공개 사유·범위·재검토를 정한다.",
+            "burden": "부수와 기존 인력의 업무를 예산 안에서 배정하여 시험 운영한다. 긴급 명령·정정은 별도 전달한다.",
+            "observable_result": "관청 원문과 설명이 구분되어 공표되고 기존 수신처의 정정까지 이어지는 관보 운영체계 정착"
+          },
+          "effect_review": {
+            "primary": "dedicated",
+            "direct_result": "관보 공표·해설·정정체계 제도 역량 +1",
+            "reason": "사용자가 명시한 장기 목표형 제도 성과",
+            "nonduplication": "별도 성장·현금·태도 보상 없음. 완료 제도 보정 한 번.",
+            "dedicated_basis": "표준운영.activate_completion_capacity의 기존 제도 보정 등록 경로를 사용한다.",
+            "version": 1
+          },
+          "total_terms_version": 1,
+          "effect_selection_version": 1,
+          "economy_multiplier": "1.00",
+          "base_cash_cost": 4,
+          "task_reward": {
+            "version": 3,
+            "difficulty": "다소어려움",
+            "multiplier": "1"
+          },
+          "workload_reference": {
+            "version": "era-workload-v1",
+            "quarter": 33,
+            "node_id": null,
+            "fields": {
+              "행정": {
+                "initial": "390",
+                "trend_field": "행정",
+                "growth_multiplier": "3.919246031746031746031746031746031746032",
+                "value": "436.5196673007193593292883407456687262752"
+              },
+              "교육": {
+                "initial": "185",
+                "trend_field": "교육",
+                "growth_multiplier": "5.539545454545454545454545454545454545455",
+                "value": "213.0631503235783421910963251118369395683"
+              }
+            },
+            "base": "304.9692697523663190431175428799317957638"
+          },
+          "workload_duration": {
+            "version": "era-workload-v1",
+            "phase": "preview",
+            "fixed_quarter": 33,
+            "reference": "304.9692697523663190431175428799317957638",
+            "current_base": "302.8130340721933328188892450023510786916",
+            "ratio": "1.007120683185846354199848027181956894012",
+            "original": {
+              "min": 3,
+              "base": 4,
+              "max": 6
+            },
+            "converted": {
+              "min": 4,
+              "base": 5,
+              "max": 7
+            }
+          },
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "4.00",
+                "duration": 5
+              },
+              {
+                "grade": "대성공",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "4.00",
+                "duration": 4
+              },
+              {
+                "grade": "초성공",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "3.00",
+                "duration": 4
+              }
+            ],
+            "burden_reason": "기존 공간·인편을 활용하며 문안·교정·인출·배포 시험과 담당자 교습의 준비비를 지출한다. 새 인쇄시설·무제한 영구 운영비·새 수입을 만들지 않는다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": []
+          },
+          "requirement_value": 0.8472978603872037,
+          "relative_power": {
+            "base": 302.81303407219326,
+            "national_scores": {
+              "행정": 454.07421763786147,
+              "교육": 201.9399693755296
+            },
+            "expert": 9.0,
+            "political": 4.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": 3.8653634282723957,
+            "development_log2": -0.010236571727604282,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "행정",
+                "교육"
+              ],
+              "initial_scores": {
+                "행정": 390.0,
+                "교육": 185.0
+              },
+              "initial_national_scores": {
+                "행정": 390.0,
+                "교육": 185.0
+              },
+              "national_bonus": 6,
+              "log2_relative": 0.0
+            }
+          },
+          "relative_forecast": {
+            "version": "integrated-v2",
+            "advantage": 3.5115655678851923,
+            "distribution_kind": "nonopposed",
+            "ours": {
+              "base": 302.81303407219326,
+              "national_scores": {
+                "행정": 454.07421763786147,
+                "교육": 201.9399693755296
+              },
+              "expert": 9.0,
+              "political": 4.0,
+              "royal": 0.0,
+              "budget": 0.0,
+              "advantage": 3.8653634282723957,
+              "development_log2": -0.010236571727604282,
+              "initial_anchor": {
+                "quarter": 0,
+                "country": "조선",
+                "node_id": null,
+                "fields": [
+                  "행정",
+                  "교육"
+                ],
+                "initial_scores": {
+                  "행정": 390.0,
+                  "교육": 185.0
+                },
+                "initial_national_scores": {
+                  "행정": 390.0,
+                  "교육": 185.0
+                },
+                "national_bonus": 6,
+                "log2_relative": 0.0
+              }
+            },
+            "opponent": null,
+            "requirement": 0.8472978603872037,
+            "probabilities": {
+              "초실패": 0,
+              "대실패": 0,
+              "실패": 0.028984940712521334,
+              "성공": 0.4,
+              "대성공": 0.4,
+              "초성공": 0.17101505928747862
+            }
+          }
+        }
+      ],
+      "difficulty": "다소어려움",
+      "result_speech": {
+        "초실패": "관보 운영체계의 착수 준비가 미흡하여 이번에는 사업을 시작하지 못했습니다.",
+        "대실패": "관보 운영체계의 착수 준비가 미흡하여 이번에는 사업을 시작하지 못했습니다.",
+        "실패": "관보 운영체계의 착수 준비가 미흡하여 이번에는 사업을 시작하지 못했습니다.",
+        "성공": "관보 운영체계의 담당과 준비를 갖추어 사업을 시작하겠습니다.",
+        "대성공": "관보 운영체계의 담당과 준비를 갖추어 사업을 시작하겠습니다.",
+        "초성공": "관보 운영체계의 담당과 준비를 갖추어 사업을 시작하겠습니다."
+      },
+      "situation": {
+        "problem": "공공정책·공공문서를 정확히 알리고 정정까지 전달하는 지속적 운영체계가 필요하다.",
+        "context_basis": "이번 역할극에서 관청별 담당자·승인 책임과 원문·해설 구분, 게시·낭독, 비용 심사·정정 절차를 논의하고 사용자가 채택했다.",
+        "fact_status": "사용자가 대표와 사업 추진을 확정했으며 실제 착수·제도 정착은 판정 전이다.",
+        "stakes": "정책·명령 이해와 정정 접근, 개인정보·비공개 범위, 지속 가능한 발행·배포 부담",
+        "stakeholders": [
+          {
+            "actor": "관보 집행을 맡은 김효진과 소관 관청",
+            "interest": "정확한 공표·설명·정정과 명확한 소관 책임",
+            "demand": "각 관청이 승인한 원문과 담당자를 두고 비용·품을 배정한다.",
+            "action": "국왕이 논의안을 채택하고 김효진을 대표로 지정했다."
+          },
+          {
+            "actor": "관보의 관원·주민 독자와 청중",
+            "interest": "정책과 공문을 이해하고 오류 정정을 받기",
+            "demand": "공동 열람·낭독과 문의·정정 회답 경로",
+            "action": "운영체계의 이용 대상으로 두며 전국민의 협조가 완료됐다고 간주하지 않는다."
+          }
+        ]
+      },
+      "situation_hash": "c0e5cda7c9eed8d836a5e45b5c03dedfa75f4c9d8d0bcd3db7bc31d52098607a",
+      "effect_selection_version": 1,
+      "royal_outcome_rule": {
+        "version": 3,
+        "mode": "percent",
+        "success_by_grade": {
+          "성공": "0.2",
+          "대성공": "0.4",
+          "초성공": "0.6"
+        },
+        "failure_by_grade": {
+          "실패": "-0.2",
+          "대실패": "-0.4",
+          "초실패": "-0.6"
+        },
+        "scope": "직접 선택 최초 판정·장기 착수 포함·비대항 실패 포함·완료/자동처리 제외",
+        "score_use": "요청형 왕권보정 전용·신규 국정 입력/성장 보상 금지",
+        "growth": "기본 성장0·활성 성장 보정 종료·미정산 누적분 중단·현재 점수 유지",
+        "legacy": "기공개 사건은 저장 판정 기준과 기존 왕권 증감률 보존"
+      },
+      "numbered_policy": {
+        "version": 1,
+        "nonopposed_dc": {
+          "매우쉬움": 13,
+          "쉬움": 15,
+          "보통": 17,
+          "다소어려움": 18,
+          "어려움": 19,
+          "매우어려움": 20,
+          "극한": 21
+        },
+        "selection": "1번 비대항, 2·3번은 1번과 대항",
+        "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+        "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+        "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
+      },
+      "quarter": 33,
+      "status": "resolved",
+      "type_validation_version": 2,
+      "dialogue_validation_version": 1,
+      "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "조선 행정": 5,
+            "조선 교육": 3,
+            "왕권파": 4,
+            "공공정보·언론 역량": 0,
+            "내무행정 역량": 3,
+            "통계·정책평가 역량": 1,
+            "교통·물류 역량": 4,
+            "통신운영 역량": 1
+          },
+          "excluded": [],
+          "total": 21,
+          "source_field_id": 134,
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "applied_capacity_field_ids": [
+            102,
+            111,
+            115,
+            131,
+            134
+          ]
+        }
+      },
+      "completion_bonuses": {
+        "1": {
+          "parts": {
+            "공공정보·언론 역량": 0,
+            "내무행정 역량": 3,
+            "통계·정책평가 역량": 1,
+            "교통·물류 역량": 4,
+            "통신운영 역량": 1
+          },
+          "excluded": [],
+          "total": 9,
+          "source_field_id": 134,
+          "applied_capacity_field_ids": [
+            102,
+            111,
+            115,
+            131,
+            134
+          ],
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "start-capacities"
+        }
+      },
+      "baseline_bonus": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 교육": 3,
+          "왕권파": 4,
+          "공공정보·언론 역량": 0
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": 134,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          134
+        ]
+      },
+      "relative_rule": {
+        "version": "integrated-v2",
+        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+        "draw_sides": 9007199254740992,
+        "national_floor": 1,
+        "anchor_quarter": 0,
+        "national_reference": 7,
+        "support_reference": 3,
+        "support_knee": 5,
+        "coefficients": {
+          "initial_national": 0.5638,
+          "relative_development": 1.0,
+          "expert": 0.4406,
+          "support": 0.474,
+          "royal": 0.4345,
+          "budget": 0.553,
+          "nonopposed_intercept": 0.4935,
+          "opposed_contrast": 0.6958,
+          "opposed_difficulty": 0.7268,
+          "opposed_tie": 0.20067069546215124,
+          "roleplay": 0.5077,
+          "completion_expert": 0.2,
+          "agreed_start_royal": 0.2
+        },
+        "difficulty": {
+          "매우쉬움": {
+            "nonopposed": -1.3862943611198906,
+            "opposed": -0.7,
+            "completion": -0.8472978603872037,
+            "reward": "0.60"
+          },
+          "쉬움": {
+            "nonopposed": -0.4054651081081644,
+            "opposed": -0.35,
+            "completion": -0.4054651081081644,
+            "reward": "0.80"
+          },
+          "보통": {
+            "nonopposed": 0.4054651081081644,
+            "opposed": 0,
+            "completion": 0,
+            "reward": "1.00"
+          },
+          "다소어려움": {
+            "nonopposed": 0.8472978603872037,
+            "opposed": 0.35,
+            "completion": 0.4054651081081644,
+            "reward": "1.15"
+          },
+          "어려움": {
+            "nonopposed": 1.3862943611198906,
+            "opposed": 0.7,
+            "completion": 0.8472978603872037,
+            "reward": "1.30"
+          },
+          "매우어려움": {
+            "nonopposed": 2.1972245773362196,
+            "opposed": 1.05,
+            "completion": 1.3862943611198906,
+            "reward": "1.50"
+          },
+          "극한": {
+            "nonopposed": 2.9444389791664403,
+            "opposed": 1.4,
+            "completion": 2.1972245773362196,
+            "reward": "1.75"
+          }
+        },
+        "calibration": {
+          "historical_cases": 63,
+          "success_mae_pp": 2.77581,
+          "success_max_error_pp": 5.20336,
+          "held_out": false
+        },
+        "completion_conditions": false
+      },
+      "relative_node_id": null,
+      "workload_rule": {
+        "version": "era-workload-v1",
+        "activation_quarter": 17,
+        "baseline_year": 1836,
+        "comparison_year": 1936,
+        "quarter_count": 400,
+        "task_normalizer": 30,
+        "minimum_duration": 1,
+        "duration_rounding": "ceiling",
+        "royal_trend_field": "행정",
+        "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+        "after_1936": "deferred-block-new-publication",
+        "median_growth_multipliers": {
+          "교육": "5.539545454545454545454545454545454545455",
+          "교통·통신": "4.218149825540125771072653289743359027424",
+          "기술": "4.634979480164158686730506155950752393981",
+          "농림수산": "2.559202637889688249400479616306954436450",
+          "민심": "4.278301886792452830188679245283018867924",
+          "보건": "7.09883720930232558139534883720930232558",
+          "산업": "5.962459016393442622950819672131147540985",
+          "상업": "3.813293650793650793650793650793650793651",
+          "재정": "3.770696548435608700436489014415141400432",
+          "행정": "3.919246031746031746031746031746031746032",
+          "외교": "5.657142857142857142857142857142857142855",
+          "육군": "5.22727272727272727272727272727272727273",
+          "해군": "5.535714285714285714285714285714285714285"
+        },
+        "comparison_countries": {
+          "교육": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "교통·통신": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "기술": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "농림수산": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "민심": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "보건": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "산업": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "상업": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "재정": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "행정": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "외교": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ],
+          "육군": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ],
+          "해군": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ]
+        },
+        "reference_sources": [
+          "1836거점추정.json",
+          "1836외교군종추정.json",
+          "1836왕권외교추정.json",
+          "외국성장률.json",
+          "외국중앙성장률.json"
+        ]
+      },
+      "relative_baseline_power": {
+        "base": 302.81303407219326,
+        "national_scores": {
+          "행정": 454.07421763786147,
+          "교육": 201.9399693755296
+        },
+        "expert": 0.0,
+        "political": 4.0,
+        "royal": 0.0,
+        "budget": 0.0,
+        "advantage": -0.10003657172760427,
+        "development_log2": -0.010236571727604282,
+        "initial_anchor": {
+          "quarter": 0,
+          "country": "조선",
+          "node_id": null,
+          "fields": [
+            "행정",
+            "교육"
+          ],
+          "initial_scores": {
+            "행정": 390.0,
+            "교육": 185.0
+          },
+          "initial_national_scores": {
+            "행정": 390.0,
+            "교육": 185.0
+          },
+          "national_bonus": 6,
+          "log2_relative": 0.0
+        }
+      },
+      "disclosure_hash": "2ac9d926bcd33691ad43e05a90c218c6ff221cffaad3d6f555cc57197ffb20df"
     }
   },
   "schedule": [
@@ -16887,7 +18043,14 @@
       "reason": "국내외 물품의 확인된 용도·품질 비교로 상업 기반이 개선된다."
     }
   ],
-  "selected_opportunities": [],
+  "selected_opportunities": [
+    {
+      "event_id": "official-gazette-operation-discussion",
+      "quarter": 33,
+      "stage": "start",
+      "targets": []
+    }
+  ],
   "draws": {
     "1836q1-chungcheong-records:project:completion": {
       "sides": 20,
@@ -17076,6 +18239,10 @@
     "q27-프랑스-friendship-commerce-discussion:project:relative-completion": {
       "sides": 9007199254740992,
       "value": 2922456912416726
+    },
+    "official-gazette-operation-discussion:relative": {
+      "sides": 9007199254740992,
+      "value": 6812332337511543
     }
   },
   "transactions": [
@@ -17173,6 +18340,21 @@
       "id": "prepare-free-action:official-gazette-operation-discussion",
       "quarter": 33,
       "revision": 1088
+    },
+    {
+      "id": "capacity-requests:official-gazette-operation-discussion",
+      "quarter": 33,
+      "revision": 1089
+    },
+    {
+      "id": "publish:official-gazette-operation-discussion",
+      "quarter": 33,
+      "revision": 1090
+    },
+    {
+      "id": "resolve:official-gazette-operation-discussion",
+      "quarter": 33,
+      "revision": 1091
     }
   ],
   "settlements": [
@@ -17524,6 +18706,124 @@
         }
       ],
       "deferred": []
+    },
+    {
+      "id": "official-gazette-operation-discussion",
+      "kind": "event",
+      "quarter": 33,
+      "reporter_id": "person-33-journalists-association-kim-hyojin-34",
+      "title": "자유행동 · 관보 운영 논의",
+      "speech": "관보 운영체계의 담당과 준비를 갖추어 사업을 시작하겠습니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "대성공",
+      "player_die": 6812332337511543,
+      "player_bonus": 25,
+      "player_final": 7.01098439119748,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 7.01098439119748,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 교육": 3,
+          "왕권파": 4,
+          "공공정보·언론 역량": 0,
+          "내무행정 역량": 3,
+          "통계·정책평가 역량": 1,
+          "교통·물류 역량": 4,
+          "통신운영 역량": 1,
+          "왕권보정": 4
+        },
+        "excluded": [],
+        "total": 25,
+        "source_field_id": 134,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          102,
+          111,
+          115,
+          131,
+          134
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "9.43148766736217670412912897932691188894",
+      "cash_after": "5.43148766736217670412912897932691188894",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "장기 착수",
+          "project_id": "official-gazette-operation-discussion:project",
+          "paid": "4.00",
+          "duration": 4,
+          "due": 37
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "303.4038205275564632389751889271703933565",
+          "after": "304.6174358096666890919310896828790749299"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 5.249565567885192,
+        "distribution_kind": "nonopposed",
+        "ours": {
+          "base": 302.81303407219326,
+          "national_scores": {
+            "행정": 454.07421763786147,
+            "교육": 201.9399693755296
+          },
+          "expert": 9.0,
+          "political": 4.0,
+          "royal": 4.0,
+          "budget": 0.0,
+          "advantage": 5.603363428272395,
+          "development_log2": -0.010236571727604282,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "교육"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "교육": 185.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "교육": 185.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": null,
+        "requirement": 0.8472978603872037,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0,
+          "실패": 0.005222382130634751,
+          "성공": 0.39999999999999997,
+          "대성공": 0.39999999999999997,
+          "초성공": 0.19477761786936532
+        },
+        "draw": 6812332337511543,
+        "sides": 9007199254740992,
+        "z": 7.01098439119748,
+        "grade": "대성공"
+      }
     }
   ],
   "quarter_opening": {
@@ -21508,7 +22808,48 @@
     }
   },
   "held_events": [],
-  "capacity_requests": [],
+  "capacity_requests": [
+    {
+      "id": "official-gazette-operation-discussion-capacity-102",
+      "policy_id": "official-gazette-operation-discussion-1",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "그래 김효진으로 하자. 왕권보정, 내무행정, 통계·정책평가역량으로 관보 내용을 구성. 교통·물류역량과 통신운영으로 배송. 판정해줘.",
+      "quarter": 33,
+      "event_id": "official-gazette-operation-discussion",
+      "choice": 1
+    },
+    {
+      "id": "official-gazette-operation-discussion-capacity-111",
+      "policy_id": "official-gazette-operation-discussion-1",
+      "country": "조선",
+      "field_id": 111,
+      "player_text": "그래 김효진으로 하자. 왕권보정, 내무행정, 통계·정책평가역량으로 관보 내용을 구성. 교통·물류역량과 통신운영으로 배송. 판정해줘.",
+      "quarter": 33,
+      "event_id": "official-gazette-operation-discussion",
+      "choice": 1
+    },
+    {
+      "id": "official-gazette-operation-discussion-capacity-115",
+      "policy_id": "official-gazette-operation-discussion-1",
+      "country": "조선",
+      "field_id": 115,
+      "player_text": "그래 김효진으로 하자. 왕권보정, 내무행정, 통계·정책평가역량으로 관보 내용을 구성. 교통·물류역량과 통신운영으로 배송. 판정해줘.",
+      "quarter": 33,
+      "event_id": "official-gazette-operation-discussion",
+      "choice": 1
+    },
+    {
+      "id": "official-gazette-operation-discussion-capacity-131",
+      "policy_id": "official-gazette-operation-discussion-1",
+      "country": "조선",
+      "field_id": 131,
+      "player_text": "그래 김효진으로 하자. 왕권보정, 내무행정, 통계·정책평가역량으로 관보 내용을 구성. 교통·물류역량과 통신운영으로 배송. 판정해줘.",
+      "quarter": 33,
+      "event_id": "official-gazette-operation-discussion",
+      "choice": 1
+    }
+  ],
   "opportunity_counts": {
     "joseon-node-01|민심": {
       "offered": 13,
@@ -22426,6 +23767,14 @@
       "due": 37,
       "status": "pending",
       "source_event": "standard-weights-measures-units-discussion"
+    },
+    {
+      "id": "official-gazette-operation-discussion:project",
+      "kind": "project",
+      "title": "공공정책과 공공문서를 알리는 정기 관보 운영체계를 마련한다",
+      "due": 37,
+      "status": "pending",
+      "source_event": "official-gazette-operation-discussion"
     }
   ],
   "active_commitments": [
@@ -23048,7 +24397,7 @@
       "report_through_quarter": 33
     }
   ],
-  "report_phase": "turn_start",
+  "report_phase": "judgment",
   "completion_capacity_snapshot_version": 1,
   "preparatory_actions": [
     {
@@ -23265,45 +24614,7 @@
       "quarter": 6
     }
   ],
-  "event_drafts": [
-    {
-      "id": "official-gazette-operation-discussion",
-      "slot_id": "q33-special-official-gazette-operation-discussion",
-      "title": "자유행동 · 관보 운영 논의",
-      "type": "policy_competition",
-      "field_ids": [
-        134,
-        131,
-        102
-      ],
-      "reporter_id": "person-33-journalists-association-kim-hyojin-34",
-      "speech": "전하, 관보를 운영하는 일을 논의하자 하셨습니다. 먼저 누구의 명의로 무엇을 싣고, 어느 문안이 정식 명령인지 분명히 해야 합니다. 명령과 처분의 원문, 그 뜻을 풀어 쓴 설명, 아직 확인하지 못한 소식을 한데 섞어서는 안 됩니다. 잘못 실었을 때 누가 고치고 이미 전한 곳까지 어떻게 정정할지 정하며, 관청 밖에서는 어디서 읽고 들을 수 있게 할지도 논해야 합니다. 발행을 얼마나 자주 할지와 필사·인출·배포의 품과 비용도 함께 따져야 합니다. 공개를 미룰 사안이라면 그 까닭과 범위를 정하되, 정정해야 할 잘못까지 편의를 위해 숨기지는 않도록 하소서. 우선 관보의 목적과 게재 범위부터 하교하여 주십시오.",
-      "type_reason": "사용자가 요청한 관보 운영의 최초 논의이며 실제 집행 저지 상대가 제시되지 않았으므로 정책경쟁형으로 공개한다.",
-      "stakeholder_review": [
-        {
-          "actor": "국왕과 공공정보·통신·내무 담당 관청",
-          "interest": "명령·처분·공식 설명의 정확한 공표와 전달",
-          "demand": "발행 책임·게재 범위·정정·배포·열람·운영 부담을 논의한다.",
-          "action": "국왕 요청으로 논의를 시작하며 주기·예산·조직·효과는 미확정이다."
-        },
-        {
-          "actor": "관보를 전하고 읽거나 듣는 관원·주민",
-          "interest": "공식 문안과 해설·미확인 소식을 구별하고 정정을 알기",
-          "demand": "원문과 정정이 실제로 닿는 열람·전달 방식을 검토한다.",
-          "action": "논의 대상이며 구체 찬반·저지·합의는 아직 확인되지 않았다."
-        }
-      ],
-      "choices": [],
-      "quarter": 33,
-      "free_action": true,
-      "free_action_version": 2,
-      "status": "awaiting_player_free_action",
-      "free_action_origin": {
-        "type": "policy_competition",
-        "opponent": null
-      }
-    }
-  ],
+  "event_drafts": [],
   "project_types_version": 1,
   "public_facilities": {
     "facility:한성대공방": {
@@ -41356,6 +42667,24 @@
         {
           "number": 3,
           "difficulty": "보통"
+        }
+      ]
+    },
+    {
+      "slot_id": "q33-special-official-gazette-operation-discussion",
+      "quarter": 33,
+      "field_id": 134,
+      "type": "policy_competition",
+      "concept": {
+        "actor": "관보 집행을 맡은 김효진과 소관 관청",
+        "issue": "자유행동 · 관보 운영 논의",
+        "obstruction": "국왕이 논의안을 채택하고 김효진을 대표로 지정했다.",
+        "resolution": "조정 명의의 관보를 열흘마다 발행한다. 관청별 원문 담당·승인자와 편집·교정 책임을 나누고 원문·해설·미확인 소식을 구별한다. 정책 수치의 원자료를 대조하며 기존 운송편을 배치하고 수신처별 인수·정정 회답을 관리한다. 관아·장시의 게시·낭독과 오류 신고·회답, 비공개 사유·범위·재검토를 정한다."
+      },
+      "difficulty_summary": [
+        {
+          "number": 1,
+          "difficulty": "다소어려움"
         }
       ]
     }
