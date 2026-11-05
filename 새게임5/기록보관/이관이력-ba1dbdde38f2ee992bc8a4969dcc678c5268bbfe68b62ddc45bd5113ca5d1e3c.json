@@ -1,0 +1,785 @@
+{
+  "capacity_revalidations": [
+    {
+      "event_id": "q38-slot-2-event",
+      "player_text": "내무행정 주민협의 역량으로 보정. 판정해줘",
+      "previous": {
+        "agreed_political_transfer": {
+          "agreement": "현장 전문가에게 공로 평가를 맡기고 모든 참여자의 근거 있는 재심 청구를 허용한다. 다른 전문가가 재심에 참여하며 결정·조정·집행의 실제 기여를 모두 설명할 수 있다.",
+          "donors": [
+            "안동김씨파",
+            "풍양조씨파"
+          ],
+          "player_text": "사용자는 현장 전문가 평가·재심을 합의했고 왕권파 총수혜와 두 파벌 반분을 논의한 뒤 합의대로 선택지·확률 공개를 요청했다. 대표는 최은재 감사원장으로 지정했다. 현행 범위 제한을 확인한 뒤 남기연 통계국 총재로 대표를 변경했다.",
+          "receiver": "왕권파",
+          "transfer_basis": "평가의 중심을 관청의 지위에서 실제 업무 전문성으로 옮겨 실무 인력의 포상·승진 발언권과 왕권파 지지 기반을 강화한다. 두 기존 관청 기반 파벌은 균등 분담하되 재심권으로 보호받는다. 전문가 전체를 왕권파로 간주하지 않는다.",
+          "version": 1
+        },
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            111
+          ],
+          "applied_modifier_ids": [
+            "hanseong-administrative-records-pilot:project:completion:component",
+            "joseon1836-modifier-02",
+            "joseon1836-modifier-11",
+            "standard-weights-measures-units-discussion:project:completion-capacity"
+          ],
+          "automatic_modifier_ids": [
+            "hanseong-administrative-records-pilot:project:completion:component",
+            "joseon1836-modifier-02",
+            "joseon1836-modifier-11",
+            "standard-weights-measures-units-discussion:project:completion-capacity"
+          ],
+          "excluded": [],
+          "parts": {
+            "왕권파": 4,
+            "조선 민심": 5,
+            "조선 행정": 5,
+            "통계·정책평가 역량": 2
+          },
+          "source_field_id": 111,
+          "total": 16
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              111
+            ],
+            "applied_modifier_ids": [
+              "hanseong-administrative-records-pilot:project:completion:component",
+              "joseon1836-modifier-02",
+              "joseon1836-modifier-11",
+              "standard-weights-measures-units-discussion:project:completion-capacity"
+            ],
+            "automatic_modifier_ids": [
+              "hanseong-administrative-records-pilot:project:completion:component",
+              "joseon1836-modifier-02",
+              "joseon1836-modifier-11",
+              "standard-weights-measures-units-discussion:project:completion-capacity"
+            ],
+            "excluded": [],
+            "parts": {
+              "왕권파": 4,
+              "조선 민심": 5,
+              "조선 행정": 5,
+              "통계·정책평가 역량": 2
+            },
+            "source_field_id": 111,
+            "total": 16
+          }
+        },
+        "choices": [
+          {
+            "agreed_political_reward": {
+              "cost_multiplier": "1",
+              "donors": [
+                "안동김씨파",
+                "풍양조씨파"
+              ],
+              "receiver": "왕권파",
+              "version": 1
+            },
+            "base_cash_cost": "1",
+            "basis": {
+              "attitude_countries": [],
+              "country": "조선",
+              "fields": [
+                "행정",
+                "민심"
+              ],
+              "modifier_reviews": [],
+              "policy_id": "gyeonggi-expert-merit-and-review"
+            },
+            "burden_reason": "기존 인력의 현장 확인과 평가·재심 접수 대조 품. 새 관직·상근 정원·시설 없음. 추가희생 없음.",
+            "cash_cost": "1.25",
+            "component_spec": {
+              "failure_name": "공로 평가·재심 대조 혼선",
+              "field_id": 111,
+              "success_name": "공로 평가·재심 대조 경험"
+            },
+            "cost_profile": "표준유료",
+            "difficulty_review": {
+              "action_text": "현장 업무를 아는 이들에게 실제 기여를 평가하게 하고, 결정과 조정 및 집행을 맡은 모든 참여자가 자기 기여를 설명할 수 있게 하겠습니다. 누락이나 오류를 구체적으로 지적하면 재심을 열고, 처음 평가한 이 외의 전문가도 참여시켜 다시 살피겠습니다.",
+              "actual_obstacle": "현장 전문가가 접하지 못한 결정·조정의 기여를 설명·재심에서 누락 없이 대조하는 실무상의 의존관계",
+              "adjacent_comparison": "기존 단순 협의인 보통보다 평가·재심 간 새 연결이 필요하다. 대규모 권한 재편이나 새 조직 구축인 어려움과는 다르다. 파벌의 합의는 재판정하지 않는다.",
+              "required_change": "현장 업무를 아는 이들에게 실제 기여를 평가하게 하고, 결정과 조정 및 집행을 맡은 모든 참여자가 자기 기여를 설명할 수 있게 하겠습니다. 누락이나 오류를 구체적으로 지적하면 재심을 열고, 처음 평가한 이 외의 전문가도 참여시켜 다시 살피겠습니다.",
+              "requirement": {
+                "difficulty": "다소어려움",
+                "reason": "합의된 전문가 평가와 독립적인 재심의 새로운 업무 연결을 현장에 시행해야 한다. 당사자의 동의는 이미 성립했고 저항은 난이도로 더하지 않는다."
+              },
+              "self_strength_excluded": true,
+              "situation_hash": "7fa81fa5b219976193486d032a82ecad6271a1d0463917aa47aa907029c7ff38"
+            },
+            "disclosure": {
+              "burden_reason": "기존 인력의 현장 확인과 평가·재심 접수 대조 품. 새 관직·상근 정원·시설 없음. 추가희생 없음. · 경제단계 비용/성공보상 ×1.25 · 판정추가예산 +1당 현금 1.25",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "1.25",
+                  "direct": [
+                    "정치 영향력 이전 0·합의와 재심권 유지"
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "1.25",
+                  "direct": [
+                    "정치 영향력 이전 0·합의와 재심권 유지"
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "1.25",
+                  "direct": [
+                    "정치 영향력 이전 0·합의와 재심권 유지"
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "1.25",
+                  "direct": [
+                    "왕권파 총 +2.00 중 1회 추첨 · 안동김씨파·풍양조씨파가 각각 절반 부담(보유량 한도)"
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "1.25",
+                  "direct": [
+                    "왕권파 총 +2.00/+4.00 중 1회 추첨 · 안동김씨파·풍양조씨파가 각각 절반 부담(보유량 한도)"
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "1.25",
+                  "direct": [
+                    "왕권파 총 +2.00/+4.00/+6.00 중 1회 추첨 · 안동김씨파·풍양조씨파가 각각 절반 부담(보유량 한도)"
+                  ],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [],
+                  "start_direct": []
+                }
+              ],
+              "targets": []
+            },
+            "economy_multiplier": "1.25",
+            "effect_review": {
+              "direct_result": "현장 실무 전문성에 따른 공로 평가·재심 절차를 경기도 공동 지역사업에 시행하여 실무 인력의 발언권과 왕권파 지지 기반을 강화한다.",
+              "nonduplication": "합의에 따른 집행 성과의 총이전 한 번만 지급한다. 기본 대항 이전·국정 성장·현금 보상과 중복하지 않는다.",
+              "primary": "political_influence",
+              "reason": "평가의 중심을 관청의 지위에서 실제 업무 전문성으로 옮겨 실무 인력의 포상·승진 발언권과 왕권파 지지 기반을 강화한다. 두 기존 관청 기반 파벌은 균등 분담하되 재심권으로 보호받는다. 전문가 전체를 왕권파로 간주하지 않는다.",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "현장 실무 전문성에 따른 공로 평가·재심 절차를 경기도 공동 지역사업에 시행하여 실무 인력의 발언권과 왕권파 지지 기반을 강화한다.",
+            "expected_effect_short": "왕권파 총이전: 성공 +2.00 / 대성공 +2.00~4.00 / 초성공 +2.00~6.00 · 총량 한 번 추첨 후 안동김씨파·풍양조씨파가 절반씩 부담(각 보유량 한도). 실패계열 이전 0·합의는 유지.",
+            "extra_burden": "1",
+            "growth_targets": [],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "gyeonggi-expert-merit-and-review",
+            "proposer_id": "person-10-statistics-director-11",
+            "relative_forecast": {
+              "advantage": 1.6984264992050118,
+              "distribution_kind": "nonopposed",
+              "opponent": null,
+              "ours": {
+                "advantage": 2.0522243595922154,
+                "base": 53.19897855614953,
+                "budget": 0.0,
+                "development_log2": 0.13322435959221535,
+                "expert": 2.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "민심"
+                  ],
+                  "initial_national_scores": {
+                    "민심": 360.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "민심": 40.0,
+                    "행정": 45.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 8,
+                  "node_id": "joseon-node-02",
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "민심": 55.76948299527779,
+                  "행정": 50.74695276729201
+                },
+                "political": 4.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0.40000000000000013,
+                "대실패": 0,
+                "성공": 0.4,
+                "실패": 0.15467088508321672,
+                "초성공": 0.04532911491678315,
+                "초실패": 0
+              },
+              "requirement": 0.8472978603872037,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": 2.0522243595922154,
+              "base": 53.19897855614953,
+              "budget": 0.0,
+              "development_log2": 0.13322435959221535,
+              "expert": 2.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "행정",
+                  "민심"
+                ],
+                "initial_national_scores": {
+                  "민심": 360.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "민심": 40.0,
+                  "행정": 45.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 8,
+                "node_id": "joseon-node-02",
+                "quarter": 0
+              },
+              "national_scores": {
+                "민심": 55.76948299527779,
+                "행정": 50.74695276729201
+              },
+              "political": 4.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "다소어려움",
+              "reason": "합의된 전문가 평가와 독립적인 재심의 새로운 업무 연결을 현장에 시행해야 한다. 당사자의 동의는 이미 성립했고 저항은 난이도로 더하지 않는다."
+            },
+            "requirement_value": 0.8472978603872037,
+            "response": {
+              "action": "현장 업무를 아는 이들에게 실제 기여를 평가하게 하고, 결정과 조정 및 집행을 맡은 모든 참여자가 자기 기여를 설명할 수 있게 하겠습니다. 누락이나 오류를 구체적으로 지적하면 재심을 열고, 처음 평가한 이 외의 전문가도 참여시켜 다시 살피겠습니다.",
+              "burden": "기존 관청과 실무 인력을 활용하되 현장 확인과 이의 접수·대조에 품을 쓰겠습니다. 평가자와 당사자의 관계를 밝히고, 결론을 고쳤다면 이유를 남기겠습니다.",
+              "observable_result": "현장 실무 전문성에 따른 공로 평가·재심 절차를 경기도 공동 지역사업에 시행하여 실무 인력의 발언권과 왕권파 지지 기반을 강화한다."
+            },
+            "reward_kind": "유료즉시",
+            "speech": "전하, 현장 업무를 아는 이들에게 실제 기여를 평가하게 하고, 결정과 조정 및 집행을 맡은 모든 참여자가 자기 기여를 설명할 수 있게 하겠습니다. 누락이나 오류를 구체적으로 지적하면 재심을 열고, 처음 평가한 이 외의 전문가도 참여시켜 다시 살피겠습니다. 기존 관청과 실무 인력을 활용하되 현장 확인과 이의 접수·대조에 품을 쓰겠습니다. 평가자와 당사자의 관계를 밝히고, 결론을 고쳤다면 이유를 남기겠습니다.",
+            "task_reward": {
+              "difficulty": "다소어려움",
+              "multiplier": "1",
+              "version": 3
+            },
+            "title": "현장 전문가 평가와 근거 있는 재심을 함께 시행한다",
+            "total_terms_version": 1,
+            "workload_reference": {
+              "base": "48.50636890047682253481120414387344301671",
+              "duration_rounding": "half_up",
+              "fields": {
+                "민심": {
+                  "growth_multiplier": "4.278301886792452830188679245283018867924",
+                  "initial": "40",
+                  "trend_field": "민심",
+                  "value": "45.92305556196117918290511902319753478312"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "45",
+                  "trend_field": "행정",
+                  "value": "51.23500157202222654166605809646990615602"
+                }
+              },
+              "node_id": "joseon-node-02",
+              "quarter": 38,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {},
+        "core_effect": "political_coordination",
+        "core_target": "국정 권한과 정치 지지 기반의 조정",
+        "dialogue_validation_version": 1,
+        "difficulty": "다소어려움",
+        "disclosure_hash": "e3741778f66cc9f3c5cad98cc83190ef7e83612aa911a653dc95dd0ff0e00693",
+        "effect_selection_version": 1,
+        "field_ids": [
+          111
+        ],
+        "free_action": true,
+        "free_action_origin": {
+          "opponent": null,
+          "type": "policy_competition"
+        },
+        "free_action_version": 2,
+        "id": "q38-slot-2-event",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "political_coordination_version": 1,
+        "political_event_version": 1,
+        "political_issue_id": "gyeonggi-shared-project-accountability",
+        "quarter": 38,
+        "relative_baseline_power": {
+          "advantage": 2.0522243595922154,
+          "base": 53.19897855614953,
+          "budget": 0.0,
+          "development_log2": 0.13322435959221535,
+          "expert": 2.0,
+          "initial_anchor": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "initial_national_scores": {
+              "민심": 360.0,
+              "행정": 390.0
+            },
+            "initial_scores": {
+              "민심": 40.0,
+              "행정": 45.0
+            },
+            "log2_relative": 0.0,
+            "national_bonus": 8,
+            "node_id": "joseon-node-02",
+            "quarter": 0
+          },
+          "national_scores": {
+            "민심": 55.76948299527779,
+            "행정": 50.74695276729201
+          },
+          "political": 4.0,
+          "royal": 0.0
+        },
+        "relative_node_id": "joseon-node-02",
+        "relative_rule": {
+          "anchor_quarter": 0,
+          "calibration": {
+            "held_out": false,
+            "historical_cases": 63,
+            "success_mae_pp": 2.77581,
+            "success_max_error_pp": 5.20336
+          },
+          "coefficients": {
+            "agreed_start_royal": 0.2,
+            "budget": 0.553,
+            "completion_expert": 0.2,
+            "expert": 0.4406,
+            "initial_national": 0.5638,
+            "nonopposed_intercept": 0.4935,
+            "opposed_contrast": 0.6958,
+            "opposed_difficulty": 0.7268,
+            "opposed_tie": 0.20067069546215124,
+            "relative_development": 1.0,
+            "roleplay": 0.5077,
+            "royal": 0.4345,
+            "support": 0.474
+          },
+          "completion_conditions": false,
+          "difficulty": {
+            "극한": {
+              "completion": 2.1972245773362196,
+              "nonopposed": 2.9444389791664403,
+              "opposed": 1.4,
+              "reward": "1.75"
+            },
+            "다소어려움": {
+              "completion": 0.4054651081081644,
+              "nonopposed": 0.8472978603872037,
+              "opposed": 0.35,
+              "reward": "1.15"
+            },
+            "매우쉬움": {
+              "completion": -0.8472978603872037,
+              "nonopposed": -1.3862943611198906,
+              "opposed": -0.7,
+              "reward": "0.60"
+            },
+            "매우어려움": {
+              "completion": 1.3862943611198906,
+              "nonopposed": 2.1972245773362196,
+              "opposed": 1.05,
+              "reward": "1.50"
+            },
+            "보통": {
+              "completion": 0,
+              "nonopposed": 0.4054651081081644,
+              "opposed": 0,
+              "reward": "1.00"
+            },
+            "쉬움": {
+              "completion": -0.4054651081081644,
+              "nonopposed": -0.4054651081081644,
+              "opposed": -0.35,
+              "reward": "0.80"
+            },
+            "어려움": {
+              "completion": 0.8472978603872037,
+              "nonopposed": 1.3862943611198906,
+              "opposed": 0.7,
+              "reward": "1.30"
+            }
+          },
+          "draw_sides": 9007199254740992,
+          "national_floor": 1,
+          "national_reference": 7,
+          "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+          "support_knee": 5,
+          "support_reference": 3,
+          "version": "integrated-v2"
+        },
+        "reporter_id": "person-10-statistics-director-11",
+        "result_speech": {
+          "대성공": "전하, 현장 전문가 평가와 재심 절차를 시행하여 실무 인력의 기여가 포상에서 인정받을 기반을 넓혔습니다.",
+          "대실패": "전하, 평가와 재심의 실무 연결을 충분히 정착시키지 못했습니다. 합의와 재심 청구의 길은 유지하겠습니다.",
+          "성공": "전하, 현장 전문가 평가와 재심 절차를 시행하여 실무 인력의 기여가 포상에서 인정받을 기반을 넓혔습니다.",
+          "실패": "전하, 평가와 재심의 실무 연결을 충분히 정착시키지 못했습니다. 합의와 재심 청구의 길은 유지하겠습니다.",
+          "초성공": "전하, 현장 전문가 평가와 재심 절차를 시행하여 실무 인력의 기여가 포상에서 인정받을 기반을 넓혔습니다.",
+          "초실패": "전하, 평가와 재심의 실무 연결을 충분히 정착시키지 못했습니다. 합의와 재심 청구의 길은 유지하겠습니다."
+        },
+        "royal_outcome_rule": {
+          "failure_by_grade": {
+            "대실패": "-0.4",
+            "실패": "-0.2",
+            "초실패": "-0.6"
+          },
+          "growth": "기본 성장0·활성 성장 보정 종료·미정산 누적분 중단·현재 점수 유지",
+          "legacy": "기공개 사건은 저장 판정 기준과 기존 왕권 증감률 보존",
+          "mode": "percent",
+          "scope": "직접 선택 최초 판정·장기 착수 포함·비대항 실패 포함·완료/자동처리 제외",
+          "score_use": "요청형 왕권보정 전용·신규 국정 입력/성장 보상 금지",
+          "success_by_grade": {
+            "대성공": "0.4",
+            "성공": "0.2",
+            "초성공": "0.6"
+          },
+          "version": 3
+        },
+        "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
+        "situation": {
+          "context_basis": "현재 정치조정 또는 외교 후보가 허용한 새 가상 쟁점이다. 기존 확정 조약·지원 권리를 변경하지 않는다.",
+          "fact_status": "새 가상 논의와 조건이다. 영국 기술자 실제 파견·새 지출·새 조약은 아직 성립하지 않았다.",
+          "problem": "전하, 경기도의 여러 관원과 실무자가 함께 한 지역사업을 두고 누구의 공로이고 누구의 책임인지 설명하는 기준을 논의하려 합니다. 한 파벌의 이름이나 주장의 크기만으로 정하지 않고 실제로 무엇을 했고 어떤 성과와 부담이 있었는지 살펴야겠습니다. 아직 누구를 문책하거나 어느 파벌에 공을 돌릴지 정하지 않았습니다.",
+          "stakeholders": [
+            {
+              "action": "여러 부서와 파벌이 함께 참여한 일을 한쪽의 성과나 실패로만 설명하지 않도록 평가 근거와 당사자 발언 범위를 정할 필요가 있다. 현재 집행 저지 상대는 없다.",
+              "actor": "경기도의 지역사업 평가에 참여하는 관원과 파벌별 실무자",
+              "demand": "평가 근거·의견 제출 방식 논의",
+              "interest": "공정한 기여 평가"
+            }
+          ],
+          "stakes": "실제 집행·성과·부담을 구별한 검증 방식과 의견 제출 절차를 역할극에서 논의한다."
+        },
+        "situation_hash": "7fa81fa5b219976193486d032a82ecad6271a1d0463917aa47aa907029c7ff38",
+        "slot_id": "q38-slot-2",
+        "speech": "전하, 경기도의 여러 관원과 실무자가 함께 한 지역사업을 두고 누구의 공로이고 누구의 책임인지 설명하는 기준을 논의하려 합니다. 한 파벌의 이름이나 주장의 크기만으로 정하지 않고 실제로 무엇을 했고 어떤 성과와 부담이 있었는지 살펴야겠습니다. 아직 누구를 문책하거나 어느 파벌에 공을 돌릴지 정하지 않았습니다.",
+        "stakeholder_review": [
+          {
+            "action": "여러 부서와 파벌이 함께 참여한 일을 한쪽의 성과나 실패로만 설명하지 않도록 평가 근거와 당사자 발언 범위를 정할 필요가 있다. 현재 집행 저지 상대는 없다.",
+            "actor": "경기도의 지역사업 평가에 참여하는 관원과 파벌별 실무자",
+            "demand": "평가 근거·의견 제출 방식 논의",
+            "interest": "공정한 기여 평가"
+          }
+        ],
+        "status": "published",
+        "title": "경기도 · 공동 지역사업의 공로와 책임 평가",
+        "type": "policy_competition",
+        "type_reason": "실제 저지 상대 없이 파벌·관청 사이 공동사업 평가 방식과 의견 반영을 논의하는 정치조정 자유행동이다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "half_up",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "review": {
+        "events": [],
+        "expected_revision": 1232,
+        "exports": [
+          {
+            "capacity_review": {
+              "applies": true,
+              "field_id": 102,
+              "reason": "공개안의 기존 관청 인력 활용과 이의 접수·재심 처리 → 관청 집행·접수 업무의 운용에 직접 기여 → 기본 통계·정책평가의 자료 대조·판단과 구별되어 적용한다.",
+              "request_id": "capacity-review-0045b967cff612c0beea1e1e"
+            },
+            "choice": 1,
+            "event_id": "q38-slot-2-event",
+            "policy_id": "gyeonggi-expert-merit-and-review",
+            "request": {
+              "choice": 1,
+              "country": "조선",
+              "event_id": "q38-slot-2-event",
+              "evidence": [
+                {
+                  "action": "기존 관청과 실무 인력을 활용한 현장 확인 및 이의 접수·재심 처리",
+                  "decision": "apply",
+                  "quote": "내무행정",
+                  "reason": "공개안의 기존 관청 인력 활용과 이의 접수·재심 처리 → 관청 집행·접수 업무의 운용에 직접 기여 → 기본 통계·정책평가의 자료 대조·판단과 구별되어 적용한다."
+                }
+              ],
+              "field_id": 102,
+              "id": "capacity-review-0045b967cff612c0beea1e1e",
+              "player_text": "내무행정 주민협의 역량으로 보정. 판정해줘",
+              "policy_id": "gyeonggi-expert-merit-and-review",
+              "review_version": 1
+            },
+            "request_registered": false,
+            "requires_revalidation": true,
+            "source_duplicate": false
+          },
+          {
+            "capacity_review": {
+              "applies": false,
+              "field_id": 118,
+              "reason": "공개안·합의의 기여 설명과 재심은 사업 참여자·당사자의 절차적 소명이다. 주민 대표의 의견 수렴·이해 조정은 명시되지 않았다. 새로운 주민협의 행동을 보충하지 않고 미적용한다.",
+              "request_id": "capacity-review-166050812bd71fbbc47b1fac"
+            },
+            "choice": 1,
+            "event_id": "q38-slot-2-event",
+            "policy_id": "gyeonggi-expert-merit-and-review",
+            "request": {
+              "choice": 1,
+              "country": "조선",
+              "event_id": "q38-slot-2-event",
+              "evidence": [
+                {
+                  "action": "사업 참여자의 기여 설명 및 누락·오류에 대한 재심 청구",
+                  "decision": "exclude",
+                  "quote": "주민협의",
+                  "reason": "공개안·합의의 기여 설명과 재심은 사업 참여자·당사자의 절차적 소명이다. 주민 대표의 의견 수렴·이해 조정은 명시되지 않았다. 새로운 주민협의 행동을 보충하지 않고 미적용한다."
+                }
+              ],
+              "field_id": 118,
+              "id": "capacity-review-166050812bd71fbbc47b1fac",
+              "player_text": "내무행정 주민협의 역량으로 보정. 판정해줘",
+              "policy_id": "gyeonggi-expert-merit-and-review",
+              "review_version": 1
+            },
+            "request_registered": false,
+            "requires_revalidation": true,
+            "source_duplicate": false
+          }
+        ],
+        "issues": [],
+        "items": [
+          {
+            "action": "기존 관청과 실무 인력을 활용한 현장 확인 및 이의 접수·재심 처리",
+            "choice": 1,
+            "decision": "apply",
+            "event_id": "q38-slot-2-event",
+            "field_id": 102,
+            "quote": "내무행정",
+            "reason": "공개안의 기존 관청 인력 활용과 이의 접수·재심 처리 → 관청 집행·접수 업무의 운용에 직접 기여 → 기본 통계·정책평가의 자료 대조·판단과 구별되어 적용한다."
+          },
+          {
+            "action": "사업 참여자의 기여 설명 및 누락·오류에 대한 재심 청구",
+            "choice": 1,
+            "decision": "exclude",
+            "event_id": "q38-slot-2-event",
+            "field_id": 118,
+            "quote": "주민협의",
+            "reason": "공개안·합의의 기여 설명과 재심은 사업 참여자·당사자의 절차적 소명이다. 주민 대표의 의견 수렴·이해 조정은 명시되지 않았다. 새로운 주민협의 행동을 보충하지 않고 미적용한다."
+          }
+        ],
+        "notice": "읽기 전용·관련성은 진행자 판단. 공개 사건은 기존 별도 재검수 필요. 왕권·추가예산은 별도 처리.",
+        "player_text": "내무행정 주민협의 역량으로 보정. 판정해줘",
+        "ready": true,
+        "review_version": 1,
+        "rows": [
+          {
+            "choice": 1,
+            "country": "조선",
+            "duplicate_of": null,
+            "event_id": "q38-slot-2-event",
+            "field_id": 102,
+            "field_name": "내무행정",
+            "index": 1,
+            "issues": [],
+            "policy_id": "gyeonggi-expert-merit-and-review",
+            "source_duplicate": false
+          },
+          {
+            "choice": 1,
+            "country": "조선",
+            "duplicate_of": null,
+            "event_id": "q38-slot-2-event",
+            "field_id": 118,
+            "field_name": "주민협의",
+            "index": 2,
+            "issues": [],
+            "policy_id": "gyeonggi-expert-merit-and-review",
+            "source_duplicate": false
+          }
+        ],
+        "state_changed": false
+      }
+    }
+  ]
+}
