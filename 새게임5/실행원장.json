@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 1235,
+  "revision": 1237,
   "quarter_index": 38,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "132.21861298559526078937500000",
         "외교": "240.4737238333800996288722680664062500000",
         "공군": "0",
-        "왕권": "315.1141532581622391917118096500216964610"
+        "왕권": "316.3746098711948881484786568886217832468"
       }
     },
     "일본": {
@@ -1896,7 +1896,7 @@
       "growth_start_quarter": 30
     }
   },
-  "cash": "1.40834002782498936950020967431556055397",
+  "cash": "-2.34165997217501063049979032568443944603",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -3462,7 +3462,7 @@
     }
   ],
   "aviation_introduced": false,
-  "royal_used": false,
+  "royal_used": true,
   "effects": [
     {
       "source_id": "1836q1-한성-14-1",
@@ -7896,6 +7896,449 @@
         "rule": "start-capacities"
       },
       "start_grade": "성공",
+      "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
+      "relative_rule": {
+        "version": "integrated-v2",
+        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+        "draw_sides": 9007199254740992,
+        "national_floor": 1,
+        "anchor_quarter": 0,
+        "national_reference": 7,
+        "support_reference": 3,
+        "support_knee": 5,
+        "coefficients": {
+          "initial_national": 0.5638,
+          "relative_development": 1.0,
+          "expert": 0.4406,
+          "support": 0.474,
+          "royal": 0.4345,
+          "budget": 0.553,
+          "nonopposed_intercept": 0.4935,
+          "opposed_contrast": 0.6958,
+          "opposed_difficulty": 0.7268,
+          "opposed_tie": 0.20067069546215124,
+          "roleplay": 0.5077,
+          "completion_expert": 0.2,
+          "agreed_start_royal": 0.2
+        },
+        "difficulty": {
+          "매우쉬움": {
+            "nonopposed": -1.3862943611198906,
+            "opposed": -0.7,
+            "completion": -0.8472978603872037,
+            "reward": "0.60"
+          },
+          "쉬움": {
+            "nonopposed": -0.4054651081081644,
+            "opposed": -0.35,
+            "completion": -0.4054651081081644,
+            "reward": "0.80"
+          },
+          "보통": {
+            "nonopposed": 0.4054651081081644,
+            "opposed": 0,
+            "completion": 0,
+            "reward": "1.00"
+          },
+          "다소어려움": {
+            "nonopposed": 0.8472978603872037,
+            "opposed": 0.35,
+            "completion": 0.4054651081081644,
+            "reward": "1.15"
+          },
+          "어려움": {
+            "nonopposed": 1.3862943611198906,
+            "opposed": 0.7,
+            "completion": 0.8472978603872037,
+            "reward": "1.30"
+          },
+          "매우어려움": {
+            "nonopposed": 2.1972245773362196,
+            "opposed": 1.05,
+            "completion": 1.3862943611198906,
+            "reward": "1.50"
+          },
+          "극한": {
+            "nonopposed": 2.9444389791664403,
+            "opposed": 1.4,
+            "completion": 2.1972245773362196,
+            "reward": "1.75"
+          }
+        },
+        "calibration": {
+          "historical_cases": 63,
+          "success_mae_pp": 2.77581,
+          "success_max_error_pp": 5.20336,
+          "held_out": false
+        },
+        "completion_conditions": false
+      }
+    },
+    "efficient-state-coordination-discussion:project": {
+      "id": "efficient-state-coordination-discussion:project",
+      "source_event": "efficient-state-coordination-discussion",
+      "title": "국무협의조정규정을 마련해 시범 운영하고 정착시킨다",
+      "choice": {
+        "number": 1,
+        "policy_id": "state-coordination-procedure-institution",
+        "proposer_id": "person-00-prime-minister-1",
+        "title": "국무협의조정규정을 마련해 시범 운영하고 정착시킨다",
+        "speech": "전하, 합의한 국무협의조정규정을 마련하고, 공동 안건의 주관 대신·회답 기한·집행 보고를 정하여 기존 관청에서 시범 운영한 뒤 정착시키겠습니다. 새 기구나 상근 정원을 만들지 않고 기존 총리·각 부처 인력으로 조문 정비와 실무 교습·시범 안건 대조를 수행하되, 그 준비와 운영의 품을 사업비로 쓰겠습니다. 지방 집행은 내무부를 통하고, 감사원은 총리의 허락 없이 조사하여 전하께 직접 보고하게 하겠습니다. 조정 중에는 기존 사업과 대외 방침을 유지하고, 미합의 쟁점이나 새 예산·권한 변경은 전하의 재가를 받겠습니다. 재정 심사와 외국에 이미 한 약속도 지키겠습니다.",
+        "expected_effect": "완료 또는 기존 보완 후 자동 완료 때 제도 보정치 국무협의조정규정(국무조정 +1)을 한 번 등록한다. 별도 국정 성장·정치 영향력·현금 보상 없음.",
+        "expected_effect_short": "완료 또는 기존 보완 후 자동 완료 때 제도 보정치 국무협의조정규정(국무조정 +1)을 한 번 등록한다. 별도 국정 성장·정치 영향력·현금 보상 없음. 완료 성공 이상 83.20%(착수 적용 전문 역량 8 기준·왕권 제외).",
+        "response": {
+          "action": "합의한 국무협의조정규정을 마련하고, 공동 안건의 주관 대신·회답 기한·집행 보고를 정하여 기존 관청에서 시범 운영한 뒤 정착시키겠습니다.",
+          "burden": "새 기구나 상근 정원을 만들지 않고 기존 총리·각 부처 인력으로 조문 정비와 실무 교습·시범 안건 대조를 수행하되, 그 준비와 운영의 품을 사업비로 쓰겠습니다.",
+          "observable_result": "완료 또는 기존 보완 후 자동 완료 때 제도 보정치 국무협의조정규정(국무조정 +1)을 한 번 등록한다. 별도 국정 성장·정치 영향력·현금 보상 없음."
+        },
+        "mode": "project",
+        "cash_cost": "3.75",
+        "cost_profile": "소규모",
+        "reward_kind": "유료즉시",
+        "extra_burden": "1",
+        "burden_reason": "새 기구나 상근 정원을 만들지 않고 기존 총리·각 부처 인력으로 조문 정비와 실무 교습·시범 안건 대조를 수행하되, 그 준비와 운영의 품을 사업비로 쓰겠습니다. 부처별 중복 사업비를 합산하지 않고 하나의 중앙 절차 정착사업으로 산정한다.",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "행정",
+            "민심"
+          ],
+          "attitude_countries": [],
+          "modifier_reviews": [],
+          "policy_id": "state-coordination-procedure-institution",
+          "capacity_reviews": [
+            {
+              "field_id": 102,
+              "request_id": "capacity-review-f13d8306580dfa75380777e6",
+              "applies": true,
+              "reason": "공개안의 기존 관청 인력을 활용한 회답·집행 보고 운영 → 소관과 보고 계통의 행정 집행에 직접 기여 → 기본 국무조정의 부처 이견 조율과 구별되어 적용"
+            },
+            {
+              "field_id": 111,
+              "request_id": "capacity-review-d780c4e0c2c2950eea07e145",
+              "applies": true,
+              "reason": "공개안의 시범 운영·시범 안건 대조 → 규정 적용의 차이와 누락을 비교·검토하는 정책평가에 직접 기여 → 기본 조율·내무 집행·법제 명문화와 구별되어 적용. 별도 지표·새 조사를 추가하지 않음"
+            },
+            {
+              "field_id": 107,
+              "request_id": "capacity-review-cf918a2b3b43dec2bd68e1da",
+              "applies": true,
+              "reason": "공개안과 합의의 조문 정비·부처 권한 및 감사·재가 경계 → 권한과 절차를 규범으로 일관되게 명문화 → 조율·행정운영·시범대조와 구별되어 적용"
+            }
+          ]
+        },
+        "effect_review": {
+          "primary": "dedicated",
+          "direct_result": "완료 또는 기존 보완 후 자동 완료 때 제도 보정치 국무협의조정규정(국무조정 +1)을 한 번 등록한다. 별도 국정 성장·정치 영향력·현금 보상 없음.",
+          "reason": "사용자가 국무협의조정규정이 보정치로 붙는 장기 사업을 명시했다.",
+          "dedicated_basis": "project_spec.completion_capacity를 통한 목표형 제도 정착 +1",
+          "nonduplication": "제도 +1은 한 번만 등록한다. 성장·파벌 이전·현금 보상을 더하지 않으며 초등급 경험은 기존 자동 규칙만 적용한다.",
+          "version": 1
+        },
+        "growth_targets": [],
+        "effects_by_grade": {
+          "초실패": [],
+          "대실패": [],
+          "실패": [],
+          "성공": [],
+          "대성공": [],
+          "초성공": []
+        },
+        "execution_by_grade": {
+          "초실패": "none",
+          "대실패": "none",
+          "실패": "none",
+          "성공": "choice",
+          "대성공": "choice",
+          "초성공": "choice"
+        },
+        "component_spec": {
+          "field_id": 101,
+          "success_name": "국무 협의·조정 실무 숙련",
+          "failure_name": "국무 협의·조정 실무 혼선"
+        },
+        "requirement": {
+          "difficulty": "다소어려움",
+          "reason": "기존 부처 사이 회답·조정·집행의 새 업무 연결을 준비한다. 성립한 합의의 찬반은 재판정하지 않는다."
+        },
+        "project_spec": {
+          "project_type": "objective",
+          "cash": {
+            "min": "2.50",
+            "base": "3.75",
+            "max": "5.00"
+          },
+          "duration": {
+            "min": 2,
+            "base": 3,
+            "max": 5
+          },
+          "completion_level": "보통",
+          "completion_reason": "정한 협의·회답·집행 절차를 여러 담당자에게 교습하고 실제 안건에서 정착시키는 업무다.",
+          "completion_field_ids": [
+            101
+          ],
+          "completion_effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "result_speech": {
+            "초실패": "전하, 규정 정착에 미진한 실무가 남았습니다. 합의는 유지하고 정한 기간 동안 보완하겠습니다.",
+            "대실패": "전하, 규정 정착에 미진한 실무가 남았습니다. 합의는 유지하고 정한 기간 동안 보완하겠습니다.",
+            "실패": "전하, 규정 정착에 미진한 실무가 남았습니다. 합의는 유지하고 정한 기간 동안 보완하겠습니다.",
+            "성공": "전하, 국무협의조정규정의 부처 협의와 집행 보고 절차를 정착시켰습니다.",
+            "대성공": "전하, 국무협의조정규정의 부처 협의와 집행 보고 절차를 정착시켰습니다.",
+            "초성공": "전하, 국무협의조정규정의 부처 협의와 집행 보고 절차를 정착시켰습니다."
+          },
+          "completion_capacity": {
+            "country": "조선",
+            "field_id": 101,
+            "field_name": "국무조정",
+            "modifier": 1,
+            "category": "institution",
+            "name": "국무협의조정규정",
+            "basis": "공동 안건 주관·총리 조정·부처 회답·국왕 재가·독립 감사·예산 심사·대외 약속의 경계를 갖춘 운영 규정 정착",
+            "authorization": "사용자: 국무협의조정규정이 보정치로 붙을 수 있게 장기 사업으로 하자. 대표 한도연 총리대신 지정."
+          },
+          "completion_dc": 0,
+          "completion_requirement": 0
+        },
+        "difficulty_review": {
+          "requirement": {
+            "difficulty": "다소어려움",
+            "reason": "기존 부처 사이 회답·조정·집행의 새 업무 연결을 준비한다. 성립한 합의의 찬반은 재판정하지 않는다."
+          },
+          "actual_obstacle": "다수 부처의 회답과 집행 보고를 새 협의 절차에 연결하는 준비 부담",
+          "required_change": "합의한 국무협의조정규정을 마련하고, 공동 안건의 주관 대신·회답 기한·집행 보고를 정하여 기존 관청에서 시범 운영한 뒤 정착시키겠습니다.",
+          "adjacent_comparison": "기존 절차의 단순 보완인 보통보다 새로운 부처 간 업무 연결이 필요하다. 새 관청·전국 집행조직을 만드는 어려움과 구별한다. 합의된 참여를 저항으로 재가산하지 않는다.",
+          "self_strength_excluded": true,
+          "situation_hash": "c9542f912801feb0dd2b982a1f517951d3a74bda6468654b16ed8c6621a788c0",
+          "action_text": "합의한 국무협의조정규정을 마련하고, 공동 안건의 주관 대신·회답 기한·집행 보고를 정하여 기존 관청에서 시범 운영한 뒤 정착시키겠습니다."
+        },
+        "total_terms_version": 1,
+        "effect_selection_version": 1,
+        "economy_multiplier": "1.25",
+        "base_cash_cost": 3,
+        "task_reward": {
+          "version": 3,
+          "difficulty": "다소어려움",
+          "multiplier": "1"
+        },
+        "workload_reference": {
+          "version": "era-workload-v1",
+          "quarter": 38,
+          "node_id": null,
+          "duration_rounding": "half_up",
+          "fields": {
+            "행정": {
+              "initial": "390",
+              "trend_field": "행정",
+              "growth_multiplier": "3.919246031746031746031746031746031746032",
+              "value": "444.0366802908592966944391701694058533521"
+            },
+            "민심": {
+              "initial": "360",
+              "trend_field": "민심",
+              "growth_multiplier": "4.278301886792452830188679245283018867924",
+              "value": "413.3075000576506126461460712087778130481"
+            }
+          },
+          "base": "428.3966506228933104830182191937645272990"
+        },
+        "workload_duration": {
+          "version": "era-workload-v1",
+          "phase": "start",
+          "fixed_quarter": 38,
+          "reference": "428.3966506228933104830182191937645272990",
+          "current_base": "442.4282037588499970914720864410579489132",
+          "ratio": "0.9682851296170875948642352386526705311802",
+          "original": {
+            "min": 2,
+            "base": 3,
+            "max": 5
+          },
+          "converted": {
+            "min": 2,
+            "base": 3,
+            "max": 5
+          },
+          "duration_rounding": "half_up"
+        },
+        "disclosure": {
+          "participant_count": 1,
+          "rows": [
+            {
+              "grade": "초실패",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "대실패",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "실패",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "성공",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "3.75",
+              "duration": 3
+            },
+            {
+              "grade": "대성공",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "3.75",
+              "duration": 2
+            },
+            {
+              "grade": "초성공",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "2.50",
+              "duration": 2
+            }
+          ],
+          "burden_reason": "새 기구나 상근 정원을 만들지 않고 기존 총리·각 부처 인력으로 조문 정비와 실무 교습·시범 안건 대조를 수행하되, 그 준비와 운영의 품을 사업비로 쓰겠습니다. 부처별 중복 사업비를 합산하지 않고 하나의 중앙 절차 정착사업으로 산정한다. · 경제단계 비용/성공보상 ×1.25 · 판정추가예산 +1당 현금 1.25",
+          "targets": []
+        },
+        "requirement_value": 0.8472978603872037,
+        "relative_power": {
+          "base": 442.42820375885015,
+          "national_scores": {
+            "행정": 467.22793591395464,
+            "민심": 418.94480281532384
+          },
+          "expert": 8.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 3.187096156361616,
+          "development_log2": 0.046496156361616414,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "relative_forecast": {
+          "version": "integrated-v2",
+          "advantage": 2.833298295974412,
+          "distribution_kind": "nonopposed",
+          "ours": {
+            "base": 442.42820375885015,
+            "national_scores": {
+              "행정": 467.22793591395464,
+              "민심": 418.94480281532384
+            },
+            "expert": 8.0,
+            "political": 1.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": 3.187096156361616,
+            "development_log2": 0.046496156361616414,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "행정",
+                "민심"
+              ],
+              "initial_scores": {
+                "행정": 390.0,
+                "민심": 360.0
+              },
+              "initial_national_scores": {
+                "행정": 390.0,
+                "민심": 360.0
+              },
+              "national_bonus": 8,
+              "log2_relative": 0.0
+            }
+          },
+          "opponent": null,
+          "requirement": 0.8472978603872037,
+          "probabilities": {
+            "초실패": 0,
+            "대실패": 0,
+            "실패": 0.05555109837011307,
+            "성공": 0.4,
+            "대성공": 0.4,
+            "초성공": 0.14444890162988688
+          }
+        },
+        "reward_duration": 2
+      },
+      "reporter_id": "person-00-prime-minister-1",
+      "started": 38,
+      "due": 40,
+      "status": "active",
+      "paid": "3.75",
+      "duration": 2,
+      "completion_dc": 0,
+      "completion_bonus": {
+        "parts": {
+          "국무조정 역량": 0,
+          "내무행정 역량": 4,
+          "통계·정책평가 역량": 2,
+          "법제·사법정책 역량": 2
+        },
+        "excluded": [],
+        "total": 8,
+        "source_field_id": 101,
+        "applied_capacity_field_ids": [
+          101,
+          102,
+          107,
+          111
+        ],
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "rule": "start-capacities"
+      },
+      "start_grade": "대성공",
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
       "relative_rule": {
         "version": "integrated-v2",
@@ -13481,7 +13924,7 @@
           "title": "국무협의조정규정을 마련해 시범 운영하고 정착시킨다",
           "speech": "전하, 합의한 국무협의조정규정을 마련하고, 공동 안건의 주관 대신·회답 기한·집행 보고를 정하여 기존 관청에서 시범 운영한 뒤 정착시키겠습니다. 새 기구나 상근 정원을 만들지 않고 기존 총리·각 부처 인력으로 조문 정비와 실무 교습·시범 안건 대조를 수행하되, 그 준비와 운영의 품을 사업비로 쓰겠습니다. 지방 집행은 내무부를 통하고, 감사원은 총리의 허락 없이 조사하여 전하께 직접 보고하게 하겠습니다. 조정 중에는 기존 사업과 대외 방침을 유지하고, 미합의 쟁점이나 새 예산·권한 변경은 전하의 재가를 받겠습니다. 재정 심사와 외국에 이미 한 약속도 지키겠습니다.",
           "expected_effect": "완료 또는 기존 보완 후 자동 완료 때 제도 보정치 국무협의조정규정(국무조정 +1)을 한 번 등록한다. 별도 국정 성장·정치 영향력·현금 보상 없음.",
-          "expected_effect_short": "완료 또는 기존 보완 후 자동 완료 때 제도 보정치 국무협의조정규정(국무조정 +1)을 한 번 등록한다. 별도 국정 성장·정치 영향력·현금 보상 없음. 기본 완료 성공 이상 50.00%(현재 국무조정 역량 0 기준·착수 적용 역량으로 고정).",
+          "expected_effect_short": "완료 또는 기존 보완 후 자동 완료 때 제도 보정치 국무협의조정규정(국무조정 +1)을 한 번 등록한다. 별도 국정 성장·정치 영향력·현금 보상 없음. 완료 성공 이상 83.20%(착수 적용 전문 역량 8 기준·왕권 제외).",
           "response": {
             "action": "합의한 국무협의조정규정을 마련하고, 공동 안건의 주관 대신·회답 기한·집행 보고를 정하여 기존 관청에서 시범 운영한 뒤 정착시키겠습니다.",
             "burden": "새 기구나 상근 정원을 만들지 않고 기존 총리·각 부처 인력으로 조문 정비와 실무 교습·시범 안건 대조를 수행하되, 그 준비와 운영의 품을 사업비로 쓰겠습니다.",
@@ -13501,7 +13944,27 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "state-coordination-procedure-institution"
+            "policy_id": "state-coordination-procedure-institution",
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "capacity-review-f13d8306580dfa75380777e6",
+                "applies": true,
+                "reason": "공개안의 기존 관청 인력을 활용한 회답·집행 보고 운영 → 소관과 보고 계통의 행정 집행에 직접 기여 → 기본 국무조정의 부처 이견 조율과 구별되어 적용"
+              },
+              {
+                "field_id": 111,
+                "request_id": "capacity-review-d780c4e0c2c2950eea07e145",
+                "applies": true,
+                "reason": "공개안의 시범 운영·시범 안건 대조 → 규정 적용의 차이와 누락을 비교·검토하는 정책평가에 직접 기여 → 기본 조율·내무 집행·법제 명문화와 구별되어 적용. 별도 지표·새 조사를 추가하지 않음"
+              },
+              {
+                "field_id": 107,
+                "request_id": "capacity-review-cf918a2b3b43dec2bd68e1da",
+                "applies": true,
+                "reason": "공개안과 합의의 조문 정비·부처 권한 및 감사·재가 경계 → 권한과 절차를 규범으로 일관되게 명문화 → 조율·행정운영·시범대조와 구별되어 적용"
+              }
+            ]
           },
           "effect_review": {
             "primary": "dedicated",
@@ -13712,11 +14175,11 @@
               "행정": 467.22793591395464,
               "민심": 418.94480281532384
             },
-            "expert": 0.0,
+            "expert": 8.0,
             "political": 1.0,
             "royal": 0.0,
             "budget": 0.0,
-            "advantage": -0.33770384363838357,
+            "advantage": 3.187096156361616,
             "development_log2": 0.046496156361616414,
             "initial_anchor": {
               "quarter": 0,
@@ -13740,7 +14203,7 @@
           },
           "relative_forecast": {
             "version": "integrated-v2",
-            "advantage": -0.6915017040255873,
+            "advantage": 2.833298295974412,
             "distribution_kind": "nonopposed",
             "ours": {
               "base": 442.42820375885015,
@@ -13748,11 +14211,11 @@
                 "행정": 467.22793591395464,
                 "민심": 418.94480281532384
               },
-              "expert": 0.0,
+              "expert": 8.0,
               "political": 1.0,
               "royal": 0.0,
               "budget": 0.0,
-              "advantage": -0.33770384363838357,
+              "advantage": 3.187096156361616,
               "development_log2": 0.046496156361616414,
               "initial_anchor": {
                 "quarter": 0,
@@ -13778,11 +14241,11 @@
             "requirement": 0.8472978603872037,
             "probabilities": {
               "초실패": 0,
-              "대실패": 0.3663009049884051,
-              "실패": 0.3,
-              "성공": 0.3336990950115949,
-              "대성공": 0,
-              "초성공": 0
+              "대실패": 0,
+              "실패": 0.05555109837011307,
+              "성공": 0.4,
+              "대성공": 0.4,
+              "초성공": 0.14444890162988688
             }
           }
         }
@@ -13835,7 +14298,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 38,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -13845,28 +14308,40 @@
             "조선 행정": 5,
             "조선 민심": 5,
             "풍양조씨파": 1,
-            "국무조정 역량": 0
+            "국무조정 역량": 0,
+            "내무행정 역량": 4,
+            "통계·정책평가 역량": 2,
+            "법제·사법정책 역량": 2
           },
           "excluded": [],
-          "total": 11,
+          "total": 19,
           "source_field_id": 101,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
-            101
+            101,
+            102,
+            107,
+            111
           ]
         }
       },
       "completion_bonuses": {
         "1": {
           "parts": {
-            "국무조정 역량": 0
+            "국무조정 역량": 0,
+            "내무행정 역량": 4,
+            "통계·정책평가 역량": 2,
+            "법제·사법정책 역량": 2
           },
           "excluded": [],
-          "total": 0,
+          "total": 8,
           "source_field_id": 101,
           "applied_capacity_field_ids": [
-            101
+            101,
+            102,
+            107,
+            111
           ],
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
@@ -14113,7 +14588,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "e9297c8131f4f7d8e631178918b11baeafaa87ccaa8e50e5026e1c9b4252b116"
+      "disclosure_hash": "3e135478277b049540049d9f119615e0b777c0382164422f3a281889bc9d6878"
     }
   },
   "schedule": [
@@ -17154,6 +17629,12 @@
       "quarter": 38,
       "stage": "immediate",
       "targets": []
+    },
+    {
+      "event_id": "efficient-state-coordination-discussion",
+      "quarter": 38,
+      "stage": "start",
+      "targets": []
     }
   ],
   "draws": {
@@ -17400,6 +17881,10 @@
     "q38-slot-2-event:relative": {
       "sides": 9007199254740992,
       "value": 113918079729339
+    },
+    "efficient-state-coordination-discussion:relative": {
+      "sides": 9007199254740992,
+      "value": 4884107178838577
     }
   },
   "transactions": [
@@ -17572,6 +18057,16 @@
       "id": "publish:efficient-state-coordination-discussion",
       "quarter": 38,
       "revision": 1235
+    },
+    {
+      "id": "revalidate-capacities:efficient-state-coordination-discussion",
+      "quarter": 38,
+      "revision": 1236
+    },
+    {
+      "id": "resolve:efficient-state-coordination-discussion",
+      "quarter": 38,
+      "revision": 1237
     }
   ],
   "settlements": [],
@@ -17767,6 +18262,122 @@
         "sides": 9007199254740992,
         "z": -0.6780017756460833,
         "grade": "실패"
+      }
+    },
+    {
+      "id": "efficient-state-coordination-discussion",
+      "kind": "event",
+      "quarter": 38,
+      "reporter_id": "person-00-prime-minister-1",
+      "title": "자유행동 · 국무협의조정규정 수립·정착",
+      "speech": "전하, 합의한 규정의 정착 사업을 시작하겠습니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "대성공",
+      "player_die": 4884107178838577,
+      "player_bonus": 23,
+      "player_final": 4.82006217207601,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 4.82006217207601,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 민심": 5,
+          "풍양조씨파": 1,
+          "국무조정 역량": 0,
+          "내무행정 역량": 4,
+          "통계·정책평가 역량": 2,
+          "법제·사법정책 역량": 2,
+          "왕권보정": 4
+        },
+        "excluded": [],
+        "total": 23,
+        "source_field_id": 101,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          101,
+          102,
+          107,
+          111
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "1.40834002782498936950020967431556055397",
+      "cash_after": "-2.34165997217501063049979032568443944603",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "장기 착수",
+          "project_id": "efficient-state-coordination-discussion:project",
+          "paid": "3.75",
+          "duration": 2,
+          "due": 40
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "315.1141532581622391917118096500216964610",
+          "after": "316.3746098711948881484786568886217832468"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 4.571298295974413,
+        "distribution_kind": "nonopposed",
+        "ours": {
+          "base": 442.42820375885015,
+          "national_scores": {
+            "행정": 467.22793591395464,
+            "민심": 418.94480281532384
+          },
+          "expert": 8.0,
+          "political": 1.0,
+          "royal": 4.0,
+          "budget": 0.0,
+          "advantage": 4.925096156361616,
+          "development_log2": 0.046496156361616414,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": null,
+        "requirement": 0.8472978603872037,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0,
+          "실패": 0.010238607260759425,
+          "성공": 0.39999999999999997,
+          "대성공": 0.39999999999999997,
+          "초성공": 0.18976139273924064
+        },
+        "draw": 4884107178838577,
+        "sides": 9007199254740992,
+        "z": 4.82006217207601,
+        "grade": "대성공"
       }
     }
   ],
@@ -21843,6 +22454,63 @@
       ],
       "review_version": 1,
       "quarter": 38
+    },
+    {
+      "id": "capacity-review-f13d8306580dfa75380777e6",
+      "policy_id": "state-coordination-procedure-institution",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "내무행정 통계·정책평가 법제·사법정책 왕권보정으로 보정. 판정해줘",
+      "event_id": "efficient-state-coordination-discussion",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "내무행정",
+          "action": "공동 안건의 부처별 회답·집행·보고 절차를 기존 관청에서 운영",
+          "decision": "apply",
+          "reason": "공개안의 기존 관청 인력을 활용한 회답·집행 보고 운영 → 소관과 보고 계통의 행정 집행에 직접 기여 → 기본 국무조정의 부처 이견 조율과 구별되어 적용"
+        }
+      ],
+      "review_version": 1,
+      "quarter": 38
+    },
+    {
+      "id": "capacity-review-d780c4e0c2c2950eea07e145",
+      "policy_id": "state-coordination-procedure-institution",
+      "country": "조선",
+      "field_id": 111,
+      "player_text": "내무행정 통계·정책평가 법제·사법정책 왕권보정으로 보정. 판정해줘",
+      "event_id": "efficient-state-coordination-discussion",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "통계·정책평가",
+          "action": "공개한 시범 운영과 시범 안건 대조",
+          "decision": "apply",
+          "reason": "공개안의 시범 운영·시범 안건 대조 → 규정 적용의 차이와 누락을 비교·검토하는 정책평가에 직접 기여 → 기본 조율·내무 집행·법제 명문화와 구별되어 적용. 별도 지표·새 조사를 추가하지 않음"
+        }
+      ],
+      "review_version": 1,
+      "quarter": 38
+    },
+    {
+      "id": "capacity-review-cf918a2b3b43dec2bd68e1da",
+      "policy_id": "state-coordination-procedure-institution",
+      "country": "조선",
+      "field_id": 107,
+      "player_text": "내무행정 통계·정책평가 법제·사법정책 왕권보정으로 보정. 판정해줘",
+      "event_id": "efficient-state-coordination-discussion",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "법제·사법정책",
+          "action": "조문 정비 및 소관·감사·예산·재가 경계 명문화",
+          "decision": "apply",
+          "reason": "공개안과 합의의 조문 정비·부처 권한 및 감사·재가 경계 → 권한과 절차를 규범으로 일관되게 명문화 → 조율·행정운영·시범대조와 구별되어 적용"
+        }
+      ],
+      "review_version": 1,
+      "quarter": 38
     }
   ],
   "opportunity_counts": {
@@ -22744,6 +23412,14 @@
       "due": 41,
       "status": "pending",
       "source_event": "public-rights-remedies-private-advocates"
+    },
+    {
+      "id": "efficient-state-coordination-discussion:project",
+      "kind": "project",
+      "title": "국무협의조정규정을 마련해 시범 운영하고 정착시킨다",
+      "due": 40,
+      "status": "pending",
+      "source_event": "efficient-state-coordination-discussion"
     }
   ],
   "active_commitments": [
