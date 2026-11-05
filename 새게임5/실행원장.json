@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 1244,
+  "revision": 1248,
   "quarter_index": 38,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "132.21861298559526078937500000",
         "외교": "240.4737238333800996288722680664062500000",
         "공군": "0",
-        "왕권": "317.6401083106796677010725715161762703798"
+        "왕권": "315.7368087816820751322077446676513421676"
       }
     },
     "일본": {
@@ -1896,7 +1896,7 @@
       "growth_start_quarter": 30
     }
   },
-  "cash": "-2.59165997217501063049979032568443944603",
+  "cash": "-3.84165997217501063049979032568443944603",
   "reserve": null,
   "army": {
     "personnel": 80000,
@@ -8467,7 +8467,27 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q38-slot-1-event-1"
+            "policy_id": "q38-slot-1-event-1",
+            "capacity_reviews": [
+              {
+                "field_id": 118,
+                "request_id": "capacity-review-1b6aee413fbcf5dd5b78149c",
+                "applies": true,
+                "reason": "공개안의 이용자와 관리·반환 책임, 기한·범위·납부 조건 협의 → 실제 당사자의 손해 부담과 사용 조건을 맞춰 납부 보류 사유를 해소 → 기본 지방제도의 관할 사용허가 권한 배분과 구별되는 당사자 간 조건 조정으로 적용."
+              },
+              {
+                "field_id": 102,
+                "request_id": "capacity-review-c5e4f16f1736155d6c2a8134",
+                "applies": false,
+                "reason": "공개안의 관할 사용허가·관리책임 배분 → 기본 지방제도의 공공재산 사용허가에 포함된다. 별도 관청 간 업무분장·집행체계 조정이 없어 같은 행정 처리를 다시 가산하지 않으므로 제외."
+              },
+              {
+                "field_id": 143,
+                "request_id": "capacity-review-b32e68b1c234551ad880dd18",
+                "applies": true,
+                "reason": "공개안의 기존 손상을 이용자에게 전가하는 포괄 책임 제거 → 이용자에게 귀속되지 않는 손해를 전가하는 사용 계약 조건의 공정성을 시정 → 지방제도의 허가권 배분 및 주민협의의 이용 기한·부담 합의와 구별되는 부당 책임 조건 시정으로 적용."
+              }
+            ]
           },
           "effect_review": {
             "primary": "cash",
@@ -8651,11 +8671,11 @@
               "행정": 93.78950776010252,
               "재정": 59.63696887331825
             },
-            "expert": 0.0,
+            "expert": 3.0,
             "political": 1.0,
             "royal": 0.0,
             "budget": 0.0,
-            "advantage": -0.6071838577954778,
+            "advantage": 0.7146161422045223,
             "development_log2": 0.34081614220452217,
             "initial_anchor": {
               "quarter": 0,
@@ -8679,7 +8699,7 @@
           },
           "relative_forecast": {
             "version": "integrated-v2",
-            "advantage": -0.11784575333706984,
+            "advantage": 0.8018626866629301,
             "distribution_kind": "opposed",
             "ours": {
               "base": 74.78851485979031,
@@ -8687,11 +8707,11 @@
                 "행정": 93.78950776010252,
                 "재정": 59.63696887331825
               },
-              "expert": 0.0,
+              "expert": 3.0,
               "political": 1.0,
               "royal": 0.0,
               "budget": 0.0,
-              "advantage": -0.6071838577954778,
+              "advantage": 0.7146161422045223,
               "development_log2": 0.34081614220452217,
               "initial_anchor": {
                 "quarter": 0,
@@ -8747,12 +8767,12 @@
             },
             "requirement": 0,
             "probabilities": {
-              "초실패": 0.05382821695295314,
-              "대실패": 0.21177095593727085,
-              "실패": 0.26382821695295317,
-              "성공": 0.3082290440627291,
-              "대성공": 0.14822904406272908,
-              "초성공": 0.014114522031364651
+              "초실패": 0.0037034016492983033,
+              "대실패": 0.11481360659719321,
+              "실패": 0.19111020494789493,
+              "성공": 0.36,
+              "대성공": 0.24518639340280668,
+              "초성공": 0.08518639340280687
             }
           },
           "cash_reward": {
@@ -9703,7 +9723,7 @@
       "person_field_version": 2,
       "person_field_catalog_hash": "74481594d715c4d5747d60ca52a8d73fa54cabc61424bd664a4952a2836a98ec",
       "quarter": 38,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -9713,15 +9733,21 @@
             "조선 행정": 5,
             "조선 재정": 4,
             "풍양조씨파": 1,
-            "지방제도 역량": 0
+            "지방제도 역량": 0,
+            "주민협의 역량": 2,
+            "공정거래·소비자보호 역량": 1
           },
-          "excluded": [],
-          "total": 10,
+          "excluded": [
+            "내무행정 역량: 공개안의 관할 사용허가·관리책임 배분 → 기본 지방제도의 공공재산 사용허가에 포함된다. 별도 관청 간 업무분장·집행체계 조정이 없어 같은 행정 처리를 다시 가산하지 않으므로 제외."
+          ],
+          "total": 13,
           "source_field_id": 117,
           "automatic_modifier_ids": [],
           "applied_modifier_ids": [],
           "applied_capacity_field_ids": [
-            117
+            117,
+            118,
+            143
           ]
         },
         "2": {
@@ -9979,7 +10005,7 @@
           "외국중앙성장률.json"
         ]
       },
-      "disclosure_hash": "32cb79525b07a8df5d8b31d2237a137d7e536c0651edc7a8be1b5913c861427d"
+      "disclosure_hash": "b2386cfb8c8187faf4d0b860409463a267a7a56f43b1ce8a5f44a8f65c5fd96d"
     },
     "q38-slot-4-event": {
       "id": "q38-slot-4-event",
@@ -10708,7 +10734,27 @@
             ],
             "attitude_countries": [],
             "modifier_reviews": [],
-            "policy_id": "q38-slot-4-event-3"
+            "policy_id": "q38-slot-4-event-3",
+            "capacity_reviews": [
+              {
+                "field_id": 118,
+                "request_id": "capacity-review-565908886637aeaea0d1f6d1",
+                "applies": false,
+                "reason": "공개안의 먹고 입고 지내는 관행과 꺼리는 물품의 뜻을 듣고 풀어 옮김 → 기본 문화·종교의 의미 해석·중재다. 별도 당사자 사이 이해·부담·이용 조건 조정은 없으며 의견 청취만으로 주민협의를 추가하지 않으므로 제외."
+              },
+              {
+                "field_id": 140,
+                "request_id": "capacity-review-0bad1df43775cecd0b2043bc",
+                "applies": false,
+                "reason": "공개안의 생활 관행에 맞는 도움 설명 → 기본 문화 중재다. 구호 대상·필요량 심사·배분·생활지원 연결 과업은 없어 그런 행동을 사후 보충하지 않고 제외."
+              },
+              {
+                "field_id": 134,
+                "request_id": "capacity-review-53cbf4acb8d31193afd7aaab",
+                "applies": false,
+                "reason": "공개안의 관행을 러시아 측에 풀어 설명 → 특정 상대에게 문화적 의미를 설명하는 행위다. 별도 정보 검증·공표·정정·공공 접근 과업이 없어 일반 설명을 공공정보 전문성으로 확대하지 않고 제외."
+              }
+            ]
           },
           "effect_review": {
             "primary": "diplomatic_attitude",
@@ -11341,7 +11387,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 38,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -11389,7 +11435,11 @@
             "왕권파": 4,
             "문화·종교 역량": 0
           },
-          "excluded": [],
+          "excluded": [
+            "주민협의 역량: 공개안의 먹고 입고 지내는 관행과 꺼리는 물품의 뜻을 듣고 풀어 옮김 → 기본 문화·종교의 의미 해석·중재다. 별도 당사자 사이 이해·부담·이용 조건 조정은 없으며 의견 청취만으로 주민협의를 추가하지 않으므로 제외.",
+            "구휼·사회보장 역량: 공개안의 생활 관행에 맞는 도움 설명 → 기본 문화 중재다. 구호 대상·필요량 심사·배분·생활지원 연결 과업은 없어 그런 행동을 사후 보충하지 않고 제외.",
+            "공공정보·언론 역량: 공개안의 관행을 러시아 측에 풀어 설명 → 특정 상대에게 문화적 의미를 설명하는 행위다. 별도 정보 검증·공표·정정·공공 접근 과업이 없어 일반 설명을 공공정보 전문성으로 확대하지 않고 제외."
+          ],
           "total": 10,
           "source_field_id": 141,
           "automatic_modifier_ids": [],
@@ -11640,7 +11690,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "7f4303d499dab9be5f43e91cf553e3e10f4664ddcff74ca335e554f5b0f27ff6"
+      "disclosure_hash": "6f6484885249ac8b87eb6e3bb3de029d65d744765086e1e17e7dadecb0bf8e85"
     },
     "q38-slot-3-event": {
       "id": "q38-slot-3-event",
@@ -18304,6 +18354,18 @@
       "quarter": 38,
       "stage": "immediate",
       "targets": []
+    },
+    {
+      "event_id": "q38-slot-1-event",
+      "quarter": 38,
+      "stage": "immediate",
+      "targets": []
+    },
+    {
+      "event_id": "q38-slot-4-event",
+      "quarter": 38,
+      "stage": "immediate",
+      "targets": []
     }
   ],
   "draws": {
@@ -18558,6 +18620,14 @@
     "q38-reserve-first-division-recruitment:relative": {
       "sides": 9007199254740992,
       "value": 8657153747958455
+    },
+    "q38-slot-1-event:relative": {
+      "sides": 9007199254740992,
+      "value": 2587475229783293
+    },
+    "q38-slot-4-event:relative": {
+      "sides": 9007199254740992,
+      "value": 1357752242459139
     }
   },
   "transactions": [
@@ -18775,6 +18845,26 @@
       "id": "followup:reserve-recruitment-result",
       "quarter": 38,
       "revision": 1244
+    },
+    {
+      "id": "revalidate:q38-hanseong-russia-player-capacities",
+      "quarter": 38,
+      "revision": 1245
+    },
+    {
+      "id": "resolve:q38-slot-1-event",
+      "quarter": 38,
+      "revision": 1246
+    },
+    {
+      "id": "resolve:q38-slot-4-event",
+      "quarter": 38,
+      "revision": 1247
+    },
+    {
+      "id": "workflow:q38-hanseong-russia-selected-resolution",
+      "quarter": 38,
+      "revision": 1248
     }
   ],
   "settlements": [],
@@ -19205,6 +19295,334 @@
         "sides": 9007199254740992,
         "z": 3.939237244709984,
         "grade": "대성공"
+      }
+    },
+    {
+      "id": "q38-slot-1-event",
+      "kind": "event",
+      "quarter": 38,
+      "reporter_id": "person-14-state-council-chair-17",
+      "title": "한성 · 관유 교습방의 한시 사용료와 책임",
+      "speech": "전하, 한시 사용 조건에 합의하지 못해 신규 사용료를 받지 못했습니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "실패",
+      "player_die": 2587475229783293,
+      "player_bonus": 13,
+      "player_final": -0.7794969452389822,
+      "adjustment": 0,
+      "judgment_mode": "legacy_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": null,
+        "die": null,
+        "bonus": 11,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": null,
+          "die": null,
+          "bonus": 11,
+          "final": null
+        }
+      ],
+      "opponent_name": "관유 교습방 한시 이용을 협의하는 풍양조씨파계 이용자 대표",
+      "margin": -0.7794969452389822,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 재정": 4,
+          "풍양조씨파": 1,
+          "지방제도 역량": 0,
+          "주민협의 역량": 2,
+          "공정거래·소비자보호 역량": 1
+        },
+        "excluded": [
+          "내무행정 역량: 공개안의 관할 사용허가·관리책임 배분 → 기본 지방제도의 공공재산 사용허가에 포함된다. 별도 관청 간 업무분장·집행체계 조정이 없어 같은 행정 처리를 다시 가산하지 않으므로 제외."
+        ],
+        "total": 13,
+        "source_field_id": 117,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          117,
+          118,
+          143
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 민심": 5,
+          "풍양조씨파": 1,
+          "지방제도 역량": 0
+        },
+        "excluded": [],
+        "total": 11,
+        "source_field_id": null,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": []
+      },
+      "competition_capacity_rule": null,
+      "cash_before": "-2.59165997217501063049979032568443944603",
+      "cash_after": "-2.59165997217501063049979032568443944603",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "직접 선택안 실패 왕권",
+          "before": "317.6401083106796677010725715161762703798",
+          "after": "317.0048280940583083656704263731439178390"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 0.8018626866629301,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 74.78851485979031,
+          "national_scores": {
+            "행정": 93.78950776010252,
+            "재정": 59.63696887331825
+          },
+          "expert": 3.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.7146161422045223,
+          "development_log2": 0.34081614220452217,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-01",
+            "fields": [
+              "행정",
+              "재정"
+            ],
+            "initial_scores": {
+              "행정": 60.0,
+              "재정": 45.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "재정": 280.0
+            },
+            "national_bonus": 7,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 65.90916973735888,
+          "national_scores": {
+            "행정": 93.78950776010252,
+            "민심": 46.316680396481495
+          },
+          "expert": 0.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -0.1494137387968847,
+          "development_log2": 0.2347862612031153,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": "joseon-node-01",
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "initial_scores": {
+              "행정": 60.0,
+              "민심": 40.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0.0037034016492983033,
+          "대실패": 0.11481360659719321,
+          "실패": 0.19111020494789493,
+          "성공": 0.36,
+          "대성공": 0.24518639340280668,
+          "초성공": 0.08518639340280687
+        },
+        "draw": 2587475229783293,
+        "sides": 9007199254740992,
+        "z": -0.7794969452389822,
+        "grade": "실패"
+      }
+    },
+    {
+      "id": "q38-slot-4-event",
+      "kind": "event",
+      "quarter": 38,
+      "reporter_id": "person-36-local-administration-inspector-ryu-jeongmin-37",
+      "title": "중앙 2 · 러시아와 침수 구호의 수요·책임 설명",
+      "speech": "전하, 구호 협의의 설명을 충분히 맞추지 못했습니다. 물자나 지원금은 미리 받은 것으로 처리하지 않았습니다.",
+      "choice": 3,
+      "adopted": 1,
+      "grade": "대실패",
+      "player_die": 1357752242459139,
+      "player_bonus": 10,
+      "player_final": -6.660388954605881,
+      "adjustment": 0,
+      "judgment_mode": "baseline_opposed",
+      "dc": null,
+      "opponent": {
+        "choice": 1,
+        "die": null,
+        "bonus": 12,
+        "final": null
+      },
+      "opponents": [
+        {
+          "choice": 1,
+          "die": null,
+          "bonus": 12,
+          "final": null
+        }
+      ],
+      "opponent_name": "류정민",
+      "margin": -6.660388954605881,
+      "bonuses": {
+        "parts": {
+          "조선 교육": 3,
+          "조선 외교": 3,
+          "왕권파": 4,
+          "문화·종교 역량": 0
+        },
+        "excluded": [
+          "주민협의 역량: 공개안의 먹고 입고 지내는 관행과 꺼리는 물품의 뜻을 듣고 풀어 옮김 → 기본 문화·종교의 의미 해석·중재다. 별도 당사자 사이 이해·부담·이용 조건 조정은 없으며 의견 청취만으로 주민협의를 추가하지 않으므로 제외.",
+          "구휼·사회보장 역량: 공개안의 생활 관행에 맞는 도움 설명 → 기본 문화 중재다. 구호 대상·필요량 심사·배분·생활지원 연결 과업은 없어 그런 행동을 사후 보충하지 않고 제외.",
+          "공공정보·언론 역량: 공개안의 관행을 러시아 측에 풀어 설명 → 특정 상대에게 문화적 의미를 설명하는 행위다. 별도 정보 검증·공표·정정·공공 접근 과업이 없어 일반 설명을 공공정보 전문성으로 확대하지 않고 제외."
+        ],
+        "total": 10,
+        "source_field_id": 141,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          141
+        ]
+      },
+      "opponent_bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 외교": 3,
+          "왕권파": 4,
+          "지방감찰 역량": 0
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": 136,
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "applied_capacity_field_ids": [
+          136
+        ]
+      },
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-2.59165997217501063049979032568443944603",
+      "cash_after": "-3.84165997217501063049979032568443944603",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "직접 선택안 실패 왕권",
+          "before": "317.0048280940583083656704263731439178390",
+          "after": "315.7368087816820751322077446676513421676"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": -0.6358680139974023,
+        "distribution_kind": "opposed",
+        "ours": {
+          "base": 222.8497209142863,
+          "national_scores": {
+            "교육": 206.51735798787402,
+            "외교": 240.4737238333801
+          },
+          "expert": 0.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -1.0801948909441668,
+          "development_log2": 0.13720510905583305,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "교육",
+              "외교"
+            ],
+            "initial_scores": {
+              "교육": 185.0,
+              "외교": 160.0
+            },
+            "initial_national_scores": {
+              "교육": 185.0,
+              "외교": 160.0
+            },
+            "national_bonus": 4,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": {
+          "base": 335.19552745854554,
+          "national_scores": {
+            "행정": 467.22793591395464,
+            "외교": 240.4737238333801
+          },
+          "expert": 0.0,
+          "political": 4.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 0.12207402175999194,
+          "development_log2": 0.21187402175999193,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "외교"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "외교": 160.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "외교": 160.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "requirement": 0,
+        "probabilities": {
+          "초실패": 0.1086367645065085,
+          "대실패": 0.2669094116052068,
+          "실패": 0.2782726470986983,
+          "성공": 0.25309058839479315,
+          "대성공": 0.09309058839479323,
+          "초성공": 0
+        },
+        "draw": 1357752242459139,
+        "sides": 9007199254740992,
+        "z": -6.660388954605881,
+        "grade": "대실패"
       }
     }
   ],
@@ -23408,6 +23826,120 @@
           "action": "경기도 출신 신규 복무자를 확인·모집해 제1예비사단 창설용 징집병 인원대를 확보한다.",
           "decision": "exclude",
           "reason": "공개안은 기존 생업 보호제도를 알리는 모집 절차이며 고용주와의 근무 일정·휴업·임금·복귀 조건 조정은 없다. 요청에 없는 고용 조정 행동을 보충하지 않는다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 38
+    },
+    {
+      "id": "capacity-review-1b6aee413fbcf5dd5b78149c",
+      "policy_id": "q38-slot-1-event-1",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "한: 1 주민협의 내무행정 공정거래·소비자보호 중2: 3 주민협의 구휼·사회보장 공공정보·언론",
+      "event_id": "q38-slot-1-event",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "주민협의",
+          "action": "전하, 기존 손상은 관가가 맡고 한시 이용 중 맡을 관리 책임과 반환 상태는 이용자와 나누어 정하겠습니다. 관할 관청의 사용허가 조건에서 포괄 책임을 빼고 기한·범위·납부 조건을 협의하여 동의한 한시 사용료를 받겠습니다.",
+          "decision": "apply",
+          "reason": "공개안의 이용자와 관리·반환 책임, 기한·범위·납부 조건 협의 → 실제 당사자의 손해 부담과 사용 조건을 맞춰 납부 보류 사유를 해소 → 기본 지방제도의 관할 사용허가 권한 배분과 구별되는 당사자 간 조건 조정으로 적용."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 38
+    },
+    {
+      "id": "capacity-review-c5e4f16f1736155d6c2a8134",
+      "policy_id": "q38-slot-1-event-1",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "한: 1 주민협의 내무행정 공정거래·소비자보호 중2: 3 주민협의 구휼·사회보장 공공정보·언론",
+      "event_id": "q38-slot-1-event",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "내무행정",
+          "action": "전하, 기존 손상은 관가가 맡고 한시 이용 중 맡을 관리 책임과 반환 상태는 이용자와 나누어 정하겠습니다. 관할 관청의 사용허가 조건에서 포괄 책임을 빼고 기한·범위·납부 조건을 협의하여 동의한 한시 사용료를 받겠습니다.",
+          "decision": "exclude",
+          "reason": "공개안의 관할 사용허가·관리책임 배분 → 기본 지방제도의 공공재산 사용허가에 포함된다. 별도 관청 간 업무분장·집행체계 조정이 없어 같은 행정 처리를 다시 가산하지 않으므로 제외."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 38
+    },
+    {
+      "id": "capacity-review-b32e68b1c234551ad880dd18",
+      "policy_id": "q38-slot-1-event-1",
+      "country": "조선",
+      "field_id": 143,
+      "player_text": "한: 1 주민협의 내무행정 공정거래·소비자보호 중2: 3 주민협의 구휼·사회보장 공공정보·언론",
+      "event_id": "q38-slot-1-event",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "공정거래·소비자보호",
+          "action": "전하, 기존 손상은 관가가 맡고 한시 이용 중 맡을 관리 책임과 반환 상태는 이용자와 나누어 정하겠습니다. 관할 관청의 사용허가 조건에서 포괄 책임을 빼고 기한·범위·납부 조건을 협의하여 동의한 한시 사용료를 받겠습니다.",
+          "decision": "apply",
+          "reason": "공개안의 기존 손상을 이용자에게 전가하는 포괄 책임 제거 → 이용자에게 귀속되지 않는 손해를 전가하는 사용 계약 조건의 공정성을 시정 → 지방제도의 허가권 배분 및 주민협의의 이용 기한·부담 합의와 구별되는 부당 책임 조건 시정으로 적용."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 38
+    },
+    {
+      "id": "capacity-review-565908886637aeaea0d1f6d1",
+      "policy_id": "q38-slot-4-event-3",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "한: 1 주민협의 내무행정 공정거래·소비자보호 중2: 3 주민협의 구휼·사회보장 공공정보·언론",
+      "event_id": "q38-slot-4-event",
+      "choice": 3,
+      "evidence": [
+        {
+          "quote": "주민협의",
+          "action": "도움이라는 이름으로 받는 이가 쓰지 못할 것을 정하지 않겠습니다. 주민이 먹고 입고 함께 지내는 관행과 꺼리는 물품의 뜻을 당사자에게 듣고 러시아 측의 구호 설명과 서로 풀어 옮기겠습니다.",
+          "decision": "exclude",
+          "reason": "공개안의 먹고 입고 지내는 관행과 꺼리는 물품의 뜻을 듣고 풀어 옮김 → 기본 문화·종교의 의미 해석·중재다. 별도 당사자 사이 이해·부담·이용 조건 조정은 없으며 의견 청취만으로 주민협의를 추가하지 않으므로 제외."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 38
+    },
+    {
+      "id": "capacity-review-0bad1df43775cecd0b2043bc",
+      "policy_id": "q38-slot-4-event-3",
+      "country": "조선",
+      "field_id": 140,
+      "player_text": "한: 1 주민협의 내무행정 공정거래·소비자보호 중2: 3 주민협의 구휼·사회보장 공공정보·언론",
+      "event_id": "q38-slot-4-event",
+      "choice": 3,
+      "evidence": [
+        {
+          "quote": "구휼·사회보장",
+          "action": "도움이라는 이름으로 받는 이가 쓰지 못할 것을 정하지 않겠습니다. 주민이 먹고 입고 함께 지내는 관행과 꺼리는 물품의 뜻을 당사자에게 듣고 러시아 측의 구호 설명과 서로 풀어 옮기겠습니다.",
+          "decision": "exclude",
+          "reason": "공개안의 생활 관행에 맞는 도움 설명 → 기본 문화 중재다. 구호 대상·필요량 심사·배분·생활지원 연결 과업은 없어 그런 행동을 사후 보충하지 않고 제외."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 38
+    },
+    {
+      "id": "capacity-review-53cbf4acb8d31193afd7aaab",
+      "policy_id": "q38-slot-4-event-3",
+      "country": "조선",
+      "field_id": 134,
+      "player_text": "한: 1 주민협의 내무행정 공정거래·소비자보호 중2: 3 주민협의 구휼·사회보장 공공정보·언론",
+      "event_id": "q38-slot-4-event",
+      "choice": 3,
+      "evidence": [
+        {
+          "quote": "공공정보·언론",
+          "action": "도움이라는 이름으로 받는 이가 쓰지 못할 것을 정하지 않겠습니다. 주민이 먹고 입고 함께 지내는 관행과 꺼리는 물품의 뜻을 당사자에게 듣고 러시아 측의 구호 설명과 서로 풀어 옮기겠습니다.",
+          "decision": "exclude",
+          "reason": "공개안의 관행을 러시아 측에 풀어 설명 → 특정 상대에게 문화적 의미를 설명하는 행위다. 별도 정보 검증·공표·정정·공공 접근 과업이 없어 일반 설명을 공공정보 전문성으로 확대하지 않고 제외."
         }
       ],
       "review_version": 1,
@@ -41546,16 +42078,20 @@
         "event_id": "q38-slot-3-event",
         "quarter": 38,
         "grade": "성공"
+      },
+      {
+        "kind": "outcome",
+        "country": "러시아",
+        "candidate_id": "disaster_relief",
+        "event_id": "q38-slot-4-event",
+        "quarter": 38,
+        "grade": "대실패"
       }
     ],
     "active": {
       "청나라:v2-friendly-actual_opposition-0": {
         "event_id": "q32-slot-4-event",
         "quarter": 32
-      },
-      "러시아:disaster_relief": {
-        "event_id": "q38-slot-4-event",
-        "quarter": 38
       }
     },
     "promises": {
@@ -47888,6 +48424,16 @@
         "publish",
         "prepare-free-action",
         "prepare-free-action"
+      ]
+    },
+    "q38-hanseong-russia-selected-resolution": {
+      "fingerprint": "83b996aa30e86b840f823c485f461780f65cc24439491047cf4fe87a85ac4072",
+      "stage": "resolve",
+      "quarter": 38,
+      "revision": 1248,
+      "commands": [
+        "resolve",
+        "resolve"
       ]
     }
   },
