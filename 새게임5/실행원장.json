@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 1196,
+  "revision": 1199,
   "quarter_index": 37,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "132.21861298559526078937500000",
         "외교": "240.4737238333800996288722680664062500000",
         "공군": "0",
-        "왕권": "315.1154137198171184601856503926232669541"
+        "왕권": "315.7456445472567526971060216934085134880"
       }
     },
     "일본": {
@@ -1896,7 +1896,7 @@
       "growth_start_quarter": 30
     }
   },
-  "cash": "6.65834002782498936950020967431556055397",
+  "cash": "2.65834002782498936950020967431556055397",
   "reserve": null,
   "army": {
     "personnel": 60000,
@@ -3453,7 +3453,7 @@
     }
   ],
   "aviation_introduced": false,
-  "royal_used": false,
+  "royal_used": true,
   "effects": [
     {
       "source_id": "1836q1-한성-14-1",
@@ -8910,6 +8910,430 @@
         "applied_capacity_field_ids": [
           116,
           137
+        ],
+        "automatic_modifier_ids": [],
+        "applied_modifier_ids": [],
+        "rule": "start-capacities"
+      },
+      "start_grade": "성공",
+      "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
+      "relative_rule": {
+        "version": "integrated-v2",
+        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+        "draw_sides": 9007199254740992,
+        "national_floor": 1,
+        "anchor_quarter": 0,
+        "national_reference": 7,
+        "support_reference": 3,
+        "support_knee": 5,
+        "coefficients": {
+          "initial_national": 0.5638,
+          "relative_development": 1.0,
+          "expert": 0.4406,
+          "support": 0.474,
+          "royal": 0.4345,
+          "budget": 0.553,
+          "nonopposed_intercept": 0.4935,
+          "opposed_contrast": 0.6958,
+          "opposed_difficulty": 0.7268,
+          "opposed_tie": 0.20067069546215124,
+          "roleplay": 0.5077,
+          "completion_expert": 0.2,
+          "agreed_start_royal": 0.2
+        },
+        "difficulty": {
+          "매우쉬움": {
+            "nonopposed": -1.3862943611198906,
+            "opposed": -0.7,
+            "completion": -0.8472978603872037,
+            "reward": "0.60"
+          },
+          "쉬움": {
+            "nonopposed": -0.4054651081081644,
+            "opposed": -0.35,
+            "completion": -0.4054651081081644,
+            "reward": "0.80"
+          },
+          "보통": {
+            "nonopposed": 0.4054651081081644,
+            "opposed": 0,
+            "completion": 0,
+            "reward": "1.00"
+          },
+          "다소어려움": {
+            "nonopposed": 0.8472978603872037,
+            "opposed": 0.35,
+            "completion": 0.4054651081081644,
+            "reward": "1.15"
+          },
+          "어려움": {
+            "nonopposed": 1.3862943611198906,
+            "opposed": 0.7,
+            "completion": 0.8472978603872037,
+            "reward": "1.30"
+          },
+          "매우어려움": {
+            "nonopposed": 2.1972245773362196,
+            "opposed": 1.05,
+            "completion": 1.3862943611198906,
+            "reward": "1.50"
+          },
+          "극한": {
+            "nonopposed": 2.9444389791664403,
+            "opposed": 1.4,
+            "completion": 2.1972245773362196,
+            "reward": "1.75"
+          }
+        },
+        "calibration": {
+          "historical_cases": 63,
+          "success_mae_pp": 2.77581,
+          "success_max_error_pp": 5.20336,
+          "held_out": false
+        },
+        "completion_conditions": false
+      }
+    },
+    "public-rights-remedies-private-advocates:project": {
+      "id": "public-rights-remedies-private-advocates:project",
+      "source_event": "public-rights-remedies-private-advocates",
+      "title": "민간 변호 체계를 수립한다",
+      "choice": {
+        "number": 1,
+        "proposer_id": "person-06-justice-minister-7",
+        "policy_id": "private-advocates-system",
+        "title": "민간 변호 체계를 수립한다",
+        "speech": "전하, 자격을 갖춘 민간인이 백성의 위임으로 서류를 내고 증거를 다투며 변론할 길을 마련하겠습니다. 관아의 접수와 이의 절차를 맞추고, 비밀 유지와 부당한 보수 청구에 대한 책임도 정하겠습니다.",
+        "expected_effect": "민간 변호 체계 정착 시 재판·권리구제 역량 +1을 한 번 등록한다.",
+        "response": {
+          "action": "변호인의 자격·등록·위임·소송 대리·변론·비밀 유지·이해 충돌 금지·징계와 불복 절차를 정비하고, 관아의 등록 확인·서류 접수·참여 거절 및 이의 처리 절차를 연결한다. 필요한 증거만 재판기관이 비공개 심사하되 당사자 반박 기회를 보장한다. 보수는 사전 자유 약정과 부당 청구 구제 절차를 둔다.",
+          "burden": "자격 심사·등록·감독과 관아 및 재판 절차를 함께 정비한다. 국선 지원과 보수 상한은 제외한다.",
+          "observable_result": "자격 등록된 민간 변호인이 정해진 절차에 따라 소송 대리와 변론을 수행할 제도가 마련된다."
+        },
+        "mode": "project",
+        "cash_cost": "4.00",
+        "cost_profile": "통합사업",
+        "reward_kind": "유료즉시",
+        "extra_burden": "1",
+        "burden_reason": "관련 기관의 동일 제도 정비 비용을 한 번만 계상하며 추가 희생 배율은 없다.",
+        "basis": {
+          "country": "조선",
+          "fields": [
+            "행정",
+            "민심"
+          ],
+          "capacity_reviews": [
+            {
+              "field_id": 102,
+              "request_id": "capacity-review-ac29b33f5ea499667f744579",
+              "applies": true,
+              "reason": "지방 관아의 등록 확인·변호인 참여·서류 접수와 거절 및 이의 처리의 집행 연결에 직접 기여한다. 법제·사법정책의 법적 자격·권한 설계와 구별한다."
+            },
+            {
+              "field_id": 134,
+              "request_id": "capacity-review-2a9a35035cab8e99baa8b00f",
+              "applies": false,
+              "reason": "현재 안에 별도 관보 공표·해설·정정이나 정보 전달 과업을 설계하지 않았다. 등록 절차만으로 언론 업무를 보충하지 않는다."
+            },
+            {
+              "field_id": 118,
+              "request_id": "capacity-review-b220af1f4b03e86345645f5d",
+              "applies": false,
+              "reason": "현재 안에 주민의 의견 수렴·대표 참여·이견 조정 과업이 없다. 대신 협의를 주민협의로 확대하지 않는다."
+            }
+          ],
+          "policy_id": "private-advocates-system"
+        },
+        "effect_review": {
+          "primary": "dedicated",
+          "direct_result": "민간 변호 체계의 지속적 제도 운영",
+          "reason": "자격 등록과 소송 참여·감독의 제도화",
+          "nonduplication": "완료 제도 보정 한 번. 성장·국선 재원·현금 수익은 추가하지 않는다.",
+          "dedicated_basis": "장기 목표형 completion_capacity를 통한 제도 정착 보정",
+          "version": 1
+        },
+        "growth_targets": [],
+        "effects_by_grade": {
+          "초실패": [],
+          "대실패": [],
+          "실패": [],
+          "성공": [],
+          "대성공": [],
+          "초성공": []
+        },
+        "execution_by_grade": {
+          "초실패": "none",
+          "대실패": "none",
+          "실패": "none",
+          "성공": "choice",
+          "대성공": "choice",
+          "초성공": "choice"
+        },
+        "component_spec": {
+          "field_id": 107,
+          "success_name": "민간 변호 체계 정비의 실무 숙련",
+          "failure_name": "민간 변호 체계 정비의 실무 차질"
+        },
+        "requirement": {
+          "difficulty": "다소어려움",
+          "reason": "법무·재판·지방 관아의 자격·등록·소송 참여와 감독 절차를 함께 조정한다."
+        },
+        "project_spec": {
+          "project_type": "objective",
+          "cash": {
+            "min": "3.00",
+            "base": "4.00",
+            "max": "6.00"
+          },
+          "duration": {
+            "min": 3,
+            "base": 4,
+            "max": 6
+          },
+          "completion_level": "다소어려움",
+          "completion_reason": "자격 심사·등록·감독과 관아 및 재판 절차의 연계를 정착시킨다.",
+          "completion_field_ids": [
+            107
+          ],
+          "completion_effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "result_speech": {
+            "초실패": "전하, 남은 절차를 보완한 뒤 제도를 시행하겠습니다.",
+            "대실패": "전하, 남은 절차를 보완한 뒤 제도를 시행하겠습니다.",
+            "실패": "전하, 남은 절차를 보완한 뒤 제도를 시행하겠습니다.",
+            "성공": "전하, 민간 변호인의 등록과 변론·감독 절차를 정착시켰습니다.",
+            "대성공": "전하, 민간 변호인의 등록과 변론·감독 절차를 정착시켰습니다.",
+            "초성공": "전하, 민간 변호인의 등록과 변론·감독 절차를 정착시켰습니다."
+          },
+          "completion_capacity": {
+            "country": "조선",
+            "field_id": 113,
+            "field_name": "재판·권리구제",
+            "name": "민간 변호 체계",
+            "modifier": 1,
+            "category": "institution",
+            "basis": "자격 등록된 민간 변호인의 대리·변론과 책임 및 구제 절차의 지속적 제도화",
+            "authorization": "사용자가 공개된 민간 변호 체계안을 이진아 대표로 지정하고 보정 및 판정을 지시함"
+          },
+          "completion_dc": 0,
+          "completion_requirement": 0.4054651081081644
+        },
+        "total_terms_version": 1,
+        "effect_selection_version": 1,
+        "economy_multiplier": "1.00",
+        "base_cash_cost": 4,
+        "task_reward": {
+          "version": 3,
+          "difficulty": "다소어려움",
+          "multiplier": "1"
+        },
+        "workload_reference": {
+          "version": "era-workload-v1",
+          "quarter": 37,
+          "node_id": null,
+          "duration_rounding": "half_up",
+          "fields": {
+            "행정": {
+              "initial": "390",
+              "trend_field": "행정",
+              "growth_multiplier": "3.919246031746031746031746031746031746032",
+              "value": "442.5229927196760495349220007104461002406"
+            },
+            "민심": {
+              "initial": "360",
+              "trend_field": "민심",
+              "growth_multiplier": "4.278301886792452830188679245283018867924",
+              "value": "411.8083114782600680388275601998734477345"
+            }
+          },
+          "base": "426.8895014195080518705464948566198466888"
+        },
+        "workload_duration": {
+          "version": "era-workload-v1",
+          "phase": "start",
+          "fixed_quarter": 37,
+          "reference": "426.8895014195080518705464948566198466888",
+          "current_base": "442.4282037588499970914720864410579489132",
+          "ratio": "0.9648785900009858473119867922099439985069",
+          "original": {
+            "min": 3,
+            "base": 4,
+            "max": 6
+          },
+          "converted": {
+            "min": 3,
+            "base": 4,
+            "max": 6
+          },
+          "duration_rounding": "half_up"
+        },
+        "disclosure": {
+          "participant_count": 1,
+          "rows": [
+            {
+              "grade": "초실패",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "대실패",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "실패",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "none",
+              "cash": "0",
+              "duration": 0
+            },
+            {
+              "grade": "성공",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "4.00",
+              "duration": 4
+            },
+            {
+              "grade": "대성공",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "4.00",
+              "duration": 3
+            },
+            {
+              "grade": "초성공",
+              "growth": [],
+              "direct": [],
+              "start_direct": [],
+              "execution": "choice",
+              "cash": "3.00",
+              "duration": 3
+            }
+          ],
+          "burden_reason": "관련 기관의 동일 제도 정비 비용을 한 번만 계상하며 추가 희생 배율은 없다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+          "targets": []
+        },
+        "requirement_value": 0.8472978603872037,
+        "relative_power": {
+          "base": 442.42820375885015,
+          "national_scores": {
+            "행정": 467.22793591395464,
+            "민심": 418.94480281532384
+          },
+          "expert": 6.0,
+          "political": 0.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": 1.8369806743957746,
+          "development_log2": 0.051580674395774295,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "relative_forecast": {
+          "version": "integrated-v2",
+          "advantage": 1.4831828140085708,
+          "distribution_kind": "nonopposed",
+          "ours": {
+            "base": 442.42820375885015,
+            "national_scores": {
+              "행정": 467.22793591395464,
+              "민심": 418.94480281532384
+            },
+            "expert": 6.0,
+            "political": 0.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": 1.8369806743957746,
+            "development_log2": 0.051580674395774295,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "행정",
+                "민심"
+              ],
+              "initial_scores": {
+                "행정": 390.0,
+                "민심": 360.0
+              },
+              "initial_national_scores": {
+                "행정": 390.0,
+                "민심": 360.0
+              },
+              "national_bonus": 8,
+              "log2_relative": 0.0
+            }
+          },
+          "opponent": null,
+          "requirement": 0.8472978603872037,
+          "probabilities": {
+            "초실패": 0,
+            "대실패": 0,
+            "실패": 0.18494715530098685,
+            "성공": 0.4,
+            "대성공": 0.4,
+            "초성공": 0.015052844699013135
+          }
+        },
+        "reward_duration": 4
+      },
+      "reporter_id": "person-06-justice-minister-7",
+      "started": 37,
+      "due": 41,
+      "status": "active",
+      "paid": "4.00",
+      "duration": 4,
+      "completion_dc": 0,
+      "completion_bonus": {
+        "parts": {
+          "법제·사법정책 역량": 2,
+          "내무행정 역량": 4
+        },
+        "excluded": [],
+        "total": 6,
+        "source_field_id": 107,
+        "applied_capacity_field_ids": [
+          102,
+          107
         ],
         "automatic_modifier_ids": [],
         "applied_modifier_ids": [],
@@ -15359,6 +15783,711 @@
         }
       },
       "disclosure_hash": "1dfb7d1b90ab2609bfab54a08583d6c65f3eb326c092fb720857b47e8323e285"
+    },
+    "public-rights-remedies-private-advocates": {
+      "id": "public-rights-remedies-private-advocates",
+      "slot_id": "q37-special-public-rights-remedies-discussion",
+      "title": "자유행동 · 백성들의 권리구제 개선 논의",
+      "type": "policy_competition",
+      "field_ids": [
+        113,
+        107,
+        102
+      ],
+      "reporter_id": "person-28-chief-justice-kang-hyewon-13",
+      "speech": "전하, 백성들이 억울함을 호소할 길을 더 잘 마련하라 하신 뜻을 받들어 논의를 올립니다. 현행 민형사법의 틀을 바탕으로, 글이나 비용·왕래의 부담 때문에 호소를 포기하지 않게 할 방법, 증거와 상대의 설명을 공정하게 들을 방법, 판단 뒤 실제 시정과 구제로 이어지게 할 방법을 함께 살피고자 합니다. 지금 특정 관원의 방해나 누구의 유죄를 전제하지는 않습니다. 전하께서 먼저 고치고 싶은 대목을 말씀하시면 법무·내무 담당자와 가능한 범위와 부담부터 따져 보겠습니다.",
+      "type_reason": "국왕이 권리구제 개선 방법의 논의를 요청했다. 구체 집행 저지 상대는 없으며 역할극에서 단일 정책안을 형성할 정책경쟁형 자유행동이다.",
+      "free_action": true,
+      "free_action_version": 2,
+      "free_action_origin": {
+        "type": "policy_competition",
+        "opponent": null
+      },
+      "situation": {
+        "problem": "글과 소송 절차에 익숙하지 않은 백성이 법률상 도움을 받을 민간 변호 체계를 마련하고자 한다.",
+        "context_basis": "권리구제 자유행동 논의 및 사용자가 채택한 민간 변호 체계안",
+        "fact_status": "현행 민형사법체계를 전제로 한 정책 논의이며 특정 관원의 저지·위법은 전제하지 않는다.",
+        "stakes": "적법한 변론 참여, 의뢰인의 비밀과 증거 반박 기회, 부당한 보수 청구의 구제",
+        "stakeholders": [
+          {
+            "actor": "법무·내무·재판 담당자",
+            "interest": "민간 변호의 자격과 관아 참여 절차 확립",
+            "demand": "자격 등록과 변론·비밀 유지·징계 및 증거 심사 절차 마련",
+            "action": "국왕이 정한 민간 변호 체계를 제도화한다. 국선 지원과 보수 상한은 제외한다."
+          }
+        ]
+      },
+      "situation_hash": "92d913369bdd6b9dfb3975f71c1830a3024c7988058d80c83d223fb02197ad98",
+      "stakeholder_review": [
+        {
+          "actor": "법무·내무·재판 담당자",
+          "interest": "민간 변호의 자격과 관아 참여 절차 확립",
+          "demand": "자격 등록과 변론·비밀 유지·징계 및 증거 심사 절차 마련",
+          "action": "국왕이 정한 민간 변호 체계를 제도화한다. 국선 지원과 보수 상한은 제외한다."
+        }
+      ],
+      "difficulty": "다소어려움",
+      "result_speech": {
+        "초실패": "전하, 민간 변호 체계의 착수를 위한 조정을 마치지 못했습니다.",
+        "대실패": "전하, 민간 변호 체계의 착수를 위한 조정을 마치지 못했습니다.",
+        "실패": "전하, 민간 변호 체계의 착수를 위한 조정을 마치지 못했습니다.",
+        "성공": "전하, 민간 변호 체계의 정비에 착수하였습니다.",
+        "대성공": "전하, 민간 변호 체계의 정비에 착수하였습니다.",
+        "초성공": "전하, 민간 변호 체계의 정비에 착수하였습니다."
+      },
+      "choices": [
+        {
+          "number": 1,
+          "proposer_id": "person-06-justice-minister-7",
+          "policy_id": "private-advocates-system",
+          "title": "민간 변호 체계를 수립한다",
+          "speech": "전하, 자격을 갖춘 민간인이 백성의 위임으로 서류를 내고 증거를 다투며 변론할 길을 마련하겠습니다. 관아의 접수와 이의 절차를 맞추고, 비밀 유지와 부당한 보수 청구에 대한 책임도 정하겠습니다.",
+          "expected_effect": "민간 변호 체계 정착 시 재판·권리구제 역량 +1을 한 번 등록한다.",
+          "response": {
+            "action": "변호인의 자격·등록·위임·소송 대리·변론·비밀 유지·이해 충돌 금지·징계와 불복 절차를 정비하고, 관아의 등록 확인·서류 접수·참여 거절 및 이의 처리 절차를 연결한다. 필요한 증거만 재판기관이 비공개 심사하되 당사자 반박 기회를 보장한다. 보수는 사전 자유 약정과 부당 청구 구제 절차를 둔다.",
+            "burden": "자격 심사·등록·감독과 관아 및 재판 절차를 함께 정비한다. 국선 지원과 보수 상한은 제외한다.",
+            "observable_result": "자격 등록된 민간 변호인이 정해진 절차에 따라 소송 대리와 변론을 수행할 제도가 마련된다."
+          },
+          "mode": "project",
+          "cash_cost": "4.00",
+          "cost_profile": "통합사업",
+          "reward_kind": "유료즉시",
+          "extra_burden": "1",
+          "burden_reason": "관련 기관의 동일 제도 정비 비용을 한 번만 계상하며 추가 희생 배율은 없다.",
+          "basis": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "capacity_reviews": [
+              {
+                "field_id": 102,
+                "request_id": "capacity-review-ac29b33f5ea499667f744579",
+                "applies": true,
+                "reason": "지방 관아의 등록 확인·변호인 참여·서류 접수와 거절 및 이의 처리의 집행 연결에 직접 기여한다. 법제·사법정책의 법적 자격·권한 설계와 구별한다."
+              },
+              {
+                "field_id": 134,
+                "request_id": "capacity-review-2a9a35035cab8e99baa8b00f",
+                "applies": false,
+                "reason": "현재 안에 별도 관보 공표·해설·정정이나 정보 전달 과업을 설계하지 않았다. 등록 절차만으로 언론 업무를 보충하지 않는다."
+              },
+              {
+                "field_id": 118,
+                "request_id": "capacity-review-b220af1f4b03e86345645f5d",
+                "applies": false,
+                "reason": "현재 안에 주민의 의견 수렴·대표 참여·이견 조정 과업이 없다. 대신 협의를 주민협의로 확대하지 않는다."
+              }
+            ],
+            "policy_id": "private-advocates-system"
+          },
+          "effect_review": {
+            "primary": "dedicated",
+            "direct_result": "민간 변호 체계의 지속적 제도 운영",
+            "reason": "자격 등록과 소송 참여·감독의 제도화",
+            "nonduplication": "완료 제도 보정 한 번. 성장·국선 재원·현금 수익은 추가하지 않는다.",
+            "dedicated_basis": "장기 목표형 completion_capacity를 통한 제도 정착 보정",
+            "version": 1
+          },
+          "growth_targets": [],
+          "effects_by_grade": {
+            "초실패": [],
+            "대실패": [],
+            "실패": [],
+            "성공": [],
+            "대성공": [],
+            "초성공": []
+          },
+          "execution_by_grade": {
+            "초실패": "none",
+            "대실패": "none",
+            "실패": "none",
+            "성공": "choice",
+            "대성공": "choice",
+            "초성공": "choice"
+          },
+          "component_spec": {
+            "field_id": 107,
+            "success_name": "민간 변호 체계 정비의 실무 숙련",
+            "failure_name": "민간 변호 체계 정비의 실무 차질"
+          },
+          "requirement": {
+            "difficulty": "다소어려움",
+            "reason": "법무·재판·지방 관아의 자격·등록·소송 참여와 감독 절차를 함께 조정한다."
+          },
+          "project_spec": {
+            "project_type": "objective",
+            "cash": {
+              "min": "3.00",
+              "base": "4.00",
+              "max": "6.00"
+            },
+            "duration": {
+              "min": 3,
+              "base": 4,
+              "max": 6
+            },
+            "completion_level": "다소어려움",
+            "completion_reason": "자격 심사·등록·감독과 관아 및 재판 절차의 연계를 정착시킨다.",
+            "completion_field_ids": [
+              107
+            ],
+            "completion_effects_by_grade": {
+              "초실패": [],
+              "대실패": [],
+              "실패": [],
+              "성공": [],
+              "대성공": [],
+              "초성공": []
+            },
+            "result_speech": {
+              "초실패": "전하, 남은 절차를 보완한 뒤 제도를 시행하겠습니다.",
+              "대실패": "전하, 남은 절차를 보완한 뒤 제도를 시행하겠습니다.",
+              "실패": "전하, 남은 절차를 보완한 뒤 제도를 시행하겠습니다.",
+              "성공": "전하, 민간 변호인의 등록과 변론·감독 절차를 정착시켰습니다.",
+              "대성공": "전하, 민간 변호인의 등록과 변론·감독 절차를 정착시켰습니다.",
+              "초성공": "전하, 민간 변호인의 등록과 변론·감독 절차를 정착시켰습니다."
+            },
+            "completion_capacity": {
+              "country": "조선",
+              "field_id": 113,
+              "field_name": "재판·권리구제",
+              "name": "민간 변호 체계",
+              "modifier": 1,
+              "category": "institution",
+              "basis": "자격 등록된 민간 변호인의 대리·변론과 책임 및 구제 절차의 지속적 제도화",
+              "authorization": "사용자가 공개된 민간 변호 체계안을 이진아 대표로 지정하고 보정 및 판정을 지시함"
+            },
+            "completion_dc": 0,
+            "completion_requirement": 0.4054651081081644
+          },
+          "total_terms_version": 1,
+          "effect_selection_version": 1,
+          "economy_multiplier": "1.00",
+          "base_cash_cost": 4,
+          "task_reward": {
+            "version": 3,
+            "difficulty": "다소어려움",
+            "multiplier": "1"
+          },
+          "workload_reference": {
+            "version": "era-workload-v1",
+            "quarter": 37,
+            "node_id": null,
+            "duration_rounding": "half_up",
+            "fields": {
+              "행정": {
+                "initial": "390",
+                "trend_field": "행정",
+                "growth_multiplier": "3.919246031746031746031746031746031746032",
+                "value": "442.5229927196760495349220007104461002406"
+              },
+              "민심": {
+                "initial": "360",
+                "trend_field": "민심",
+                "growth_multiplier": "4.278301886792452830188679245283018867924",
+                "value": "411.8083114782600680388275601998734477345"
+              }
+            },
+            "base": "426.8895014195080518705464948566198466888"
+          },
+          "workload_duration": {
+            "version": "era-workload-v1",
+            "phase": "preview",
+            "fixed_quarter": 37,
+            "reference": "426.8895014195080518705464948566198466888",
+            "current_base": "442.4282037588499970914720864410579489132",
+            "ratio": "0.9648785900009858473119867922099439985069",
+            "original": {
+              "min": 3,
+              "base": 4,
+              "max": 6
+            },
+            "converted": {
+              "min": 3,
+              "base": 4,
+              "max": 6
+            },
+            "duration_rounding": "half_up"
+          },
+          "disclosure": {
+            "participant_count": 1,
+            "rows": [
+              {
+                "grade": "초실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "대실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "실패",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "none",
+                "cash": "0",
+                "duration": 0
+              },
+              {
+                "grade": "성공",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "4.00",
+                "duration": 4
+              },
+              {
+                "grade": "대성공",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "4.00",
+                "duration": 3
+              },
+              {
+                "grade": "초성공",
+                "growth": [],
+                "direct": [],
+                "start_direct": [],
+                "execution": "choice",
+                "cash": "3.00",
+                "duration": 3
+              }
+            ],
+            "burden_reason": "관련 기관의 동일 제도 정비 비용을 한 번만 계상하며 추가 희생 배율은 없다. · 경제단계 비용/성공보상 ×1.00 · 판정추가예산 +1당 현금 1.00",
+            "targets": []
+          },
+          "requirement_value": 0.8472978603872037,
+          "relative_power": {
+            "base": 442.42820375885015,
+            "national_scores": {
+              "행정": 467.22793591395464,
+              "민심": 418.94480281532384
+            },
+            "expert": 6.0,
+            "political": 0.0,
+            "royal": 0.0,
+            "budget": 0.0,
+            "advantage": 1.8369806743957746,
+            "development_log2": 0.051580674395774295,
+            "initial_anchor": {
+              "quarter": 0,
+              "country": "조선",
+              "node_id": null,
+              "fields": [
+                "행정",
+                "민심"
+              ],
+              "initial_scores": {
+                "행정": 390.0,
+                "민심": 360.0
+              },
+              "initial_national_scores": {
+                "행정": 390.0,
+                "민심": 360.0
+              },
+              "national_bonus": 8,
+              "log2_relative": 0.0
+            }
+          },
+          "relative_forecast": {
+            "version": "integrated-v2",
+            "advantage": 1.4831828140085708,
+            "distribution_kind": "nonopposed",
+            "ours": {
+              "base": 442.42820375885015,
+              "national_scores": {
+                "행정": 467.22793591395464,
+                "민심": 418.94480281532384
+              },
+              "expert": 6.0,
+              "political": 0.0,
+              "royal": 0.0,
+              "budget": 0.0,
+              "advantage": 1.8369806743957746,
+              "development_log2": 0.051580674395774295,
+              "initial_anchor": {
+                "quarter": 0,
+                "country": "조선",
+                "node_id": null,
+                "fields": [
+                  "행정",
+                  "민심"
+                ],
+                "initial_scores": {
+                  "행정": 390.0,
+                  "민심": 360.0
+                },
+                "initial_national_scores": {
+                  "행정": 390.0,
+                  "민심": 360.0
+                },
+                "national_bonus": 8,
+                "log2_relative": 0.0
+              }
+            },
+            "opponent": null,
+            "requirement": 0.8472978603872037,
+            "probabilities": {
+              "초실패": 0,
+              "대실패": 0,
+              "실패": 0.18494715530098685,
+              "성공": 0.4,
+              "대성공": 0.4,
+              "초성공": 0.015052844699013135
+            }
+          }
+        }
+      ],
+      "effect_selection_version": 1,
+      "royal_outcome_rule": {
+        "version": 3,
+        "mode": "percent",
+        "success_by_grade": {
+          "성공": "0.2",
+          "대성공": "0.4",
+          "초성공": "0.6"
+        },
+        "failure_by_grade": {
+          "실패": "-0.2",
+          "대실패": "-0.4",
+          "초실패": "-0.6"
+        },
+        "scope": "직접 선택 최초 판정·장기 착수 포함·비대항 실패 포함·완료/자동처리 제외",
+        "score_use": "요청형 왕권보정 전용·신규 국정 입력/성장 보상 금지",
+        "growth": "기본 성장0·활성 성장 보정 종료·미정산 누적분 중단·현재 점수 유지",
+        "legacy": "기공개 사건은 저장 판정 기준과 기존 왕권 증감률 보존"
+      },
+      "numbered_policy": {
+        "version": 1,
+        "nonopposed_dc": {
+          "매우쉬움": 13,
+          "쉬움": 15,
+          "보통": 17,
+          "다소어려움": 18,
+          "어려움": 19,
+          "매우어려움": 20,
+          "극한": 21
+        },
+        "selection": "1번 비대항, 2·3번은 1번과 대항",
+        "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+        "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+        "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
+      },
+      "quarter": 37,
+      "status": "resolved",
+      "type_validation_version": 2,
+      "dialogue_validation_version": 1,
+      "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
+      "bonuses": {
+        "1": {
+          "parts": {
+            "조선 행정": 5,
+            "조선 민심": 5,
+            "안동김씨파": 0,
+            "법제·사법정책 역량": 2,
+            "내무행정 역량": 4
+          },
+          "excluded": [
+            "공공정보·언론 역량: 현재 안에 별도 관보 공표·해설·정정이나 정보 전달 과업을 설계하지 않았다. 등록 절차만으로 언론 업무를 보충하지 않는다.",
+            "주민협의 역량: 현재 안에 주민의 의견 수렴·대표 참여·이견 조정 과업이 없다. 대신 협의를 주민협의로 확대하지 않는다."
+          ],
+          "total": 16,
+          "source_field_id": 107,
+          "automatic_modifier_ids": [
+            "civil-criminal-law-system-discussion:project:completion-capacity",
+            "university-establishment-discussion:project:faculty:law"
+          ],
+          "applied_modifier_ids": [
+            "civil-criminal-law-system-discussion:project:completion-capacity",
+            "university-establishment-discussion:project:faculty:law"
+          ],
+          "applied_capacity_field_ids": [
+            102,
+            107
+          ]
+        }
+      },
+      "completion_bonuses": {
+        "1": {
+          "parts": {
+            "법제·사법정책 역량": 2,
+            "내무행정 역량": 4
+          },
+          "excluded": [],
+          "total": 6,
+          "source_field_id": 107,
+          "applied_capacity_field_ids": [
+            102,
+            107
+          ],
+          "automatic_modifier_ids": [],
+          "applied_modifier_ids": [],
+          "rule": "start-capacities"
+        }
+      },
+      "baseline_bonus": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 민심": 5,
+          "안동김씨파": 0,
+          "법제·사법정책 역량": 2
+        },
+        "excluded": [],
+        "total": 12,
+        "source_field_id": 107,
+        "automatic_modifier_ids": [
+          "civil-criminal-law-system-discussion:project:completion-capacity",
+          "university-establishment-discussion:project:faculty:law"
+        ],
+        "applied_modifier_ids": [
+          "civil-criminal-law-system-discussion:project:completion-capacity",
+          "university-establishment-discussion:project:faculty:law"
+        ],
+        "applied_capacity_field_ids": [
+          107
+        ]
+      },
+      "relative_rule": {
+        "version": "integrated-v2",
+        "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+        "draw_sides": 9007199254740992,
+        "national_floor": 1,
+        "anchor_quarter": 0,
+        "national_reference": 7,
+        "support_reference": 3,
+        "support_knee": 5,
+        "coefficients": {
+          "initial_national": 0.5638,
+          "relative_development": 1.0,
+          "expert": 0.4406,
+          "support": 0.474,
+          "royal": 0.4345,
+          "budget": 0.553,
+          "nonopposed_intercept": 0.4935,
+          "opposed_contrast": 0.6958,
+          "opposed_difficulty": 0.7268,
+          "opposed_tie": 0.20067069546215124,
+          "roleplay": 0.5077,
+          "completion_expert": 0.2,
+          "agreed_start_royal": 0.2
+        },
+        "difficulty": {
+          "매우쉬움": {
+            "nonopposed": -1.3862943611198906,
+            "opposed": -0.7,
+            "completion": -0.8472978603872037,
+            "reward": "0.60"
+          },
+          "쉬움": {
+            "nonopposed": -0.4054651081081644,
+            "opposed": -0.35,
+            "completion": -0.4054651081081644,
+            "reward": "0.80"
+          },
+          "보통": {
+            "nonopposed": 0.4054651081081644,
+            "opposed": 0,
+            "completion": 0,
+            "reward": "1.00"
+          },
+          "다소어려움": {
+            "nonopposed": 0.8472978603872037,
+            "opposed": 0.35,
+            "completion": 0.4054651081081644,
+            "reward": "1.15"
+          },
+          "어려움": {
+            "nonopposed": 1.3862943611198906,
+            "opposed": 0.7,
+            "completion": 0.8472978603872037,
+            "reward": "1.30"
+          },
+          "매우어려움": {
+            "nonopposed": 2.1972245773362196,
+            "opposed": 1.05,
+            "completion": 1.3862943611198906,
+            "reward": "1.50"
+          },
+          "극한": {
+            "nonopposed": 2.9444389791664403,
+            "opposed": 1.4,
+            "completion": 2.1972245773362196,
+            "reward": "1.75"
+          }
+        },
+        "calibration": {
+          "historical_cases": 63,
+          "success_mae_pp": 2.77581,
+          "success_max_error_pp": 5.20336,
+          "held_out": false
+        },
+        "completion_conditions": false
+      },
+      "relative_node_id": null,
+      "workload_rule": {
+        "version": "era-workload-v1",
+        "activation_quarter": 17,
+        "baseline_year": 1836,
+        "comparison_year": 1936,
+        "quarter_count": 400,
+        "task_normalizer": 30,
+        "minimum_duration": 1,
+        "duration_rounding": "half_up",
+        "royal_trend_field": "행정",
+        "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+        "after_1936": "deferred-block-new-publication",
+        "median_growth_multipliers": {
+          "교육": "5.539545454545454545454545454545454545455",
+          "교통·통신": "4.218149825540125771072653289743359027424",
+          "기술": "4.634979480164158686730506155950752393981",
+          "농림수산": "2.559202637889688249400479616306954436450",
+          "민심": "4.278301886792452830188679245283018867924",
+          "보건": "7.09883720930232558139534883720930232558",
+          "산업": "5.962459016393442622950819672131147540985",
+          "상업": "3.813293650793650793650793650793650793651",
+          "재정": "3.770696548435608700436489014415141400432",
+          "행정": "3.919246031746031746031746031746031746032",
+          "외교": "5.657142857142857142857142857142857142855",
+          "육군": "5.22727272727272727272727272727272727273",
+          "해군": "5.535714285714285714285714285714285714285"
+        },
+        "comparison_countries": {
+          "교육": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "교통·통신": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "기술": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "농림수산": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "민심": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "보건": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "산업": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "상업": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "재정": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "행정": [
+            "일본",
+            "프랑스",
+            "영국",
+            "청나라"
+          ],
+          "외교": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ],
+          "육군": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ],
+          "해군": [
+            "일본",
+            "청나라",
+            "프랑스",
+            "영국"
+          ]
+        },
+        "reference_sources": [
+          "1836거점추정.json",
+          "1836외교군종추정.json",
+          "1836왕권외교추정.json",
+          "외국성장률.json",
+          "외국중앙성장률.json"
+        ]
+      },
+      "relative_baseline_power": {
+        "base": 442.42820375885015,
+        "national_scores": {
+          "행정": 467.22793591395464,
+          "민심": 418.94480281532384
+        },
+        "expert": 2.0,
+        "political": 0.0,
+        "royal": 0.0,
+        "budget": 0.0,
+        "advantage": 0.0745806743957742,
+        "development_log2": 0.051580674395774295,
+        "initial_anchor": {
+          "quarter": 0,
+          "country": "조선",
+          "node_id": null,
+          "fields": [
+            "행정",
+            "민심"
+          ],
+          "initial_scores": {
+            "행정": 390.0,
+            "민심": 360.0
+          },
+          "initial_national_scores": {
+            "행정": 390.0,
+            "민심": 360.0
+          },
+          "national_bonus": 8,
+          "log2_relative": 0.0
+        }
+      },
+      "disclosure_hash": "be9518537ef8ba072052e3977c885c062b641fe694328f004c30b84d3f4dcae5"
     }
   },
   "schedule": [
@@ -16551,9 +17680,10 @@
       "context_summary": "현행 민형사법체계 아래 백성들이 권리 침해를 호소하고 실제 시정·구제를 받을 방법을 국왕·대신이 논의한다. 구체 범위·집행안·대표·비용은 미확정. 실제 저지 상대를 임의 생성하지 않는다.",
       "title": "자유행동 · 백성들의 권리구제 개선 논의",
       "player_hold": {
-        "status": "pending",
+        "status": "resumed",
         "player_text": "자유행동은 잠시 보류.",
-        "quarter": 37
+        "quarter": 37,
+        "resume_player_text": "내무행정 공공정보·언론 주민협의 왕권보정으로 보정. 판정해줘"
       }
     }
   ],
@@ -17325,6 +18455,12 @@
           "score": "해군"
         }
       ]
+    },
+    {
+      "event_id": "public-rights-remedies-private-advocates",
+      "quarter": 37,
+      "stage": "start",
+      "targets": []
     }
   ],
   "draws": {
@@ -17595,6 +18731,10 @@
     "q37-slot-4-event:faction": {
       "sides": 1,
       "value": 1
+    },
+    "public-rights-remedies-private-advocates:relative": {
+      "sides": 9007199254740992,
+      "value": 2945158377128408
     }
   },
   "transactions": [
@@ -17722,6 +18862,21 @@
       "id": "resolve:q37-slot-4-event",
       "quarter": 37,
       "revision": 1196
+    },
+    {
+      "id": "resume-and-capacity-review:private-advocates",
+      "quarter": 37,
+      "revision": 1197
+    },
+    {
+      "id": "publish:public-rights-remedies-private-advocates",
+      "quarter": 37,
+      "revision": 1198
+    },
+    {
+      "id": "resolve:public-rights-remedies-private-advocates",
+      "quarter": 37,
+      "revision": 1199
     }
   ],
   "settlements": [
@@ -19051,6 +20206,127 @@
         "draw": 2006158651190574,
         "sides": 9007199254740992,
         "z": 0.9582240098346753,
+        "grade": "성공"
+      }
+    },
+    {
+      "id": "public-rights-remedies-private-advocates",
+      "kind": "event",
+      "quarter": 37,
+      "reporter_id": "person-28-chief-justice-kang-hyewon-13",
+      "title": "자유행동 · 백성들의 권리구제 개선 논의",
+      "speech": "전하, 민간 변호 체계의 정비에 착수하였습니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "성공",
+      "player_die": 2945158377128408,
+      "player_bonus": 20,
+      "player_final": 2.3860195254543513,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 2.3860195254543513,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 민심": 5,
+          "안동김씨파": 0,
+          "법제·사법정책 역량": 2,
+          "내무행정 역량": 4,
+          "왕권보정": 4
+        },
+        "excluded": [
+          "공공정보·언론 역량: 현재 안에 별도 관보 공표·해설·정정이나 정보 전달 과업을 설계하지 않았다. 등록 절차만으로 언론 업무를 보충하지 않는다.",
+          "주민협의 역량: 현재 안에 주민의 의견 수렴·대표 참여·이견 조정 과업이 없다. 대신 협의를 주민협의로 확대하지 않는다."
+        ],
+        "total": 20,
+        "source_field_id": 107,
+        "automatic_modifier_ids": [
+          "civil-criminal-law-system-discussion:project:completion-capacity",
+          "university-establishment-discussion:project:faculty:law"
+        ],
+        "applied_modifier_ids": [
+          "civil-criminal-law-system-discussion:project:completion-capacity",
+          "university-establishment-discussion:project:faculty:law"
+        ],
+        "applied_capacity_field_ids": [
+          102,
+          107
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "6.65834002782498936950020967431556055397",
+      "cash_after": "2.65834002782498936950020967431556055397",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "장기 착수",
+          "project_id": "public-rights-remedies-private-advocates:project",
+          "paid": "4.00",
+          "duration": 4,
+          "due": 41
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "315.1154137198171184601856503926232669541",
+          "after": "315.7456445472567526971060216934085134880"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": 3.2211828140085714,
+        "distribution_kind": "nonopposed",
+        "ours": {
+          "base": 442.42820375885015,
+          "national_scores": {
+            "행정": 467.22793591395464,
+            "민심": 418.94480281532384
+          },
+          "expert": 6.0,
+          "political": 0.0,
+          "royal": 4.0,
+          "budget": 0.0,
+          "advantage": 3.574980674395775,
+          "development_log2": 0.051580674395774295,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "민심"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "민심": 360.0
+            },
+            "national_bonus": 8,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": null,
+        "requirement": 0.8472978603872037,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0,
+          "실패": 0.03837631160012667,
+          "성공": 0.39999999999999997,
+          "대성공": 0.4000000000000001,
+          "초성공": 0.1616236883998733
+        },
+        "draw": 2945158377128408,
+        "sides": 9007199254740992,
+        "z": 2.3860195254543513,
         "grade": "성공"
       }
     }
@@ -23215,6 +24491,63 @@
       ],
       "review_version": 1,
       "quarter": 37
+    },
+    {
+      "id": "capacity-review-ac29b33f5ea499667f744579",
+      "policy_id": "private-advocates-system",
+      "country": "조선",
+      "field_id": 102,
+      "player_text": "내무행정 공공정보·언론 주민협의 왕권보정으로 보정. 판정해줘",
+      "event_id": "public-rights-remedies-private-advocates",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "내무행정",
+          "action": "변호인의 자격·등록·위임·소송 대리·변론·비밀 유지·이해 충돌 금지·징계와 불복 절차를 정비하고, 관아의 등록 확인·서류 접수·참여 거절 및 이의 처리 절차를 연결한다. 필요한 증거만 재판기관이 비공개 심사하되 당사자 반박 기회를 보장한다. 보수는 사전 자유 약정과 부당 청구 구제 절차를 둔다.",
+          "decision": "apply",
+          "reason": "지방 관아의 등록 확인·변호인 참여·서류 접수와 거절 및 이의 처리의 집행 연결에 직접 기여한다. 법제·사법정책의 법적 자격·권한 설계와 구별한다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 37
+    },
+    {
+      "id": "capacity-review-2a9a35035cab8e99baa8b00f",
+      "policy_id": "private-advocates-system",
+      "country": "조선",
+      "field_id": 134,
+      "player_text": "내무행정 공공정보·언론 주민협의 왕권보정으로 보정. 판정해줘",
+      "event_id": "public-rights-remedies-private-advocates",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "공공정보·언론",
+          "action": "변호인의 자격·등록·위임·소송 대리·변론·비밀 유지·이해 충돌 금지·징계와 불복 절차를 정비하고, 관아의 등록 확인·서류 접수·참여 거절 및 이의 처리 절차를 연결한다. 필요한 증거만 재판기관이 비공개 심사하되 당사자 반박 기회를 보장한다. 보수는 사전 자유 약정과 부당 청구 구제 절차를 둔다.",
+          "decision": "exclude",
+          "reason": "현재 안에 별도 관보 공표·해설·정정이나 정보 전달 과업을 설계하지 않았다. 등록 절차만으로 언론 업무를 보충하지 않는다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 37
+    },
+    {
+      "id": "capacity-review-b220af1f4b03e86345645f5d",
+      "policy_id": "private-advocates-system",
+      "country": "조선",
+      "field_id": 118,
+      "player_text": "내무행정 공공정보·언론 주민협의 왕권보정으로 보정. 판정해줘",
+      "event_id": "public-rights-remedies-private-advocates",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "주민협의",
+          "action": "변호인의 자격·등록·위임·소송 대리·변론·비밀 유지·이해 충돌 금지·징계와 불복 절차를 정비하고, 관아의 등록 확인·서류 접수·참여 거절 및 이의 처리 절차를 연결한다. 필요한 증거만 재판기관이 비공개 심사하되 당사자 반박 기회를 보장한다. 보수는 사전 자유 약정과 부당 청구 구제 절차를 둔다.",
+          "decision": "exclude",
+          "reason": "현재 안에 주민의 의견 수렴·대표 참여·이견 조정 과업이 없다. 대신 협의를 주민협의로 확대하지 않는다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 37
     }
   ],
   "opportunity_counts": {
@@ -24116,6 +25449,14 @@
       "due": 40,
       "status": "pending",
       "source_event": "q37-slot-2-event"
+    },
+    {
+      "id": "public-rights-remedies-private-advocates:project",
+      "kind": "project",
+      "title": "민간 변호 체계를 수립한다",
+      "due": 41,
+      "status": "pending",
+      "source_event": "public-rights-remedies-private-advocates"
     }
   ],
   "active_commitments": [
@@ -25203,44 +26544,7 @@
       "quarter": 6
     }
   ],
-  "event_drafts": [
-    {
-      "id": "public-rights-remedies-discussion",
-      "slot_id": "q37-special-public-rights-remedies-discussion",
-      "title": "자유행동 · 백성들의 권리구제 개선 논의",
-      "type": "policy_competition",
-      "field_ids": [
-        113,
-        107,
-        102
-      ],
-      "reporter_id": "person-28-chief-justice-kang-hyewon-13",
-      "speech": "전하, 백성들이 억울함을 호소할 길을 더 잘 마련하라 하신 뜻을 받들어 논의를 올립니다. 현행 민형사법의 틀을 바탕으로, 글이나 비용·왕래의 부담 때문에 호소를 포기하지 않게 할 방법, 증거와 상대의 설명을 공정하게 들을 방법, 판단 뒤 실제 시정과 구제로 이어지게 할 방법을 함께 살피고자 합니다. 지금 특정 관원의 방해나 누구의 유죄를 전제하지는 않습니다. 전하께서 먼저 고치고 싶은 대목을 말씀하시면 법무·내무 담당자와 가능한 범위와 부담부터 따져 보겠습니다.",
-      "type_reason": "국왕이 권리구제 개선 방법의 논의를 요청했다. 구체 집행 저지 상대는 없으며 역할극에서 단일 정책안을 형성할 정책경쟁형 자유행동이다.",
-      "stakeholder_review": [
-        {
-          "actor": "권리구제 개선을 논의하는 국왕·재판·법무·내무 담당자",
-          "interest": "호소 접근성·공정한 심리·실효적 시정과 집행 책임",
-          "demand": "현행법과 실제 집행 여건 안에서 백성의 권리구제를 개선할 방법을 논의",
-          "action": "사용자 요청에 따라 논의를 개시하며 구체 제도·대표·비용·효과는 아직 확정하지 않는다."
-        }
-      ],
-      "choices": [],
-      "quarter": 37,
-      "free_action": true,
-      "free_action_version": 2,
-      "status": "awaiting_player_free_action",
-      "free_action_origin": {
-        "type": "policy_competition",
-        "opponent": null
-      },
-      "player_hold": {
-        "status": "pending",
-        "player_text": "자유행동은 잠시 보류.",
-        "quarter": 37
-      }
-    }
-  ],
+  "event_drafts": [],
   "project_types_version": 1,
   "public_facilities": {
     "facility:한성대공방": {
@@ -43535,6 +44839,24 @@
         },
         {
           "number": 3,
+          "difficulty": "다소어려움"
+        }
+      ]
+    },
+    {
+      "slot_id": "q37-special-public-rights-remedies-discussion",
+      "quarter": 37,
+      "field_id": 113,
+      "type": "policy_competition",
+      "concept": {
+        "actor": "법무·내무·재판 담당자",
+        "issue": "자유행동 · 백성들의 권리구제 개선 논의",
+        "obstruction": "국왕이 정한 민간 변호 체계를 제도화한다. 국선 지원과 보수 상한은 제외한다.",
+        "resolution": "변호인의 자격·등록·위임·소송 대리·변론·비밀 유지·이해 충돌 금지·징계와 불복 절차를 정비하고, 관아의 등록 확인·서류 접수·참여 거절 및 이의 처리 절차를 연결한다. 필요한 증거만 재판기관이 비공개 심사하되 당사자 반박 기회를 보장한다. 보수는 사전 자유 약정과 부당 청구 구제 절차를 둔다."
+      },
+      "difficulty_summary": [
+        {
+          "number": 1,
           "difficulty": "다소어려움"
         }
       ]
