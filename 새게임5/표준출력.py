@@ -15,6 +15,8 @@ spec_backup=importlib.util.spec_from_file_location('new5_backup',ROOT/'백업검
 BACKUP=importlib.util.module_from_spec(spec_backup);spec_backup.loader.exec_module(BACKUP)
 spec_category=importlib.util.spec_from_file_location('modifier_category',ROOT/'보정분류.py')
 generation_category=importlib.util.module_from_spec(spec_category);spec_category.loader.exec_module(generation_category)
+spec_agreed=importlib.util.spec_from_file_location('agreed_display',ROOT/'합의정치이전.py')
+AGREED=importlib.util.module_from_spec(spec_agreed);spec_agreed.loader.exec_module(AGREED)
 
 
 spec_relative=importlib.util.spec_from_file_location('relative_display',ROOT/'상대판정.py')
@@ -195,6 +197,8 @@ def effect_text(value, targets):
 
 
 def compact_effects(s,c):
+    if c.get('agreed_political_reward'):
+        return AGREED.disclosure(c)
     if c.get('cash_reward'):
         reward=c['cash_reward']
         return '현금 수입: 성공/대성공/초성공 '+('/'.join('+'+reward['amounts'][g] for g in ('성공','대성공','초성공')))+' · 실패계열 수입 없음. 기준 연간 징세액 '+reward['annual_tax_base'][:8]+' × 등급 1/4/7 × 비용 배율 '+reward['cost_multiplier']+' · 집행 비용 별도.'
@@ -274,7 +278,7 @@ def event_block(s,event):
         effect=compact_effects(s,c)
         if event.get('effect_selection_version'):
             review=c['effect_review']
-            if 'political_influence' in {review['primary'],*review.get('secondary',[])}:
+            if 'political_influence' in {review['primary'],*review.get('secondary',[])} and not event.get('agreed_political_transfer'):
                 effect+=' · 파벌 이전 성공2/대성공2×D2/초성공2×D3, 실패 역방향·기본 이전 대체'
         if c['disclosure'].get('attitude'):effect+=' · '+esc(c['disclosure']['attitude'])
         military=c.get('project_spec',{}).get('military_asset')

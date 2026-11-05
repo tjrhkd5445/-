@@ -795,12 +795,13 @@ def disclose_choice(s,c):
             direct=c['project_spec']['completion_effects_by_grade'][outcome]
             if c['project_spec'].get('project_type')=='construction' and outcome not in SUCCESS:direct=[]
         else:direct=c['effects_by_grade'][outcome]
+        agreed_description=dependency('합의정치이전').grade_description(c,outcome) if c.get('agreed_political_reward') else None
         if c['execution_by_grade'][outcome]=='none':cost=Decimal(0);duration=0
         if c.get('cooperation_frozen'):
             title=c['cooperation_frozen']['record']['name']
             relation_text=('완료 성공 이상이면 협력 성립: ' if outcome in SUCCESS else '완료 실패 시 협력 미성립: ')+title if c['mode']=='project' else '실제 집행안 기준 협력 성립: '+title
         else:relation_text=None
-        rows.append({'grade':outcome,'growth':growth,'direct':[direct_description(s,e) for e in direct]+([relation_text] if relation_text else [])+(['통보 집행 저지' if c['withdrawal_reward_profile']['grades'][outcome]['relation_result']=='prevent_notice' else '사전 공개한 통보대로 실행'] if c.get('withdrawal_reward_profile') else []),
+        rows.append({'grade':outcome,'growth':growth,'direct':[direct_description(s,e) for e in direct]+([agreed_description] if agreed_description else [])+([relation_text] if relation_text else [])+(['통보 집행 저지' if c['withdrawal_reward_profile']['grades'][outcome]['relation_result']=='prevent_notice' else '사전 공개한 통보대로 실행'] if c.get('withdrawal_reward_profile') else []),
                      'start_direct':[direct_description(s,e) for e in c['effects_by_grade'][outcome]]+(['협력 약속만 등록·완료 전 미성립'] if c.get('cooperation_frozen') else []) if c['mode']=='project' else [],
                      'execution':c['execution_by_grade'][outcome], 'cash':cost,'duration':duration})
     return {'participant_count':n,'rows':rows,'burden_reason':c['burden_reason']+' · 경제단계 비용/성공보상 ×'+str(economy_multiplier(c))+' · 판정추가예산 +1당 현금 '+str(economy_multiplier(c)),
@@ -927,6 +928,7 @@ def publish_event(state,event):
     event=copy.deepcopy(event)
     dependency('인물분야').validate_event(state,event,slot or {})
     dependency('정치사건').validate_alignment(state,event,SimpleNamespace(**globals()))
+    dependency('합의정치이전').validate(state,event,SimpleNamespace(**globals()))
     dependency('외교사건').validate_publication(state,event)
     if dependency('외교사건').registry(state)['enabled'] or dependency('인물분야').active(state):
         bases=[c['basis'] for c in event['choices']]+([event['opponent']['basis']] if event.get('opponent') else [])
@@ -1393,6 +1395,7 @@ def resolve_event(state,event_id,choice_number,*,extra_budget=0,royal=False):
                 changes.append({'label':'파벌 이전','from':donor,'to':receiver,'amount':amount,'faction_before':faction_before,'faction_after':{donor:s['factions'][donor],receiver:s['factions'][receiver]}})
         if event['type']=='actual_opposition':
             actual_faction_transfer(s,event,original,outcome,changes)
+        dependency('합의정치이전').apply(s,event,original,outcome,changes,SimpleNamespace(**globals()))
         if event['type']=='actual_opposition' and event['opponent'].get('country'):
             c=event['opponent']['country'];action_kind=original['foreign_action']
             delta=dependency('효과선정').foreign_attitude_delta(action_kind,outcome,original.get('foreign_attitude_version',1))
