@@ -21,6 +21,47 @@ class WorkflowRunner(unittest.TestCase):
     def request(self, state, steps, ident='test-operation'):
         return {'id': ident, 'expected_revision': state['revision'], 'steps': steps}
 
+    def test_fixed_opponent_reference_and_difficulty_assembly(self):
+        state={'schedule':[{'id':'slot','situation_hash':'fixed',
+            'situation':{'stakeholders':[{'actor':'주민 대표','action':'응답 거절'}]}}]}
+        body={'slot_id':'slot','opponent':{'actor_ref':'주민 대표',
+            'requirement':{'difficulty':'보통','reason':'지역 협의 필요'},
+            'difficulty_review':{'requirement':'보통'}}}
+        before=copy.deepcopy(body)
+        result=w.assembled(state,'prepare-free-action',body)
+        self.assertEqual(result['opponent']['name'],'주민 대표')
+        self.assertEqual(result['opponent']['action'],'응답 거절')
+        self.assertEqual(result['opponent']['difficulty_review']['requirement'],body['opponent']['requirement'])
+        self.assertEqual(result['opponent']['difficulty_review']['action_text'],'응답 거절')
+        self.assertEqual(body,before)
+        conflicting=copy.deepcopy(body)
+        conflicting['opponent']['name']='다른 사람'
+        with self.assertRaisesRegex(ValueError,'상대 지정과 이름 불일치'):
+            w.assembled(state,'prepare-free-action',conflicting)
+
+    def test_publication_preflight_collects_errors_without_hiding_changed_action(self):
+        state={'schedule':[{'id':'slot','drawn_type':'actual_opposition',
+            'situation':{'stakeholders':[{'actor':'주민 대표','action':'응답 거절'}]}}]}
+        body={'slot_id':'slot','opponent':{'name':'주민 대표','action':'잘못 바꾼 행동',
+            'requirement':{'difficulty':'없는 단계','reason':'협의'}}}
+        result=w.assembled(state,'prepare-free-action',body)
+        guide=w.engine.dependency('실행안내')
+        errors=guide.publication_issues(state,result,'input',w.engine)
+        paths={row['path'] for row in errors}
+        self.assertTrue({'input.type_reason','input.opponent.action',
+            'input.opponent.failure_effect','input.opponent.requirement'} <= paths)
+        self.assertEqual(result['opponent']['action'],'잘못 바꾼 행동')
+
+    def test_empty_preflight_does_not_require_a_step(self):
+        state={'revision':1,'schedule':[]}
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'state.json'
+            path.write_text(json.dumps(state))
+            with patch.object(w.engine,'read_state',return_value=state):
+                result=w.execute(path,'preflight',{'expected_revision':1,'steps':[]})
+            self.assertTrue(result['valid'])
+            self.assertFalse(result['state_changed'])
+
     def test_phase_transport_keeps_relevant_plan_and_shares_draft_guidance(self):
         packet = {'plan': {'revision': 9, 'cash': 10, 'schedule': [
             {'id': 'one', 'field_ids': [102], 'opportunity_review': {'large': 'review'},
@@ -270,7 +311,7 @@ class WorkflowRunner(unittest.TestCase):
             situation = dict(problem='전하, 공동 작업의 인계 책임을 정해 주시옵소서.', context_basis='독립 시험',
                 fact_status='가상 상황', stakes='인계 지연', stakeholders=[dict(actor='작업 담당자',
                 interest='원활한 작업', demand='인계 책임 명확화', action='협의 요청')])
-            design = dict(slot_id='compact', difficulty='보통', type_reason='실제 저지 상대 없는 정책 비교', choices=[])
+            design = dict(slot_id='compact', type_reason='실제 저지 상대 없는 정책 비교', choices=[])
             for i in (1, 2, 3):
                 action = f'방법 {i}로 공동 작업의 담당자와 인계 순서를 맞춘다.'
                 design['choices'].append(dict(number=i, response=dict(action=action, burden='기존 업무 시간 조정',

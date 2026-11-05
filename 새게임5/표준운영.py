@@ -1006,7 +1006,8 @@ def publish_event(state,event):
             if opponent.get('country') and event.get('free_action_version')!=2:
                 require({c['foreign_action'] for c in choices}=={'강경','협상','회피'},'외교대항은 강경/협상/회피 각1개')
         dependency('상대판정').publication(s,record,slot,SimpleNamespace(**globals()))
-        require(record['difficulty'] in POLICY['judgment']['difficulty'],'난이도 누락')
+        if not dependency('상대판정').is_integrated(record):
+            require(record.get('difficulty') in POLICY['judgment']['difficulty'],'난이도 누락')
         record['disclosure_hash']=digest({k:v for k,v in record.items() if k not in ('status','disclosure_hash')})
         dependency('외교사건').on_publish(s,record)
         s['events'][record['id']]=record
