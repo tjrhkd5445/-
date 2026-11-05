@@ -36,6 +36,7 @@ def validate(s,c,engine):
     require(not c['growth_targets'] and not c.get('project_spec',{}).get('military_asset'),'군사 효과·구형 자산 중복 금지')
     require(not any(rows for table in (c['effects_by_grade'],c.get('project_spec',{}).get('completion_effects_by_grade',{})) for rows in table.values()),'훈련에 별도 직접효과 중복 금지')
     cost,duration,target=terms(s,a)
+    cost*=D(str(c.get('economy_multiplier','1')))  # 공개 때 고정한 경제배율을 검수에도 동일 적용
     require(D(str(c['cash_cost']))==cost,'육군 확정 인원 비례 비용 불일치')
     require(engine.participants(c)==1,'인원 비용·기간 거점 배수 금지')
     if a['operation']=='train':

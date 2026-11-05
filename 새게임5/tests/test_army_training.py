@@ -44,6 +44,20 @@ class ArmyTrainingTests(unittest.TestCase):
         self.assertEqual(self.p['due'],3)
         self.assertEqual(self.s['army']['cohorts'][ident]['grade'],'징집병')
 
+    def test_priced_recruit_uses_frozen_economy_multiplier(self):
+        s=copy.deepcopy(self.s);c=copy.deepcopy(self.c)
+        c.update(mode='immediate',cash_cost='0.0025',economy_multiplier='1.25',
+                 army_action={'operation':'recruit','quantity':100,'origin_node_id':next(iter(s['countries']['조선']['nodes']))},
+                 execution_by_grade={g:'choice' for g in self.e.GRADES})
+        c.pop('project_spec')
+        before=s['army']['personnel']
+        self.m.recruit(s,c,'priced-recruit','성공',[],self.ns)
+        self.assertEqual(s['army']['personnel'],before+100)
+        self.assertEqual(c['cash_cost'],'0.0025')
+        wrong=copy.deepcopy(c);wrong['cash_cost']='0.002'
+        with self.assertRaisesRegex(ValueError,'비용 불일치'):
+            self.m.validate(s,wrong,self.ns)
+
     def test_recruit_all_grades_and_population_reservations(self):
         for grade in self.e.GRADES:
             s=copy.deepcopy(self.s);c=copy.deepcopy(self.c)

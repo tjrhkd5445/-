@@ -1,0 +1,625 @@
+{
+  "capacity_revalidations": [
+    {
+      "event_id": "q38-reserve-first-division-recruitment",
+      "player_text": "우선 판정부터 해줘. 국방정책 교육·인력양성 노동·고용역량",
+      "previous": {
+        "baseline_bonus": {
+          "applied_capacity_field_ids": [
+            120
+          ],
+          "applied_modifier_ids": [
+            "q26-russia-army-doctrine:component",
+            "q26-russia-army-doctrine:project:completion-capacity"
+          ],
+          "automatic_modifier_ids": [
+            "q26-russia-army-doctrine:component",
+            "q26-russia-army-doctrine:project:completion-capacity"
+          ],
+          "excluded": [],
+          "parts": {
+            "육군작전 역량": 2,
+            "조선 육군": 3,
+            "조선 행정": 5,
+            "풍양조씨파": 1
+          },
+          "source_field_id": 120,
+          "total": 11
+        },
+        "bonuses": {
+          "1": {
+            "applied_capacity_field_ids": [
+              120
+            ],
+            "applied_modifier_ids": [
+              "q26-russia-army-doctrine:component",
+              "q26-russia-army-doctrine:project:completion-capacity"
+            ],
+            "automatic_modifier_ids": [
+              "q26-russia-army-doctrine:component",
+              "q26-russia-army-doctrine:project:completion-capacity"
+            ],
+            "excluded": [],
+            "parts": {
+              "육군작전 역량": 2,
+              "조선 육군": 3,
+              "조선 행정": 5,
+              "풍양조씨파": 1
+            },
+            "source_field_id": 120,
+            "total": 11
+          }
+        },
+        "choices": [
+          {
+            "army_action": {
+              "operation": "recruit",
+              "origin_node_id": "joseon-node-02",
+              "quantity": 10000
+            },
+            "base_cash_cost": "0.20",
+            "basis": {
+              "country": "조선",
+              "fields": [
+                "행정",
+                "육군"
+              ],
+              "policy_id": "reserve-formation-first-division-recruit"
+            },
+            "burden_reason": "현행 육군 모집 단가 적용·훈련과 장비 구입비를 중복 포함하지 않음",
+            "cash_cost": "0.2500",
+            "component_spec": {
+              "failure_name": "예비사단 모집 집행 혼선",
+              "field_id": 120,
+              "success_name": "예비사단 모집 집행 숙련"
+            },
+            "disclosure": {
+              "burden_reason": "현행 육군 모집 단가 적용·훈련과 장비 구입비를 중복 포함하지 않음 · 경제단계 비용/성공보상 ×1.25 · 판정추가예산 +1당 현금 1.25",
+              "participant_count": 1,
+              "rows": [
+                {
+                  "cash": "0.2500",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.2500",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.2500",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "실패",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.2500",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "성공",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.2500",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "대성공",
+                  "growth": [],
+                  "start_direct": []
+                },
+                {
+                  "cash": "0.2500",
+                  "direct": [],
+                  "duration": 0,
+                  "execution": "choice",
+                  "grade": "초성공",
+                  "growth": [],
+                  "start_direct": []
+                }
+              ],
+              "targets": []
+            },
+            "economy_multiplier": "1.25",
+            "effect_review": {
+              "direct_result": "예비사단 창설용 징집병 인원 확보",
+              "nonduplication": "병력만 지급·별도 성장·태도·현금 성과 없음",
+              "primary": "military_asset",
+              "reason": "육군훈련규칙의 모집·이후 예비군 승급 순서 적용",
+              "version": 1
+            },
+            "effect_selection_version": 1,
+            "effects_by_grade": {
+              "대성공": [],
+              "대실패": [],
+              "성공": [],
+              "실패": [],
+              "초성공": [],
+              "초실패": []
+            },
+            "execution_by_grade": {
+              "대성공": "choice",
+              "대실패": "choice",
+              "성공": "choice",
+              "실패": "choice",
+              "초성공": "choice",
+              "초실패": "choice"
+            },
+            "expected_effect": "성공 시 징집병 1만 명 확보. 대성공·초성공은 2만 명 확보. 모집 실패계열은 기본 인원이 1/2/3분기 지연 후 인수된다. 예비군 전환 훈련과 수입 무기·탄약 조달은 별도다.",
+            "extra_burden": "1",
+            "growth_targets": [],
+            "mode": "immediate",
+            "number": 1,
+            "policy_id": "reserve-formation-first-division-recruit",
+            "proposer_id": "person-17-army-chief-20",
+            "relative_forecast": {
+              "advantage": -0.509480890907084,
+              "distribution_kind": "nonopposed",
+              "opponent": null,
+              "ours": {
+                "advantage": -0.5975157827989196,
+                "base": 312.91262650531314,
+                "budget": 0.0,
+                "development_log2": 0.033084217201080346,
+                "expert": 2.0,
+                "initial_anchor": {
+                  "country": "조선",
+                  "fields": [
+                    "행정",
+                    "육군"
+                  ],
+                  "initial_national_scores": {
+                    "육군": 180.0,
+                    "행정": 390.0
+                  },
+                  "initial_scores": {
+                    "육군": 180.0,
+                    "행정": 390.0
+                  },
+                  "log2_relative": 0.0,
+                  "national_bonus": 6,
+                  "node_id": null,
+                  "quarter": 0
+                },
+                "national_scores": {
+                  "육군": 209.56433530653777,
+                  "행정": 467.22793591395464
+                },
+                "political": 1.0,
+                "royal": 0.0
+              },
+              "probabilities": {
+                "대성공": 0,
+                "대실패": 0.3246847752970686,
+                "성공": 0.37531522470293144,
+                "실패": 0.3,
+                "초성공": 0,
+                "초실패": 0
+              },
+              "requirement": 0.4054651081081644,
+              "version": "integrated-v2"
+            },
+            "relative_power": {
+              "advantage": -0.5975157827989196,
+              "base": 312.91262650531314,
+              "budget": 0.0,
+              "development_log2": 0.033084217201080346,
+              "expert": 2.0,
+              "initial_anchor": {
+                "country": "조선",
+                "fields": [
+                  "행정",
+                  "육군"
+                ],
+                "initial_national_scores": {
+                  "육군": 180.0,
+                  "행정": 390.0
+                },
+                "initial_scores": {
+                  "육군": 180.0,
+                  "행정": 390.0
+                },
+                "log2_relative": 0.0,
+                "national_bonus": 6,
+                "node_id": null,
+                "quarter": 0
+              },
+              "national_scores": {
+                "육군": 209.56433530653777,
+                "행정": 467.22793591395464
+              },
+              "political": 1.0,
+              "royal": 0.0
+            },
+            "requirement": {
+              "difficulty": "보통",
+              "reason": "마련된 법·조직을 활용해 신규 복무자의 모집과 신원·인계를 집행하는 통상적 준비 부담이다."
+            },
+            "requirement_value": 0.4054651081081644,
+            "response": {
+              "action": "경기도 출신 신규 복무자를 확인·모집해 제1예비사단 창설용 징집병 인원대를 확보한다.",
+              "burden": "모집비를 지급한다. 기존 상비군을 빼내지 않고, 모집만으로 예비군 숙련을 부여하지 않는다.",
+              "observable_result": "실제로 인수한 징집병 인원과 후속 예비군 훈련 대상이 확정된다."
+            },
+            "reward_kind": "유료즉시",
+            "speech": "전하, 경기도의 복무 여력 안에서 제1예비사단에 편성할 인원부터 모집하겠습니다. 현행 법에 따른 복무와 생업 보호를 알리고 신원을 확인하여 인원대를 갖추겠습니다. 모집한 이들은 징집병으로 관리하고, 두 분기의 훈련을 마쳐야 예비군으로 전환하겠습니다.",
+            "task_reward": {
+              "difficulty": "보통",
+              "multiplier": "1",
+              "version": 3
+            },
+            "title": "제1예비사단 창설을 위해 징집병 1만 명을 모집한다",
+            "total_terms_version": 1,
+            "workload_reference": {
+              "base": "305.8184946266680057902731795442542232372",
+              "duration_rounding": "half_up",
+              "fields": {
+                "육군": {
+                  "growth_multiplier": "5.22727272727272727272727272727272727273",
+                  "initial": "180",
+                  "trend_field": "육군",
+                  "value": "210.6243826398740485333505059353002503490"
+                },
+                "행정": {
+                  "growth_multiplier": "3.919246031746031746031746031746031746032",
+                  "initial": "390",
+                  "trend_field": "행정",
+                  "value": "444.0366802908592966944391701694058533521"
+                }
+              },
+              "node_id": null,
+              "quarter": 38,
+              "version": "era-workload-v1"
+            }
+          }
+        ],
+        "completion_bonuses": {},
+        "dialogue_validation_version": 1,
+        "difficulty": "보통",
+        "disclosure_hash": "02d4412f640f92748b92254d729f61e9a616e3c8471feb4f0f79a48e8770b52e",
+        "effect_selection_version": 1,
+        "field_ids": [
+          120,
+          108,
+          137
+        ],
+        "free_action": true,
+        "free_action_origin": {
+          "opponent": null,
+          "type": "policy_competition"
+        },
+        "free_action_version": 2,
+        "id": "q38-reserve-first-division-recruitment",
+        "numbered_policy": {
+          "defeat": "1번 자동 집행·실패등급 효과·상대안 비용 음수 허용",
+          "nonopposed_dc": {
+            "극한": 21,
+            "다소어려움": 18,
+            "매우쉬움": 13,
+            "매우어려움": 20,
+            "보통": 17,
+            "쉬움": 15,
+            "어려움": 19
+          },
+          "opponent": "1번 국정·파벌·기본 출처 역량, 사용자 추가 보정 제외",
+          "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지",
+          "selection": "1번 비대항, 2·3번은 1번과 대항",
+          "version": 1
+        },
+        "quarter": 38,
+        "relative_baseline_power": {
+          "advantage": -0.5975157827989196,
+          "base": 312.91262650531314,
+          "budget": 0.0,
+          "development_log2": 0.033084217201080346,
+          "expert": 2.0,
+          "initial_anchor": {
+            "country": "조선",
+            "fields": [
+              "행정",
+              "육군"
+            ],
+            "initial_national_scores": {
+              "육군": 180.0,
+              "행정": 390.0
+            },
+            "initial_scores": {
+              "육군": 180.0,
+              "행정": 390.0
+            },
+            "log2_relative": 0.0,
+            "national_bonus": 6,
+            "node_id": null,
+            "quarter": 0
+          },
+          "national_scores": {
+            "육군": 209.56433530653777,
+            "행정": 467.22793591395464
+          },
+          "political": 1.0,
+          "royal": 0.0
+        },
+        "relative_node_id": null,
+        "relative_rule": {
+          "anchor_quarter": 0,
+          "calibration": {
+            "held_out": false,
+            "historical_cases": 63,
+            "success_mae_pp": 2.77581,
+            "success_max_error_pp": 5.20336
+          },
+          "coefficients": {
+            "agreed_start_royal": 0.2,
+            "budget": 0.553,
+            "completion_expert": 0.2,
+            "expert": 0.4406,
+            "initial_national": 0.5638,
+            "nonopposed_intercept": 0.4935,
+            "opposed_contrast": 0.6958,
+            "opposed_difficulty": 0.7268,
+            "opposed_tie": 0.20067069546215124,
+            "relative_development": 1.0,
+            "roleplay": 0.5077,
+            "royal": 0.4345,
+            "support": 0.474
+          },
+          "completion_conditions": false,
+          "difficulty": {
+            "극한": {
+              "completion": 2.1972245773362196,
+              "nonopposed": 2.9444389791664403,
+              "opposed": 1.4,
+              "reward": "1.75"
+            },
+            "다소어려움": {
+              "completion": 0.4054651081081644,
+              "nonopposed": 0.8472978603872037,
+              "opposed": 0.35,
+              "reward": "1.15"
+            },
+            "매우쉬움": {
+              "completion": -0.8472978603872037,
+              "nonopposed": -1.3862943611198906,
+              "opposed": -0.7,
+              "reward": "0.60"
+            },
+            "매우어려움": {
+              "completion": 1.3862943611198906,
+              "nonopposed": 2.1972245773362196,
+              "opposed": 1.05,
+              "reward": "1.50"
+            },
+            "보통": {
+              "completion": 0,
+              "nonopposed": 0.4054651081081644,
+              "opposed": 0,
+              "reward": "1.00"
+            },
+            "쉬움": {
+              "completion": -0.4054651081081644,
+              "nonopposed": -0.4054651081081644,
+              "opposed": -0.35,
+              "reward": "0.80"
+            },
+            "어려움": {
+              "completion": 0.8472978603872037,
+              "nonopposed": 1.3862943611198906,
+              "opposed": 0.7,
+              "reward": "1.30"
+            }
+          },
+          "draw_sides": 9007199254740992,
+          "national_floor": 1,
+          "national_reference": 7,
+          "scope": "설치 이후 신규 공개 사건만 적용·기공개 사건과 진행사업의 저장 규칙 보존",
+          "support_knee": 5,
+          "support_reference": 3,
+          "version": "integrated-v2"
+        },
+        "reporter_id": "person-17-army-chief-20",
+        "reserve_formation_plan": {
+          "automatic_spending": false,
+          "baseline_division_size": 10000,
+          "baseline_total_per_division": "0.75",
+          "future_training": {
+            "additional_equipment": "수입 무기·탄약 조달을 포함하지 않는다.",
+            "base_cash_per_10000": "0.50",
+            "duration": 2,
+            "requires": "모집 인원 확정 후 별도 훈련안 공개·착수"
+          },
+          "scope": "제1·제2·제3예비사단 순차 창설 중 첫 모집",
+          "source_followup": "reserve-divisions-after-foundations",
+          "stage": "recruitment_only"
+        },
+        "result_speech": {
+          "대성공": "전하, 제1예비사단 창설을 위한 징집병 인원을 확보하였습니다. 예비군 훈련은 별도로 착수하겠습니다.",
+          "대실패": "전하, 모집 인계가 지연되었습니다. 정해진 보완 기간 뒤 기본 인원을 인수하겠습니다.",
+          "성공": "전하, 제1예비사단 창설을 위한 징집병 인원을 확보하였습니다. 예비군 훈련은 별도로 착수하겠습니다.",
+          "실패": "전하, 모집 인계가 지연되었습니다. 정해진 보완 기간 뒤 기본 인원을 인수하겠습니다.",
+          "초성공": "전하, 제1예비사단 창설을 위한 징집병 인원을 확보하였습니다. 예비군 훈련은 별도로 착수하겠습니다.",
+          "초실패": "전하, 모집 인계가 지연되었습니다. 정해진 보완 기간 뒤 기본 인원을 인수하겠습니다."
+        },
+        "royal_outcome_rule": {
+          "failure_by_grade": {
+            "대실패": "-0.4",
+            "실패": "-0.2",
+            "초실패": "-0.6"
+          },
+          "growth": "기본 성장0·활성 성장 보정 종료·미정산 누적분 중단·현재 점수 유지",
+          "legacy": "기공개 사건은 저장 판정 기준과 기존 왕권 증감률 보존",
+          "mode": "percent",
+          "scope": "직접 선택 최초 판정·장기 착수 포함·비대항 실패 포함·완료/자동처리 제외",
+          "score_use": "요청형 왕권보정 전용·신규 국정 입력/성장 보상 금지",
+          "success_by_grade": {
+            "대성공": "0.4",
+            "성공": "0.2",
+            "초성공": "0.6"
+          },
+          "version": 3
+        },
+        "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
+        "situation": {
+          "context_basis": "현재 제도 보정과 육군 편제 및 reserve-divisions-after-foundations 후속안",
+          "fact_status": "현재 상비군 6만명은 유지한다. 조병창 완공을 특정 수량의 무기·탄약 재고 확보로 간주하지 않는다.",
+          "problem": "예비군법·교관 양성체계·표준교리·조병창이 마련되었으나 예비사단 창설을 위한 신규 인원은 아직 모집하지 않았다.",
+          "stakeholders": [
+            {
+              "action": "제1예비사단용 인원을 우선 모집하는 계획을 올린다. 실제 저지 상대는 없다.",
+              "actor": "육군국장과 예비군 편성 담당자",
+              "demand": "법·교관·교리를 활용해 첫 모집과 후속 훈련을 구분하여 집행",
+              "interest": "기존 상비군을 유지하면서 예비군을 순차 창설"
+            }
+          ],
+          "stakes": "제1예비사단 창설을 위한 인원 확보와 이후 2분기 훈련의 순서를 분명히 한다."
+        },
+        "situation_hash": "88714c243f560f3af6ed54a39b576c9400e82d8292e21b525f2f1c21ce9b31f0",
+        "slot_id": "q38-special-reserve-formation-first-division",
+        "speech": "전하, 예비군법과 교리·교관의 바탕은 마련되었사옵니다. 제1사단에 편성할 인원을 먼저 모으고, 그 인원이 갖추어지면 예비군 훈련으로 이어갈 것을 청합니다. 나머지 두 사단도 같은 순서로 준비하겠습니다.",
+        "stakeholder_review": [
+          {
+            "action": "제1예비사단용 인원을 우선 모집하는 계획을 올린다. 실제 저지 상대는 없다.",
+            "actor": "육군국장과 예비군 편성 담당자",
+            "demand": "법·교관·교리를 활용해 첫 모집과 후속 훈련을 구분하여 집행",
+            "interest": "기존 상비군을 유지하면서 예비군을 순차 창설"
+          }
+        ],
+        "status": "published",
+        "title": "예비군 순차 창설 · 제1예비사단 모집",
+        "type": "policy_competition",
+        "type_reason": "국왕이 요청한 예비사단 순차 창설안의 첫 모집 단계다. 기존 법과 조직 안의 신규 인원 확보이며 실제 저지 상대는 없다.",
+        "type_validation_version": 2,
+        "workload_rule": {
+          "activation_quarter": 17,
+          "after_1936": "deferred-block-new-publication",
+          "air_force": "deferred-until-flight-technology-and-explicit-baseline",
+          "baseline_year": 1836,
+          "comparison_countries": {
+            "교육": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "교통·통신": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "기술": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "농림수산": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "민심": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "보건": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "산업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "상업": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "외교": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "육군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "재정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ],
+            "해군": [
+              "일본",
+              "청나라",
+              "프랑스",
+              "영국"
+            ],
+            "행정": [
+              "일본",
+              "프랑스",
+              "영국",
+              "청나라"
+            ]
+          },
+          "comparison_year": 1936,
+          "duration_rounding": "half_up",
+          "median_growth_multipliers": {
+            "교육": "5.539545454545454545454545454545454545455",
+            "교통·통신": "4.218149825540125771072653289743359027424",
+            "기술": "4.634979480164158686730506155950752393981",
+            "농림수산": "2.559202637889688249400479616306954436450",
+            "민심": "4.278301886792452830188679245283018867924",
+            "보건": "7.09883720930232558139534883720930232558",
+            "산업": "5.962459016393442622950819672131147540985",
+            "상업": "3.813293650793650793650793650793650793651",
+            "외교": "5.657142857142857142857142857142857142855",
+            "육군": "5.22727272727272727272727272727272727273",
+            "재정": "3.770696548435608700436489014415141400432",
+            "해군": "5.535714285714285714285714285714285714285",
+            "행정": "3.919246031746031746031746031746031746032"
+          },
+          "minimum_duration": 1,
+          "quarter_count": 400,
+          "reference_sources": [
+            "1836거점추정.json",
+            "1836외교군종추정.json",
+            "1836왕권외교추정.json",
+            "외국성장률.json",
+            "외국중앙성장률.json"
+          ],
+          "royal_trend_field": "행정",
+          "task_normalizer": 30,
+          "version": "era-workload-v1"
+        }
+      },
+      "quarter": 38,
+      "scope_review": "募集안 자체 행동에 대한 역량 검토. 비용·기간·미선택·상대 스냅샷은 유지."
+    }
+  ]
+}

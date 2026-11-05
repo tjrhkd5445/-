@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 1241,
+  "revision": 1244,
   "quarter_index": 38,
   "phase": "open",
   "seed": "1feae00d16976b4e83720a8d244a7467a5680502d6e9c3382f91bcdae1cc3fc4",
@@ -166,7 +166,7 @@
         "해군": "132.21861298559526078937500000",
         "외교": "240.4737238333800996288722680664062500000",
         "공군": "0",
-        "왕권": "316.3746098711948881484786568886217832468"
+        "왕권": "317.6401083106796677010725715161762703798"
       }
     },
     "일본": {
@@ -1896,11 +1896,11 @@
       "growth_start_quarter": 30
     }
   },
-  "cash": "-2.34165997217501063049979032568443944603",
+  "cash": "-2.59165997217501063049979032568443944603",
   "reserve": null,
   "army": {
-    "personnel": 60000,
-    "division_equivalents": 6,
+    "personnel": 80000,
+    "division_equivalents": "8",
     "training_version": 1,
     "cohorts": {
       "legacy": {
@@ -1909,6 +1909,14 @@
         "grade": "상비군",
         "quantity": 60000,
         "origin_node_id": null,
+        "deployed": false
+      },
+      "q38-reserve-first-division-recruitment:recruit:cohort": {
+        "id": "q38-reserve-first-division-recruitment:recruit:cohort",
+        "name": "제1예비사단 창설을 위해 징집병 1만 명을 모집한다",
+        "grade": "징집병",
+        "quantity": 20000,
+        "origin_node_id": "joseon-node-02",
         "deployed": false
       }
     },
@@ -14667,7 +14675,27 @@
               "행정",
               "육군"
             ],
-            "policy_id": "reserve-formation-first-division-recruit"
+            "policy_id": "reserve-formation-first-division-recruit",
+            "capacity_reviews": [
+              {
+                "field_id": 108,
+                "request_id": "capacity-review-4326d75845952711c119d485",
+                "applies": true,
+                "reason": "공개안의 현행 예비군법에 따른 복무 대상·모집 절차와 신원 확인에 국방제도를 적용한다. 기본 육군작전의 모집 인원대 편성·인계와 구별되는 복무 제도의 적용이다."
+              },
+              {
+                "field_id": 106,
+                "request_id": "capacity-review-31d83c416eaec61bff567292",
+                "applies": false,
+                "reason": "공개안은 인원 모집까지이며 예비군 전환 훈련은 후속 단계다. 이번에 실행하지 않는 교육·교관 지도를 앞당겨 보정하지 않는다."
+              },
+              {
+                "field_id": 130,
+                "request_id": "capacity-review-77866cfbcb0b0f2b866ea142",
+                "applies": false,
+                "reason": "공개안은 기존 생업 보호제도를 알리는 모집 절차이며 고용주와의 근무 일정·휴업·임금·복귀 조건 조정은 없다. 요청에 없는 고용 조정 행동을 보충하지 않는다."
+              }
+            ]
           },
           "army_action": {
             "operation": "recruit",
@@ -14805,11 +14833,11 @@
               "행정": 467.22793591395464,
               "육군": 209.56433530653777
             },
-            "expert": 2.0,
+            "expert": 3.0,
             "political": 1.0,
             "royal": 0.0,
             "budget": 0.0,
-            "advantage": -0.5975157827989196,
+            "advantage": -0.1569157827989195,
             "development_log2": 0.033084217201080346,
             "initial_anchor": {
               "quarter": 0,
@@ -14833,7 +14861,7 @@
           },
           "relative_forecast": {
             "version": "integrated-v2",
-            "advantage": -0.509480890907084,
+            "advantage": -0.06888089090708388,
             "distribution_kind": "nonopposed",
             "ours": {
               "base": 312.91262650531314,
@@ -14841,11 +14869,11 @@
                 "행정": 467.22793591395464,
                 "육군": 209.56433530653777
               },
-              "expert": 2.0,
+              "expert": 3.0,
               "political": 1.0,
               "royal": 0.0,
               "budget": 0.0,
-              "advantage": -0.5975157827989196,
+              "advantage": -0.1569157827989195,
               "development_log2": 0.033084217201080346,
               "initial_anchor": {
                 "quarter": 0,
@@ -14871,10 +14899,10 @@
             "requirement": 0.4054651081081644,
             "probabilities": {
               "초실패": 0,
-              "대실패": 0.3246847752970686,
+              "대실패": 0.21721341739934613,
               "실패": 0.3,
-              "성공": 0.37531522470293144,
-              "대성공": 0,
+              "성공": 0.4,
+              "대성공": 0.08278658260065386,
               "초성공": 0
             }
           }
@@ -14928,7 +14956,7 @@
         "scope": "신규 일반 정책·자유행동 사건; 명시 외부 상대 실제대항과 합의 장기착수 유지"
       },
       "quarter": 38,
-      "status": "published",
+      "status": "resolved",
       "type_validation_version": 2,
       "dialogue_validation_version": 1,
       "rules_hash": "a9f58feb70ec921a6db664afb9cabfb775f94118e0b9de88cad7513f19ba80b8",
@@ -14938,10 +14966,14 @@
             "조선 행정": 5,
             "조선 육군": 3,
             "풍양조씨파": 1,
-            "육군작전 역량": 2
+            "육군작전 역량": 2,
+            "국방정책 역량": 1
           },
-          "excluded": [],
-          "total": 11,
+          "excluded": [
+            "교육·인력양성 역량: 공개안은 인원 모집까지이며 예비군 전환 훈련은 후속 단계다. 이번에 실행하지 않는 교육·교관 지도를 앞당겨 보정하지 않는다.",
+            "노동·고용 역량: 공개안은 기존 생업 보호제도를 알리는 모집 절차이며 고용주와의 근무 일정·휴업·임금·복귀 조건 조정은 없다. 요청에 없는 고용 조정 행동을 보충하지 않는다."
+          ],
+          "total": 12,
           "source_field_id": 120,
           "automatic_modifier_ids": [
             "q26-russia-army-doctrine:component",
@@ -14952,6 +14984,7 @@
             "q26-russia-army-doctrine:project:completion-capacity"
           ],
           "applied_capacity_field_ids": [
+            108,
             120
           ]
         }
@@ -15203,7 +15236,7 @@
           "log2_relative": 0.0
         }
       },
-      "disclosure_hash": "02d4412f640f92748b92254d729f61e9a616e3c8471feb4f0f79a48e8770b52e"
+      "disclosure_hash": "b8d82c3c11b17e61aae8844ffbca45e7af2c348746e409848345c976df3eae49"
     }
   },
   "schedule": [
@@ -18265,6 +18298,12 @@
       "quarter": 38,
       "stage": "start",
       "targets": []
+    },
+    {
+      "event_id": "q38-reserve-first-division-recruitment",
+      "quarter": 38,
+      "stage": "immediate",
+      "targets": []
     }
   ],
   "draws": {
@@ -18515,6 +18554,10 @@
     "efficient-state-coordination-discussion:relative": {
       "sides": 9007199254740992,
       "value": 4884107178838577
+    },
+    "q38-reserve-first-division-recruitment:relative": {
+      "sides": 9007199254740992,
+      "value": 8657153747958455
     }
   },
   "transactions": [
@@ -18717,6 +18760,21 @@
       "id": "link-reserve-formation-offer",
       "quarter": 38,
       "revision": 1241
+    },
+    {
+      "id": "revalidate:reserve-recruitment-capacities",
+      "quarter": 38,
+      "revision": 1242
+    },
+    {
+      "id": "resolve:q38-reserve-first-division-recruitment",
+      "quarter": 38,
+      "revision": 1243
+    },
+    {
+      "id": "followup:reserve-recruitment-result",
+      "quarter": 38,
+      "revision": 1244
     }
   ],
   "settlements": [],
@@ -19027,6 +19085,125 @@
         "draw": 4884107178838577,
         "sides": 9007199254740992,
         "z": 4.82006217207601,
+        "grade": "대성공"
+      }
+    },
+    {
+      "id": "q38-reserve-first-division-recruitment",
+      "kind": "event",
+      "quarter": 38,
+      "reporter_id": "person-17-army-chief-20",
+      "title": "예비군 순차 창설 · 제1예비사단 모집",
+      "speech": "전하, 제1예비사단 창설을 위한 징집병 인원을 확보하였습니다. 예비군 훈련은 별도로 착수하겠습니다.",
+      "choice": 1,
+      "adopted": 1,
+      "grade": "대성공",
+      "player_die": 8657153747958455,
+      "player_bonus": 12,
+      "player_final": 3.939237244709984,
+      "adjustment": 0,
+      "judgment_mode": "nonopposed",
+      "dc": null,
+      "opponent": null,
+      "opponents": [],
+      "opponent_name": "",
+      "margin": 3.939237244709984,
+      "bonuses": {
+        "parts": {
+          "조선 행정": 5,
+          "조선 육군": 3,
+          "풍양조씨파": 1,
+          "육군작전 역량": 2,
+          "국방정책 역량": 1
+        },
+        "excluded": [
+          "교육·인력양성 역량: 공개안은 인원 모집까지이며 예비군 전환 훈련은 후속 단계다. 이번에 실행하지 않는 교육·교관 지도를 앞당겨 보정하지 않는다.",
+          "노동·고용 역량: 공개안은 기존 생업 보호제도를 알리는 모집 절차이며 고용주와의 근무 일정·휴업·임금·복귀 조건 조정은 없다. 요청에 없는 고용 조정 행동을 보충하지 않는다."
+        ],
+        "total": 12,
+        "source_field_id": 120,
+        "automatic_modifier_ids": [
+          "q26-russia-army-doctrine:component",
+          "q26-russia-army-doctrine:project:completion-capacity"
+        ],
+        "applied_modifier_ids": [
+          "q26-russia-army-doctrine:component",
+          "q26-russia-army-doctrine:project:completion-capacity"
+        ],
+        "applied_capacity_field_ids": [
+          108,
+          120
+        ]
+      },
+      "opponent_bonuses": null,
+      "competition_capacity_rule": "baseline-source-v1",
+      "cash_before": "-2.34165997217501063049979032568443944603",
+      "cash_after": "-2.59165997217501063049979032568443944603",
+      "extra_budget": 0,
+      "extra_budget_cost": "0.00",
+      "changes": [
+        {
+          "label": "육군 훈련 인수",
+          "name": "제1예비사단 창설을 위해 징집병 1만 명을 모집한다",
+          "grade": "징집병",
+          "amount": 20000
+        },
+        {
+          "label": "직접 선택안 성공 왕권",
+          "before": "316.3746098711948881484786568886217832468",
+          "after": "317.6401083106796677010725715161762703798"
+        }
+      ],
+      "deferred": [],
+      "relative_result": {
+        "version": "integrated-v2",
+        "advantage": -0.06888089090708388,
+        "distribution_kind": "nonopposed",
+        "ours": {
+          "base": 312.91262650531314,
+          "national_scores": {
+            "행정": 467.22793591395464,
+            "육군": 209.56433530653777
+          },
+          "expert": 3.0,
+          "political": 1.0,
+          "royal": 0.0,
+          "budget": 0.0,
+          "advantage": -0.1569157827989195,
+          "development_log2": 0.033084217201080346,
+          "initial_anchor": {
+            "quarter": 0,
+            "country": "조선",
+            "node_id": null,
+            "fields": [
+              "행정",
+              "육군"
+            ],
+            "initial_scores": {
+              "행정": 390.0,
+              "육군": 180.0
+            },
+            "initial_national_scores": {
+              "행정": 390.0,
+              "육군": 180.0
+            },
+            "national_bonus": 6,
+            "log2_relative": 0.0
+          }
+        },
+        "opponent": null,
+        "requirement": 0.4054651081081644,
+        "probabilities": {
+          "초실패": 0,
+          "대실패": 0.21721341739934613,
+          "실패": 0.3,
+          "성공": 0.4,
+          "대성공": 0.08278658260065386,
+          "초성공": 0
+        },
+        "draw": 8657153747958455,
+        "sides": 9007199254740992,
+        "z": 3.939237244709984,
         "grade": "대성공"
       }
     }
@@ -23178,6 +23355,63 @@
       ],
       "review_version": 1,
       "quarter": 38
+    },
+    {
+      "id": "capacity-review-4326d75845952711c119d485",
+      "policy_id": "reserve-formation-first-division-recruit",
+      "country": "조선",
+      "field_id": 108,
+      "player_text": "우선 판정부터 해줘. 국방정책 교육·인력양성 노동·고용역량",
+      "event_id": "q38-reserve-first-division-recruitment",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "국방정책",
+          "action": "경기도 출신 신규 복무자를 확인·모집해 제1예비사단 창설용 징집병 인원대를 확보한다.",
+          "decision": "apply",
+          "reason": "공개안의 현행 예비군법에 따른 복무 대상·모집 절차와 신원 확인에 국방제도를 적용한다. 기본 육군작전의 모집 인원대 편성·인계와 구별되는 복무 제도의 적용이다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 38
+    },
+    {
+      "id": "capacity-review-31d83c416eaec61bff567292",
+      "policy_id": "reserve-formation-first-division-recruit",
+      "country": "조선",
+      "field_id": 106,
+      "player_text": "우선 판정부터 해줘. 국방정책 교육·인력양성 노동·고용역량",
+      "event_id": "q38-reserve-first-division-recruitment",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "교육·인력양성",
+          "action": "경기도 출신 신규 복무자를 확인·모집해 제1예비사단 창설용 징집병 인원대를 확보한다.",
+          "decision": "exclude",
+          "reason": "공개안은 인원 모집까지이며 예비군 전환 훈련은 후속 단계다. 이번에 실행하지 않는 교육·교관 지도를 앞당겨 보정하지 않는다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 38
+    },
+    {
+      "id": "capacity-review-77866cfbcb0b0f2b866ea142",
+      "policy_id": "reserve-formation-first-division-recruit",
+      "country": "조선",
+      "field_id": 130,
+      "player_text": "우선 판정부터 해줘. 국방정책 교육·인력양성 노동·고용역량",
+      "event_id": "q38-reserve-first-division-recruitment",
+      "choice": 1,
+      "evidence": [
+        {
+          "quote": "노동·고용",
+          "action": "경기도 출신 신규 복무자를 확인·모집해 제1예비사단 창설용 징집병 인원대를 확보한다.",
+          "decision": "exclude",
+          "reason": "공개안은 기존 생업 보호제도를 알리는 모집 절차이며 고용주와의 근무 일정·휴업·임금·복귀 조건 조정은 없다. 요청에 없는 고용 조정 행동을 보충하지 않는다."
+        }
+      ],
+      "review_version": 1,
+      "quarter": 38
     }
   ],
   "opportunity_counts": {
@@ -24062,12 +24296,21 @@
       "title": "선행사업 준비 후 제1·제2·제3예비사단 순차 창설안",
       "status": "pending",
       "due": 27,
-      "summary": "법·교관·표준교리·조병창 준비 확인. 제1예비사단용 징집병 1만명 모집안을 단일 선택지로 공개함. 미선택·미지출. 예비군 전환은 모집 후 별도 2분기 훈련, 이후 제2·제3사단 순차 검토. 수입 무기·탄약 조달 별도.",
+      "summary": "제1예비사단용 모집안 대성공으로 경기도 출신 징집병 2만명 확보, 모집비0.25 지출. 제1·제2·제3예비사단 순차 창설 계획 유지. 확보 인원의 예비군 전환은 별도 2분기 훈련안 검토·착수 필요. 아직 예비군 숙련·장비 조달·훈련비 지출 없음.",
       "current_offer": {
         "event_id": "q38-reserve-first-division-recruitment",
         "stage": "first_division_recruitment",
-        "status": "published",
-        "quarter": 38
+        "status": "resolved",
+        "quarter": 38,
+        "grade": "대성공"
+      },
+      "next_stage": {
+        "kind": "reserve_training",
+        "cohort_id": "q38-reserve-first-division-recruitment:recruit:cohort",
+        "available_quantity": 20000,
+        "training_duration": 2,
+        "base_cash_per_10000": "0.50",
+        "automatic_start": false
       }
     },
     {
@@ -37677,7 +37920,9 @@
       1843,
       1844
     ],
-    "service_by_node": {},
+    "service_by_node": {
+      "joseon-node-02": 20000
+    },
     "reservations": {}
   },
   "free_action_migrations": [
