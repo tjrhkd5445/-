@@ -28,6 +28,28 @@ workload=importlib.util.module_from_spec(spec_workload);spec_workload.loader.exe
 
 def esc(value):return html.escape(str(value),quote=False).replace('|','&#124;').replace('\n','<br>')
 
+def event_heading(state, event):
+    """편성 정보로 사건 구분을 표시하며 저장 제목은 변경하지 않는다."""
+    title = event['title']
+    slot = next((item for item in state.get('schedule', [])
+                 if item['id'] == event.get('slot_id')), None)
+    if not slot:
+        return title
+    if slot['kind'] == 'regional':
+        label = state['countries']['조선']['nodes'][slot['node_id']]['name']
+    elif slot['kind'] == 'central':
+        prefix = slot['id'].rsplit('-slot-', 1)[0] + '-slot-'
+        central = [item for item in state['schedule']
+                   if item['id'].startswith(prefix) and item['kind'] == 'central']
+        label = '중앙 ' + str(next(i for i, item in enumerate(central, 1)
+                                   if item['id'] == slot['id']))
+    else:
+        return title
+    # 이미 지역·중앙 구분을 넣은 제목도 중복 표시하지 않는다.
+    title = re.sub(r'^(?:중앙\s*\d+|' + re.escape(label) + r')\s*·\s*', '', title)
+    return label + ' · ' + title
+
+
 def display_scores(scores):
     return esc(', '.join(f'{name} {value:.2f}' for name,value in scores.items()))
 
@@ -343,7 +365,7 @@ def event_block(s,event):
         if event.get('relative_rule'):
             opponent=fill('relative_actual_opponent',name=esc(o['name']),requirement=requirement_formula(event,o),failure_notice=failure_notice,bonuses=bonus_text(b))
         else:opponent=fill('actual_opponent',name=esc(o['name']),failure_notice=failure_notice,bonuses=bonus_text(b),bonus_values=str(b['total']),bonus_total=b['total'])
-    return fill('event',title=esc(event['title']),speech=esc(event['speech']),actual_opponent=opponent,choices='<br><br>'.join(choices))
+    return fill('event',title=esc(event_heading(s,event)),speech=esc(event['speech']),actual_opponent=opponent,choices='<br><br>'.join(choices))
 
 
 def result_block(record, state):
@@ -473,7 +495,7 @@ def render_report(s):
                     content+='<br><br>**대신들과의 역할극 논의 대기 — 1번을 선택하거나 새로운 2번을 작성할 수 있습니다. 아직 판정하지 않습니다.**'
             else:content+='<br><br>**3. '+esc(proposer['name']+' '+proposer['office'])+'**<br>（내용 공란 — 사용자 담판·자유행동 대기）'
         else:
-            content='**'+esc(draft['title'])+'**<br><br>“'+esc(draft['speech'])+'”'
+            content='**'+esc(event_heading(s,draft))+'**<br><br>“'+esc(draft['speech'])+'”'
             if draft.get('free_action') and draft.get('type')=='policy_competition':
                 content+='<br><br>**사건 유형:** 정책경쟁형 · 완성된 1번은 비대항'+(' 상대 수행력 판정' if draft.get('quarter',s['quarter_index'])>=relative.RULE['activation_quarter'] else ' D10')+'<br>**실제 상대:** 없음'
             elif draft.get('free_action') and draft.get('type')=='actual_opposition':
