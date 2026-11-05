@@ -25,6 +25,39 @@ STAGES = {
 }
 
 
+class WorkflowInputError(ValueError):
+    """저장 전에 발견한 입력 오류. CLI에서 위치·보완 방법을 JSON으로 반환한다."""
+    def __init__(self, errors):
+        self.errors = errors
+        super().__init__('입력·설계 사전검사 실패·전체 저장 안 함: ' + '; '.join(
+            row['path'] + ': ' + row['message'] for row in errors))
+
+
+def require_inputs(errors):
+    if errors:
+        raise WorkflowInputError(errors)
+
+
+def design_errors(check, path):
+    if check['valid']:
+        return []
+    return [dict(path=path + '.' + row.get('path', 'design'),
+                 message='설계 검수 실패: ' + row['message'],
+                 next_action='표시한 항목을 보완한다. 의미·비용·난이도 판단은 자동 채우지 않는다.')
+            for row in check.get('errors', [])] or [dict(path=path,message='설계 검수 실패',next_action='설계 입력을 확인한다.')]
+
+
+def attach_drafts(out, state, ids, e):
+    e.require(isinstance(ids, list), 'draft_slots는 슬롯ID 목록 필요')
+    drafts, deferred, errors = e.dependency('실행안내').drafts_for(state, ids, api(e))
+    require_inputs(errors)
+    if drafts:
+        out['drafts'] = drafts
+    if deferred:
+        out['deferred_drafts'] = deferred
+    return out
+
+
 def api(e):
     return SimpleNamespace(**vars(e))
 
@@ -222,6 +255,16 @@ def assembled(state, command, payload, e=engine):
                     if owner is c:
                         if review.get('requirement') is None or review.get('requirement') == {'difficulty': None, 'reason': None}:
                             review['requirement'] = c.get('requirement')
+    opponent = payload.get('opponent') if isinstance(payload, dict) else None
+    if command == 'publish' and isinstance(opponent, dict):
+        review = opponent.get('difficulty_review')
+        if isinstance(review, dict):
+            if review.get('situation_hash') is None:
+                review['situation_hash'] = slot.get('situation_hash')
+            if review.get('action_text') is None:
+                review['action_text'] = opponent.get('action')
+            if review.get('requirement') is None or review.get('requirement') == {'difficulty': None, 'reason': None}:
+                review['requirement'] = copy.deepcopy(opponent.get('requirement'))
     return payload
 
 
@@ -303,7 +346,7 @@ def apply_step(state, step, e):
     if command == 'publish':
         # Reuse only an identical-state, identical-design successful check; final checks always run.
         check = checked_design(state, payload, e, reuse=True)
-        e.require(check['valid'], '설계 검수 실패: ' + e.canonical(check))
+        require_inputs(design_errors(check, 'publish'))
         return e.publish_event(state, payload)
     if command == 'resolve':
         e.require(type(step.get('choice')) is int, '선택 번호 필요')
@@ -344,10 +387,17 @@ def run(state, stage, request, e=engine):
     e.require(isinstance(steps, list) and bool(steps), '비어 있지 않은 steps 필요')
     for step in steps:
         e.require(isinstance(step, dict) and step.get('command') in STAGES[stage], '단계 밖 명령 금지')
+    guide = e.dependency('실행안내')
+    errors = guide.concept_issues(state, request) if stage == 'concept' else []
+    for index, step in enumerate(steps):
+        errors.extend(guide.step_issues(state, step, f'steps[{index}]', api(e)))
+    require_inputs(errors)
     result = copy.deepcopy(state)
     for index, step in enumerate(steps, 1):
         try:
             result = apply_step(result, step, e)
+        except WorkflowInputError:
+            raise
         except (ValueError, KeyError, TypeError) as exc:
             raise ValueError(f'{stage} 항목 {index} ({step["command"]}) 실패·전체 저장 안 함: {exc}') from exc
     receipt = {'fingerprint': fingerprint, 'stage': stage, 'quarter': result['quarter_index'],
@@ -370,9 +420,9 @@ def view(state, *, drafts=False, generation=False, e=engine):
     out = {'plan': query.plan_view(state)}
     if generation:
         out['generation_context'] = e.dependency('사건반복검수').context(state)
+        out.update(e.dependency('실행안내').next_steps(state, api(e)))
     if drafts:
-        out['drafts'] = [e.dependency('사건입력틀').build(state, row['id'], api(e))
-                         for row in state['schedule'] if row.get('generation_stage') != 'published']
+        attach_drafts(out, state, [row['id'] for row in state['schedule']], e)
     return out
 
 
@@ -394,6 +444,15 @@ def execute(path, stage, request, e=engine):
             if request.get('full_response') is True:
                 out['capacities'] = query.capacities_view(state, '조선')
         return compact_response(out, stage, request, e)
+    if stage == 'preflight':
+        state = e.read_state(path)
+        guide = e.dependency('실행안내')
+        errors = guide.concept_issues(state, request)
+        for index, step in enumerate(request.get('steps', [])):
+            errors.extend(guide.step_issues(state, step, f'steps[{index}]', api(e)))
+        if request.get('expected_revision') != state['revision']:
+            errors.append(guide.issue('expected_revision', '원장 revision 불일치', '최신 응답의 revision으로 입력을 다시 준비한다.'))
+        return dict(valid=not errors, errors=errors, state_changed=False, revision=state['revision'])
     if stage == 'design':
         state = e.read_state(path)
         e.require(request.get('expected_revision') == state['revision'], '원장 revision 불일치')
@@ -406,24 +465,25 @@ def execute(path, stage, request, e=engine):
         state = e.read_state(path)
         result, receipt = run(state, stage, request, e)
         designs = []
+        errors = []
         if stage == 'concept':
-            for raw in request.get('items', []):
+            for index, raw in enumerate(request.get('items', [])):
                 item = shared_item(raw, e)
                 if 'design' in item:
                     design = assembled(result, 'publish', {**item['design'], 'slot_id': item['slot_id']}, e)
                     check = checked_design(result, design, e, reuse=True)
-                    e.require(check['valid'], '묶음 설계 검수 실패·전체 저장 안 함: ' + e.canonical(check))
+                    errors.extend(design_errors(check, f'items[{index}].design'))
                     designs.append((design, check))
+        require_inputs(errors)
         # Build responses before saving: a bad draft must not hide a committed transition.
         out = view(result, generation=stage in ('prepare', 'concept'), e=e)
         slots = request.get('draft_slots')
         if slots is None:
+            ready_stages = e.dependency('실행안내').DRAFT_STAGES
             slots = [row['id'] for row in result['schedule']
                      if stage in ('prepare', 'concept') and row.get('person_field_version') == 2
-                     and row.get('generation_stage') in ('awaiting_situation', 'awaiting_responses')]
-        e.require(isinstance(slots, list), 'draft_slots는 슬롯ID 목록 필요')
-        if slots:
-            out['drafts'] = [e.dependency('사건입력틀').build(result, sid, api(e)) for sid in slots]
+                     and row.get('generation_stage') in ready_stages]
+        attach_drafts(out, result, slots, e)
         if stage == 'prepare':
             out['history_candidates'] = e.history_candidates(result)
         if designs:
@@ -504,7 +564,7 @@ def execute_with_finish(path, stage, request, e=engine):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage', choices=['context', 'drafts', 'design', 'capacity-review', *STAGES, 'finish'])
+    parser.add_argument('stage', choices=['context', 'drafts', 'preflight', 'design', 'capacity-review', *STAGES, 'finish'])
     parser.add_argument('--state', default=str(ROOT / '실행원장.json'))
     parser.add_argument('--input')
     args = parser.parse_args()
@@ -516,7 +576,8 @@ def main():
         state = engine.read_state(args.state)
         ids = request.get('slots')
         engine.require(isinstance(ids, list) and bool(ids), 'slots 목록 필요')
-        out = {'revision': state['revision'], 'drafts': [engine.dependency('사건입력틀').build(state, sid, api(engine)) for sid in ids]}
+        out = {'revision': state['revision'], **engine.dependency('실행안내').next_steps(state, api(engine))}
+        attach_drafts(out, state, ids, engine)
     elif args.stage == 'finish':
         out = finish(args.state, request)
     else:
@@ -527,5 +588,20 @@ def main():
     return 1 if out.get('valid') is False else 0
 
 
+def cli():
+    try:
+        return main()
+    except WorkflowInputError as exc:
+        print(json.dumps(dict(valid=False, error='workflow_input', state_changed=False,
+                              errors=exc.errors), ensure_ascii=False, indent=2, default=str))
+        return 1
+    except (ValueError, KeyError, TypeError) as exc:
+        # A finish error can follow a successful save. Never claim rollback here.
+        print(json.dumps(dict(valid=False, error='workflow_validation', message=str(exc),
+            next_action='수정 전 현재 단계와 revision을 확인한다. 저장된 변경은 같은 ID로 재요청하고, 마감 오류는 finish만 재시도한다.'),
+            ensure_ascii=False, indent=2, default=str))
+        return 1
+
+
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(cli())
