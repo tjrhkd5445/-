@@ -370,6 +370,11 @@ def event_block(s,event):
 
 
 def result_block(record, state):
+    if record.get('judgment_mode') == 'roleplay_agreement':
+        agreement = record['agreement']
+        terms = '<br>'.join(esc(term) for term in agreement['terms'])
+        return ('**' + esc(record['title']) + ' — 합의 확정 (' + esc(record['grade']) + ')**<br>“'
+                + esc(record['speech']) + '”<br>' + terms + '<br>' + changes_text(record))
     if record.get('relative_result'):
         rr=record['relative_result']
         stage='완료판정 ' if record['kind']=='completion' else '착수판정 ' if record['kind']=='project_start' else ''

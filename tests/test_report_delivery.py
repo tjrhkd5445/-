@@ -16,6 +16,21 @@ class ReportDeliveryTests(unittest.TestCase):
         self.backup=patch.object(r.BACKUP,'verify',return_value={'remote_head_matches':True,'branch':'test-branch','commit':'test-commit'})
         self.backup_mock=self.backup.start();self.addCleanup(self.backup.stop)
 
+    def test_roleplay_agreement_reports_saved_effects_without_inventing_dice(self):
+        record = dict(title='자문단 비용 합의', kind='event', grade='성공',
+                      judgment_mode='roleplay_agreement', speech='지원 한도를 합의하였습니다.',
+                      agreement=dict(terms=['숙식·운송 총지원 상한 현금 1', '실제 지출은 집행 시 정산']),
+                      cash_before=2.66, cash_after=2.66,
+                      changes=[dict(label='영국 태도', before=60, after=61)], deferred=[])
+        before = copy.deepcopy(record)
+        body = r.result_block(record, {})
+        self.assertIn('합의 확정 (성공)', body)
+        self.assertIn('영국 태도 60.00 → 61.00', body)
+        self.assertIn('총지원 상한 현금 1', body)
+        self.assertNotIn('주사위', body)
+        self.assertNotIn('성공 이상', body)
+        self.assertEqual(record, before)
+
     def test_held_slots_report_saved_reasons_without_mutation(self):
         s=e.fresh_state('held-report')
         s['schedule']=[{'id':'central-2','core_target':'청나라','generation_stage':'awaiting_player_decision',
