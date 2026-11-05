@@ -37,7 +37,8 @@ def build(state,slot_id,e):
             payload['opponent']={k:None for k in ('name','action','failure_effect','faction','faction_basis_reason','bonus_text')}
             payload['opponent'].update(basis={'country':'조선','fields':[None,None]},capacity_field_ids=[],requirement={'difficulty':None,'reason':None})
         return {'draft_version':VERSION,'command':'prepare-free-action','context':{'politics':copy.deepcopy(slot['political_context']),
-                'notice':'정치 쟁점은 내부 기록·공개 대사는 고정 상황만 사용·실행안/효과는 역할극 후 확정'},'payload':payload,'missing':missing(payload)}
+                'notice':'정치 쟁점은 내부 기록·공개 대사는 고정 상황만 사용·실행안/효과는 역할극 후 확정',
+                'opponent_selection':'opponent.actor_ref에 고정 이해관계자의 actor를 지정하면 이름·행동을 자동 조립한다.'},'payload':payload,'missing':missing(payload)}
     stage=slot['generation_stage']
     e.require(stage in ('awaiting_situation','awaiting_responses'),'핵심효과 추첨 후 상황 또는 추가분야 추출 후 대응안 작성 단계 필요')
     context={k:copy.deepcopy(slot[k]) for k in ('id','kind','node_id','core_effect','core_target','primary_field_id','reporter_id','drawn_type')}
@@ -108,6 +109,7 @@ def build(state,slot_id,e):
                 payload['opponent']['country']=slot['diplomacy_selection']['country']
                 for choice,action in zip(payload['choices'],('강경','협상','회피')):choice['foreign_action']=action
         if e.dependency('상대판정').active(state):
+            payload.pop('difficulty', None)  # 신규 판정은 선택지별 requirement 사용
             context['relative_rule_version']=e.dependency('상대판정').publication_rule()['version']
             if slot['drawn_type']=='actual_opposition':
                 payload['opponent']['requirement']={key:None for key in ('difficulty','reason')}
@@ -127,6 +129,8 @@ def build(state,slot_id,e):
             'order':'행동·효과·대상·비용·사업 유형 설계 → 설계 검수 → 대사·성과표 작성 → check-event-draft → publish',
             'notice':'설계 통과는 최종 공개 검수를 대체하지 않는다. 실패한 경로만 수정하고 고정 상황·추첨은 보존한다.'}
         command='publish'
+    if payload.get('opponent') is not None:
+        context['opponent_selection'] = '고정 이해관계자의 actor를 opponent.actor_ref로 지정하면 이름·행동을 자동 조립한다. 명시한 불일치는 거부한다.'
     return {'draft_version':VERSION,'command':command,'context':context,'payload':payload,
             'missing':missing(payload)}
 

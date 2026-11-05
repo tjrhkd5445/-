@@ -196,8 +196,12 @@ def shared_item(item, e=engine):
 
 def assembled(state, command, payload, e=engine):
     """Fill mechanical fields only; actions, burdens and semantic judgments stay explicit."""
-    if not isinstance(payload, dict) or 'draft_version' in payload:
+    if not isinstance(payload, dict):
         return payload
+    if 'draft_version' in payload:
+        wrapper = copy.deepcopy(payload)
+        wrapper['payload'] = assembled(state, command, wrapper['payload'], e)
+        return wrapper
     payload = copy.deepcopy(payload)
     sid = payload.get('slot_id')
     slot = next((s for s in state['schedule'] if s['id'] == sid), None)
@@ -255,16 +259,31 @@ def assembled(state, command, payload, e=engine):
                     if owner is c:
                         if review.get('requirement') is None or review.get('requirement') == {'difficulty': None, 'reason': None}:
                             review['requirement'] = c.get('requirement')
-    opponent = payload.get('opponent') if isinstance(payload, dict) else None
-    if command == 'publish' and isinstance(opponent, dict):
-        review = opponent.get('difficulty_review')
-        if isinstance(review, dict):
+    if command in ('publish', 'prepare-free-action'):
+        opponent = payload.get('opponent')
+        if isinstance(opponent, dict):
+            actor_ref = opponent.pop('actor_ref', None)
+            name = actor_ref or opponent.get('name')
+            actor = next((row for row in slot.get('situation', {}).get('stakeholders', [])
+                          if row['actor'] == name), None)
+            if actor:
+                e.require(not actor_ref or opponent.get('name') in (None, '', name), '상대 지정과 이름 불일치')
+                opponent['name'] = name
+                if opponent.get('action') in (None, ''):
+                    opponent['action'] = copy.deepcopy(actor['action'])
+        owners = list(payload.get('choices', [])) + ([opponent] if isinstance(opponent, dict) else [])
+        for owner in owners:
+            review = owner.get('difficulty_review')
+            if not isinstance(review, dict):
+                continue
+            requirement = owner.get('requirement')
+            if review.get('requirement') in (None, {'difficulty': None, 'reason': None}) or (
+                    isinstance(requirement, dict) and review.get('requirement') == requirement.get('difficulty')):
+                review['requirement'] = copy.deepcopy(requirement)
             if review.get('situation_hash') is None:
                 review['situation_hash'] = slot.get('situation_hash')
             if review.get('action_text') is None:
-                review['action_text'] = opponent.get('action')
-            if review.get('requirement') is None or review.get('requirement') == {'difficulty': None, 'reason': None}:
-                review['requirement'] = copy.deepcopy(opponent.get('requirement'))
+                review['action_text'] = owner.get('response', {}).get('action', owner.get('action'))
     return payload
 
 
@@ -391,6 +410,12 @@ def run(state, stage, request, e=engine):
     errors = guide.concept_issues(state, request) if stage == 'concept' else []
     for index, step in enumerate(steps):
         errors.extend(guide.step_issues(state, step, f'steps[{index}]', api(e)))
+        if step['command'] in ('publish', 'prepare-free-action'):
+            try:
+                body = assembled(state, step['command'], step.get('input'), e)
+                errors.extend(guide.publication_issues(state, body.get('payload', body), f'steps[{index}].input', api(e)))
+            except (ValueError, KeyError, TypeError) as exc:
+                errors.append(guide.issue(f'steps[{index}].input', str(exc), '고정 입력과 입력틀을 확인한다.'))
     require_inputs(errors)
     result = copy.deepcopy(state)
     for index, step in enumerate(steps, 1):
@@ -450,6 +475,12 @@ def execute(path, stage, request, e=engine):
         errors = guide.concept_issues(state, request)
         for index, step in enumerate(request.get('steps', [])):
             errors.extend(guide.step_issues(state, step, f'steps[{index}]', api(e)))
+            if step['command'] in ('publish', 'prepare-free-action'):
+                try:
+                    body = assembled(state, step['command'], step.get('input'), e)
+                    errors.extend(guide.publication_issues(state, body.get('payload', body), f'steps[{index}].input', api(e)))
+                except (ValueError, KeyError, TypeError) as exc:
+                    errors.append(guide.issue(f'steps[{index}].input', str(exc), '고정 입력과 입력틀을 확인한다.'))
         if request.get('expected_revision') != state['revision']:
             errors.append(guide.issue('expected_revision', '원장 revision 불일치', '최신 응답의 revision으로 입력을 다시 준비한다.'))
         return dict(valid=not errors, errors=errors, state_changed=False, revision=state['revision'])

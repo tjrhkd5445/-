@@ -22,6 +22,9 @@ class IntegratedJudgmentTests(unittest.TestCase):
 
     def event(self, project=False, kind='policy_competition'):
         s, event = legacy.RelativeJudgmentTests().setup_event(project=project, kind=kind)
+        # Rendering now uses the slot kind; legacy fixtures predate that field.
+        for slot in s['schedule']:
+            slot.setdefault('kind', 'special')
         event['difficulty'] = '보통'
         for c in event['choices']:
             c['requirement'] = {'difficulty': '보통', 'reason': '관련 관서의 인계 책임과 담당자 교육을 함께 정비한다.'}
@@ -49,6 +52,13 @@ class IntegratedJudgmentTests(unittest.TestCase):
         self.assertIn('성공 이상', html)
         self.assertNotIn('과업 1.00 × 범위', html)
         self.assertNotIn('초실패 ', html)
+
+    def test_new_publication_does_not_require_legacy_event_difficulty(self):
+        s,event=self.event()
+        event.pop('difficulty')
+        out=e.publish_event(s,event)
+        self.assertEqual(out['events'][event['id']]['relative_rule']['version'],'integrated-v2')
+        self.assertNotIn('difficulty',out['events'][event['id']])
 
     def test_new_game_first_turn_also_uses_integrated_publication(self):
         s,event=self.event();s['quarter_index']=0

@@ -127,3 +127,38 @@ def step_issues(state,step,path,e):
                     '현행 입력틀의 키로 수정한다. 기존 요청ID의 내용을 바꾸지 말고 새 ID를 사용한다.',
                     missing_keys=sorted(expected-actual),unexpected_keys=sorted(actual-expected),template=template['input']))
     return errors
+
+
+def publication_issues(state, body, path, e):
+    """Collect independent structural errors before any publication is applied."""
+    errors=[]
+    if not isinstance(body,dict):
+        return [issue(path,'공개 입력 객체 필요','현재 입력틀을 사용한다.')]
+    slot=next((s for s in state['schedule'] if s['id']==body.get('slot_id')),None)
+    if slot is None:return errors
+    def add(key,message):errors.append(issue(path+'.'+key,message,'고정 상황과 현재 입력틀에 맞춰 보완한다.'))
+    if not isinstance(body.get('type_reason'),str) or not body['type_reason'].strip():add('type_reason','유형 판단 근거 필요')
+    if not e.dependency('상대판정').active(state) and body.get('difficulty') not in e.POLICY['judgment']['difficulty']:
+        add('difficulty','사건 난이도 누락')
+    opponent=body.get('opponent')
+    if slot.get('drawn_type')=='actual_opposition':
+        if not isinstance(opponent,dict):add('opponent','실제 상대 지정 필요')
+        else:
+            actors=slot.get('situation',{}).get('stakeholders',[])
+            actor=next((a for a in actors if a['actor']==opponent.get('name')),None)
+            if actor is None:add('opponent.name','고정 이해관계자 중 상대 지정 필요')
+            elif opponent.get('action')!=actor['action']:add('opponent.action','고정 상대 행동 변경 금지')
+            for key in ('failure_effect',):
+                if not isinstance(opponent.get(key),str) or not opponent[key].strip():add('opponent.'+key,'상대 실패 효과 필요')
+    owners=[(c,f'choices[{i}]') for i,c in enumerate(body.get('choices',[]))]
+    if isinstance(opponent,dict):owners.append((opponent,'opponent'))
+    for owner,key in owners:
+        requirement=owner.get('requirement')
+        if e.dependency('상대판정').active(state):
+            try:e.dependency('통합판정').level(requirement if isinstance(requirement,dict) else {})
+            except (ValueError,KeyError,TypeError) as exc:add(key+'.requirement',str(exc))
+        if slot.get('difficulty_review_version')==1 and body.get('choices'):
+            errors.extend(difficulty_issues(owner,path+'.'+key))
+            review=owner.get('difficulty_review',{})
+            if isinstance(review,dict) and review.get('requirement')!=requirement:add(key+'.difficulty_review.requirement','요구 수준 변경 후 난이도 재검토 필요')
+    return errors
