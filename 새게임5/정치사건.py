@@ -1,4 +1,4 @@
-"""국무·정치조정의 신규 분기와 쟁점 기록. 서술 생성·판정은 하지 않는다."""
+"""정치조정 자유행동의 전환과 쟁점 기록. 서술 생성·판정은 하지 않는다."""
 import copy
 import json
 import random
@@ -22,6 +22,11 @@ def context(state):
 
 
 def draw(state, slot):
+    if slot.get('political_coordination_version') == 1:
+        if slot.get('core_effect') == 'political_coordination':
+            slot['political_category'] = 'political'
+            slot['political_context'] = context(state)
+        return
     if slot.get('political_event_version') != RULE['version'] or slot.get('primary_field_id') != RULE['field_id']:
         return
     rng = random.Random(f'{state["seed"]}:political-category-v1:{state["quarter_index"]}:{slot["id"]}')
@@ -36,7 +41,9 @@ def hydrate(event, slot, e):
     fixed = {'type': slot['drawn_type'], 'field_ids': slot['field_ids'], 'reporter_id': slot['reporter_id'],
              'situation': slot['situation'], 'situation_hash': slot['situation_hash'],
              'speech': slot['situation']['problem'], 'stakeholder_review': slot['situation']['stakeholders'],
-             'political_event_version': RULE['version']}
+             'political_event_version': slot['political_event_version']}
+    if slot.get('political_coordination_version') == 1:
+        fixed.update(political_coordination_version=1, core_effect='political_coordination', core_target=slot['core_target'])
     for key, value in fixed.items():
         e.require(key not in out or out[key] == value, '정치 사건 고정 입력 변경 금지: ' + key)
         out[key] = copy.deepcopy(value)

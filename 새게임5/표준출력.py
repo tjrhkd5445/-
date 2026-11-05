@@ -666,7 +666,7 @@ def render_modifiers(s):
         for field in fields:
             if targets(field)[0]!=score:continue
             row=s['field_capacities']['조선'][str(field['id'])]
-            rows.append([row['name'],' · '.join(targets(field)),row['positive'],row['negative'],f"{row['total']:+d}"])
+            rows.append([field['name'],' · '.join(targets(field)),row['positive'],row['negative'],f"{row['total']:+d}"])
         summary.append('### '+score+'\n\n'+markdown_table(['분야','성장 추천','긍정 구성','부정 구성','최종 보정'],rows))
     reservations=s.get('facility_modifier_reservations',[])
     if reservations:
