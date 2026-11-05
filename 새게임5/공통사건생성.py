@@ -25,10 +25,16 @@ def attitude_country_pool(state, slot, diplomacy):
         for country in diplomacy.SETTINGS['countries']}
 
 
+def weights_for(slot, opportunity):
+    if slot.get('political_coordination_version') == 1:
+        return opportunity['event_weights']
+    return opportunity.get('legacy_event_weights', opportunity['event_weights'])
+
+
 def draw(state,slot,payload,e):
     g=e.dependency('사건생성절차');registry=e.dependency('인물분야')
     rng=random.Random(f'{state["seed"]}:common-opportunity-v2:{state["quarter_index"]}:{slot["id"]}')
-    weights=g.OPPORTUNITY['event_weights'];reviews=copy.deepcopy(payload['reviews'])
+    weights=weights_for(slot,g.OPPORTUNITY);reviews=copy.deepcopy(payload['reviews'])
     e.require(set(reviews)==set(weights),'공통 효과 6계열 가능 여부·근거 필요')
     eligible={}
     for kind,w in weights.items():
@@ -37,8 +43,8 @@ def draw(state,slot,payload,e):
         if kind=='facility' and e.dependency('현금운영').blocked(state,e):continue
         if kind=='political_influence' and slot['drawn_type']!='actual_opposition':continue
         if kind=='diplomatic_attitude' and slot['kind']!='central':continue
-        if kind in ('cash','political_influence'):
-            e.require(r['eligible'],'현금·국내 실제대항 정치 영향력은 필수 후보: 기존 재원·현안 미확정으로 제외 금지, 추첨 후 상황 구성')
+        if kind in ('cash','political_influence','political_coordination'):
+            e.require(r['eligible'],'현금·정치조정(기존 슬롯은 정치 영향력)은 필수 후보: 기존 재원·현안 미확정으로 제외 금지, 추첨 후 상황 구성')
         if kind=='diplomatic_attitude' and state['attitudes']:
             e.require(r['eligible'],'중앙 외교 태도는 등록 국가가 있으면 후보 유지: 추첨 후 교섭·접촉 상황 구성')
         if not r['eligible']:continue
@@ -75,6 +81,10 @@ def draw(state,slot,payload,e):
                 field_ids=[],choice_opportunities=[],generation_stage='awaiting_situation')
     counts=state.setdefault('choice_effect_event_allocations',{});counts[kind]=counts.get(kind,0)+1
     pool=registry.pool(state,slot['kind']);assignments=None
+    if kind=='political_coordination':
+        # 상대·주도 파벌과 실제 효과는 쟁점 및 자유행동 논의에서 정한다.
+        pool=[fid for fid in pool if not registry.FIELDS[fid].get('country')]
+        e.require(bool(pool),'정치조정을 보고할 활성 국내 전문 분야 필요')
     if kind=='political_influence':
         names=list(state['factions']);e.require(len(names)>=3,'정치 영향력에는 상대 외 두 파벌 필요')
         opponent=rng.choice(names);others=[n for n in names if n!=opponent]

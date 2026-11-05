@@ -247,7 +247,7 @@ class WorkflowRunner(unittest.TestCase):
         state['schedule'] = [dict(generation.initial_slot(state['seed'], 0, 'compact', 'regional', False),
             id='compact', kind='regional', node_id=node, person_field_version=2,
             choice_opportunity_version=2, drawn_type='policy_competition')]
-        rows = {k: {'eligible': k in ('growth', 'cash'), 'reason': '시험 후보', 'target': '시험 대상'}
+        rows = {k: {'eligible': k in ('growth', 'cash', 'political_coordination'), 'reason': '시험 후보', 'target': '시험 대상'}
                 for k in generation.OPPORTUNITY['event_weights']}
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'state.json'
@@ -399,7 +399,7 @@ class WorkflowRunner(unittest.TestCase):
         state = runtime.plan_quarter(state, history)
         slot = state['schedule'][0]
         weights = runtime.dependency('사건생성절차').OPPORTUNITY['event_weights']
-        rows = {k: {'eligible': k in ('growth', 'cash', 'political_influence'),
+        rows = {k: {'eligible': k in ('growth', 'cash', 'political_coordination'),
                     'reason': '현행 필수 후보 유지', 'target': '격리 시험의 구체 대상'} for k in weights}
         payload = {'slot_id': slot['id'], 'reviews': rows}
         expected = runtime.dependency('사건생성절차').draw_opportunity(state, payload, w.api(runtime))
