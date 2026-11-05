@@ -77,4 +77,4 @@ def expand(event,e,state=None):
             spec['negative_removal_reward_version']=1
         else:raise ValueError('지원하지 않는 표준 성과표 유형')
         c['outcome_profile_version']=VERSION
-    return out
+    return e.dependency('현금보상').prepare(state,out,e) if state is not None else out

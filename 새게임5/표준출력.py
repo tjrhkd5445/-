@@ -208,6 +208,9 @@ def effect_text(value, targets):
 
 
 def compact_effects(s,c):
+    if c.get('cash_reward'):
+        reward=c['cash_reward']
+        return '현금 수입: 성공/대성공/초성공 '+('/'.join('+'+reward['amounts'][g] for g in ('성공','대성공','초성공')))+' · 실패계열 수입 없음. 기준 연간 징세액 '+reward['annual_tax_base'][:8]+' × 등급 1/4/7 × 비용 배율 '+reward['cost_multiplier']+' · 집행 비용 별도.'
     pact=c.get('cooperation_frozen',{})
     if pact.get('conditional_commitment'):
         return esc(c['expected_effect'])+'<br>**보장 조건:** '+esc(pact['record']['terms'])+'<br>**실패계열:** 조약·조건부 지원 의무 미성립·현금 지출 없음·자동 비밀 누설 없음.'
