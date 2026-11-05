@@ -195,6 +195,9 @@ def effect_text(value, targets):
 
 
 def compact_effects(s,c):
+    if c.get('cash_reward'):
+        reward=c['cash_reward']
+        return '현금 수입: 성공/대성공/초성공 '+('/'.join('+'+reward['amounts'][g] for g in ('성공','대성공','초성공')))+' · 실패계열 수입 없음. 기준 연간 징세액 '+reward['annual_tax_base'][:8]+' × 등급 1/4/7 × 비용 배율 '+reward['cost_multiplier']+' · 집행 비용 별도.'
     attitude_countries=list(dict.fromkeys(effect['country'] for effects in c.get('effects_by_grade',{}).values() for effect in effects if effect.get('kind')=='attitude'))
     if attitude_countries:
         return ' · '.join(esc(country)+' 태도 증감' for country in attitude_countries)
