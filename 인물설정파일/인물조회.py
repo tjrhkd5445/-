@@ -1,4 +1,4 @@
-"""정본을 복사하지 않고 요청한 인물·용도의 항목만 출력한다. 저장·캐시 파일 없음."""
+"""인물 정본에서 이름·용도별 항목만 조회한다. 기본은 GM용이며 저장·캐시 파일 없음."""
 import argparse
 import json
 from pathlib import Path
@@ -6,59 +6,62 @@ from pathlib import Path
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("이름", nargs="*")
-    parser.add_argument("--용도", choices=["역할극", "판정"], default="역할극")
-    parser.add_argument("--공통", action="store_true", help="공통 규칙만 조회")
-    parser.add_argument("--비공개", action="store_true", help="해당 인물의 GM 전용 판단도 조회")
-    parser.add_argument("--미등록", action="store_true", help="사용자 명시 요청 작업에서만 미등록 초안을 선택")
+    parser.add_argument('이름', nargs='*')
+    parser.add_argument('--용도', choices=['역할극', '판정'], default='역할극')
+    parser.add_argument('--공통', action='store_true', help='공통 규칙만 조회')
+    parser.add_argument('--해설', action='store_true', help='선택한 인물의 성향 해설도 조회(GM용)')
+    parser.add_argument('--공개', action='store_true', help='성향 조건·해설을 제외한 플레이어 전달용 추출')
+    parser.add_argument('--미등록', action='store_true', help='사용자 명시 요청 작업에서만 미등록 초안 선택')
     args = parser.parse_args()
+    if args.공개 and (args.미등록 or args.해설 or args.공통 or args.용도 != '역할극'):
+        parser.error('--공개는 미등록·해설·공통·판정 조회와 함께 사용할 수 없습니다.')
+    if args.해설 and (args.공통 or args.용도 == '판정'):
+        parser.error('--해설은 이름을 지정한 역할극 조회에서만 사용합니다.')
+    if not args.이름 and not (args.공통 or args.공개):
+        parser.error('정확한 인물 이름 또는 --공통/--공개를 지정하세요.')
     root = Path(__file__).resolve().parent
-    source_root = root.parent / "미등록인물" if args.미등록 else root
-    data = json.loads((source_root / "역할극설정.json").read_text(encoding="utf-8"))
-    people = {p["이름"]: p for p in data["인물"]}
+    source_root = root.parent / '미등록인물' if args.미등록 else root
+    data = json.loads((source_root / '역할극설정.json').read_text(encoding='utf-8'))
+    people = {p['이름']: p for p in data['인물']}
     unknown = [name for name in args.이름 if name not in people]
     if unknown:
-        parser.error("등록되지 않은 이름: " + ", ".join(unknown))
-    if not args.이름 and not args.공통:
-        parser.error("정확한 인물 이름 또는 --공통을 지정하세요.")
+        parser.error('등록되지 않은 이름: ' + ', '.join(unknown))
     result = {}
     if args.미등록:
-        result["자료 범위"] = "미등록 참조용 초안. 정식 등록·임명·등장·현재 게임 적용이 아니다."
+        result['자료 범위'] = '미등록 참조용 초안. 정식 등록·임명·등장·현재 게임 적용이 아니다.'
+    elif not args.공개:
+        result['자료 범위'] = 'GM용 조회. 성향 조건·해설은 플레이어용 전달 자료에 포함하지 않는다.'
     if args.공통:
-        result["공통"] = {k: v for k, v in data.items() if k != "인물"}
-    if args.이름:
-        result["인물"] = []
-        private = {}
-        if args.비공개:
-            private_path = (source_root if args.미등록 else root.parent) / "인물_비공개_판단_기준.md"
-            source = private_path.read_text(encoding="utf-8")
-            for block in source.split("\n## ")[1:]:
-                name, _, body = block.partition("\n")
-                private[name] = body.strip()
-        for name in dict.fromkeys(args.이름):
+        result['공통'] = {k: v for k, v in data.items() if k != '인물'}
+    names = list(dict.fromkeys(args.이름))
+    if args.공개 and not names:
+        names = list(people)
+    if names:
+        result['인물'] = []
+        for name in names:
             person = people[name]
-            state = person["현재설정"]
-            item = {"이름": name, "현재직책": person["현재직책"]}
-            keys = (["등장 상태", "능력치", "특기"] if args.용도 == "판정" else
-                    ["초상화", "등장 상태", "소속", "지지기반", "반대 조건",
-                     "성격·대응 방식", "말씨·감정"])
+            state = person['현재설정']
+            item = {'이름': name, '현재직책': person['현재직책']}
+            if args.공개:
+                keys = ['초상화', '등장 상태', '능력치', '특기', '소속', '지지기반', '성격·대응 방식', '말씨·감정']
+            elif args.용도 == '판정':
+                keys = ['등장 상태', '능력치', '특기']
+            else:
+                keys = ['초상화', '등장 상태', '소속', '지지기반', '성향 조건', '성격·대응 방식', '말씨·감정']
             item.update({key: state[key] for key in keys})
-            if args.용도 == "역할극":
-                if "담당직무" in person:
-                    item["담당직무"] = person["담당직무"]
-                if "담당 업무·현재 쟁점" in state:
-                    item["담당 업무·현재 쟁점"] = state["담당 업무·현재 쟁점"]
-                if "왕에 대한 태도" in state:
-                    item["왕에 대한 태도"] = state["왕에 대한 태도"]
-            if "제한" in person:
-                item["제한"] = person["제한"]
-            if args.비공개:
-                if name not in private:
-                    parser.error("비공개 판단 항목 누락: " + name)
-                item["GM 전용 판단"] = private[name]
-            result["인물"].append(item)
+            if args.용도 == '역할극':
+                if '담당직무' in person:
+                    item['담당직무'] = person['담당직무']
+                for key in ['담당 업무·현재 쟁점', '왕에 대한 태도']:
+                    if key in state:
+                        item[key] = state[key]
+            if '제한' in person:
+                item['제한'] = person['제한']
+            if args.해설:
+                item['성향 해설'] = state['성향 해설']
+            result['인물'].append(item)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()
