@@ -9,8 +9,8 @@ def main():
     parser.add_argument('이름', nargs='*')
     parser.add_argument('--용도', choices=['역할극', '판정'], default='역할극')
     parser.add_argument('--공통', action='store_true', help='공통 규칙만 조회')
-    parser.add_argument('--해설', action='store_true', help='선택한 인물의 성향 해설도 조회(GM용)')
-    parser.add_argument('--공개', action='store_true', help='성향 조건·해설을 제외한 플레이어 전달용 추출')
+    parser.add_argument('--해설', action='store_true', help=argparse.SUPPRESS)
+    parser.add_argument('--공개', action='store_true', help='성향을 제외한 플레이어 전달용 추출')
     parser.add_argument('--미등록', action='store_true', help='사용자 명시 요청 작업에서만 미등록 초안 선택')
     args = parser.parse_args()
     if args.공개 and (args.미등록 or args.해설 or args.공통 or args.용도 != '역할극'):
@@ -30,7 +30,7 @@ def main():
     if args.미등록:
         result['자료 범위'] = '미등록 참조용 초안. 정식 등록·임명·등장·현재 게임 적용이 아니다.'
     elif not args.공개:
-        result['자료 범위'] = 'GM용 조회. 성향 조건·해설은 플레이어용 전달 자료에 포함하지 않는다.'
+        result['자료 범위'] = 'GM용 조회. 성향은 플레이어용 전달 자료에 포함하지 않는다.'
     if args.공통:
         result['공통'] = {k: v for k, v in data.items() if k != '인물'}
     names = list(dict.fromkeys(args.이름))
@@ -49,7 +49,7 @@ def main():
             elif args.용도 == '판정':
                 keys = ['등장 상태', '능력치', '특기']
             else:
-                keys = ['초상화', '등장 상태', '소속', '지지기반', '성향 조건', '성격·대응 방식', '말씨·감정']
+                keys = ['초상화', '등장 상태', '소속', '지지기반', '성향', '성격·대응 방식', '말씨·감정']
             item.update({key: state[key] for key in keys})
             if args.용도 == '역할극':
                 if '담당직무' in person:
@@ -59,8 +59,6 @@ def main():
                         item[key] = state[key]
             if '제한' in person:
                 item['제한'] = person['제한']
-            if args.해설:
-                item['성향 해설'] = state['성향 해설']
             result['인물'].append(item)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
