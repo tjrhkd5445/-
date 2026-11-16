@@ -42,6 +42,8 @@ def main():
             person = people[name]
             state = person['현재설정']
             item = {'이름': name, '현재직책': person['현재직책']}
+            if args.용도 == '역할극' and '성별' in state:
+                item['성별'] = state['성별']
             if args.공개:
                 keys = ['초상화', '등장 상태', '능력치', '특기', '소속', '지지기반', '성격·대응 방식', '말씨·감정']
             elif args.용도 == '판정':
