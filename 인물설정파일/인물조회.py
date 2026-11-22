@@ -10,15 +10,17 @@ def main():
     parser.add_argument('--용도', choices=['역할극', '판정'], default='역할극')
     parser.add_argument('--공통', action='store_true', help='공통 규칙만 조회')
     parser.add_argument('--해설', action='store_true', help=argparse.SUPPRESS)
-    parser.add_argument('--공개', action='store_true', help='성향을 제외한 플레이어 전달용 추출')
+    parser.add_argument('--공개', action='store_true', help='이름을 지정한 플레이어 전달용 추출')
     parser.add_argument('--미등록', action='store_true', help='사용자 명시 요청 작업에서만 미등록 초안 선택')
     args = parser.parse_args()
     if args.공개 and (args.미등록 or args.해설 or args.공통 or args.용도 != '역할극'):
         parser.error('--공개는 미등록·해설·공통·판정 조회와 함께 사용할 수 없습니다.')
+    if args.공개 and not args.이름:
+        parser.error('--공개에는 플레이어에게 알려진 인물의 정확한 이름을 하나 이상 지정하세요.')
     if args.해설 and (args.공통 or args.용도 == '판정'):
         parser.error('--해설은 이름을 지정한 역할극 조회에서만 사용합니다.')
-    if not args.이름 and not (args.공통 or args.공개):
-        parser.error('정확한 인물 이름 또는 --공통/--공개를 지정하세요.')
+    if not args.이름 and not args.공통:
+        parser.error('정확한 인물 이름 또는 --공통을 지정하세요.')
     root = Path(__file__).resolve().parent
     source_root = root.parent / '미등록인물' if args.미등록 else root
     data = json.loads((source_root / '역할극설정.json').read_text(encoding='utf-8'))
@@ -34,8 +36,6 @@ def main():
     if args.공통:
         result['공통'] = {k: v for k, v in data.items() if k != '인물'}
     names = list(dict.fromkeys(args.이름))
-    if args.공개 and not names:
-        names = list(people)
     if names:
         result['인물'] = []
         for name in names:
@@ -47,19 +47,19 @@ def main():
                 if '성별' in state:
                     item['성별'] = state['성별']
             if args.공개:
-                keys = ['초상화', '등장 상태', '능력치', '특기', '소속', '지지기반', '성격·대응 방식', '말씨·감정']
+                keys = ['초상화', '능력치', '특기', '소속', '지지기반', '성격·대응 방식', '말씨·감정']
             elif args.용도 == '판정':
                 keys = ['등장 상태', '능력치', '특기']
             else:
                 keys = ['초상화', '등장 상태', '소속', '지지기반', '성향', '성격·대응 방식', '말씨·감정']
             item.update({key: state[key] for key in keys})
-            if args.용도 == '역할극':
-                if '담당직무' in person:
-                    item['담당직무'] = person['담당직무']
+            if args.용도 == '역할극' and '담당직무' in person:
+                item['담당직무'] = person['담당직무']
+            if not args.공개 and args.용도 == '역할극':
                 for key in ['담당 업무·현재 쟁점', '왕에 대한 태도']:
                     if key in state:
                         item[key] = state[key]
-            if '제한' in person:
+            if not args.공개 and '제한' in person:
                 item['제한'] = person['제한']
             result['인물'].append(item)
     print(json.dumps(result, ensure_ascii=False, indent=2))
