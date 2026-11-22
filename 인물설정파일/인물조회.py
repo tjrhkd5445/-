@@ -47,14 +47,17 @@ def main():
                 if '성별' in state:
                     item['성별'] = state['성별']
             if args.공개:
-                keys = ['초상화', '능력치', '특기', '소속', '지지기반', '성격·대응 방식', '말씨·감정']
+                keys = ['초상화', '능력치', '특기', '소속', '지지기반', '성격·대응 방식']
             elif args.용도 == '판정':
                 keys = ['등장 상태', '능력치', '특기']
             else:
-                keys = ['초상화', '등장 상태', '소속', '지지기반', '성향', '성격·대응 방식', '말씨·감정']
+                keys = ['초상화', '등장 상태', '소속', '지지기반', '성향', '성격·대응 방식']
             item.update({key: state[key] for key in keys})
-            if args.용도 == '역할극' and '담당직무' in person:
-                item['담당직무'] = person['담당직무']
+            if args.용도 == '역할극':
+                말씨키 = '말씨' if '말씨' in state else '말씨·감정'
+                item[말씨키] = state[말씨키]
+                if '담당직무' in person:
+                    item['담당직무'] = person['담당직무']
             if not args.공개 and args.용도 == '역할극':
                 for key in ['담당 업무·현재 쟁점', '왕에 대한 태도']:
                     if key in state:
