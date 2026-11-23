@@ -11,7 +11,7 @@ def main():
     parser.add_argument('--공통', action='store_true', help='공통 규칙만 조회')
     parser.add_argument('--해설', action='store_true', help=argparse.SUPPRESS)
     parser.add_argument('--공개', action='store_true', help='이름을 지정한 플레이어 전달용 추출')
-    parser.add_argument('--미등록', action='store_true', help='사용자 명시 요청 작업에서만 미등록 초안 선택')
+    parser.add_argument('--미등록', action='store_true', help='허용된 미등록 인물의 등록용 카드 선택')
     args = parser.parse_args()
     if args.공개 and (args.미등록 or args.해설 or args.공통 or args.용도 != '역할극'):
         parser.error('--공개는 미등록·해설·공통·판정 조회와 함께 사용할 수 없습니다.')
@@ -30,7 +30,8 @@ def main():
         parser.error('등록되지 않은 이름: ' + ', '.join(unknown))
     result = {}
     if args.미등록:
-        result['자료 범위'] = '미등록 참조용 초안. 정식 등록·임명·등장·현재 게임 적용이 아니다.'
+        result['자료 범위'] = '수료·귀국·배치 뒤에 쓸 등록용 초안. 실제 임명·등장 상태는 게임 정본을 따른다.'
+        plans = {plan['이름']: plan for plan in data['교육·등장계획']}
     elif not args.공개:
         result['자료 범위'] = 'GM용 조회. 성향은 플레이어용 전달 자료에 포함하지 않는다.'
     if args.공통:
@@ -53,6 +54,13 @@ def main():
             else:
                 keys = ['초상화', '등장 상태', '소속', '지지기반', '성향', '성격·대응 방식']
             item.update({key: state[key] for key in keys})
+            if args.미등록:
+                plan = plans[name]
+                item['등장 상태'] = f"등록용 초안. 현재 진행 적용: {plan['현재진행적용']}"
+                item['등록용 등장 상태'] = state['등장 상태']
+                if args.용도 == '역할극':
+                    item['초상화'] = plan['초상화 원본']
+                    item['등록용 초상화'] = state['초상화']
             if args.용도 == '역할극':
                 말씨키 = '말씨' if '말씨' in state else '말씨·감정'
                 item[말씨키] = state[말씨키]
