@@ -9,16 +9,13 @@ def main():
     parser.add_argument('이름', nargs='*')
     parser.add_argument('--용도', choices=['역할극', '판정'], default='역할극')
     parser.add_argument('--공통', action='store_true', help='공통 규칙만 조회')
-    parser.add_argument('--해설', action='store_true', help=argparse.SUPPRESS)
     parser.add_argument('--공개', action='store_true', help='이름을 지정한 플레이어 전달용 추출')
     parser.add_argument('--미등록', action='store_true', help='허용된 미등록 인물의 등록용 카드 선택')
     args = parser.parse_args()
-    if args.공개 and (args.미등록 or args.해설 or args.공통 or args.용도 != '역할극'):
-        parser.error('--공개는 미등록·해설·공통·판정 조회와 함께 사용할 수 없습니다.')
+    if args.공개 and (args.미등록 or args.공통 or args.용도 != '역할극'):
+        parser.error('--공개는 미등록·공통·판정 조회와 함께 사용할 수 없습니다.')
     if args.공개 and not args.이름:
         parser.error('--공개에는 플레이어에게 알려진 인물의 정확한 이름을 하나 이상 지정하세요.')
-    if args.해설 and (args.공통 or args.용도 == '판정'):
-        parser.error('--해설은 이름을 지정한 역할극 조회에서만 사용합니다.')
     if not args.이름 and not args.공통:
         parser.error('정확한 인물 이름 또는 --공통을 지정하세요.')
     root = Path(__file__).resolve().parent
@@ -62,14 +59,11 @@ def main():
                     item['초상화'] = plan['초상화 원본']
                     item['등록용 초상화'] = state['초상화']
             if args.용도 == '역할극':
-                말씨키 = '말씨' if '말씨' in state else '말씨·감정'
-                item[말씨키] = state[말씨키]
+                item['말씨'] = state['말씨']
                 if '담당직무' in person:
                     item['담당직무'] = person['담당직무']
-            if not args.공개 and args.용도 == '역할극':
-                for key in ['담당 업무·현재 쟁점', '왕에 대한 태도']:
-                    if key in state:
-                        item[key] = state[key]
+            if not args.공개 and args.용도 == '역할극' and '담당 업무·현재 쟁점' in state:
+                item['담당 업무·현재 쟁점'] = state['담당 업무·현재 쟁점']
             if not args.공개 and '제한' in person:
                 item['제한'] = person['제한']
             result['인물'].append(item)
