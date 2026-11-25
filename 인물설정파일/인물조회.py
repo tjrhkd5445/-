@@ -9,7 +9,7 @@ def main():
     parser.add_argument('이름', nargs='*')
     parser.add_argument('--용도', choices=['역할극', '판정'], default='역할극')
     parser.add_argument('--공통', action='store_true', help='공통 규칙만 조회')
-    parser.add_argument('--공개', action='store_true', help='이름을 지정한 플레이어 전달용 추출')
+    parser.add_argument('--공개', action='store_true', help='이름과 현재직책만 추출하고 전달 전에 공개 범위 확인')
     parser.add_argument('--미등록', action='store_true', help='허용된 미등록 인물의 등록용 카드 선택')
     args = parser.parse_args()
     if args.공개 and (args.미등록 or args.공통 or args.용도 != '역할극'):
@@ -38,15 +38,16 @@ def main():
         result['인물'] = []
         for name in names:
             person = people[name]
-            state = person['현재설정']
             item = {'이름': name, '현재직책': person['현재직책']}
+            if args.공개:
+                result['인물'].append(item)
+                continue
+            state = person['현재설정']
             if args.용도 == '역할극':
                 item['역할 구분'] = person['역할 구분']
                 if '성별' in state:
                     item['성별'] = state['성별']
-            if args.공개:
-                keys = ['초상화', '능력치', '특기', '소속', '지지기반', '성격·대응 방식']
-            elif args.용도 == '판정':
+            if args.용도 == '판정':
                 keys = ['등장 상태', '능력치', '특기']
             else:
                 keys = ['초상화', '등장 상태', '소속', '지지기반', '성향', '성격·대응 방식']
@@ -62,9 +63,9 @@ def main():
                 item['말씨'] = state['말씨']
                 if '담당직무' in person:
                     item['담당직무'] = person['담당직무']
-            if not args.공개 and args.용도 == '역할극' and '담당 업무·현재 쟁점' in state:
+            if args.용도 == '역할극' and '담당 업무·현재 쟁점' in state:
                 item['담당 업무·현재 쟁점'] = state['담당 업무·현재 쟁점']
-            if not args.공개 and '제한' in person:
+            if '제한' in person:
                 item['제한'] = person['제한']
             result['인물'].append(item)
     print(json.dumps(result, ensure_ascii=False, indent=2))
