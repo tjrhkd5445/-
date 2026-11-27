@@ -50,8 +50,10 @@ def main():
             if args.용도 == '판정':
                 keys = ['등장 상태', '능력치', '특기']
             else:
-                keys = ['초상화', '등장 상태', '소속', '지지기반', '성향', '성격·대응 방식']
+                keys = ['초상화', '등장 상태', '소속', '성향', '성격·대응 방식']
             item.update({key: state[key] for key in keys})
+            if args.미등록 and args.용도 == '역할극':
+                item['지지기반'] = state['지지기반']
             if args.미등록:
                 plan = plans[name]
                 item['등장 상태'] = f"등록용 초안. 현재 진행 적용: {plan['현재진행적용']}"
@@ -63,9 +65,7 @@ def main():
                 item['말씨'] = state['말씨']
                 if '담당직무' in person:
                     item['담당직무'] = person['담당직무']
-            if args.용도 == '역할극' and '담당 업무·현재 쟁점' in state:
-                item['담당 업무·현재 쟁점'] = state['담당 업무·현재 쟁점']
-            if '제한' in person:
+            if args.미등록 and '제한' in person:
                 item['제한'] = person['제한']
             result['인물'].append(item)
     print(json.dumps(result, ensure_ascii=False, indent=2))
