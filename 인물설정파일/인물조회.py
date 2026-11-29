@@ -50,7 +50,7 @@ def main():
             if args.용도 == '판정':
                 keys = ['등장 상태', '능력치', '특기']
             else:
-                keys = ['초상화', '등장 상태', '소속', '성향', '성격·대응 방식']
+                keys = ['초상화', '등장 상태', '소속', '성향', '성격', '행동']
             item.update({key: state[key] for key in keys})
             if args.미등록 and args.용도 == '역할극':
                 item['지지기반'] = state['지지기반']
