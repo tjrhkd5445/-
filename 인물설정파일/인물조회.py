@@ -12,7 +12,13 @@ def main():
     args = parser.parse_args()
     if not args.이름 and not args.직책:
         parser.error("이름 또는 --직책을 지정하세요.")
-    people = json.loads(Path(__file__).with_name("역할극설정.json").read_text(encoding="utf-8"))["인물"]
+    root = Path(__file__).parent
+    factions = ["왕권파", "경제파", "보수파", "개혁파", "민생파", "해외파", "무소속", "초당파"]
+    index = json.loads((root / "인명_파벌_색인.json").read_text(encoding="utf-8"))["인물"]
+    selected = {p["소속"] if p["소속"] in factions else "외국공사" for p in index if p["이름"] in args.이름}
+    if args.직책:
+        selected = set(factions + ["외국공사"])
+    people = [p for f in sorted(selected) for p in json.loads((root / (f + ".json")).read_text(encoding="utf-8"))["인물"]]
     result = []
     for query, key in [(q, "이름") for q in args.이름] + [(q, "현재직책") for q in args.직책]:
         matches = [p for p in people if p[key] == query]
@@ -29,7 +35,7 @@ def main():
     else:
         keys = None
     if keys:
-        result = [{k: p[k] for k in keys} for p in result]
+        result = [{**{k: p[k] for k in keys}, **({"파벌 수장": True} if args.공개 and p.get("파벌 수장") else {})} for p in result]
     print(json.dumps({"인물": result}, ensure_ascii=False, indent=2))
 
 if __name__ == "__main__":
